@@ -114,8 +114,12 @@ jobs:
           assert(Array.isArray(value.modules) && value.modules.length > 0);
           assert.deepEqual(Object.keys(value).sort(), ["modules", "publicState", "schemaVersion"]);
           NODE
-          test "$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$PUBLIC_PAGES_URL/api/public-modules")" = 405
-          test "$(curl -sS -o /dev/null -w '%{http_code}' "$PUBLIC_PAGES_URL/api/public-modules?inspection=raw")" = 400
+          put_status=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$PUBLIC_PAGES_URL/api/public-modules")
+          raw_status=$(curl -sS -o /dev/null -w '%{http_code}' "$PUBLIC_PAGES_URL/api/public-modules?inspection=raw")
+          echo "Deploy-preview public-modules PUT HTTP status: $put_status (expected 405)"
+          echo "Deploy-preview public-modules raw inspection HTTP status: $raw_status (expected 400)"
+          test "$put_status" = 405
+          test "$raw_status" = 400
       - name: Install isolated browser
         shell: bash
         run: |
