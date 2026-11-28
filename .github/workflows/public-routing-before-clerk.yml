@@ -128,8 +128,19 @@ jobs:
           assert(Array.isArray(value.modules) && value.modules.length > 0);
           assert.deepEqual(Object.keys(value).sort(), ["modules", "publicState", "schemaVersion"]);
           NODE
-          test "$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$PUBLIC_PAGES_URL/api/public-modules")" = 405
-          test "$(curl -sS -o /dev/null -w '%{http_code}' "$PUBLIC_PAGES_URL/api/public-modules?inspection=raw")" = 400
+          put_status=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$PUBLIC_PAGES_URL/api/public-modules")
+          # A query-specific route can briefly return 404 during preview rollout.
+          # Retry only 404; persistent 404 and all other wrong statuses still fail.
+          for i in $(seq 1 10); do
+            raw_status=$(curl -sS -o /dev/null -w '%{http_code}' "$PUBLIC_PAGES_URL/api/public-modules?inspection=raw")
+            echo "Deploy-preview raw inspection attempt $i: HTTP $raw_status"
+            [[ "$raw_status" == 404 && "$i" -lt 10 ]] || break
+            sleep 3
+          done
+          echo "Deploy-preview public-modules PUT HTTP status: $put_status (expected 405)"
+          echo "Deploy-preview public-modules raw inspection HTTP status: $raw_status (expected 400)"
+          test "$put_status" = 405
+          test "$raw_status" = 400
       - name: Install isolated browser
         shell: bash
         run: |

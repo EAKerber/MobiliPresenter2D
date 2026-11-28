@@ -214,21 +214,18 @@ test('read-only output, comments, and identifiers do not become mutation signals
   assert.equal(workflow.classification, 'manual-or-event-driven');
 });
 
-test('negative HTTP probes remain distinct from conservatively flagged POST requests', () => {
+test('split HTTP probes remain conservatively flagged and preserve explicit status assertions', () => {
   const source = readFileSync(path.join(root, '.github/workflows/public-routing-before-clerk.yml'), 'utf8');
   const workflow = definition(source, '.github/workflows/public-routing-before-clerk.yml', 'blob-sha');
-  const probe = workflow.negativeHttpMethodProbes.find(({ method }) => method === 'PUT');
-  assert(probe, 'the inventory should retain the expected negative PUT probe');
-  assert.equal(probe.expectedStatus, 405);
-  assert.equal(probe.jobId, 'browser');
-  assert.equal(probe.jobIf, "github.event_name == 'pull_request' && github.event.pull_request.draft != true && github.base_ref == 'main'");
-  assert.equal(probe.step, 'Public projection and negative endpoint checks');
-  assert.match(probe.commandLine, /test .*curl.*-X PUT.*= 405/);
-  assert.match(workflow.commands.find(({ step }) => step === 'Public projection and negative endpoint checks').command,
-    /-X POST[^\n]*\/api\/access\/session/,
-    'the separate session status request uses POST for a read-only endpoint');
+  const command = workflow.commands.find(({ step }) => step === 'Public projection and negative endpoint checks').command;
+  assert.equal(workflow.negativeHttpMethodProbes.some(({ method }) => method === 'PUT'), false,
+    'the line-based inventory must not infer data flow between assignment and assertion');
+  assert.match(command, /put_status=\$\(curl[^\n]*-X PUT/);
+  assert.match(command, /test "\$put_status" = 405/);
+  assert.match(command, /test "\$raw_status" = 400/);
+  assert.match(command, /-X POST[^\n]*\/api\/access\/session/);
   assert.deepEqual(workflow.mutationSignals, ['write/deploy command in run step'],
-    'without proving endpoint semantics the inventory conservatively flags POST for manual review');
+    'unresolved HTTP method semantics are conservatively flagged for manual review');
 });
 
 
