@@ -2565,6 +2565,11 @@
           "source": "Product PRs #591, #593 and #594; deployed route and private menu checks",
           "sha": "c06e813c92d0003b6a4c178c4625116329930117",
           "detail": "Session-status routing was corrected in #593 after an anonymous production request returned 404; the exact preview and subsequent production readback returned 200 with authenticated:false. Private navigation and temporary logout retry were selectively integrated in #594 after all 12 applicable workflows passed on head a2bd38ca3409d18279655d2b590514f772b27a56 (one transient negative-route job passed on rerun). The exact preview displayed the anonymous menu. Local browser tests used synthetic HttpOnly cookies to verify that an upstream 503 retains the cookie and does not redirect, while a subsequent successful logout clears it. Netlify production deploy 6b0b3f1288f246e8cee97bea was ready at this main SHA. A real hosted temporary grant, revocation during storage failure and overall LOC-006 coverage remain unproven."
+        },
+        {
+          "source": "Product PR #596 exact-head checks and production deploy",
+          "sha": "3d65f63eeb581268a74fea362a5a3b2964053baf",
+          "detail": "Configurator mini-scene accessible names, status announcements and compact stage labels consume the existing shared catalog in main. The control group has group semantics; custom stages keep data-backed names. All 10 applicable workflows passed on exact head 9a1bd26c6e74478a50706bca5ed88e7c83c324e1; browser tests used a synthetic V5 fixture. Netlify production deploy 6b0b437adc79032346c057cd was ready at this main SHA. Authenticated hosted Configurator behavior was not verified. LOC-006 remains partial."
         }
       ],
       "nextAction": "Reconciliar os textos fixos remanescentes do Admin e do Configurador com seus consumidores e evidências atuais, mantendo dados comerciais como dados. Validar separadamente o ciclo hospedado de concessão temporária quando houver fixture adequada; LOC-006 continua parcial."
