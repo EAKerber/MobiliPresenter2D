@@ -25,6 +25,30 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assertConfiguratorResponse(stackedPage.url(), stackedResponse?.status());
   await requirePublishedV5(stackedPage, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
   await stackedPage.evaluate(() => Promise.all(Array.from(document.images, image => image.decode())));
+  const miniSceneCopy = await stackedPage.evaluate(() => window.CASA_UI_COPY.configurator.miniScene);
+  const miniSceneStatusCopy = miniSceneCopy.status;
+  const miniSceneLabels = await stackedPage.evaluate(() => ({
+    viewerLabel: document.getElementById("viewerCard").getAttribute("aria-label"),
+    controlsLabel: document.querySelector(".viewer-pip-controls").getAttribute("aria-label"),
+    controlsRole: document.querySelector(".viewer-pip-controls").getAttribute("role"),
+    pin: document.getElementById("mobileScenePin").getAttribute("aria-label"),
+    pinTitle: document.getElementById("mobileScenePin").title,
+    transparency: document.getElementById("mobileSceneTransparency").getAttribute("aria-label"),
+    transparencyTitle: document.getElementById("mobileSceneTransparency").title,
+    resize: document.getElementById("mobileSceneResize").getAttribute("aria-label"),
+    resizeTitle: document.getElementById("mobileSceneResize").title
+  }));
+  assert.deepEqual(miniSceneLabels, {
+    viewerLabel: miniSceneCopy.viewerLabel,
+    controlsLabel: miniSceneCopy.controlsLabel,
+    controlsRole: "group",
+    pin: miniSceneCopy.pin.release,
+    pinTitle: miniSceneCopy.pin.release,
+    transparency: miniSceneCopy.transparency,
+    transparencyTitle: miniSceneCopy.transparency,
+    resize: miniSceneCopy.resize.ariaLabel,
+    resizeTitle: miniSceneCopy.resize.title
+  }, "mini-scene accessible names and titles match the canonical catalog");
   assert.equal(await stackedPage.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getLayoutProfile()), "stacked",
     "1050px resolves through the canonical stacked profile");
   assert.equal(await stackedPage.evaluate(() => document.documentElement.dataset.layoutProfile), "stacked",
@@ -49,6 +73,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     document.body.classList.contains("is-mobile-scene-pinned")
     && document.activeElement?.id === "mobileScenePin"
   );
+  assert.equal(await stackedPage.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.launcherPinned,
+    "manual launcher announcement matches the catalog");
   assert.equal(await stackedPage.locator("#viewerCard").evaluate(element => getComputedStyle(element).position), "fixed",
     "stacked manual activation projects the existing viewer as fixed PiP");
   assert.equal(await stackedPage.locator("#mobileSceneTransparency").isVisible(), true,
@@ -70,6 +96,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     "stacked PiP opens above the persistent bottom dock");
   const stackedWidthBefore = (await stackedCard.boundingBox()).width;
   await stackedPage.locator("#mobileSceneResize").click();
+  assert.equal(await stackedPage.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.size.large,
+    "resize status matches the catalog");
   await stackedPage.waitForTimeout(50);
   const stackedAfterResize = await stackedCard.boundingBox();
   const stackedDockAfterResize = await stackedDock.boundingBox();
@@ -93,6 +121,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert(stackedAfterDrag.y + stackedAfterDrag.height <= stackedDockAfterDrag.y - 6,
     "stacked PiP downward drag is clamped above the persistent dock");
   await stackedPage.locator("#mobileSceneTransparency").click();
+  assert.equal(await stackedPage.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.transparencyEnabled,
+    "transparency status matches the catalog");
   assert.equal(await stackedPage.evaluate(() => document.body.classList.contains("is-mobile-scene-transparent")), true,
     "stacked PiP reuses the transparency state");
 
@@ -104,6 +134,12 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   await stackedPage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === null);
   await stackedPage.locator("#mobileScenePin").focus();
   await stackedPage.locator("#mobileScenePin").click();
+  assert.equal(await stackedPage.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.released,
+    "pin release status matches the catalog");
+  assert.equal(await stackedPage.locator("#mobileScenePin").getAttribute("aria-label"), miniSceneCopy.pin.pin,
+    "the unpinned action name matches the catalog");
+  assert.equal(await stackedPage.locator("#mobileScenePin").getAttribute("title"), miniSceneCopy.pin.pin,
+    "the unpinned title matches the catalog");
   await stackedPage.waitForFunction(() =>
     !document.body.classList.contains("is-mobile-scene-pinned")
     && !document.getElementById("mobileSceneRepin").hidden
@@ -171,6 +207,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     window.scrollTo(0, sentinel.getBoundingClientRect().top + window.scrollY + 180);
   });
   await page.waitForFunction(() => document.body.classList.contains("is-mobile-scene-pinned"));
+  assert.equal(await page.locator("#configurationAnnouncement").textContent(), miniSceneStatusCopy.available,
+    "automatic PiP availability status matches the catalog");
   const compactDockState = await page.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getBottomDock());
   assert.equal(compactDockState.enabled, true, "compact keeps the policy-owned bottom dock enabled");
   assert.deepEqual(compactDockState.slots, ["estimate", "primary-action"], "compact dock preserves policy slot order");
