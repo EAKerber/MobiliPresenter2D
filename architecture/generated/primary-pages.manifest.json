@@ -28,8 +28,8 @@
       "route": "/",
       "source": "architecture/pages/root.page.html",
       "output": "app/index.html",
-      "sourceGitBlobSha": "dc6bd25bd0b2093f3b4f0f886919b19f2a2c3cfb",
-      "outputGitBlobSha": "2f90176f1f8a76dc58d2ec51f2ce8cac331d7e3e",
+      "sourceGitBlobSha": "af990775788f8092db4a7350c20df3bfdbb2ad5b",
+      "outputGitBlobSha": "8b39fb8d5f3b9410f3a9aec8f4a3447efb513b24",
       "sourceMap": {
         "segments": [
           {
@@ -311,7 +311,7 @@
           {
             "output": {
               "start": 2563,
-              "end": 7845
+              "end": 7937
             },
             "transform": "copy",
             "origin": {
@@ -319,7 +319,7 @@
               "path": "architecture/pages/root.page.html",
               "range": {
                 "start": 1643,
-                "end": 6925
+                "end": 7017
               }
             }
           }
@@ -607,8 +607,8 @@
       "route": "/how-it-works/",
       "source": "architecture/pages/how-it-works.page.html",
       "output": "app/how-it-works/index.html",
-      "sourceGitBlobSha": "37fb5b7e61b1d4f0c3f2fdd5b0426feb1c4996e1",
-      "outputGitBlobSha": "b36b7ba0e6245f984b19bc411ce5710f3d3ad638",
+      "sourceGitBlobSha": "975c70d517ce422884e6539b04b7187e27f9e6bd",
+      "outputGitBlobSha": "974a10c27a1bec95fe64bf7eb3e76a2894fa672e",
       "sourceMap": {
         "segments": [
           {
@@ -890,7 +890,7 @@
           {
             "output": {
               "start": 2221,
-              "end": 32709
+              "end": 32793
             },
             "transform": "copy",
             "origin": {
@@ -898,7 +898,7 @@
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
                 "start": 1307,
-                "end": 31795
+                "end": 31879
               }
             }
           }
