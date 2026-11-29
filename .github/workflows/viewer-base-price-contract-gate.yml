@@ -22,6 +22,7 @@ on:
       - 'app/viewer/**'
       - 'netlify/functions/public-modules.mjs'
       - 'tests/viewer-base-price*'
+      - 'tests/public-module-projection.test.cjs'
       - 'tests/viewer-price-v5-save.test.cjs'
       - 'tests/ci/viewer-price-wire-contract.test.cjs'
       - 'tests/ci/viewer-base-price-trigger-contract.test.cjs'
@@ -51,6 +52,7 @@ on:
       - 'app/viewer/**'
       - 'netlify/functions/public-modules.mjs'
       - 'tests/viewer-base-price*'
+      - 'tests/public-module-projection.test.cjs'
       - 'tests/viewer-price-v5-save.test.cjs'
       - 'tests/ci/viewer-price-wire-contract.test.cjs'
       - 'tests/ci/viewer-base-price-trigger-contract.test.cjs'
@@ -71,6 +73,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+      - run: node --test tests/public-module-projection.test.cjs
       - run: node --test tests/viewer-base-price-publication.test.cjs tests/viewer-price-v5-save.test.cjs
       - run: node --test tests/ci/viewer-base-price-trigger-contract.test.cjs
       - run: node --test tests/ci/viewer-price-wire-contract.test.cjs
