@@ -108,9 +108,14 @@
           "source": "DS PR #147 current authority integration",
           "sha": "f5bf6d929aa925c6079da9210edf689053b5805d",
           "detail": "The Design System main integrates a durable current-authority pointer in HANDOVER_CURRENT and explicit historical scope in BRANCH_HYGIENE_OPERATIONS, preserving prior evidence. Product CURRENT_STATE should point to the same DS authority and integrated M2D Operations rather than copying transient branch counts."
+        },
+        {
+          "source": "Product PR #623 exact main integration and CURRENT_STATE readback",
+          "sha": "7ec632456abfb3f9fc799fdb9bfc43151eb19a6c",
+          "detail": "PR #623 changed only CURRENT_STATE.md: clarified that everything below Historical checkpoints is a dated archive, relabeled the October 22 architecture/DS and October 8 CP-PUBLIC resume pointers, and preserved their evidence while removing live imperative wording. Exact branch head 936b6a31892539b1ee7531b0241f20d79b59d478 was merged to main at 7ec632456abfb3f9fc799fdb9bfc43151eb19a6c; Netlify deploy preview 6b0c4be04448522ad26f0e9e was READY on the exact head. This closes the Product main entrypoint correction only."
         }
       ],
-      "nextAction": "Inspect remaining current-sounding pointers and use the live DS handover and Product register. Keep dated evidence historical; selectively reconcile the Product main entrypoint."
+      "nextAction": "Audit remaining current-sounding authority pointers in Product and Design System. Keep dated evidence historical and revise only pointers that materially misdirect continuation; verify the live Design System handover before concluding GIT-002."
     },
     {
       "order": 4,
@@ -538,9 +543,19 @@
           "source": "PR #618 exact prior candidate and ARC-13 inventory failure",
           "sha": "6995107bc066f1ca1d01a274cc96395c985a6f68",
           "detail": "The unchanged-runtime regression on head 4b1d7efd failed at run 46227593576/job 141236021703 as expected; the runtime correction candidate at 6995107 passed its Admin browser and other listed checks, but ARC-13 inventory failed at run 46227736565/job 141236465478 because admin.loadState.bootstrapFailures.network had no proven consumer sink. PR #622 fixes a separate TST-001 negative-HTTP classifier signal and does not resolve this provenance failure. After syncing with current development, rerun applicable gates on the exact new head before integration."
+        },
+        {
+          "source": "Product PR #618 exact-head gates and development integration readback",
+          "sha": "f797558783af3a379ba7deace30b27fd66617565",
+          "detail": "PR #618 corrected the dynamic last-global and last-local-module finish guards. Its exact head cbbc41685fa976cb325e97084b341866222bd65 passed 12 applicable workflows: #46279698896 build, #46279698908 assets, #46279698910 variants, #46279698929 ARC-13, #46279698935 Stone, #46279698946 access boundary, #46279698982 Summary/Pricing, #46279698987 Viewer price, #46279699030 impact plan, #46279699060 Admin hierarchy, #46279699094 CSS-00, and #46279700384 Mobile. Squash-integrated to development as f797558783af3a379ba7deace30b27fd66617565. Admin browser fixture uses stub Identity and memory endpoint; it does not prove hosted Identity/Blob."
+        },
+        {
+          "source": "Product PR #624 exact-head Buyer browser and impact inventory",
+          "sha": "f839c75a996bfb994c0c6e1ef74d3c58c2415e91",
+          "detail": "On the exact PR head, Flow browser run #46282355080 passed the hierarchy-driven Buyer layout, V3/V5 publication behavior including the new finish-availability case, and responsive navigation steps. Impact-plan/inventory run #46282355081 passed both jobs. The local V5 fixture proves a disabled global finish is absent, a valid authored global default remains selected, and a local finish is absent after an association is removed but remains selectable for the retained module. Path: V5 -> allowlisted Buyer DTO -> actual Buyer DOM. The failed earlier candidate established that V5 rejects a disabled initial finish before Buyer delivery; no invalid published default is claimed. No hosted Identity/Blob proof."
         }
       ],
-      "nextAction": "Rerun #618 applicable gates on the current-development candidate; resolve the ARC-13 Admin error-source sink failure if it persists. Keep remaining form/consumer and hosted-provider validation separate."
+      "nextAction": "Expand the assertion-to-contract-to-risk matrix across remaining Buyer/Admin families. Keep hosted Identity/Blob, broader defaults and compatibility coverage separate; do not close TST-002 from these bounded slices."
     },
     {
       "order": 21,
@@ -1085,9 +1100,19 @@
           "source": "PR #618 exact prior candidate and ARC-13 inventory failure",
           "sha": "6995107bc066f1ca1d01a274cc96395c985a6f68",
           "detail": "The unchanged-runtime regression on head 4b1d7efd failed at run 46227593576/job 141236021703 as expected; the runtime correction candidate at 6995107 passed its Admin browser and other listed checks, but ARC-13 inventory failed at run 46227736565/job 141236465478 because admin.loadState.bootstrapFailures.network had no proven consumer sink. PR #622 fixes a separate TST-001 negative-HTTP classifier signal and does not resolve this provenance failure. After syncing with current development, rerun applicable gates on the exact new head before integration."
+        },
+        {
+          "source": "Product PR #618 exact-head gates and development integration readback",
+          "sha": "f797558783af3a379ba7deace30b27fd66617565",
+          "detail": "PR #618 corrected the dynamic last-global and last-local-module finish guards. Its exact head cbbc41685fa976cb325e97084b341866222bd65 passed 12 applicable workflows: #46279698896 build, #46279698908 assets, #46279698910 variants, #46279698929 ARC-13, #46279698935 Stone, #46279698946 access boundary, #46279698982 Summary/Pricing, #46279698987 Viewer price, #46279699030 impact plan, #46279699060 Admin hierarchy, #46279699094 CSS-00, and #46279700384 Mobile. Squash-integrated to development as f797558783af3a379ba7deace30b27fd66617565. Admin browser fixture uses stub Identity and memory endpoint; it does not prove hosted Identity/Blob."
+        },
+        {
+          "source": "Product PR #624 exact-head Buyer browser and impact inventory",
+          "sha": "f839c75a996bfb994c0c6e1ef74d3c58c2415e91",
+          "detail": "On the exact PR head, Flow browser run #46282355080 passed the hierarchy-driven Buyer layout, V3/V5 publication behavior including the new finish-availability case, and responsive navigation steps. Impact-plan/inventory run #46282355081 passed both jobs. The local V5 fixture proves a disabled global finish is absent, a valid authored global default remains selected, and a local finish is absent after an association is removed but remains selectable for the retained module. Path: V5 -> allowlisted Buyer DTO -> actual Buyer DOM. The failed earlier candidate established that V5 rejects a disabled initial finish before Buyer delivery; no invalid published default is claimed. No hosted Identity/Blob proof."
         }
       ],
-      "nextAction": "Rerun #618 applicable gates on the current-development candidate; resolve the ARC-13 Admin error-source sink failure if it persists. Keep remaining form/consumer and hosted-provider validation separate."
+      "nextAction": "Complete the remaining V5 schema, DTO, price, defaults and compatibility slices with consumer-level assertions. Keep hosted Identity/Blob save/readback and full route closure as explicit unknowns; this finish slice does not close DOM-001."
     },
     {
       "order": 36,
