@@ -679,7 +679,7 @@
           "detail": "PR #630 promotes only Viewer price-gate parity: tests/public-module-projection.test.cjs is watched by both main-only pull_request and push filters and run as a separate command, preserving the existing command contract. Exact PR head 4fc13fd3cc2db61e70f8131bb858c9738837acca passed Actions run #46289644641; the post-squash main run #46289877590 also passed on 3f5bd64b4da46b3100988986700bd0da8551a3a0. This closes one main coverage slice; TST-004 remains partial pending the full critical-contract, workflow-condition, assertion and cost crosswalk."
         },
         {
-          "source": "Exact main/development navigation source and trigger audit; crosswalk candidate blob 4be3a0db4e5da74148f43e6c0f3decafb5f5fd95",
+          "source": "Exact main/development navigation source and trigger audit; crosswalk candidate blob 1eaf8d2d63a506cc25fbb509e4f3d980fc20c44a",
           "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
           "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial."
         }
