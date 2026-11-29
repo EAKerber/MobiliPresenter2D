@@ -508,9 +508,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "PR #611 exact-head browser 46223308188 passed and integrated into development. DOM-001 field map now includes OBJ-DRAFT/OBJ-SAVE/OBJ-RELOAD/OBJ-NONSCENE assertion groups; no live provider proof."
+        },
+        {
+          "source": "Exact development source audit and candidate assertion map, with previously verified CI",
+          "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
+          "detail": "Added INIT-INDEPENDENT / DIM-GUARD / INIT-DRAFT / INIT-SAVE / INIT-RELOAD risk-to-assertion groups in existing field map and native V5 browser suite. Existing conflict and readback mismatch assertions retained. Candidate test results pending."
         }
       ],
-      "nextAction": "Extend other independent assertion-to-risk slices; no need to block on hosted Identity."
+      "nextAction": "Record exact candidate run and retain evidence distinction; continue uncovered form contracts."
     },
     {
       "order": 21,
@@ -829,9 +834,14 @@
           "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
           "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
           "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. #612 cleanup run 46224966250 receipt artifact 15295353158 PASS DELETED SQUASH_TREE_IDENTICAL, exact same tree; #613 cleanup success and branch absent at current readback. Both main refs unchanged."
+        },
+        {
+          "source": "Exact development source audit and candidate assertion map, with previously verified CI",
+          "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
+          "detail": "PR #614 and #615 integrated only to development, their exact-tree cleanup runs 46226417242 and 46226665432 succeeded; both head refs absent on fresh readback. Main and DS unchanged."
         }
       ],
-      "nextAction": "Continue selective development integration. No main promotion."
+      "nextAction": "Continue selective development integration; retain environment and applicable gate disclosures in PRs."
     },
     {
       "order": 27,
@@ -1015,9 +1025,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "PR #611 head 678dc485e2875f8bab5badbc31a45fbf87054150 passed Admin hierarchy browser 46223308188 and development impact 46223308403; integrated at 98e782858da04ede0ef5bcb094d6fb0ee1e03df8. Five object copy fields, selected detail image, explicit save, full persisted document equality, fresh reload and disabled non-scene controls tested with mock Identity/storage."
+        },
+        {
+          "source": "Exact development source audit and candidate assertion map, with previously verified CI",
+          "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
+          "detail": "Existing native V5 fixture includes #611 object round-trip verified by run 46223308188. Initial state and dimensions were uncovered beyond source mapping; candidate adds independent Configurator/Viewer/service state, three dimension rejection cases, draft-only guard, full normalized native V5 comparison, exact fresh reload. No hosted provider claim."
         }
       ],
-      "nextAction": "Continue material/initial-state/availability guard cases independently; live Identity/Blob proof remains separate."
+      "nextAction": "Confirm exact candidate browser run; continue material lifecycle, finish availability guards, dependency/event authoring, and separate Buyer/Viewer consumers. Hosted Identity/Blob remains blocked."
     },
     {
       "order": 36,
@@ -2857,9 +2872,14 @@
           "source": "Product PR #614 exact-head CI and merged-tree readback",
           "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
           "detail": "Prior #613 canonical catalog shape test passed. New candidate analyzes actual argument objects and explicit replace expressions for all parameterized catalog leaves using the existing pinned Acorn parser; unknown/nonparameterized keys, missing/extra/duplicate signatures and unverified parameterized leaves fail closed. This is not comprehensive classification of every nonparameterized/dynamic lookup."
+        },
+        {
+          "source": "Exact development source audit and candidate assertion map, with previously verified CI",
+          "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
+          "detail": "PR #615 exact head 63ff73e76ae851b1b802c83e3968dca2aa1ebab0 passed ARC13 46226618302 (job 141233009189) and impact 46226618222. 34/34 parameterized leaves match actual consumer signatures across five JS sources; negative missing/extra/duplicate signatures pass. Integrated development 6790034021cdbae31dece3a7d436e9a8b1f35c12, identical tree 080e6834796aa4994b4e434f7be796bec4ea682d. No catalog content changed."
         }
       ],
-      "nextAction": "Validate candidate exact ARC-13 gate; continue broader dynamic/unused key and semantic classification coverage."
+      "nextAction": "Review dynamic/non-parameterized consumers, unused keys and semantic classification separately."
     },
     {
       "order": 109,

@@ -373,12 +373,109 @@ async function main() {
     }
     assert.equal(putCount, 7);
 
+    // DOM-001 / TST-002: independently authored initial state and nominal
+    // dimensions in the native V5 stage editor. No published data is touched.
+    const beforeInitialEdit = structuredClone(current);
+    const moduleId = catalog.modules[0].entityId;
+    const viewerModuleId = catalog.modules[1].entityId;
+    const serviceId = catalog.services.find((item) =>
+      beforeInitialEdit.stages.some((stage) => stage.groups.some((group) =>
+        group.sections.some((section) => section.itemIds.includes(item.id)))))?.id;
+    assert.ok(serviceId, "fixture contains a placed catalog service");
+    await page.locator('[data-admin-tab="stages"]').click();
+    const configControl = (id) => page.locator(`[data-initial-configurator-entity="${id}"]`);
+    const viewerControl = (id) => page.locator(`[data-initial-viewer-entity="${id}"]`);
+    const serviceControl = page.locator(`[data-initial-service="${serviceId}"]`);
+    const axisControl = (axis) => page.locator(`[data-module-dimension="${moduleId}"][data-dimension-axis="${axis}"]`);
+    const initialCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
+    const nextConfig = !beforeInitialEdit.initialState.entities[moduleId];
+    const nextViewer = !beforeInitialEdit.initialState.viewerEntities[viewerModuleId];
+    const nextService = !beforeInitialEdit.initialState.services.includes(serviceId);
+    assert.equal(await configControl(moduleId).isChecked(), beforeInitialEdit.initialState.entities[moduleId]);
+    assert.equal(await viewerControl(viewerModuleId).isChecked(), beforeInitialEdit.initialState.viewerEntities[viewerModuleId]);
+    assert.equal(await serviceControl.isChecked(), !nextService);
+    await configControl(moduleId).setChecked(nextConfig);
+    assert.equal(await viewerControl(moduleId).isChecked(), beforeInitialEdit.initialState.viewerEntities[moduleId],
+      "Configurator visibility cannot overwrite the independent Viewer control");
+    await viewerControl(viewerModuleId).setChecked(nextViewer);
+    assert.equal(await configControl(viewerModuleId).isChecked(), beforeInitialEdit.initialState.entities[viewerModuleId],
+      "Viewer visibility cannot overwrite the independent Configurator control");
+    await serviceControl.setChecked(nextService);
+    assert.equal(await configControl(serviceId).count(), 0, "a service is not an entity visibility control");
+    assert.equal(await viewerControl(serviceId).count(), 0, "a service is not a Viewer module");
+    assert.equal(await page.locator(`[data-module-dimension="${serviceId}"]`).count(), 0,
+      "a service has no nominal module dimension fields");
+    const originalDimensions = beforeInitialEdit.moduleDimensions[moduleId];
+    const expectedDimensions = {};
+    for (const axis of ["width", "height", "depth"]) {
+      const input = axisControl(axis);
+      assert.equal(Number(await input.inputValue()), originalDimensions[axis]);
+      assert.equal(await input.getAttribute("min"), "1");
+      assert.equal(await input.getAttribute("max"), "5000");
+      assert.equal(await input.getAttribute("step"), "0.1");
+      // Exercise all three distinct guards on a representative axis each.
+      const invalid = { width: "0", height: "5001", depth: "12.34" }[axis];
+      await input.fill(invalid);
+      await input.press("Tab");
+      assert.equal(Number(await input.inputValue()), originalDimensions[axis], axis + " invalid edit restores the last valid value");
+      assert.equal(await page.locator("#saveMessage").textContent(), initialCopy.invalidValueMessage);
+      assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error");
+      const valid = originalDimensions[axis] <= 4999.9
+        ? Math.round((originalDimensions[axis] + 0.1) * 10) / 10
+        : Math.round((originalDimensions[axis] - 0.1) * 10) / 10;
+      await input.fill(String(valid));
+      await input.press("Tab");
+      expectedDimensions[axis] = valid;
+    }
+    const expectedInitialState = {
+      ...beforeInitialEdit.initialState,
+      entities: { ...beforeInitialEdit.initialState.entities, [moduleId]: nextConfig },
+      viewerEntities: { ...beforeInitialEdit.initialState.viewerEntities, [viewerModuleId]: nextViewer },
+      services: nextService ? [...beforeInitialEdit.initialState.services, serviceId]
+        : beforeInitialEdit.initialState.services.filter((id) => id !== serviceId)
+    };
+    assert.equal(putCount, 7, "initial state and dimension edits are draft-only");
+    assert.deepEqual(current, beforeInitialEdit, "draft and rejected input cannot mutate stored V5");
+    const expectedInitialSave = administrationV5.normalize({
+      ...beforeInitialEdit,
+      revision: beforeInitialEdit.revision + 1,
+      initialState: expectedInitialState,
+      moduleDimensions: { ...beforeInitialEdit.moduleDimensions, [moduleId]: expectedDimensions }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, 8);
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
+    assert.equal(lastPut.revision, beforeInitialEdit.revision);
+    assert.deepEqual(lastPut.initialState, expectedInitialState, "native V5 PUT preserves independent initial state");
+    assert.deepEqual(lastPut.moduleDimensions[moduleId], expectedDimensions, "native V5 PUT carries all three valid axes");
+    assert.deepEqual(current, expectedInitialSave,
+      "normalized save changes only selected initial state, nominal dimensions and revision");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="stages"]').click();
+    assert.equal(await configControl(moduleId).isChecked(), nextConfig);
+    assert.equal(await viewerControl(moduleId).isChecked(), beforeInitialEdit.initialState.viewerEntities[moduleId]);
+    assert.equal(await viewerControl(viewerModuleId).isChecked(), nextViewer);
+    assert.equal(await configControl(viewerModuleId).isChecked(), beforeInitialEdit.initialState.entities[viewerModuleId]);
+    assert.equal(await serviceControl.isChecked(), nextService);
+    for (const axis of ["width", "height", "depth"]) {
+      assert.equal(Number(await axisControl(axis).inputValue()), expectedDimensions[axis], axis + " survives fresh readback");
+    }
+    assert.equal(putCount, 8, "initial-state reload never writes");
+    assert.deepEqual(current, expectedInitialSave);
+    console.log("M2D_ADMIN_INITIAL_STATE_ROUNDTRIP " + JSON.stringify({
+      moduleId, viewerModuleId, serviceId, axes: Object.keys(expectedDimensions),
+      rejected: ["below-min", "above-max", "fractional-step"],
+      draftOnly: true, nativeV5: true, fullDocumentEqual: true, reload: true
+    }));
+
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos rejeitados");
     forceConflict = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
-    assert.equal(putCount, 8);
+    assert.equal(putCount, 9);
     assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
     forceConflict = false;
 
@@ -388,7 +485,7 @@ async function main() {
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("releitura v5 não corresponde"));
-    assert.equal(putCount, 9);
+    assert.equal(putCount, 10);
     assert.notEqual((await page.locator("#saveMessage").getAttribute("data-kind")), "success",
       "readback mismatch may not be reported as success");
 
