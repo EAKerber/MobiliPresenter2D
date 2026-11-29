@@ -33,7 +33,7 @@
   status = 200
   force = true
 
-# CP-PUBLIC-04a: public schema-driven read projection; no preview seeds.
+# CP-PUBLIC-04a: public schema-driven read projection; prices stay off in preview fixtures.
 [[redirects]]
   from = "/api/public-modules"
   to = "/.netlify/functions/public-modules"
@@ -78,3 +78,8 @@
   from = "/landing/quem-somos/"
   to = "/about/"
   status = 301
+
+
+# A guarded, single-PR V5 fixture for DOM-010 persistence validation.
+[[context.deploy-preview.plugins]]
+  package = "./netlify/plugins/dom010-preview-v5-fixture"
