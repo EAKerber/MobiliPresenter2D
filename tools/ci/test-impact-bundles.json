@@ -375,7 +375,12 @@
         "tests/access-session-browser.cjs",
         "tests/private-menu-logout-browser.cjs",
         "tests/ci/access-surface-boundaries.test.mjs",
-        "tests/auth-first-login-recovery.test.mjs"
+        "tests/auth-first-login-recovery.test.mjs",
+        "app/config/index.html",
+        "app/admin.html",
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/ui-theme.css"
       ],
       "execution": [
         {
@@ -398,7 +403,7 @@
             "node tests/access-session-browser.cjs",
             "node tests/private-menu-logout-browser.cjs"
           ],
-          "assertion": "Browser-level token-free invitation state and same-origin redemption; temporary logout retains a synthetic cookie after a gateway error and clears it on successful retry."
+          "assertion": "Browser-level token-free invitation state and same-origin redemption; temporary logout retains a synthetic cookie after a gateway error and clears it on successful retry. Three authored header subtrees verify exact role allowlists, stale privileged Identity and temporary HTTP results, fail-closed retry, theme independence, Escape focus and outside dismissal."
         }
       ]
     },

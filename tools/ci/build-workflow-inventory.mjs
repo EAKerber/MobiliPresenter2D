@@ -195,20 +195,33 @@ function stripShellComment(line) {
   return line;
 }
 
-function expectedNegativeHttpMethodProbe(line) {
-  const clean = stripShellComment(line);
-  const method = clean.match(/\bcurl\b[^;\n]*?(?:-X\s*|--request\s+)(POST|PUT|PATCH|DELETE)\b/i)?.[1]?.toUpperCase() ?? null;
-  const asserted = /(?:^|\s)test\s+["']?\$\(/i.test(clean)
-    && /(?:=|==)\s*["']?405["']?\s*$/.test(clean);
-  return method && asserted ? { method, expectedStatus: 405, commandLine: clean.trim() } : null;
+function expectedNegativeHttpMethodProbes(command) {
+  const lines = command.split(/\r?\n/).map(stripShellComment);
+  const probes = [];
+  for (const line of lines) {
+    const assignment = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)=\$\(\s*curl\b(.*)\)\s*$/i);
+    if (!assignment) continue;
+    const method = assignment[2].match(/(?:^|\s)(?:-X\s*|--request\s+)(POST|PUT|PATCH|DELETE)\b/i)?.[1]?.toUpperCase() ?? null;
+    if (!method) continue;
+    const variable = assignment[1];
+    const assertion = new RegExp(`(?:^|\\s)test\\s+[\\"']?\\$${variable}[\\"']?\\s+(?:=|==)\\s*[\\"']?405[\\"']?\\s*$`, 'i');
+    if (!lines.some((candidate) => assertion.test(candidate))) continue;
+    probes.push({ method, expectedStatus: 405, variable, commandLine: line.trim() });
+  }
+  return probes;
 }
 
 function operationalCommandLines(commands) {
-  return commands.flatMap(({ command }) => command.split(/\r?\n/))
-    .map(stripShellComment)
+  return commands.flatMap(({ command }) => {
+    const negativeVariables = new Set(expectedNegativeHttpMethodProbes(command).map(({ variable }) => variable));
+    return command.split(/\r?\n/).map(stripShellComment)
+      .filter((line) => {
+        const assignment = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)=\$\(\s*curl\b/i);
+        return !assignment || !negativeVariables.has(assignment[1]);
+      });
+  })
     .filter((line) => line.trim())
-    .filter((line) => !/^\s*(?:echo|printf)\b/i.test(line) || /(?:&&|\|\||;|\|)/.test(line))
-    .filter((line) => !expectedNegativeHttpMethodProbe(line));
+    .filter((line) => !/^\s*(?:echo|printf)\b/i.test(line) || /(?:&&|\|\||;|\|)/.test(line));
 }
 
 export function definition(source, file, blobSha) {
@@ -225,10 +238,8 @@ export function definition(source, file, blobSha) {
     command: step.run,
     if: step.if
   })));
-  const negativeHttpMethodProbes = commands.flatMap((command) => command.command.split(/\r?\n/)
-    .map(expectedNegativeHttpMethodProbe)
-    .filter(Boolean)
-    .map((probe) => ({
+  const negativeHttpMethodProbes = commands.flatMap((command) =>
+    expectedNegativeHttpMethodProbes(command.command).map((probe) => ({
       job: command.job,
       jobId: command.jobId,
       jobIf: command.jobIf,

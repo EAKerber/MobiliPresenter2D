@@ -114,11 +114,22 @@ Candidate assertions only until exact-head CI. Environment: GitHub connector aut
 
 ### Exact-head readback for material lifecycle
 
-PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702; M2D_ADMIN_MATERIAL_LIFECYCLE reports create/draft/fullDocumentEqual/remove/referencesCleaned/reload true, integrated development 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4. Exact head cleanup 46227397889 success, head absent.
+PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702, with M2D_ADMIN_MATERIAL_LIFECYCLE create/draft/fullDocumentEqual/remove/referencesCleaned/reload true; integrated at 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4; cleanup 46227397889 succeeded and head absent.
 
+## Dependency and event rule authoring — DOM-001 / TST-002
+
+| Assertion group | Contract / risk |
+|---|---|
+| RULE-DEPENDENCY | Add a dependency with two required entities, reject self-dependency and reverse-edge cycle before PUT. |
+| RULE-EVENT | Create set-dimension and set-enabled events, edit the existing legacy set-depth value; verify action-specific fields, condition, entity/service triggers. |
+| RULE-REJECT | Reject conflicting dimension target, out-of-range integer and self-target state event before PUT; persisted V5 remains unchanged. |
+| RULE-DRAFT / SAVE | No draft PUT; explicit native V5 save compares exact rule fields and entire normalized document. |
+| RULE-RELOAD / REMOVE | Fresh readback restores all selected controls; remove synthetic rules and restore legacy value, exact baseline except revision, read-only reload. |
+
+Candidate test assertions, not assumed results. The test exercises actual Admin editing and native V5 validation/normalization in the existing CI Chromium loopback fixture, with stubbed Identity and in-memory configuration endpoint. It does not prove runtime application of the rules by Buyer/Configurator/Viewer or all combinations of graph/event policy. Direct Git/local checkout unavailable; no local M2D Operations, hosted Identity/Blob, deploy, physical-device or visual homologation. No product runtime, workflow or ARC-13 inventory changes. #618 remains separate, blocked at ARC-13 provenance. All previous checks retained.
 ## Dynamic finish availability and initial default — DOM-001 / TST-002
 
-Initial reproduction PR #618 head `4b1d7efd483e9f09e5c4073130e57169e9d8d9be` used unchanged runtime. Admin browser `46227593576` job `141236021703` failed at the new assertion “adding a second module immediately unlocks the formerly last association” (actual disabled=true, expected=false). This is a demonstrated stale DOM guard, not an environment failure. The same event handler also failed to refresh the eligible initial-finish options when the chosen default did not change. Do not merge the red head.
+Initial reproduction PR #618 head `4b1d7efd483e9f09e5c4073130e57169e9d8d9be` used unchanged runtime. Admin browser `46227593576` job `141236021703` failed at the new assertion that adding a second module immediately unlocks the formerly last association. The correction reuses the existing finish policy renderer after edits, refreshes eligible initial-finish choices even when the selected default is unchanged, and restores keyboard focus after controls are replaced. No schema or policy change.
 
 | Assertion group | Contract / risk |
 |---|---|
@@ -127,4 +138,4 @@ Initial reproduction PR #618 head `4b1d7efd483e9f09e5c4073130e57169e9d8d9be` use
 | FIN-DEFAULT-LIVE | Eligible initial-finish options always reflect current global availability; an invalidated default reconciles to the remaining valid option. |
 | FIN-DRAFT / SAVE / RELOAD | No draft PUT; native V5 full-document equality after disabling initial finish and reconciling its default; fresh readback does not write. |
 
-Correction uses the existing policy renderer after all finish edits, restores focus when the replacement is enabled, refreshes the initial-finish options for scope/availability edits even if the selected default is unchanged. No schema/policy/visual changes; exact candidate CI pending. Developed via GitHub connector; local Git network/checkout and local browser unavailable, actual Actions Chromium loopback with stubbed Identity and memory store. No hosted Identity/Blob, real public projection, physical-device or visual homologation. Preserve every existing applicable gate.
+The previous candidate head `6995107bc066f1ca1d01a274cc96395c985a6f68` had a separate ARC-13 inventory failure: `admin.loadState.bootstrapFailures.network` lacked a proven consumer sink (run `46227736565`, job `141236465478`). The #622 classifier change does not establish this sink. This candidate has since been combined with current development; exact-head gates must be rerun, and the ARC-13 failure must be resolved or shown stale before merging #618.

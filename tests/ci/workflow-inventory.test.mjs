@@ -214,18 +214,30 @@ test('read-only output, comments, and identifiers do not become mutation signals
   assert.equal(workflow.classification, 'manual-or-event-driven');
 });
 
-test('split HTTP probes remain conservatively flagged and preserve explicit status assertions', () => {
+test('split expected-negative HTTP probes preserve status flow without hiding other writes', () => {
   const source = readFileSync(path.join(root, '.github/workflows/public-routing-before-clerk.yml'), 'utf8');
   const workflow = definition(source, '.github/workflows/public-routing-before-clerk.yml', 'blob-sha');
   const command = workflow.commands.find(({ step }) => step === 'Public projection and negative endpoint checks').command;
-  assert.equal(workflow.negativeHttpMethodProbes.some(({ method }) => method === 'PUT'), false,
-    'the line-based inventory must not infer data flow between assignment and assertion');
+  const probe = workflow.negativeHttpMethodProbes.find(({ method }) => method === 'PUT');
+  assert(probe, 'the expected 405 assertion must be linked to the PUT status variable');
+  assert.equal(probe.variable, 'put_status');
+  assert.equal(probe.expectedStatus, 405);
   assert.match(command, /put_status=\$\(curl[^\n]*-X PUT/);
   assert.match(command, /test "\$put_status" = 405/);
   assert.match(command, /test "\$raw_status" = 400/);
   assert.match(command, /-X POST[^\n]*\/api\/access\/session/);
   assert.deepEqual(workflow.mutationSignals, ['write/deploy command in run step'],
-    'unresolved HTTP method semantics are conservatively flagged for manual review');
+    'the unrelated POST request remains conservatively flagged');
+
+  const realWrite = definition([
+    'name: Write endpoint', 'on:', '  workflow_dispatch:', 'jobs:', '  apply:',
+    '    runs-on: ubuntu-latest', '    steps:', '      - name: Send update',
+    '        run: |', '          result=$(curl -sS -o /dev/null -w \'%{http_code}\' -X PUT https://example.invalid/state)',
+    '          test "$result" = 200',
+  ].join('\n'), '.github/workflows/write.yml', 'write-blob');
+  assert.deepEqual(realWrite.negativeHttpMethodProbes, []);
+  assert.deepEqual(realWrite.mutationSignals, ['write/deploy command in run step'],
+    'a successful PUT remains classified as a write signal');
 });
 
 
