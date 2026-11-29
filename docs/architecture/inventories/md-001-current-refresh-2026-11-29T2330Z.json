@@ -1,0 +1,232 @@
+{
+  "schema": "PlanV09MD001LiveRefresh/1",
+  "capturedAt": "2026-11-29T23:30:43Z",
+  "method": "Read-only GitHub REST refs, PR/issue records, recursive tree blobs, Netlify deployment, and workflow readbacks. No product code/tests were changed or run.",
+  "purpose": "Current MD-001 readback after Product PR #649 and before this documentation-only refresh. Supersedes prior current-state claims while preserving historical snapshots.",
+  "repositories": {
+    "product": {
+      "url": "https://github.com/EAKerber/MobiliPresenter2D",
+      "main": {
+        "sha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+        "tree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
+        "role": "stable_production"
+      },
+      "development": {
+        "sha": "6c35839c46eb76c9436844284137cffae502cae0",
+        "tree": "c5d5ae5e731c65256b9dc6691e6a591354c5e4ff",
+        "role": "integration"
+      },
+      "branches": [
+        {
+          "name": "main",
+          "sha": "19f6e2f6a257767af4833988950d3b04b8542f6a"
+        },
+        {
+          "name": "development",
+          "sha": "6c35839c46eb76c9436844284137cffae502cae0"
+        },
+        {
+          "name": "codex/dom001-admin-form-map-index-20261126",
+          "sha": "f75affc29e8c035c5aacedb729ecf89e43dd0c6f",
+          "lineage": "PR #509 merged; exact source ref retained and diverged from squash. Current compare to development: 2 ahead/113 behind from merge base ab518623; only the Admin field map and execution register differ. Preserve."
+        },
+        {
+          "name": "codex/dom010-preview-v5-fixture-20261129",
+          "sha": "41439ab5c1da1777b14e64dfb0beda763cf0d6cb",
+          "lineage": "Open PR #634 targeting current main; exact head and base verified. Current compare to development is 84 ahead/748 behind from merge base 221b54b2; do not transplant wholesale. Preserve."
+        },
+        {
+          "name": "codex/tst001-exact-ref-inventory-20261126",
+          "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+          "lineage": "Closed unmerged PR #521; current compare to development is 9 ahead/107 behind from merge base 73a3d7f1, changing five paths with historical evidence pinned to older refs. Preserve pending disposition."
+        },
+        {
+          "name": "codex/md001-live-reconcile-20261129",
+          "sha": "6c35839c46eb76c9436844284137cffae502cae0",
+          "lineage": "Temporary documentation-only authoring branch created from exact development for this refresh; this capture predates its document commits. Remove after the PR is merged."
+        }
+      ],
+      "branchCount": 6,
+      "branchProtection": "Not evaluated in this capture; do not infer protection or required checks from the branches listing.",
+      "openPullRequests": [
+        {
+          "number": 634,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/634",
+          "state": "open",
+          "headSha": "41439ab5c1da1777b14e64dfb0beda763cf0d6cb",
+          "headBranch": "codex/dom010-preview-v5-fixture-20261129",
+          "baseRef": "main",
+          "baseSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+          "deploy": {
+            "status": "ready",
+            "context": "netlify/mobilipresenter2d/deploy-preview",
+            "url": "https://deploy-preview-634--mobilipresenter2d.netlify.app"
+          },
+          "checks": {
+            "exactHead": "41439ab5c1da1777b14e64dfb0beda763cf0d6cb",
+            "prWorkflows": "4 passed",
+            "otherChecks": "7 success, 2 neutral, 1 skipped across 10 check runs; Netlify preview status success"
+          },
+          "evidence": "Exact-head fixture attestation and local Admin ON/OFF persistence checks are present. Hosted authenticated Admin save/reload and public Viewer projection ON/OFF were not verified; user reports TinyFish has no credits. Keep this external runtime evidence unknown."
+        }
+      ],
+      "openIssueCount": 16,
+      "issueEndpointRecords": 17,
+      "treeDelta": {
+        "mainEntries": 833,
+        "developmentEntries": 1266,
+        "mainOnly": 6,
+        "developmentOnly": 439,
+        "samePathDifferentBlob": 83
+      },
+      "commitCompare": {
+        "status": "diverged",
+        "developmentAhead": 748,
+        "mainAhead": 66,
+        "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "interpretation": "Do not merge the whole tree; review discrete obligations only."
+      },
+      "documentationIntegrations": [
+        {
+          "pr": 635,
+          "merge": "d29b2072af10c7680e535ba24eb2c6b1d6977505",
+          "cleanupRun": 46303028956,
+          "cleanup": "historical success; temporary branch readback 404"
+        },
+        {
+          "pr": 636,
+          "merge": "0c9ca73882363f9fdccba95d1a3ab1c315e9f1b2",
+          "cleanupRun": 46304527035,
+          "cleanup": "historical success; temporary branch readback 404"
+        }
+      ]
+    },
+    "designSystem": {
+      "url": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem",
+      "main": {
+        "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+        "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+      },
+      "branches": [
+        {
+          "name": "main",
+          "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+        },
+        {
+          "name": "proposal/ds-hygiene-vnext-batch-20261128",
+          "sha": "d4a2b205d00bb850da55c1369f3e1092c8d4a8a8",
+          "lineage": "Merged PR #146 buffer; current compare is 0 ahead/5 behind, with no file delta. Preserve as a separate operational buffer."
+        }
+      ],
+      "branchCount": 2,
+      "openPullRequests": 0,
+      "openIssues": 0
+    }
+  },
+  "issueMapCorrections": [
+    {
+      "issue": 232,
+      "classification": "CI baseline / authenticated browser gate",
+      "status": "partial/actionable",
+      "target": "main for the legacy main-gate repair; no current implementation PR",
+      "arc": [
+        "CI-BASELINE-01",
+        "ARC-03C"
+      ],
+      "correction": "Issue body confirms anonymous /config/ redirects to /access/ and is protected; OIDC runs #40039686284 and #40039882104 each reported Mobile/PiP, Keyboard, Flow, Summary/Pricing and Stone 5/5 on the isolated test preview. Those runs do not prove current-head integration. Later PR #238 is closed, unmerged, and draft; its latest documented run #40257905366 stopped in preflight because Deploy Preview commit did not match expected source SHA, before connecting to DB. Current gap is exact-head/integration reconciliation and preserving the anonymous redirect plus prior authenticated evidence.",
+      "relatedTests": [
+        "mobile/PiP",
+        "keyboard",
+        "flow layout",
+        "summary/pricing",
+        "stone"
+      ],
+      "crossGateOnly": [
+        "tests/access-session-browser.cjs (belongs primarily to #222/#192, not one of the five Configurator functional suites)"
+      ]
+    },
+    {
+      "issue": 228,
+      "correction": "No direct issue-level NAV-005 allocation. Admin V5 viewerPricePublication and public allowlisted projection are the current contracts; do not inherit NAV-005 from historical #230/#225 narrative.",
+      "target": "main for current public implementation/acceptance; any net-new code should be staged and gated before stable-main integration."
+    },
+    {
+      "issue": 192,
+      "classification": "cross-cutting CP-PUBLIC architecture umbrella",
+      "target": "not_applicable at issue level",
+      "targetJustification": "No single PR/branch can satisfy this umbrella. Assign each split obligation its own target; keep implementation in development by default and use main only for separately justified production fixes.",
+      "status": "partial"
+    },
+    {
+      "issue": 208,
+      "classification": "DS-04 audit and reclassification",
+      "target": "not_applicable for implementation",
+      "targetJustification": "This issue is an audit register, not authorization to implement every historical finding. Pin the baseline to current main and create scoped child work before runtime changes.",
+      "status": "partial/unknown"
+    },
+    {
+      "issue": 205,
+      "correction": "Generic theme browser/contract coverage is related shared coverage; it does not prove card-specific visual/accessibility acceptance."
+    },
+    {
+      "issue": 206,
+      "correction": "Generic theme coverage is related shared coverage; it does not prove SVG geometry A/B or design homologation."
+    },
+    {
+      "issue": 229,
+      "correction": "N/A as an umbrella; use child issues for concrete destination/acceptance."
+    },
+    {
+      "issue": 227,
+      "classification": "Viewer editorial layout request",
+      "status": "partial; visual/human acceptance remains unverified",
+      "target": "main for the already-present source; any new layout change needs scoped review",
+      "arc": [
+        "not_applicable"
+      ],
+      "arcJustification": "The current issue body defines its own editorial acceptance checklist and links to roadmap #229; it names no architectural contract. Treat the issue checklist as the authority, not a guessed ARC allocation.",
+      "consumer": "app/viewer/viewer.js::renderOverview(), .overview-highlights, .dimension-pill, .block-overview and .viewer-layout; dimensions and future price remain separate from #228."
+    }
+  ],
+  "priorArtifacts": {
+    "historicalSnapshot": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29.json",
+    "pre636Snapshot": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29T1944Z.json",
+    "issueMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md",
+    "note": "Earlier snapshots remain immutable and valid at their capture times; this readback is the current six-ref state after #636."
+  },
+  "integrity": {
+    "registerEntries": 125,
+    "uniqueRegisterIds": 125,
+    "annexRows": 125,
+    "uniqueAnnexIds": 125,
+    "missing": 0,
+    "extra": 0,
+    "status": "pending exact PR BT-00",
+    "registerBlobBefore": "899abff0c8a00df5b00c710835f02f3aa16b3016",
+    "designSystemPlanBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "sourceMapBeforeBlob": "13ba467bdc8846120ee880e10fd5088b8a807d33",
+    "explicitMainDevelopmentPathBlobPairsChecked": 32,
+    "matches": 32,
+    "mismatches": 0
+  },
+  "operations": {
+    "pr517": "The local CLI is read-only and requires fresh local tracking refs; not executed because inspected MobiliPresenter2D worktrees are dirty/stale and one lacks the local ops.py copy. No local tree was changed.",
+    "pr528": "Merged-PR cleanup workflow exercised on #635 and #636; exact-head preservation passed, artifacts produced, and temporary branches returned 404; current Product count is six.",
+    "branchCountMeaning": "Six Product refs in this capture includes the temporary MD-001 authoring branch at its creation SHA; it will be removed after merge. Before that branch was created there were five refs.",
+    "pr634ExactHeadReadback": {
+      "sha": "41439ab5c1da1777b14e64dfb0beda763cf0d6cb",
+      "deployPreview": "ready",
+      "hostedIdentityAndViewerReadback": "unknown; TinyFish credit unavailable per user"
+    },
+    "sourceMapAudit": "Re-read every explicit main/development path-blob pair in the existing map against exact recursive trees: 32/32 matched, zero drift. This does not upgrade visual/runtime issue evidence.",
+    "nonExhaustiveRows": "Issue #227 has no ARC named in the issue body; classify ARC allocation N/A and preserve the issue acceptance checklist as authority. #192 and #229 are cross-cutting umbrellas; #208 is audit/reclassification, not blanket implementation authorization."
+  },
+  "status": "partial",
+  "remaining": [
+    "Complete the authority/consumer/destination review on any remaining issue rows whose ARC or target is not explicit; keep unknown where no source justifies a stronger claim.",
+    "Keep #192 and #229 N/A at issue level with concrete sub-obligations separately targeted; keep #208 N/A for blanket implementation and create scoped work before changes.",
+    "Keep hosted Admin save/reload and public V5 projection ON/OFF for #634 unknown until a real authenticated exact-preview readback is available.",
+    "Reconcile #232's legacy gate status against exact current refs before changing its disposition.",
+    "Update the MD-001 register with this snapshot and the refreshed map, then rerun BT-00. Do not mark MD-001 done while any issue/ref identity, purpose, target/N/A, classification, ARC, or consumer link remains unverified."
+  ]
+}
