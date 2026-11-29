@@ -111,3 +111,20 @@ PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser
 | MAT-REMOVE | Deletion plus explicit Save returns entire normalized document to pre-create baseline except revision; reload checks every material page and price controls for absence. | Lifecycle/reference cleanup |
 
 Candidate assertions only until exact-head CI. Environment: GitHub connector authoring, remote source reads, no authorized local checkout or direct Git network; actual browser validation in GitHub Actions Chromium/loopback with stubbed Identity and in-memory configuration endpoint. No real provider/hosted write or publication, no physical device or raster/visual approval, no full material/availability/default selection or Buyer/Viewer consumer coverage. No gates changed or omitted; previous native V5 Save, state/dimensions, conflict and readback mismatch checks retained.
+
+### Exact-head readback for material lifecycle
+
+PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702; M2D_ADMIN_MATERIAL_LIFECYCLE reports create/draft/fullDocumentEqual/remove/referencesCleaned/reload true, integrated development 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4. Exact head cleanup 46227397889 success, head absent.
+
+## Dynamic finish availability and initial default — DOM-001 / TST-002
+
+Initial reproduction PR #618 head `4b1d7efd483e9f09e5c4073130e57169e9d8d9be` used unchanged runtime. Admin browser `46227593576` job `141236021703` failed at the new assertion “adding a second module immediately unlocks the formerly last association” (actual disabled=true, expected=false). This is a demonstrated stale DOM guard, not an environment failure. The same event handler also failed to refresh the eligible initial-finish options when the chosen default did not change. Do not merge the red head.
+
+| Assertion group | Contract / risk |
+|---|---|
+| FIN-LOCAL-LIVE | Adding/removing module associations updates last-module guard, note, aria-describedby and keyboard focus without reload. |
+| FIN-GLOBAL-LIVE | Changing scope and enabling/disabling updates last-global toggle/scope guards, notes and keyboard focus. |
+| FIN-DEFAULT-LIVE | Eligible initial-finish options always reflect current global availability; an invalidated default reconciles to the remaining valid option. |
+| FIN-DRAFT / SAVE / RELOAD | No draft PUT; native V5 full-document equality after disabling initial finish and reconciling its default; fresh readback does not write. |
+
+Correction uses the existing policy renderer after all finish edits, restores focus when the replacement is enabled, refreshes the initial-finish options for scope/availability edits even if the selected default is unchanged. No schema/policy/visual changes; exact candidate CI pending. Developed via GitHub connector; local Git network/checkout and local browser unavailable, actual Actions Chromium loopback with stubbed Identity and memory store. No hosted Identity/Blob, real public projection, physical-device or visual homologation. Preserve every existing applicable gate.

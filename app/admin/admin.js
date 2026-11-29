@@ -1484,22 +1484,40 @@ document.querySelectorAll("[data-object-tab]").forEach((button) => button.addEve
 
 finishesList.addEventListener("change", (event) => {
   const input = event.target;
-  if (input.matches("[data-finish-enabled]")) {
-    const finish = model.finishes.find((item) => item.id === input.dataset.finishEnabled);
-    if (finish) finish.enabled = input.checked;
-  } else if (input.matches("[data-finish-scope]")) {
-    const finish = model.finishes.find((item) => item.id === input.dataset.finishScope);
-    if (finish) finish.scope = input.value;
-    renderFinishes();
-  } else if (input.matches("[data-finish-module]")) {
-    const [finishId, moduleId] = input.dataset.finishModule.split(":");
+  const field = ["data-finish-enabled", "data-finish-scope", "data-finish-module"]
+    .find((attribute) => input.hasAttribute(attribute));
+  if (!field || input.disabled) return;
+  const value = input.getAttribute(field);
+  const restoreFocus = document.activeElement === input;
+  if (field === "data-finish-enabled") {
+    const finish = model.finishes.find((item) => item.id === value);
+    if (!finish) return;
+    finish.enabled = input.checked;
+  } else if (field === "data-finish-scope") {
+    const finish = model.finishes.find((item) => item.id === value);
+    if (!finish) return;
+    finish.scope = input.value;
+  } else {
+    const [finishId, moduleId] = value.split(":");
     const finish = model.finishes.find((item) => item.id === finishId);
     if (!finish) return;
     finish.moduleIds = input.checked ? [...new Set([...finish.moduleIds, moduleId])] : finish.moduleIds.filter((id) => id !== moduleId);
   }
   const previousFinish = model.initialState.finishId;
   reconcileInitialMaterials();
-  if (previousFinish !== model.initialState.finishId) renderMaterialGroups();
+  // All availability edits may change which controls are protected. Reuse
+  // the renderer's policy rather than maintaining a second set of guards.
+  renderFinishes();
+  if (restoreFocus) {
+    const replacement = [...finishesList.querySelectorAll(`[${field}]`)]
+      .find((control) => control.getAttribute(field) === value);
+    if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+  }
+  // The eligible options can change without changing the selected default.
+  if (previousFinish !== model.initialState.finishId ||
+      (selectedMaterialTarget === "fronts-all" && field !== "data-finish-module")) {
+    renderMaterialGroups();
+  }
 });
 
 materialsList.addEventListener("input", (event) => {
