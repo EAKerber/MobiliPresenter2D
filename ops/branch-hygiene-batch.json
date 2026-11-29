@@ -1,12 +1,16 @@
 {
   "schemaVersion": "BranchHygieneBatch 0.1",
   "repository": "EAKerber/MobiliPresenter2D",
-  "wave": "VNEXT-ARCHIVE-TAG",
-  "purpose": "Transfer lossless archive to exact verified tag",
+  "wave": "VNEXT-DELTA-PRESERVED-MAIN-20261128",
+  "purpose": "Retire exact merged main head after disjoint-tree proof",
   "branches": [
     {
-      "branch": "archive/product-hygiene-20261125",
-      "sha": "7d729bda2138e40baa87d50a5ba4ade0ace1d48d"
+      "branch": "codex/v09-main-current-pointer-20261126",
+      "sha": "294e4bd031d44f3e6974164d9fe3947387b539f4",
+      "squashMerge": {
+        "pullRequest": 508,
+        "mergeCommit": "9f422ffe2112c06efd296425adb84dcb607bb563"
+      }
     }
   ]
 }
