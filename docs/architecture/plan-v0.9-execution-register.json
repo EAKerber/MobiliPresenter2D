@@ -2209,14 +2209,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product development@1a0aa957d1e7e604e84e424469d7641b26ca49f0; existing access-surface tests and candidate browser extension",
+          "sha": "1a0aa957d1e7e604e84e424469d7641b26ca49f0",
+          "detail": "Config, Admin, Access manage authored markup has one data-private-header and one private-navigation bundle; public controller absent. Shared runtime 4338f018bfd94ce61bc8750b6667e77215c37dae renders role-specific and temporary links, preserves public group, uses authRevision to discard obsolete results. Existing fake DOM tests cover late anonymous lookup after admin, existing browser covers temporary logout retry. Candidate extends actual authored header subtree browser tests to inverse stale privileged result after newer anonymous, stale temporary success after newer failure, exact allowlists, theme isolation and Escape focus. Full application controllers, page-owned logout, provider/backend and visual approval not proven by isolated subtree."
+        }
+      ],
+      "nextAction": "Confirm exact candidate browser results for three authored header subtrees, audit page-owned Admin/Access logout handlers and full-shell visual/hosted boundaries separately."
     },
     {
       "order": 88,
