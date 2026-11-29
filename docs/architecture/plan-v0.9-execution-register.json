@@ -41,14 +41,20 @@
       "chapter": "VIII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Netlify UI: Developer settings > Branches and deploy contexts, with read-only deploy history",
+          "sha": "02fe564cadf6f7b643b19b24d6cb50b37377305a",
+          "detail": "Read-only observation on 2026-11-29: production branch is main; branch deploys are limited to the production branch; Deploy Previews are enabled for pull requests against main / branch-deploy branches. Netlify deploy history included READY previews for codex/git002-archive-stale-resume-pointers-20261129 (6b0c4be04448522ad26f0e9e) and codex/public-nav-contract-main-20261129 (6b0ba0c1a23155b5c763b973). This matches the user's prior decision to enable previews; no setting was changed. Current preview usage/cost was not measured, so the disablement evaluation remains partial."
+        }
+      ],
+      "nextAction": "Preservar Deploy Previews automáticos para PRs contra main, conforme à decisão atual do usuário. A política observada está registrada; só reabrir a avaliação de desativação se a necessidade mudar ou houver evidência concreta de custo/uso que justifique o trade-off."
     },
     {
       "order": 3,
