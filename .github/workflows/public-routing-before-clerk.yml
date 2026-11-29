@@ -128,7 +128,13 @@ jobs:
           assert(Array.isArray(value.modules) && value.modules.length > 0);
           assert.deepEqual(Object.keys(value).sort(), ["modules", "publicState", "schemaVersion"]);
           NODE
-          put_status=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$PUBLIC_PAGES_URL/api/public-modules")
+          # The method-specific endpoint may also briefly return 404 during rollout.
+          for i in $(seq 1 10); do
+            put_status=$(curl -sS -o /dev/null -w '%{http_code}' -X PUT "$PUBLIC_PAGES_URL/api/public-modules")
+            echo "Deploy-preview public-modules PUT attempt $i: HTTP $put_status"
+            [[ "$put_status" == 404 && "$i" -lt 10 ]] || break
+            sleep 3
+          done
           # A query-specific route can briefly return 404 during preview rollout.
           # Retry only 404; persistent 404 and all other wrong statuses still fail.
           for i in $(seq 1 10); do
