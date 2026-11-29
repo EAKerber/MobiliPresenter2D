@@ -13,13 +13,13 @@ This is a point-in-time pointer. Re-read moving refs and evidence before any dep
 
 ## Historical checkpoints
 
-The dated records below are preserved for provenance. Live readback after Product #509: Product main `0db1d021f6917cd7a030debd0ab92c04ca28e39e`, Product development `68566bff2e7739499728f474de58187b94062dbd`, and Design System main `8686df1cf13f84f18f755cb7de2067fda4f7c66d`. These are point-in-time refs; resolve them again before dependent work. Older dated refs, statuses, deployments, and operational instructions below are historical and do not authorize changes.
+Everything after this heading is an archived, date-bounded snapshot preserved for provenance. Wording inside it such as “current”, “read first”, or a next step describes only its recorded date; it is not a live continuation instruction or authorization. Live readback after Product #509: Product main `0db1d021f6917cd7a030debd0ab92c04ca28e39e`, Product development `68566bff2e7739499728f474de58187b94062dbd`, and Design System main `8686df1cf13f84f18f755cb7de2067fda4f7c66d`. These are point-in-time refs; resolve them again before dependent work.
 
 
-> **RETOMADA MAIS RECENTE — ARQUITETURA/DS (22/10/2026):** antes dos registros históricos abaixo, leia [HANDOVER CANÔNICO — consolidação de componentes, tokens, CI e ARC-03B](docs/handoffs/ARCHITECTURE-CURRENT-2026-10-22.md), verificado nos dois repositórios. Produto `main@303468b` antes deste commit documental; ARC-03B **60/60 PASS em branch, sem cutover/build publicado**; PR #231 de tokens **DRAFT/HOLD**; #232 de fixture autenticada **ABERTA**; #233 corrigida em main. **A afirmação datada de 08/10 de que `/config/` era pública é histórica**: em 22/10, o diagnóstico anônimo documentado observou redirecionamento `/config/ → /access/` em produção e preview. Não usar conteúdo anterior como estado atual sem ler HEAD.
+> **REGISTRO HISTÓRICO — checkpoint de arquitetura e Design System (22/10/2026):** naquele momento, o handover [consolidação de componentes, tokens, CI e ARC-03B](docs/handoffs/ARCHITECTURE-CURRENT-2026-10-22.md) foi usado para registrar Produto `main@303468b` antes do commit documental, ARC-03B **60/60 PASS em branch, sem cutover/build publicado**, PR #231 de tokens **DRAFT/HOLD**, #232 de fixture autenticada **ABERTA** e #233 corrigida em main. **A afirmação datada de 08/10 de que `/config/` era pública é histórica**: em 22/10, o diagnóstico anônimo documentado observou redirecionamento `/config/ → /access/` em produção e preview. Estes fatos e o handover são apenas proveniência daquele checkpoint; consulte as fontes vivas antes de qualquer ação.
 
 
-> **ENTRADA CANÔNICA CP-PUBLIC — ESTADO PUBLICADO E RETOMADA EM 2026-10-08 22:45 (America/Sao_Paulo):** ler primeiro [`docs/handoffs/CP-PUBLIC-CURRENT.md`](docs/handoffs/CP-PUBLIC-CURRENT.md). As PRs #187/#188/#189 foram **MERGED**; a `main` passou a servir landing em `/`, viewer em `/viewer/` e configurador **temporariamente PÚBLICO** em `/config/`. Netlify produção READY no deploy `6ac8436f9b8dde000949bb0a`, commit `204fd7d2f29267cfb0166bcfa0c1a2baef07b9c3`. Clerk Auth **adiado por decisão expressa do usuário**; não começar PostgreSQL/Resend (#186) como caminho padrão, não mesclar guards #182/#184/#185/#186 isoladamente. Demais seções deste arquivo contêm histórico — inclusive pointers e proibições ANTERIORES agora superados por este gate. Revalidar `main` e deploy em toda retomada.
+> **REGISTRO HISTÓRICO CP-PUBLIC — checkpoint de publicação em 2026-10-08 22:45 (America/Sao_Paulo):** naquela data, `docs/handoffs/CP-PUBLIC-CURRENT.md` era o handover usado para registrar a publicação então observada. As PRs #187/#188/#189 apareciam como **MERGED**; o registro descrevia landing em `/`, viewer em `/viewer/` e configurador **temporariamente PÚBLICO** em `/config/`, além do deploy Netlify `6ac8436f9b8dde000949bb0a` no commit `204fd7d2f29267cfb0166bcfa0c1a2baef07b9c3`. Clerk Auth estava **adiado por decisão expressa do usuário** naquele checkpoint. Esses estados, decisões operacionais e referências são históricos: não orientam o trabalho atual nem substituem a leitura das fontes vivas.
 
 
 > **STATUS CONFIRMADO EM PRODUÇÃO — 2026-10-08 (America/Sao_Paulo).** [PR #187](https://github.com/EAKerber/MobiliPresenter2D/pull/187) **MERGED**, main em `74ce1733cca222e41e61a0e6c1ae643d1d297203`; [PR #188](https://github.com/EAKerber/MobiliPresenter2D/pull/188) **MERGED**, main em `afec414b956128887544b60cbe4d5e952779bb0f`. Netlify production deploy `6ac8429c9457c4000813c997` **READY**, com commit exatamente igual à main. **Rotas publicadas:** `/` landing pública, `/viewer/` público, `/config/` configurador existente **público**, `/admin.html` Identity admin, `GET /api/public-modules` 200 v5 com allowlist. HTTP live verificado em [Actions #37869461344](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/37869461344) e pós-merge [#37869729096](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/37869729096). [CI v3/v5 hierarquia #37869729107](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/37869729107) e todos os **5/5 workflows do push** PASS. **Clerk ainda NÃO integrado; raw GET /api/configuration e JS comercial permanecem públicos**. PRs de auth #182/#184/#185/#186 mantidas DRAFT/HOLD; não mesclar sem cutover coordenado. Trabalho seguinte: Clerk Free (chaves do usuário) + backend validação de sessão e entitlement + DTO comprador, guard HTML/assets/API raw, sem DB novo por padrão.
@@ -27,16 +27,16 @@ The dated records below are preserved for provenance. Live readback after Produc
 > **CP-PUBLIC-04a — ORDEM DE PUBLICAÇÃO REVISADA (2026-10-08).** Usuário autorizou manter temporariamente o configurador **público** para publicar primeiro a landing em `/`, viewer em `/viewer/` e a UI atual em `/config/`; Clerk fica **para uma segunda atualização**, sem bloquear a integração visual. [PR #187](https://github.com/EAKerber/MobiliPresenter2D/pull/187), branch `work/cp-public-04a-public-routing-before-clerk-20261008` (DRAFT até CI e validação de preview). Configurador e preço raw continuam públicos explicitamente; não confundir mudança de URL com controle de acesso. Público viewer obtém `PublicModulePresentation2D` v5 pelo backend, sem seed e sem fallback estático. PRs #182/#184/#185/#186 em HOLD separadas, não incorporar guards sem Clerk. [Contrato operacional](docs/architecture/cp-public-04a-public-before-clerk-2026-10-08.md). Nenhuma publicação em produção deve ser alegada sem merge confirmado.
 
 
-Updated: 2026-10-08
-Authority: live `main` plus the canonical roadmaps linked below.
+Snapshot date: 2026-10-08
+Authority at that checkpoint: live `main` plus the canonical roadmaps linked below.
 
-## Retomada imediata — CP-PUBLIC (2026-10-08)
+## Snapshot CP-PUBLIC — 2026-10-08
 
-**Primeiro leia:** `docs/handoffs/public-pages-current-handoff-2026-10-08.md`. Esse handoff captura o estado vivo das PRs #174/#175/#176/#34, os links/heads de preview, os 7/7 CI do staging, a fronteira do v5 publicado, as duplicações encontradas e a sequência segura CP-PUBLIC-02a/02b/03/04. **PR #175 permanece DRAFT / HOLD**, apesar de preview PASS; a `main` continua com o configurador na raiz, sem auth por e-mail implementado. Este pointer é mais recente que trechos históricos abaixo.
+Naquele checkpoint, `docs/handoffs/public-pages-current-handoff-2026-10-08.md` registrava as PRs #174/#175/#176/#34, os links/heads de preview, os 7/7 CI do staging, a fronteira do v5 publicado, as duplicações encontradas e a sequência proposta CP-PUBLIC-02a/02b/03/04. **PR #175 aparecia como DRAFT / HOLD**, apesar de preview PASS; o registro descrevia a `main` com configurador na raiz e sem auth por e-mail implementado. Este snapshot é apenas histórico.
 
-## Purpose
+## Historical use note
 
-This is the first resume point for future work. Read this file before reconstructing state from chat history.
+At the time of this 2026-10-08 snapshot, this file was used as a resume point. It is retained for provenance and is not the current starting point; use the authority map at the top and resolve its moving sources live.
 
 Do not treat an embedded commit SHA as the permanent current `main` head. Query `main` live. The last fully proven near-official product candidate is:
 
@@ -50,7 +50,7 @@ Later housekeeping/documentation commits may advance `main` without changing buy
 
 User-directed future route plan: `/` landing public, `/viewer/` public, `/config/` gated by Identity admin or verified-email short-lived session link; existing admin remains Identity-protected. Do **not** change current routing until protected delivery and API are tested. Existing donor branch `experiment/public-landing-commercial-viewer` is 228 commits behind current main; import new page tree only after reconciling current v5/contracts, never merge donor branch wholesale. Scope, duplicate inventory, auth gates and checkpoint roadmap: `docs/backlog/cp-public-00-landing-viewer-config-access-roadmap-2026-10-08.md`. No changes to production v5, root or admin in CP-PUBLIC-00.
 
-## Current status
+## CP-POSTV5 historical status snapshot — 2026-10-08
 
 - **CP-POSTV5-01 authoring-coverage discovery:** source audit distinguishes schema-editable existing product data from static catalog/scene/new-entity requirements. Proposed next gate CP-POSTV5-02a is a fixture/browser falsification for newly added materials; do not assume the admin Add Material action implies complete live rendering. `docs/architecture/post-v5-cp-01-authoring-coverage-discovery-2026-10-08.md`.
 
@@ -73,7 +73,7 @@ Completed and merged:
 Deferred intentionally:
 - PR #34 / `feat/exposed-sides-and-glass`: product-value decision, not housekeeping debt.
 
-## Current planning gate — schema-driven UI consolidation
+## Historical planning gate — schema-driven UI consolidation (2026-10-08)
 
 The accepted PR #97 buyer/runtime behavior is the visual/interaction baseline while the next schema boundary is consolidated.
 
