@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { readRawPublished } from "../../app/core/published-configuration.js";
 import {
   APPROVED_TARGETS, KEY, STORE, prepareFixture, previewTarget,
   validateTargetEnvironment, writeDeployFixture
@@ -31,7 +30,6 @@ function memoryStore(initial = null) {
       entry = { data: JSON.stringify(value), etag: '"fixture-etag"' };
       return { modified: true };
     },
-    async readRaw() { return readRawPublished(this); }
   };
 }
 
