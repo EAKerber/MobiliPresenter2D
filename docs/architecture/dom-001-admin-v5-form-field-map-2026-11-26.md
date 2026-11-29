@@ -94,3 +94,20 @@ PR #611 head `678dc485e2875f8bab5badbc31a45fbf87054150` passed Admin hierarchy b
 | INIT-RELOAD | Fresh GET restores state and axes without another PUT; both independent unchanged counterparts remain intact. | Reloaded Admin |
 
 Candidate assertions, not assumed results. No deployed service, actual Identity session, Blob, Buyer/Viewer runtime projection or physical device is exercised in this fixture. Existing browser CI remains unchanged; all previously existing conflict/readback-negative assertions retained. This package changes tests and documentation only, no runtime data/schema/CSS. Development work was performed via GitHub connector; local Git checkout/network access and hosted provider validation are unavailable in this environment. Exact-head GitHub Actions run the real source with mocked provider boundary. Do not use this result as hosted or visual homologation.
+
+### Exact-head readback for initial-state and dimensions
+
+PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser 46227071785 (job 141234428393, all three browser steps successful) and impact 46227071765. M2D_ADMIN_INITIAL_STATE_ROUNDTRIP reports module-01 Configurator, module-02 Viewer, move-stone service, width/height/depth, below-min/above-max/fractional-step rejection, draft-only/native V5/fullDocumentEqual/reload true. Integrated development 934af6eac574ecbec01c36e4820b2e2ba45a1769. The focused fixture covers independent persisted state and nominal dimensions; hosted Identity/Blob, Buyer/Viewer projection and all other control variants remain separate.
+
+## Material library lifecycle — DOM-001 / TST-002
+
+| Assertion group | Contract / risk | Consumer and state |
+|---|---|---|
+| MAT-CREATE | Real Add material prompt creates fixture-only solid material; texture selection and no-color policy create null color only for texture. | Admin material library |
+| MAT-REFERENCES | Assign existing front/stone groups and a handle; disabled-by-default finish and zero-valued typed pricing are created. | Admin availability/price authoring |
+| MAT-DRAFT | Creation/removal stays local until explicit Save. | Native V5 draft |
+| MAT-SAVE | Entire normalized document equals original plus only expected material, groups, handle association, finish and two typed pricing rules. | In-memory native V5 save |
+| MAT-RELOAD | Fresh GET restores texture, null color and target selection and pricing controls. | Admin readback |
+| MAT-REMOVE | Deletion plus explicit Save returns entire normalized document to pre-create baseline except revision; reload checks every material page and price controls for absence. | Lifecycle/reference cleanup |
+
+Candidate assertions only until exact-head CI. Environment: GitHub connector authoring, remote source reads, no authorized local checkout or direct Git network; actual browser validation in GitHub Actions Chromium/loopback with stubbed Identity and in-memory configuration endpoint. No real provider/hosted write or publication, no physical device or raster/visual approval, no full material/availability/default selection or Buyer/Viewer consumer coverage. No gates changed or omitted; previous native V5 Save, state/dimensions, conflict and readback mismatch checks retained.

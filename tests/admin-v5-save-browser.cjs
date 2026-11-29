@@ -470,12 +470,133 @@ async function main() {
       draftOnly: true, nativeV5: true, fullDocumentEqual: true, reload: true
     }));
 
+    // DOM-001 / TST-002: create and remove a synthetic material with real
+    // cross-references to front/stone groups, a handle and typed pricing.
+    const beforeMaterial = structuredClone(current);
+    const materialId = "material-fixture-v5";
+    const materialLabel = "Material fixture V5";
+    assert.ok(!beforeMaterial.materials.some(item => item.id === materialId));
+    const handleId = beforeMaterial.handleProducts[0].id;
+    const materialCard = page.locator(`#materialsList [data-material-id="${materialId}"]`);
+    const materialTarget = (id) => materialCard.locator(`[data-material-target="${id}"]`);
+    const findMaterial = async () => {
+      // Read-only pagination through the real library controls after reload.
+      const next = page.locator("#materialPager button").last();
+      while (!(await materialCard.count()) && await next.isEnabled()) await next.click();
+      assert.equal(await materialCard.count(), 1, "material exists in the paginated library");
+    };
+    await page.locator('[data-admin-tab="finishes"]').click();
+    page.once("dialog", dialog => dialog.accept(materialLabel));
+    await page.locator("#addMaterialButton").click();
+    await materialCard.waitFor();
+    const noColor = materialCard.locator("[data-material-no-color]");
+    const color = materialCard.locator("[data-material-color]");
+    const kind = materialCard.locator("[data-material-kind]");
+    const texture = materialCard.locator("[data-material-texture]");
+    assert.equal(await noColor.isDisabled(), true, "solid material cannot have null color");
+    assert.ok(await noColor.getAttribute("aria-describedby"), "disabled state explains its policy");
+    assert.equal(await color.inputValue(), "#cbbcaa");
+    const texturePath = await texture.locator("option").evaluateAll(options =>
+      options.map(option => option.value).find(value => value));
+    assert.ok(texturePath, "fixture has an existing texture asset");
+    await kind.selectOption("texture");
+    await texture.selectOption(texturePath);
+    await noColor.check();
+    assert.equal(await color.isDisabled(), true, "texture with no color disables base color");
+    assert.ok(await color.getAttribute("aria-describedby"));
+    const openTargets = async () => {
+      const details = materialCard.locator("details.material-targets");
+      if (!(await details.getAttribute("open")) && !(await details.evaluate(element => element.open))) {
+        await details.locator("summary").click();
+      }
+    };
+    await openTargets();
+    assert.equal(await materialTarget("fronts-all").isChecked(), true);
+    await materialTarget("stone-all").check();
+    await openTargets();
+    await materialTarget("handle:" + handleId).check();
+    assert.equal(putCount, 8, "creation and target changes stay in the draft");
+    assert.deepEqual(current, beforeMaterial, "material draft does not mutate persistence");
+
+    const expectedMaterial = {
+      id: materialId, label: materialLabel, kind: "texture", color: null,
+      textureAsset: texturePath, textureSize: "cover",
+      groupIds: ["fronts-all", "stone-all"], locked: false
+    };
+    const expectedCreated = structuredClone(beforeMaterial);
+    expectedCreated.revision++;
+    expectedCreated.materials.push(expectedMaterial);
+    for (const group of expectedCreated.materialGroups) {
+      if (expectedMaterial.groupIds.includes(group.id)) group.materialIds.push(materialId);
+    }
+    expectedCreated.handleProducts.find(item => item.id === handleId).materialIds.push(materialId);
+    expectedCreated.finishes.push({
+      id: materialId, enabled: false, scope: "global",
+      moduleIds: catalog.modules.map(item => item.entityId)
+    });
+    expectedCreated.pricing.roles.frontFinishAdjustment[materialId] = {
+      type: "percentage", bps: 0, basis: "eligible-module-base"
+    };
+    expectedCreated.pricing.roles.globalAdjustment[materialId] = { type: "amount", cents: 0 };
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, 9);
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
+    assert.deepEqual(current, administrationV5.normalize(expectedCreated),
+      "material save preserves entire V5 document, adds only intended material and dependent references");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await findMaterial();
+    assert.equal(await kind.inputValue(), "texture");
+    assert.equal(await texture.inputValue(), texturePath);
+    assert.equal(await noColor.isChecked(), true);
+    assert.equal(await color.isDisabled(), true);
+    await openTargets();
+    for (const target of ["fronts-all", "stone-all", "handle:" + handleId]) {
+      assert.equal(await materialTarget(target).isChecked(), true, target + " persists after reload");
+    }
+    await page.locator('[data-admin-tab="pricing"]').click();
+    for (const role of ["frontFinishAdjustment", "globalAdjustment"]) {
+      assert.equal(await page.locator(`input[data-price-role="${role}"][data-price-id="${materialId}"]`).inputValue(), "0.00",
+        role + " has an explicit zero price after reload");
+    }
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await materialCard.locator(`[data-remove-material="${materialId}"]`).click();
+    assert.equal(await materialCard.count(), 0, "removed material is absent from draft library");
+    assert.equal(putCount, 9, "removal does not write before explicit Save");
+    assert.deepEqual(current, administrationV5.normalize(expectedCreated));
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, 10);
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
+    const expectedRemoved = administrationV5.normalize({ ...beforeMaterial, revision: beforeMaterial.revision + 2 });
+    assert.deepEqual(current, expectedRemoved,
+      "removal cleans material, groups, handle association, finish and dynamic price rules, preserving all preexisting data");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="finishes"]').click();
+    const nextMaterialPage = page.locator("#materialPager button").last();
+    for (;;) {
+      assert.equal(await materialCard.count(), 0, "removed material stays absent on every reloaded page");
+      if (!(await nextMaterialPage.isEnabled())) break;
+      await nextMaterialPage.click();
+    }
+    await page.locator('[data-admin-tab="pricing"]').click();
+    assert.equal(await page.locator(`[data-price-id="${materialId}"]`).count(), 0, "removed material has no residual price controls");
+    assert.equal(putCount, 10, "material reload is read-only");
+    assert.deepEqual(current, expectedRemoved);
+    console.log("M2D_ADMIN_MATERIAL_LIFECYCLE " + JSON.stringify({
+      materialId, handleId, targets: expectedMaterial.groupIds, texturePath,
+      create: true, draftOnly: true, fullDocumentEqual: true,
+      remove: true, referencesCleaned: true, reload: true
+    }));
+
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos rejeitados");
     forceConflict = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
-    assert.equal(putCount, 9);
+    assert.equal(putCount, 11);
     assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
     forceConflict = false;
 
@@ -485,7 +606,7 @@ async function main() {
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("releitura v5 não corresponde"));
-    assert.equal(putCount, 10);
+    assert.equal(putCount, 12);
     assert.notEqual((await page.locator("#saveMessage").getAttribute("data-kind")), "success",
       "readback mismatch may not be reported as success");
 
