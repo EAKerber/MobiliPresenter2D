@@ -68,6 +68,14 @@ test("generated pages and provenance manifest match authoritative source",async(
   assert.match(p.html,p.output==="app/viewer/index.html"?/<header class="viewer-header">/:/<header class="site-header site-header--public">/);
   assert.doesNotMatch(p.html,/<!-- ARC03_PRIMARY_HEADER -->/);
   if(p.output!=="app/viewer/index.html") {
+   const pageSource=r.manifest.pages.find(page=>page.output===p.output).source;
+   const expectedPagePointers=[...(await readFile(pageSource,"utf8")).matchAll(/\{\{(copy\.[^{}]+)\}\}/g)]
+    .map(([,key])=>"/"+key.split(".").slice(1).join("/")).sort();
+   const actualPagePointers=p.sourceMap
+    .filter(segment=>segment.origin.kind==="catalog-key"&&segment.origin.template?.path===pageSource)
+    .map(segment=>segment.origin.pointer).sort();
+   assert.deepEqual(actualPagePointers,expectedPagePointers,
+    "every public-page copy placeholder must retain catalog provenance");
    const pointers=new Set(p.sourceMap
     .filter(segment=>segment.origin.template?.path==="architecture/fragments/primary-header.fragment.html")
     .filter(segment=>segment.origin.kind==="catalog-key")
