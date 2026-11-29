@@ -63,10 +63,10 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
+      "development": "done",
+      "main": "done",
       "technicalValidation": "not_applicable",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -119,9 +119,14 @@
           "source": "Product PR #623 exact main integration and CURRENT_STATE readback",
           "sha": "7ec632456abfb3f9fc799fdb9bfc43151eb19a6c",
           "detail": "PR #623 changed only CURRENT_STATE.md: clarified that everything below Historical checkpoints is a dated archive, relabeled the October 22 architecture/DS and October 8 CP-PUBLIC resume pointers, and preserved their evidence while removing live imperative wording. Exact branch head 936b6a31892539b1ee7531b0241f20d79b59d478 was merged to main at 7ec632456abfb3f9fc799fdb9bfc43151eb19a6c; Netlify deploy preview 6b0c4be04448522ad26f0e9e was READY on the exact head. This closes the Product main entrypoint correction only."
+        },
+        {
+          "source": "Product development historical pointers and Design System live handover reconciliation",
+          "sha": "7227195eac2c9ef17f18ddc3db540dd7494e5b17",
+          "detail": "Product development CURRENT_STATE preserves October evidence while restating four resume pointers as dated history; Product main entrypoints were already reconciled by PR #623 at 7ec6324. Design System HANDOVER_CURRENT now records PR #147 at 9613116 and the first real post-merge MergedPrHeadCleanupReceipt 0.1 from Actions run #46221657751 (PASS; exact-head preservation; readback PASS; branch deleted; two refs observed). The live Product and Design System entrypoints were cross-checked against the v0.9 plan, execution register, decisions, source/workflow authorities, and historical labels. The documented hierarchy now identifies where method, item state, decisions, implementation, and evidence live without relying on a resume chain."
         }
       ],
-      "nextAction": "Audit remaining current-sounding authority pointers in Product and Design System. Keep dated evidence historical and revise only pointers that materially misdirect continuation; verify the live Design System handover before concluding GIT-002."
+      "nextAction": "No pending reconciliation action. Reopen only if a newly authoritative document or pointer materially conflicts with this hierarchy."
     },
     {
       "order": 4,
