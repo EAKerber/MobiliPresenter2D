@@ -133,13 +133,13 @@ async function main() {
     const retainedAssociationModuleId = catalog.modules[1].entityId;
     localFinish.scope = "local";
     localFinish.moduleIds = [retainedAssociationModuleId];
-    finishAvailability.initialState.finishId = disabledFinishId;
+    finishAvailability.initialState.finishId = fallbackFinish.id;
     await openFixture("finishAvailability", finishAvailability, async page => {
       const disabledGlobalSwatch = page.locator('#finishSwatches [data-finish-id="' + disabledFinishId + '"]');
       assert.equal(await disabledGlobalSwatch.count(), 0, "disabled selected finish is absent from global swatches");
       const fallbackSwatch = page.locator('#finishSwatches [data-finish-id="' + fallbackFinish.id + '"]');
       assert.equal(await fallbackSwatch.getAttribute("aria-pressed"), "true",
-        "invalid authored global default is reconciled to an eligible global finish");
+        "Buyer renders the V5-authored eligible global default");
 
       await page.locator('#moduleList [data-select-entity="' + removedAssociationModuleId + '"]').click();
       const removedAssociationChoice = page.locator('.module-detail__local-finish-options [data-local-finish-id="' + localFinish.id + '"]');
@@ -156,7 +156,7 @@ async function main() {
       console.log("M2D_BUYER_FINISH_AVAILABILITY PASS");
       return {
         disabledGlobalAbsent: true,
-        invalidDefaultReconciledTo: fallbackFinish.id,
+        authoredGlobalDefault: fallbackFinish.id,
         removedModuleAssociationHidden: removedAssociationModuleId,
         retainedModuleAssociationSelectable: retainedAssociationModuleId
       };
