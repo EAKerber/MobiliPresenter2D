@@ -65,3 +65,16 @@ This map closes only the observed Admin control-to-schema path. DOM-001 remains 
 PR #563 (`fb5846df215792cd3e1a2b66919a8c0ed54b4725`) added a browser round-trip for cocoa finish availability: change global to local, remove one module association, leave edits as a draft until explicit V5 save, verify normalized response and fresh reload. The Admin hierarchy browser gate run `46086574803` and development test-impact plan `46086574838` passed on the exact head; PR #563 was squash-integrated into development at `91c242c7ee869975dbd33df230052a45a8036df6`.
 
 This fixture uses an in-memory endpoint and stubbed Identity. It does not test the enabled toggle, every availability guard, hosted Identity/Blob behavior, or all Admin controls. The covered scope/module-association case is removed from the uncovered list; DOM-001 remains partial.
+
+## Object authoring contract — DOM-001 / TST-002
+
+The focused extension of `tests/admin-v5-save-browser.cjs` covers the following assertion groups using the existing Admin hierarchy browser gate. These are candidate assertions; exact-head Actions results are separate evidence.
+
+| Assertion group | Contract / risk | Consumer and state |
+|---|---|---|
+| OBJ-DRAFT | Editing title, description, benefits, components, requirements and detail-image selection is local until explicit Save; no fixture PUT or mutation. | Admin object form, existing validated V5 |
+| OBJ-SAVE | Native V5 PUT carries the five authored fields and selected detail image; normalized readback equals the previous entire document with only the expected object, detail-image and revision changes. | Admin Save and in-memory V5 endpoint; catches unrelated field loss and schema downgrade |
+| OBJ-RELOAD | Fresh GET/reload restores the five fields and chosen detail image without additional write. | Admin initialization from persisted fixture |
+| OBJ-NONSCENE | All three asset controls remain disabled and have a policy description for a non-scene catalog item. | Admin asset form, catalog/scene boundary |
+
+The test uses a real existing catalog/scene asset option and a synthetic copy fixture only. It does not modify actual data, prove hosted Identity/Blob or exercise all image/mask choices. No workflow is added: `.github/workflows/admin-hierarchy-browser.yml` runs the fixture on matching PR paths.

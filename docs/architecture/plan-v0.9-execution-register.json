@@ -498,9 +498,14 @@
           "source": "docs/architecture/dom-001-admin-v5-form-field-map-2026-11-26.md",
           "sha": "1536da831e181c867631c2e5e216b4e0ddf7175f",
           "detail": "Product PR #563 exact head fb5846df215792cd3e1a2b66919a8c0ed54b4725 adds one Admin V5 browser round-trip for finish scope and module association. Exact-head Admin hierarchy run #46086574803 and development impact-plan run #46086574838 passed; squash-integrated into development at 91c242c7ee869975dbd33df230052a45a8036df6. The in-memory endpoint and stubbed Identity do not prove hosted Identity/Blob behavior; broad risk-based assertions remain open."
+        },
+        {
+          "source": "Product #610 endpoint assertion/risk slice",
+          "sha": "8da76ce61f1700d493590b4e151fdc037c8ca6eb",
+          "detail": "Endpoint gate 46223073630 and offline authorization boundary 46223073473 passed on c88c248a; tests cover anonymous/staff GET/PUT denial before storage, invalid JSON, declared and actual UTF-8 payload size, retired migration rejection, both schema attempts against invalid stored state, and no reads/writes on oversize. Risk is unauthorized/malformed writes or initialization of storage before validation. In-memory injected stores and Identity do not prove hosted behavior."
         }
       ],
-      "nextAction": "Expand the risk-based assertion matrix beyond Buyer, access-surface, representative hierarchy, and the finish scope/module-association round-trip; continue schema, denial, recovery, and consumer-boundary assertions. Keep local fixture, exact-head CI, and live Identity/Blob evidence distinct."
+      "nextAction": "Extend focused Admin object and retained-field round-trips, then material/initial-state/guard cases. Keep mock coverage separate from hosted evidence."
     },
     {
       "order": 21,
@@ -789,9 +794,14 @@
           "source": "Exact main/development endpoint and test comparison",
           "sha": "104f3671c236202b04f32a738cffdd55005716b0",
           "detail": "At main a2630b15ead5d6d0fa3cf50d616fb906c638592b and development 104f3671c236202b04f32a738cffdd55005716b0, all recursive trees were complete (505 differing paths by blob/presence). The public NAV/LOC promotion and source-authority gate are already integrated in their respective destinations (#608/#609). Main had removed an unreachable missing-state branch from configuration.mjs; development retained wider endpoint negative fixtures. Main also had a stronger pricing reset explanation assertion. Preserve both directions without whole-tree merge. Subsequent changes target development only per user policy."
+        },
+        {
+          "source": "Product PR #610 exact-head CI and development merge",
+          "sha": "8da76ce61f1700d493590b4e151fdc037c8ca6eb",
+          "detail": "PR #610 head c88c248aad97975760786ce5bdaacd7787ebeb17 passed all 12 returned PR workflows including endpoint gate 46223073630, access boundary 46223073473, Admin browser 46223073452, app build 46223073505 and ARC-13 46223073491. Integrated at 8da76ce61f1700d493590b4e151fdc037c8ca6eb. Reconciled unreachable missing-state branch and pricing reset copy test; preserved and strengthened V3/V5 fail-closed tests, reject invalid JSON/oversized payload/retired operation before acquiring storage. No main promotion."
         }
       ],
-      "nextAction": "Validate the bounded endpoint and pricing-copy reconciliation in development; retain main unchanged. Inspect remaining cache/CI and branch-specific evidence by actual consumer."
+      "nextAction": "Continue semantic cache and workflow comparison, with development-only integration. Runtime promotion to main is explicitly deferred."
     },
     {
       "order": 27,
@@ -1762,9 +1772,14 @@
           "source": "Product PR #527 test-only promotion and exact main gate",
           "sha": "ecaa38cf0be54e8d586458a86d1062b90c0b9691",
           "detail": "PR #527 squash-merged to main@ecaa38cf0be54e8d586458a86d1062b90c0b9691; recursive tree 45dafef8c70e8421a360a044b71ee96b03737f8a exactly matches the PR head tree. The Buyer endpoint and projection remain byte-identical across main/development; main test blob is e9051dfbb87bbf144edc13833ed7a4971a97e7c1 and now asserts 503 for both missing published configuration and invalid V5. Configuration endpoint authorization boundaries run #45903783463 passed all three validation steps at exact PR head d030e21d065e22176ec74518885e7211af1fd910. This closes the code/test/gate gap for the bounded TST-009 V5 publication slice; hosted Identity and provider-level Blob atomicity are not proven."
+        },
+        {
+          "source": "Product #610 native endpoint safety reconciliation",
+          "sha": "8da76ce61f1700d493590b4e151fdc037c8ca6eb",
+          "detail": "12/12 PR workflows passed; exact endpoint authorization gate 46223073630 confirms native V5 and negative storage boundary with both attempted schemas. The new rejection-before-store change is integrated into development only. Main still has its previous test and runtime scope. Hosted Identity/Blob atomicity remain unknown."
         }
       ],
-      "nextAction": "The bounded V5 publication coverage is implemented and gated on main and development. Keep hosted Identity behavior and provider-level Netlify Blob atomicity UNKNOWN; do not widen this status to the broader DOM-003 or DOM-001 scope."
+      "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
     },
     {
       "order": 75,
