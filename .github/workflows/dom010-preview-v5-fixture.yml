@@ -7,6 +7,7 @@ on:
       - "netlify.toml"
       - "netlify/plugins/dom010-preview-v5-fixture/**"
       - "scripts/ci/dom010-preview-v5-fixture.mjs"
+      - "scripts/ci/dom010-preview-v5-fixture-attest.mjs"
       - "tests/ci/dom010-preview-v5-fixture.test.mjs"
   workflow_dispatch:
 permissions:
@@ -24,7 +25,15 @@ jobs:
       - name: Check fixture source
         run: |
           node --check scripts/ci/dom010-preview-v5-fixture.mjs
-          node --check netlify/plugins/dom010-preview-v5-fixture/index.mjs
+          node --check netlify/plugins/dom010-preview-v5-fixture/index.js
           node --check tests/ci/dom010-preview-v5-fixture.test.mjs
       - name: Verify isolated seed contract
         run: node --test tests/ci/dom010-preview-v5-fixture.test.mjs
+      - name: Attest live preview marker for this exact source
+        if: github.event_name == 'pull_request'
+        timeout-minutes: 12
+        env:
+          DOM010_REVIEW_ID: ${{ github.event.pull_request.number }}
+          DOM010_SOURCE_BRANCH: ${{ github.event.pull_request.head.ref }}
+          DOM010_SOURCE_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node scripts/ci/dom010-preview-v5-fixture-attest.mjs
