@@ -78,3 +78,19 @@ The focused extension of `tests/admin-v5-save-browser.cjs` covers the following 
 | OBJ-NONSCENE | All three asset controls remain disabled and have a policy description for a non-scene catalog item. | Admin asset form, catalog/scene boundary |
 
 The test uses a real existing catalog/scene asset option and a synthetic copy fixture only. It does not modify actual data, prove hosted Identity/Blob or exercise all image/mask choices. No workflow is added: `.github/workflows/admin-hierarchy-browser.yml` runs the fixture on matching PR paths.
+
+### Exact-head readback for object authoring
+
+PR #611 head `678dc485e2875f8bab5badbc31a45fbf87054150` passed Admin hierarchy browser `46223308188` and development impact `46223308403`; squash integrated in development at `98e782858da04ede0ef5bcb094d6fb0ee1e03df8`. OBJ-DRAFT/SAVE/RELOAD/NONSCENE are proven for the tested fixture. Other image/mask options and live provider behavior remain separate.
+
+## Initial-state and nominal-dimension contract — DOM-001 / TST-002
+
+| Assertion group | Contract / risk | Consumer and state |
+|---|---|---|
+| INIT-INDEPENDENT | Configurator entity visibility and public Viewer module visibility edited independently; service activation is not either visibility control and exposes no module dimensions. | Admin hierarchy editor, native V5 fixture |
+| DIM-GUARD | Representative edits below 1 mm, above 5000 mm and finer than one decimal are rejected; previous values and catalog error are restored. | Nominal width/height/depth controls |
+| INIT-DRAFT | All valid state and axis edits remain local; rejected/draft input does not write or change stored document. | Before explicit Save |
+| INIT-SAVE | Native V5 revision, independent state maps/service membership and all three axes are sent; normalized entire document equals baseline plus explicitly expected changes. | Real Admin renderer with stubbed provider |
+| INIT-RELOAD | Fresh GET restores state and axes without another PUT; both independent unchanged counterparts remain intact. | Reloaded Admin |
+
+Candidate assertions, not assumed results. No deployed service, actual Identity session, Blob, Buyer/Viewer runtime projection or physical device is exercised in this fixture. Existing browser CI remains unchanged; all previously existing conflict/readback-negative assertions retained. This package changes tests and documentation only, no runtime data/schema/CSS. Development work was performed via GitHub connector; local Git checkout/network access and hosted provider validation are unavailable in this environment. Exact-head GitHub Actions run the real source with mocked provider boundary. Do not use this result as hosted or visual homologation.
