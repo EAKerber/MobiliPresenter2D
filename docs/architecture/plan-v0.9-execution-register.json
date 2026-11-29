@@ -146,9 +146,14 @@
           "source": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29.json",
           "sha": "1c4e8f0787c0c01a98a8cdcc05a39ad24a69c808",
           "detail": "Read-only snapshot captured 2026-11-29 at Product main 3f5bd64b/tree e892935a, development e13d50cf/tree 2d042a32, and Design System main 9613116b/tree f7939a9e. Product refs: 8 (including this authoring branch), 0 open PRs, 16 open issues; Design System refs: 2, 0 open PRs/issues. Complete recursive tree comparison records 6 main-only, 432 development-only, 80 same-path/different-blob paths; not a merge recommendation. The manifest lists active issue identities with provisional title-based purpose/classification and explicit contract identifiers only. It preserves unknown target branches, current implementation status, and lineage for refs not yet reconciled."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29T1944Z.json",
+          "sha": "b30b0b8daf53a42b8ec650608347ea16bcaba366",
+          "detail": "Read-only refresh captured 2026-11-29T19:44:02Z at Product main ad999c3/tree b475c4fb, development c0f73d7/tree a862975b, and Design System main 9613116/tree f7939a9e. Product: 7 refs including the inventory authoring branch, 1 open PR (#634), 16 open issues; Design System: 2 refs, no open PRs/issues. Recursive Product tree delta: 6 main-only, 657 development-only, 118 same-path/different-blob; commit comparison: development +734, main +65, merge base 221b54b2. This is not a whole-tree merge recommendation. PR #634 exact-head preview fixture run #46297252268 passed marker attestation; authenticated Admin save/reload and public projection remain unverified. First-pass issue mapping remains incomplete; retain partial."
         }
       ],
-      "nextAction": "Reconcile all retained Product refs to exact PR/commit lineage; review each open issue against current code, tests and consumers to establish current purpose, classification, ARC relationship and target branch (or justified not-applicable). Then run the manifest integrity/BT-00 validation and update the assessment; keep partial until the exit criterion is met."
+      "nextAction": "Complete and persist the issue-to-source/test/consumer/ARC map and exact target-branch or justified N/A for each active item; reconcile exact lineage for all retained refs. Re-run manifest integrity/BT-00 on the refreshed references, then update the assessment. Keep partial until every active issue/ref has verified identity, purpose, target branch and classification."
     },
     {
       "order": 5,
