@@ -553,9 +553,14 @@
           "source": "Product PR #624 exact-head Buyer browser and impact inventory",
           "sha": "f839c75a996bfb994c0c6e1ef74d3c58c2415e91",
           "detail": "On the exact PR head, Flow browser run #46282355080 passed the hierarchy-driven Buyer layout, V3/V5 publication behavior including the new finish-availability case, and responsive navigation steps. Impact-plan/inventory run #46282355081 passed both jobs. The local V5 fixture proves a disabled global finish is absent, a valid authored global default remains selected, and a local finish is absent after an association is removed but remains selectable for the retained module. Path: V5 -> allowlisted Buyer DTO -> actual Buyer DOM. The failed earlier candidate established that V5 rejects a disabled initial finish before Buyer delivery; no invalid published default is claimed. No hosted Identity/Blob proof."
+        },
+        {
+          "source": "Product PR #625 exact-head Buyer price consumer proof",
+          "sha": "0391d4b3afa0d989765d4b84f35db06284494643",
+          "detail": "Extended the existing Buyer V5 browser flow with an authored itemBase price change on module-01. Exact-head Flow browser run #46283493846 passed, including the V5 -> allowlisted Buyer DTO -> rendered module price breakdown assertion; the remaining existing layout, parity/fail-closed, and responsive-navigation steps also passed. Impact-plan and generated-inventory run #46283493788 passed on the same exact head. This is local V5/Buyer consumer evidence only; no hosted Identity/Blob or persistence claim."
         }
       ],
-      "nextAction": "Expand the assertion-to-contract-to-risk matrix across remaining Buyer/Admin families. Keep hosted Identity/Blob, broader defaults and compatibility coverage separate; do not close TST-002 from these bounded slices."
+      "nextAction": "Continue the assertion-to-contract-to-risk matrix for remaining Buyer/Admin pricing roles, defaults, compatibility and persisted-field round trips. Keep hosted Identity/Blob and broader route closure separate; do not close TST-002 from this bounded price-consumer proof."
     },
     {
       "order": 21,
@@ -1110,9 +1115,14 @@
           "source": "Product PR #624 exact-head Buyer browser and impact inventory",
           "sha": "f839c75a996bfb994c0c6e1ef74d3c58c2415e91",
           "detail": "On the exact PR head, Flow browser run #46282355080 passed the hierarchy-driven Buyer layout, V3/V5 publication behavior including the new finish-availability case, and responsive navigation steps. Impact-plan/inventory run #46282355081 passed both jobs. The local V5 fixture proves a disabled global finish is absent, a valid authored global default remains selected, and a local finish is absent after an association is removed but remains selectable for the retained module. Path: V5 -> allowlisted Buyer DTO -> actual Buyer DOM. The failed earlier candidate established that V5 rejects a disabled initial finish before Buyer delivery; no invalid published default is claimed. No hosted Identity/Blob proof."
+        },
+        {
+          "source": "Product PR #625 exact-head Buyer price consumer proof",
+          "sha": "0391d4b3afa0d989765d4b84f35db06284494643",
+          "detail": "Extended the existing Buyer V5 browser flow with an authored itemBase price change on module-01. Exact-head Flow browser run #46283493846 passed, including the V5 -> allowlisted Buyer DTO -> rendered module price breakdown assertion; the remaining existing layout, parity/fail-closed, and responsive-navigation steps also passed. Impact-plan and generated-inventory run #46283493788 passed on the same exact head. This is local V5/Buyer consumer evidence only; no hosted Identity/Blob or persistence claim."
         }
       ],
-      "nextAction": "Complete the remaining V5 schema, DTO, price, defaults and compatibility slices with consumer-level assertions. Keep hosted Identity/Blob save/readback and full route closure as explicit unknowns; this finish slice does not close DOM-001."
+      "nextAction": "Complete remaining V5 schema, DTO, pricing-role, defaults and compatibility slices with consumer-level assertions. Keep hosted Identity/Blob save/readback and full route closure as explicit unknowns; this authored base-price slice does not close DOM-001."
     },
     {
       "order": 36,
