@@ -38,18 +38,6 @@
         "mergedDevelopmentSha": "58056b4450590bc1a03d865f0c7a031502e03d66",
         "treeSha": "e4396674487e13447b623253ebe487038dc98420"
       }
-    },
-    {
-      "branch": "codex/v09-loc006-register-correction-20261126",
-      "sha": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86",
-      "reason": "merged-pull-request-head",
-      "allowDelete": true,
-      "evidence": {
-        "pullRequest": 479,
-        "mergedDevelopmentSha": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86",
-        "treeSha": "fe2b2b5b2891fc83929d9058ba8c314ec4e69a99"
-      },
-      "note": "PR #479 is merged. The exact current branch head is its squash merge commit and is already in live development ancestry; no open PR head references this ref. The retirement workflow must reobserve and prove exact preservation, protection status, and readback before deleting only this ref."
     }
   ]
 }

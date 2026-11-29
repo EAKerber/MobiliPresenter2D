@@ -163,9 +163,19 @@ def verify_squash_merge(repository: str, token: str, entry: dict,
     pr_number, merge_sha = proof["pullRequest"], proof["mergeCommit"]
     pr = api_get(repository, f"pulls/{pr_number}", token)
     pr_head, pr_base = pr.get("head") or {}, pr.get("base") or {}
+    ref_identity = proof.get("mode", "exact-pr-head")
+    exact_pr_head = (
+        ref_identity == "exact-pr-head"
+        and pr_head.get("ref") == name
+        and pr_head.get("sha") == head_sha
+    )
+    exact_merge_commit_alias = (
+        ref_identity == "merge-commit-alias"
+        and head_sha == merge_sha
+    )
     if (pr.get("state") != "closed" or not pr.get("merged_at")
             or pr.get("merge_commit_sha") != merge_sha
-            or pr_head.get("ref") != name or pr_head.get("sha") != head_sha
+            or not (exact_pr_head or exact_merge_commit_alias)
             or (pr_head.get("repo") or {}).get("full_name") != repository
             or pr_base.get("ref") != control_branch
             or (pr_base.get("repo") or {}).get("full_name") != repository):
@@ -211,6 +221,7 @@ def verify_squash_merge(repository: str, token: str, entry: dict,
         "mergeCommit": merge_sha, "treeSha": original_tree,
         "controlSha": control_sha, "controlBranch": control_branch,
         "mergedTreeSha": merged_tree,
+        "refIdentity": "merge-commit-alias" if exact_merge_commit_alias else "exact-pr-head",
         **preservation,
     }
 
