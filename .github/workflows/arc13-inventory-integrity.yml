@@ -22,6 +22,7 @@ on:
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc03c-source-authority.test.mjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
   push:
     branches: [main, development]
@@ -43,6 +44,7 @@ on:
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc03c-source-authority.test.mjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
 
 permissions:
@@ -72,6 +74,8 @@ jobs:
           node --test tests/technical-drawings-copy.test.cjs
       - name: Confirm the generated report remains tracked
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
+      - name: Verify authoritative static-page source and catalog contracts
+        run: node --test tests/arc03c-source-authority.test.mjs
       - name: Regenerate the candidate inventory
         run: npm run inventory --prefix tools/arc13
       - name: Verify provenance coverage and unreviewed status
@@ -114,6 +118,61 @@ jobs:
           assert.equal(summary.primaryPageAuthoringMappedOccurrences,
             inventory.entries.filter((entry) => entry.authoring?.status === 'mapped'
               && ['app/index.html', 'app/about/index.html', 'app/how-it-works/index.html', 'app/viewer/index.html'].includes(entry.source)).length);
+          const bootstrapFailureSources = inventory.sourceEntries.filter((entry) =>
+            entry.source === 'app/core/ui-copy.js'
+            && entry.sourceRole === 'error-message-source'
+            && entry.valuePath?.startsWith('admin.loadState.bootstrapFailures.'));
+          assert.deepEqual(
+            bootstrapFailureSources.map((entry) => entry.valuePath).sort(),
+            ['admin.loadState.bootstrapFailures.forbidden', 'admin.loadState.bootstrapFailures.invalid',
+              'admin.loadState.bootstrapFailures.network', 'admin.loadState.bootstrapFailures.unauthorized',
+              'admin.loadState.bootstrapFailures.unavailable'].sort(),
+            'the five fixed Admin bootstrap messages must be catalogued as bounded UI copy'
+          );
+          for (const source of bootstrapFailureSources) {
+            assert.equal(source.consumerRefs?.length, 1, `${source.valuePath} has one proven Admin sink`);
+            assert.equal(source.consumerRefs[0].sink, 'helper:setMessage');
+            assert.equal(source.consumerRefs[0].flow, 'bounded-custom-error-to-admin-status');
+            assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/admin']);
+          }
+          const viewerDetailHeadingSources = inventory.sourceEntries.filter((entry) =>
+            entry.source === 'app/core/ui-copy.js'
+            && entry.sourceRole === 'detail-heading'
+            && entry.valuePath?.startsWith('viewer.detailHeadings.'));
+          assert.deepEqual(
+            viewerDetailHeadingSources.map((entry) => entry.valuePath).sort(),
+            ['viewer.detailHeadings.components', 'viewer.detailHeadings.requirements'],
+            'the two fixed Viewer detail headings must be catalogued'
+          );
+          for (const source of viewerDetailHeadingSources) {
+            assert.equal(source.consumerRefs?.length, 1, `${source.valuePath} has one proven Viewer sink`);
+            assert.equal(source.consumerRefs[0].sink, 'helper:element');
+            assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-viewer-detail-heading');
+            assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/viewer/']);
+          }
+          const viewerFixedSources = inventory.sourceEntries.filter((entry) =>
+            entry.source === 'app/core/ui-copy.js' && entry.sourceRole === 'fixed-viewer-copy');
+          assert.equal(viewerFixedSources.length, 19, 'the bounded Viewer copy family must remain inventoried');
+          for (const source of viewerFixedSources) {
+            assert.equal(source.consumerRefs?.length, 1, `${source.valuePath} has one proven consumer`);
+            assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-viewer');
+          }
+          const drawingSources = inventory.sourceEntries.filter((entry) =>
+            entry.source === 'app/core/ui-copy.js' && entry.sourceRole === 'technical-drawing-copy');
+          assert.equal(drawingSources.length, 8);
+          for (const source of drawingSources) {
+            assert.equal(source.consumerRefs?.length, source.valuePath.endsWith('.amplification') ? 2 : 1,
+              `${source.valuePath} has its bounded consumers`);
+            for (const consumer of source.consumerRefs) {
+              assert.equal(consumer.flow, 'bounded-catalog-copy-to-technical-drawing');
+              assert.deepEqual(consumer.routeConsumers, ['/config/', '/viewer/']);
+            }
+          }
+          assert(!inventory.sourceEntries.some((entry) =>
+            entry.source === 'app/core/admin-bootstrap-retry.mjs'
+            && entry.sourceRole === 'error-message-source'
+            && entry.consumerLinkStatus === 'declared-sink-not-indexed'),
+          'bootstrap error message catalog sources must resolve through the explicit source mapping');
           console.log(JSON.stringify(summary, null, 2));
           NODE
       - name: Confirm the tracked report is reproducible
