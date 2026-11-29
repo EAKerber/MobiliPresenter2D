@@ -169,7 +169,7 @@ async function main() {
       await page.locator('#moduleList [data-select-entity="module-01"]').click();
       const renderedBaseAmount = page.locator(".module-detail__price-breakdown dd strong").first();
       await renderedBaseAmount.waitFor({ state: "visible" });
-      assert.match(await renderedBaseAmount.textContent(), /1\\.234,56/,
+      assert.match(await renderedBaseAmount.textContent(), /1\.234,56/,
         "Buyer renders the V5-authored base amount through the published DTO");
       console.log("M2D_BUYER_V5_PRICE_CONSUMER PASS");
       return { moduleId: "module-01", authoredBaseCents: 123456, renderedBaseAmount: true };
