@@ -23,6 +23,7 @@ on:
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -48,6 +49,7 @@ on:
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tests/arc13_line_ending_normalization_test.py'
+      - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -80,8 +82,8 @@ jobs:
         run: node tests/ui-theme-contract.cjs
       - name: Verify shared technical drawing descriptions and fallback
         run: node --test tests/technical-drawings-copy.test.cjs
-      - name: Verify primary page compiler output
-        run: node scripts/compile-primary-pages.mjs --check
+      - name: Verify primary page source authority and compiler output
+        run: node --test tests/arc03c-source-authority.test.mjs
       - name: Confirm the generated report remains tracked
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Regenerate the candidate inventory
