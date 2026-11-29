@@ -1,0 +1,380 @@
+{
+  "schema": "PlanV09ReferenceInventory/1",
+  "capturedAt": "2026-11-29T17:56:00Z",
+  "method": "Read-only GitHub REST reads; exact refs/tree SHAs; tree comparison; open issue/PR queries. No source refs were changed by collection.",
+  "purpose": "Partial MD-001 inventory snapshot; status is not completion evidence.",
+  "repositories": {
+    "product": {
+      "url": "https://github.com/EAKerber/MobiliPresenter2D",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "3f5bd64b4da46b3100988986700bd0da8551a3a0",
+          "tree": "e892935abbd82b23c6fe0a4309ce338135454cd0",
+          "role": "production_stable"
+        },
+        {
+          "name": "development",
+          "sha": "e13d50cf99eed38762d92e76e87646df2a1fc6bd",
+          "tree": "2d042a320d7f438d38476cd856f716227e94a4a6",
+          "role": "integration_buffer"
+        },
+        {
+          "name": "codex/dom001-admin-form-map-index-20261126",
+          "sha": "f75affc29e8c035c5aacedb729ecf89e43dd0c6f",
+          "purpose": "name indicates Admin form-map index; exact purpose/PR relation not verified",
+          "status": "unclassified_ref"
+        },
+        {
+          "name": "codex/tst001-current-inventory-20261126",
+          "sha": "01063ff38bd30d31efd9dfc0d5c68452919147a7",
+          "purpose": "name indicates current TST-001 inventory; exact purpose/PR relation not verified",
+          "status": "unclassified_ref"
+        },
+        {
+          "name": "codex/tst001-exact-ref-inventory-20261126",
+          "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+          "purpose": "name indicates exact-ref TST-001 inventory; exact purpose/PR relation not verified",
+          "status": "unclassified_ref"
+        },
+        {
+          "name": "codex/v09-hygiene-ancestor-retirement-20261129",
+          "sha": "f14a23486d02835f70ec062907116ad6b56f90c3",
+          "purpose": "failed-closed hygiene audit, PR #632",
+          "status": "closed_unmerged_pr",
+          "pr": "https://github.com/EAKerber/MobiliPresenter2D/pull/632"
+        },
+        {
+          "name": "codex/v09-loc006-register-correction-20261126",
+          "sha": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86",
+          "purpose": "name indicates LOC-006 register correction; exact current PR relation not verified",
+          "status": "unclassified_ref"
+        }
+      ],
+      "currentRefsReadAtCapture": "8 branch refs including this inventory authoring branch; protection field reported false for these refs by branches API; ruleset coverage not queried.",
+      "openPullRequests": [],
+      "openPullRequestCount": 0,
+      "openIssues": [
+        {
+          "number": 232,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/232",
+          "title": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main",
+          "state": "open",
+          "createdAt": "2026-10-22T20:26:29Z",
+          "updatedAt": "2026-10-26T02:16:24Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "infrastructure/test",
+          "explicitContractMentions": [
+            "CI-BASELINE-01"
+          ],
+          "purpose": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 229,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/229",
+          "title": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona",
+          "state": "open",
+          "createdAt": "2026-10-21T12:38:04Z",
+          "updatedAt": "2026-10-21T18:43:47Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "roadmap",
+          "explicitContractMentions": [
+            "NAV-005",
+            "NAV-004"
+          ],
+          "purpose": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 228,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/228",
+          "title": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão",
+          "state": "open",
+          "createdAt": "2026-10-21T12:34:41Z",
+          "updatedAt": "2026-10-21T18:43:51Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "implementation",
+          "explicitContractMentions": [
+            "NAV-005"
+          ],
+          "purpose": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 227,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/227",
+          "title": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo",
+          "state": "open",
+          "createdAt": "2026-10-21T12:34:39Z",
+          "updatedAt": "2026-10-21T14:39:04Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "implementation",
+          "explicitContractMentions": [
+            "NAV-005"
+          ],
+          "purpose": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 225,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/225",
+          "title": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)",
+          "state": "open",
+          "createdAt": "2026-10-21T12:34:34Z",
+          "updatedAt": "2026-10-21T16:30:49Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "implementation",
+          "explicitContractMentions": [
+            "NAV-005",
+            "NAV-004"
+          ],
+          "purpose": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 222,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/222",
+          "title": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção",
+          "state": "open",
+          "createdAt": "2026-10-20T00:03:27Z",
+          "updatedAt": "2026-10-20T00:03:27Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "bug/fix",
+          "explicitContractMentions": [],
+          "purpose": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 218,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/218",
+          "title": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado",
+          "state": "open",
+          "createdAt": "2026-10-19T03:18:24Z",
+          "updatedAt": "2026-10-19T03:23:58Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "implementation",
+          "explicitContractMentions": [
+            "NAV-005"
+          ],
+          "purpose": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 216,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/216",
+          "title": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos",
+          "state": "open",
+          "createdAt": "2026-10-18T23:04:12Z",
+          "updatedAt": "2026-10-23T03:21:17Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "accessibility/visual",
+          "explicitContractMentions": [],
+          "purpose": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 215,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/215",
+          "title": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página",
+          "state": "open",
+          "createdAt": "2026-10-18T23:04:09Z",
+          "updatedAt": "2026-10-18T23:04:09Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "bug/fix",
+          "explicitContractMentions": [
+            "NAV-004"
+          ],
+          "purpose": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 213,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/213",
+          "title": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login",
+          "state": "open",
+          "createdAt": "2026-10-18T23:04:02Z",
+          "updatedAt": "2026-10-21T13:53:59Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "bug/fix",
+          "explicitContractMentions": [],
+          "purpose": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 212,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/212",
+          "title": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login",
+          "state": "open",
+          "createdAt": "2026-10-18T21:05:18Z",
+          "updatedAt": "2026-10-21T13:53:55Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "bug/fix",
+          "explicitContractMentions": [],
+          "purpose": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 208,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/208",
+          "title": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS",
+          "state": "open",
+          "createdAt": "2026-10-16T23:48:18Z",
+          "updatedAt": "2026-10-19T06:19:02Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "audit",
+          "explicitContractMentions": [
+            "DS-04"
+          ],
+          "purpose": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 207,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/207",
+          "title": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer",
+          "state": "open",
+          "createdAt": "2026-10-16T01:05:58Z",
+          "updatedAt": "2026-10-16T01:05:58Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "backlog",
+          "explicitContractMentions": [
+            "DS-03"
+          ],
+          "purpose": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 206,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/206",
+          "title": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras",
+          "state": "open",
+          "createdAt": "2026-10-16T01:05:56Z",
+          "updatedAt": "2026-10-16T01:05:56Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "backlog",
+          "explicitContractMentions": [
+            "DS-01"
+          ],
+          "purpose": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 205,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/205",
+          "title": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode",
+          "state": "open",
+          "createdAt": "2026-10-16T01:05:54Z",
+          "updatedAt": "2026-10-16T01:05:54Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "backlog",
+          "explicitContractMentions": [
+            "DS-01"
+          ],
+          "purpose": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        },
+        {
+          "number": 192,
+          "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/192",
+          "title": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário",
+          "state": "open",
+          "createdAt": "2026-10-11T00:41:06Z",
+          "updatedAt": "2026-10-12T14:19:15Z",
+          "classificationBasis": "title_and_explicit_labels_only",
+          "provisionalClassification": "implementation",
+          "explicitContractMentions": [
+            "CP-PUBLIC"
+          ],
+          "purpose": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário",
+          "targetBranch": "unknown_no_linked_open_pr",
+          "currentImplementationStatus": "not_reconciled_from_issue_body",
+          "labels": []
+        }
+      ],
+      "openIssueCount": 16,
+      "mainVsDevelopmentTreeDelta": {
+        "exactTreeRead": true,
+        "mainOnlyPaths": 6,
+        "developmentOnlyPaths": 432,
+        "samePathDifferentBlob": 80,
+        "pathsAbsentOrDifferentFromDevelopmentPerspective": 512,
+        "compareEndpointLimit": "REST compare file listing is capped at 300; these counts come from complete recursive tree reads, not the capped file list.",
+        "mergeRecommendation": "none",
+        "note": "Divergence is inventory evidence, not approval or a safe whole-tree merge."
+      }
+    },
+    "designSystem": {
+      "url": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem",
+      "branches": [
+        {
+          "name": "main",
+          "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+          "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+          "role": "canonical"
+        },
+        {
+          "name": "proposal/ds-hygiene-vnext-batch-20261128",
+          "sha": "d4a2b205d00bb850da55c1369f3e1092c8d4a8a8",
+          "purpose": "hygiene batch for already-integrated PRs #142–#144; PR #146 merged at 56e964b242c70a6073d41fcbb4041a9ddc0915e8",
+          "status": "integrated_pr_head_retained",
+          "pr": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/146"
+        }
+      ],
+      "openPullRequestCount": 0,
+      "openIssueCount": 0
+    }
+  },
+  "activeItemClassification": {
+    "openIssuesInterpretation": "GitHub-open records. Titles provide a bounded purpose/classification; some bodies contain historical refs or merged PRs, so current implementation status and target branch are not inferred.",
+    "targetBranch": "unknown unless a linked active PR states it; no active Product PRs were returned.",
+    "contractMapping": "Only explicit contract IDs found in issue title/body are listed. No implicit ARC satisfaction is claimed.",
+    "pullRequestTypeClassification": "No open PRs were present in either repository at capture time, so there are no active PRs to classify."
+  },
+  "relatedExistingEvidence": {
+    "opsSnapshotObservation": "bad98b8295d6ba31d63723bab7a288cafd0ae27ccaf5a85b6cd773e237468666",
+    "opsSnapshotValidation": "PASS; 125 Annex IDs matched; zero missing/duplicates; no invalid edges/cycles.",
+    "staleOrPartialSlices": "Existing GIT-003/TST-001/ARC-13 inventories point to older refs and are supporting history only, not current MD-001 proof."
+  },
+  "limitations": [
+    "Issue purpose and category are provisionally based on title and explicit identifiers; body-level implementation status was not reconciled against current source/tests.",
+    "No open PRs were found; closed PR lineage for all retained Product refs was not exhaustively queried.",
+    "Branch API protection=false is not a complete ruleset audit.",
+    "The inventory does not assess release approval, runtime behavior, or merge safety."
+  ],
+  "md001Assessment": {
+    "status": "partial",
+    "reason": "Current refs, exact trees, open PR/issue identities, and tree delta are recorded; retained refs and open issue target/purpose-to-current-consumer mapping remain incompletely reconciled.",
+    "nextAction": "Resolve remaining Product ref lineage and reconcile each GitHub-open issue with current code/tests/consumers; record explicit target branch or justified not-applicable, then revalidate the manifest and update MD-001."
+  }
+}
