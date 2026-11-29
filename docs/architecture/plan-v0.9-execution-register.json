@@ -545,9 +545,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "Direct editorial scripts, shared theme/catalog and viewer CSS were missing from some navigation gates despite runtime consumers. Candidate extends exact path filters and matching crosswalk, without removing any existing gate or broadening private/manifest scope."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Updated crosswalk and actual workflow filters match editorial/theme/header consumer paths; independent Viewer gate watches shared header/menu CSS. Existing manifest-only exclusion remains safe."
         }
       ],
-      "nextAction": "Validate exact candidate workflow reachability, then proceed with other independent test families."
+      "nextAction": "Continue auditing unrelated gate families."
     },
     {
       "order": 22,
@@ -1113,14 +1118,20 @@
       "chapter": "III",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "Existing ui-theme-focus-token-contract.cjs proves unique light #6e512e/dark #d8bc7c token definitions and global CSS consumers; #612 NAV and VIS-002C/CSS-00 gates pass. The alias is distinct from full visual conformity."
+        }
+      ],
+      "nextAction": "Measure computed focus color/width/offset per relevant keyboard consumer against baseline and separate VIS-002 discrepancies."
     },
     {
       "order": 41,
@@ -1364,11 +1375,11 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -1380,9 +1391,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "Source-authority test and generated manifest prove three primary pages plus independent Viewer copy compilation, including drift, malformed sources, static accessibility labels, and catalog escaping. Netlify build invokes npm run build which calls compiler --build. Candidate adds explicit private-shell byte preservation in isolated compiler build; Viewer never uses the primary fragment."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Source authority test executes through the ARC13 gate and NAV browser; generated provenance and HTML match authorial sources, negative slot/schema/link/drift fixtures pass, new isolated --build preserves all four private shell bytes. Viewer independently authored with catalog compilation only. Actual Netlify build definition invokes the compiler. #608 previous main promotion and exact production deploy were verified. New private-shell regression and future main-bound gate definitions remain development-only."
         }
       ],
-      "nextAction": "Confirm isolated private-shell regression and exact source-authority gate; distinguish Viewer independent authored copy from primary composition. Audit contribution guidance and complete DoD."
+      "nextAction": "DoD met for the development buffer. Follow README authoring/sync/check convention; preserve generated artifact readback and Viewer independence. Selective main promotion deferred."
     },
     {
       "order": 53,
@@ -1391,20 +1407,25 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "All three primary consumers and independent Viewer load app/landing/header-menu.js exactly once. Controller blob b56900009aca9cc7212b5f2134a310ff539be86b and editorial JS blobs are equal on both refs. Shared navigation suite at blob 89df67df3b8abcf79d08219fe211328f56d451c4 checks initial/keyboard/pointer/escape/focus/CTA reflow and route-specific interactions. #607 and #608 exact NAV gates passed. Existing suite lacked explicit Landing carousel isolation; development path filters missed several direct editorial consumers."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Three primary route consumers load the same controller once; source-ownership guard excludes editorial controllers; keyboard/pointer/Escape/CTA focus/reflow and route-specific interactions pass. Added carousel regression reproduced a real WebKit pagination mismatch (run 46224608419, scroll offset 603 vs extent 1220 while last card visible); removed mobile track width:max-content, retained flex basis and both-engine page/visibility/indicator assertions."
         }
       ],
-      "nextAction": "Validate new carousel and source-ownership assertions through exact candidate CI. Then close the controller DoD if all scoped evidence is satisfied; no main promotion."
+      "nextAction": "DoD met on development. Preserve controller and independent editorial interactions; defer main promotion and cache version review."
     },
     {
       "order": 54,
@@ -1424,9 +1445,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "Primary fragment/route compiler and generated pages exist; #607/#608 exact browser gates passed, including 275/288/290/291/320 px narrow-fit behavior, CTA placement, active route, focus, both engines and themes. CSS and HTML differ by line endings or cache query strings in several files, not sufficient evidence of semantic divergence. Full homologation/zoom and current readback still require review."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Shared primary header generation and both-engine narrow-fit, theme, CTA and focus checks pass. Separate zoom/text-enlargement and homologation review remain open."
         }
       ],
-      "nextAction": "Review explicit zoom/text enlargement and approval evidence before closing. No main promotion."
+      "nextAction": "Review zoom/text enlargement and explicit homologation evidence before complete closure; no main promotion."
     },
     {
       "order": 55,
@@ -1468,9 +1494,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "Existing 124-case shared NAV suite and independent 20-case Viewer suite cover routes, two engines, two themes, focus and geometry. Direct implementation paths missing from gate triggers were identified; candidate extends trigger and advisory mappings and preserves exact-manifest exclusion."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Existing 124 navigation and 20 Viewer depth-2 scenarios now watch direct editorial/header/theme consumer paths; exact manifest exception remains protected by ARC13. Crosswalk includes carousel isolation with actual WebKit fix. Main-bound gate definition updates remain development-only."
         }
       ],
-      "nextAction": "Validate candidate gates and separate zoom/text-scale and route-specific receipt obligations; retain partial until complete."
+      "nextAction": "Complete explicit zoom/text-scale and route-specific receipt review; keep main unchanged."
     },
     {
       "order": 57,
@@ -1479,20 +1510,25 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "Viewer independent header has right-side Ambientes/theme/menu order, no active route, shared controller and an independently scoped 20-case geometry/browser suite. Both refs carry identical Viewer CSS and shared controller. Development Viewer gate did not watch shared menu and theme CSS; correction proposed in the candidate."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. The 20-case depth-2 Viewer matrix and additional Viewer copy/fallback/selection checks pass. Current DOM and visual order logo left, Ambientes/theme/menu right, no aria-current, single header/controller, 320–1366 widths and both palettes are proven; shared source paths now trigger the separate gate. Main remains unchanged."
         }
       ],
-      "nextAction": "Run exact development depth-2 gate with repaired shared input reachability; verify historical/current approved intent and exact main evidence separately."
+      "nextAction": "DoD met for development's branch-target. Retain independent Viewer header and explicit publication/approval scope."
     },
     {
       "order": 58,
@@ -1517,14 +1553,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "ui-theme.js blob 8c212061cf6c8f46099f23c28cf297cfb48ce50d is identical in main/development, centralizes storage, system preference, early bootstrap, brand selection and slot insertion. Eight shells load it; public and Viewer slots proven by #612, private slot proof remains separate. Existing fallback/context branches do not by themselves justify a universal mount API."
+        }
+      ],
+      "nextAction": "Audit private slot consumers and real DOM evidence before simplifying; prefer current stable slots absent demonstrated benefit."
     },
     {
       "order": 60,
@@ -1533,14 +1575,20 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "Current ui-theme-contract is invoked by development app npm test, ARC13 and Viewer semantic gate; it validates VM-based auto/explicit/storage/brand and catalog failure cases. Historical literal URL tokens differ between main and development despite identical shared controller source; token spelling is not normative. Current candidate preserves versioned exact asset URLs and synchronous order, adds actual public browser touch geometry and keyboard/system/brand/persistence transitions."
+        }
+      ],
+      "nextAction": "Validate new focused public browser theme assertions. Private shell real control placement/focus and full TOK-02/CMP-007 review remain open."
     },
     {
       "order": 61,
@@ -2404,11 +2452,11 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -2420,9 +2468,14 @@
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
           "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
           "detail": "Versioned frozen M2DUIStringCatalog/1 pt-BR consumed by static compiler and classic UI theme/menu; source-authority tests cover blank/schema/locale rejection and escaping; ui-theme-contract tests explicit fallback for missing/blank keys and missing catalog. Separate complete consumer/parameter inventory belongs to LOC-007. LOC-002 classification remains partial."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Canonical frozen M2DUIStringCatalog/1 pt-BR is versioned and consumed by the static compiler, theme/menu, Admin/Viewer and technical-drawing consumers. Existing test suite validates exact approved labels, absent/blank keys and catalog fallback, schema/locale rejection, HTML escaping and provenance. No external service or heavy runtime dependency. DoD is foundation; complete classification (LOC-002) and dynamic/parameter coverage (LOC-007) remain distinct."
         }
       ],
-      "nextAction": "Confirm the bounded foundation DoD against active gates and maintenance conventions; keep unresolved semantic classification in LOC-002 and comprehensive coverage in LOC-007."
+      "nextAction": "Foundation DoD met; maintain the documented catalog/authoring convention. Continue LOC-002/007 without treating foundation closure as full extraction."
     },
     {
       "order": 104,
@@ -2744,9 +2797,14 @@
           "source": "Product #609 exact-head ARC-13 gate #46222175374",
           "sha": "104f3671c236202b04f32a738cffdd55005716b0",
           "detail": "The active development gate now executes the source-authority test; #608 main ARC-13 gate #46222073409 also passed, and production deploy 6b0ba1662a291b5a348eb58f was verified ready on a2630b15. Static source authority is no longer a manual-only check. Full dynamic key/parameter/unused-key and semantic coverage remains incomplete."
+        },
+        {
+          "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "Existing ARC13 and technical copy gates pass on #612. The next candidate adds source-literal duplicate/shape/placeholder syntax checks using pinned Acorn and runtime-export equality, not full dynamic consumer-key validation."
         }
       ],
-      "nextAction": "Inspect actual catalog exports, consumer fallbacks and remaining key classifications; do not infer complete LOC-007 from source authority alone."
+      "nextAction": "Validate the candidate catalog structure test; audit actual parameter sets, dynamic consumers, unused keys and semantic classifications separately."
     },
     {
       "order": 109,

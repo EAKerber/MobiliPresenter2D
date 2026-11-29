@@ -215,16 +215,28 @@ assert(privateMenuCode.includes('if (logoutButton.hasAttribute("data-private-log
 assert(code.includes("function getCopy(path, fallback)") &&
   code.includes('COPY.schema !== COPY_SCHEMA') &&
   code.includes('typeof value === "string"'), "catalog resolver detects invalid schema and missing/non-string keys");
+// A versioned asset URL is a deployment contract; its historical token is not.
+// Count actual tags, preserve synchronous bootstrap order and reject missing versions.
+function versionedTag(html, tagName, attribute, assetPath, file) {
+  const matches = [...html.matchAll(new RegExp("<" + tagName + "\\b[^>]*>", "gi"))]
+    .flatMap((match) => {
+      const value = match[0].match(new RegExp("\\s" + attribute + '="([^"]+)"'))?.[1];
+      if (!value || value.split("?")[0] !== assetPath) return [];
+      return [{ tag: match[0], index: match.index, value }];
+    });
+  assert.equal(matches.length, 1, file + " loads " + assetPath + " exactly once");
+  const match = matches[0];
+  assert.match(match.value.slice(assetPath.length), /^\?v=[a-zA-Z0-9_-]+$/, file + " uses a versioned URL for " + assetPath);
+  return match;
+}
 for (const file of ["app/index.html", "app/about/index.html", "app/how-it-works/index.html", "app/viewer/index.html"]) {
-  assert(read(file).includes("header-menu.js?v=arc13-loc003-copy-1"), file + " busts the old public menu controller cache");
+  versionedTag(read(file), "script", "src", "/landing/header-menu.js", file);
 }
 const privateNavigationRevisions = new Set();
 for (const file of ["app/access/index.html", "app/access/manage.html", "app/admin.html", "app/config/index.html"]) {
   const privateNavigation = read(file).match(/private-navigation\.bundle\.js\?v=([a-zA-Z0-9_-]+)/);
   assert(privateNavigation, file + " loads a versioned private menu bundle");
   privateNavigationRevisions.add(privateNavigation[1]);
-  const copyRevision = file === "app/config/index.html" ? "shared-technical-copy-1" : "arc13-loc006-config-mini-scene-labels-1";
-  assert(read(file).includes("ui-copy.js?v=" + copyRevision), file + " busts the old shared copy catalog cache");
 }
 assert.equal(privateNavigationRevisions.size, 1, "private pages use the same menu bundle revision");
 for (const file of ["app/access/index.html", "app/access/manage.html", "app/admin.html"]) {
@@ -272,20 +284,15 @@ const shells = [
 ];
 for (const file of shells) {
   const html = read(file);
-  const copyVersion = ["app/index.html", "app/about/index.html", "app/how-it-works/index.html"].includes(file)
-    ? "arc13-loc004-comparison-copy-1"
-    : file === "app/viewer/index.html"
-      ? "shared-technical-copy-1"
-    : file === "app/config/index.html"
-      ? "shared-technical-copy-1"
-    : ["app/access/index.html", "app/access/manage.html", "app/admin.html"].includes(file)
-      ? "arc13-loc006-config-mini-scene-labels-1"
-    : "arc13-loc003-copy-1";
-  assert(html.includes(`src="/core/ui-copy.js?v=${copyVersion}"`), file + " copy catalog bootstrap");
-  assert(html.includes('src="/core/ui-theme.js?v=arc13-loc003-copy-1"'), file + " theme bootstrap");
-  assert(html.indexOf("ui-copy.js") < html.indexOf("ui-theme.js"), file + " copy catalog before theme bootstrap");
-  assert(html.includes('href="/ui-theme.css?'), file + " theme CSS");
-  assert(html.indexOf("ui-theme.js") < html.indexOf("ui-theme.css"), file + " theme before stylesheet");
+  const catalogTag = versionedTag(html, "script", "src", "/core/ui-copy.js", file);
+  const themeTag = versionedTag(html, "script", "src", "/core/ui-theme.js", file);
+  const themeStyle = versionedTag(html, "link", "href", "/ui-theme.css", file);
+  assert(catalogTag.index < themeTag.index && themeTag.index < themeStyle.index,
+    file + " initializes the catalog, then the theme, before the theme stylesheet");
+  for (const tag of [catalogTag, themeTag]) {
+    assert.doesNotMatch(tag.tag, /\s(?:async|defer)(?=[\s=>])|\stype="module"/i,
+      file + " must load the preference bootstrap synchronously");
+  }
   if (file === "app/access/index.html") continue;
   assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
@@ -305,9 +312,6 @@ assert(read("app/admin.html").includes('<strong class="visually-hidden" data-adm
   "Admin keeps its visually-hidden brand text");
 assert(read("app/config/index.html").includes('<h1 class="visually-hidden">Casa em Módulos</h1>'),
   "Config keeps a real visually-hidden page heading");
-for (const file of ["app/admin.html", "app/config/index.html"]) {
-  assert(read(file).includes('href="/ui-theme.css?v=arc03-fnd01-v1"'), file + " refreshes the shared utility cache for its consumer");
-}
 const navCSS = read("app/landing/landing.css");
 assert(navCSS.includes('.site-header nav a[aria-current="page"]'), "shared active navigation styling");
 for (const file of ["app/index.html", "app/about/index.html", "app/how-it-works/index.html"]) {
@@ -523,6 +527,12 @@ function harness(osDark, initialMode, copyOverride) {
   vm.runInNewContext(code, { window, document }, { filename: "app/core/ui-theme.js" });
   return { hooks, media, attrs, saved, window, images, themeLabels, warnings };
 }
+// A key that fails repeatedly emits one diagnostic, not one per render.
+const malformedLocale = harness(false, null, { ...copy, locale: "en-US" });
+assert.equal(malformedLocale.window.CASA_UI_THEME.getCopy("navigation.menu.close", "Fechar menu"), "Fechar menu");
+malformedLocale.window.CASA_UI_THEME.getCopy("navigation.menu.close", "Fechar menu");
+assert.equal(malformedLocale.warnings.filter((message) => message.includes("navigation.menu.close")).length, 1,
+  "a missing/invalid catalog key is diagnosed once and has an explicit fallback");
 const missingCatalog = harness(false, null, undefined);
 assert.equal(missingCatalog.window.CASA_UI_THEME.getMode(), "auto", "theme initializes without the catalog");
 assert.equal(missingCatalog.attrs["data-theme"], "light", "theme still applies its resolved palette without the catalog");

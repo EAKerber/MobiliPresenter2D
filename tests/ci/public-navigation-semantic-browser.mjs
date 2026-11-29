@@ -88,6 +88,42 @@ for(const [engineName,engine] of ENGINES){
           const themeName=await page.locator("[data-ui-theme-toggle]").first().getAttribute("aria-label");
           assert.match(themeName||"",/^Tema atual: (Claro|Escuro)\. Ativar (Automático|Claro|Escuro)\.$/,
             id+" icon-only and visible theme control keeps its accessible name");
+          // Measure the actual target, not just a min-height declaration in CSS.
+          const themeButton=page.locator("[data-ui-theme-toggle]");
+          const themeTarget=await themeButton.boundingBox();
+          assert.ok(themeTarget&&themeTarget.width>=43.5&&themeTarget.height>=43.5,
+            id+" shared theme touch target is at least 44 by 44 CSS pixels");
+          if(width===390&&theme==="dark"){
+            await page.emulateMedia({colorScheme:"light"});
+            const themeState=()=>page.evaluate(()=>({
+              mode:document.documentElement.dataset.themeMode,
+              resolved:document.documentElement.dataset.theme,
+              saved:localStorage.getItem("casa-ui-theme-mode-v1"),
+              brandMatches:[...document.querySelectorAll("header img[data-brand-variant]")].every(
+                image=>image.getAttribute("src")===image.getAttribute("data-src-"+document.documentElement.dataset.theme)),
+              brandCount:document.querySelectorAll("header img[data-brand-variant]").length
+            }));
+            await themeButton.focus();
+            await page.keyboard.press("Space");
+            await page.waitForFunction(()=>document.documentElement.dataset.themeMode==="auto"&&document.documentElement.dataset.theme==="light");
+            const autoLight=await themeState();
+            assert.deepEqual([autoLight.mode,autoLight.resolved,autoLight.saved],["auto","light","auto"],id+" automatic mode follows light system preference and persists");
+            assert.ok(autoLight.brandCount>0&&autoLight.brandMatches,id+" light theme selects its approved logo");
+            assert.equal(await themeButton.evaluate(button=>document.activeElement===button),true,id+" keyboard theme activation retains focus");
+            await page.emulateMedia({colorScheme:"dark"});
+            await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
+            const autoDark=await themeState();
+            assert.deepEqual([autoDark.mode,autoDark.resolved,autoDark.saved],["auto","dark","auto"]);
+            assert.ok(autoDark.brandMatches,id+" automatic system change also switches the brand");
+            await page.keyboard.press("Enter");
+            const explicitLight=await themeState();
+            assert.deepEqual([explicitLight.mode,explicitLight.resolved,explicitLight.saved],["light","light","light"],id+" explicit light overrides dark system preference");
+            await page.keyboard.press("Space");
+            const explicitDark=await themeState();
+            assert.deepEqual([explicitDark.mode,explicitDark.resolved,explicitDark.saved],["dark","dark","dark"],id+" explicit dark restores the original test theme");
+            assert.ok(explicitDark.brandMatches);
+            assert.equal(await themeButton.count(),1,id+" switching theme never duplicates its control");
+          }
           assert.deepEqual(await nav.locator("[aria-current='page']").evaluateAll(
             elements=>elements.map(e=>{const u=new URL(e.getAttribute("href"),document.baseURI);return u.pathname+u.hash;})),active?[active]:[],
             id+" active nav must match route (Viewer has none)");
