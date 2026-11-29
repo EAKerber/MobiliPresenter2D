@@ -682,9 +682,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
           "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
           "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial."
+        },
+        {
+          "source": "Exact main/development navigation source and trigger audit; crosswalk candidate blob e9bf232dddab08440ffbf834649b367b520a789f",
+          "sha": "71d3bd77fe10cb01ee97fc41ce49f20108a622b9",
+          "detail": "On main@19f6e2f6/tree 5cf154ab and development@71d3bd77/tree f42b8ac2, the exact browser sources differ: main blob 89df67df, development blob c5dcef1a. Landing carousel isolation, theme auto/system persistence, approved logo switching, retained keyboard focus and the measured 44x44 CSS-pixel target are present only in development; the earlier crosswalk incorrectly assigned carousel assertions to main. Main and development also route the separate 20-case Viewer depth-2 test through different workflows. Updated tools/ci/tst-004-public-navigation-crosswalk.json maps both refs and their exact workflows; this is source/trigger evidence, not a passing current-head browser run. TST-004 remains partial."
         }
       ],
-      "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
+      "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections, and finish remaining command/cost coverage. Preserve the full candidate-assets/mask assertions. Do not mark TST-004 done from the bounded navigation map; exact candidate-head workflow evidence remains separate."
     },
     {
       "order": 22,
@@ -693,14 +698,20 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Leitura da configuração de proteção via conexão GitHub",
+          "sha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+          "detail": "A API de proteção de branches retornou 403 para main e development; a consulta de rulesets retornou lista vazia. Esses resultados não provam ausência de proteção nem identificam required checks. Os estados de política de main e development permanecem UNKNOWN."
+        }
+      ],
+      "nextAction": "Obter uma leitura autorizada de branch protection/rulesets para main e development e registrar required checks exatamente. Enquanto a API retorna 403 e a lista de rulesets não pode ser tratada como prova negativa, manter a política UNKNOWN e não alterar gates por suposição."
     },
     {
       "order": 23,
@@ -1394,8 +1405,7 @@
           "source": "docs/architecture/css-00-current-baseline-2026-11-29.json",
           "sha": "b77e56b1c005d07d91f15806f4410bc893567523",
           "detail": "Refresh pinned to Product main@19f6e2f6, development@2e3e990c, and Design System main@9613116b. Both Product refs have the same nine CSS paths: seven identical blobs, one semantic landing.css difference retained only on development, and one ui-theme.css trailing-blank-line difference. Corrects the prior Config missing-CSS claim: <base href=\"/\"> resolves styles.css to existing /styles.css. Primary-page compiler check passed on both refs. Runtime dynamic ownership and authenticated/token states remain incomplete; CSS-00 stays partial."
-        }
-      ,
+        },
         {
           "source": "CSS-00 exact post-merge readback run #46315139236; artifact #15331258723",
           "sha": "b059d00c0501600173c3e537f104da75ac47de19",
