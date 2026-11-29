@@ -11,3 +11,10 @@ MobiliPresenter2D is a fixed-camera 2D configurator for modular furniture, with 
 Before changing or publishing behavior, read the current state pointer and confirm the exact remote branch and commit. `main` is the stable publication branch; `development` is the integration buffer. Promotion is selective and requires the relevant contract checks.
 
 For local development, open `app/index.html`. The application test suite is run with `cd app && npm test`.
+
+## Public source and UI-copy maintenance
+
+- Edit primary public pages in `architecture/pages/` and their shared header in `architecture/fragments/`. The Viewer has a separate authored page and header; it shares copy compilation, not the primary header fragment. Private shells are not compiler outputs.
+- After intentional authored HTML or catalog changes, run `npm run pages:sync`, review the generated HTML and provenance manifest diff, and run `npm run pages:check`. The Netlify build calls the compiler's fail-closed `--build` operation; do not hand-edit the generated pages or manifest.
+- `app/core/ui-copy.js` owns the versioned `M2DUIStringCatalog/1` pt-BR UI copy. Keep keys semantic, nested objects frozen, leaves nonblank and named placeholders such as `{item}` explicit. Preserve the approved wording and accessible variants; do not move product content, prices, IDs or administrative data into this catalog. Unreviewed inventory candidates are not approved copy. The existing ARC-13 gate validates source structure, compiler escaping, provenance and bounded runtime consumers; full dynamic-key/parameter/unused-key review remains LOC-007.
+- Keep an explicit built-in fallback where the runtime consumer requires it, and test missing keys, invalid schema or locale. Insert copy as text or through the compiler's HTML escaping; do not interpolate untrusted HTML. Keep catalog and theme bootstraps synchronous and ordered. Use versioned asset URLs and bump the relevant token when publishing changed assets; the historical token spelling is not a UI contract.
