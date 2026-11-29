@@ -45,6 +45,17 @@ A read-only follow-up used disposable local worktrees from the fetched refs: Pro
 - The CLI snapshot produced observation `20dcdec533d5c051c264bb37c1785ef7c9f8234aaca3081fcbc952b26ed06e13` (local file SHA-256 `9a43c47e68e8cf1ba9a943edea406869a4127eff1fe61f4a7f6152a1c13055d0`). `validate` passed integrity and plan checks: 125 annex IDs, no missing or duplicate IDs, matching plan pin, no invalid edges, and no dependency cycles.
 - This demonstrates the tool is usable for a pinned local read and structural checks. Its own source label is `local_git_refs_not_live_remote`; semantic plan validation, remote freshness, CI/deploy state and hosted authenticated behavior remain outside its proof.
 
+### V5 shared helpers — assertions and actual owners (main@19f6e2f, development@7cb319f)
+
+| Helper | Assertions in the whole script | `main` execution | `development` execution |
+|---|---|---|---|
+| `test-v5-normal-save.js` | Successful V5 save and readback, typed amount and revision increment; concurrent compare-and-swap with exactly one winner and one `409` loser without retry; stale, missing, malformed, invalid, downgrade, ETag and readback failure cases. | Viewer pricing only. Buyer does not invoke this helper on `main`. | Viewer pricing and Buyer configuration; both invoke the full same helper. |
+| `test-v5-endpoint-safety.js` | Mocked Admin configuration endpoint: anonymous `401` and staff `403` before Blob access; fail-closed Identity; preview/site-store isolation; no raw ETag; retired operations `410`; unsupported inspection `422`; ordinary V3-to-V5 creation refused; invalid state and oversized payload do not read/write. Development adds V5 save/readback, downgrade and legacy-repair checks. | Buyer configuration, Access boundaries and Viewer pricing each invoke the full helper. | Same three workflow families each invoke the full helper. |
+
+The workflow path filters include these helper paths, so editing `test-v5-normal-save.js` triggers Viewer pricing on `main` and Viewer pricing plus Buyer configuration on `development`. Editing `test-v5-endpoint-safety.js` triggers Buyer, Access and Viewer pricing on both refs. The repeated helper execution is therefore real, not just duplicate names in the advisory selector.
+
+Each workflow still runs its own checks: Buyer DTO/endpoint contracts, Access policy/session/browser checks, and Viewer publication/projection contracts. The evidence establishes repeated helper cost, but not that a whole workflow is redundant. Keep every gate; any future reduction would first need to split assertion ownership explicitly and retain the neighboring contracts.
+
 ## Current validation boundary
 
 - The candidate-assets gate passed on exact PR and post-merge main heads; this is current evidence for that workflow only.
