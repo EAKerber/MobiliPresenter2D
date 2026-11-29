@@ -513,9 +513,14 @@
           "source": "Exact development source audit and candidate assertion map, with previously verified CI",
           "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
           "detail": "Added INIT-INDEPENDENT / DIM-GUARD / INIT-DRAFT / INIT-SAVE / INIT-RELOAD risk-to-assertion groups in existing field map and native V5 browser suite. Existing conflict and readback mismatch assertions retained. Candidate test results pending."
+        },
+        {
+          "source": "Product #616 exact-head CI and integrated source; new candidate assertion map",
+          "sha": "934af6eac574ecbec01c36e4820b2e2ba45a1769",
+          "detail": "PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser 46227071785 (job 141234428393, all three browser steps successful) and impact 46227071765. M2D_ADMIN_INITIAL_STATE_ROUNDTRIP reports module-01 Configurator, module-02 Viewer, move-stone service, width/height/depth, below-min/above-max/fractional-step rejection, draft-only/native V5/fullDocumentEqual/reload true. Integrated development 934af6eac574ecbec01c36e4820b2e2ba45a1769. Material lifecycle now mapped as MAT-CREATE/REFERENCES/DRAFT/SAVE/RELOAD/REMOVE candidate assertion groups; prior negative tests preserved."
         }
       ],
-      "nextAction": "Record exact candidate run and retain evidence distinction; continue uncovered form contracts."
+      "nextAction": "Record exact candidate material lifecycle result before classifying evidence; continue uncovered controls."
     },
     {
       "order": 21,
@@ -1030,9 +1035,14 @@
           "source": "Exact development source audit and candidate assertion map, with previously verified CI",
           "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
           "detail": "Existing native V5 fixture includes #611 object round-trip verified by run 46223308188. Initial state and dimensions were uncovered beyond source mapping; candidate adds independent Configurator/Viewer/service state, three dimension rejection cases, draft-only guard, full normalized native V5 comparison, exact fresh reload. No hosted provider claim."
+        },
+        {
+          "source": "Product #616 exact-head CI and integrated source; new candidate assertion map",
+          "sha": "934af6eac574ecbec01c36e4820b2e2ba45a1769",
+          "detail": "PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser 46227071785 (job 141234428393, all three browser steps successful) and impact 46227071765. M2D_ADMIN_INITIAL_STATE_ROUNDTRIP reports module-01 Configurator, module-02 Viewer, move-stone service, width/height/depth, below-min/above-max/fractional-step rejection, draft-only/native V5/fullDocumentEqual/reload true. Integrated development 934af6eac574ecbec01c36e4820b2e2ba45a1769. Next candidate proves synthetic material creation, texture/null color, front/stone/handle associations, disabled finish, zero price rules, draft boundaries, full-document save and exact deletion cleanup with fresh readback."
         }
       ],
-      "nextAction": "Confirm exact candidate browser run; continue material lifecycle, finish availability guards, dependency/event authoring, and separate Buyer/Viewer consumers. Hosted Identity/Blob remains blocked."
+      "nextAction": "Validate exact candidate gate; continue availability guards, initial material defaults, other image/mask choices, dependency/event authoring and actual Buyer/Viewer projections; hosted provider proof remains blocked."
     },
     {
       "order": 36,
