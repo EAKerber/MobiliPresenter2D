@@ -325,6 +325,42 @@ async function main() {
       && !document.getElementById("editorPanel")?.hidden
       && document.getElementById("saveMessage")?.textContent === copy,
     loadStateCopy.version5Loaded);
+    // The negative readback fixture has served its purpose; allow positive round-trip checks below.
+    wrongReadback = false;
+    tamperNextReadback = false;
+    await page.locator('[data-admin-tab="pricing"]').click();
+    await page.waitForSelector('[data-viewer-base-price-publication]');
+    const baselinePutCount = putCount;
+    await publicationToggle.check();
+    assert.equal(putCount, baselinePutCount, "enabling publication remains a draft until Save");
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(lastPut.viewerPricePublication?.enabled, true, "ON state is sent in the native V5 payload");
+    assert.equal(current.viewerPricePublication?.enabled, true, "ON state is persisted by the V5 endpoint");
+    assert.equal(putCount, baselinePutCount + 1, "saving ON performs one V5 write");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="pricing"]').click();
+    await page.waitForFunction((copy) => document.querySelector("#saveMessage")?.textContent === copy,
+      loadStateCopy.version5Loaded);
+    assert.equal(await publicationToggle.isChecked(), true, "Admin reload reads back the persisted ON state");
+    assert.equal(putCount, baselinePutCount + 1, "ON readback performs no additional write");
+
+    await publicationToggle.uncheck();
+    assert.equal(putCount, baselinePutCount + 1, "turning publication OFF remains a draft until Save");
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(lastPut.viewerPricePublication?.enabled, false, "OFF state is sent in the native V5 payload");
+    assert.equal(current.viewerPricePublication?.enabled, false, "OFF state is persisted by the V5 endpoint");
+    assert.equal(putCount, baselinePutCount + 2, "saving OFF performs one V5 write");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="pricing"]').click();
+    await page.waitForFunction((copy) => document.querySelector("#saveMessage")?.textContent === copy,
+      loadStateCopy.version5Loaded);
+    assert.equal(await publicationToggle.isChecked(), false, "Admin reload reads back the persisted OFF state");
+    assert.equal(putCount, baselinePutCount + 2, "OFF readback performs no additional write");
+    // DOM010_ADMIN_PUBLICATION_ROUNDTRIP
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
