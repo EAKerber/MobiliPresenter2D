@@ -375,37 +375,14 @@
       "owner": "TST-004 / public-navigation"
     },
     {
-      "assertionId": "landing-carousel-isolation",
+      "assertionId": "development-carousel-and-theme-state",
       "source": {
         "file": "tests/ci/public-navigation-semantic-browser.mjs",
         "test": null,
         "anchors": [
           "id+\" carousel advances independently of header navigation\"",
           "id+\" carousel returns to the initial page\"",
-          "id+\" carousel leaves the public menu closed\""
-        ]
-      },
-      "executionIds": [
-        "development-public-navigation"
-      ],
-      "contract": [
-        "CMP-003",
-        "NAV-005"
-      ],
-      "risk": "The shared menu consumes or interferes with the Landing's editorial carousel controls.",
-      "consumer": [
-        "Landing"
-      ],
-      "state": "390px dark, each browser engine, after the navigation interaction sequence.",
-      "fixture": "Local static app on loopback; existing environment carousel.",
-      "owner": "TST-004 / public-navigation"
-    },
-    {
-      "assertionId": "theme-mode-persistence-brand-and-keyboard-focus",
-      "source": {
-        "file": "tests/ci/public-navigation-semantic-browser.mjs",
-        "test": null,
-        "anchors": [
+          "id+\" carousel leaves the public menu closed\"",
           "shared theme touch target is at least 44 by 44 CSS pixels",
           "automatic mode follows light system preference and persists",
           "light theme selects its approved logo",
@@ -417,21 +394,20 @@
         "development-public-navigation"
       ],
       "contract": [
+        "CMP-003",
+        "NAV-005",
         "theme mode persistence",
         "system preference resolution",
         "approved brand variant",
         "keyboard focus",
         "theme control touch target"
       ],
-      "risk": "Persisted automatic/light/dark mode, system preference changes, approved logo selection, keyboard focus or minimum theme-control target diverge.",
+      "risk": "The shared menu consumes or interferes with the Landing's editorial carousel controls. Development also verifies persisted theme mode, approved branding, keyboard focus, and touch target.",
       "consumer": [
-        "Landing",
-        "About",
-        "Como funciona",
-        "Viewer"
+        "Landing"
       ],
-      "state": "Development-only assertions: automatic/system persistence, approved logo switching, retained keyboard focus, and a measured 43.5 by 43.5 CSS-pixel minimum target; absent from the exact main assertion source.",
-      "fixture": "Local static routes with isolated storage and emulated color-scheme changes.",
+      "state": "390px dark, each browser engine, after the navigation interaction sequence. Development-only checks also cover automatic/system persistence, approved logo switching, retained keyboard focus, and a measured 43.5 by 43.5 CSS-pixel minimum target; these are absent from the exact main assertion source.",
+      "fixture": "Local static app on loopback; existing environment carousel.",
       "owner": "TST-004 / public-navigation"
     }
   ],
