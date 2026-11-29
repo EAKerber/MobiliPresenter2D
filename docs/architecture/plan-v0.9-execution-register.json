@@ -103,9 +103,14 @@
           "source": "Product PR #500 and Design System PR #142 exact integration readback",
           "sha": "00fed1150d4926811b4419f480ca64c04b26ed36",
           "detail": "Product PR #500 refreshed CURRENT_STATE to resolve the moving development/register branch live and integrated the post-#499 authority correction at 00fed11. Design System PR #142 refreshed HANDOVER_CURRENT after Product #499 and integrated at 8686df1. GIT-002 still needs a broader scan of current-sounding pointers and a selective review of whether Product main's current entrypoint should be updated."
+        },
+        {
+          "source": "DS PR #147 current authority integration",
+          "sha": "f5bf6d929aa925c6079da9210edf689053b5805d",
+          "detail": "The Design System main integrates a durable current-authority pointer in HANDOVER_CURRENT and explicit historical scope in BRANCH_HYGIENE_OPERATIONS, preserving prior evidence. Product CURRENT_STATE should point to the same DS authority and integrated M2D Operations rather than copying transient branch counts."
         }
       ],
-      "nextAction": "Inventory the remaining current-sounding architecture, handover, gate-matrix and authority pointers in both repositories. Keep historical records intact and dated. Promote Product CURRENT_STATE to main only after checking the main-side release implications; mark GIT-002 done only when an agent can identify each authoritative source without reconstructing handovers."
+      "nextAction": "Inspect remaining current-sounding pointers and use the live DS handover and Product register. Keep dated evidence historical; selectively reconcile the Product main entrypoint."
     },
     {
       "order": 4,
@@ -436,9 +441,14 @@
           "source": "docs/architecture/ci/m2d-ops-shadow-readback-2026-11-28.md",
           "sha": "d5b5923093a4d78b792a093e1facbfa5a8d5e743",
           "detail": "PR #517 M2D Operations v0.1 was exercised in disposable clones pinned to Product main@ecaa38cf0be54e8d586458a86d1062b90c0b9691, development@91c242c7ee869975dbd33df230052a45a8036df6, and Design System main@a405dff0b77ec3780cd8bcfb313dbad76e9be461. Its opt-in unit suite passed 16/16; snapshot/validate accepted all 125 IDs structurally; status matched exact pinned blobs; reconcile matched an independent 526-path Git diff with zero set differences and no automatic merge. This supports tool readback reliability only; the command-to-assertion-to-contract crosswalk and semantic review remain open, and this suite is not wired into CI."
+        },
+        {
+          "source": "Product #608 exact head ARC-13 run #46222073409",
+          "sha": "bf6a1baffe9025b58e66c53997c928872ca9631f",
+          "detail": "Successful active gate after binding tests/arc03c-source-authority.test.mjs to ARC-13 and retaining provenance checks. The historical/manual workflow alone did not demonstrate execution of this test on #607. No claim of complete CI crosswalk."
         }
       ],
-      "nextAction": "Complete the command-to-assertion-to-contract/result crosswalk on exact current workflow refs; treat the #517 shadow run as structural tooling evidence only, not as completion of the historical 21/21 baseline or semantic validation."
+      "nextAction": "Reconcile the active ARC-13 gate on development and main, then audit command-to-assertion-to-contract coverage for other families."
     },
     {
       "order": 20,
@@ -598,9 +608,14 @@
           "source": "Live open PR roster readback before reconciliation package",
           "sha": "93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b",
           "detail": "Product had no open PR; DS main 56e964b242c70a6073d41fcbb4041a9ddc0915e8 has draft #147 at 8c6f5429cc0ae2a4c62f5771d72bbf21d8de3196, with two successful audit workflows and no apply. DS #145/#146 prior batches are historical; #147 governs future post-merge cleanup and still needs real receipt after safe integration."
+        },
+        {
+          "source": "DS PR #147 merged; Product PR #607 merged and #608 promotion under validation",
+          "sha": "311707deeea155d5c7e6211abf59c11a0aba6526",
+          "detail": "PR #607 squash-integrated in development at this SHA; exact candidate 182869da passed 11 applicable workflows. DS #147 integrated at f5bf6d929aa925c6079da9210edf689053b5805d and its cleanup receipt was verified. #608 is a scoped promotion to main, not a whole-tree merge. Resolve open PRs from GitHub at the time of action."
         }
       ],
-      "nextAction": "Resolve current live roster and exact base/head at each dependent action; review DS #147 separately and do not reuse consumed grants."
+      "nextAction": "Review the live roster before each dependent operation; do not reuse consumed grants or treat this checkpoint as current open PR status."
     },
     {
       "order": 24,
@@ -677,9 +692,14 @@
           "source": "docs/architecture/ci/m2d-ops-cleanup-readback-2026-11-28.md",
           "sha": "f6031b07e014a105659337bf057d17c002f94071",
           "detail": "PR #566 cleanup run 46093984884/job 140821057937/artifact 15242965273 (sha256:dfc4023c0d2b40db7c393d9b78735b845bc3657a54eabbddf4392332295c59a2) deleted exact source head 9e3e11db8f63822120cda7671c101f005851fdf6. The log proves SQUASH_TREE_IDENTICAL against development tree 21c03e3b73b8f17ce14ff7b0086766a20e924925, deletion, PASS readback, and 8 remaining Product branches. GIT-020 remains partial; this receipt proves only the three recorded runs. Live readback at 2026-11-28T01:57:50Z found 8 unprotected Product refs and no open PRs; no exact cleanup candidate met integrated-PR, squash-tree identity, and no-open-use checks. Preserve all refs pending their own integration or an exact proof; count above preferred steady-state size does not override the missing proof. PR #567 cleanup run 46096513204/job 140828975378/artifact 15243686158 (sha256:96f3c1cc5856fbf112727e55033140c9d547a70cc17a9e76c113e14eb6178b1a) deleted exact source head 9f58b6d3cfd34dc4ffdccc5ffc82d15b5e284e1a after SQUASH_TREE_IDENTICAL against development@0b75ae1de5ef1ef2bf0fb27ccf651f0c363c0841 tree 56135b96d2543edb7f1062462cd4d6b16f3011a2; readback PASS, 8 Product branches remain. Four exact cleanup runs are proven; GIT-020 stays partial."
+        },
+        {
+          "source": "DS #147 pull_request_target run #46221657751 and receipt #15293913642",
+          "sha": "f5bf6d929aa925c6079da9210edf689053b5805d",
+          "detail": "Real post-merge execution: exact source head a4f54a3f3b93a0e6f35c815be4c757e4245d0373, ANCESTOR_OF_CONTROL, DELETED, readback PASS; artifact sha256:e286ad271464d8272e74fe7df5e7598ba43ba12dad27257ff393265549f27a49. Fresh DS branch listing returned main and proposal/ds-hygiene-vnext-batch-20261128. No manual deletion or old grant reused."
         }
       ],
-      "nextAction": "Keep the automatic-cleanup policy partial. On subsequent merged PRs, inspect the pull_request_target run, artifact, and exact ref readback for causal proof; do not infer success from a branch being absent."
+      "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
     },
     {
       "order": 26,
@@ -754,9 +774,14 @@
           "source": "Complete Git tree readback and normalized runtime comparison of Product main/development",
           "sha": "93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b",
           "detail": "Read both complete recursive Git trees at main a9903f45551d49ff8d67468640a4aa99a35977a9 and development 93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b, with truncated=false: 509 paths differ by blob/type/presence, including 16 app JS/CSS/HTML paths and one Netlify function. Concrete decisions: preserve main's visible theme label in the <=290px two-row public header (d715f8e), adopt development's intro fade click-through fix (e7df178), remove duplicate identical narrow How-it-works CSS, retain both branches' complementary browser/catalog assertions. Viewer controller/adapters and catalog differ only by CRLF. The remaining runtime and non-runtime families still require semantic disposition."
+        },
+        {
+          "source": "Product #607 exact-head CI and integration",
+          "sha": "311707deeea155d5c7e6211abf59c11a0aba6526",
+          "detail": "11/11 returned PR workflows passed on 182869da, including NAV-005 and scoped historical fallback validation. Removed a duplicate CSS rule and reconciled narrow header/intro test contracts. The historical fallback audit now compares actual scoped content to the pinned historical proof and live main rather than requiring live main to equal the historical commit. Source-authority test was not explicitly executed by #607's active gate; #608's new ARC-13 gate executes it."
         }
       ],
-      "nextAction": "Validate the scoped NAV-005/LOC test reconciliation on both destinations; next inspect Admin/Config/Access shell and endpoint safety differences, then remaining non-runtime family bundles. Do not infer equivalence from squash or counts."
+      "nextAction": "Complete scoped promotion, activate source-authority coverage in both branches, then compare cache-version policy, endpoint-safety cases and remaining workflow/tool/document families by content and consumer."
     },
     {
       "order": 27,
@@ -2635,9 +2660,14 @@
           "source": "Product tests/arc03c-source-authority.test.mjs and #605/#606 exact-head ARC-13 gates",
           "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
           "detail": "Existing compiler/CI checks provenance and generated drift; development additionally asserts exact catalog output slices, HTML escaping and negative schema/locale/blank fixtures. Main tests assert every public-page placeholder has provenance. These are partial LOC-007 evidence, not the full dynamic key/parameter/unused-key contract."
+        },
+        {
+          "source": "Product #607 integration and #608 exact-head ARC-13 gate",
+          "sha": "bf6a1baffe9025b58e66c53997c928872ca9631f",
+          "detail": "Complementary static source authority assertions integrated in development at 311707de; the main promotion candidate explicitly ran the source-authority test and bounded consumer-provenance checks in successful ARC-13 run #46222073409. This proves the candidate only, not production or all dynamic catalog consumers."
         }
       ],
-      "nextAction": "Reconcile complementary source-authority tests and extend key/parameter/duplicate/unused checks only where missing; verify dynamic sinks and browser behavior."
+      "nextAction": "Require the source-authority test to execute through the active ARC-13 gate in both branches. Then review dynamic key/fallback/parameter/unused coverage and semantic classifications."
     },
     {
       "order": 109,

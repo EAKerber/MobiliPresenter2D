@@ -1,11 +1,13 @@
 # CURRENT_STATE — MobiliPresenter2D
 
-## Current authority map — 2026-11-26
+## Current authority map
 
 This section is the current entry point. The dated material below is preserved as history and is not a live instruction or permission to repeat an operation.
 
 - **Architecture method and intended DoD:** the Design System repository's [Plano Diretor v0.9](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md), pinned at blob `59bb530b14172eb9772b9f89bb62272173f4381c`.
 - **Execution status for the 125 work items:** the Product [v0.9 execution register](https://github.com/EAKerber/MobiliPresenter2D/blob/development/docs/architecture/plan-v0.9-execution-register.json) is maintained on the moving `development` branch. Resolve the live branch HEAD and file before relying on item status; do not reuse a prior snapshot's blob or SHA.
+- **Design System operational authority:** [HANDOVER_CURRENT.md](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/HANDOVER_CURRENT.md) points to live sources; [Branch Hygiene operations](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/BRANCH_HYGIENE_OPERATIONS.md) separates current policy from historical inventories. Resolve live refs before using either.
+- **Operational tooling:** use the integrated M2D Operations tooling on development to derive snapshots, status and reconciliation when an authorized checkout is available; corroborate its results with live PR/CI/deploy evidence. Structural inventory alone does not establish semantic equivalence.
 - **Design decisions:** Design System [`decisions.json`](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/decisions.json), blob `63b60f8d87327c6fd1e80c8cdf4ff832c4089bfa`.
 - **Implementation authority:** exact Product source and consumers at the named remote ref. Product `main` is the stable publication line and `development` is the integration buffer; re-read both moving refs before dependent work. Use selective family classification, not a whole-tree merge.
 - **Validation authority:** source-pinned crosswalks, exact Actions runs, and recorded local/hosted evidence in the register. A source read, local test, CI run, Preview, Production deployment, and approval are distinct evidence.
