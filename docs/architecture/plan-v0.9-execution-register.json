@@ -492,8 +492,7 @@
         {
           "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
           "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
-          "detail": "Exact current PR inventory run #46307221600 pinned main@19f6e2f6 and development@dd50622f, with candidate PR #639@edcc4995; artifact #15328696701 digest sha256:ca41f93d. Inventory and plan jobs passed; counts 29 main, 65 development, 27 shared, 87 branch-version definitions, zero parser warnings. Repeat-command assertions remain unresolved; Python operations-tool tests were explicitly skipped as unchanged.",
-          "nextAction": "Map test-v5-normal-save.js and test-v5-endpoint-safety.js invocations to assertion subsets and exact workflow condition intersections. Keep the impact selector advisory and preserve all existing gates until the overlap is resolved. The real-repository M2D Operations snapshot is still unverified because the current local checkout lacks exact refs and read-only access to its shared FETCH_HEAD prevented refresh."
+          "detail": "Exact current PR inventory run #46307221600 pinned main@19f6e2f6 and development@dd50622f, with candidate PR #639@edcc4995; artifact #15328696701 digest sha256:ca41f93d. Inventory and plan jobs passed; counts 29 main, 65 development, 27 shared, 87 branch-version definitions, zero parser warnings. Repeat-command assertions remain unresolved; Python operations-tool tests were explicitly skipped as unchanged."
         }
       ],
       "nextAction": "Map test-v5-normal-save.js and test-v5-endpoint-safety.js invocations to assertion subsets and exact workflow condition intersections. Keep the impact selector advisory and preserve all existing gates until the overlap is resolved. The real-repository M2D Operations snapshot is still unverified because the current local checkout lacks exact refs and read-only access to its shared FETCH_HEAD prevented refresh."
@@ -667,8 +666,7 @@
         {
           "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
           "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
-          "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial.",
-          "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
+          "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial."
         }
       ],
       "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
