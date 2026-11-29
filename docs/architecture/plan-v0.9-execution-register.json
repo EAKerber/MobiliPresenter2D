@@ -1384,7 +1384,8 @@
           "source": "docs/architecture/css-00-current-baseline-2026-11-29.json",
           "sha": "b77e56b1c005d07d91f15806f4410bc893567523",
           "detail": "Refresh pinned to Product main@19f6e2f6, development@2e3e990c, and Design System main@9613116b. Both Product refs have the same nine CSS paths: seven identical blobs, one semantic landing.css difference retained only on development, and one ui-theme.css trailing-blank-line difference. Corrects the prior Config missing-CSS claim: <base href=\"/\"> resolves styles.css to existing /styles.css. Primary-page compiler check passed on both refs. Runtime dynamic ownership and authenticated/token states remain incomplete; CSS-00 stays partial."
-        },
+        }
+      ,
         {
           "source": "CSS-00 exact post-merge readback run #46315139236; artifact #15331258723",
           "sha": "b059d00c0501600173c3e537f104da75ac47de19",
