@@ -52,6 +52,7 @@ test('main Viewer price gate reaches its mapped inputs and runs without job-leve
     'app/viewer/**',
     'netlify/functions/public-modules.mjs',
     'tests/viewer-base-price*',
+    'tests/public-module-projection.test.cjs',
     'tests/viewer-price-v5-save.test.cjs',
     'tests/ci/viewer-price-wire-contract.test.cjs',
     'tests/ci/viewer-base-price-trigger-contract.test.cjs',
@@ -76,6 +77,7 @@ test('main Viewer price gate reaches its mapped inputs and runs without job-leve
   assert(!workflow.includes('npx playwright install --with-deps chromium webkit'),
     'price-contract must not download Playwright browsers on the host runner');
   for (const command of [
+    'node --test tests/public-module-projection.test.cjs',
     'node --test tests/viewer-base-price-publication.test.cjs tests/viewer-price-v5-save.test.cjs',
     'node --test tests/ci/viewer-base-price-trigger-contract.test.cjs',
     'node --test tests/ci/viewer-price-wire-contract.test.cjs',
