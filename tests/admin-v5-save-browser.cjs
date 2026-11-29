@@ -159,6 +159,20 @@ async function main() {
     assert.equal(await page.locator("#persistHandlesButton").isHidden(), true);
     assert.equal(await page.locator("#revisionLabel").textContent(), "Versão " + current.revision + " · editor hierárquico");
 
+    // Reload from the persisted V5 fixture to prove the typed price returns to the editor.
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
+    await page.locator('[data-admin-tab="pricing"]').click();
+    const reloadedCocoaPrice = page.locator('input[data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
+    const reloadedCocoaType = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
+    assert.equal(await reloadedCocoaType.inputValue(), "amount",
+      "fresh Admin readback restores the authored V5 pricing type");
+    assert.equal(await reloadedCocoaPrice.inputValue(), "12.34",
+      "fresh Admin readback restores the authored V5 price value");
+    assert.equal(await reloadedCocoaPrice.locator("xpath=..").locator(".pricing-unit").textContent(), "R$");
+    assert.equal(await reloadedCocoaPrice.locator("xpath=..").locator(".pricing-basis").count(), 0,
+      "amount readback has no stale percentage basis");
+    assert.equal(putCount, 1, "reloading the persisted price performs no additional write");
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-move-hierarchy-group="finishes|stone|-1"]').click();
     await page.locator("#saveButton").click();
