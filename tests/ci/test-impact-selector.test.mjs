@@ -422,7 +422,7 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
       assert(browserSource.includes(anchor), assertion.assertionId + ' source assertion anchor is missing: ' + anchor);
     }
   }
-  assert.equal(assertionIds.size, 5, 'this slice maps five meaningful assertion groups');
+  assert.equal(assertionIds.size, 6, 'this slice maps six meaningful assertion groups');
 
   const viewer = publicNavigationCrosswalk.adjacentIndependentGate;
   assert.equal(viewer.scenarioCount, 20);
@@ -537,4 +537,22 @@ test('Admin and Identity policy changes retain their distinct access and configu
   const policy = selectBundles(['netlify/access/identity-policy.mjs'], map);
   assert.deepEqual(ids(policy), ['buyer-configuration-boundary', 'access-surface'],
     'shared identity policy feeds both Buyer and broader session authorization contracts');
+});
+
+
+test('public navigation gates watch all directly observed editorial and shared-header consumers', () => {
+  const sharedPaths = ["app/core/ui-copy.js","app/landing/data.js","app/landing/landing.js","app/about/about.js","app/about/about.css","app/how-it-works/how-it-works.js","app/viewer/viewer.css","app/core/ui-theme.js","app/public-theme.css","app/ui-theme.css"];
+  const publicBundle = map.bundles.find((entry) => entry.id === 'public-navigation');
+  for (const changedPath of sharedPaths) {
+    const selection = selectBundles([changedPath], map);
+    assert(selection.selectedBundles.some((entry) => entry.id === publicBundle.id), changedPath + ' must map to navigation');
+  }
+  const viewerPath = '.github/workflows/development-viewer-nav005-semantic.yml';
+  const viewerGate = definition(readFileSync(path.join(root, viewerPath), 'utf8'), viewerPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = viewerGate.events.find((entry) => entry.name === eventName);
+    for (const changedPath of ["app/landing/header-menu.js","app/ui-theme.css","app/public-theme.css"]) {
+      assert(event?.paths.includes(changedPath), 'depth-2 Viewer gate must watch ' + changedPath);
+    }
+  }
 });

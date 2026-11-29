@@ -503,9 +503,14 @@
           "source": "Product #610 endpoint assertion/risk slice",
           "sha": "8da76ce61f1700d493590b4e151fdc037c8ca6eb",
           "detail": "Endpoint gate 46223073630 and offline authorization boundary 46223073473 passed on c88c248a; tests cover anonymous/staff GET/PUT denial before storage, invalid JSON, declared and actual UTF-8 payload size, retired migration rejection, both schema attempts against invalid stored state, and no reads/writes on oversize. Risk is unauthorized/malformed writes or initialization of storage before validation. In-memory injected stores and Identity do not prove hosted behavior."
+        },
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "PR #611 exact-head browser 46223308188 passed and integrated into development. DOM-001 field map now includes OBJ-DRAFT/OBJ-SAVE/OBJ-RELOAD/OBJ-NONSCENE assertion groups; no live provider proof."
         }
       ],
-      "nextAction": "Extend focused Admin object and retained-field round-trips, then material/initial-state/guard cases. Keep mock coverage separate from hosted evidence."
+      "nextAction": "Extend other independent assertion-to-risk slices; no need to block on hosted Identity."
     },
     {
       "order": 21,
@@ -535,9 +540,14 @@
           "source": "Product PR #415 Actions run #45541551282",
           "sha": "55bab531205798979589732db9663f4202b4ad16",
           "detail": "O gate de fronteira de configuração executou devido apenas a app/core/ui-copy.js; os comandos e consumidores cobertos não importam o catálogo visual compartilhado."
+        },
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "Direct editorial scripts, shared theme/catalog and viewer CSS were missing from some navigation gates despite runtime consumers. Candidate extends exact path filters and matching crosswalk, without removing any existing gate or broadening private/manifest scope."
         }
       ],
-      "nextAction": "Mapear as famílias e condições restantes; os filtros atuais excluem somente o manifesto exato do browser de navegação e o catálogo UI do gate de configuração, preservando os respectivos gates consumidores e os demais caminhos."
+      "nextAction": "Validate exact candidate workflow reachability, then proceed with other independent test families."
     },
     {
       "order": 22,
@@ -980,9 +990,14 @@
           "source": "docs/architecture/dom-001-admin-v5-form-field-map-2026-11-26.md",
           "sha": "1536da831e181c867631c2e5e216b4e0ddf7175f",
           "detail": "PR #563 exact head fb5846df215792cd3e1a2b66919a8c0ed54b4725 tested cocoa finish scope global→local and removal of one module association through explicit V5 save, normalization, and fresh reload; runs #46086574803 and #46086574838 passed; merged to development at 91c242c7ee869975dbd33df230052a45a8036df6. Scope/module association is no longer an uncovered case. Finish enabled toggle and all guards, other controls, immutable-field retention, hosted Identity/Blob, compatibility/defaults, and CMP-001 consumers remain open."
+        },
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "PR #611 head 678dc485e2875f8bab5badbc31a45fbf87054150 passed Admin hierarchy browser 46223308188 and development impact 46223308403; integrated at 98e782858da04ede0ef5bcb094d6fb0ee1e03df8. Five object copy fields, selected detail image, explicit save, full persisted document equality, fresh reload and disabled non-scene controls tested with mock Identity/storage."
         }
       ],
-      "nextAction": "Close remaining field-level gaps for object copy/assets, material create/remove, finish enabled toggle and availability guards, initial-state controls, dependencies/events, and retained fields; complete defaults/compatibility and CMP-001 route consumers; separately obtain hosted Identity/Blob save/readback. Keep DOM-001 partial."
+      "nextAction": "Continue material/initial-state/availability guard cases independently; live Identity/Blob proof remains separate."
     },
     {
       "order": 36,
@@ -1360,9 +1375,14 @@
           "source": "Product primary-page compiler, generated manifest and exact-head gates of #605/#606",
           "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
           "detail": "Three public pages are generated from architecture/pages plus shared primary header fragment, and Viewer is independently authored. Compiler is identical in main/development; generated-source authority checks passed on the exact promotion heads. Verify complete CMP-002 DoD and remaining consumers before marking done."
+        },
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "Source-authority test and generated manifest prove three primary pages plus independent Viewer copy compilation, including drift, malformed sources, static accessibility labels, and catalog escaping. Netlify build invokes npm run build which calls compiler --build. Candidate adds explicit private-shell byte preservation in isolated compiler build; Viewer never uses the primary fragment."
         }
       ],
-      "nextAction": "Audit the full CMP-002 DoD against the existing authoritative compiler, generated output, build gate and negative fixtures. Preserve Viewer independence."
+      "nextAction": "Confirm isolated private-shell regression and exact source-authority gate; distinguish Viewer independent authored copy from primary composition. Audit contribution guidance and complete DoD."
     },
     {
       "order": 53,
@@ -1371,14 +1391,20 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "All three primary consumers and independent Viewer load app/landing/header-menu.js exactly once. Controller blob b56900009aca9cc7212b5f2134a310ff539be86b and editorial JS blobs are equal on both refs. Shared navigation suite at blob 89df67df3b8abcf79d08219fe211328f56d451c4 checks initial/keyboard/pointer/escape/focus/CTA reflow and route-specific interactions. #607 and #608 exact NAV gates passed. Existing suite lacked explicit Landing carousel isolation; development path filters missed several direct editorial consumers."
+        }
+      ],
+      "nextAction": "Validate new carousel and source-ownership assertions through exact candidate CI. Then close the controller DoD if all scoped evidence is satisfied; no main promotion."
     },
     {
       "order": 54,
@@ -1387,14 +1413,20 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "Primary fragment/route compiler and generated pages exist; #607/#608 exact browser gates passed, including 275/288/290/291/320 px narrow-fit behavior, CTA placement, active route, focus, both engines and themes. CSS and HTML differ by line endings or cache query strings in several files, not sufficient evidence of semantic divergence. Full homologation/zoom and current readback still require review."
+        }
+      ],
+      "nextAction": "Review explicit zoom/text enlargement and approval evidence before closing. No main promotion."
     },
     {
       "order": 55,
@@ -1425,14 +1457,20 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "Existing 124-case shared NAV suite and independent 20-case Viewer suite cover routes, two engines, two themes, focus and geometry. Direct implementation paths missing from gate triggers were identified; candidate extends trigger and advisory mappings and preserves exact-manifest exclusion."
+        }
+      ],
+      "nextAction": "Validate candidate gates and separate zoom/text-scale and route-specific receipt obligations; retain partial until complete."
     },
     {
       "order": 57,
@@ -1441,14 +1479,20 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "Viewer independent header has right-side Ambientes/theme/menu order, no active route, shared controller and an independently scoped 20-case geometry/browser suite. Both refs carry identical Viewer CSS and shared controller. Development Viewer gate did not watch shared menu and theme CSS; correction proposed in the candidate."
+        }
+      ],
+      "nextAction": "Run exact development depth-2 gate with repaired shared input reachability; verify historical/current approved intent and exact main evidence separately."
     },
     {
       "order": 58,
@@ -2371,9 +2415,14 @@
           "source": "Product app/core/ui-copy.js and scripts/compile-primary-pages.mjs; PRs #605/#606 exact-head gates",
           "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
           "detail": "Canonical versioned M2DUIStringCatalog/1 pt-BR exists in both destinations; catalog blobs are equal after CRLF normalization and compiler blobs are identical. Static page/fragment and runtime menu consumers are present; #605 and #606 had 12 and 14 successful returned PR workflows plus successful Netlify previews. Duplicate-key, full parameter/fallback and consumer-wide contract proof remains open."
+        },
+        {
+          "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
+          "sha": "98e782858da04ede0ef5bcb094d6fb0ee1e03df8",
+          "detail": "Versioned frozen M2DUIStringCatalog/1 pt-BR consumed by static compiler and classic UI theme/menu; source-authority tests cover blank/schema/locale rejection and escaping; ui-theme-contract tests explicit fallback for missing/blank keys and missing catalog. Separate complete consumer/parameter inventory belongs to LOC-007. LOC-002 classification remains partial."
         }
       ],
-      "nextAction": "Audit key uniqueness, missing keys, parameter validation and runtime fallback across consumers; reconcile with LOC-002 classification and LOC-007 gates. No new catalog is needed."
+      "nextAction": "Confirm the bounded foundation DoD against active gates and maintenance conventions; keep unresolved semantic classification in LOC-002 and comprehensive coverage in LOC-007."
     },
     {
       "order": 104,

@@ -269,3 +269,28 @@ test("Viewer NAV-005 stays independently authored",async()=>{
  assert.ok(viewer.sourceMap.some(segment=>segment.origin.pointer==="/viewer/shell/heading"));
  assert.doesNotMatch(viewer.html,/\{\{copy\./);
 });
+
+// CMP-002/003: ensure the real compiler cannot rewrite private shells, and
+// the editorial controllers do not acquire the shared navigation's selectors.
+test("public compilation leaves private route shells untouched",async()=>{
+ const privatePaths=["app/config/index.html","app/admin.html","app/access/index.html","app/access/manage.html"];
+ const root=await mkdtemp(join(tmpdir(),"m2d-public-private-isolation-"));
+ try {
+  for(const file of [...ISOLATED_INPUTS,...privatePaths]) {
+   const destination=join(root,file);
+   await mkdir(dirname(destination),{recursive:true});
+   await copyFile(join(ROOT,file),destination);
+  }
+  const before=await Promise.all(privatePaths.map(file=>readFile(join(root,file))));
+  const result=gate("--build",root);
+  assert.equal(result.status,0,result.stderr);
+  for(let i=0;i<privatePaths.length;i++)assert.deepEqual(await readFile(join(root,privatePaths[i])),before[i],privatePaths[i]+" is not a compiler output");
+ } finally {await rm(root,{recursive:true,force:true});}
+});
+test("public editorial scripts do not own the shared menu selectors",async()=>{
+ const paths=["app/landing/landing.js","app/about/about.js","app/how-it-works/how-it-works.js"];
+ for(const path of paths){
+  const code=await readFile(join(ROOT,path),"utf8");
+  assert.doesNotMatch(code,/\b(?:menuToggle|primaryNav|menu-open)\b/,path+" must not own shared header state");
+ }
+});
