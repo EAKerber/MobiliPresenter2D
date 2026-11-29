@@ -17,7 +17,7 @@ export const KEY = "published";
 export const MARKER_SCHEMA = "M2DDom010PreviewFixture/1";
 export const APPROVED_TARGETS = Object.freeze({
   "codex/dom010-preview-v5-fixture-20261129": Object.freeze({
-    reviewId: "0",
+    reviewId: "634",
     siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
   })
 });
