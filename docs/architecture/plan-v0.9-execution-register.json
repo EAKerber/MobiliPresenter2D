@@ -134,7 +134,7 @@
       "title": "Congelar o inventário de referência",
       "chapter": "I",
       "priority": "P0",
-      "planState": "not_started",
+      "planState": "in_progress",
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
@@ -161,9 +161,19 @@
           "source": "docs/architecture/inventories/md-001-current-refresh-2026-11-29T2013Z.json",
           "sha": "eff42b7951e48093d07ae92bb9476eb0509c9bdf",
           "detail": "Current exact readback captured 2026-11-29T20:13:47Z after #636: Product main ad999c3/tree b475c4fb and development 0c9ca73/tree 60df632; Design System main 9613116/tree f7939a9e. Product has six refs, 16 open issues and only #634 open PR; Design System has two refs and no open PR/issues. Current recursive tree delta is 6 main-only, 659 development-only, 118 same-path/different-blob; commit compare is development +736/main +65, merge base 221b54b2. Exact corrections: #232 records prior anonymous redirect and OIDC 5/5 evidence but current integration remains unverified after #238 exact-head mismatch; #192 is a cross-cutting umbrella with no single target; #208 is audit/reclassification, not blanket implementation authorization; #228 has no direct NAV-005 contract. BT-00 is PASS. Full issue map remains partial; do not infer old tests passed on current heads."
+        },
+        {
+          "source": "Product MD-001 live current-state refresh 2026-11-29T2330Z and refreshed issue/source map",
+          "sha": "7e478d105f1d1b56d43179fb12321174c54d151d",
+          "detail": "Read-only GitHub readback at Product main 19f6e2f6/tree 5cf154ab, development 6c35839c/tree c5d5ae5e, and Design System main 9613116b/tree f7939a9e. Product branch count is 6 in the capture because the temporary authoring branch was created from exact development; the pre-authoring count was 5. Product has 16 open issues and PR #634 at exact head 41439ab5 targeting current main; 4 PR workflows passed, Netlify Deploy Preview READY. The current recursive tree delta is 6 main-only, 439 development-only, 83 same-path/different-blob; commit compare is development +748/main +66 from 221b54b2, not a whole-tree merge recommendation. The prior map's 32 explicit main/development path-blob pairs all match current trees (0 drift). #227 still lacks a canonical ARC assignment/rodapé contract; #212/#213 contract allocation remains unknown; #192/#229 have issue-level N/A, and #208 is N/A for blanket implementation. Hosted authenticated Admin save/reload and public V5 ON/OFF on #634 remain unknown because no authenticated preview readback was available; retain partial."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md refreshed on this branch",
+          "sha": "c01efe86275c0eebabb8f4b97bdc1a7c64f00fae",
+          "detail": "Updated map pins Product main/development and Design System main, current issue/PR/ref counts, live branch comparisons, exact PR #634 head/deploy/check readback, and 32/32 explicit path-blob matches. Corrected #232 test allocation: access-session-browser is cross-gate for #222/#192, not one of the five Configurator suites. #227's issue body names no ARC for the overview footer; its canonical ARC and current editorial acceptance remain unknown (the historical NAV-005 mention only separates the experiment from the header). #212/#213 do not name a canonical ARC in their issue bodies. #192/#229 remain umbrella N/A; #208 remains N/A for implementation in bulk. No source/workflow presence was promoted to runtime or visual proof."
         }
       ],
-      "nextAction": "Finish canonical ARC/consumer links and justified N/A destinations for the remaining issue rows; keep #192 and #208 at issue-level N/A with delivery split into scoped obligations. Obtain runtime/visual proofs only where they can change a partial/unknown disposition (notably #634 hosted Admin save/reload and the exact current #232 gate repair). Preserve all four non-stable refs until separately resolved. Re-run BT-00 after the register change; do not mark MD-001 done while any identity, purpose, target/N/A, classification or consumer link is unverified."
+      "nextAction": "Verify the canonical footer contract/consumer for #227 and auth/session contract links for #212/#213 against authoritative ARC sources; preserve unknowns where the sources do not establish an allocation. Finish exact consumer/target/N/A review for remaining rows, rerun BT-00 on the exact PR head, and leave MD-001 partial until all mapping obligations are explicit. Do not wait on or imply #634 hosted Admin/Viewer runtime proof; it remains a separate unknown."
     },
     {
       "order": 5,
