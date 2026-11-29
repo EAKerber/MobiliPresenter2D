@@ -409,7 +409,8 @@
           "shared theme touch target is at least 44 by 44 CSS pixels",
           "automatic mode follows light system preference and persists",
           "light theme selects its approved logo",
-          "keyboard theme activation retains focus"
+          "keyboard theme activation retains focus",
+          "shared theme touch target is at least 44 by 44 CSS pixels"
         ]
       },
       "executionIds": [
@@ -419,43 +420,18 @@
         "theme mode persistence",
         "system preference resolution",
         "approved brand variant",
-        "keyboard focus"
-      ],
-      "risk": "Persisted automatic/light/dark mode, system preference changes, logo selection or keyboard focus diverge.",
-      "consumer": [
-        "Landing",
-        "About",
-        "Como funciona",
-        "Viewer"
-      ],
-      "state": "Development-only assertions, including 43.5 by 43.5 CSS-pixel minimum target; absent from the exact main assertion source.",
-      "fixture": "Local static routes with isolated storage and emulated color-scheme changes.",
-      "owner": "TST-004 / public-navigation"
-    },
-    {
-      "assertionId": "theme-touch-target-minimum",
-      "source": {
-        "file": "tests/ci/public-navigation-semantic-browser.mjs",
-        "test": null,
-        "anchors": [
-          "shared theme touch target is at least 44 by 44 CSS pixels"
-        ]
-      },
-      "executionIds": [
-        "development-public-navigation"
-      ],
-      "contract": [
+        "keyboard focus",
         "theme control touch target"
       ],
-      "risk": "The shared theme control is too small to meet the established pointer/touch target.",
+      "risk": "Persisted automatic/light/dark mode, system preference changes, approved logo selection, keyboard focus or minimum theme-control target diverge.",
       "consumer": [
         "Landing",
         "About",
         "Como funciona",
         "Viewer"
       ],
-      "state": "Development-only measured bounding box; this contract is not asserted by the exact main source.",
-      "fixture": "Actual rendered theme-control bounding box in the local browser matrix.",
+      "state": "Development-only assertions: automatic/system persistence, approved logo switching, retained keyboard focus, and a measured 43.5 by 43.5 CSS-pixel minimum target; absent from the exact main assertion source.",
+      "fixture": "Local static routes with isolated storage and emulated color-scheme changes.",
       "owner": "TST-004 / public-navigation"
     }
   ],
