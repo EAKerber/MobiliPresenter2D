@@ -463,8 +463,3 @@ html[data-theme="dark"] .private-menu__logout { border-color:#4a4843; background
 .private-header .private-menu-toggle { min-height: 44px; }
 html[data-theme="light"] .module-number { background: rgb(34 33 31 / 8%); color: var(--text); }
 
-@media (max-width: 290px) {
-  .site-header--public .ui-theme-toggle--header { width: 44px; padding: 0; }
-  .site-header--public .ui-theme-toggle--header .ui-theme-toggle__label-long,
-  .site-header--public .ui-theme-toggle--header .ui-theme-toggle__label-short { display: none; }
-}

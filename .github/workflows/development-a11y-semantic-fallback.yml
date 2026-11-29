@@ -40,12 +40,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Materialize and pin exact original and main commits
+      - name: Materialize historical proof and current main for scoped readback
         run: |
           git fetch --no-tags origin main
           # Commit objects remain reachable via the historical archival tag.
           # Never bind a test workflow to a branch eligible for retirement.
           git fetch --no-tags origin 6840d8986e44a7860b541e6becb3b5373ef48c09
+          git fetch --no-tags origin 01ded2c100fbfd8b16897e26113dc5068a83e429
           test "$(git cat-file -t 6840d8986e44a7860b541e6becb3b5373ef48c09)" = commit
       - name: Verify legacy behavior was superseded without copying HTML or JS
         run: |

@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -593,9 +593,14 @@
           "source": "docs/architecture/ci/m2d-ops-shadow-readback-2026-11-28.md",
           "sha": "d5b5923093a4d78b792a093e1facbfa5a8d5e743",
           "detail": "PR #517 M2D Operations v0.1 is integrated into Product development (merge commit 647f4791c4e980d205942a5da48d3256f5d4f517); its eight tool files remain present at development@91c242c7ee869975dbd33df230052a45a8036df6 and were exercised in the exact-ref shadow readback. Live GitHub open-PR lists returned empty for both Product and Design System at the 2026-11-28 readback. The shadow CLI itself does not read remote PR state."
+        },
+        {
+          "source": "Live open PR roster readback before reconciliation package",
+          "sha": "93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b",
+          "detail": "Product had no open PR; DS main 56e964b242c70a6073d41fcbb4041a9ddc0915e8 has draft #147 at 8c6f5429cc0ae2a4c62f5771d72bbf21d8de3196, with two successful audit workflows and no apply. DS #145/#146 prior batches are historical; #147 governs future post-merge cleanup and still needs real receipt after safe integration."
         }
       ],
-      "nextAction": "Before each new package, refresh both live PR rosters and record exact base/head, intent, changed paths, gates, and disposition. #517 is integrated; do not describe it as a draft. Keep the register partial until open-PR intent tracking is current for each package."
+      "nextAction": "Resolve current live roster and exact base/head at each dependent action; review DS #147 separately and do not reuse consumed grants."
     },
     {
       "order": 24,
@@ -744,9 +749,14 @@
           "source": "Live Product main/development compare",
           "sha": "6750d9b67a9b5d8b52c022093fdac50f288c0339",
           "detail": "Exact refs main@ecaa38cf0be54e8d586458a86d1062b90c0b9691 and development@6750d9b67a9b5d8b52c022093fdac50f288c0339, merge base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95; development is 647 commits ahead and main 46 commits ahead. The compare API returned a maximum of 300 paths, so this is not a complete tree-difference or family classification."
+        },
+        {
+          "source": "Complete Git tree readback and normalized runtime comparison of Product main/development",
+          "sha": "93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b",
+          "detail": "Read both complete recursive Git trees at main a9903f45551d49ff8d67468640a4aa99a35977a9 and development 93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b, with truncated=false: 509 paths differ by blob/type/presence, including 16 app JS/CSS/HTML paths and one Netlify function. Concrete decisions: preserve main's visible theme label in the <=290px two-row public header (d715f8e), adopt development's intro fade click-through fix (e7df178), remove duplicate identical narrow How-it-works CSS, retain both branches' complementary browser/catalog assertions. Viewer controller/adapters and catalog differ only by CRLF. The remaining runtime and non-runtime families still require semantic disposition."
         }
       ],
-      "nextAction": "Build the complete exact tree-difference map beyond the compare API's 300-path response, classify paths by family, consumer, contract and gate, then port only complete cohesive families."
+      "nextAction": "Validate the scoped NAV-005/LOC test reconciliation on both destinations; next inspect Admin/Config/Access shell and endpoint safety differences, then remaining non-runtime family bundles. Do not infer equivalence from squash or counts."
     },
     {
       "order": 27,
@@ -1294,14 +1304,20 @@
       "chapter": "IV",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product primary-page compiler, generated manifest and exact-head gates of #605/#606",
+          "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
+          "detail": "Three public pages are generated from architecture/pages plus shared primary header fragment, and Viewer is independently authored. Compiler is identical in main/development; generated-source authority checks passed on the exact promotion heads. Verify complete CMP-002 DoD and remaining consumers before marking done."
+        }
+      ],
+      "nextAction": "Audit the full CMP-002 DoD against the existing authoritative compiler, generated output, build gate and negative fixtures. Preserve Viewer independence."
     },
     {
       "order": 53,
@@ -2294,14 +2310,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product app/core/ui-copy.js and scripts/compile-primary-pages.mjs; PRs #605/#606 exact-head gates",
+          "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
+          "detail": "Canonical versioned M2DUIStringCatalog/1 pt-BR exists in both destinations; catalog blobs are equal after CRLF normalization and compiler blobs are identical. Static page/fragment and runtime menu consumers are present; #605 and #606 had 12 and 14 successful returned PR workflows plus successful Netlify previews. Duplicate-key, full parameter/fallback and consumer-wide contract proof remains open."
+        }
+      ],
+      "nextAction": "Audit key uniqueness, missing keys, parameter validation and runtime fallback across consumers; reconcile with LOC-002 classification and LOC-007 gates. No new catalog is needed."
     },
     {
       "order": 104,
@@ -2326,9 +2348,14 @@
           "source": "Product PRs #577 and #578, exact-head checks and production readback",
           "sha": "4428db4910e8fc3200de5ba103e2186295cdab49",
           "detail": "Viewer shell copy is compiled from an independently authored page and the pt-BR catalog, with its own header and no-JavaScript HTML preserved. PR #577 integrated the family into development at 91ae41cc8875d55f0094b970c6a973c8caf63b3a; PR #578 promoted it selectively to main at this SHA after 16 applicable workflows passed on head 2ce83a2b16fa22f84a46a93798780c0792a4777a. Netlify production deploy 6b0ae9c114836baa85a61fbf is ready on this SHA; anonymous Viewer and public-modules requests returned 200. Other static-page families remain partial and the primary page sources differ intentionally between the branches."
+        },
+        {
+          "source": "Product PRs #605/#606 merged on main; exact main/development authoring comparison",
+          "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
+          "detail": "PR #605 squash 04e5e56b9f3e9444edd59cdc496076babd520eef connects nine shared header keys and runtime menu label; #606 squash a9903f45551d49ff8d67468640a4aa99a35977a9 connects previously cataloged Home/About/How-it-works copy. Both exact heads have successful CI and Netlify preview statuses. The two destinations have the same distinct placeholder keys in the shared header (9), Home (27), About (4), How-it-works (31), and Viewer (16); normalized sources differ in script version URLs, not the migrated copy. Production deploy of #606 was not verified. Remaining literal/editorial classification is not complete."
         }
       ],
-      "nextAction": "Reconciliar as famílias restantes de LOC-004 e definir pacote seletivo após comparar as fontes atuais de main e development."
+      "nextAction": "Complete semantic review of remaining static literal/accessible text, reconcile cache-version policies with generated output and inventory, preserve independent Viewer header. Do not repeat the already promoted public copy families."
     },
     {
       "order": 105,
@@ -2597,14 +2624,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product tests/arc03c-source-authority.test.mjs and #605/#606 exact-head ARC-13 gates",
+          "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
+          "detail": "Existing compiler/CI checks provenance and generated drift; development additionally asserts exact catalog output slices, HTML escaping and negative schema/locale/blank fixtures. Main tests assert every public-page placeholder has provenance. These are partial LOC-007 evidence, not the full dynamic key/parameter/unused-key contract."
+        }
+      ],
+      "nextAction": "Reconcile complementary source-authority tests and extend key/parameter/duplicate/unused checks only where missing; verify dynamic sinks and browser behavior."
     },
     {
       "order": 109,
