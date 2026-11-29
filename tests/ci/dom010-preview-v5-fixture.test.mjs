@@ -4,6 +4,7 @@ import {
   APPROVED_TARGETS, KEY, STORE, prepareFixture, previewTarget,
   validateTargetEnvironment, writeDeployFixture
 } from "../../scripts/ci/dom010-preview-v5-fixture.mjs";
+import { isCurrentMarker } from "../../scripts/ci/dom010-preview-v5-fixture-attest.mjs";
 
 const branch = "codex/dom010-preview-v5-fixture-20261129";
 const approved = Object.freeze({
@@ -41,12 +42,22 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   assert.equal(previewTarget(env({ REVIEW_ID: "635" }), approved), null);
   assert.equal(previewTarget(env({ HEAD: "codex/other" }), approved), null);
   assert.equal(previewTarget(env({ CONTEXT: "production" }), approved), null);
-  assert.equal(previewTarget(env(), APPROVED_TARGETS), null);
+  assert.deepEqual(previewTarget(env(), APPROVED_TARGETS), {
+    branch, reviewId: "634", siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
+  });
 });
 
 test("target environment binds the seed to Netlify, deploy, site and full source SHA", () => {
   const target = previewTarget(env(), approved);
   assert.equal(validateTargetEnvironment(env(), target).commit, env().COMMIT_REF);
+  assert.throws(() => validateTargetEnvironment(env({ NETLIFY: "false" }), target),
+    /DOM010_FIXTURE_REQUIRES_NETLIFY/);
+  assert.throws(() => validateTargetEnvironment(env({ HEAD: "codex/other" }), target),
+    /DOM010_FIXTURE_BRANCH_MISMATCH/);
+  assert.throws(() => validateTargetEnvironment(env({ REVIEW_ID: "635" }), target),
+    /DOM010_FIXTURE_REVIEW_MISMATCH/);
+  assert.throws(() => validateTargetEnvironment(env({ DEPLOY_ID: "" }), target),
+    /DOM010_FIXTURE_DEPLOY_ID_REQUIRED/);
   assert.throws(() => validateTargetEnvironment(env({ CONTEXT: "production" }), target),
     /DOM010_FIXTURE_REQUIRES_DEPLOY_PREVIEW/);
   assert.throws(() => validateTargetEnvironment(env({ SITE_ID: "other-site" }), target),
@@ -84,4 +95,28 @@ test("does not write outside the approved preview and refuses an existing record
     writeDeployFixture({ env: env(), store: existing, targets: approved }),
     /DOM010_FIXTURE_REFUSES_EXISTING_RECORD/
   );
+});
+
+test("preview attestation accepts only the current exact V5 marker, with price publication OFF", () => {
+  const expected = { reviewId: "634", branch, commit: env().COMMIT_REF };
+  const marker = {
+    status: "DOM010_DEPLOY_STORE_V5_VERIFIED",
+    markerSchema: "M2DDom010PreviewFixture/1",
+    reviewId: "634",
+    branch,
+    siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce",
+    deployId: "0123456789abcdef01234567",
+    store: STORE,
+    key: KEY,
+    sha256: "a".repeat(64),
+    schema: "ConfiguratorAdministration2D 5.0",
+    commit: expected.commit,
+    initialPricePublication: false
+  };
+  assert.equal(isCurrentMarker(marker, expected), true);
+  assert.equal(isCurrentMarker({ ...marker, commit: "f".repeat(40) }, expected), false);
+  assert.throws(() => isCurrentMarker({ ...marker, initialPricePublication: true }, expected),
+    /DOM010_ATTEST_PRICE_MUST_START_OFF/);
+  assert.throws(() => isCurrentMarker({ ...marker, siteId: "wrong" }, expected),
+    /DOM010_ATTEST_SITE_MISMATCH/);
 });
