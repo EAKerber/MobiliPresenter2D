@@ -533,6 +533,11 @@
           "source": "docs/architecture/ci/tst-001-published-buyer-projection-crosswalk-2026-11-29.md",
           "sha": "5a74c95d3b49cb925301c3b93c4850e8a5c0acb8",
           "detail": "Bounded live source/workflow crosswalk at Product main@19f6e2f6 and development@8acef542. The same projection helper runs in Buyer and Access workflows on overlapping source changes, so computation is duplicated; both workflows retain distinct endpoint, DTO, access/session assertions. The helper has unique normalization, typed pricing, invalid-input and sensitive-metadata coverage; development adds authored V5 rules round-trip assertions. Buyer endpoint tests repeat only some top-level DTO allowlist assertions. This does not justify removing a whole invocation or gate. Required-check enforcement and complete path closure remain unknown. No local tests were run."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-mask-assertion-crosswalk-2026-11-29.md",
+          "sha": "5294476bad1ba21629c58a8cb76e0f6d00f247de",
+          "detail": "Bounded exact-source crosswalk at Product development@69625a6. The candidate-assets PR filter explicitly watches both mask commands and app/**; the push filter is the same but only for main; manual dispatch is enabled. One step runs alpha bounds/metadata and module02 inline-byte parity, then selected glass/hood/stone/module pixel assertions, failing if either command fails. Reachability is verified from source, but no exact post-#652 run/artifact was inspected. No assertion removal is recommended; whole-mask visual correctness and Viewer rendering remain outside this proof."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -712,6 +717,11 @@
           "source": "docs/architecture/ci/tst-001-published-buyer-projection-crosswalk-2026-11-29.md",
           "sha": "5a74c95d3b49cb925301c3b93c4850e8a5c0acb8",
           "detail": "Bounded live source/workflow crosswalk at Product main@19f6e2f6 and development@8acef542. The same projection helper runs in Buyer and Access workflows on overlapping source changes, so computation is duplicated; both workflows retain distinct endpoint, DTO, access/session assertions. The helper has unique normalization, typed pricing, invalid-input and sensitive-metadata coverage; development adds authored V5 rules round-trip assertions. Buyer endpoint tests repeat only some top-level DTO allowlist assertions. This does not justify removing a whole invocation or gate. Required-check enforcement and complete path closure remain unknown. No local tests were run. The exact trigger intersection and command obligations are recorded in the crosswalk; continue with remaining command families."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-mask-assertion-crosswalk-2026-11-29.md",
+          "sha": "5294476bad1ba21629c58a8cb76e0f6d00f247de",
+          "detail": "Bounded exact-source crosswalk at Product development@69625a6. The candidate-assets PR filter explicitly watches both mask commands and app/**; the push filter is the same but only for main; manual dispatch is enabled. One step runs alpha bounds/metadata and module02 inline-byte parity, then selected glass/hood/stone/module pixel assertions, failing if either command fails. Reachability is verified from source, but no exact post-#652 run/artifact was inspected. No assertion removal is recommended; whole-mask visual correctness and Viewer rendering remain outside this proof. This closes one candidate-assets/mask trigger slice only; other candidate-asset commands and branch conditions still need crosswalks."
         }
       ],
       "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
@@ -895,6 +905,11 @@
           "source": "Live Product branch listings after PRs #650 and #651",
           "sha": "8acef542a61b4a2ca278b06edee4f0e2d7d8cfaa",
           "detail": "Observed after the squash integrations: authoring branches codex/md001-live-reconcile-20261129 (#650) and codex/md001-authority-crosswalk-20261129 (#651) were absent from the live branch list. This is observational branch disappearance, not a causal MergedPrHeadCleanupReceipt or identified cleanup workflow run. It is not counted as another proven cleanup scenario; GIT-020 remains partial."
+        },
+        {
+          "source": "Product PR #652 exact post-merge cleanup run #46325701811; artifact #15336246171",
+          "sha": "ec8fda5213612c676b7a3469b1ef929cda305de5",
+          "detail": "Merged PR #652 source head ec8fda5213612c676b7a3469b1ef929cda305de5 was checked by Merged Pr Head Cleanup job 141543857844. Log receipt: MergedPrHeadCleanupReceipt 0.1, SQUASH_TREE_IDENTICAL against development merge commit 69625a6e1c072c9c1745dc78681ad5a4215d40af/tree 2087323773cb25d2665f08b6bad56926a975d45d; exact branch deleted; readback PASS; remaining Product branch count 5. Artifact ZIP digest sha256:0953a89ae7b0a843bb67af1f30fbe7c39145e04c8ca3606e4114af6d426e14cf. Run conclusion success. This is one causal receipt and does not complete every preservation/cleanup scenario."
         }
       ],
       "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
@@ -3438,13 +3453,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-29T23:51:43Z",
+    "capturedAt": "2026-11-29T23:57:58Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "8acef542a61b4a2ca278b06edee4f0e2d7d8cfaa",
+    "productDevelopmentSha": "69625a6e1c072c9c1745dc78681ad5a4215d40af",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "0bc4e2dea8854ba0fcd09152d9f0850ac2355caf",
+    "productDevelopmentTree": "2087323773cb25d2665f08b6bad56926a975d45d",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live GitHub refs and recursive tree SHAs re-read after Product PR #651 and before the TST-001 crosswalk PR. Main remains the stable production line; development is the selective integration buffer. Current comparison remains development +748/main +66 from merge base 221b54b2; no whole-tree merge is recommended. Design System main is unchanged."
+    "meaning": "Live Product main/development and Design System main refs were re-read after PR #652 and before the candidate-mask crosswalk PR. Main remains the stable production line; development remains the selective integration buffer. Branch listing returned 5 refs before creating this authoring branch. The Product divergence remains development +748/main +66 from merge base 221b54b2; no whole-tree merge is recommended."
   }
 }
