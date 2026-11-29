@@ -2147,9 +2147,14 @@
           "source": "Product PR #505 exact-head gates, Deploy Preview, merge and production readback",
           "sha": "463327ce25687f29859a152a41f0915af51e9264",
           "detail": "PR #505 head 2e43409c8a9a81b006216cb91d38cf2db577b021 was squash-integrated into Product main as 463327ce25687f29859a152a41f0915af51e9264. All 9 exact-head workflows passed; the Deploy Preview was READY on the PR head and the production deploy is READY on the merged main SHA. Primary Preview fallback now accepts only public DTO 0.1, with strict allowlist validation and negative coverage for administrative fields/priced 0.2; the normal primary public path may still consume authorized 0.2. Local simulated contracts do not prove a real persisted V5 authorization, Identity session, Blob write or readback; publication remains unknown."
+        },
+        {
+          "source": "Product Viewer base-price publication contract gate #46285577387",
+          "sha": "e2fb80680488a64c7986925e87a467f2a8523610",
+          "detail": "Exact development head e2fb80680488a64c7986925e87a467f2a8523610 passed the complete price-contract workflow: V5 publication/authorization tests (including ON/OFF savePublishedV5, conditional write and public DTO projection), trigger and wire contracts, Admin V5/normal-save/endpoint-safety/public-modules validations, syntax checks, build, and Playwright cross-engine browser gate without Netlify. All steps succeeded and browser diagnostics artifact viewer-base-price-browser was attached. The store and Identity in this test path are injected/in-memory; this confirms the software contract and browser gate only, not a real hosted Identity/Blob persistence/readback. A Node 20 deprecation warning was emitted for workflow actions."
         }
       ],
-      "nextAction": "Validar em ambiente não produtivo uma publicação real autorizada por campo V5 persistido e seu readback ponta a ponta (Admin, Identity/Blob e projeção do Viewer). Manter a evidência simulada separada da operação real; não marcar o ID como concluído até fechar esse caminho."
+      "nextAction": "A prova local de contrato e browser do Viewer está registrada, mas DOM-010 continua parcial. Validar em ambiente não produtivo uma publicação real autorizada por campo V5 persistido e seu readback ponta a ponta (Admin, Identity/Blob e projeção do Viewer). Manter a evidência simulada separada da operação real; não marcar o ID como concluído até fechar esse caminho."
     },
     {
       "order": 81,
