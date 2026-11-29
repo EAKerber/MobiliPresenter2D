@@ -151,9 +151,14 @@
           "source": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29T1944Z.json",
           "sha": "b30b0b8daf53a42b8ec650608347ea16bcaba366",
           "detail": "Read-only refresh captured 2026-11-29T19:44:02Z at Product main ad999c3/tree b475c4fb, development c0f73d7/tree a862975b, and Design System main 9613116/tree f7939a9e. Product: 7 refs including the inventory authoring branch, 1 open PR (#634), 16 open issues; Design System: 2 refs, no open PRs/issues. Recursive Product tree delta: 6 main-only, 657 development-only, 118 same-path/different-blob; commit comparison: development +734, main +65, merge base 221b54b2. This is not a whole-tree merge recommendation. PR #634 exact-head preview fixture run #46297252268 passed marker attestation; authenticated Admin save/reload and public projection remain unverified. First-pass issue mapping remains incomplete; retain partial."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md",
+          "sha": "9987dfd8b0b3842b8ea041b0659e17b98b351264",
+          "detail": "Read-only issue/source/test/consumer/ARC and branch-lineage triage captured at Product main ad999c3 and development d29b207; Design System main 9613116. 16 active issues classified with explicit unknowns and source blob SHAs; tests/workflows are mapped but not executed. Four retained non-stable refs were reconciled: #509 merged-source branch diverges from squash; #634 open exact preview; two TST-001 refs are stale/closed-unmerged and preserved. Current refs after #635 cleanup: six. MD-001 remains partial: runtime/visual proofs and some target/N/A decisions are open; do not treat likely source implementation as DoD."
         }
       ],
-      "nextAction": "Complete and persist the issue-to-source/test/consumer/ARC map and exact target-branch or justified N/A for each active item; reconcile exact lineage for all retained refs. Re-run manifest integrity/BT-00 on the refreshed references, then update the assessment. Keep partial until every active issue/ref has verified identity, purpose, target branch and classification."
+      "nextAction": "Resolve the remaining unknown targets/N/A (especially #192 and the broad DS-04 audit), link each issue to the canonical ARC/consumer contracts, and obtain only the runtime/visual evidence that changes its disposition. Preserve the #521 closed-unmerged branch and unlinked TST-001 ref pending a separate explicit disposition. Re-run BT-00 after any register edit; do not mark MD-001 done while target or source/consumer obligations remain unknown."
     },
     {
       "order": 5,
