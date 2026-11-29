@@ -1380,6 +1380,12 @@
           "sha": "b77e56b1c005d07d91f15806f4410bc893567523",
           "detail": "Refresh pinned to Product main@19f6e2f6, development@2e3e990c, and Design System main@9613116b. Both Product refs have the same nine CSS paths: seven identical blobs, one semantic landing.css difference retained only on development, and one ui-theme.css trailing-blank-line difference. Corrects the prior Config missing-CSS claim: <base href=\"/\"> resolves styles.css to existing /styles.css. Primary-page compiler check passed on both refs. Runtime dynamic ownership and authenticated/token states remain incomplete; CSS-00 stays partial."
         }
+      ,
+        {
+          "source": "CSS-00 exact post-merge readback run #46315139236; artifact #15331258723",
+          "sha": "b059d00c0501600173c3e537f104da75ac47de19",
+          "detail": "At main@19f6e2f6 and development@d7aee490, the exact CSS-00 post-merge run passed 32 public CSSOM scenarios per source and eight static shell inventories per source; the corrected base-href resolver reports no missing local CSS. Artifact SHA-256 60f0b4aed1fce272fca4ab25a1326cc97d5f672f718870bba981222c7b4f96ce. This remains local static-server evidence; authenticated/token-gated runtime states and complete semantic selector ownership remain open."
+        }
       ],
       "nextAction": "Refresh the semantic selector-to-element/state map from the current pinned source graph; resolve lexical candidates against generated DOM/data without inferring dead code; map dynamic style ownership and co-loaded consumers; observe authorized Admin/Access Identity and Config token runtime states or keep them UNKNOWN. Do not promote the development-only environment-track CSS change from this audit. Keep CSS-00 partial."
     },
