@@ -67,6 +67,17 @@ test("generated pages and provenance manifest match authoritative source",async(
   assert.equal(await readFile(p.output,"utf8"),p.html);
   assert.match(p.html,p.output==="app/viewer/index.html"?/<header class="viewer-header">/:/<header class="site-header site-header--public">/);
   assert.doesNotMatch(p.html,/<!-- ARC03_PRIMARY_HEADER -->/);
+  if(p.output!=="app/viewer/index.html") {
+   const pointers=new Set(p.sourceMap
+    .filter(segment=>segment.origin.template?.path==="architecture/fragments/primary-header.fragment.html")
+    .filter(segment=>segment.origin.kind==="catalog-key")
+    .map(segment=>segment.origin.pointer));
+   assert.deepEqual([...pointers].sort(),[
+    "/brand/homeLinkAriaLabel","/brand/logoAlt","/navigation/primaryLabel",
+    "/navigation/menu/open","/navigation/environments","/navigation/howItWorks",
+    "/navigation/about","/navigation/contactAriaLabel","/navigation/contact"
+   ].sort(),"the public header text must retain catalog provenance");
+  }
  }
  const x=gate();assert.equal(x.status,0,x.stderr);
 });

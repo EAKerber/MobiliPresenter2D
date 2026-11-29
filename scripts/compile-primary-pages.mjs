@@ -22,8 +22,18 @@ const MAP=[
 // Viewer owns its NAV-005 header; it uses the same static-copy compiler but
 // never receives the shared primary header fragment.
 const VIEWER={route:"/viewer/",source:"architecture/pages/viewer.page.html",output:"app/viewer/index.html"};
-const KEYS=["brandHref","ambientesHref","ambientesCurrent","howHref","howCurrent","aboutHref","aboutCurrent","whatsAppIconAriaHidden"];
-const COPY_POINTERS={};
+const KEYS=["brandHref","ambientesHref","ambientesCurrent","howHref","howCurrent","aboutHref","aboutCurrent","whatsAppIconAriaHidden","copy.brand.homeLinkAriaLabel","copy.brand.logoAlt","copy.navigation.primaryLabel","copy.navigation.menu.open","copy.navigation.environments","copy.navigation.howItWorks","copy.navigation.about","copy.navigation.contactAriaLabel","copy.navigation.contact"];
+const COPY_POINTERS={
+ "copy.brand.homeLinkAriaLabel":"/brand/homeLinkAriaLabel",
+ "copy.brand.logoAlt":"/brand/logoAlt",
+ "copy.navigation.primaryLabel":"/navigation/primaryLabel",
+ "copy.navigation.menu.open":"/navigation/menu/open",
+ "copy.navigation.environments":"/navigation/environments",
+ "copy.navigation.howItWorks":"/navigation/howItWorks",
+ "copy.navigation.about":"/navigation/about",
+ "copy.navigation.contactAriaLabel":"/navigation/contactAriaLabel",
+ "copy.navigation.contact":"/navigation/contact"
+};
 const PAGE_COPY_POINTERS={
  "architecture/pages/viewer.page.html":{
   "copy.viewer.shell.description":"/viewer/shell/description",

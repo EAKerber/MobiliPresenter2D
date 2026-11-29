@@ -182,11 +182,15 @@ for(const [engineName,engine] of ENGINES){
             await page.keyboard.press("Escape");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
               id+" Escape closes");
+            if(kind==="primary") assert.equal(await toggle.getAttribute("aria-label"),"Abrir menu",
+              id+" public menu closes with catalog label");
             assert.equal(await toggle.evaluate(e=>document.activeElement===e),true,
               id+" Escape returns focus");
             await toggle.click();
             assert.equal(await toggle.getAttribute("aria-expanded"),"true",
               id+" pointer opens");
+            if(kind==="primary") assert.equal(await toggle.getAttribute("aria-label"),"Fechar menu",
+              id+" public menu opens with catalog label");
             await page.locator("main").first().dispatchEvent("pointerdown");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
               id+" pointer outside closes");
