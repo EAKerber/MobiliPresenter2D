@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { setTimeout as sleep } from "node:timers/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const SITE_ID = "20c0dc08-2490-4418-8eec-b298c90cfcce";
 const PREVIEW_ROOT = "https://deploy-preview-";
@@ -48,7 +50,7 @@ export async function attestPreview({ reviewId, branch, commit, fetchImpl = fetc
   throw new Error(`DOM010_PREVIEW_MARKER_TIMEOUT reviewId=${reviewId} last=${lastStatus}`);
 }
 
-if (process.argv[1] && import.meta.url === new URL(`file:///${process.argv[1].replaceAll("\\\\", "/")}`).href) {
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   await attestPreview({
     reviewId: process.env.DOM010_REVIEW_ID,
     branch: process.env.DOM010_SOURCE_BRANCH,
