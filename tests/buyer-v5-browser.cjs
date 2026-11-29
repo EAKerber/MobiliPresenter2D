@@ -39,7 +39,7 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   const result = {};
   try {
-    async function openFixture(name, payload) {
+    async function openFixture(name, payload, inspect = null) {
       const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
       const errors = [];
       page.on("pageerror", (e) => errors.push(e.message));
@@ -76,6 +76,7 @@ async function main() {
         errors: window.CASA_EM_MODULOS_DEBUG?.getFlowLayoutErrors() || [],
         policy: window.CASA_EM_MODULOS_DEBUG?.getPresentationPolicy()
       }));
+      if (inspect) record.rules = await inspect(page);
       result[name] = record;
       await page.close();
       return record;
@@ -91,6 +92,26 @@ async function main() {
     assert.equal(current.estimate, old.estimate, "default buyer estimate must not change under pure v5 migration");
     assert.deepEqual(current.errors, [], "v5 runtime binds all sections without fallback");
     assert.deepEqual(current.policy, v5.presentationPolicy, "authored v5 policy must control buyer presentation");
+
+    // Use the same real publication projection at the HTTP boundary. The
+    // UI must apply the authored dimension rather than silently skip it.
+    const rules = structuredClone(v5);
+    rules.initialState.entities["module-04"] = true;
+    rules.initialState.entities["module-03"] = true;
+    rules.events.push({ id:"buyer-width-fixture", triggerId:"module-04", when:"enabled", action:"set-dimension",
+      targetId:"module-03", dimension:"width", valueMm:1100 });
+    await openFixture("authoredDimension", rules, async page => {
+      const inspect = page.locator('#moduleList [data-select-entity="module-03"]');
+      await inspect.click();
+      const dimensions = page.locator(".module-detail__dimensions");
+      await dimensions.waitFor({state:"visible"});
+      assert.match(await dimensions.textContent(), /Largura ajustada para 1\.100 mm pela regra de configuração/i,
+        "the real Buyer detail renderer applies the published dimensional event");
+      const facts = await page.locator(".module-detail__technical dl").textContent();
+      assert.match(facts, /1\.100 mm/, "adjusted nominal width appears in the technical facts");
+      console.log("M2D_BUYER_DIMENSION_CONSUMER PASS");
+      return {authoredWidthMm:1100,configurationNote:true,technicalFacts:true};
+    });
 
     // Server publication is authoritative: malformed V5 must return 422 and
     // buyer UI MUST fail closed rather than render a fallback authoring payload.

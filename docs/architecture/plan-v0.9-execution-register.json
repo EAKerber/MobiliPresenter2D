@@ -523,9 +523,19 @@
           "source": "Exact integrated development readback and candidate assertion map",
           "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
           "detail": "PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702, with M2D_ADMIN_MATERIAL_LIFECYCLE create/draft/fullDocumentEqual/remove/referencesCleaned/reload true; integrated at 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4; cleanup 46227397889 succeeded and head absent. New RULE-DEPENDENCY/EVENT/REJECT/DRAFT/SAVE/RELOAD/REMOVE groups supplement existing tests, with candidate results pending."
+        },
+        {
+          "source": "Exact development readback and candidate rule DTO regression",
+          "sha": "5ba1452a95f9ad648216afbf685c0d37c6cb70f2",
+          "detail": "PR #620 exact head 2365b321a5a9d1c89c9f3367ce5c2f79a194532b passed impact 46228963073 and Admin hierarchy 46228963094 job 141240247977. M2D_ADMIN_RULES_ROUNDTRIP: all five negative validations before PUT, native V5 complete-document equality, reload and restoration true. Integrated development 5ba1452a95f9ad648216afbf685c0d37c6cb70f2, identical tree c1f5b57280d93fdb592f020cd99e42234f4609d4. Rule authoring passed, actual rule projection/application tested separately in Buyer candidate."
+        },
+        {
+          "source": "PR #621 unchanged-runtime red head 4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4; run 46229246480, job 141241130007",
+          "sha": "4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4",
+          "detail": "Actual Buyer DTO comparison fails solely on absent dimension fields width/height/depth; V5 validation and dependency metadata filtering passed before failure. Candidate correction adds only the existing authored dimension field to the explicit event allowlist. Runtime consumer already reads event.dimension; tests unchanged. Exact-head green CI, including ARC-13 and actual Configurator detail browser, required before merge."
         }
       ],
-      "nextAction": "Confirm exact candidate run; retain previous gates and continue uncovered consumers."
+      "nextAction": "Verify exact Buyer correction evidence; remaining form/consumer contracts separate."
     },
     {
       "order": 21,
@@ -1055,9 +1065,19 @@
           "source": "Exact integrated development readback and candidate assertion map",
           "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
           "detail": "PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702, with M2D_ADMIN_MATERIAL_LIFECYCLE create/draft/fullDocumentEqual/remove/referencesCleaned/reload true; integrated at 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4; cleanup 46227397889 succeeded and head absent. Candidate adds dependency/event lifecycle and negative graph/event validation, actual native V5 payload equality and readback/restoration. #618 remains open on ARC-13; no runtime fix imported."
+        },
+        {
+          "source": "Exact development readback and candidate rule DTO regression",
+          "sha": "5ba1452a95f9ad648216afbf685c0d37c6cb70f2",
+          "detail": "PR #620 exact head 2365b321a5a9d1c89c9f3367ce5c2f79a194532b passed impact 46228963073 and Admin hierarchy 46228963094 job 141240247977. M2D_ADMIN_RULES_ROUNDTRIP: all five negative validations before PUT, native V5 complete-document equality, reload and restoration true. Integrated development 5ba1452a95f9ad648216afbf685c0d37c6cb70f2, identical tree c1f5b57280d93fdb592f020cd99e42234f4609d4. Published Buyer projection inspection shows dimension absent from event DTO allowlist despite being required by app/app.js set-dimension consumer (lines 890–899). Candidate regression compares native V5 rule records and actual wire consumer; no fix yet on first head."
+        },
+        {
+          "source": "PR #621 unchanged-runtime red head 4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4; run 46229246480, job 141241130007",
+          "sha": "4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4",
+          "detail": "Actual Buyer DTO comparison fails solely on absent dimension fields width/height/depth; V5 validation and dependency metadata filtering passed before failure. Candidate correction adds only the existing authored dimension field to the explicit event allowlist. Runtime consumer already reads event.dimension; tests unchanged. Exact-head green CI, including ARC-13 and actual Configurator detail browser, required before merge."
         }
       ],
-      "nextAction": "Require exact candidate browser CI; continue rule runtime consumer proof separately, other image/mask and initial material defaults; #618 remains blocked, hosted proof separate."
+      "nextAction": "Verify exact Buyer correction evidence; remaining form/consumer contracts separate."
     },
     {
       "order": 36,
@@ -2116,9 +2136,19 @@
           "source": "Product PR #409 and #422; Buyer boundary Actions run #45601575331; impact-selector Actions run #45601575165",
           "sha": "5f8c3161f3177ae28e30adf5236dbe822db7b590",
           "detail": "DOM-011 DoD is integrated in development: local V5 fixture derives from validated defaults/catalog, uses the production reader and Buyer projector, and the endpoint fails closed for missing/invalid publication and unauthorized access. PR #422 adds the endpoint assertions and exact-head gates passed before squash integration. Hosted authentication remains outside local fixture proof and is not required by this DoD."
+        },
+        {
+          "source": "Exact development readback and candidate rule DTO regression",
+          "sha": "5ba1452a95f9ad648216afbf685c0d37c6cb70f2",
+          "detail": "Exact development inspection: buyerDisplaySettings events allowlist excludes dimension; app/app.js uses event.dimension and silently skips absent axis. New regression requires exact authored width/height/depth and other rule fields, strips unknown metadata, checks wire roundtrip and real browser detail renderer. First head leaves runtime unchanged, intended failure is not an integration result."
+        },
+        {
+          "source": "PR #621 unchanged-runtime red head 4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4; run 46229246480, job 141241130007",
+          "sha": "4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4",
+          "detail": "Actual Buyer DTO comparison fails solely on absent dimension fields width/height/depth; V5 validation and dependency metadata filtering passed before failure. Candidate correction adds only the existing authored dimension field to the explicit event allowlist. Runtime consumer already reads event.dimension; tests unchanged. Exact-head green CI, including ARC-13 and actual Configurator detail browser, required before merge."
         }
       ],
-      "nextAction": "No remaining DOM-011 DoD action; retain the hosted-auth limitation in evidence and continue with TST-006/TST-010 as separate work."
+      "nextAction": "Confirm corrected DTO and browser evidence, preserve existing authorization and hosted limitations."
     },
     {
       "order": 83,
