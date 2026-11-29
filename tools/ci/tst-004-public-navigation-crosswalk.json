@@ -86,6 +86,13 @@
             "app/public-theme.css",
             "package.json",
             "app/landing/header-menu.js",
+            "app/core/ui-copy.js",
+            "app/landing/data.js",
+            "app/landing/landing.js",
+            "app/about/about.js",
+            "app/about/about.css",
+            "app/how-it-works/how-it-works.js",
+            "app/viewer/viewer.css",
             "app/landing/landing.css",
             "app/ui-theme.css",
             "app/how-it-works/how-it-works.css",
@@ -116,6 +123,13 @@
             "app/public-theme.css",
             "package.json",
             "app/landing/header-menu.js",
+            "app/core/ui-copy.js",
+            "app/landing/data.js",
+            "app/landing/landing.js",
+            "app/about/about.js",
+            "app/about/about.css",
+            "app/how-it-works/how-it-works.js",
+            "app/viewer/viewer.css",
             "app/landing/landing.css",
             "app/ui-theme.css",
             "app/how-it-works/how-it-works.css",
@@ -158,6 +172,13 @@
             "app/index.html",
             "app/landing/**",
             "app/viewer/index.html",
+            "app/about/about.js",
+            "app/about/about.css",
+            "app/core/ui-copy.js",
+            "app/core/ui-theme.js",
+            "app/public-theme.css",
+            "app/ui-theme.css",
+            "app/viewer/viewer.css",
             "architecture/fragments/**",
             "architecture/pages/**",
             "scripts/compile-primary-pages.mjs",
@@ -314,6 +335,33 @@
       "state": "Checks the exact skip target and that selecting a second economy card collapses the first.",
       "fixture": "Local About and how-it-works routes.",
       "owner": "TST-004 / public-navigation"
+    },
+    {
+      "assertionId": "landing-carousel-isolation",
+      "source": {
+        "file": "tests/ci/public-navigation-semantic-browser.mjs",
+        "test": null,
+        "anchors": [
+          "id+\" carousel advances independently of header navigation\"",
+          "id+\" carousel returns to the initial page\"",
+          "id+\" carousel leaves the public menu closed\""
+        ]
+      },
+      "executionIds": [
+        "development-public-navigation",
+        "main-nav005-public-header"
+      ],
+      "contract": [
+        "CMP-003",
+        "NAV-005"
+      ],
+      "risk": "The shared menu consumes or interferes with the Landing's editorial carousel controls.",
+      "consumer": [
+        "Landing"
+      ],
+      "state": "390px dark, each browser engine, after the navigation interaction sequence.",
+      "fixture": "Local static app on loopback; existing environment carousel.",
+      "owner": "TST-004 / public-navigation"
     }
   ],
   "adjacentIndependentGate": {
@@ -325,7 +373,8 @@
     "boundary": "Depth-2 Viewer geometry, links, theme and keyboard contract. It is independently scoped and not duplicated or counted by the shared 124-case suite."
   },
   "exclusions": [
-    "No workflow, trigger, path filter, condition, gate, product runtime, mask, Netlify setting, or Production state is changed by this crosswalk.",
-    "No runtime pass is inferred from source mapping; exact candidate-head workflow results remain pending."
-  ]
+    "No runtime, mask, external service, Netlify setting or Production state is changed by this crosswalk. This revision extends the exact consumer paths and carousel assertion coverage in development.",
+    "No passing result is inferred from this mapping; exact candidate-head workflow evidence is separate."
+  ],
+  "sourcePinNote": "sourcePin and adjacentIndependentGate blob hashes are historical anchors of the initial TST-004 slice; execution routes and assertion groups below describe this development candidate. Exact candidate-head CI and merged-tree readback remain separate."
 }

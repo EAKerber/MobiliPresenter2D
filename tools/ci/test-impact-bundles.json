@@ -36,7 +36,14 @@
         "tests/ci/public-navigation-semantic-browser.mjs",
         "tests/ui-theme-focus-token-contract.cjs",
         ".github/workflows/development-public-navigation-semantic.yml",
-        ".github/workflows/nav005-public-header-browser.yml"
+        ".github/workflows/nav005-public-header-browser.yml",
+        "app/core/ui-copy.js",
+        "app/landing/data.js",
+        "app/landing/landing.js",
+        "app/viewer/viewer.css",
+        "app/core/ui-theme.js",
+        "app/public-theme.css",
+        "app/ui-theme.css"
       ],
       "execution": [
         {
@@ -49,7 +56,7 @@
             "node tests/ui-theme-focus-token-contract.cjs",
             "node tests/ci/public-navigation-semantic-browser.mjs"
           ],
-          "assertion": "124 NAV-004/NAV-005 behavior scenarios in Chromium and WebKit plus static source, compiler, routing, and theme-focus contracts"
+          "assertion": "124 NAV-004/NAV-005 behavior scenarios in Chromium and WebKit plus static source, compiler, routing, and theme-focus contracts; carousel isolation and unique theme control are checked within the existing matrix."
         },
         {
           "workflow": ".github/workflows/nav005-public-header-browser.yml",

@@ -55,6 +55,7 @@ for(const [engineName,engine] of ENGINES){
           await page.locator("[data-ui-theme-toggle]").first().waitFor({timeout:14000});
           const toggle=page.locator("#menuToggle"),nav=page.locator("#primaryNav");
           assert.equal(await toggle.count(),1,id+" one toggle");
+          assert.equal(await page.locator("[data-ui-theme-toggle]").count(),1,id+" one theme control");
           if(firstClickCase){
             // Sample actual hit testing while the splash is still fading.
             // Playwright's auto-wait alone could silently wait until the overlay disappears.
@@ -261,6 +262,52 @@ for(const [engineName,engine] of ENGINES){
               id+" resize keeps the focused navigation link visible in the compact menu");
             assert.equal(await page.locator("#primaryNav a[href]").first().evaluate(el=>document.activeElement===el),true,
               id+" resize preserves focus within the shared navigation");
+          }
+          if(path==="/"&&width===390&&theme==="dark"){
+            // The editorial carousel owns its own state, independent of the shared header.
+            const controls=page.locator("#carouselControls");
+            const next=page.locator("#nextPage"),previous=page.locator("#previousPage");
+            const dots=page.locator("#pagination .page-dot");
+            assert.equal(await controls.isVisible(),true,id+" mobile carousel controls remain visible");
+            assert.equal(await dots.count(),2,id+" two authored carousel pages");
+            await page.waitForFunction(()=>document.querySelector("#previousPage")?.disabled===true);
+            // Scroll snapping can settle on a card instead of the exact
+            // maximum offset. Check the page boundary and real card visibility.
+            const carouselState=()=>page.evaluate(()=>{
+              const viewport=document.querySelector("#environmentWindow");
+              const bounds=viewport.getBoundingClientRect();
+              const cards=[...viewport.querySelectorAll("[data-environment-id]")];
+              const intersects=card=>{const rect=card.getBoundingClientRect();return rect.right>bounds.left+1&&rect.left<bounds.right-1;};
+              return {offset:viewport.scrollLeft,extent:viewport.scrollWidth-viewport.clientWidth,
+                firstVisible:intersects(cards[0]),lastVisible:intersects(cards[cards.length-1]),
+                nextDisabled:document.querySelector("#nextPage").disabled,
+                previousDisabled:document.querySelector("#previousPage").disabled};
+            });
+            const waitCarousel=async destination=>{
+              try {
+                await page.waitForFunction(destination=>{
+                  const viewport=document.querySelector("#environmentWindow");
+                  const extent=viewport.scrollWidth-viewport.clientWidth;
+                  const cards=viewport.querySelectorAll("[data-environment-id]");
+                  const card=destination===1?cards[cards.length-1]:cards[0];
+                  const bounds=viewport.getBoundingClientRect(),rect=card.getBoundingClientRect();
+                  return extent>0&&rect.right>bounds.left+1&&rect.left<bounds.right-1&&
+                    (destination===1?viewport.scrollLeft>=extent/2:viewport.scrollLeft<extent/2)&&
+                    document.querySelector(destination===1?"#nextPage":"#previousPage").disabled;
+                },destination,{timeout:8000});
+              } catch(error) {
+                throw new Error(id+" carousel page "+destination+" did not settle: "+JSON.stringify(await carouselState()),{cause:error});
+              }
+            };
+            await next.click();
+            await waitCarousel(1);
+            assert.deepEqual(await dots.evaluateAll(items=>items.map(dot=>dot.getAttribute("aria-current"))),
+              ["false","true"],id+" carousel advances independently of header navigation");
+            await previous.click();
+            await waitCarousel(0);
+            assert.deepEqual(await dots.evaluateAll(items=>items.map(dot=>dot.getAttribute("aria-current"))),
+              ["true","false"],id+" carousel returns to the initial page");
+            assert.equal(await toggle.getAttribute("aria-expanded"),"false",id+" carousel leaves the public menu closed");
           }
           if(path==="/about/"){
             assert.equal(await page.locator('a.about-skip[href="#main"]').count(),1,

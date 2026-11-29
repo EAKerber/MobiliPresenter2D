@@ -215,7 +215,9 @@ html[data-theme="dark"] .environment-art::after { background-image: url("/landin
   .environments-section { padding: 48px 14px 56px; }
   .environment-window { overflow-x: auto; overflow-y: visible; padding: 12px 0; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .environment-window::-webkit-scrollbar { display: none; }
-  .environment-track { display: flex; width: max-content; gap: 8px; }
+  /* The cards already have a fixed responsive flex basis. Intrinsic track
+     sizing can leave phantom trailing scroll range in WebKit. */
+  .environment-track { display: flex; gap: 8px; }
   .environment { flex: 0 0 calc((100vw - 28px - 14px) / 2.45); scroll-snap-align: start; }
   .environment span { display: none; }
   .environment strong { font-size: .68rem; }
