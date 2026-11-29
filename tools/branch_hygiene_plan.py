@@ -163,9 +163,15 @@ def select_bounded_batch(plan: dict[str, Any], batch: dict[str, Any]) -> list[di
         # request for a second, runtime-verified proof; never auto-classify it
         # as generally deletable in the plan.
         proof = ref.get("squashMerge")
+        proof_fields = set(proof) if isinstance(proof, dict) else set()
+        proof_mode = proof.get("mode", "exact-pr-head") if isinstance(proof, dict) else None
         valid_proof_shape = (
             isinstance(proof, dict)
-            and set(proof) == {"pullRequest", "mergeCommit"}
+            and (
+                proof_fields == {"pullRequest", "mergeCommit"}
+                or (proof_fields == {"pullRequest", "mergeCommit", "mode"}
+                    and proof_mode == "merge-commit-alias")
+            )
             and type(proof["pullRequest"]) is int
             and proof["pullRequest"] > 0
             and isinstance(proof["mergeCommit"], str)
@@ -187,8 +193,12 @@ def select_bounded_batch(plan: dict[str, Any], batch: dict[str, Any]) -> list[di
                 for e in entry.get("evidence", [])
             )
         )
+        alias_proof = valid_proof_shape and proof_mode == "merge-commit-alias"
+        head_equals_merge = valid_proof_shape and proof_mode == "exact-pr-head" and proof["mergeCommit"] == sha
         if (not entry or entry["sha"] != sha or entry.get("protections")
                 or (proof is not None and not valid_proof_shape)
+                or (alias_proof and (proof["mergeCommit"] != sha or not ancestor_proven))
+                or head_equals_merge
                 or not (ancestor_proven or terminal_proven or valid_proof_shape)):
             raise ValueError("UNSAFE_OR_MOVED_BRANCH:" + name)
         result.append({**entry, "squashMerge": proof} if valid_proof_shape else entry)
