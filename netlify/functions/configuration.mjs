@@ -88,8 +88,6 @@ export default async (request, context) => {
   if (!canManageAdministration(user)) {
     return respond({ error: user ? "forbidden" : "unauthorized" }, user ? 403 : 401);
   }
-  const store = getConfigurationStore(context);
-
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > 64 * 1024) return respond({ error: "payload_too_large" }, 413);
 
@@ -109,14 +107,12 @@ export default async (request, context) => {
     return respond({ error: "v5_migration_retired" }, 410);
   }
 
+  const store = getConfigurationStore(context);
   const currentRead = await readPublished(store);
   if (currentRead.kind === "fallback") {
     return currentRead.code === "published_configuration_missing"
       ? respond({ error: "published_configuration_missing" }, 409)
       : respond({ error: "stored_configuration_invalid", code: currentRead.code }, 409);
-  }
-  if (currentRead.kind === "missing") {
-    return respond({ error: "published_configuration_missing" }, 409);
   }
   if (currentRead.kind === "invalid") {
     return respond({ error: "stored_configuration_invalid", code: currentRead.code }, 409);

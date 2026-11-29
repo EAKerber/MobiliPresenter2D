@@ -446,9 +446,14 @@
           "source": "Product #608 exact head ARC-13 run #46222073409",
           "sha": "bf6a1baffe9025b58e66c53997c928872ca9631f",
           "detail": "Successful active gate after binding tests/arc03c-source-authority.test.mjs to ARC-13 and retaining provenance checks. The historical/manual workflow alone did not demonstrate execution of this test on #607. No claim of complete CI crosswalk."
+        },
+        {
+          "source": "Product #609 and #608 gate readback",
+          "sha": "104f3671c236202b04f32a738cffdd55005716b0",
+          "detail": "The ARC-03C source-authority command is now reachable through active ARC-13 workflows on both branches. #609 exact candidate passed the impact-plan and ARC-13 gates; #608 passed 10 workflows and production deploy was read back. Command-to-assertion coverage for other families remains open."
         }
       ],
-      "nextAction": "Reconcile the active ARC-13 gate on development and main, then audit command-to-assertion-to-contract coverage for other families."
+      "nextAction": "Reconcile remaining workflow inventory branch artifacts by actual behavior and preserve exact stable/candidate identities; extend assertion-to-risk crosswalk."
     },
     {
       "order": 20,
@@ -779,9 +784,14 @@
           "source": "Product #607 exact-head CI and integration",
           "sha": "311707deeea155d5c7e6211abf59c11a0aba6526",
           "detail": "11/11 returned PR workflows passed on 182869da, including NAV-005 and scoped historical fallback validation. Removed a duplicate CSS rule and reconciled narrow header/intro test contracts. The historical fallback audit now compares actual scoped content to the pinned historical proof and live main rather than requiring live main to equal the historical commit. Source-authority test was not explicitly executed by #607's active gate; #608's new ARC-13 gate executes it."
+        },
+        {
+          "source": "Exact main/development endpoint and test comparison",
+          "sha": "104f3671c236202b04f32a738cffdd55005716b0",
+          "detail": "At main a2630b15ead5d6d0fa3cf50d616fb906c638592b and development 104f3671c236202b04f32a738cffdd55005716b0, all recursive trees were complete (505 differing paths by blob/presence). The public NAV/LOC promotion and source-authority gate are already integrated in their respective destinations (#608/#609). Main had removed an unreachable missing-state branch from configuration.mjs; development retained wider endpoint negative fixtures. Main also had a stronger pricing reset explanation assertion. Preserve both directions without whole-tree merge. Subsequent changes target development only per user policy."
         }
       ],
-      "nextAction": "Complete scoped promotion, activate source-authority coverage in both branches, then compare cache-version policy, endpoint-safety cases and remaining workflow/tool/document families by content and consumer."
+      "nextAction": "Validate the bounded endpoint and pricing-copy reconciliation in development; retain main unchanged. Inspect remaining cache/CI and branch-specific evidence by actual consumer."
     },
     {
       "order": 27,
@@ -2665,9 +2675,14 @@
           "source": "Product #607 integration and #608 exact-head ARC-13 gate",
           "sha": "bf6a1baffe9025b58e66c53997c928872ca9631f",
           "detail": "Complementary static source authority assertions integrated in development at 311707de; the main promotion candidate explicitly ran the source-authority test and bounded consumer-provenance checks in successful ARC-13 run #46222073409. This proves the candidate only, not production or all dynamic catalog consumers."
+        },
+        {
+          "source": "Product #609 exact-head ARC-13 gate #46222175374",
+          "sha": "104f3671c236202b04f32a738cffdd55005716b0",
+          "detail": "The active development gate now executes the source-authority test; #608 main ARC-13 gate #46222073409 also passed, and production deploy 6b0ba1662a291b5a348eb58f was verified ready on a2630b15. Static source authority is no longer a manual-only check. Full dynamic key/parameter/unused-key and semantic coverage remains incomplete."
         }
       ],
-      "nextAction": "Require the source-authority test to execute through the active ARC-13 gate in both branches. Then review dynamic key/fallback/parameter/unused coverage and semantic classifications."
+      "nextAction": "Inspect actual catalog exports, consumer fallbacks and remaining key classifications; do not infer complete LOC-007 from source authority alone."
     },
     {
       "order": 109,
