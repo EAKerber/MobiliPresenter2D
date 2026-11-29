@@ -24,43 +24,43 @@
   <main>
     <section class="hero" aria-labelledby="heroTitle">
       <div class="hero-copy">
-        <p class="eyebrow">Casa em Módulos</p>
-        <h1 id="heroTitle">Monte.<br>Escolha.<br><em>Aproveite.</em></h1>
-        <p class="hero-lead">Móveis inteligentes, pensados para o seu espaço e para o seu orçamento.</p>
-        <p class="hero-description">Um novo conceito em mobiliário que une projeto, fabricação e instalação em uma solução simples, prática e acessível.</p>
-        <div class="mini-benefits" id="miniBenefits" aria-label="Vantagens"></div>
-        <a class="button button-dark" href="/#ambientes">Conheça nossos ambientes <span aria-hidden="true">→</span></a>
+        <p class="eyebrow">{{copy.home.hero.eyebrow}}</p>
+        <h1 id="heroTitle">{{copy.home.hero.heading.assemble}}<br>{{copy.home.hero.heading.choose}}<br><em>{{copy.home.hero.heading.enjoy}}</em></h1>
+        <p class="hero-lead">{{copy.home.hero.lead}}</p>
+        <p class="hero-description">{{copy.home.hero.description}}</p>
+        <div class="mini-benefits" id="miniBenefits" aria-label="{{copy.home.benefits.miniLabel}}"></div>
+        <a class="button button-dark" href="/#ambientes">{{copy.actions.exploreEnvironments}} <span aria-hidden="true">→</span></a>
         <div class="hero-secondary-links" role="group" aria-label="Mais informações">
-          <a href="/about/">Saiba mais</a>
-          <a href="https://www.youtube.com/shorts/hgcJ1k7lFkE" target="_blank" rel="noopener noreferrer">Assistir no YouTube ↗</a>
+          <a href="/about/">{{copy.home.hero.aboutLink}}</a>
+          <a href="https://www.youtube.com/shorts/hgcJ1k7lFkE" target="_blank" rel="noopener noreferrer">{{copy.video.youtubeLink}}</a>
         </div>
       </div>
       <div class="hero-art">
         <div class="image-fallback-frame hero-image-frame" data-image-fallback>
-          <img src="/landing/assets/hero/lifestyle-phone-expanded.svg" width="1024" height="1536" alt="Cozinha planejada com uma mão segurando um celular">
-          <div class="hero-phone-screen" id="heroPhoneScreen" data-screen-left="305" data-screen-top="617" data-screen-width="350" data-screen-height="779" role="group" aria-label="Vídeo de apresentação no celular" hidden>
+          <img src="/landing/assets/hero/lifestyle-phone-expanded.svg" width="1024" height="1536" alt="{{copy.home.hero.artworkAlt}}">
+          <div class="hero-phone-screen" id="heroPhoneScreen" data-screen-left="305" data-screen-top="617" data-screen-width="350" data-screen-height="779" role="group" aria-label="{{copy.home.hero.video.groupLabel}}" hidden>
             <div class="hero-phone-player" data-video-id="hgcJ1k7lFkE">
               <div class="hero-phone-media" id="heroPhoneMedia">
-                <button class="hero-phone-poster" id="heroPhonePoster" type="button" aria-label="Reproduzir o vídeo de apresentação">
+                <button class="hero-phone-poster" id="heroPhonePoster" type="button" aria-label="{{copy.home.hero.video.playLabel}}">
                   <img class="hero-phone-poster__image" src="/landing/assets/hero/home-video-poster.png?v=clean-v2" width="949" height="1658" alt="" loading="eager" decoding="async" fetchpriority="high">
                   <span class="hero-phone-poster__play" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"></path></svg></span>
                 </button>
               </div>
-              <button class="hero-phone-fullscreen" id="heroPhoneFullscreen" type="button" aria-label="Abrir vídeo em tela cheia" title="Abrir vídeo em tela cheia" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fullscreen-icon-enter" d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" /><path class="fullscreen-icon-exit" d="M5 5l14 14M19 5 5 19" /></svg></button>
+              <button class="hero-phone-fullscreen" id="heroPhoneFullscreen" type="button" aria-label="{{copy.video.fullscreen.open}}" title="{{copy.video.fullscreen.open}}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="fullscreen-icon-enter" d="M8 3H3v5M16 3h5v5M21 16v5h-5M8 21H3v-5" /><path class="fullscreen-icon-exit" d="M5 5l14 14M19 5 5 19" /></svg></button>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="benefit-strip" aria-label="Vantagens Casa em Módulos"><div id="benefits" class="benefit-grid"></div></section>
+    <section class="benefit-strip" aria-label="{{copy.home.benefits.stripLabel}}"><div id="benefits" class="benefit-grid"></div></section>
 
     <section class="environments-section" id="ambientes" aria-labelledby="environmentsTitle">
-      <div class="section-heading"><p class="eyebrow">Você escolhe o que precisa</p><h2 id="environmentsTitle">A gente já sabe como fazer.</h2></div>
+      <div class="section-heading"><p class="eyebrow">{{copy.home.environments.eyebrow}}</p><h2 id="environmentsTitle">{{copy.home.environments.heading}}</h2></div>
       <div class="environment-browser" id="environmentBrowser">
         <div class="environment-window" id="environmentWindow"><div class="environment-track" id="environmentTrack"></div></div>
         <div class="carousel-controls" id="carouselControls" hidden>
-          <button type="button" id="previousPage" aria-label="Ambientes anteriores">←</button><div class="pagination" id="pagination" aria-label="Página do carrossel"></div><button type="button" id="nextPage" aria-label="Próximos ambientes">→</button>
+          <button type="button" id="previousPage" aria-label="{{copy.home.environments.carousel.previous}}">←</button><div class="pagination" id="pagination" aria-label="{{copy.home.environments.carousel.page}}"></div><button type="button" id="nextPage" aria-label="{{copy.home.environments.carousel.next}}">→</button>
         </div>
       </div>
       <article class="environment-feature" id="environmentFeature" hidden aria-live="polite">
@@ -69,10 +69,10 @@
       </article>
     </section>
 
-    <section class="story-section" id="como-funciona"><p class="eyebrow">Simples do início ao fim</p><h2>Do seu espaço ao ambiente pronto.</h2><p>Escolha o ambiente, conheça os módulos e encontre uma solução que acompanha sua rotina.</p><a href="/#ambientes">Encontre seu ambiente <span aria-hidden="true">→</span></a></section>
+    <section class="story-section" id="como-funciona"><p class="eyebrow">{{copy.home.story.eyebrow}}</p><h2>{{copy.home.story.heading}}</h2><p>{{copy.home.story.description}}</p><a href="/#ambientes">{{copy.home.story.action}}<span aria-hidden="true">→</span></a></section>
   </main>
-  <footer class="site-footer" id="quem-somos"><img data-brand-variant data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png" width="380" height="136" alt="Casa em Módulos"><span>Móveis modulares pensados para a vida real.</span><a href="/#ambientes">Voltar aos ambientes ↑</a></footer>
-  <script src="/landing/data.js?v=root-assets-r1"></script><script src="/landing/header-menu.js?v=p-comp-01"></script><script src="/core/public-video-fullscreen.js?v=public-video-fullscreen-v1"></script><script src="/landing/landing.js?v=shared-fullscreen-control-v1"></script>
+  <footer class="site-footer" id="quem-somos"><img data-brand-variant data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png" width="380" height="136" alt="{{copy.brand.logoAlt}}"><span>{{copy.footer.tagline}}</span><a href="/#ambientes">{{copy.home.footer.environmentsLink}}</a></footer>
+  <script src="/landing/data.js?v=root-assets-r1"></script><script src="/landing/header-menu.js?v=arc13-loc004-header-copy-1"></script><script src="/core/public-video-fullscreen.js?v=public-video-fullscreen-v1"></script><script src="/landing/landing.js?v=shared-fullscreen-control-v1"></script>
 <script src="/core/image-fallback.js?v=public-image-fallback-v1"></script>
 </body>
 </html>

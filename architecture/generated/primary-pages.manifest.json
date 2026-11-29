@@ -6,7 +6,7 @@
     "offsetUnit": "unicode-codepoints",
     "generator": {
       "path": "scripts/compile-primary-pages.mjs",
-      "gitBlobSha": "ca58c3825c9a650555b2191ed7b6c6d9772201c0"
+      "gitBlobSha": "59a0d33848e37af3e215383665ddd063c8889249"
     }
   },
   "copyCatalog": {
@@ -28,8 +28,8 @@
       "route": "/",
       "source": "architecture/pages/root.page.html",
       "output": "app/index.html",
-      "sourceGitBlobSha": "af990775788f8092db4a7350c20df3bfdbb2ad5b",
-      "outputGitBlobSha": "8b39fb8d5f3b9410f3a9aec8f4a3447efb513b24",
+      "sourceGitBlobSha": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+      "outputGitBlobSha": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
       "sourceMap": {
         "segments": [
           {
@@ -617,7 +617,7 @@
           {
             "output": {
               "start": 2563,
-              "end": 7937
+              "end": 2686
             },
             "transform": "copy",
             "origin": {
@@ -625,7 +625,959 @@
               "path": "architecture/pages/root.page.html",
               "range": {
                 "start": 1643,
-                "end": 7017
+                "end": 1766
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2686,
+              "end": 2701
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/eyebrow",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1766,
+                  "end": 1792
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2701,
+              "end": 2733
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1792,
+                "end": 1824
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2733,
+              "end": 2739
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/heading/assemble",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1824,
+                  "end": 1859
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2739,
+              "end": 2743
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1859,
+                "end": 1863
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2743,
+              "end": 2751
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/heading/choose",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1863,
+                  "end": 1896
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2751,
+              "end": 2759
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1896,
+                "end": 1904
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2759,
+              "end": 2769
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/heading/enjoy",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1904,
+                  "end": 1936
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2769,
+              "end": 2809
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1936,
+                "end": 1976
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2809,
+              "end": 2880
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/lead",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1976,
+                  "end": 1999
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2880,
+              "end": 2921
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1999,
+                "end": 2040
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2921,
+              "end": 3037
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/description",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2040,
+                  "end": 2070
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3037,
+              "end": 3107
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2070,
+                "end": 2140
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3107,
+              "end": 3116
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/benefits/miniLabel",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2140,
+                  "end": 2172
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3116,
+              "end": 3182
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2172,
+                "end": 2238
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3182,
+              "end": 3206
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/actions/exploreEnvironments",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2238,
+                  "end": 2274
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3206,
+              "end": 3359
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2274,
+                "end": 2427
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3359,
+              "end": 3369
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/aboutLink",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2427,
+                  "end": 2455
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3369,
+              "end": 3479
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2455,
+                "end": 2565
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3479,
+              "end": 3500
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/video/youtubeLink",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2565,
+                  "end": 2591
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3500,
+              "end": 3745
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2591,
+                "end": 2836
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3745,
+              "end": 3795
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/artworkAlt",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2836,
+                  "end": 2865
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3795,
+              "end": 3979
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2865,
+                "end": 3049
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3979,
+              "end": 4011
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/video/groupLabel",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 3049,
+                  "end": 3084
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4011,
+              "end": 4255
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 3084,
+                "end": 3328
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4255,
+              "end": 4289
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/hero/video/playLabel",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 3328,
+                  "end": 3362
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4289,
+              "end": 4809
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 3362,
+                "end": 3882
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4809,
+              "end": 4834
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/video/fullscreen/open",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 3882,
+                  "end": 3912
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4834,
+              "end": 4843
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 3912,
+                "end": 3921
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4843,
+              "end": 4868
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/video/fullscreen/open",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 3921,
+                  "end": 3951
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4868,
+              "end": 5239
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 3951,
+                "end": 4322
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5239,
+              "end": 5264
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/benefits/stripLabel",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 4322,
+                  "end": 4355
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5264,
+              "end": 5472
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 4355,
+                "end": 4563
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5472,
+              "end": 5498
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/environments/eyebrow",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 4563,
+                  "end": 4597
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5498,
+              "end": 5529
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 4597,
+                "end": 4628
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5529,
+              "end": 5556
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/environments/heading",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 4628,
+                  "end": 4662
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5556,
+              "end": 5892
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 4662,
+                "end": 4998
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5892,
+              "end": 5912
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/environments/carousel/previous",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 4998,
+                  "end": 5042
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5912,
+              "end": 5976
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 5042,
+                "end": 5106
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5976,
+              "end": 5995
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/environments/carousel/page",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 5106,
+                  "end": 5146
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 5995,
+              "end": 6051
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 5146,
+                "end": 5202
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6051,
+              "end": 6069
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/environments/carousel/next",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 5202,
+                  "end": 5242
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6069,
+              "end": 6946
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 5242,
+                "end": 6119
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6946,
+              "end": 6970
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/story/eyebrow",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6119,
+                  "end": 6146
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6970,
+              "end": 6978
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6146,
+                "end": 6154
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6978,
+              "end": 7011
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/story/heading",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6154,
+                  "end": 6181
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7011,
+              "end": 7019
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6181,
+                "end": 6189
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7019,
+              "end": 7106
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/story/description",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6189,
+                  "end": 6220
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7106,
+              "end": 7132
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6220,
+                "end": 6246
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7132,
+              "end": 7154
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/story/action",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6246,
+                  "end": 6272
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7154,
+              "end": 7437
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6272,
+                "end": 6555
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7437,
+              "end": 7452
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/brand/logoAlt",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6555,
+                  "end": 6577
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7452,
+              "end": 7460
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6577,
+                "end": 6585
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7460,
+              "end": 7503
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/footer/tagline",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6585,
+                  "end": 6608
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7503,
+              "end": 7532
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6608,
+                "end": 6637
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7532,
+              "end": 7554
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/home/footer/environmentsLink",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 6637,
+                  "end": 6674
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 7554,
+              "end": 7954
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 6674,
+                "end": 7074
               }
             }
           }
@@ -636,14 +1588,14 @@
       "route": "/about/",
       "source": "architecture/pages/about.page.html",
       "output": "app/about/index.html",
-      "sourceGitBlobSha": "401e9a8b9ff452c8321eaf021a9dd97e0aaaefbb",
-      "outputGitBlobSha": "2384e843b2fc39b1b20afbdc94f8db6ec93f3394",
+      "sourceGitBlobSha": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+      "outputGitBlobSha": "32bd8e0632834b20192f6aac9bdeace0291bea87",
       "sourceMap": {
         "segments": [
           {
             "output": {
               "start": 0,
-              "end": 1204
+              "end": 1221
             },
             "transform": "copy",
             "origin": {
@@ -651,14 +1603,14 @@
               "path": "architecture/pages/about.page.html",
               "range": {
                 "start": 0,
-                "end": 1204
+                "end": 1221
               }
             }
           },
           {
             "output": {
-              "start": 1204,
-              "end": 1275
+              "start": 1221,
+              "end": 1292
             },
             "transform": "copy",
             "origin": {
@@ -672,8 +1624,8 @@
           },
           {
             "output": {
-              "start": 1275,
-              "end": 1276
+              "start": 1292,
+              "end": 1293
             },
             "transform": "route-placeholder-substitution",
             "origin": {
@@ -691,8 +1643,8 @@
           },
           {
             "output": {
-              "start": 1276,
-              "end": 1290
+              "start": 1293,
+              "end": 1307
             },
             "transform": "copy",
             "origin": {
@@ -706,8 +1658,8 @@
           },
           {
             "output": {
-              "start": 1290,
-              "end": 1313
+              "start": 1307,
+              "end": 1330
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -725,8 +1677,8 @@
           },
           {
             "output": {
-              "start": 1313,
-              "end": 1494
+              "start": 1330,
+              "end": 1511
             },
             "transform": "copy",
             "origin": {
@@ -740,8 +1692,8 @@
           },
           {
             "output": {
-              "start": 1494,
-              "end": 1509
+              "start": 1511,
+              "end": 1526
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -759,8 +1711,8 @@
           },
           {
             "output": {
-              "start": 1509,
-              "end": 1548
+              "start": 1526,
+              "end": 1565
             },
             "transform": "copy",
             "origin": {
@@ -774,8 +1726,8 @@
           },
           {
             "output": {
-              "start": 1548,
-              "end": 1567
+              "start": 1565,
+              "end": 1584
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -793,8 +1745,8 @@
           },
           {
             "output": {
-              "start": 1567,
-              "end": 1578
+              "start": 1584,
+              "end": 1595
             },
             "transform": "copy",
             "origin": {
@@ -808,8 +1760,8 @@
           },
           {
             "output": {
-              "start": 1578,
-              "end": 1589
+              "start": 1595,
+              "end": 1606
             },
             "transform": "route-placeholder-substitution",
             "origin": {
@@ -827,8 +1779,8 @@
           },
           {
             "output": {
-              "start": 1589,
-              "end": 1590
+              "start": 1606,
+              "end": 1607
             },
             "transform": "copy",
             "origin": {
@@ -842,8 +1794,8 @@
           },
           {
             "output": {
-              "start": 1590,
-              "end": 1591
+              "start": 1607,
+              "end": 1608
             },
             "transform": "copy",
             "origin": {
@@ -857,8 +1809,8 @@
           },
           {
             "output": {
-              "start": 1591,
-              "end": 1600
+              "start": 1608,
+              "end": 1617
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -876,8 +1828,8 @@
           },
           {
             "output": {
-              "start": 1600,
-              "end": 1613
+              "start": 1617,
+              "end": 1630
             },
             "transform": "copy",
             "origin": {
@@ -891,8 +1843,8 @@
           },
           {
             "output": {
-              "start": 1613,
-              "end": 1627
+              "start": 1630,
+              "end": 1644
             },
             "transform": "route-placeholder-substitution",
             "origin": {
@@ -910,8 +1862,8 @@
           },
           {
             "output": {
-              "start": 1627,
-              "end": 1628
+              "start": 1644,
+              "end": 1645
             },
             "transform": "copy",
             "origin": {
@@ -925,8 +1877,8 @@
           },
           {
             "output": {
-              "start": 1628,
-              "end": 1629
+              "start": 1645,
+              "end": 1646
             },
             "transform": "copy",
             "origin": {
@@ -940,8 +1892,8 @@
           },
           {
             "output": {
-              "start": 1629,
-              "end": 1642
+              "start": 1646,
+              "end": 1659
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -959,8 +1911,8 @@
           },
           {
             "output": {
-              "start": 1642,
-              "end": 1655
+              "start": 1659,
+              "end": 1672
             },
             "transform": "copy",
             "origin": {
@@ -974,8 +1926,8 @@
           },
           {
             "output": {
-              "start": 1655,
-              "end": 1662
+              "start": 1672,
+              "end": 1679
             },
             "transform": "route-placeholder-substitution",
             "origin": {
@@ -993,8 +1945,8 @@
           },
           {
             "output": {
-              "start": 1662,
-              "end": 1663
+              "start": 1679,
+              "end": 1680
             },
             "transform": "copy",
             "origin": {
@@ -1008,8 +1960,8 @@
           },
           {
             "output": {
-              "start": 1663,
-              "end": 1683
+              "start": 1680,
+              "end": 1700
             },
             "transform": "conditional-attribute-generation",
             "origin": {
@@ -1033,8 +1985,8 @@
           },
           {
             "output": {
-              "start": 1683,
-              "end": 1684
+              "start": 1700,
+              "end": 1701
             },
             "transform": "copy",
             "origin": {
@@ -1048,8 +2000,8 @@
           },
           {
             "output": {
-              "start": 1684,
-              "end": 1694
+              "start": 1701,
+              "end": 1711
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -1067,8 +2019,8 @@
           },
           {
             "output": {
-              "start": 1694,
-              "end": 1788
+              "start": 1711,
+              "end": 1805
             },
             "transform": "copy",
             "origin": {
@@ -1082,8 +2034,8 @@
           },
           {
             "output": {
-              "start": 1788,
-              "end": 1814
+              "start": 1805,
+              "end": 1831
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -1101,8 +2053,8 @@
           },
           {
             "output": {
-              "start": 1814,
-              "end": 1822
+              "start": 1831,
+              "end": 1839
             },
             "transform": "copy",
             "origin": {
@@ -1116,8 +2068,8 @@
           },
           {
             "output": {
-              "start": 1822,
-              "end": 1834
+              "start": 1839,
+              "end": 1851
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -1135,8 +2087,8 @@
           },
           {
             "output": {
-              "start": 1834,
-              "end": 1902
+              "start": 1851,
+              "end": 1919
             },
             "transform": "copy",
             "origin": {
@@ -1150,8 +2102,8 @@
           },
           {
             "output": {
-              "start": 1902,
-              "end": 2059
+              "start": 1919,
+              "end": 2076
             },
             "transform": "copy",
             "origin": {
@@ -1165,8 +2117,8 @@
           },
           {
             "output": {
-              "start": 2059,
-              "end": 2069
+              "start": 2076,
+              "end": 2086
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -1184,8 +2136,8 @@
           },
           {
             "output": {
-              "start": 2069,
-              "end": 2134
+              "start": 2086,
+              "end": 2151
             },
             "transform": "copy",
             "origin": {
@@ -1199,16 +2151,152 @@
           },
           {
             "output": {
-              "start": 2134,
-              "end": 6728
+              "start": 2151,
+              "end": 6353
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/about.page.html",
               "range": {
-                "start": 1233,
-                "end": 5827
+                "start": 1250,
+                "end": 5452
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6353,
+              "end": 6377
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/actions/exploreEnvironments",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 5452,
+                  "end": 5488
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6377,
+              "end": 6613
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 5488,
+                "end": 5724
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6613,
+              "end": 6628
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/brand/logoAlt",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 5724,
+                  "end": 5746
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6628,
+              "end": 6636
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 5746,
+                "end": 5754
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6636,
+              "end": 6679
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/footer/tagline",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 5754,
+                  "end": 5777
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6679,
+              "end": 6698
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 5777,
+                "end": 5796
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6698,
+              "end": 6716
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/footer/homeLink",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 5796,
+                  "end": 5820
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 6716,
+              "end": 6745
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 5820,
+                "end": 5849
               }
             }
           }
@@ -1219,8 +2307,8 @@
       "route": "/how-it-works/",
       "source": "architecture/pages/how-it-works.page.html",
       "output": "app/how-it-works/index.html",
-      "sourceGitBlobSha": "975c70d517ce422884e6539b04b7187e27f9e6bd",
-      "outputGitBlobSha": "974a10c27a1bec95fe64bf7eb3e76a2894fa672e",
+      "sourceGitBlobSha": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+      "outputGitBlobSha": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
       "sourceMap": {
         "segments": [
           {
@@ -1808,7 +2896,7 @@
           {
             "output": {
               "start": 2221,
-              "end": 32793
+              "end": 3549
             },
             "transform": "copy",
             "origin": {
@@ -1816,7 +2904,1469 @@
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
                 "start": 1307,
-                "end": 31879
+                "end": 2635
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3549,
+              "end": 3570
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/video/youtubeLink",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 2635,
+                  "end": 2661
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3570,
+              "end": 8239
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 2661,
+                "end": 7330
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8239,
+              "end": 8253
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/cards/readyMade",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7330,
+                  "end": 7365
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8253,
+              "end": 8381
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 7365,
+                "end": 7493
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8381,
+              "end": 8390
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/adaptation",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7493,
+                  "end": 7530
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8390,
+              "end": 8399
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 7530,
+                "end": 7539
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8399,
+              "end": 8434
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/readyMade/adaptation",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7539,
+                  "end": 7587
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8434,
+              "end": 8553
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 7587,
+                "end": 7706
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8553,
+              "end": 8562
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/quality",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7706,
+                  "end": 7740
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8562,
+              "end": 8571
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 7740,
+                "end": 7749
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8571,
+              "end": 8611
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/readyMade/quality",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7749,
+                  "end": 7794
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8611,
+              "end": 8730
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 7794,
+                "end": 7913
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8730,
+              "end": 8744
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/personalization",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7913,
+                  "end": 7955
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8744,
+              "end": 8753
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 7955,
+                "end": 7964
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8753,
+              "end": 8782
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/readyMade/personalization",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 7964,
+                  "end": 8017
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8782,
+              "end": 8901
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8017,
+                "end": 8136
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8901,
+              "end": 8906
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/cost",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8136,
+                  "end": 8167
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8906,
+              "end": 8915
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8167,
+                "end": 8176
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8915,
+              "end": 8953
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/readyMade/cost",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8176,
+                  "end": 8218
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 8953,
+              "end": 9072
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8218,
+                "end": 8337
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9072,
+              "end": 9089
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/stagedPurchase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8337,
+                  "end": 8378
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9089,
+              "end": 9098
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8378,
+                "end": 8387
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9098,
+              "end": 9136
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/readyMade/stagedPurchase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8387,
+                  "end": 8439
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9136,
+              "end": 9255
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8439,
+                "end": 8558
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9255,
+              "end": 9263
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/production",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8558,
+                  "end": 8595
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9263,
+              "end": 9272
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8595,
+                "end": 8604
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9272,
+              "end": 9304
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/readyMade/production",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8604,
+                  "end": 8652
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9304,
+              "end": 9700
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8652,
+                "end": 9048
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9700,
+              "end": 9723
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/cards/traditional",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9048,
+                  "end": 9085
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9723,
+              "end": 9851
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9085,
+                "end": 9213
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9851,
+              "end": 9860
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/adaptation",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9213,
+                  "end": 9250
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9860,
+              "end": 9869
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9250,
+                "end": 9259
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9869,
+              "end": 9902
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/traditional/adaptation",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9259,
+                  "end": 9309
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9902,
+              "end": 10021
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9309,
+                "end": 9428
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10021,
+              "end": 10030
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/quality",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9428,
+                  "end": 9462
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10030,
+              "end": 10039
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9462,
+                "end": 9471
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10039,
+              "end": 10082
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/traditional/quality",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9471,
+                  "end": 9518
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10082,
+              "end": 10201
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9518,
+                "end": 9637
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10201,
+              "end": 10215
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/personalization",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9637,
+                  "end": 9679
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10215,
+              "end": 10224
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9679,
+                "end": 9688
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10224,
+              "end": 10251
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/traditional/personalization",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9688,
+                  "end": 9743
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10251,
+              "end": 10370
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9743,
+                "end": 9862
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10370,
+              "end": 10375
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/cost",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9862,
+                  "end": 9893
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10375,
+              "end": 10384
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9893,
+                "end": 9902
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10384,
+              "end": 10428
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/traditional/cost",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 9902,
+                  "end": 9946
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10428,
+              "end": 10547
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 9946,
+                "end": 10065
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10547,
+              "end": 10564
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/stagedPurchase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10065,
+                  "end": 10106
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10564,
+              "end": 10573
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 10106,
+                "end": 10115
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10573,
+              "end": 10598
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/traditional/stagedPurchase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10115,
+                  "end": 10169
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10598,
+              "end": 10717
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 10169,
+                "end": 10288
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10717,
+              "end": 10725
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/production",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10288,
+                  "end": 10325
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10725,
+              "end": 10734
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 10325,
+                "end": 10334
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10734,
+              "end": 10762
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/traditional/production",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10334,
+                  "end": 10384
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 10762,
+              "end": 11163
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 10384,
+                "end": 10785
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11163,
+              "end": 11178
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/cards/modular",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10785,
+                  "end": 10818
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11178,
+              "end": 11306
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 10818,
+                "end": 10946
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11306,
+              "end": 11315
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/adaptation",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10946,
+                  "end": 10983
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11315,
+              "end": 11324
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 10983,
+                "end": 10992
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11324,
+              "end": 11378
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/modular/adaptation",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 10992,
+                  "end": 11038
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11378,
+              "end": 11497
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11038,
+                "end": 11157
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11497,
+              "end": 11506
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/quality",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11157,
+                  "end": 11191
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11506,
+              "end": 11515
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11191,
+                "end": 11200
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11515,
+              "end": 11571
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/modular/quality",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11200,
+                  "end": 11243
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11571,
+              "end": 11690
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11243,
+                "end": 11362
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11690,
+              "end": 11704
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/personalization",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11362,
+                  "end": 11404
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11704,
+              "end": 11713
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11404,
+                "end": 11413
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11713,
+              "end": 11774
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/modular/personalization",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11413,
+                  "end": 11464
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11774,
+              "end": 11893
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11464,
+                "end": 11583
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11893,
+              "end": 11898
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/cost",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11583,
+                  "end": 11614
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11898,
+              "end": 11907
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11614,
+                "end": 11623
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11907,
+              "end": 11956
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/modular/cost",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11623,
+                  "end": 11663
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 11956,
+              "end": 12075
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11663,
+                "end": 11782
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12075,
+              "end": 12092
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/stagedPurchase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11782,
+                  "end": 11823
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12092,
+              "end": 12101
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11823,
+                "end": 11832
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12101,
+              "end": 12162
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/modular/stagedPurchase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 11832,
+                  "end": 11882
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12162,
+              "end": 12281
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11882,
+                "end": 12001
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12281,
+              "end": 12289
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/labels/production",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 12001,
+                  "end": 12038
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12289,
+              "end": 12298
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 12038,
+                "end": 12047
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12298,
+              "end": 12363
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/comparison/details/modular/production",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 12047,
+                  "end": 12093
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 12363,
+              "end": 32360
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 12093,
+                "end": 32090
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 32360,
+              "end": 32375
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/brand/logoAlt",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 32090,
+                  "end": 32112
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 32375,
+              "end": 32383
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 32112,
+                "end": 32120
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 32383,
+              "end": 32426
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/footer/tagline",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 32120,
+                  "end": 32143
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 32426,
+              "end": 32447
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 32143,
+                "end": 32164
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 32447,
+              "end": 32465
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/footer/homeLink",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 32164,
+                  "end": 32188
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 32465,
+              "end": 32810
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 32188,
+                "end": 32533
               }
             }
           }
