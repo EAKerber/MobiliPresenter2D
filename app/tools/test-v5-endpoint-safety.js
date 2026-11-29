@@ -122,12 +122,14 @@ async function main() {
       return { status: response.status, body: await response.json() };
     };
 
-    const anonymousRead = await invoke("GET", "/api/configuration");
-    assert.equal(anonymousRead.status, 401, "raw configuration GET is private");
+    assert.deepEqual(await invoke("GET", "/api/configuration"), { status: 401, body: { error: "unauthorized" } });
+    assert.deepEqual(await invoke("PUT", "/api/configuration", v3), { status: 401, body: { error: "unauthorized" } });
     assert.equal(previewOpens, 0, "unauthorized reads must not open a Blob store");
     viewer = { id: "staff-1", roles: ["staff"] };
-    const staffRead = await invoke("GET", "/api/configuration");
-    assert.equal(staffRead.status, 403, "staff cannot read the administrative raw configuration API");
+    for (const method of ["GET", "PUT"]) {
+      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
+        { status: 403, body: { error: "forbidden" } });
+    }
     assert.equal(previewOpens, 0, "staff-denied reads must not open a Blob store");
     // CP-PUBLIC-03a: a role claim without a principal identifier must never
     // authorize raw reads OR mutations. Both endpoints share the same policy.
@@ -146,11 +148,6 @@ async function main() {
         { status: 503, body: { error: "identity_unavailable" } });
     }
     assert.equal(previewOpens, 0, "identity failure must not open Blob");
-
-    viewer = null;
-    assert.deepEqual(await invoke("PUT", "/api/configuration", v3),
-      { status: 401, body: { error: "unauthorized" } });
-    assert.equal(previewOpens, 0);
 
     viewer = { id: "admin-1", roles: ["admin"] };
     const adminRead = await invoke("GET", "/api/configuration");
@@ -191,11 +188,27 @@ async function main() {
     assert.equal(previewOpens, opensBeforeAdmin);
     assert.equal(previewStore.writes, 0);
 
+    // These request-local rejections must not acquire or touch either store.
+    const beforeInvalid = { previewOpens, siteOpens, reads: previewStore.reads, writes: previewStore.writes };
+    const rejectBody = async (body, expected, headers = {}) => {
+      const response = await endpoint.default(new Request("https://unit-test.invalid/api/configuration", {
+        method: "PUT", headers: { "Content-Type": "application/json", ...headers }, body
+      }), previewContext);
+      assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
+      assert.deepEqual({ status: response.status, body: await response.json() }, expected);
+    };
+    await rejectBody("{not-json", { status: 400, body: { error: "invalid_json" } });
+    await rejectBody("{}", { status: 413, body: { error: "payload_too_large" } },
+      { "Content-Length": String(64 * 1024 + 1) });
+    const multiByteBody = JSON.stringify({ fixture: "é".repeat(33 * 1024) });
+    assert.ok(multiByteBody.length < 64 * 1024 && new TextEncoder().encode(multiByteBody).byteLength > 64 * 1024);
+    await rejectBody(multiByteBody, { status: 413, body: { error: "payload_too_large" } });
     const disabled = await invoke("PUT", "/api/configuration", v5,
       previewContext, { "X-Configuration-Operation": "publish-v5-migration" });
     assert.equal(disabled.status, 410, "the one-time migration is permanently retired");
     assert.equal(disabled.body.error, "v5_migration_retired");
-    assert.equal(previewStore.writes, 0);
+    assert.deepEqual({ previewOpens, siteOpens, reads: previewStore.reads, writes: previewStore.writes }, beforeInvalid,
+      "invalid or retired requests must not acquire or touch storage");
 
     const prematureV5 = await invoke("PUT", "/api/configuration", v5);
     assert.notEqual(prematureV5.status, 200, "ordinary PUT cannot create v5 while stored v3");
@@ -296,19 +309,21 @@ async function main() {
       };
       const stateEndpoint = await import("data:text/javascript;base64," +
         Buffer.from(moduleSource + "\n// stored-state-" + name).toString("base64"));
-      const send = async (method) => {
+      const send = async (method, body) => {
         const response = await stateEndpoint.default(
           new Request("https://unit-test.invalid/api/configuration", {
             method,
             headers: method === "PUT" ? { "Content-Type": "application/json" } : {},
-            body: method === "PUT" ? JSON.stringify(v5) : undefined
+            body: method === "PUT" ? JSON.stringify(body) : undefined
           }),
           previewContext
         );
         return { status: response.status, body: await response.json() };
       };
       assert.deepEqual(await send("GET"), expectedGet, name + " GET");
-      assert.deepEqual(await send("PUT"), expectedPut, name + " PUT");
+      for (const body of [v3, v5]) {
+        assert.deepEqual(await send("PUT", body), expectedPut, name + " PUT " + body.schemaVersion);
+      }
       assert.equal(store.writes, 0, name + " source must not be replaced");
     };
 
@@ -353,9 +368,11 @@ async function main() {
     // Content-Length header, before any configuration read or write.
     const oversized = structuredClone(v5);
     oversized.largeFixture = "x".repeat(65 * 1024);
+    const readsBeforeOversized = invalidV5Store.reads;
     const tooLarge = await sendInvalid("PUT", oversized);
     assert.deepEqual(tooLarge, { status: 413, body: { error: "payload_too_large" } });
     assert.equal(invalidV5Store.writes, 0, "oversized payload must not write");
+    assert.equal(invalidV5Store.reads, readsBeforeOversized, "oversized payload must not read");
 
     console.log("v5 endpoint preview/admin/storage isolation: PASS");
   } finally {
