@@ -33,7 +33,7 @@
   status = 200
   force = true
 
-# CP-PUBLIC-04a: public schema-driven read projection; prices stay off in preview fixtures.
+# CP-PUBLIC-04a: public projection; the isolated V5 fixture is seeded with price publication OFF.
 [[redirects]]
   from = "/api/public-modules"
   to = "/.netlify/functions/public-modules"
