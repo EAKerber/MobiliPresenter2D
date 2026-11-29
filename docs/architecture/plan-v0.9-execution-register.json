@@ -135,14 +135,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29.json",
+          "sha": "1c4e8f0787c0c01a98a8cdcc05a39ad24a69c808",
+          "detail": "Read-only snapshot captured 2026-11-29 at Product main 3f5bd64b/tree e892935a, development e13d50cf/tree 2d042a32, and Design System main 9613116b/tree f7939a9e. Product refs: 8 (including this authoring branch), 0 open PRs, 16 open issues; Design System refs: 2, 0 open PRs/issues. Complete recursive tree comparison records 6 main-only, 432 development-only, 80 same-path/different-blob paths; not a merge recommendation. The manifest lists active issue identities with provisional title-based purpose/classification and explicit contract identifiers only. It preserves unknown target branches, current implementation status, and lineage for refs not yet reconciled."
+        }
+      ],
+      "nextAction": "Reconcile all retained Product refs to exact PR/commit lineage; review each open issue against current code, tests and consumers to establish current purpose, classification, ARC relationship and target branch (or justified not-applicable). Then run the manifest integrity/BT-00 validation and update the assessment; keep partial until the exit criterion is met."
     },
     {
       "order": 5,
