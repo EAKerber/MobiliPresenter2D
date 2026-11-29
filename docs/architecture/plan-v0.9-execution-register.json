@@ -679,7 +679,7 @@
           "detail": "PR #630 promotes only Viewer price-gate parity: tests/public-module-projection.test.cjs is watched by both main-only pull_request and push filters and run as a separate command, preserving the existing command contract. Exact PR head 4fc13fd3cc2db61e70f8131bb858c9738837acca passed Actions run #46289644641; the post-squash main run #46289877590 also passed on 3f5bd64b4da46b3100988986700bd0da8551a3a0. This closes one main coverage slice; TST-004 remains partial pending the full critical-contract, workflow-condition, assertion and cost crosswalk."
         },
         {
-          "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
+          "source": "Exact main/development navigation source and trigger audit; crosswalk candidate blob 1eaf8d2d63a506cc25fbb509e4f3d980fc20c44a",
           "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
           "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial."
         }
@@ -1394,8 +1394,7 @@
           "source": "docs/architecture/css-00-current-baseline-2026-11-29.json",
           "sha": "b77e56b1c005d07d91f15806f4410bc893567523",
           "detail": "Refresh pinned to Product main@19f6e2f6, development@2e3e990c, and Design System main@9613116b. Both Product refs have the same nine CSS paths: seven identical blobs, one semantic landing.css difference retained only on development, and one ui-theme.css trailing-blank-line difference. Corrects the prior Config missing-CSS claim: <base href=\"/\"> resolves styles.css to existing /styles.css. Primary-page compiler check passed on both refs. Runtime dynamic ownership and authenticated/token states remain incomplete; CSS-00 stays partial."
-        }
-      ,
+        },
         {
           "source": "CSS-00 exact post-merge readback run #46315139236; artifact #15331258723",
           "sha": "b059d00c0501600173c3e537f104da75ac47de19",

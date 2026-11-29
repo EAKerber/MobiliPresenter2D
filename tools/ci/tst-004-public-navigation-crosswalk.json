@@ -4,29 +4,58 @@
   "workItem": "TST-004",
   "status": "partial",
   "slice": "public-navigation",
-  "scopeLimit": "This slice maps the 124-scenario public navigation browser assertions to their two exact workflow routes. It does not map every setup/static command in those workflows or complete TST-004. The development browser route excludes only the generated primary-page manifest because ARC-13 validates that exact file; no gate is removed and all other generated paths remain included.",
+  "scopeLimit": "This slice maps the 124-scenario public navigation browser assertions and the separate 20-case Viewer depth-2 contract to their exact current workflow routes at the pinned main and development refs. It does not map every setup/static command in those workflows or complete TST-004. Development excludes only the generated primary-page manifest because ARC-13 validates that exact file; all other generated paths remain included.",
   "sourcePin": {
-    "mainSha": "01ded2c100fbfd8b16897e26113dc5068a83e429",
-    "developmentSha": "ed89f243a1f54d80701908c707e5edc61e1ffff4",
-    "developmentTree": "77191dc54239c89bfa5fded54bcc7a9432817778",
+    "mainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+    "developmentSha": "71d3bd77fe10cb01ee97fc41ce49f20108a622b9",
+    "developmentTree": "f42b8ac2371caeab9a8542ecf2779b92c322e498",
     "files": {
+      "mainNavigationWorkflow": {
+        "path": ".github/workflows/nav005-public-header-browser.yml",
+        "blobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48"
+      },
+      "developmentNavigationWorkflow": {
+        "path": ".github/workflows/development-public-navigation-semantic.yml",
+        "blobSha": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
+      },
+      "developmentNav005Workflow": {
+        "path": ".github/workflows/nav005-public-header-browser.yml",
+        "blobSha": "716ab468150d9e2a5455a7fc2153bb4940a5eb52"
+      },
+      "browserAssertionsMain": {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "blobSha": "89df67df3b8abcf79d08219fe211328f56d451c4"
+      },
+      "browserAssertionsDevelopment": {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "blobSha": "c5dcef1a19e0073d0ba084b1d33212d3ee091f53"
+      },
+      "viewerDepth2Assertions": {
+        "path": "tests/viewer-secondary-header-browser-gate.mjs",
+        "blobSha": "e57e22a97d6821812c606a327e43e934ebf97bdc"
+      },
+      "developmentImpactMap": {
+        "path": "tools/ci/test-impact-bundles.json",
+        "blobSha": "45031905f6456dcb173b0bd48f3e04cd5ff44fef"
+      },
       "developmentWorkflow": {
         "path": ".github/workflows/development-public-navigation-semantic.yml",
-        "blobSha": "1730308d9c995b5a729c9945396af4e64c4ea9d7"
+        "blobSha": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
       },
       "productionWorkflow": {
         "path": ".github/workflows/nav005-public-header-browser.yml",
-        "blobSha": "061def109141b03096f5652d24ad36832a5ef0a8"
+        "blobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48"
       },
       "browserAssertions": {
         "path": "tests/ci/public-navigation-semantic-browser.mjs",
-        "blobSha": "13ca0c56da21e72b7701a2b857a21eee6c8d8148"
+        "blobSha": "c5dcef1a19e0073d0ba084b1d33212d3ee091f53"
       },
       "impactMap": {
         "path": "tools/ci/test-impact-bundles.json",
-        "blobSha": "d7e3f97eff796f6214774771750b4062f97df87e"
+        "blobSha": "45031905f6456dcb173b0bd48f3e04cd5ff44fef"
       }
-    }
+    },
+    "mainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed"
   },
   "scenarioModel": {
     "count": 124,
@@ -154,7 +183,7 @@
       "command": "node tests/ci/public-navigation-semantic-browser.mjs",
       "jobCondition": null,
       "stepCondition": null,
-      "scope": "pull_request targeting main only, for opened, reopened, synchronize, and ready_for_review",
+      "scope": "pull_request targeting main only, for opened, reopened, synchronize, and ready_for_review; same run also invokes the separate Viewer depth-2 gate",
       "routes": {
         "pull_request": {
           "branches": [
@@ -187,7 +216,16 @@
             ".github/workflows/nav005-public-header-browser.yml"
           ]
         }
-      }
+      },
+      "workflowBlobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+      "additionalSteps": [
+        {
+          "step": "Verify Viewer secondary-header depth-2 contract",
+          "command": "node tests/viewer-secondary-header-browser-gate.mjs",
+          "condition": null,
+          "sourceBlobSha": "e57e22a97d6821812c606a327e43e934ebf97bdc"
+        }
+      ]
     }
   ],
   "assertions": [
@@ -337,44 +375,70 @@
       "owner": "TST-004 / public-navigation"
     },
     {
-      "assertionId": "landing-carousel-isolation",
+      "assertionId": "development-carousel-and-theme-state",
       "source": {
         "file": "tests/ci/public-navigation-semantic-browser.mjs",
         "test": null,
         "anchors": [
           "id+\" carousel advances independently of header navigation\"",
           "id+\" carousel returns to the initial page\"",
-          "id+\" carousel leaves the public menu closed\""
+          "id+\" carousel leaves the public menu closed\"",
+          "shared theme touch target is at least 44 by 44 CSS pixels",
+          "automatic mode follows light system preference and persists",
+          "light theme selects its approved logo",
+          "keyboard theme activation retains focus",
+          "shared theme touch target is at least 44 by 44 CSS pixels"
         ]
       },
       "executionIds": [
-        "development-public-navigation",
-        "main-nav005-public-header"
+        "development-public-navigation"
       ],
       "contract": [
         "CMP-003",
-        "NAV-005"
+        "NAV-005",
+        "theme mode persistence",
+        "system preference resolution",
+        "approved brand variant",
+        "keyboard focus",
+        "theme control touch target"
       ],
-      "risk": "The shared menu consumes or interferes with the Landing's editorial carousel controls.",
+      "risk": "The shared menu consumes or interferes with the Landing's editorial carousel controls. Development also verifies persisted theme mode, approved branding, keyboard focus, and touch target.",
       "consumer": [
         "Landing"
       ],
-      "state": "390px dark, each browser engine, after the navigation interaction sequence.",
+      "state": "390px dark, each browser engine, after the navigation interaction sequence. Development-only checks also cover automatic/system persistence, approved logo switching, retained keyboard focus, and a measured 43.5 by 43.5 CSS-pixel minimum target; these are absent from the exact main assertion source.",
       "fixture": "Local static app on loopback; existing environment carousel.",
       "owner": "TST-004 / public-navigation"
     }
   ],
   "adjacentIndependentGate": {
-    "workflow": ".github/workflows/development-viewer-nav005-semantic.yml",
-    "workflowBlobSha": "49794223049162853df19dc0023d409b07692ec6",
+    "workflowRoutes": [
+      {
+        "ref": "main",
+        "workflow": ".github/workflows/nav005-public-header-browser.yml",
+        "workflowBlobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+        "job": "public-header-browser",
+        "step": "node tests/viewer-secondary-header-browser-gate.mjs",
+        "trigger": "Same main PR workflow trigger and path filters as the 124-case suite."
+      },
+      {
+        "ref": "development",
+        "workflow": ".github/workflows/development-viewer-nav005-semantic.yml",
+        "workflowBlobSha": "6622042d9bea2179b369ce2389d6532c6d09a5a0",
+        "job": "viewer-secondary-header",
+        "step": "node tests/viewer-secondary-header-browser-gate.mjs",
+        "trigger": "Dedicated development PR/push route."
+      }
+    ],
     "browserTest": "tests/viewer-secondary-header-browser-gate.mjs",
-    "browserTestBlobSha": "61dfede70c979a055dd3229e3311af2d568e9cd3",
+    "browserTestBlobSha": "e57e22a97d6821812c606a327e43e934ebf97bdc",
     "scenarioCount": 20,
     "boundary": "Depth-2 Viewer geometry, links, theme and keyboard contract. It is independently scoped and not duplicated or counted by the shared 124-case suite."
   },
   "exclusions": [
-    "No runtime, mask, external service, Netlify setting or Production state is changed by this crosswalk. This revision extends the exact consumer paths and carousel assertion coverage in development.",
-    "No passing result is inferred from this mapping; exact candidate-head workflow evidence is separate."
+    "No runtime, mask, external service, Netlify setting or Production state is changed by this crosswalk.",
+    "This source-to-trigger audit is not proof that these checks executed on the pinned refs; current-head execution remains separate.",
+    "TST-004 remains partial until the remaining command/contract/consumer/trigger and cost mapping is complete."
   ],
-  "sourcePinNote": "sourcePin and adjacentIndependentGate blob hashes are historical anchors of the initial TST-004 slice; execution routes and assertion groups below describe this development candidate. Exact candidate-head CI and merged-tree readback remain separate."
+  "sourcePinNote": "All commit, tree, workflow, browser-test and impact-map hashes in sourcePin were read from the exact current refs named there. Main and development differ: landing-carousel-isolation, theme mode/system/brand/focus behavior and the 44 by 44 CSS-pixel touch target are present only in development assertions. Viewer depth-2 20-case routing differs by ref. No passing result or absence of a check is inferred from this mapping."
 }
