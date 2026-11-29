@@ -518,9 +518,14 @@
           "source": "Product #616 exact-head CI and integrated source; new candidate assertion map",
           "sha": "934af6eac574ecbec01c36e4820b2e2ba45a1769",
           "detail": "PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser 46227071785 (job 141234428393, all three browser steps successful) and impact 46227071765. M2D_ADMIN_INITIAL_STATE_ROUNDTRIP reports module-01 Configurator, module-02 Viewer, move-stone service, width/height/depth, below-min/above-max/fractional-step rejection, draft-only/native V5/fullDocumentEqual/reload true. Integrated development 934af6eac574ecbec01c36e4820b2e2ba45a1769. Material lifecycle now mapped as MAT-CREATE/REFERENCES/DRAFT/SAVE/RELOAD/REMOVE candidate assertion groups; prior negative tests preserved."
+        },
+        {
+          "source": "Exact integrated development readback and candidate assertion map",
+          "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
+          "detail": "PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702, with M2D_ADMIN_MATERIAL_LIFECYCLE create/draft/fullDocumentEqual/remove/referencesCleaned/reload true; integrated at 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4; cleanup 46227397889 succeeded and head absent. New RULE-DEPENDENCY/EVENT/REJECT/DRAFT/SAVE/RELOAD/REMOVE groups supplement existing tests, with candidate results pending."
         }
       ],
-      "nextAction": "Record exact candidate material lifecycle result before classifying evidence; continue uncovered controls."
+      "nextAction": "Confirm exact candidate run; retain previous gates and continue uncovered consumers."
     },
     {
       "order": 21,
@@ -570,9 +575,14 @@
           "source": "Product PR #614 exact-head CI and merged-tree readback",
           "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
           "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. New theme-shell advisory bundle maps existing local V5 browser command and covered direct consumer paths; selector regressions passed."
+        },
+        {
+          "source": "Exact integrated development readback and candidate assertion map",
+          "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
+          "detail": "PR #619 exact gates 46228604750/752 passed. Access gate now watches direct authored header/theme/catalog inputs as verified by selector regression."
         }
       ],
-      "nextAction": "Continue other families without duplicating already reachable theme gates."
+      "nextAction": "Continue independent gate mapping."
     },
     {
       "order": 22,
@@ -1040,9 +1050,14 @@
           "source": "Product #616 exact-head CI and integrated source; new candidate assertion map",
           "sha": "934af6eac574ecbec01c36e4820b2e2ba45a1769",
           "detail": "PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser 46227071785 (job 141234428393, all three browser steps successful) and impact 46227071765. M2D_ADMIN_INITIAL_STATE_ROUNDTRIP reports module-01 Configurator, module-02 Viewer, move-stone service, width/height/depth, below-min/above-max/fractional-step rejection, draft-only/native V5/fullDocumentEqual/reload true. Integrated development 934af6eac574ecbec01c36e4820b2e2ba45a1769. Next candidate proves synthetic material creation, texture/null color, front/stone/handle associations, disabled finish, zero price rules, draft boundaries, full-document save and exact deletion cleanup with fresh readback."
+        },
+        {
+          "source": "Exact integrated development readback and candidate assertion map",
+          "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
+          "detail": "PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702, with M2D_ADMIN_MATERIAL_LIFECYCLE create/draft/fullDocumentEqual/remove/referencesCleaned/reload true; integrated at 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4; cleanup 46227397889 succeeded and head absent. Candidate adds dependency/event lifecycle and negative graph/event validation, actual native V5 payload equality and readback/restoration. #618 remains open on ARC-13; no runtime fix imported."
         }
       ],
-      "nextAction": "Validate exact candidate gate; continue availability guards, initial material defaults, other image/mask choices, dependency/event authoring and actual Buyer/Viewer projections; hosted provider proof remains blocked."
+      "nextAction": "Require exact candidate browser CI; continue rule runtime consumer proof separately, other image/mask and initial material defaults; #618 remains blocked, hosted proof separate."
     },
     {
       "order": 36,
@@ -2220,9 +2235,14 @@
           "source": "Product development@1a0aa957d1e7e604e84e424469d7641b26ca49f0; existing access-surface tests and candidate browser extension",
           "sha": "1a0aa957d1e7e604e84e424469d7641b26ca49f0",
           "detail": "Config, Admin, Access manage authored markup has one data-private-header and one private-navigation bundle; public controller absent. Shared runtime 4338f018bfd94ce61bc8750b6667e77215c37dae renders role-specific and temporary links, preserves public group, uses authRevision to discard obsolete results. Existing fake DOM tests cover late anonymous lookup after admin, existing browser covers temporary logout retry. Candidate extends actual authored header subtree browser tests to inverse stale privileged result after newer anonymous, stale temporary success after newer failure, exact allowlists, theme isolation and Escape focus. Full application controllers, page-owned logout, provider/backend and visual approval not proven by isolated subtree."
+        },
+        {
+          "source": "Exact integrated development readback and candidate assertion map",
+          "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
+          "detail": "PR #619 exact head 65d6ca74646a9b0821036e48c9d3484ef41114fc passed impact 46228604750 and access 46228604752 (authorization job 141239127925; browser job 141239127710). Three authored header subtrees, seven states each, both stale result races, exact role links, theme independence, Escape focus/outside close and temporary logout retry passed. Integrated development 061cbba5e16a3bc210d999ed7d45f28c8cc6acfb, identical tree 772999a8818ea08fd1bb1b8162f0558612c5d116, cleanup 46228680595 success and branch absent."
         }
       ],
-      "nextAction": "Confirm exact candidate browser results for three authored header subtrees, audit page-owned Admin/Access logout handlers and full-shell visual/hosted boundaries separately."
+      "nextAction": "Review page-owned Admin/Access logout and full-shell boundary separately; no hosted or visual approval inferred."
     },
     {
       "order": 88,
