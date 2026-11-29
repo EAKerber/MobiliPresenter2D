@@ -134,4 +134,29 @@ assert.equal(safePayload.displaySettings.objectAssets[internalAssetId].imageAsse
   boundaryInput.objectAssets[internalAssetId].imageAsset,
   "Buyer projection preserves the published asset reference");
 
+// Authored native V5 rules must retain their full semantic contract at the
+// Buyer allowlist boundary, without leaking arbitrary administrative metadata.
+const ruleCandidate = structuredClone(v5);
+const authoredDependency = { id: "buyer-fixture-dependency", dependentId: "module-03", requires: ["module-01", "module-02"] };
+const authoredEvents = [
+  { id: "buyer-fixture-width", triggerId: "module-04", when: "enabled", action: "set-dimension", targetId: "module-03", dimension: "width", valueMm: 1100 },
+  { id: "buyer-fixture-height", triggerId: "module-04", when: "enabled", action: "set-dimension", targetId: "module-03", dimension: "height", valueMm: 780 },
+  { id: "buyer-fixture-depth", triggerId: "module-04", when: "enabled", action: "set-dimension", targetId: "module-03", dimension: "depth", valueMm: 540 },
+  { id: "buyer-fixture-state", triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-02", enabled: true }
+];
+ruleCandidate.dependencies.push({ ...authoredDependency, adminOnlyNotes: ["fixture internal dependency note"] });
+ruleCandidate.events.push(...authoredEvents.map(rule => ({ ...rule, adminOnlyNotes: ["fixture internal event note"] })));
+assert.deepEqual(administrationV5.validate(ruleCandidate, configuration, catalog, priceBook, scene), []);
+const rulesPayload = buyerProjection.project(ruleCandidate, runtime);
+assert.deepEqual(rulesPayload.displaySettings.dependencies, [...v5.dependencies, authoredDependency],
+  "Buyer dependency DTO preserves requirements and strips unknown metadata");
+assert.deepEqual(rulesPayload.displaySettings.events, [...v5.events, ...authoredEvents],
+  "Buyer event DTO preserves dimension, value, action, target and condition without exposing admin metadata");
+const consumedRules = buyerProjection.consume(JSON.parse(JSON.stringify(rulesPayload))).displaySettings;
+assert.deepEqual(consumedRules.dependencies, rulesPayload.displaySettings.dependencies);
+assert.deepEqual(consumedRules.events, rulesPayload.displaySettings.events);
+assert.equal(Object.hasOwn(consumedRules.events.find(rule => rule.action === "set-enabled"), "valueMm"), false);
+assert.equal(Object.hasOwn(consumedRules.events.find(rule => rule.action === "set-depth"), "dimension"), false);
+console.log("M2D_BUYER_RULE_DTO " + JSON.stringify({axes:["width","height","depth"],state:true,legacyDepth:true,dependency:true,unknownMetadataExcluded:true,wireRoundtrip:true}));
+
 console.log("published buyer v3/v5 projection and allowlisted DTO contract: PASS");
