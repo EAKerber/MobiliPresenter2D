@@ -591,6 +591,56 @@ async function main() {
       remove: true, referencesCleaned: true, reload: true
     }));
 
+    // Persist a real availability edit and the reconciled initial finish.
+    const beforeAvailability = structuredClone(current);
+    const originalFinishId = beforeAvailability.initialState.finishId;
+    const frontGroup = beforeAvailability.materialGroups.find(group => group.id === "fronts-all");
+    const eligible = beforeAvailability.finishes.filter(finish =>
+      finish.enabled && finish.scope === "global" && frontGroup.materialIds.includes(finish.id));
+    assert.ok(eligible.length > 1, "fixture has an alternative enabled global finish");
+    assert.ok(eligible.some(finish => finish.id === originalFinishId));
+    const fallbackFinishId = eligible.find(finish => finish.id !== originalFinishId).id;
+    const availabilityToggle = page.locator(`[data-finish-enabled="${originalFinishId}"]`);
+    const findFinish = async () => {
+      const previous = page.locator("#finishAvailabilityPager button").first();
+      const next = page.locator("#finishAvailabilityPager button").last();
+      while (await previous.isEnabled()) await previous.click();
+      while (!(await availabilityToggle.count()) && await next.isEnabled()) await next.click();
+      assert.equal(await availabilityToggle.count(), 1);
+    };
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await findFinish();
+    const initialSelector = page.locator("[data-initial-finish]");
+    assert.equal(await initialSelector.inputValue(), originalFinishId);
+    await availabilityToggle.uncheck();
+    assert.equal(await initialSelector.inputValue(), fallbackFinishId, "disabled default reconciles immediately");
+    assert.deepEqual(await initialSelector.locator("option").evaluateAll(options => options.map(option => option.value)),
+      eligible.filter(finish => finish.id !== originalFinishId).map(finish => finish.id));
+    assert.equal(putCount, 10, "availability and default remain a draft");
+    assert.deepEqual(current, beforeAvailability);
+    const expectedAvailability = administrationV5.normalize({
+      ...beforeAvailability,
+      revision: beforeAvailability.revision + 1,
+      finishes: beforeAvailability.finishes.map(finish => finish.id === originalFinishId
+        ? { ...finish, enabled: false } : finish),
+      initialState: { ...beforeAvailability.initialState, finishId: fallbackFinishId }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, 11);
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
+    assert.deepEqual(current, expectedAvailability, "native V5 save changes only availability, reconciled default and revision");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await findFinish();
+    assert.equal(await availabilityToggle.isChecked(), false);
+    assert.equal(await initialSelector.inputValue(), fallbackFinishId);
+    assert.equal(putCount, 11, "fresh availability readback does not write");
+    assert.deepEqual(current, expectedAvailability);
+    console.log("M2D_ADMIN_FINISH_AVAILABILITY_ROUNDTRIP " + JSON.stringify({
+      originalFinishId, fallbackFinishId, draftOnly: true, fullDocumentEqual: true, reload: true
+    }));
+
     // DOM-001 / TST-002: real dependency/event editor and native V5
     // persistence. All rules and values belong only to the local fixture.
     const beforeRules = structuredClone(current);
@@ -738,7 +788,7 @@ async function main() {
     forceConflict = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
-    assert.equal(putCount, 13);
+    assert.equal(putCount, 14);
     assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
     forceConflict = false;
 
@@ -748,7 +798,7 @@ async function main() {
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("releitura v5 não corresponde"));
-    assert.equal(putCount, 14);
+    assert.equal(putCount, 15);
     assert.notEqual((await page.locator("#saveMessage").getAttribute("data-kind")), "success",
       "readback mismatch may not be reported as success");
 

@@ -240,6 +240,54 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).textContent(), "Mantenha este acabamento associado a pelo menos um módulo.", "last local module association explains its guard");
   assert.equal(await localFinishModule.getAttribute("aria-describedby"), `finish-module-policy-${localFinish.id}`, "local association references its policy reason");
   assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).isVisible(), true, "local association policy reason is visible");
+  // The guards must follow live draft changes, not just the loaded fixture.
+  const secondModuleId = catalog.modules[1].entityId;
+  const secondModule = finishPolicyPage.locator(`[data-finish-module="${localFinish.id}:${secondModuleId}"]`);
+  await secondModule.focus();
+  await finishPolicyPage.keyboard.press("Space");
+  assert.equal(await localFinishModule.isDisabled(), false,
+    "adding a second module immediately unlocks the formerly last association");
+  assert.equal(await secondModule.evaluate(element => document.activeElement === element), true,
+    "module association edit retains keyboard focus");
+  assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).count(), 0);
+  await localFinishModule.uncheck();
+  assert.equal(await secondModule.isDisabled(), true, "remaining local module is immediately protected");
+  assert.equal(await secondModule.getAttribute("aria-describedby"), `finish-module-policy-${localFinish.id}`);
+  assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).isVisible(), true);
+  await localFinishModule.check();
+  assert.equal(await secondModule.isDisabled(), false, "adding a module releases the remaining module guard");
+  await secondModule.uncheck();
+  assert.equal(await localFinishModule.isDisabled(), true);
+
+  const otherToggle = finishPolicyPage.locator(`[data-finish-enabled="${localFinish.id}"]`);
+  const otherScope = finishPolicyPage.locator(`[data-finish-scope="${localFinish.id}"]`);
+  const initialFinish = finishPolicyPage.locator("[data-initial-finish]");
+  const initialOptions = () => initialFinish.locator("option").evaluateAll(options => options.map(option => option.value));
+  assert.deepEqual(await initialOptions(), [globalFinish.id]);
+  await otherScope.selectOption("global");
+  assert.equal(await globalFinishToggle.isDisabled(), false, "second global option unlocks prior protected finish");
+  assert.deepEqual(await initialOptions(), [globalFinish.id, localFinish.id], "initial finish selector reflects eligible options even when selected default is unchanged");
+  await otherToggle.focus();
+  await finishPolicyPage.keyboard.press("Space");
+  assert.equal(await globalFinishToggle.isDisabled(), true, "disabling second global finish immediately protects last enabled global");
+  assert.equal(await globalFinishScope.isDisabled(), true);
+  assert.equal(await globalPolicyNote.isVisible(), true);
+  assert.equal(await globalFinishToggle.getAttribute("aria-describedby"), `finish-policy-${globalFinish.id}`);
+  assert.equal(await otherToggle.evaluate(element => document.activeElement === element), true,
+    "availability toggle retains keyboard focus");
+  assert.deepEqual(await initialOptions(), [globalFinish.id]);
+  await otherToggle.check();
+  assert.equal(await globalFinishToggle.isDisabled(), false);
+  assert.equal(await globalFinishScope.isDisabled(), false);
+  assert.equal(await globalPolicyNote.count(), 0);
+  assert.deepEqual(await initialOptions(), [globalFinish.id, localFinish.id]);
+  await globalFinishToggle.uncheck();
+  assert.equal(await otherToggle.isDisabled(), true, "new last global option becomes protected");
+  assert.equal(await otherScope.isDisabled(), true);
+  assert.deepEqual(await initialOptions(), [localFinish.id]);
+  assert.equal(await initialFinish.inputValue(), localFinish.id, "invalidated initial finish reconciles to the remaining global option");
+  assert.equal(putCount, 0, "dynamic guards and default reconciliation never publish the draft");
+  console.log("M2D_FINISH_DYNAMIC_GUARDS PASS");
   assert.deepEqual(finishPolicyErrors, [], "finish availability policy fixture has no browser errors");
   assert.equal(putCount, 0, "reviewing finish availability policies performs no save");
   await finishPolicyPage.close();

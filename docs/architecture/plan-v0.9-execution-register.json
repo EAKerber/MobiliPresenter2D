@@ -533,9 +533,14 @@
           "source": "PR #621 unchanged-runtime red head 4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4; run 46229246480, job 141241130007",
           "sha": "4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4",
           "detail": "Actual Buyer DTO comparison fails solely on absent dimension fields width/height/depth; V5 validation and dependency metadata filtering passed before failure. Candidate correction adds only the existing authored dimension field to the explicit event allowlist. Runtime consumer already reads event.dimension; tests unchanged. Exact-head green CI, including ARC-13 and actual Configurator detail browser, required before merge."
+        },
+        {
+          "source": "PR #618 exact prior candidate and ARC-13 inventory failure",
+          "sha": "6995107bc066f1ca1d01a274cc96395c985a6f68",
+          "detail": "The unchanged-runtime regression on head 4b1d7efd failed at run 46227593576/job 141236021703 as expected; the runtime correction candidate at 6995107 passed its Admin browser and other listed checks, but ARC-13 inventory failed at run 46227736565/job 141236465478 because admin.loadState.bootstrapFailures.network had no proven consumer sink. PR #622 fixes a separate TST-001 negative-HTTP classifier signal and does not resolve this provenance failure. After syncing with current development, rerun applicable gates on the exact new head before integration."
         }
       ],
-      "nextAction": "Verify exact Buyer correction evidence; remaining form/consumer contracts separate."
+      "nextAction": "Rerun #618 applicable gates on the current-development candidate; resolve the ARC-13 Admin error-source sink failure if it persists. Keep remaining form/consumer and hosted-provider validation separate."
     },
     {
       "order": 21,
@@ -1075,9 +1080,14 @@
           "source": "PR #621 unchanged-runtime red head 4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4; run 46229246480, job 141241130007",
           "sha": "4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4",
           "detail": "Actual Buyer DTO comparison fails solely on absent dimension fields width/height/depth; V5 validation and dependency metadata filtering passed before failure. Candidate correction adds only the existing authored dimension field to the explicit event allowlist. Runtime consumer already reads event.dimension; tests unchanged. Exact-head green CI, including ARC-13 and actual Configurator detail browser, required before merge."
+        },
+        {
+          "source": "PR #618 exact prior candidate and ARC-13 inventory failure",
+          "sha": "6995107bc066f1ca1d01a274cc96395c985a6f68",
+          "detail": "The unchanged-runtime regression on head 4b1d7efd failed at run 46227593576/job 141236021703 as expected; the runtime correction candidate at 6995107 passed its Admin browser and other listed checks, but ARC-13 inventory failed at run 46227736565/job 141236465478 because admin.loadState.bootstrapFailures.network had no proven consumer sink. PR #622 fixes a separate TST-001 negative-HTTP classifier signal and does not resolve this provenance failure. After syncing with current development, rerun applicable gates on the exact new head before integration."
         }
       ],
-      "nextAction": "Verify exact Buyer correction evidence; remaining form/consumer contracts separate."
+      "nextAction": "Rerun #618 applicable gates on the current-development candidate; resolve the ARC-13 Admin error-source sink failure if it persists. Keep remaining form/consumer and hosted-provider validation separate."
     },
     {
       "order": 36,
