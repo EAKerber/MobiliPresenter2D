@@ -171,9 +171,19 @@
           "source": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md refreshed on this branch",
           "sha": "c01efe86275c0eebabb8f4b97bdc1a7c64f00fae",
           "detail": "Updated map pins Product main/development and Design System main, current issue/PR/ref counts, live branch comparisons, exact PR #634 head/deploy/check readback, and 32/32 explicit path-blob matches. Corrected #232 test allocation: access-session-browser is cross-gate for #222/#192, not one of the five Configurator suites. #227's issue body names no ARC for the overview footer; its canonical ARC and current editorial acceptance remain unknown (the historical NAV-005 mention only separates the experiment from the header). #212/#213 do not name a canonical ARC in their issue bodies. #192/#229 remain umbrella N/A; #208 remains N/A for implementation in bulk. No source/workflow presence was promoted to runtime or visual proof."
+        },
+        {
+          "source": "Product MD-001 authority crosswalk 2026-11-29T2339Z",
+          "sha": "4622a6edee3f8b83a8eb798eee16bfe4675de54b",
+          "detail": "Pinned current Design System authorities and Product issue bodies for #227/#212/#213. No feature-specific footer decision/ARC exists for #227; issue-owned editorial criteria remain the contract, and its source is present in current main after #230. ARC-12 is related architecture context for application-owned authorization/retry in #212/#213, not a direct issue allocation; NAV-005/PRIVATE-HEADER-001 cover route/header composition, not session semantics. Current real visual/editorial and authenticated Identity acceptance remain unknown."
+        },
+        {
+          "source": "Updated Product MD-001 issue/source map after PR #650",
+          "sha": "94ae58289674ad10423940f5197e9a238e9aed3e",
+          "detail": "Source map now pins Product main 19f6e2f6 and development 5d2264e7, current Design System main 9613116b, and 32/32 explicit main/development path-blob matches. The map records three live retained Product work branches, keeps #227 ARC unknown rather than assigning N/A, records ARC-12 only as related for #212/#213, corrects #232 cross-gate test allocation, and keeps #192/#229 umbrella targets N/A and #208 implementation N/A."
         }
       ],
-      "nextAction": "Verify the canonical footer contract/consumer for #227 and auth/session contract links for #212/#213 against authoritative ARC sources; preserve unknowns where the sources do not establish an allocation. Finish exact consumer/target/N/A review for remaining rows, rerun BT-00 on the exact PR head, and leave MD-001 partial until all mapping obligations are explicit. Do not wait on or imply #634 hosted Admin/Viewer runtime proof; it remains a separate unknown."
+      "nextAction": "For #227, keep its own issue acceptance criteria as the feature-level contract; record the absence of a feature-specific ARC as unknown rather than inventing an allocation or calling the active feature N/A. Keep ARC-12 related, not issue-authored, for #212/#213. Finish exact ARC/consumer/destination review on the remaining unresolved issue rows, preserve unknowns, and rerun BT-00 on the exact PR head. Do not treat #634's hosted Admin/Viewer proof or #227's human visual acceptance as completed."
     },
     {
       "order": 5,
@@ -3413,13 +3423,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-29T17:31:55Z",
-    "productMainSha": "3f5bd64b4da46b3100988986700bd0da8551a3a0",
-    "productDevelopmentSha": "dc8c7e24be3c88b50450de99039155cc014677ce",
+    "capturedAt": "2026-11-29T23:39:21Z",
+    "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+    "productDevelopmentSha": "5d2264e7bfe065a320f2f6271a5506b893ee070a",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
-    "productMainTree": "e892935abbd82b23c6fe0a4309ce338135454cd0",
-    "productDevelopmentTree": "871d3420ac75598fea047ac99ed4237797363271",
+    "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
+    "productDevelopmentTree": "58e38c7d801c6ff7554ad3bd866e09d2af9a9065",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live GitHub refs and commit trees read after Product PR #630. Product main includes only the workflow/test-contract coverage change from #630; development remains the selective integration buffer; Design System main is unchanged from #148. The canonical v0.9 plan pin remains 59bb530b14172eb9772b9f89bb62272173f4381c. No full-tree merge was performed."
+    "meaning": "Live GitHub refs and recursive tree SHAs read after Product PR #650. Main remains the stable production line; development is the selective integration buffer. Current comparison remains development +748/main +66 from merge base 221b54b2; no whole-tree merge is recommended. Design System main is unchanged."
   }
 }

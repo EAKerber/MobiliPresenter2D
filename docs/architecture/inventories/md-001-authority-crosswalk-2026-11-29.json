@@ -1,0 +1,108 @@
+{
+  "schema": "PlanV09MD001AuthorityCrosswalk/1",
+  "capturedAt": "2026-11-29T23:39:21Z",
+  "method": "Read-only review of current Product issue bodies, Product main/development paths, and pinned Design System authority documents. No runtime/browser review or local tests in this readback.",
+  "currentRefs": {
+    "product": {
+      "main": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+      "development": "5d2264e7bfe065a320f2f6271a5506b893ee070a",
+      "branchCountBeforeThisAuthoringBranch": 5,
+      "openPullRequests": [
+        634
+      ]
+    },
+    "designSystem": {
+      "main": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+    }
+  },
+  "authorities": [
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/ARCHITECTURE_DECISIONS_ARC01_ARC16_AND_EXECUTION_2026-10-21.md",
+      "blob": "03f94f72071d98816a1cf664471c457a48b69f0e",
+      "finding": "ARC-12 assigns validation, authorization, saving, conflicts, retries and publication to the domain/application; components present states and feedback. This is a related architectural principle, not an issue-authored ARC link."
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "decisions.json",
+      "blob": "63b60f8d87327c6fd1e80c8cdf4ff832c4089bfa",
+      "finding": "No feature-specific footer placement/geometry approval for the Viewer overview card was found. NAV-005 covers header composition by route depth; it does not define the overview footer."
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/VIEWER_BASE_PRICE_IMPLEMENTATION_CHECKPOINT_2026-10-21.md",
+      "blob": "580361238eca0a42b6873f77727dfa5b91821df3",
+      "finding": "Base-price publication is a separate Admin-to-Viewer contract; its checkpoint explicitly keeps the NAV-005 header choice separate. It does not specify #227's benefit/dimension footer layout."
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "DECISION_APPLICATION_MAP.md",
+      "blob": "0e5101eca5e928f7442e2f1cba0c57a76262b8c1",
+      "finding": "Maps /viewer/ to NAV-005 and shared Viewer state decisions; maps /admin.html to private-header and theme decisions. These route links do not themselves prove layout or authenticated behavior."
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/NAVIGATION_DEPTH_AUTHORITY_GATE_2026-10-21.md",
+      "blob": "c4b4b1a49bfb43ff149f64887636791f15837c5b",
+      "finding": "Places #212/#213 in the private route context and warns against treating private session state as a public header contract."
+    },
+    {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/CI_BASELINE_01_AUTH_READINESS_AND_PROJECTION_2026-10-22.md",
+      "blob": "ba8fbad602115a9c35de047de2c5b5a1a003e346",
+      "finding": "Keeps real Admin authentication/readiness separate from anonymous redirects and identifies #212/#213 as unresolved runtime concerns."
+    }
+  ],
+  "issueCrosswalk": [
+    {
+      "issue": 227,
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/227",
+      "directARC": "unknown",
+      "relatedAuthority": "The issue body names no ARC for the overview footer. It mentions NAV-005 only to distinguish a historical experiment from the header work; this is not an allocation.",
+      "consumerEvidence": {
+        "mainViewerJs": "01e295c1be5778daa3f746d73e3bea88c835ffa7",
+        "mainViewerCss": "5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5"
+      },
+      "currentDestination": "main for review of the source already present there; route any future implementation adjustment through development first.",
+      "state": "partial",
+      "remaining": "Editorial criteria are issue-owned. Human visual acceptance, zoom and real-device review remain pending; #228 price publication stays separate."
+    },
+    {
+      "issue": 212,
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/212",
+      "directARC": "not stated in the issue; preserve as unknown",
+      "relatedAuthority": "ARC-12 is a relevant application ownership principle for authorization/retry, but is recorded as related rather than a direct issue allocation. CI-BASELINE-01 keeps real first-login Admin behavior pending.",
+      "consumers": [
+        "app/admin/admin.js",
+        "app/core/admin-bootstrap-retry.mjs",
+        "/api/admin-bootstrap"
+      ],
+      "state": "partial",
+      "remaining": "Authenticated first-login/load recovery on an exact current environment is not evidenced by this readback."
+    },
+    {
+      "issue": 213,
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/213",
+      "directARC": "not stated in the issue; preserve as unknown",
+      "relatedAuthority": "ARC-12 is relevant to application-owned session/auth state; NAV-005 and PRIVATE-HEADER-001 concern route/header composition and must not be presented as the session-state contract.",
+      "consumers": [
+        "app/core/private-navigation.js",
+        "tests/auth-first-login-recovery.test.mjs",
+        "tests/private-menu-logout-browser.cjs"
+      ],
+      "state": "partial",
+      "remaining": "Real Identity first-login session reconciliation remains unverified."
+    }
+  ],
+  "preservedDecisions": {
+    "issue192": "N/A as one umbrella destination; assign each concrete CP-PUBLIC obligation separately.",
+    "issue208": "N/A for blanket implementation authorization; keep as audit/reclassification and scope child changes.",
+    "issue229": "N/A as roadmap umbrella; use child issues for concrete acceptance and destination."
+  },
+  "result": "The missing footer contract is a real documentation gap, not a justified N/A. ARC-12 can be recorded as related context for #212/#213 without attributing that identifier to their issue bodies. Keep MD-001 partial.",
+  "constraints": [
+    "No production or product runtime changes.",
+    "No local or hosted tests were run by this readback.",
+    "Do not infer visual/editorial acceptance or hosted Identity behavior."
+  ]
+}
