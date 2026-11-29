@@ -558,9 +558,14 @@
           "source": "Product PR #625 exact-head Buyer price consumer proof",
           "sha": "0391d4b3afa0d989765d4b84f35db06284494643",
           "detail": "Extended the existing Buyer V5 browser flow with an authored itemBase price change on module-01. Exact-head Flow browser run #46283493846 passed, including the V5 -> allowlisted Buyer DTO -> rendered module price breakdown assertion; the remaining existing layout, parity/fail-closed, and responsive-navigation steps also passed. Impact-plan and generated-inventory run #46283493788 passed on the same exact head. This is local V5/Buyer consumer evidence only; no hosted Identity/Blob or persistence claim."
+        },
+        {
+          "source": "Product PR #626 exact-head Admin V5 price readback",
+          "sha": "c01fbcb366a9f596e1bbdc157a51d5093b96337f",
+          "detail": "Extended the existing native V5 Admin browser save flow to reload from the in-memory persisted V5 endpoint after editing cocoa front-finish pricing. Exact-head Admin browser run #46284720985 passed, including restoration of pricing type=amount, 1234 cents, BRL unit, absent percentage basis, and no extra write; all existing hierarchy and isolated-handle steps passed. Impact-plan/inventory run #46284720910 passed on the same exact head. This proves local Admin/V5 fixture readback only, not hosted Identity/Blob."
         }
       ],
-      "nextAction": "Continue the assertion-to-contract-to-risk matrix for remaining Buyer/Admin pricing roles, defaults, compatibility and persisted-field round trips. Keep hosted Identity/Blob and broader route closure separate; do not close TST-002 from this bounded price-consumer proof."
+      "nextAction": "Continue the assertion-to-contract-to-risk matrix for remaining Buyer/Admin pricing roles, defaults, compatibility and persisted-field round trips. Keep hosted Identity/Blob and broader route closure separate; neither this local Admin readback nor the Buyer price proof closes TST-002."
     },
     {
       "order": 21,
@@ -1120,9 +1125,14 @@
           "source": "Product PR #625 exact-head Buyer price consumer proof",
           "sha": "0391d4b3afa0d989765d4b84f35db06284494643",
           "detail": "Extended the existing Buyer V5 browser flow with an authored itemBase price change on module-01. Exact-head Flow browser run #46283493846 passed, including the V5 -> allowlisted Buyer DTO -> rendered module price breakdown assertion; the remaining existing layout, parity/fail-closed, and responsive-navigation steps also passed. Impact-plan and generated-inventory run #46283493788 passed on the same exact head. This is local V5/Buyer consumer evidence only; no hosted Identity/Blob or persistence claim."
+        },
+        {
+          "source": "Product PR #626 exact-head Admin V5 price readback",
+          "sha": "c01fbcb366a9f596e1bbdc157a51d5093b96337f",
+          "detail": "Extended the existing native V5 Admin browser save flow to reload from the in-memory persisted V5 endpoint after editing cocoa front-finish pricing. Exact-head Admin browser run #46284720985 passed, including restoration of pricing type=amount, 1234 cents, BRL unit, absent percentage basis, and no extra write; all existing hierarchy and isolated-handle steps passed. Impact-plan/inventory run #46284720910 passed on the same exact head. This proves local Admin/V5 fixture readback only, not hosted Identity/Blob."
         }
       ],
-      "nextAction": "Complete remaining V5 schema, DTO, pricing-role, defaults and compatibility slices with consumer-level assertions. Keep hosted Identity/Blob save/readback and full route closure as explicit unknowns; this authored base-price slice does not close DOM-001."
+      "nextAction": "Complete remaining V5 schema, DTO, pricing-role, defaults and compatibility slices with consumer-level assertions. Keep hosted Identity/Blob save/readback and full route closure as explicit unknowns; the local Admin typed-price readback and Buyer base-price rendering do not close DOM-001."
     },
     {
       "order": 36,
