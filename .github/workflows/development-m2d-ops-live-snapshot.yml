@@ -49,8 +49,8 @@ jobs:
           design_system_main="$(git -C design-system rev-parse refs/remotes/origin/main)"
           product_live_before="$(git ls-remote origin refs/heads/main refs/heads/development | LC_ALL=C sort)"
           design_system_live_before="$(git -C design-system ls-remote origin refs/heads/main | LC_ALL=C sort)"
-          product_live_expected="$(printf '%s\\trefs/heads/development\\n%s\\trefs/heads/main\\n' "$product_development" "$product_main" | LC_ALL=C sort)"
-          design_system_live_expected="$(printf '%s\\trefs/heads/main\\n' "$design_system_main" | LC_ALL=C sort)"
+          product_live_expected="$(printf '%s\trefs/heads/development\n%s\trefs/heads/main\n' "$product_development" "$product_main" | LC_ALL=C sort)"
+          design_system_live_expected="$(printf '%s\trefs/heads/main\n' "$design_system_main" | LC_ALL=C sort)"
 
           test -n "$product_main"
           test -n "$product_development"
