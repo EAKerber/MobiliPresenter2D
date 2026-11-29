@@ -5,9 +5,47 @@ const path = require("node:path");
 const { chromium } = require("playwright");
 
 const menuSource = fs.readFileSync(path.join(__dirname, "../app/core/private-navigation.js"), "utf8");
+// Real authored header subtrees, not synthetic DOM elements; unrelated
+// private application controllers and the hosted provider remain isolated.
+const appRoot = path.join(__dirname, "../app");
+const shells = [
+  ["/config/", "config/index.html"], ["/admin.html", "admin.html"],
+  ["/access/manage.html", "access/manage.html"]
+].map(([route, file]) => {
+  const html = fs.readFileSync(path.join(appRoot, file), "utf8");
+  const headers = [...html.matchAll(/<header\b[^>]*data-private-header[\s\S]*?<\/header>/g)];
+  assert.equal(headers.length, 1, file + " owns one private header");
+  assert.equal((html.match(/src="\/core\/private-navigation\.bundle\.js(?:\?[^"]*)?"/g) || []).length, 1);
+  assert.doesNotMatch(html, /src="[^"]*\/landing\/header-menu\.js/);
+  return { route, header: headers[0][0] };
+});
+const deferredIdentity = 'let seq=0; const pending=new Map(); let callback;'
+  + 'window.__identityFixture={pending:()=>[...pending.keys()],resolve(id,user){const fn=pending.get(id);if(!fn)throw Error("unknown lookup");pending.delete(id);fn(user)},emit(event,user){callback(event,user)}};'
+  + 'export function getUser(){return new Promise(resolve=>pending.set(++seq,resolve))} export async function logout(){} export function onAuthChange(listener){callback=listener;return()=>{}}';
 let logoutRequests = 0;
 const server = http.createServer((request, response) => {
   const target = new URL(request.url, "http://127.0.0.1");
+  const shell = shells.find(item => item.route === target.pathname);
+  if (shell) {
+    response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    response.end('<!doctype html><html lang="pt-BR"><head><meta name="viewport" content="width=device-width, initial-scale=1">'
+      + '<script src="/core/ui-copy.js"></script><script src="/core/ui-theme.js"></script><link rel="stylesheet" href="/ui-theme.css">'
+      + '<script type="importmap">{"imports":{"@netlify/identity":"/identity-race.js"}}</script></head><body>'
+      + shell.header + '<main><button id="outside" style="position:fixed;bottom:10px;left:10px" type="button">Outside fixture</button></main>'
+      + '<script type="module" src="/private-navigation.js"></script></body></html>');
+    return;
+  }
+  if (target.pathname === "/identity-race.js") {
+    response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+    response.end(deferredIdentity);
+    return;
+  }
+  if (["/core/ui-copy.js", "/core/ui-theme.js", "/ui-theme.css", "/branding/logo-light-380.png", "/branding/logo-dark-380.png"].includes(target.pathname)) {
+    const type = target.pathname.endsWith(".js") ? "text/javascript" : target.pathname.endsWith(".css") ? "text/css" : "image/png";
+    response.writeHead(200, { "Content-Type": type, "Cache-Control": "no-store" });
+    fs.createReadStream(path.join(appRoot, target.pathname.slice(1))).pipe(response);
+    return;
+  }
   if (target.pathname === "/access/") {
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
     response.end(`<!doctype html><html><head><script type="importmap">{"imports":{"@netlify/identity":"/identity.js"}}</script></head><body>
@@ -49,6 +87,138 @@ const server = http.createServer((request, response) => {
   response.end("Public page");
 });
 
+async function verifyHeaderSessions(browser, origin) {
+  const admin = { email: "admin@example.test", app_metadata: { roles: ["admin"] } };
+  const staff = { email: "staff@example.test", roles: ["staff"] };
+  const denied = { email: "denied@example.test", roles: ["buyer"] };
+  const privateRoutes = ["/config/", "/admin.html", "/access/manage.html"];
+  const publicRoutes = ["/#ambientes", "/viewer/", "/how-it-works/", "/about/", "https://wa.me/"];
+  for (const shell of shells) {
+    const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    try {
+      const page = await context.newPage();
+      const errors = [];
+      page.on("pageerror", error => errors.push(error.message));
+      let seq = 0;
+      const pending = new Map();
+      await page.route("**/api/access/session", async route => {
+        assert.equal(route.request().method(), "POST");
+        assert.deepEqual(route.request().postDataJSON(), {});
+        const id = ++seq;
+        const result = await new Promise(resolve => pending.set(id, resolve));
+        pending.delete(id);
+        await route.fulfill({ status: result.status, contentType: "application/json", body: JSON.stringify(result.body) });
+      });
+      const awaitSession = async id => {
+        for (let attempt=0; attempt<200 && !pending.has(id); attempt++) await new Promise(resolve=>setTimeout(resolve,20));
+        assert(pending.has(id), "expected deferred session request " + id);
+      };
+      const release = async (id, status, body) => {
+        await awaitSession(id);
+        const done = page.waitForResponse(response => response.url() === origin + "/api/access/session" && response.status() === status);
+        pending.get(id)({ status, body });
+        await done;
+      };
+      const lookup = async () => {
+        await page.waitForFunction(()=>window.__identityFixture?.pending().length>0);
+        return page.evaluate(()=>window.__identityFixture.pending()[0]);
+      };
+      const resolveIdentity = (id, user) => page.evaluate(({id,user})=>window.__identityFixture.resolve(id,user), {id,user});
+      const emit = (event, user) => page.evaluate(({event,user})=>window.__identityFixture.emit(event,user), {event,user});
+      const menu = page.locator("[data-private-menu]");
+      const toggle = page.locator("[data-private-menu-toggle]");
+      const account = page.locator("[data-private-account]");
+      const email = page.locator("[data-private-email]");
+      const privateGroup = page.locator("[data-private-links] .private-menu__group").first();
+      const publicGroup = page.locator("[data-private-links] .private-menu__group").last();
+      const hrefs = locator=>locator.locator("a").evaluateAll(links=>links.map(link=>link.getAttribute("href")));
+      const note = privateGroup.locator(".private-menu__note");
+      const expectState = async (links, noteText, userEmail) => {
+        assert.deepEqual(await hrefs(privateGroup), links, shell.route + " exact private link allowlist");
+        assert.deepEqual(await hrefs(publicGroup), publicRoutes, shell.route + " stable public links");
+        if (noteText) assert.equal(await note.textContent(), noteText);
+        else assert.equal(await note.count(), 0);
+        assert.equal(await account.getAttribute("hidden") !== null, !userEmail);
+        assert.equal(await email.textContent(), userEmail || "");
+      };
+      await page.goto(origin + shell.route, { waitUntil: "domcontentloaded" });
+      const initialLookup = await lookup();
+      const copy = await page.evaluate(()=>window.CASA_UI_COPY.navigation);
+      assert.equal(await menu.isHidden(), true);
+      assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+      await expectState([], copy.privateAccessState.loading, null);
+      await toggle.click();
+      await page.waitForFunction(()=>window.__identityFixture.pending().length===2);
+      const openingLookup = await page.evaluate(()=>window.__identityFixture.pending().at(-1));
+      assert.notEqual(initialLookup, openingLookup);
+      await expectState([], copy.privateAccessState.loading, null);
+      assert.equal(await toggle.getAttribute("aria-expanded"),"true");
+      assert.equal(await toggle.getAttribute("aria-label"),copy.menu.close);
+      await resolveIdentity(openingLookup, null);
+      await release(1, 200, {authenticated:false});
+      await page.waitForLoadState("networkidle");
+      await expectState(["/admin.html"], null, null);
+      assert.equal(await privateGroup.locator("a").textContent(),copy.privateAccessState.anonymousAdminEntry);
+      // Stale privileged Identity resolution after a newer anonymous state.
+      await resolveIdentity(initialLookup, admin);
+      await page.evaluate(async()=>{await Promise.resolve();await Promise.resolve();});
+      await expectState(["/admin.html"], null, null);
+
+      await emit("login", admin);
+      await expectState(privateRoutes,null,admin.email);
+      assert.equal(await privateGroup.locator('a[aria-current="page"]').getAttribute("href"),shell.route);
+      await emit("login",staff);
+      await expectState(["/config/","/access/manage.html"],null,staff.email);
+      await emit("login",denied);
+      await expectState([],copy.privateAccessState.denied,denied.email);
+
+      // Old temporary success arrives after newer lookup failure.
+      await emit("logout",null);
+      await resolveIdentity(await lookup(),null);
+      await awaitSession(2);
+      await emit("logout",null);
+      await resolveIdentity(await lookup(),null);
+      await release(3,503,{error:"fixture transport failure"});
+      await page.waitForFunction(text=>document.querySelector("[data-private-links] .private-menu__note")?.textContent===text,copy.privateAccessState.lookupFailure);
+      await expectState([],copy.privateAccessState.lookupFailure,null);
+      await release(2,200,{authenticated:true,email:"stale@example.test"});
+      await page.waitForLoadState("networkidle");
+      await expectState([],copy.privateAccessState.lookupFailure,null);
+      await toggle.click();
+      assert.equal(await menu.isHidden(),true);
+      await toggle.click();
+      await resolveIdentity(await lookup(),null);
+      await release(4,200,{authenticated:true,email:"temporary@example.test"});
+      await page.waitForLoadState("networkidle");
+      await expectState(["/config/"],null,"temporary@example.test");
+      const before = seq;
+      await page.evaluate(()=>window.CASA_UI_THEME.setMode("dark"));
+      await expectState(["/config/"],null,"temporary@example.test");
+      assert.equal(seq,before);
+      await privateGroup.locator("a").focus();
+      await page.keyboard.press("Escape");
+      assert.equal(await menu.isHidden(),true);
+      assert.equal(await toggle.getAttribute("aria-expanded"),"false");
+      assert.equal(await toggle.getAttribute("aria-label"),copy.menu.open);
+      assert.equal(await toggle.evaluate(element=>document.activeElement===element),true);
+      await toggle.click();
+      await resolveIdentity(await lookup(),staff);
+      await page.waitForLoadState("networkidle");
+      await expectState(["/config/","/access/manage.html"],null,staff.email);
+      await page.locator("#outside").click();
+      assert.equal(await menu.isHidden(),true);
+      assert.deepEqual(errors,[]);
+      console.log("M2D_PRIVATE_HEADER_SESSION_CASE "+JSON.stringify({
+        route:shell.route, states:["loading","anonymous","admin","staff","denied","lookup-failure","temporary"],
+        stalePrivilegedIdentityIgnored:true, staleTemporaryHttpIgnored:true, themeIndependent:true,
+        escapeFocus:true, outsideClose:true, publicLinksStable:true
+      }));
+    } finally {
+      await context.close();
+    }
+  }
+}
+
 async function main() {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
@@ -74,6 +244,7 @@ async function main() {
     assert.equal(logoutRequests, 2);
     await context.close();
     console.log("private temporary logout browser: PASS");
+    await verifyHeaderSessions(browser, origin);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

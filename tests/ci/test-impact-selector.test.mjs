@@ -574,3 +574,17 @@ test('theme shell consumer paths select the real local V5 browser gate', () => {
   const command = 'node tests/ui-theme-browser.cjs /tmp/mobile-browser-review';
   assert(workflow.commands.some(entry => entry.command.includes(command)), 'actual theme shell command is reachable');
 });
+
+
+test('private header consumers and shared theme/copy inputs retain access gate reachability', () => {
+  const paths = ["app/config/index.html","app/admin.html","app/core/ui-copy.js","app/core/ui-theme.js","app/ui-theme.css","app/access/manage.html"];
+  const workflowPath = '.github/workflows/development-access-dto-boundary.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const changedPath of paths) {
+    assert(ids(selectBundles([changedPath], map)).includes('access-surface'), changedPath + ' selects private header evidence');
+    for (const eventName of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === eventName);
+      assert(event?.paths.includes(changedPath) || (changedPath.startsWith('app/access/') && event?.paths.includes('app/access/**')), changedPath + ' triggers ' + eventName);
+    }
+  }
+});
