@@ -588,7 +588,7 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -631,9 +631,14 @@
           "source": "Exact integrated development readback and candidate assertion map",
           "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
           "detail": "PR #619 exact gates 46228604750/752 passed. Access gate now watches direct authored header/theme/catalog inputs as verified by selector regression."
+        },
+        {
+          "source": "Product PR #630 exact-head gate and post-merge readback",
+          "sha": "3f5bd64b4da46b3100988986700bd0da8551a3a0",
+          "detail": "PR #630 promotes only Viewer price-gate parity: tests/public-module-projection.test.cjs is watched by both main-only pull_request and push filters and run as a separate command, preserving the existing command contract. Exact PR head 4fc13fd3cc2db61e70f8131bb858c9738837acca passed Actions run #46289644641; the post-squash main run #46289877590 also passed on 3f5bd64b4da46b3100988986700bd0da8551a3a0. This closes one main coverage slice; TST-004 remains partial pending the full critical-contract, workflow-condition, assertion and cost crosswalk."
         }
       ],
-      "nextAction": "Continue independent gate mapping."
+      "nextAction": "Continue the independent mapping of remaining critical contracts to their actual trigger paths, commands and assertions; keep advisory impact groups distinct from executable gates."
     },
     {
       "order": 22,
@@ -3336,13 +3341,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-28T03:02:06Z",
-    "productMainSha": "ecaa38cf0be54e8d586458a86d1062b90c0b9691",
-    "productDevelopmentSha": "4078994eda22f2266c0f879d9394f578c6d537f3",
-    "designSystemMainSha": "a405dff0b77ec3780cd8bcfb313dbad76e9be461",
-    "productMainTree": "45dafef8c70e8421a360a044b71ee96b03737f8a",
-    "productDevelopmentTree": "9a6f4ab569fdb6ed2af7903c2feab01981bf6e63",
-    "designSystemMainTree": "d0daa64675d7ce9a1792944809dfd866a63ebc0e",
-    "meaning": "Live GitHub readback after PR #568: Product main remains ecaa38cf0be54e8d586458a86d1062b90c0b9691/tree 45dafef8c70e8421a360a044b71ee96b03737f8a; development is 4078994eda22f2266c0f879d9394f578c6d537f3/tree 9a6f4ab569fdb6ed2af7903c2feab01981bf6e63. Design System main is a405dff0b77ec3780cd8bcfb313dbad76e9be461/tree d0daa64675d7ce9a1792944809dfd866a63ebc0e. Compare base is 221b54b2: development 688 commits ahead and main 46 ahead. Product main remains unchanged; promote validated families selectively."
+    "capturedAt": "2026-11-29T17:31:55Z",
+    "productMainSha": "3f5bd64b4da46b3100988986700bd0da8551a3a0",
+    "productDevelopmentSha": "dc8c7e24be3c88b50450de99039155cc014677ce",
+    "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "productMainTree": "e892935abbd82b23c6fe0a4309ce338135454cd0",
+    "productDevelopmentTree": "871d3420ac75598fea047ac99ed4237797363271",
+    "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+    "meaning": "Live GitHub refs and commit trees read after Product PR #630. Product main includes only the workflow/test-contract coverage change from #630; development remains the selective integration buffer; Design System main is unchanged from #148. The canonical v0.9 plan pin remains 59bb530b14172eb9772b9f89bb62272173f4381c. No full-tree merge was performed."
   }
 }
