@@ -3,25 +3,17 @@
   "repository": "EAKerber/MobiliPresenter2D",
   "controlBranch": "development",
   "approvedRetirement": true,
-  "seriesId": "VNEXT-DELTA-PRESERVED-DEV-20261128",
+  "seriesId": "V09-ANCESTOR-RETIREMENT-20261129",
   "waves": [
     {
       "id": "batch-1",
       "branches": [
         {
-          "branch": "proposal/hygiene-consumption-readback-and-ops-adoption-20261126",
-          "sha": "a8c515dc1fb099326f8a357b1e1b9fa2bbe86979",
+          "branch": "codex/v09-loc006-register-correction-20261126",
+          "sha": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86",
           "squashMerge": {
-            "pullRequest": 528,
-            "mergeCommit": "6750d9b67a9b5d8b52c022093fdac50f288c0339"
-          }
-        },
-        {
-          "branch": "proposal/hygiene-squash-delta-preserved-20261128",
-          "sha": "13607076b4fb8064e4b412fe58004f65fbeddbee",
-          "squashMerge": {
-            "pullRequest": 592,
-            "mergeCommit": "93ed6fd2e20ec8c9f1e5375d127a30907ad8da3b"
+            "pullRequest": 479,
+            "mergeCommit": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86"
           }
         }
       ]
