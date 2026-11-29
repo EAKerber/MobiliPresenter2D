@@ -498,9 +498,19 @@
           "source": "Product post-merge M2D Operations live snapshot workflow run #46318270281",
           "sha": "6c3ddf11e8036f72284de93c2b53518910e401b0",
           "detail": "Na development@6c3ddf11, a suíte unitária passou 17/17. O snapshot fixou Product main@19f6e2f6a257767af4833988950d3b04b8542f6a, Product development@6c3ddf11e8036f72284de93c2b53518910e401b0 e Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c; todos os refs remotos coincidiram com os pins e permaneceram estáveis durante a captura. A ferramenta validou os 125 IDs, o pin exato do plano do Design System e reconciliou 528 caminhos, idênticos ao git diff --name-only independente. ObservationId ace0432f2188c686a4cb93b2e195b841cf8e81e40b44f38c0bd2bc3bb73cc642. Snapshot temporário, não commitado nem enviado como artefato. Fecha a lacuna de execução em repositórios reais; não fecha o mapa de asserções repetidas por contrato."
+        },
+        {
+          "source": "Product post-merge M2D Operations live snapshot run #46318685082",
+          "sha": "e09c1650f0910a4faa436724469d24a30170dcf7",
+          "detail": "At the exact post-#646 development head, 17/17 M2D Operations unit tests passed. The ephemeral cross-repository snapshot pinned Product main@19f6e2f6a257767af4833988950d3b04b8542f6a, Product development@e09c1650f0910a4faa436724469d24a30170dcf7, and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c; remote refs matched the pins and remained stable during capture. All 125 IDs and the exact Design System plan pin validated; reconciliation matched the independent Git file list at 528 paths. ObservationId 37a2658da635076be82c7b862b8ebb8f2816f1d42a7e24312e00393bd2cb525a. Observation stayed runner-local."
+        },
+        {
+          "source": "TST-001 exact assertion-subset and workflow-trigger intersection audit",
+          "sha": "e09c1650f0910a4faa436724469d24a30170dcf7",
+          "detail": "On current main/development, test-v5-normal-save.js is byte-identical (blob 1e0377916e9d38b441c609bd3a55e28beb824bbe); test-v5-endpoint-safety.js differs (main fe16a7d94c254f1f8b7d860ef897816d6a04e399; development 1634ef10b00f45ba56dc4807c2f00d4607af7ee1). Normal-save directly verifies V5 CAS save, validation, revision conflicts/races, ETag and digest/readback failure cases. Endpoint-safety exercises the HTTP authorization, identity fail-closed and store-routing boundary around that core, plus legacy/V5 endpoint state and negative payload cases. There is conceptual overlap through the same save core, but the asserted seams are distinct. Exact full-file endpoint-safety execution is repeated by Buyer, Access and Viewer workflows on both branches (their triggers overlap on configuration.mjs and the helper); normal-save runs in Buyer+Viewer on development and Viewer on main. This proves duplicated CI work but does not establish which check names are required or that a single owner covers the full trigger dependency closure. No invocation was removed; TST-001 remains partial."
         }
       ],
-      "nextAction": "Mapear test-v5-normal-save.js e test-v5-endpoint-safety.js por subconjunto de asserções e interseções exatas de condições dos workflows. Manter o seletor consultivo e todos os gates existentes até resolver a sobreposição. A suíte da ferramenta e o snapshot real foram validados no run pós-merge #46318270281 para os SHAs registrados; repetir automaticamente após mudanças relevantes."
+      "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
     },
     {
       "order": 20,
