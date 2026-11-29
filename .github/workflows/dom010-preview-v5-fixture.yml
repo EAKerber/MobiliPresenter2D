@@ -1,0 +1,30 @@
+name: DOM-010 exact preview V5 fixture
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/dom010-preview-v5-fixture.yml"
+      - "netlify.toml"
+      - "netlify/plugins/dom010-preview-v5-fixture/**"
+      - "scripts/ci/dom010-preview-v5-fixture.mjs"
+      - "tests/ci/dom010-preview-v5-fixture.test.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fixture-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check fixture source
+        run: |
+          node --check scripts/ci/dom010-preview-v5-fixture.mjs
+          node --check netlify/plugins/dom010-preview-v5-fixture/index.mjs
+          node --check tests/ci/dom010-preview-v5-fixture.test.mjs
+      - name: Verify isolated seed contract
+        run: node --test tests/ci/dom010-preview-v5-fixture.test.mjs
