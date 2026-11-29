@@ -1,0 +1,61 @@
+{
+  "schema": "MobiliPresenter2D.CSS00CurrentBaseline/2",
+  "readbackUTC": "2026-11-29T21:45:18Z",
+  "completion": "partial",
+  "method": {
+    "plan": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+    "planBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "sources": ["exact pinned Git trees", "HTML stylesheet references and base URL", "CSS imports", "build scripts", "runtime style insertion/assignment call sites"],
+    "limits": ["semantic selector-to-element/state ownership remains incomplete", "authenticated Admin/Access and token-gated Config runtime states were not observed", "no new visual or accessibility approval is inferred"]
+  },
+  "refs": {
+    "productMain": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+    "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
+    "productDevelopment": "2e3e990c7b5765bffa71459218641b9b207eddbf",
+    "productDevelopmentTree": "7ff71da4a6b6895253600043faef9d587bf1a162",
+    "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+  },
+  "repositoryInventory": {
+    "mainAppCssPathCount": 9,
+    "developmentAppCssPathCount": 9,
+    "samePathSet": true,
+    "identicalBlobs": 7,
+    "differentBlobs": 2,
+    "files": [
+      {"path":"app/about/about.css","main":"c1d0b0c01bc2de069f6cf4b8271c2734363aacc8","development":"c1d0b0c01bc2de069f6cf4b8271c2734363aacc8","difference":"identical"},
+      {"path":"app/admin/admin.css","main":"a0649f7c42071200f83617592251e4698951245a","development":"a0649f7c42071200f83617592251e4698951245a","difference":"identical"},
+      {"path":"app/design-system/vis002c-long-copy-light-v0.3.0.css","main":"9e7f243039a717d02f897d7320a4c383856f8fa0","development":"9e7f243039a717d02f897d7320a4c383856f8fa0","difference":"identical; copied from Design System dist"},
+      {"path":"app/how-it-works/how-it-works.css","main":"938fb6986bb0a210689b20320cda99aac8eeee80","development":"938fb6986bb0a210689b20320cda99aac8eeee80","difference":"identical"},
+      {"path":"app/landing/landing.css","main":"ba7986155558b09b335f506da9cc125ed84f8ac7","development":"d2ce868ccf8f97021f839fc1824a66078b1332b8","difference":"semantic: development removes width:max-content from .environment-track and documents WebKit trailing-scroll rationale; do not promote automatically"},
+      {"path":"app/public-theme.css","main":"b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40","development":"b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40","difference":"identical"},
+      {"path":"app/styles.css","main":"02c82a1a925c5b672a2e625b861b4a79f2630f43","development":"02c82a1a925c5b672a2e625b861b4a79f2630f43","difference":"identical"},
+      {"path":"app/ui-theme.css","main":"2a4f7029637b76f97b2df24ff747ecdaa499a838","development":"4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15","difference":"trailing blank line only; semantic rules identical"},
+      {"path":"app/viewer/viewer.css","main":"5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5","development":"5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5","difference":"identical"}
+    ]
+  },
+  "routeStylesheets": [
+    {"route":"/","order":["/public-theme.css","/landing/landing.css","/ui-theme.css"],"imports":["landing.css imports /design-system/vis002c-long-copy-light-v0.3.0.css"]},
+    {"route":"/about/","order":["/public-theme.css","/landing/landing.css","/about/about.css","/ui-theme.css"],"imports":["landing.css imports VIS-002C"]},
+    {"route":"/how-it-works/","order":["/public-theme.css","/landing/landing.css","/how-it-works/how-it-works.css","/ui-theme.css"],"imports":["landing.css imports VIS-002C"]},
+    {"route":"/viewer/","order":["/public-theme.css","/viewer/viewer.css","/ui-theme.css"],"imports":[]},
+    {"route":"/access/","order":["/public-theme.css","/ui-theme.css","inline style block"],"imports":[]},
+    {"route":"/access/manage","order":["/public-theme.css","/ui-theme.css","inline style block"],"imports":[]},
+    {"route":"/admin","order":["/admin/admin.css","/ui-theme.css"],"imports":["inline button style order:3"]},
+    {"route":"/config/","order":["/styles.css","inline style block","/ui-theme.css"],"imports":[],"resolution":"app/config/index.html sets <base href=\"/\">; relative styles.css correctly resolves to /styles.css. The old missing-config-styles finding is false and is corrected here."}
+  ],
+  "generationAndRuntime": {
+    "primaryPages": "architecture/generated/primary-pages.manifest.json maps four generated primary pages to app authoring sources; node scripts/compile-primary-pages.mjs --check passed on Product main and development (ARC03C_PAGE_GATE_PASS, pages=4).",
+    "cssBuild": "Root package build compiles primary HTML and bundles JavaScript with esbuild; no CSS compilation step was found. VIS-002C Product CSS is a copied Design System dist asset.",
+    "dynamicStyles": ["app/core/stone.js inserts a style element for canvas/mask z-index", "scene/material/geometry paths assign inline instance-specific style values", "Access/Config contain inline style blocks", "full dynamic DOM and selector ownership map is incomplete"]
+  },
+  "correctedPriorFinding": {
+    "priorReport": "docs/architecture/css-00-current-baseline-2026-11-26.json",
+    "claim": "app/config/styles.css missing",
+    "correction": "Config HTML base href makes its relative styles.css reference resolve to the existing app/styles.css at site root; do not count a missing CSS asset."
+  },
+  "remaining": {
+    "status": "partial",
+    "items": ["refresh semantic selector-to-element/state mapping from current pins", "resolve lexical candidates against generated DOM/data without treating no-literal matches as dead code", "complete dynamic style and actual co-loaded consumer ownership", "observe authorized Admin/Access Identity and Config token runtime states, or retain them explicitly as UNKNOWN", "retain historical candidate counts only as historical evidence"]
+  },
+  "summary": "At the exact Product main, Product development, and Design System main pins above, both Product branches contain the same nine runtime CSS paths. Seven blobs are identical. Development's landing.css has one semantic behavior change; ui-theme.css differs only by a trailing blank line. VIS-002C is byte-identical to the pinned Design System dist asset and is imported by landing.css on three public routes. The prior Config missing-CSS finding is corrected because <base href=\"/\"> resolves the stylesheet correctly. Static source and page-generation checks pass, but semantic selector ownership, dynamic DOM coverage, and authenticated/token-gated runtime states remain incomplete; CSS-00 remains partial."
+}

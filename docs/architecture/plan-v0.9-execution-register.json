@@ -1374,9 +1374,14 @@
           "source": "Product PR #492 exact-head and post-merge CSS-00 read-only readback",
           "sha": "77931b673d1026358fa3dfe6b6d71446fe59794b",
           "detail": "PR #492 head 17b6a7109278783db04283c68de5ba807845a38c was squash-integrated into development as 77931b673d1026358fa3dfe6b6d71446fe59794b. Exact post-merge run 45823065330 passed: 32 CSSOM scenarios for current main and 32 for current development (4 public routes × 2 widths × 2 themes × Chromium/WebKit), plus an eight-shell static inventory. Artifact 15118289039, SHA-256 e60aff5eb4c6b0ee88e5a7ec4bfd8cced794289814693ea00290c8afee528283. The static audit records missing app/config/styles.css from both trees. Exact refs now include Product main 5c6e652, Design System main 026c6c4; #492 changes audit/test infrastructure only. This strengthens the runtime/readback evidence but does not complete CSS-00: selector semantics, source graph freshness, dynamic DOM coverage, and authenticated/token-gated states remain open."
+        },
+        {
+          "source": "docs/architecture/css-00-current-baseline-2026-11-29.json",
+          "sha": "b77e56b1c005d07d91f15806f4410bc893567523",
+          "detail": "Refresh pinned to Product main@19f6e2f6, development@2e3e990c, and Design System main@9613116b. Both Product refs have the same nine CSS paths: seven identical blobs, one semantic landing.css difference retained only on development, and one ui-theme.css trailing-blank-line difference. Corrects the prior Config missing-CSS claim: <base href=\"/\"> resolves styles.css to existing /styles.css. Primary-page compiler check passed on both refs. Runtime dynamic ownership and authenticated/token states remain incomplete; CSS-00 stays partial."
         }
       ],
-      "nextAction": "Resolve the 1,769 lexical selector candidates into semantic element/state ownership on current development, refresh the source graph after LOC-006's Admin HTML/JS change, classify no-literal candidates against generated DOM/data, record actual co-loaded CSS and dynamic style ownership, and obtain authorized Admin/Access/Config fixtures or explicitly document the inaccessible states. Keep CSS-00 partial until all stylesheet packages know their exact baseline and co-loaded consumers."
+      "nextAction": "Refresh the semantic selector-to-element/state map from the current pinned source graph; resolve lexical candidates against generated DOM/data without inferring dead code; map dynamic style ownership and co-loaded consumers; observe authorized Admin/Access Identity and Config token runtime states or keep them UNKNOWN. Do not promote the development-only environment-track CSS change from this audit. Keep CSS-00 partial."
     },
     {
       "order": 43,
