@@ -162,6 +162,19 @@ async function main() {
       };
     });
 
+    // A V5-authored price must survive the published DTO and reach the real Buyer renderer.
+    const authoredPricing = structuredClone(v5);
+    authoredPricing.pricing.roles.itemBase["module-01"] = { type: "amount", cents: 123456 };
+    await openFixture("authoredPricing", authoredPricing, async page => {
+      await page.locator('#moduleList [data-select-entity="module-01"]').click();
+      const renderedBaseAmount = page.locator(".module-detail__price-breakdown dd strong").first();
+      await renderedBaseAmount.waitFor({ state: "visible" });
+      assert.match(await renderedBaseAmount.textContent(), /1\\.234,56/,
+        "Buyer renders the V5-authored base amount through the published DTO");
+      console.log("M2D_BUYER_V5_PRICE_CONSUMER PASS");
+      return { moduleId: "module-01", authoredBaseCents: 123456, renderedBaseAmount: true };
+    });
+
     // Server publication is authoritative: malformed V5 must return 422 and
     // buyer UI MUST fail closed rather than render a fallback authoring payload.
     const bad = structuredClone(v5);
