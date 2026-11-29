@@ -32,10 +32,18 @@ PR #638 changed only this workflow's path filters: it replaced `tools/**` with t
 
 The impact selector is advisory and keeps all existing workflow triggers; it does not skip or cancel workflows. The current map repeats these scripts across named bundles:
 
-- `app/tools/test-v5-normal-save.js`: appears in the viewer-pricing workflow and buyer-configuration workflow; the selector also presents it under the `v5-normal-save-concurrency` bundle even though that bundle maps to the buyer workflow. The concurrency and buyer contracts may have distinct assertions, but the map does not identify which assertions justify each invocation.
+- `app/tools/test-v5-normal-save.js`: the Viewer-pricing workflow runs it on both `main` and `development`; Buyer-configuration runs it on `development` only, not on `main`. The selector also presents it under the `v5-normal-save-concurrency` bundle even though that bundle maps to the Buyer workflow. On `development`, both workflows execute the entire same script, so this is a measured repeat; the map does not identify whether separate assertions justify the two invocations.
 - `app/tools/test-v5-endpoint-safety.js`: appears in the buyer-configuration, access-surface, and viewer-pricing workflows. The workflows cover distinct boundaries, but the current crosswalk does not trace the repeated command to assertion subsets.
 
 Keep these as measured overlaps, not proven redundant gates. TST-001/TST-004 remain partial until an assertion-level crosswalk resolves ownership and actual trigger intersections. No gate removal is authorized by this report.
+
+## Follow-up — pinned operations-tool validation (2026-11-29)
+
+A read-only follow-up used disposable local worktrees from the fetched refs: Product `main@19f6e2f6a257767af4833988950d3b04b8542f6a`, Product `development@7cb319ffca7613c299252b1f8de0985181440495`, and Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c`. No dirty user worktree was read or changed.
+
+- The M2D Operations suite at the exact Product development source passed: `python -m unittest discover -s tools/m2d_ops/tests -v` — 17 tests, all passing.
+- The CLI snapshot produced observation `20dcdec533d5c051c264bb37c1785ef7c9f8234aaca3081fcbc952b26ed06e13` (local file SHA-256 `9a43c47e68e8cf1ba9a943edea406869a4127eff1fe61f4a7f6152a1c13055d0`). `validate` passed integrity and plan checks: 125 annex IDs, no missing or duplicate IDs, matching plan pin, no invalid edges, and no dependency cycles.
+- This demonstrates the tool is usable for a pinned local read and structural checks. Its own source label is `local_git_refs_not_live_remote`; semantic plan validation, remote freshness, CI/deploy state and hosted authenticated behavior remain outside its proof.
 
 ## Current validation boundary
 
@@ -46,4 +54,4 @@ Keep these as measured overlaps, not proven redundant gates. TST-001/TST-004 rem
 
 ## Next action
 
-Map the repeated V5 commands to assertion subsets and intersect their workflow conditions using exact current main/development sources. Keep the impact selector advisory and preserve all gates until overlap is resolved. The M2D Operations local snapshot remains unverified: the current dirty checkout lacks the exact refs/tool source, and refreshing its shared Git FETCH_HEAD was denied; do not infer real-repository CLI success from the GitHub API or synthetic fixtures. Leave TST-001 and TST-004 partial until assertions, consumers, and exact test execution are linked.
+Map the repeated V5 commands to assertion subsets and intersect their workflow conditions using exact current main/development sources. Keep the impact selector advisory and preserve all gates until overlap is resolved. The M2D Operations CLI has now passed its 17-test suite and structural validation on pinned local refs (see the follow-up section); this does not establish live-remote freshness or semantic plan correctness. Leave TST-001 and TST-004 partial until assertions, consumers, and exact test execution are linked.
