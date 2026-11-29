@@ -113,6 +113,55 @@ async function main() {
       return {authoredWidthMm:1100,configurationNote:true,technicalFacts:true};
     });
 
+    // Published finish policy must survive V5 -> Buyer DTO -> rendered controls.
+    const finishAvailability = structuredClone(v5);
+    const disabledFinish = finishAvailability.finishes.find((item) =>
+      item.id === finishAvailability.initialState.finishId && item.enabled === true && item.scope === "global"
+    );
+    assert.ok(disabledFinish, "fixture starts with an enabled selected global finish");
+    const disabledFinishId = disabledFinish.id;
+    disabledFinish.enabled = false;
+    const fallbackFinish = finishAvailability.finishes.find((item) =>
+      item.enabled === true && item.scope === "global" && item.id !== disabledFinishId
+    );
+    assert.ok(fallbackFinish, "fixture retains an eligible global fallback");
+    const localFinish = finishAvailability.finishes.find((item) =>
+      item.enabled === true && item.scope === "global" && item.id !== disabledFinishId && item.id !== fallbackFinish.id
+    );
+    assert.ok(localFinish, "fixture has a separate enabled finish to move to local scope");
+    const removedAssociationModuleId = catalog.modules[0].entityId;
+    const retainedAssociationModuleId = catalog.modules[1].entityId;
+    localFinish.scope = "local";
+    localFinish.moduleIds = [retainedAssociationModuleId];
+    finishAvailability.initialState.finishId = disabledFinishId;
+    await openFixture("finishAvailability", finishAvailability, async page => {
+      const disabledGlobalSwatch = page.locator('#finishSwatches [data-finish-id="' + disabledFinishId + '"]');
+      assert.equal(await disabledGlobalSwatch.count(), 0, "disabled selected finish is absent from global swatches");
+      const fallbackSwatch = page.locator('#finishSwatches [data-finish-id="' + fallbackFinish.id + '"]');
+      assert.equal(await fallbackSwatch.getAttribute("aria-pressed"), "true",
+        "invalid authored global default is reconciled to an eligible global finish");
+
+      await page.locator('#moduleList [data-select-entity="' + removedAssociationModuleId + '"]').click();
+      const removedAssociationChoice = page.locator('.module-detail__local-finish-options [data-local-finish-id="' + localFinish.id + '"]');
+      assert.equal(await removedAssociationChoice.count(), 0,
+        "local finish is absent after its association with this module is removed");
+
+      await page.locator('#moduleList [data-select-entity="' + retainedAssociationModuleId + '"]').click();
+      const retainedAssociationChoice = page.locator('.module-detail__local-finish-options [data-local-finish-id="' + localFinish.id + '"]');
+      assert.equal(await retainedAssociationChoice.count(), 1,
+        "local finish remains available for its retained module association");
+      await retainedAssociationChoice.click();
+      assert.equal(await retainedAssociationChoice.getAttribute("aria-pressed"), "true",
+        "retained local finish remains selectable in its module detail");
+      console.log("M2D_BUYER_FINISH_AVAILABILITY PASS");
+      return {
+        disabledGlobalAbsent: true,
+        invalidDefaultReconciledTo: fallbackFinish.id,
+        removedModuleAssociationHidden: removedAssociationModuleId,
+        retainedModuleAssociationSelectable: retainedAssociationModuleId
+      };
+    });
+
     // Server publication is authoritative: malformed V5 must return 422 and
     // buyer UI MUST fail closed rather than render a fallback authoring payload.
     const bad = structuredClone(v5);
