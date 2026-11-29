@@ -111,3 +111,19 @@ PR #616 exact head 5176f5db643ec11f6c54b3a6b27f393ea66b4fa0 passed Admin browser
 | MAT-REMOVE | Deletion plus explicit Save returns entire normalized document to pre-create baseline except revision; reload checks every material page and price controls for absence. | Lifecycle/reference cleanup |
 
 Candidate assertions only until exact-head CI. Environment: GitHub connector authoring, remote source reads, no authorized local checkout or direct Git network; actual browser validation in GitHub Actions Chromium/loopback with stubbed Identity and in-memory configuration endpoint. No real provider/hosted write or publication, no physical device or raster/visual approval, no full material/availability/default selection or Buyer/Viewer consumer coverage. No gates changed or omitted; previous native V5 Save, state/dimensions, conflict and readback mismatch checks retained.
+
+### Exact-head readback for material lifecycle
+
+PR #617 exact head aff22572743bd580c6fe7597f852de18bacaedf6 passed Admin browser 46227287749 (job 141235079163) and impact 46227287702, with M2D_ADMIN_MATERIAL_LIFECYCLE create/draft/fullDocumentEqual/remove/referencesCleaned/reload true; integrated at 1a0aa957d1e7e604e84e424469d7641b26ca49f0, tree 947427c91054028662e52aceceba062ceb9bc5a4; cleanup 46227397889 succeeded and head absent.
+
+## Dependency and event rule authoring — DOM-001 / TST-002
+
+| Assertion group | Contract / risk |
+|---|---|
+| RULE-DEPENDENCY | Add a dependency with two required entities, reject self-dependency and reverse-edge cycle before PUT. |
+| RULE-EVENT | Create set-dimension and set-enabled events, edit the existing legacy set-depth value; verify action-specific fields, condition, entity/service triggers. |
+| RULE-REJECT | Reject conflicting dimension target, out-of-range integer and self-target state event before PUT; persisted V5 remains unchanged. |
+| RULE-DRAFT / SAVE | No draft PUT; explicit native V5 save compares exact rule fields and entire normalized document. |
+| RULE-RELOAD / REMOVE | Fresh readback restores all selected controls; remove synthetic rules and restore legacy value, exact baseline except revision, read-only reload. |
+
+Candidate test assertions, not assumed results. The test exercises actual Admin editing and native V5 validation/normalization in the existing CI Chromium loopback fixture, with stubbed Identity and in-memory configuration endpoint. It does not prove runtime application of the rules by Buyer/Configurator/Viewer or all combinations of graph/event policy. Direct Git/local checkout unavailable; no local M2D Operations, hosted Identity/Blob, deploy, physical-device or visual homologation. No product runtime, workflow or ARC-13 inventory changes. #618 remains separate, blocked at ARC-13 provenance. All previous checks retained.

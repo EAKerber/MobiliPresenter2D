@@ -591,12 +591,154 @@ async function main() {
       remove: true, referencesCleaned: true, reload: true
     }));
 
+    // DOM-001 / TST-002: real dependency/event editor and native V5
+    // persistence. All rules and values belong only to the local fixture.
+    const beforeRules = structuredClone(current);
+    const rulesPutCount = putCount;
+    const dependencyList = page.locator("#dependenciesList");
+    const eventList = page.locator("#eventsList");
+    const select = (card, attribute) => card.locator(`[data-${attribute}]`);
+    const dependencyCard = id => dependencyList.locator(`[data-dependency-id="${id}"]`);
+    const eventCard = id => eventList.locator(`[data-event-id="${id}"]`);
+    const dependencyIds = () => dependencyList.locator("[data-dependency-id]").evaluateAll(nodes => nodes.map(node => node.dataset.dependencyId));
+    const eventIds = () => eventList.locator("[data-event-id]").evaluateAll(nodes => nodes.map(node => node.dataset.eventId));
+    const addRule = async (button, ids) => {
+      const before = await ids();
+      await page.locator(button).click();
+      const after = await ids();
+      const added = after.filter(id => !before.includes(id));
+      assert.equal(after.length, before.length + 1);
+      assert.equal(added.length, 1);
+      return added[0];
+    };
+    const rejectedDraft = async (message) => {
+      await page.locator("#saveButton").click();
+      await page.waitForFunction(message => {
+        const status = document.querySelector("#saveMessage");
+        return status?.dataset.kind === "error" && status.textContent.includes(message);
+      }, message);
+      assert.equal(putCount, rulesPutCount, "invalid rule cannot issue a PUT");
+      assert.deepEqual(current, beforeRules, "invalid rule cannot alter persistence");
+    };
+    await page.locator('[data-admin-tab="rules"]').click();
+    const dependencyId = await addRule("#addDependencyButton", dependencyIds);
+    const dependency = dependencyCard(dependencyId);
+    const [requiredA, requiredB, dependent] = catalog.modules.slice(0, 3).map(module => module.entityId);
+    await select(dependency, "dependency-dependent").selectOption(dependent);
+    await select(dependency, "dependency-requires").selectOption([dependent]);
+    await rejectedDraft("invalid dependency: " + dependencyId);
+    await select(dependency, "dependency-requires").selectOption([requiredA, requiredB]);
+    const requirements = await select(dependency, "dependency-requires").locator("option:checked").evaluateAll(options => options.map(option => option.value));
+    assert.deepEqual(new Set(requirements), new Set([requiredA, requiredB]));
+    const reverseId = await addRule("#addDependencyButton", dependencyIds);
+    await select(dependencyCard(reverseId), "dependency-dependent").selectOption(requiredA);
+    await select(dependencyCard(reverseId), "dependency-requires").selectOption([dependent]);
+    await rejectedDraft("dependency cycle is not allowed");
+    await dependencyCard(reverseId).locator("[data-remove-dependency]").click();
+    assert.equal(await dependencyCard(reverseId).count(), 0);
+
+    const dimensionId = await addRule("#addEventButton", eventIds);
+    const dimensionEvent = eventCard(dimensionId);
+    // The freshly added rule initially targets the same axis as the legacy
+    // depth event. Its collision must be rejected before the provider boundary.
+    assert.ok(beforeRules.events.some(rule => rule.action === "set-depth" && rule.targetId === "module-07"));
+    await rejectedDraft("conflicting event target: " + dimensionId);
+    await select(dimensionEvent, "event-target").selectOption(dependent);
+    await select(dimensionEvent, "event-dimension").selectOption("width");
+    await select(dimensionEvent, "event-trigger").selectOption(requiredA);
+    await select(dimensionEvent, "event-when").selectOption("enabled");
+    await select(dimensionEvent, "event-value").fill("5001");
+    await select(dimensionEvent, "event-value").press("Tab");
+    await rejectedDraft("invalid event: " + dimensionId);
+    await select(dimensionEvent, "event-value").fill("420");
+    await select(dimensionEvent, "event-value").press("Tab");
+
+    const stateId = await addRule("#addEventButton", eventIds);
+    const stateEvent = eventCard(stateId);
+    await select(stateEvent, "event-action").selectOption("set-enabled");
+    assert.equal(await select(stateEvent, "event-dimension").count(), 0);
+    assert.equal(await select(stateEvent, "event-value").count(), 0);
+    assert.equal(await select(stateEvent, "event-depth").count(), 0);
+    await select(stateEvent, "event-trigger").selectOption(requiredA);
+    await select(stateEvent, "event-target").selectOption(requiredA);
+    await rejectedDraft("invalid event: " + stateId);
+    const serviceTrigger = catalog.services.find(service => service.id === "move-stone").id;
+    await select(stateEvent, "event-trigger").selectOption(serviceTrigger);
+    await select(stateEvent, "event-target").selectOption(requiredB);
+    await select(stateEvent, "event-when").selectOption("enabled");
+    await select(stateEvent, "event-enabled").selectOption("true");
+
+    const legacy = beforeRules.events.find(rule => rule.action === "set-depth");
+    const legacyValue = legacy.valueMm === 420 ? 421 : 420;
+    await select(eventCard(legacy.id), "event-depth").fill(String(legacyValue));
+    await select(eventCard(legacy.id), "event-depth").press("Tab");
+    const newDependency = { id: dependencyId, dependentId: dependent, requires: requirements };
+    const newDimension = { id: dimensionId, triggerId: requiredA, when: "enabled", action: "set-dimension",
+      targetId: dependent, dimension: "width", valueMm: 420 };
+    const newState = { id: stateId, triggerId: serviceTrigger, when: "enabled", action: "set-enabled",
+      targetId: requiredB, enabled: true };
+    const expectedRules = administrationV5.normalize({
+      ...beforeRules, revision: beforeRules.revision + 1,
+      dependencies: [...beforeRules.dependencies, newDependency],
+      events: [...beforeRules.events.map(rule => rule.id === legacy.id ? { ...rule, valueMm: legacyValue } : rule),
+        newDimension, newState]
+    });
+    assert.equal(putCount, rulesPutCount, "valid and invalid rule edits stay draft-only");
+    assert.deepEqual(current, beforeRules);
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, rulesPutCount + 1);
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
+    assert.deepEqual(lastPut.dependencies, expectedRules.dependencies);
+    assert.deepEqual(lastPut.events, expectedRules.events, "native payload contains only fields of the selected action");
+    assert.deepEqual(current, expectedRules, "save changes only intended rule fields and revision");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="rules"]').click();
+    assert.equal(await select(dependency, "dependency-dependent").inputValue(), dependent);
+    assert.deepEqual(await select(dependency, "dependency-requires").locator("option:checked").evaluateAll(options => options.map(option => option.value)), requirements);
+    for (const [attribute, value] of [["event-action","set-dimension"],["event-trigger",requiredA],["event-when","enabled"],["event-target",dependent],["event-dimension","width"],["event-value","420"]]) {
+      assert.equal(await select(dimensionEvent, attribute).inputValue(), value);
+    }
+    for (const [attribute, value] of [["event-action","set-enabled"],["event-trigger",serviceTrigger],["event-when","enabled"],["event-target",requiredB],["event-enabled","true"]]) {
+      assert.equal(await select(stateEvent, attribute).inputValue(), value);
+    }
+    assert.equal(await select(stateEvent, "event-value").count(), 0);
+    assert.equal(await select(stateEvent, "event-dimension").count(), 0);
+    assert.equal(await select(eventCard(legacy.id), "event-depth").inputValue(), String(legacyValue));
+    assert.equal(putCount, rulesPutCount + 1, "rule reload does not write");
+    assert.deepEqual(current, expectedRules);
+
+    await dependency.locator("[data-remove-dependency]").click();
+    await dimensionEvent.locator("[data-remove-event]").click();
+    await stateEvent.locator("[data-remove-event]").click();
+    await select(eventCard(legacy.id), "event-depth").fill(String(legacy.valueMm));
+    await select(eventCard(legacy.id), "event-depth").press("Tab");
+    assert.equal(putCount, rulesPutCount + 1);
+    assert.deepEqual(current, expectedRules);
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, rulesPutCount + 2);
+    const restoredRules = administrationV5.normalize({ ...beforeRules, revision: beforeRules.revision + 2 });
+    assert.deepEqual(current, restoredRules, "removal and legacy restoration preserve all preexisting fields");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="rules"]').click();
+    assert.deepEqual(await dependencyIds(), beforeRules.dependencies.map(rule => rule.id));
+    assert.deepEqual(await eventIds(), beforeRules.events.map(rule => rule.id));
+    assert.equal(await select(eventCard(legacy.id), "event-depth").inputValue(), String(legacy.valueMm));
+    assert.equal(putCount, rulesPutCount + 2);
+    console.log("M2D_ADMIN_RULES_ROUNDTRIP " + JSON.stringify({
+      dependencyId, dimensionId, stateId, legacyId:legacy.id,
+      rejected:["self-dependency","cycle","duplicate-dimension-target","out-of-range-dimension","self-state-event"],
+      draftOnly:true, nativeV5:true, fullDocumentEqual:true, reload:true, restored:true
+    }));
+
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos rejeitados");
     forceConflict = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
-    assert.equal(putCount, 11);
+    assert.equal(putCount, 13);
     assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
     forceConflict = false;
 
@@ -606,7 +748,7 @@ async function main() {
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("releitura v5 não corresponde"));
-    assert.equal(putCount, 12);
+    assert.equal(putCount, 14);
     assert.notEqual((await page.locator("#saveMessage").getAttribute("data-kind")), "success",
       "readback mismatch may not be reported as success");
 
