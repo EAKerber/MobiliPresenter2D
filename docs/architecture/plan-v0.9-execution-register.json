@@ -555,9 +555,14 @@
           "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
           "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
           "detail": "Theme shell browser gate in #612 mobile run 46224796478 is a distinct eight-shell geometry/focus consumer not represented in the previous advisory impact map. Candidate maps that actual existing command and trigger conditions with selector regression, not a new parallel gate."
+        },
+        {
+          "source": "Product PR #614 exact-head CI and merged-tree readback",
+          "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
+          "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. New theme-shell advisory bundle maps existing local V5 browser command and covered direct consumer paths; selector regressions passed."
         }
       ],
-      "nextAction": "Continue bounded mapping of remaining test bundles."
+      "nextAction": "Continue other families without duplicating already reachable theme gates."
     },
     {
       "order": 22,
@@ -1128,11 +1133,11 @@
       "chapter": "III",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -1144,9 +1149,14 @@
           "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
           "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
           "detail": "Historical #268 1a69ff76a5f36e3245a288773bb409aa662e4e62 parent 2babbebd73f4187daf1c0f9562c5ec0aa8abeff6 changes only two CSS global outline-color literals to var(--ui-theme-focus); existing token values unchanged. Historical doc records synthetic Chromium equality, not real routes. Candidate reverses exactly this declaration in the active same-element CSSOM and restores it, measuring actual keyboard-focused theme control, brand/restore and visible menu/desktop link in both themes across all eight fixture shells. Approved VIS-002 reference in DS decisions.json: light #8B6A40, dark #D8BC7C, width 4px, offset 3px; current shared theme rule uses light #6E512E, dark #D8BC7C, 3px/2px. No visual CSS change authorized or made. CSS-00 observes CSSOM, VIS-002C scopes ten long-copy contexts; neither is global focus conformity."
+        },
+        {
+          "source": "Product PR #614 exact-head CI and merged-tree readback",
+          "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
+          "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. M2D_FOCUS_ALIAS_COMPLETE logged 16 shell/viewport cases, 96 same-element keyboard-focus measurements in light/dark, 96/96 equal before/after temporarily replacing only the historical global alias with its literal and restoring it. 0/96 match all three VIS-002 reference attributes (color/width/offset); sampled outline widths 2–3px and offsets 0–3px, contextual colors vary. This is observed computed-style equivalence in a local Chromium V5 fixture, not a raster/occlusion or all-component visual-conformity claim. No runtime CSS changed; historical synthetic proof superseded for these consumers."
         }
       ],
-      "nextAction": "Require exact-head mobile browser equivalence receipt; record computed discrepancies separately from approved visual reference. No full VIS-002 compliance inferred."
+      "nextAction": "Alias DoD met in development. Preserve VIS-002 focus color/width/offset differences as separate contextual visual obligations under TST-016 / relevant component review; do not change values without approval. Main promotion deferred."
     },
     {
       "order": 41,
@@ -1584,9 +1594,14 @@
           "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
           "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
           "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. Eight-shell placement gate passed #612 46224796478, public/Viewer both-engine gates passed #613; theme control mounts once via presentationActions or privateActions, Config retains restore-button order, other private slots prepend to actions, contextual Viewer/utility branches are fallbacks. No real consumer benefits from a new universal mount API. Current mechanism remains unchanged; exact shell test and theme behavior guard retained."
+        },
+        {
+          "source": "Product PR #614 exact-head CI and merged-tree readback",
+          "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
+          "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. All eight real local shells maintain theme placement/keyboard access; no new mounting abstraction introduced."
         }
       ],
-      "nextAction": "DoD satisfied for the current eight consumers in development. Keep existing explicit action groups; revisit structural fallback only when a new or changed consumer requires it."
+      "nextAction": "Preserve current explicit action groups."
     },
     {
       "order": 60,
@@ -1611,9 +1626,14 @@
           "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
           "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
           "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. Eight-shell real fixture already passed in #612 mobile-browser run 46224796478 step Verify theme controls across all shells, covering 8 routes x 375/1280 widths, actual placement, keyboard reachability, target geometry and persistence. #613 public Chromium/WebKit also exercised all modes, OS preference and brand switching; versioned URLs/early bootstrap preserved without incidental revision strings. Existing VM tests remain active. Candidate now maps the real theme-shell gate and adds focused equivalence evidence."
+        },
+        {
+          "source": "Product PR #614 exact-head CI and merged-tree readback",
+          "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
+          "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. Real shell focus/target gate and advisory theme-shell mapping confirmed; 96 actual keyboard focus measurements. Existing #613 public both-engine theme behavior remains preserved."
         }
       ],
-      "nextAction": "DoD behavior and actual integration proven; retain full scope and record candidate alias/focus and new impact-route evidence separately."
+      "nextAction": "Keep current gate reachability; record contextual VIS-002 divergences separately."
     },
     {
       "order": 61,
@@ -2832,9 +2852,14 @@
           "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
           "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
           "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. ARC-13 run 46225226065 logged 2/2 canonical catalog structure and negative fixtures, actual frozen tree export equality; no new dependency. Runtime parameter consumers/unused keys and editorial classification remain separate."
+        },
+        {
+          "source": "Product PR #614 exact-head CI and merged-tree readback",
+          "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
+          "detail": "Prior #613 canonical catalog shape test passed. New candidate analyzes actual argument objects and explicit replace expressions for all parameterized catalog leaves using the existing pinned Acorn parser; unknown/nonparameterized keys, missing/extra/duplicate signatures and unverified parameterized leaves fail closed. This is not comprehensive classification of every nonparameterized/dynamic lookup."
         }
       ],
-      "nextAction": "Continue actual parameter signatures and consumer coverage."
+      "nextAction": "Validate candidate exact ARC-13 gate; continue broader dynamic/unused key and semantic classification coverage."
     },
     {
       "order": 109,
