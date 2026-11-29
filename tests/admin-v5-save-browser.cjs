@@ -174,8 +174,6 @@ async function main() {
       "amount readback has no stale percentage basis");
     assert.equal(putCount, 1, "reloading the persisted price performs no additional write");
     await page.locator('[data-admin-tab="stages"]').click();
-
-    await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-move-hierarchy-group="finishes|stone|-1"]').click();
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
