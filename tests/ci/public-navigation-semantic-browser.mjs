@@ -56,12 +56,19 @@ for(const [engineName,engine] of ENGINES){
           const toggle=page.locator("#menuToggle"),nav=page.locator("#primaryNav");
           assert.equal(await toggle.count(),1,id+" one toggle");
           if(firstClickCase){
-            await page.waitForFunction(()=>{
-              const splash=document.querySelector("#introSplash");
-              if(!splash)return false;
+            // Sample actual hit testing while the splash is still fading.
+            // Playwright's auto-wait alone could silently wait until the overlay disappears.
+            const duringFade=await page.waitForFunction(()=>{
+              const splash=document.querySelector("#introSplash"),menu=document.querySelector("#menuToggle");
+              if(!splash||!menu)return false;
               const style=getComputedStyle(splash),opacity=Number(style.opacity);
-              return style.visibility!=="hidden"&&opacity>0&&opacity<1;
+              if(style.visibility==="hidden"||opacity<=0||opacity>=1)return false;
+              const rect=menu.getBoundingClientRect();
+              const hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2);
+              return {clickThrough:menu.contains(hit),pointerEvents:style.pointerEvents};
             },null,{timeout:6000});
+            assert.deepEqual(await duringFade.jsonValue(),{clickThrough:true,pointerEvents:"none"},
+              id+" the fading splash must not intercept a menu click");
             await toggle.click();
             assert.equal(await toggle.getAttribute("aria-expanded"),"true",
               id+" first visible menu click passes through the intro fade");
@@ -119,7 +126,7 @@ for(const [engineName,engine] of ENGINES){
             }
             const labelVisible=await page.locator("[data-ui-theme-toggle] .ui-theme-toggle__label-short")
               .evaluate(el=>getComputedStyle(el).display!=="none");
-            assert.equal(labelVisible,width>290,id+" public theme label follows compact fit");
+            assert.equal(labelVisible,true,id+" public theme label remains visible through the two-row compact fallback");
             if(width<=320){
               const narrow=await page.evaluate(()=>{
                 const brand=document.querySelector(".site-header--public .brand").getBoundingClientRect();
@@ -197,11 +204,15 @@ for(const [engineName,engine] of ENGINES){
             await page.keyboard.press("Escape");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
               id+" Escape closes");
+            if(kind==="primary") assert.equal(await toggle.getAttribute("aria-label"),"Abrir menu",
+              id+" public menu closes with catalog label");
             assert.equal(await toggle.evaluate(e=>document.activeElement===e),true,
               id+" Escape returns focus");
             await toggle.click();
             assert.equal(await toggle.getAttribute("aria-expanded"),"true",
               id+" pointer opens");
+            if(kind==="primary") assert.equal(await toggle.getAttribute("aria-label"),"Fechar menu",
+              id+" public menu opens with catalog label");
             await page.locator("main").first().dispatchEvent("pointerdown");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",
               id+" pointer outside closes");

@@ -68,6 +68,14 @@ test("generated public pages and provenance manifest match authoritative source"
   assert.equal(normalizeNewlines(await readFile(p.output,"utf8")),p.html);
   assert.match(p.html,p.output==="app/viewer/index.html"?/<header class="viewer-header">/:/<header class="site-header site-header--public">/);
   assert.doesNotMatch(p.html,/<!-- ARC03_PRIMARY_HEADER -->/);
+  const pageSource=r.manifest.pages.find(page=>page.output===p.output).source;
+  const expectedPagePointers=[...(await readFile(pageSource,"utf8")).matchAll(/\{\{(copy\.[^{}]+)\}\}/g)]
+   .map(([,key])=>"/"+key.split(".").slice(1).join("/")).sort();
+  const actualPagePointers=p.sourceMap
+   .filter(segment=>segment.origin.kind==="catalog-key"&&segment.origin.template?.path===pageSource)
+   .map(segment=>segment.origin.pointer).sort();
+  assert.deepEqual(actualPagePointers,expectedPagePointers,
+   "every page-copy placeholder, including Viewer, must retain catalog provenance");
  }
  const x=gate();assert.equal(x.status,0,x.stderr);
 });
@@ -86,10 +94,7 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
  assert.equal(r.manifest.schema,"M2DARC03CPublishedPages/3");
  assert.equal(r.manifest.copyCatalog.path,"app/core/ui-copy.js");
  for(const page of r.pages.filter(page=>page.output!=="app/viewer/index.html")) {
-  const catalogVersion=["app/index.html","app/about/index.html","app/how-it-works/index.html"].includes(page.output)
-   ? "arc13-loc004-comparison-copy-1"
-   : "arc13-loc003-copy-1";
-  const catalogScript=new RegExp(`<script src="/core/ui-copy\\.js\\?v=${catalogVersion}"></script>`);
+  const catalogScript=/<script src="\/core\/ui-copy\.js\?v=[a-zA-Z0-9._-]+"><\/script>/;
   assert.equal((page.html.match(new RegExp(catalogScript.source,"g"))||[]).length,1,
    "each generated page loads the shared catalog exactly once");
   assert.match(page.html,/<a class="brand" href="[^"]+" aria-label="Casa em Módulos, início">/);
