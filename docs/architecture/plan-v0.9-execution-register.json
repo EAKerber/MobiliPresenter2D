@@ -488,9 +488,14 @@
           "source": "Product #609 and #608 gate readback",
           "sha": "104f3671c236202b04f32a738cffdd55005716b0",
           "detail": "The ARC-03C source-authority command is now reachable through active ARC-13 workflows on both branches. #609 exact candidate passed the impact-plan and ARC-13 gates; #608 passed 10 workflows and production deploy was read back. Command-to-assertion coverage for other families remains open."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
+          "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
+          "detail": "Exact current PR inventory run #46307221600 pinned main@19f6e2f6 and development@dd50622f, with candidate PR #639@edcc4995; artifact #15328696701 digest sha256:ca41f93d. Inventory and plan jobs passed; counts 29 main, 65 development, 27 shared, 87 branch-version definitions, zero parser warnings. Repeat-command assertions remain unresolved; Python operations-tool tests were explicitly skipped as unchanged."
         }
       ],
-      "nextAction": "Reconcile remaining workflow inventory branch artifacts by actual behavior and preserve exact stable/candidate identities; extend assertion-to-risk crosswalk."
+      "nextAction": "Map test-v5-normal-save.js and test-v5-endpoint-safety.js invocations to assertion subsets and exact workflow condition intersections. Keep the impact selector advisory and preserve all existing gates until the overlap is resolved. The real-repository M2D Operations snapshot is still unverified because the current local checkout lacks exact refs and read-only access to its shared FETCH_HEAD prevented refresh."
     },
     {
       "order": 20,
@@ -657,9 +662,14 @@
           "source": "Product PR #630 exact-head gate and post-merge readback",
           "sha": "3f5bd64b4da46b3100988986700bd0da8551a3a0",
           "detail": "PR #630 promotes only Viewer price-gate parity: tests/public-module-projection.test.cjs is watched by both main-only pull_request and push filters and run as a separate command, preserving the existing command contract. Exact PR head 4fc13fd3cc2db61e70f8131bb858c9738837acca passed Actions run #46289644641; the post-squash main run #46289877590 also passed on 3f5bd64b4da46b3100988986700bd0da8551a3a0. This closes one main coverage slice; TST-004 remains partial pending the full critical-contract, workflow-condition, assertion and cost crosswalk."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
+          "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
+          "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial."
         }
       ],
-      "nextAction": "Continue the independent mapping of remaining critical contracts to their actual trigger paths, commands and assertions; keep advisory impact groups distinct from executable gates."
+      "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
     },
     {
       "order": 22,
