@@ -289,12 +289,96 @@ async function main() {
       "reloading Admin reads back the removed module association");
     assert.deepEqual(current.finishes.find((finish) => finish.id === "cocoa"), expectedCocoaFinish);
 
+    // DOM-001 / TST-002: one native V5 object-authoring round-trip.
+    // Use a fixture-only detail image from the existing scene asset selector.
+    const beforeObjectEdit = structuredClone(current);
+    const objectId = catalog.modules[0].entityId;
+    const object = page.locator(`[data-object-id="${objectId}"]`);
+    const objectCopy = {
+      title: "Módulo de teste V5",
+      description: "Descrição de teste preservada após salvar.",
+      benefits: ["Benefício A", "Benefício B"],
+      components: ["Componente A", "Componente B"],
+      requirements: ["Requisito A", "Requisito B"]
+    };
+    const fields = {
+      title: "title", description: "description", benefits: "benefits",
+      components: "components", requirements: "requirements"
+    };
+    const inputValue = (value) => Array.isArray(value) ? value.join("\n") : value;
+    await page.locator('[data-admin-tab="objects"]').click();
+    await page.locator("#objectSelector").selectOption("0");
+    await object.waitFor();
+    for (const [field, selector] of Object.entries(fields)) {
+      await object.locator(`[data-object-${selector}]`).fill(inputValue(objectCopy[field]));
+    }
+    await page.locator('[data-object-tab="assets"]').click();
+    const assetCard = page.locator(`[data-asset-object-id="${objectId}"]`);
+    const detailImage = assetCard.locator('[data-object-asset="detailImageAsset"]');
+    assert.equal(await detailImage.isDisabled(), false, "scene object permits an asset selection");
+    const detailChoice = await detailImage.locator("option").evaluateAll((options, previous) =>
+      options.map((option) => option.value).find((value) => value && value !== previous),
+      beforeObjectEdit.objectAssets[objectId].detailImageAsset);
+    assert.ok(detailChoice, "fixture exposes an alternative existing scene asset");
+    await detailImage.selectOption(detailChoice);
+    assert.equal(putCount, 6, "object text and asset edits remain a draft before Save");
+    assert.deepEqual(current, beforeObjectEdit, "draft edits do not change persisted fixture data");
+
+    const expectedObjectSave = administrationV5.normalize({
+      ...beforeObjectEdit,
+      revision: beforeObjectEdit.revision + 1,
+      objects: { ...beforeObjectEdit.objects, [objectId]: objectCopy },
+      objectAssets: {
+        ...beforeObjectEdit.objectAssets,
+        [objectId]: { ...beforeObjectEdit.objectAssets[objectId], detailImageAsset: detailChoice }
+      }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, 7);
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
+    assert.deepEqual(lastPut.objects[objectId], objectCopy, "PUT carries all five authored object fields");
+    assert.equal(lastPut.objectAssets[objectId].detailImageAsset, detailChoice);
+    assert.deepEqual(current, expectedObjectSave,
+      "normalized V5 write/readback changes only the selected object, detail image and revision");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="objects"]').click();
+    await page.locator("#objectSelector").selectOption("0");
+    await page.locator('[data-object-tab="content"]').click();
+    for (const [field, selector] of Object.entries(fields)) {
+      assert.equal(await object.locator(`[data-object-${selector}]`).inputValue(), inputValue(objectCopy[field]),
+        "fresh Admin reload preserves " + field);
+    }
+    await page.locator('[data-object-tab="assets"]').click();
+    assert.equal(await detailImage.inputValue(), detailChoice, "fresh reload preserves selected detail asset");
+    assert.equal(putCount, 7, "reload never issues an extra write");
+
+    // Non-scene catalog choices must not expose editable scene asset controls.
+    const choices = [
+      ...catalog.modules.map((item) => item.entityId),
+      ...catalog.accessories.map((item) => item.entityId),
+      ...catalog.services.map((item) => item.id),
+      ...catalog.options.handles.map((item) => item.id),
+      ...catalog.options.stonePackages.map((item) => item.id)
+    ];
+    const nonSceneIndex = choices.findIndex((id) => !scene.entities.some((entity) => entity.id === id));
+    assert.ok(nonSceneIndex >= 0, "fixture includes a non-scene catalog choice");
+    await page.locator("#objectSelector").selectOption(String(nonSceneIndex));
+    const nonSceneAssets = page.locator(`[data-asset-object-id="${choices[nonSceneIndex]}"] [data-object-asset]`);
+    assert.equal(await nonSceneAssets.count(), 3);
+    for (const control of await nonSceneAssets.all()) {
+      assert.equal(await control.isDisabled(), true, "non-scene asset control remains disabled");
+      assert.ok(await control.getAttribute("aria-describedby"), "disabled asset control has a policy description");
+    }
+    assert.equal(putCount, 7);
+
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos rejeitados");
     forceConflict = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
-    assert.equal(putCount, 7);
+    assert.equal(putCount, 8);
     assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
     forceConflict = false;
 
@@ -304,7 +388,7 @@ async function main() {
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("releitura v5 não corresponde"));
-    assert.equal(putCount, 8);
+    assert.equal(putCount, 9);
     assert.notEqual((await page.locator("#saveMessage").getAttribute("data-kind")), "success",
       "readback mismatch may not be reported as success");
 
