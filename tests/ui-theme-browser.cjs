@@ -33,6 +33,60 @@ assert(["127.0.0.1", "localhost"].includes(targetUrl.hostname),
 const origin = targetUrl.origin;
 const outputDir = process.argv[2] || "/tmp/mobile-browser-review";
 
+// P-TOKEN-02A1 changed exactly two global outline-color declarations in
+// #268 (2babbebd -> 1a69ff76). Reverse only those values on the live CSSOM;
+// compare the very same focused element and cascade in each palette.
+const focusReference = {
+  light: { legacy: "#6e512e", approved: "rgb(139, 106, 64)" },
+  dark: { legacy: "#d8bc7c", approved: "rgb(216, 188, 124)" },
+};
+async function compareFocusAlias(locator, palette, label) {
+  const reference = focusReference[palette];
+  const result = await locator.evaluate((element, { palette, legacy }) => {
+    const root = document.documentElement;
+    const sheet = [...document.styleSheets].find(item => item.href &&
+      new URL(item.href, document.baseURI).pathname === "/ui-theme.css");
+    if (!sheet) throw new Error("Shared theme stylesheet missing");
+    const selector = 'html[data-theme="' + palette + '"] :focus-visible';
+    const rules = [...sheet.cssRules].filter(rule => rule.selectorText === selector);
+    if (rules.length !== 1) throw new Error("Expected one global focus rule: " + selector);
+    const rule = rules[0], value = rule.style.getPropertyValue("outline-color");
+    const priority = rule.style.getPropertyPriority("outline-color");
+    if (value.trim() !== "var(--ui-theme-focus)") throw new Error("Expected integrated alias: " + value);
+    const read = () => {
+      const style = getComputedStyle(element);
+      return {
+        active: document.activeElement === element,
+        focusVisible: element.matches(":focus-visible"),
+        color: style.outlineColor, style: style.outlineStyle,
+        width: style.outlineWidth, offset: style.outlineOffset,
+        boxShadow: style.boxShadow,
+      };
+    };
+    const current = read();
+    let baseline;
+    try {
+      rule.style.setProperty("outline-color", legacy, priority);
+      baseline = read();
+    } finally {
+      rule.style.setProperty("outline-color", value, priority);
+    }
+    return { palette: root.dataset.theme, current, baseline, restored: read() };
+  }, { palette, legacy: reference.legacy });
+  assert.equal(result.palette, palette, label + " palette");
+  assert.equal(result.current.active, true, label + " actual focused control");
+  assert.equal(result.current.focusVisible, true, label + " real keyboard focus-visible");
+  assert.deepEqual(result.current, result.baseline, label + " alias preserves literal-baseline computed focus");
+  assert.deepEqual(result.restored, result.current, label + " CSSOM restored after isolated comparison");
+  // Record, never force, the separate approved VIS-002 reference.
+  const referenceComparison = {
+    color: result.current.color === reference.approved,
+    width: result.current.width === "4px",
+    offset: result.current.offset === "3px",
+  };
+  return { control: label, palette, computed: result.current, equivalent: true, referenceComparison };
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -174,6 +228,35 @@ async function main() {
           assert.equal(activated.stored, "light", shell.path + " keyboard activation persists the mode");
           assert(activated.label.includes("Ativar Escuro"), shell.path + " announces the next mode");
 
+          const focusMeasurements = [];
+          for (const palette of ["light", "dark"]) {
+            // Preserve keyboard modality from the real Tab/Enter interaction.
+            // The theme service changes only the palette, not focus.
+            await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
+            await control.focus();
+            const themeFocus = await compareFocusAlias(control, palette, "theme");
+            assert.notEqual(themeFocus.computed.style, "none", shell.path + " theme outline remains visible");
+            assert(parseFloat(themeFocus.computed.width) >= 2, shell.path + " theme outline retains visible width");
+            focusMeasurements.push(themeFocus);
+            await keyboardStart.focus();
+            focusMeasurements.push(await compareFocusAlias(keyboardStart, palette, shell.keyboard.start));
+            // Measure the actual menu when present and visible; desktop
+            // primary navigation exposes links instead of the toggle.
+            const menu = page.locator("#menuToggle:visible, .private-menu-toggle:visible").first();
+            if (await menu.count()) {
+              await menu.focus();
+              focusMeasurements.push(await compareFocusAlias(menu, palette, "menu"));
+            } else {
+              const firstLink = page.locator("#primaryNav a[href]:visible").first();
+              if (await firstLink.count()) {
+                await firstLink.focus();
+                focusMeasurements.push(await compareFocusAlias(firstLink, palette, "desktop-nav-link"));
+              }
+            }
+          }
+          console.log("M2D_FOCUS_ALIAS_CASE " + JSON.stringify({
+            shell: shell.path, viewport: viewport.name, focusMeasurements
+          }));
           results.push({
             shell: shell.path,
             viewport: viewport.name,
@@ -182,7 +265,8 @@ async function main() {
             measuredWidthCssPx: measured.width,
             measuredHeightCssPx: measured.height,
             keyboardFocusVisible: focusVisible,
-            keyboardActivation: activated.mode
+            keyboardActivation: activated.mode,
+            focusMeasurements
           });
         } finally {
           await page.close();
@@ -194,9 +278,24 @@ async function main() {
       target: "anonymous local V5 static shell fixture",
       shellCount: shells.length,
       viewportCount: viewports.length,
+      focusAlias: {
+        historicalParent: "2babbebd73f4187daf1c0f9562c5ec0aa8abeff6",
+        historicalCommit: "1a69ff76a5f36e3245a288773bb409aa662e4e62",
+        method: "Same focused element and live cascade, reverse only the two global alias values, restore after comparison",
+        designSystemRef: "f5bf6d929aa925c6079da9210edf689053b5805d",
+        qualification: "Computed outline equality is not full raster, occlusion, contrast or VIS-002 approval."
+      },
       cases: results
     }, null, 2) + "\n");
     console.log("TST-015 eight shells x two viewports, one control, placement, keyboard focus/activation and measured target: PASS");
+    const measurements = results.flatMap(entry => entry.focusMeasurements);
+    assert(measurements.length >= 64, "Both palettes and two real consumers per shell/viewport");
+    console.log("M2D_FOCUS_ALIAS_COMPLETE " + JSON.stringify({
+      cases: results.length, measurements: measurements.length,
+      equivalent: measurements.filter(item => item.equivalent).length,
+      referenceExact: measurements.filter(item => Object.values(item.referenceComparison).every(Boolean)).length,
+      referenceScope: "color/width/offset only; not full conformity"
+    }));
   } finally {
     await browser.close();
   }

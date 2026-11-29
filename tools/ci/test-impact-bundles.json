@@ -401,6 +401,62 @@
           "assertion": "Browser-level token-free invitation state and same-origin redemption; temporary logout retains a synthetic cookie after a gateway error and clears it on successful retry."
         }
       ]
+    },
+    {
+      "id": "theme-shells",
+      "contract": [
+        "DS-01",
+        "CMP-007",
+        "TST-015",
+        "TOK-02"
+      ],
+      "consumer": [
+        "/",
+        "/about/",
+        "/how-it-works/",
+        "/viewer/",
+        "/config/",
+        "/admin.html",
+        "/access/",
+        "/access/manage.html"
+      ],
+      "risks": [
+        "theme bootstrap or placement regression",
+        "keyboard focus or touch-target regression",
+        "unequal focus alias or conflated visual approval"
+      ],
+      "paths": [
+        "app/core/ui-theme.js",
+        "app/core/ui-copy.js",
+        "app/ui-theme.css",
+        "app/public-theme.css",
+        "app/landing/landing.css",
+        "app/about/about.css",
+        "app/how-it-works/how-it-works.css",
+        "app/viewer/viewer.css",
+        "app/styles.css",
+        "app/admin/admin.css",
+        "app/index.html",
+        "app/about/index.html",
+        "app/how-it-works/index.html",
+        "app/viewer/index.html",
+        "app/config/index.html",
+        "app/admin.html",
+        "app/access/index.html",
+        "app/access/manage.html",
+        "tests/ui-theme-browser.cjs",
+        ".github/workflows/mobile-browser.yml"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/mobile-browser.yml",
+          "scope": "pull_request and push on main; anonymous local V5 fixture only for theme shell step",
+          "commands": [
+            "node tests/ui-theme-browser.cjs /tmp/mobile-browser-review"
+          ],
+          "assertion": "Eight real shells x two viewports, unique placement, keyboard and touch geometry, computed focus alias comparison in both palettes against historic literal and separate VIS-002 reference."
+        }
+      ]
     }
   ]
 }

@@ -30,7 +30,7 @@ test('shared video fullscreen source selects only its two-page browser contract'
 
 test('home source markup keeps navigation and video contracts together', () => {
   const selection = selectBundles(['app/index.html'], map);
-  assert.deepEqual(ids(selection), ['public-navigation', 'public-video-player']);
+  assert.deepEqual(ids(selection), ['public-navigation', 'public-video-player', 'theme-shells']);
   assert.equal(selection.fallback.enabled, false);
 });
 
@@ -50,7 +50,7 @@ test('Viewer price source selects V5 publication, save, and cross-browser assert
 
 test('Viewer navigation changes retain both navigation and pricing contracts', () => {
   const selection = selectBundles(['app/viewer/index.html'], map);
-  assert.deepEqual(ids(selection), ['public-navigation', 'viewer-pricing']);
+  assert.deepEqual(ids(selection), ['public-navigation', 'viewer-pricing', 'theme-shells']);
   assert.equal(selection.fallback.enabled, false);
 });
 
@@ -555,4 +555,22 @@ test('public navigation gates watch all directly observed editorial and shared-h
       assert(event?.paths.includes(changedPath), 'depth-2 Viewer gate must watch ' + changedPath);
     }
   }
+});
+
+
+test('theme shell consumer paths select the real local V5 browser gate', () => {
+  const bundle = map.bundles.find(entry => entry.id === 'theme-shells');
+  const workflowPath = '.github/workflows/mobile-browser.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const changedPath of bundle.paths.filter(value => value.startsWith('app/') || value.startsWith('tests/'))) {
+    const selection = selectBundles([changedPath], map);
+    assert(ids(selection).includes('theme-shells'), changedPath + ' must select theme shell evidence');
+    assert.equal(selection.fallback.enabled, false, changedPath + ' is explicitly classified');
+    for (const eventName of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === eventName);
+      assert(event?.paths.includes(changedPath) || (changedPath.startsWith('app/') && event?.paths.includes('app/**')), changedPath + ' must trigger ' + eventName);
+    }
+  }
+  const command = 'node tests/ui-theme-browser.cjs /tmp/mobile-browser-review';
+  assert(workflow.commands.some(entry => entry.command.includes(command)), 'actual theme shell command is reachable');
 });
