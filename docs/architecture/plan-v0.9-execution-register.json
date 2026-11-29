@@ -550,9 +550,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Updated crosswalk and actual workflow filters match editorial/theme/header consumer paths; independent Viewer gate watches shared header/menu CSS. Existing manifest-only exclusion remains safe."
+        },
+        {
+          "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
+          "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
+          "detail": "Theme shell browser gate in #612 mobile run 46224796478 is a distinct eight-shell geometry/focus consumer not represented in the previous advisory impact map. Candidate maps that actual existing command and trigger conditions with selector regression, not a new parallel gate."
         }
       ],
-      "nextAction": "Continue auditing unrelated gate families."
+      "nextAction": "Continue bounded mapping of remaining test bundles."
     },
     {
       "order": 22,
@@ -814,9 +819,14 @@
           "source": "Product PR #610 exact-head CI and development merge",
           "sha": "8da76ce61f1700d493590b4e151fdc037c8ca6eb",
           "detail": "PR #610 head c88c248aad97975760786ce5bdaacd7787ebeb17 passed all 12 returned PR workflows including endpoint gate 46223073630, access boundary 46223073473, Admin browser 46223073452, app build 46223073505 and ARC-13 46223073491. Integrated at 8da76ce61f1700d493590b4e151fdc037c8ca6eb. Reconciled unreachable missing-state branch and pricing reset copy test; preserved and strengthened V3/V5 fail-closed tests, reject invalid JSON/oversized payload/retired operation before acquiring storage. No main promotion."
+        },
+        {
+          "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
+          "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
+          "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. #612 cleanup run 46224966250 receipt artifact 15295353158 PASS DELETED SQUASH_TREE_IDENTICAL, exact same tree; #613 cleanup success and branch absent at current readback. Both main refs unchanged."
         }
       ],
-      "nextAction": "Continue semantic cache and workflow comparison, with development-only integration. Runtime promotion to main is explicitly deferred."
+      "nextAction": "Continue selective development integration. No main promotion."
     },
     {
       "order": 27,
@@ -1129,9 +1139,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "Existing ui-theme-focus-token-contract.cjs proves unique light #6e512e/dark #d8bc7c token definitions and global CSS consumers; #612 NAV and VIS-002C/CSS-00 gates pass. The alias is distinct from full visual conformity."
+        },
+        {
+          "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
+          "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
+          "detail": "Historical #268 1a69ff76a5f36e3245a288773bb409aa662e4e62 parent 2babbebd73f4187daf1c0f9562c5ec0aa8abeff6 changes only two CSS global outline-color literals to var(--ui-theme-focus); existing token values unchanged. Historical doc records synthetic Chromium equality, not real routes. Candidate reverses exactly this declaration in the active same-element CSSOM and restores it, measuring actual keyboard-focused theme control, brand/restore and visible menu/desktop link in both themes across all eight fixture shells. Approved VIS-002 reference in DS decisions.json: light #8B6A40, dark #D8BC7C, width 4px, offset 3px; current shared theme rule uses light #6E512E, dark #D8BC7C, 3px/2px. No visual CSS change authorized or made. CSS-00 observes CSSOM, VIS-002C scopes ten long-copy contexts; neither is global focus conformity."
         }
       ],
-      "nextAction": "Measure computed focus color/width/offset per relevant keyboard consumer against baseline and separate VIS-002 discrepancies."
+      "nextAction": "Require exact-head mobile browser equivalence receipt; record computed discrepancies separately from approved visual reference. No full VIS-002 compliance inferred."
     },
     {
       "order": 41,
@@ -1553,20 +1568,25 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "ui-theme.js blob 8c212061cf6c8f46099f23c28cf297cfb48ce50d is identical in main/development, centralizes storage, system preference, early bootstrap, brand selection and slot insertion. Eight shells load it; public and Viewer slots proven by #612, private slot proof remains separate. Existing fallback/context branches do not by themselves justify a universal mount API."
+        },
+        {
+          "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
+          "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
+          "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. Eight-shell placement gate passed #612 46224796478, public/Viewer both-engine gates passed #613; theme control mounts once via presentationActions or privateActions, Config retains restore-button order, other private slots prepend to actions, contextual Viewer/utility branches are fallbacks. No real consumer benefits from a new universal mount API. Current mechanism remains unchanged; exact shell test and theme behavior guard retained."
         }
       ],
-      "nextAction": "Audit private slot consumers and real DOM evidence before simplifying; prefer current stable slots absent demonstrated benefit."
+      "nextAction": "DoD satisfied for the current eight consumers in development. Keep existing explicit action groups; revisit structural fallback only when a new or changed consumer requires it."
     },
     {
       "order": 60,
@@ -1575,20 +1595,25 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "Current ui-theme-contract is invoked by development app npm test, ARC13 and Viewer semantic gate; it validates VM-based auto/explicit/storage/brand and catalog failure cases. Historical literal URL tokens differ between main and development despite identical shared controller source; token spelling is not normative. Current candidate preserves versioned exact asset URLs and synchronous order, adds actual public browser touch geometry and keyboard/system/brand/persistence transitions."
+        },
+        {
+          "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
+          "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
+          "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. Eight-shell real fixture already passed in #612 mobile-browser run 46224796478 step Verify theme controls across all shells, covering 8 routes x 375/1280 widths, actual placement, keyboard reachability, target geometry and persistence. #613 public Chromium/WebKit also exercised all modes, OS preference and brand switching; versioned URLs/early bootstrap preserved without incidental revision strings. Existing VM tests remain active. Candidate now maps the real theme-shell gate and adds focused equivalence evidence."
         }
       ],
-      "nextAction": "Validate new focused public browser theme assertions. Private shell real control placement/focus and full TOK-02/CMP-007 review remain open."
+      "nextAction": "DoD behavior and actual integration proven; retain full scope and record candidate alias/focus and new impact-route evidence separately."
     },
     {
       "order": 61,
@@ -2802,9 +2827,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "Existing ARC13 and technical copy gates pass on #612. The next candidate adds source-literal duplicate/shape/placeholder syntax checks using pinned Acorn and runtime-export equality, not full dynamic consumer-key validation."
+        },
+        {
+          "source": "Exact Product source and CI; DS main f5bf6d929aa925c6079da9210edf689053b5805d",
+          "sha": "a0161289a2093b344a69f6a39d436d0ba5b3337d",
+          "detail": "PR #613 exact head 954878c781d821878947b78eb507bf9efa1f14ee passed five PR workflows: ARC-13 46225226065, public navigation 46225226031, depth-2 Viewer 46225226070, build 46225226028 and impact 46225226057. Squash development a0161289a2093b344a69f6a39d436d0ba5b3337d, identical tree 91ecbadaf1fcb3cefdda0d58d3c53984f05dacdb. ARC-13 run 46225226065 logged 2/2 canonical catalog structure and negative fixtures, actual frozen tree export equality; no new dependency. Runtime parameter consumers/unused keys and editorial classification remain separate."
         }
       ],
-      "nextAction": "Validate the candidate catalog structure test; audit actual parameter sets, dynamic consumers, unused keys and semantic classifications separately."
+      "nextAction": "Continue actual parameter signatures and consumer coverage."
     },
     {
       "order": 109,
