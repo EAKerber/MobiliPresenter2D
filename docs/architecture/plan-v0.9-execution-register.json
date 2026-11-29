@@ -679,9 +679,9 @@
           "detail": "PR #630 promotes only Viewer price-gate parity: tests/public-module-projection.test.cjs is watched by both main-only pull_request and push filters and run as a separate command, preserving the existing command contract. Exact PR head 4fc13fd3cc2db61e70f8131bb858c9738837acca passed Actions run #46289644641; the post-squash main run #46289877590 also passed on 3f5bd64b4da46b3100988986700bd0da8551a3a0. This closes one main coverage slice; TST-004 remains partial pending the full critical-contract, workflow-condition, assertion and cost crosswalk."
         },
         {
-          "source": "Exact main/development navigation source and trigger audit; crosswalk candidate blob 1eaf8d2d63a506cc25fbb509e4f3d980fc20c44a",
-          "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
-          "detail": "The main candidate-assets false fan-out from tools/** was removed by PR #638 (main@19f6e2f). Exact PR gate #46306684901 and post-merge main gate #46306859225 passed; merged-head preservation cleanup #46306859384 succeeded. Mask-alpha and exposed-pixel assertions were retained. Crosswalks for the remaining test families are still partial."
+          "source": "Product PR #648 exact source/trigger map integrated into development",
+          "sha": "2372c7c3e450242b2053b6ebbd26835584d4f303",
+          "detail": "TST-004 bounded public-navigation crosswalk is integrated by PR #648 at Product development 2372c7c. It maps exact source/tree/workflow pins for main@19f6e2f6 and development@71d3bd77 (the code refs compared before this documentation-only merge): main test blob 89df67df, development test blob c5dcef1a. Carousel isolation, persisted theme/system/brand/focus behavior, and the 43.5px minimum touch target are development-only; main does not assert these. The separate 20-case Viewer depth-2 test runs inside the main NAV workflow but in a dedicated development workflow. PR #648 plan and inventory gates passed on exact head 95155d56. This does not prove a fresh 124-case runtime execution; TST-004 remains partial."
         }
       ],
       "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
@@ -693,14 +693,20 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
       "main": "unknown",
       "technicalValidation": "unknown",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "GitHub branch protection and ruleset read attempts",
+          "sha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
+          "detail": "The connected GitHub API returned 403 for branch protection reads on main and development; the repository rulesets query returned an empty list. Neither result proves that protection is absent or identifies required checks. Main/development policy remains UNKNOWN."
+        }
+      ],
+      "nextAction": "Obtain an authorized read of branch-protection and ruleset settings for main and development, then record the exact required check names and enforcement. Until that state is readable, keep required-check policy UNKNOWN and do not change gates by inference."
     },
     {
       "order": 23,
