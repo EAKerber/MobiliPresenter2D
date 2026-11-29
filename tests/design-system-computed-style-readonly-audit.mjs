@@ -56,7 +56,10 @@ async function captureStaticInventory(){
   const routes=[];
   for(const {route,shell} of css00Shells){
     const html=await readFile(path.resolve(siteRoot,shell),"utf8");
-    const baseUrl="https://css-audit.invalid/"+shell;
+    const documentUrl=new URL(shell,"https://css-audit.invalid/");
+    const baseTag=html.match(/<base\b[^>]*>/i);
+    const baseHref=baseTag?parseAttributes(baseTag[0]).href:null;
+    const stylesheetBaseUrl=baseHref?new URL(baseHref,documentUrl).href:documentUrl.href;
     const stylesheetHrefs=[];
     for(const match of html.matchAll(/<link\b[^>]*>/gi)){
       const attrs=parseAttributes(match[0]);
@@ -65,7 +68,7 @@ async function captureStaticInventory(){
     assert.ok(stylesheetHrefs.length>0,"No linked stylesheet found for "+route);
     const stylesheets=[];
     for(const href of stylesheetHrefs){
-      const localPath=localRelativePath(href,baseUrl);
+      const localPath=localRelativePath(href,stylesheetBaseUrl);
       stylesheets.push(localPath?await scanCss(localPath):{url:href,external:true});
     }
     const inlineStyles=[...html.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map(match=>createHash("sha256").update(match[1]).digest("hex"));
@@ -77,12 +80,11 @@ async function captureStaticInventory(){
     ...(sheet.missing?[{route:route.route,shell:route.shell,path:sheet.path}]:[]),
     ...(sheet.imports||[]).filter(imported=>imported.missing).map(imported=>({route:route.route,shell:route.shell,path:imported.path}))
   ]));
-  const unexpectedMissing=missingLocalCss.filter(item=>item.path!=="config/styles.css");
-  assert.deepEqual(unexpectedMissing,[],"Unexpected local CSS links/imports are missing");
+  assert.deepEqual(missingLocalCss,[],"Local CSS links/imports must resolve using the document base URL");
   return {schema:"M2DCSS00StaticInventory/1",sourceRef:process.env.CSS_AUDIT_SOURCE_REF||"unspecified",
     sourceRoot:siteRoot,routes,missingLocalCss,limits:[
       "Static shell/import inventory only; runtime-created styles remain separate observations.",
-      "The existing Config link to config/styles.css is recorded as missing in the static app tree; this audit does not change it.",
+      "Relative CSS links resolve against the shell document base URL, including any authored <base href> element.",
       "Authenticated Admin and token-gated Config states are not established by this static scan."
     ]};
 }
