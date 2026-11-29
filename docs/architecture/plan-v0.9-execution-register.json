@@ -493,9 +493,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
           "sha": "f23411984ab3de3501a1090c27e4ef11f07ba367",
           "detail": "Exact current PR inventory run #46307221600 pinned main@19f6e2f6 and development@dd50622f, with candidate PR #639@edcc4995; artifact #15328696701 digest sha256:ca41f93d. Inventory and plan jobs passed; counts 29 main, 65 development, 27 shared, 87 branch-version definitions, zero parser warnings. Repeat-command assertions remain unresolved; Python operations-tool tests were explicitly skipped as unchanged."
+        },
+        {
+          "source": "Product post-merge M2D Operations live snapshot workflow run #46318270281",
+          "sha": "6c3ddf11e8036f72284de93c2b53518910e401b0",
+          "detail": "Na development@6c3ddf11, a suíte unitária passou 17/17. O snapshot fixou Product main@19f6e2f6a257767af4833988950d3b04b8542f6a, Product development@6c3ddf11e8036f72284de93c2b53518910e401b0 e Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c; todos os refs remotos coincidiram com os pins e permaneceram estáveis durante a captura. A ferramenta validou os 125 IDs, o pin exato do plano do Design System e reconciliou 528 caminhos, idênticos ao git diff --name-only independente. ObservationId ace0432f2188c686a4cb93b2e195b841cf8e81e40b44f38c0bd2bc3bb73cc642. Snapshot temporário, não commitado nem enviado como artefato. Fecha a lacuna de execução em repositórios reais; não fecha o mapa de asserções repetidas por contrato."
         }
       ],
-      "nextAction": "Map test-v5-normal-save.js and test-v5-endpoint-safety.js invocations to assertion subsets and exact workflow condition intersections. Keep the impact selector advisory and preserve all existing gates until the overlap is resolved. The real-repository M2D Operations snapshot is still unverified because the current local checkout lacks exact refs and read-only access to its shared FETCH_HEAD prevented refresh."
+      "nextAction": "Mapear test-v5-normal-save.js e test-v5-endpoint-safety.js por subconjunto de asserções e interseções exatas de condições dos workflows. Manter o seletor consultivo e todos os gates existentes até resolver a sobreposição. A suíte da ferramenta e o snapshot real foram validados no run pós-merge #46318270281 para os SHAs registrados; repetir automaticamente após mudanças relevantes."
     },
     {
       "order": 20,
@@ -1379,8 +1384,7 @@
           "source": "docs/architecture/css-00-current-baseline-2026-11-29.json",
           "sha": "b77e56b1c005d07d91f15806f4410bc893567523",
           "detail": "Refresh pinned to Product main@19f6e2f6, development@2e3e990c, and Design System main@9613116b. Both Product refs have the same nine CSS paths: seven identical blobs, one semantic landing.css difference retained only on development, and one ui-theme.css trailing-blank-line difference. Corrects the prior Config missing-CSS claim: <base href=\"/\"> resolves styles.css to existing /styles.css. Primary-page compiler check passed on both refs. Runtime dynamic ownership and authenticated/token states remain incomplete; CSS-00 stays partial."
-        }
-      ,
+        },
         {
           "source": "CSS-00 exact post-merge readback run #46315139236; artifact #15331258723",
           "sha": "b059d00c0501600173c3e537f104da75ac47de19",
