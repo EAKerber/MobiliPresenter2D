@@ -82,3 +82,22 @@ A comparação de `7cb319f` a `development` encontrou 35 commits posteriores, se
 Isso comprova repetição de execução do mesmo arquivo nos fluxos identificados, mas não torna os fluxos redundantes: eles também cobrem contratos diferentes. A política efetiva de required checks e a suficiência de um único proprietário para todo o fechamento de caminhos de disparo continuam desconhecidas. **Ação:** conservar todas as invocações e gates; manter TST-001/TST-004 parciais até validar a política e qualquer proposta de divisão de asserções.
 
 **Limites da medição:** a leitura foi retrospectiva e não teve cronômetro prospectivo. Minutos ativos, espera e retrabalho seguem “não medidos”, não zero. PR cycle time e quantidade de checks não foram convertidos em esforço. Nenhuma taxa ou prazo para 125 IDs é derivado deste recorte.
+
+## Reauditoria da amostra contrato × consumidor × critério (30/11)
+
+A amostra ARC-03/ARC-10 contém **seis obrigações únicas** neste escopo limitado:
+
+| Contrato | Consumidor | Critério observado |
+|---|---|---|
+| ARC-03 | Home (`/`) | Header comum é compilado em HTML estático acessível antes do JavaScript. |
+| ARC-03 | Quem somos (`/about/`) | Mesmo critério; a página continua um consumidor próprio. |
+| ARC-03 | Como funciona (`/how-it-works/`) | Mesmo critério; a página continua um consumidor próprio. |
+| ARC-10 | Home (`/`) | Rota e ordem permanecem explícitas no HTML; compartilha-se apenas o fragmento comum de build. |
+| ARC-10 | Quem somos (`/about/`) | Mesmo critério para este consumidor. |
+| ARC-10 | Como funciona (`/how-it-works/`) | Mesmo critério para este consumidor. |
+
+A reauditoria consultou as 18 trilhas de fonte/prova em `main` e `development`: **36 verificações de blob, todas coincidentes com o crosswalk**; as três trilhas development-only estão ausentes em main conforme esperado. Isso confirma pins de arquivos, não equivalência semântica ou visual.
+
+Há dois resultados de gate compartilhados, contados uma vez para as seis linhas: [NAV-005 public-header-browser no PR #608, head `bf6a1baffe9025b58e66c53997c928872ca9631f`](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46222073276/job/141218819757), sucesso com 124/124 cenários em Chromium/WebKit; e [ARC-13 inventory no mesmo head](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46222073409/job/141218800708), sucesso com testes de autoridade e proveniência. Os 15 caminhos compartilhados relevantes da amostra coincidem com o main atual; ainda assim, são resultados daquele head, não uma execução integral do main atual. Não foi confirmado um resultado equivalente no development atual, nem o resultado do teste diferencial manual `workflow_dispatch`.
+
+**Limite de escopo:** essas seis linhas cobrem apenas os critérios explícitos desta fatia. Os DoDs completos de CMP-002/CMP-004 incluem outros passos e controles; a amostra não os encerra. O inventário de rulesets retornou vazio, mas a leitura de proteção de branch retornou 403; portanto, os gates observados não podem ser classificados como checks obrigatórios efetivos. Minutos ativos, espera e retrabalho continuam não medidos.
