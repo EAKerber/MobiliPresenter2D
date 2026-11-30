@@ -1,0 +1,167 @@
+{
+  "schema": "PlanV09ContractConsumerSlice/1",
+  "capturedAt": "2026-11-30T03:14:33Z",
+  "purpose": "Bounded MD-002 source-to-consumer crosswalk for CMP-002 / ARC-03C. It is one partial slice, not the complete ARC-01…16 inventory or an effort baseline.",
+  "pinnedRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "productDevelopment": {
+      "sha": "d50413cc43fa8201d171f5170f0ef41050bbf7f8",
+      "treeSha": "2927443d3ac0ee7f7eacab055feef0233d097058"
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "authority": {
+    "arcDecisionSource": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/ARCHITECTURE_DECISIONS_ARC01_ARC16_AND_EXECUTION_2026-10-21.md",
+      "blob": "03f94f72071d98816a1cf664471c457a48b69f0e",
+      "section": "2"
+    },
+    "planSource": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    },
+    "relatedProductId": {
+      "id": "CMP-002",
+      "title": "Consolidar ARC-03C como autoridade das três páginas"
+    },
+    "arc03": "Shared HTML fragments materialize at build time; semantic accessible static HTML exists before JavaScript.",
+    "arc10": "Public route structure and order remain explicit in HTML, sharing build-time fragments where actually common."
+  },
+  "obligation": {
+    "obligationId": "ARC03-primary-header-build-fragment",
+    "contractIds": [
+      "ARC-03",
+      "ARC-10"
+    ],
+    "planIds": [
+      "CMP-002",
+      "CMP-004",
+      "CMP-003"
+    ],
+    "applicability": "Only the shared primary header on Home, About, and How-it-works.",
+    "consumers": [
+      {
+        "consumerId": "public-home",
+        "route": "/",
+        "authoredPage": "architecture/pages/root.page.html",
+        "mainBlob": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+        "developmentBlob": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "generatedOutput": "app/index.html",
+        "mainOutputBlob": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+        "developmentOutputBlob": "a31beed14383005a2fc88514c002c95c931f316d"
+      },
+      {
+        "consumerId": "public-about",
+        "route": "/about/",
+        "authoredPage": "architecture/pages/about.page.html",
+        "mainBlob": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+        "developmentBlob": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "generatedOutput": "app/about/index.html",
+        "mainOutputBlob": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+        "developmentOutputBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+      },
+      {
+        "consumerId": "public-how-it-works",
+        "route": "/how-it-works/",
+        "authoredPage": "architecture/pages/how-it-works.page.html",
+        "mainBlob": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+        "developmentBlob": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "generatedOutput": "app/how-it-works/index.html",
+        "mainOutputBlob": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+        "developmentOutputBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+      }
+    ],
+    "sharedSources": [
+      {
+        "path": "architecture/fragments/primary-header.fragment.html",
+        "mainBlob": "71da449df977d58241d5cc9c3c1aec162772f789",
+        "developmentBlob": "141f30c9a32ea582f8e0a30a24955ca598667108"
+      },
+      {
+        "path": "architecture/fragments/primary-header.routes.json",
+        "mainBlob": "403236777f2eef3abfcb189a9e693e125db8f0a3",
+        "developmentBlob": "403236777f2eef3abfcb189a9e693e125db8f0a3"
+      },
+      {
+        "path": "architecture/generated/primary-pages.manifest.json",
+        "mainBlob": "3b0fb1bd8edd9f29f51200746a754dd1f368e589",
+        "developmentBlob": "cf5d7b430ab1f380ef7d271ba5fae0dddfd46a4d"
+      },
+      {
+        "path": "scripts/compile-primary-pages.mjs",
+        "mainBlob": "59a0d33848e37af3e215383665ddd063c8889249",
+        "developmentBlob": "59a0d33848e37af3e215383665ddd063c8889249"
+      },
+      {
+        "path": "package.json",
+        "mainBlob": "5710c2142740f86b72819d76c6d5f43dc3e35111",
+        "developmentBlob": "5710c2142740f86b72819d76c6d5f43dc3e35111"
+      }
+    ],
+    "separateConsumerBoundary": "Viewer is not counted as a consumer of the primary-header fragment in this slice; it has a separate header/route contract."
+  },
+  "proofMap": {
+    "sourceAuthorityTest": {
+      "path": "tests/arc03c-source-authority.test.mjs",
+      "mainBlob": "daf244da63e8154aa84fed57570f3a9d0200e1c7",
+      "developmentBlob": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995"
+    },
+    "publishedPagesBrowserDifferential": {
+      "path": "tests/arc03c-published-pages-browser-differential.mjs",
+      "mainBlob": "291dea7d4bad864bc0d571cd9eba633a1ede2c48",
+      "developmentBlob": "291dea7d4bad864bc0d571cd9eba633a1ede2c48"
+    },
+    "sharedWorkflows": [
+      {
+        "path": ".github/workflows/nav005-public-header-browser.yml",
+        "mainBlob": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+        "developmentBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52"
+      },
+      {
+        "path": ".github/workflows/arc13-inventory-integrity.yml",
+        "mainBlob": "6f14415d6a53ebaa4e2ff9e42d7168752307a964",
+        "developmentBlob": "d6839970c84e0882358c43699d46fe57fae398a9"
+      }
+    ],
+    "developmentOnly": [
+      {
+        "path": "tests/arc03c-historical-prototype-guards.test.mjs",
+        "blob": "0e00085c8713f4f5ca22403b6c0e296048d0850b"
+      },
+      {
+        "path": ".github/workflows/development-public-navigation-semantic.yml",
+        "blob": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
+      },
+      {
+        "path": ".github/workflows/development-arc03-prototype-semantic.yml",
+        "blob": "3043dd0312c61a2346de1d2114f113f9f7127a7d"
+      }
+    ],
+    "sharedWorkCountRule": "Count shared compilers, tests and gates once in a metric denominator; link them to each applicable consumer instead of charging once per route."
+  },
+  "currentAssessment": {
+    "implementation": "The authored sources, generated outputs, and build compiler are present in both pinned refs. The header fragment, authored pages, generated outputs, and NAV-005 workflow have different main/development blobs; presence does not prove visual or behavioral equivalence.",
+    "technicalValidation": "partial: relevant source/browser tests and workflows are mapped, but no exact-head run result was verified in this slice.",
+    "integration": "present in both pinned refs; this does not claim all ARC-03 obligations or branch contents are equivalent.",
+    "release": "unverified: no hosted rendering/readback was performed for these three routes in this slice.",
+    "dependencies": "Main and development are diverged. This bounded crosswalk is not a promotion or whole-tree merge recommendation.",
+    "effortEstimate": "unknown until the full contract/consumer denominator and explicit stage weights exist."
+  },
+  "status": "partial",
+  "exclusions": [
+    "Full ARC-01…16 consumer inventory",
+    "Viewer header",
+    "Exact current CI outcomes",
+    "Hosted visual/runtime equivalence",
+    "Person-day or calendar estimate"
+  ],
+  "nextAction": "Continue ARC-by-ARC obligation mapping against current Product consumers and DS authority, add exact gates and typed dependencies, and preserve unresolved rows as unverified. Only then freeze the full denominator for MD-003."
+}
