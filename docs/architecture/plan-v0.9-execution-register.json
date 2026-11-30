@@ -308,6 +308,11 @@
           "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json",
           "sha": "1206b76f7d10eb4a43186d26379813e45627d86b",
           "detail": "Independent review of the visible primary-navigation copy supports one ARC-13 criterion per route for three shared labels (15 total candidates across five criteria and three routes). Exact Product main@7ed8afc and development@1b7c322 source/catalog/generated-page readback shows the same approved copy; tests/arc03c-source-authority.test.mjs maps the key/value assertions and static no-JS output. Current ARC-13 exact-head gate result remains unknown; no product test was run for this docs-only update. MD-002 remains partial; denominator and effort are not closed."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-menu-theme-current-readback-2026-11-30.json",
+          "sha": "7a5e52f7170407590d01a82774f25fb246ddcc30",
+          "detail": "Read-only source revalidation at Product main@7ed8afca55270793ba2e1efc1e29226c86624706/tree 7049a004ec119c089741e5aae05685009ff49738, development@10aaa9e33df7d453b722e02202a91f3e316a80f3/tree f2c1a8841700154179960115ca30aebe22e8c485, and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c/tree f7939a9e5fcc19f813060a45e9e6e7a2276ff83c. All 17 source/gate/proof paths in the bounded ARC-13 sample retained their pinned Product blobs (32/32 available main/development blob comparisons matched; one development-only source has no main pin). This confirms source-version continuity only; current runtime gate results and human candidate dispositions remain unknown, and all 15 rows remain a bounded candidate sample."
         }
       ],
       "nextAction": "Confirm applicability and consumer boundaries for the 15 ARC-13 candidates, then continue the ARC-by-ARC crosswalk across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
