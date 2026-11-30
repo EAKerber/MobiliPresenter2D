@@ -9,8 +9,8 @@
       "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
     },
     "productDevelopment": {
-      "sha": "a0d8e3d8a7fa7717b0361b33fe29fa3b2fc5ca7c",
-      "treeSha": "45cfde8889aa43992ffeb09fc02ce726fb71b7fc"
+      "sha": "cf22a27c1547e823cf1f0f7fd394a35cd49a64c1",
+      "treeSha": "f511ea6871c989901aca7c685ada7b601a1e6626"
     },
     "designSystemMain": {
       "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
@@ -45,9 +45,11 @@
     "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
     "app/core/private-navigation.js": "4338f018bfd94ce61bc8750b6667e77215c37dae",
     "app/core/ui-theme.js": "8c212061cf6c8f46099f23c28cf297cfb48ce50",
-    "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936"
+    "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+    "app/core/ui-copy.js": "3f653a3c08e56cff966b976117b403cd6c936141",
+    "app/core/administration-v5.js": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32"
   },
-  "linkageRule": "A link is exact only when a current inventory ID is recorded in a LOC-006 receipt as a regenerated candidate ID and its current path, sink and value agree. Family labels, matching text alone, old candidate IDs and implementation status do not relabel the current inventory.",
+  "linkageRule": "A link is exact only when a current inventory candidate ID is recorded in an explicit candidate-ID evidence field of a LOC-006 receipt and its current path, sink and value agree. Family labels, matching text alone, old candidate IDs and implementation status do not relabel the current inventory.",
   "linkedFamilies": [
     {
       "family": "admin-editor-footer-save-action-labels",
@@ -195,14 +197,48 @@
           "value": "Menu do site"
         }
       ]
+    },
+    {
+      "family": "private-navigation-logout-label",
+      "status": "integrated-development",
+      "receipt": "docs/architecture/arc13/loc006-private-logout-copy-2026-11-27.json",
+      "receiptBlob": "ecb7e0e5e2f4621875804d05bd6d9b344bd397ce",
+      "exactCurrentCandidateCount": 2,
+      "candidates": []
+    },
+    {
+      "family": "temporary-session-logout-retry",
+      "status": "integrated-development",
+      "receipt": "docs/architecture/arc13/loc006-temporary-logout-retry-2026-11-27.json",
+      "receiptBlob": "2b6d22a7169a40fbe498ed45a9280832c00fe391",
+      "exactCurrentCandidateCount": 1,
+      "candidates": [
+        {
+          "id": "900a0276eaa60788",
+          "source": "app/core/private-navigation.js",
+          "line": 64,
+          "column": 7,
+          "sink": "property:textContent",
+          "value": null,
+          "semanticStatus": "unreviewed-occurrence",
+          "note": "The receipt reviews retry behavior; this candidate occurrence remains semantically unreviewed."
+        }
+      ]
     }
   ],
   "linkageSummary": {
-    "exactCurrentIdLinks": 15,
-    "noExactCurrentIdLinkInInspectedReceipts": 248,
-    "note": "The 248 are unmatched by recorded current ID in the ten LOC-006 Admin receipts inspected; this does not prove they were never reviewed, nor that they are new."
+    "exactCurrentIdLinks": 18,
+    "noExactCurrentIdLinkInInspectedReceipts": 245,
+    "note": "Eighteen exact current-ID links were found across five of the 18 LOC-006 receipts examined. Three are shared private-logout candidates outside the original 15 Admin-family links. The 245 remaining candidates have no exact candidate-ID link in these receipts; this does not prove they were never reviewed or are new."
   },
   "inspectedReceipts": [
+    {
+      "path": "docs/architecture/arc13/loc006-access-static-logout-handler-2026-11-27.json",
+      "blob": "a58012f60299a41c1efdb128e3715b3406f51394",
+      "family": "access-static-logout-handler",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
     {
       "path": "docs/architecture/arc13/loc006-admin-authentication-copy-2026-11-26.json",
       "blob": "a4d0ebd0191045d3ee058df6318efe8fcb24c8c5",
@@ -272,6 +308,55 @@
       "family": "admin-authenticated-user-label-fallback",
       "status": "integrated-development",
       "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-config-mini-scene-accessible-labels-2026-11-27.json",
+      "blob": "3ddfb404c26b4b06a32d9f5e242663f3d6d0b784",
+      "family": "configurator-mini-scene-accessible-labels",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-config-mini-scene-status-messages-2026-11-27.json",
+      "blob": "33f3fa4df62e7541ce04a4f86a482b33d5f6603b",
+      "family": "configurator-mini-scene-status-messages",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-logout-copy-2026-11-27.json",
+      "blob": "ecb7e0e5e2f4621875804d05bd6d9b344bd397ce",
+      "family": "private-navigation-logout-label",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 2
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-navigation-auth-state-2026-11-27.json",
+      "blob": "ef569651a99cf59561bbc9a542bf97e9f861c269",
+      "family": "private-navigation-authentication-state-copy",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-navigation-labels-2026-11-27.json",
+      "blob": "65f40fe68caea5728c212a1e649e7abc374cca2c",
+      "family": "private-navigation-headings-and-route-labels",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-session-lookup-failure-2026-11-27.json",
+      "blob": "298327e2678a5ab4947a18d0f26d8874da965be5",
+      "family": "private-session-lookup-failure-copy-and-retry-state",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-temporary-logout-retry-2026-11-27.json",
+      "blob": "2b6d22a7169a40fbe498ed45a9280832c00fe391",
+      "family": "temporary-session-logout-retry",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 1
     }
   ],
   "limitations": [
@@ -280,22 +365,24 @@
     "No authenticated hosted Admin state was read in the ChatGPT in-app browser; it displayed the login form. The user's report of entering the Admin is not reinterpreted as page readback evidence.",
     "Matching by text/value alone cannot reliably map a receipt that lacks regenerated current candidate IDs.",
     "No product behavior, wording, or generated classification was changed.",
-    "Proposed buckets use a fixed precedence over generator hints to create mutually exclusive review groups; they do not establish semantic correctness or change classifications."
+    "Eighteen exact current-ID receipt links were reconstructed from explicit candidate-ID fields across 18 LOC-006 receipts. This does not classify linked candidates; the temporary logout retry receipt explicitly keeps candidate 900a0276eaa60788 as unreviewed-occurrence.",
+    "Source-level semantic review proposals cover 71 exact current Admin candidates; they are advisory review outcomes only. The generated inventory still marks all 263 Admin-associated candidates unreviewed.",
+    "The remaining 245 candidates are partitioned by generated hint precedence for review planning; hint groups and source-level proposals do not establish editorial approval or change canonical classification."
   ],
   "nextActions": [
-    "Review runtime producer/consumer and product/configuration groups first; the queue is a proposal for human judgement, not an implementation authorization.",
-    "Preserve all current generated classifications; change them only after each candidate's owner, authority, sink, consumer, and semantic role are resolved.",
-    "Reconcile current candidate lineage for the seven LOC-006 receipts with no exact current-ID mapping; do not use text equality alone.",
-    "Obtain exact-head hosted Admin state readback before extending hosted evidence.",
-    "Keep LOC-006, LOC-001, MD-002 and MD-003 partial; this ledger covers only current-ID linkage and proposed review grouping."
+    "Review the 245 unmatched candidates using the corrected hint queue and source-specific proposals; resolve producer/consumer traces, mixed data-plus-copy, provider-error handling, and technical references before any canonical classification changes.",
+    "Preserve all 263 generated classifications as unreviewed until the candidate owner, authority, sink, consumer, and semantic role are resolved; do not use family labels or value equality alone.",
+    "Reconcile the remaining LOC-006 receipts with no exact current-ID links using stable source/consumer identity; do not infer missing links by text equality.",
+    "Obtain an exact-head hosted Admin readback before extending hosted evidence; the shared ChatGPT browser tab still showed the login form.",
+    "Keep LOC-006, LOC-001, MD-002 and MD-003 partial; this artifact covers bounded current-ID lineage and proposed review grouping only."
   ],
   "proposedReviewQueue": {
     "status": "review-plan-only",
-    "basis": "Human-proposed triage by common-sense precedence using generated classification hints as grouping clues; not a classification result.",
+    "basis": "Corrected mutually exclusive review-planning groups apply reference/mechanism precedence before overlapping product/V5 hints. The groups use generator hints and source-trace evidence as routing clues; they are not canonical classifications.",
     "precedence": [
+      "technicalReferences",
       "productConfiguration",
       "diagnosticsErrors",
-      "technicalReferences",
       "uiSymbols",
       "runtimeProducerConsumer",
       "dynamicFormatting",
@@ -305,12 +392,11 @@
       {
         "key": "fixedAdminUiAccessibility",
         "title": "Fixed Admin UI and accessibility review",
-        "assignmentRule": "Fallback after the more specific hints below in precedence order; judge fixed interface wording and accessibility purpose.",
-        "count": 177,
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
+        "count": 174,
         "candidateIds": [
           "011b19e4f06730a0",
           "025446b5987c545a",
-          "03b29113cc22cbdf",
           "03ff8f208be451ae",
           "0495bbbcd7357a26",
           "04c8445eeea9ed35",
@@ -360,7 +446,6 @@
           "4d70aca9625dc7a7",
           "4ea8fdc97ee5d75c",
           "4f15d58aaeac4187",
-          "51446131d3e37d56",
           "51e59854977e6938",
           "56213d480274d5e5",
           "568567b4a7afc549",
@@ -409,7 +494,6 @@
           "8dd2ba689b9f0a3d",
           "8f9ca9e7307534a2",
           "8ff14a3805f1ee4f",
-          "900a0276eaa60788",
           "90ff0170580050a0",
           "91b3c4b7b2b34eed",
           "92af832cef205cb6",
@@ -510,8 +594,8 @@
       {
         "key": "productConfiguration",
         "title": "Product and configuration data review",
-        "assignmentRule": "classificationHints contains \"possible-product-or-v5-content\", after any earlier matching rule in the recorded precedence.",
-        "count": 16,
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
+        "count": 15,
         "candidateIds": [
           "037323258c254a35",
           "15e4069c16da8a83",
@@ -522,7 +606,6 @@
           "70ed4d3f09ae9991",
           "73e1888e34ae9d48",
           "83c3afdbad5d6e73",
-          "8aa9eb21970465e3",
           "9b33babb6ef4a368",
           "9f886dd6cb3afd53",
           "aa4c8a67e00ddd84",
@@ -554,7 +637,7 @@
       {
         "key": "diagnosticsErrors",
         "title": "Diagnostics and error-source review",
-        "assignmentRule": "classificationHints contains \"possible-diagnostic\", after any earlier matching rule in the recorded precedence.",
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
         "count": 8,
         "candidateIds": [
           "00c7edb670ab7e0d",
@@ -590,8 +673,8 @@
       {
         "key": "technicalReferences",
         "title": "Technical reference preservation",
-        "assignmentRule": "classificationHints contains \"non-translatable-reference\", after any earlier matching rule in the recorded precedence.",
-        "count": 13,
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
+        "count": 15,
         "candidateIds": [
           "0f18a2fbe2836236",
           "167036fad0c93022",
@@ -605,7 +688,9 @@
           "ae62c2806aa1ce7c",
           "ec6c771fff37ccde",
           "fe36632025cec163",
-          "ff6bef0e24842a23"
+          "ff6bef0e24842a23",
+          "8aa9eb21970465e3",
+          "9848824af8d888dc"
         ],
         "examples": [
           {
@@ -631,7 +716,7 @@
       {
         "key": "uiSymbols",
         "title": "UI symbol and icon review",
-        "assignmentRule": "classificationHints contains \"symbol-or-icon\", after any earlier matching rule in the recorded precedence.",
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
         "count": 2,
         "candidateIds": [
           "000ced9bad7b8bdc",
@@ -655,8 +740,8 @@
       {
         "key": "runtimeProducerConsumer",
         "title": "Runtime copy: trace producer and consumer",
-        "assignmentRule": "classificationHints contains \"review-consumer\", after any earlier matching rule in the recorded precedence.",
-        "count": 27,
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
+        "count": 26,
         "candidateIds": [
           "02052aab78a273ae",
           "036a632ee3521b0c",
@@ -672,7 +757,6 @@
           "87a385154aa652d5",
           "90eefe884c8650c1",
           "96627977c6a2d374",
-          "9848824af8d888dc",
           "9c3ddcb91b86a2b0",
           "a7b39d9ccc90a9b5",
           "b0a7088615c9c48a",
@@ -710,7 +794,7 @@
       {
         "key": "dynamicFormatting",
         "title": "Dynamic value and punctuation review",
-        "assignmentRule": "classificationHints contains \"punctuation-in-dynamic-text\", after any earlier matching rule in the recorded precedence.",
+        "assignmentRule": "Review-routing proposal only. Preserve classification=unreviewed until source owner, authority, sink, consumer and semantic role are resolved.",
         "count": 5,
         "candidateIds": [
           "15282cec1e40ad17",
@@ -754,6 +838,1118 @@
       "runtimeProducerConsumer",
       "productConfiguration"
     ],
-    "nextBatchRationale": "Trace the 27 producer/consumer-dependent runtime-copy sites first, then resolve 16 product/configuration candidates so commercial or V5 values stay distinct from fixed translatable interface copy."
+    "nextBatchRationale": "Trace the 27 producer/consumer-dependent runtime-copy sites first, then resolve 16 product/configuration candidates so commercial or V5 values stay distinct from fixed translatable interface copy.",
+    "residualCount": 245
+  },
+  "receiptScan": {
+    "capturedAt": "2026-11-30",
+    "pattern": "docs/architecture/arc13/loc006-*.json",
+    "receiptsExamined": 18,
+    "excludedFromScan": [
+      "loc006-admin-current-candidate-lineage-2026-11-30.json (the lineage ledger itself)"
+    ],
+    "matchMethod": "Only explicit candidateId, candidateIds, regeneratedCandidateIds, reviewedCandidateSinkIds, candidateIdAfterSourceUpdate, candidateMap before/after, and evidence.candidate.id fields were compared to current inventory IDs; path, sink and value were checked on each match.",
+    "exactCurrentIdMatches": 18,
+    "receiptsWithMatches": 5,
+    "originalResidualWithNoExactIdMatch": 245
+  },
+  "proposedSemanticReview": {
+    "status": "source-review-proposals-only",
+    "candidateCount": 71,
+    "canonicalClassificationMutation": false,
+    "basis": "Independent source-level tracing of the runtime producer/consumer, product/configuration and technical/dynamic/diagnostic candidate slices against the pinned candidate inventory and source blobs. These are proposed semantic roles for continued human review; they do not approve wording, classify the generated inventory, or imply hosted visual validation.",
+    "groups": {
+      "fixedUiCopy": [
+        {
+          "id": "02052aab78a273ae",
+          "source": "app/admin/admin.js",
+          "line": 1077,
+          "column": 34,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "036a632ee3521b0c",
+          "source": "app/admin/admin.js",
+          "line": 1246,
+          "column": 102,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "1354794989257142",
+          "source": "app/admin/admin.js",
+          "line": 571,
+          "column": 27,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "2265a1c97db62d91",
+          "source": "app/admin/admin.js",
+          "line": 490,
+          "column": 20,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "282f542a51ab38bc",
+          "source": "app/admin/admin.js",
+          "line": 902,
+          "column": 109,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "470381ee71ec7c97",
+          "source": "app/admin/admin.js",
+          "line": 1288,
+          "column": 45,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "5521231512f05976",
+          "source": "app/admin/admin.js",
+          "line": 1087,
+          "column": 112,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "60d2a6b615f1f711",
+          "source": "app/admin/admin.js",
+          "line": 1052,
+          "column": 95,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "737bc1b5cb45afdf",
+          "source": "app/admin/admin.js",
+          "line": 345,
+          "column": 23,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "737c5bb6e89fdb81",
+          "source": "app/admin/admin.js",
+          "line": 950,
+          "column": 28,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "7c57071718fb32e1",
+          "source": "app/admin/admin.js",
+          "line": 1126,
+          "column": 30,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "87a385154aa652d5",
+          "source": "app/admin/admin.js",
+          "line": 820,
+          "column": 16,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "9c3ddcb91b86a2b0",
+          "source": "app/admin/admin.js",
+          "line": 1078,
+          "column": 109,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "a7b39d9ccc90a9b5",
+          "source": "app/admin/admin.js",
+          "line": 546,
+          "column": 23,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "b0a7088615c9c48a",
+          "source": "app/admin/admin.js",
+          "line": 953,
+          "column": 23,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "c10eb14f88ea3630",
+          "source": "app/admin/admin.js",
+          "line": 736,
+          "column": 22,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "ca252470a14f642c",
+          "source": "app/admin/admin.js",
+          "line": 312,
+          "column": 34,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "e68313d04e805ed5",
+          "source": "app/admin/admin.js",
+          "line": 302,
+          "column": 27,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "ea909178122b79f8",
+          "source": "app/admin/admin.js",
+          "line": 324,
+          "column": 27,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "efd72562ebb3c91f",
+          "source": "app/admin/admin.js",
+          "line": 620,
+          "column": 15,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "f96b377a29f05940",
+          "source": "app/admin/admin.js",
+          "line": 630,
+          "column": 15,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "f9793be793ee7981",
+          "source": "app/admin/admin.js",
+          "line": 536,
+          "column": 15,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "ff2683291a65cf11",
+          "source": "app/admin/admin.js",
+          "line": 1068,
+          "column": 112,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "6e63e3e505c9f651",
+          "source": "app/admin/admin.js",
+          "line": 781,
+          "column": 39,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "9b33babb6ef4a368",
+          "source": "app/admin/admin.js",
+          "line": 918,
+          "column": 3,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        }
+      ],
+      "dataBearingCatalogOrAria": [
+        {
+          "id": "70ed4d3f09ae9991",
+          "source": "app/admin/admin.js",
+          "line": 299,
+          "column": 5,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "e2dd22fdbb5bb6f4",
+          "source": "app/admin/admin.js",
+          "line": 309,
+          "column": 7,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "037323258c254a35",
+          "source": "app/admin/admin.js",
+          "line": 321,
+          "column": 5,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "1c42e1d3315b82bd",
+          "source": "app/admin/admin.js",
+          "line": 474,
+          "column": 3,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "64a0121e1050398c",
+          "source": "app/admin/admin.js",
+          "line": 696,
+          "column": 5,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "83c3afdbad5d6e73",
+          "source": "app/admin/admin.js",
+          "line": 857,
+          "column": 84,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "e9c64a7dd5ff3ac8",
+          "source": "app/admin/admin.js",
+          "line": 989,
+          "column": 29,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "73e1888e34ae9d48",
+          "source": "app/admin/admin.js",
+          "line": 742,
+          "column": 5,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "15e4069c16da8a83",
+          "source": "app/admin/admin.js",
+          "line": 779,
+          "column": 5,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "aa4c8a67e00ddd84",
+          "source": "app/admin/admin.js",
+          "line": 986,
+          "column": 9,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "96627977c6a2d374",
+          "source": "app/admin/admin.js",
+          "line": 1101,
+          "column": 33,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "fa397b835d96c035",
+          "source": "app/admin/admin.js",
+          "line": 1175,
+          "column": 34,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        }
+      ],
+      "mixedFixedCopyAndData": [
+        {
+          "id": "90eefe884c8650c1",
+          "source": "app/admin/admin.js",
+          "line": 1237,
+          "column": 21,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "9f886dd6cb3afd53",
+          "source": "app/admin/admin.js",
+          "line": 884,
+          "column": 5,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "f4de185952920232",
+          "source": "app/admin/admin.js",
+          "line": 1954,
+          "column": 19,
+          "sink": "native-dialog:prompt-default",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "491dd5c97e2a0ee0",
+          "source": "app/admin/admin.js",
+          "line": 1976,
+          "column": 19,
+          "sink": "native-dialog:prompt-default",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        }
+      ],
+      "technicalReferencesAndMechanisms": [
+        {
+          "id": "0f18a2fbe2836236",
+          "source": "app/admin/admin.js",
+          "line": 780,
+          "column": 50,
+          "sink": "call:setAttribute",
+          "value": "stage-policy-",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "167036fad0c93022",
+          "source": "app/admin/admin.js",
+          "line": 1073,
+          "column": 7,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "31841ccf46a2a89c",
+          "source": "app/admin.html",
+          "line": 40,
+          "column": 13,
+          "sink": "attribute:for",
+          "value": "passwordInput",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+          "sourceBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "622833e234728bb4",
+          "source": "app/admin.html",
+          "line": 51,
+          "column": 13,
+          "sink": "attribute:for",
+          "value": "newPasswordInput",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+          "sourceBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "63b02153a49c8cfa",
+          "source": "app/admin/admin.js",
+          "line": 962,
+          "column": 25,
+          "sink": "call:setAttribute",
+          "value": "finish-policy-",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "6cd0e5c8dc1dd944",
+          "source": "app/admin/admin.js",
+          "line": 949,
+          "column": 27,
+          "sink": "call:setAttribute",
+          "value": "finish-policy-",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "838ec166d173a842",
+          "source": "app/admin/admin.js",
+          "line": 1291,
+          "column": 3,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "856d910364d6c4b6",
+          "source": "app/admin.html",
+          "line": 54,
+          "column": 15,
+          "sink": "attribute:aria-controls",
+          "value": "newPasswordInput",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+          "sourceBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "91e9c3d3815dd42f",
+          "source": "app/admin/admin.js",
+          "line": 1085,
+          "column": 7,
+          "sink": "call:setAttribute",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "ae62c2806aa1ce7c",
+          "source": "app/admin/admin.js",
+          "line": 769,
+          "column": 44,
+          "sink": "call:setAttribute",
+          "value": "stage-policy-",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "ec6c771fff37ccde",
+          "source": "app/admin/admin.js",
+          "line": 907,
+          "column": 26,
+          "sink": "call:setAttribute",
+          "value": "object-asset-policy-",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "fe36632025cec163",
+          "source": "app/admin.html",
+          "line": 43,
+          "column": 15,
+          "sink": "attribute:aria-controls",
+          "value": "passwordInput",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+          "sourceBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "ff6bef0e24842a23",
+          "source": "app/admin.html",
+          "line": 21,
+          "column": 9,
+          "sink": "attribute:aria-controls",
+          "value": "privateMenu",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+          "sourceBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "8aa9eb21970465e3",
+          "source": "app/admin/admin.js",
+          "line": 988,
+          "column": 29,
+          "sink": "call:setAttribute",
+          "value": "finish-module-policy-",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "9848824af8d888dc",
+          "source": "app/core/browser-compat.js",
+          "line": 40,
+          "column": 13,
+          "sink": "call:createTextNode",
+          "value": null,
+          "owner": "shared-runtime",
+          "routeConsumers": [
+            "/admin",
+            "/config/",
+            "/viewer/"
+          ],
+          "sourceSha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926",
+          "sourceBlob": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+          "classificationAtCapture": "unreviewed"
+        }
+      ],
+      "uiSymbols": [
+        {
+          "id": "000ced9bad7b8bdc",
+          "source": "app/admin/admin.js",
+          "line": 373,
+          "column": 3,
+          "sink": "property:textContent",
+          "value": "↓",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "1edd6f3b51b4567d",
+          "source": "app/admin/admin.js",
+          "line": 366,
+          "column": 3,
+          "sink": "property:textContent",
+          "value": "↑",
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        }
+      ],
+      "dynamicFormatting": [
+        {
+          "id": "15282cec1e40ad17",
+          "source": "app/admin/admin.js",
+          "line": 1169,
+          "column": 54,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "3051b5a373fe4c5b",
+          "source": "app/admin/admin.js",
+          "line": 1011,
+          "column": 50,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "4ce3af6833776ec2",
+          "source": "app/core/private-navigation.js",
+          "line": 110,
+          "column": 7,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "shared-runtime",
+          "routeConsumers": [
+            "/access/",
+            "/access/manage",
+            "/admin",
+            "/config/"
+          ],
+          "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+          "sourceBlob": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "b98cf559b9d16ce2",
+          "source": "app/admin/admin.js",
+          "line": 1149,
+          "column": 49,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "f8e1f285dd15ecaa",
+          "source": "app/admin/admin.js",
+          "line": 1120,
+          "column": 49,
+          "sink": "property:textContent",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        }
+      ],
+      "diagnosticOrProviderErrors": [
+        {
+          "id": "00c7edb670ab7e0d",
+          "source": "app/admin/admin.js",
+          "line": 2216,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "4d0fd2c7c6c2d65f",
+          "source": "app/admin/admin.js",
+          "line": 1771,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "8f5ad6afc8603eb5",
+          "source": "app/admin/admin.js",
+          "line": 2102,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "8f602052fb3d9d89",
+          "source": "app/admin/admin.js",
+          "line": 1717,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "90d48dcb8d8dfc49",
+          "source": "app/admin/admin.js",
+          "line": 1798,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "d1e52b733afa30fa",
+          "source": "app/admin/admin.js",
+          "line": 233,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "d2445b694e5363d3",
+          "source": "app/admin/admin.js",
+          "line": 2251,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        },
+        {
+          "id": "fb24011290b5eef5",
+          "source": "app/admin/admin.js",
+          "line": 1784,
+          "column": 5,
+          "sink": "helper:setMessage",
+          "value": null,
+          "owner": "admin",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+          "sourceBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "classificationAtCapture": "unreviewed"
+        }
+      ]
+    },
+    "pendingQuestions": [
+      "Eight diagnostic/provider-error candidates still need a policy separating stable user-facing explanations from provider-originated error details and logging.",
+      "Two mixed prompt candidates contain authored prompt copy and seed/config data whose boundary remains unresolved.",
+      "The legacy-browser replaceChildren fallback is a technical mechanism; its specific old-browser callsites still need tracing.",
+      "Data-bearing labels and ARIA templates require owner/authority confirmation for their runtime data sources."
+    ],
+    "reviewSetComposition": "27 runtime candidates + 16 product/configuration candidates + 29 technical/symbol/dynamic/diagnostic candidates - one duplicated reference candidate = 71 unique current IDs."
   }
 }
