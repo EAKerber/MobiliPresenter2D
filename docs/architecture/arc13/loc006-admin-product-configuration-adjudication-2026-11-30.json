@@ -1,0 +1,257 @@
+{
+  "schema": "LOC006AdminProductConfigurationAdjudication/1",
+  "capturedAt": "2026-11-30T21:37:02Z",
+  "scope": "Bounded review of the 15 exact productConfiguration candidates in the current LOC-006 lineage; no generated inventory status changes.",
+  "pinnedRefs": {
+    "productDevelopment": {
+      "ref": "development",
+      "commit": "ddcfa5b490a3b6d9df2e85339b337a93a670f584"
+    },
+    "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+    "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+  },
+  "sourceBlobs": {
+    "architecture/arc13/ui-text-candidates.json": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+    "app/core/ui-copy.js": "3f653a3c08e56cff966b976117b403cd6c936141",
+    "app/data/catalog-data.js": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e",
+    "app/data/hierarchy-defaults.js": "c7029771a0ce289ea9f25ceddcf33d0abbaf6adb",
+    "app/core/administration-v5.js": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32"
+  },
+  "sourceFlow": "Admin loads /api/configuration into publishedSource and the V5 hierarchy model; schema-5 values pass V5 validation/normalization. This preserves data authority and does not convert authored labels into UI copy.",
+  "rows": [
+    {
+      "id": "037323258c254a35",
+      "source": "app/admin/admin.js",
+      "line": 321,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(initialStateCopy.serviceActiveAriaLabel, { item: item.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "aria-accessibility",
+      "rationale": "Sink purpose is an accessible name; its fixed catalog template is combined with item.label, whose source may be V5/catalog/default/fallback. Classify the emitted role as accessibility and keep data values out of the copy catalog."
+    },
+    {
+      "id": "15e4069c16da8a83",
+      "source": "app/admin/admin.js",
+      "line": 779,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(stageAvailabilityCopy.availabilityAriaLabel, { stage: stage.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "aria-accessibility",
+      "rationale": "Accessible-name template is fixed catalog copy; stage.label is editable V5 hierarchy data."
+    },
+    {
+      "id": "1c42e1d3315b82bd",
+      "source": "app/admin/admin.js",
+      "line": 474,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "item.label",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "unknown",
+      "rationale": "Dynamic item label may resolve to catalog reference/title, V5 object title, hierarchy default, or ID fallback; mixed data authority."
+    },
+    {
+      "id": "491dd5c97e2a0ee0",
+      "source": "app/admin/admin.js",
+      "line": 1976,
+      "column": 19,
+      "sink": "native-dialog:prompt-default",
+      "expression": "section?.label || \"Novo grupo\"",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "unknown",
+      "rationale": "Native prompt default chooses an editable hierarchy section label or fixed fallback 'Novo grupo'; mixed data and interface copy."
+    },
+    {
+      "id": "64a0121e1050398c",
+      "source": "app/admin/admin.js",
+      "line": 696,
+      "column": 5,
+      "sink": "property:textContent",
+      "expression": "item.label",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "unknown",
+      "rationale": "Dynamic item label may resolve to catalog reference/title, V5 object title, hierarchy default, or ID fallback; mixed data authority."
+    },
+    {
+      "id": "6e63e3e505c9f651",
+      "source": "app/admin/admin.js",
+      "line": 781,
+      "column": 39,
+      "sink": "call:createTextNode",
+      "expression": "stage.enabled ? stageAvailabilityCopy.availabilityActive : stageAvailabilityCopy.availabilityInactive",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "ui-visible",
+      "rationale": "Selects between two fixed catalog availability messages based on a Boolean state; no authored label is interpolated."
+    },
+    {
+      "id": "70ed4d3f09ae9991",
+      "source": "app/admin/admin.js",
+      "line": 299,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(initialStateCopy.entityVisibilityAriaLabel, { item: item.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "aria-accessibility",
+      "rationale": "Sink purpose is an accessible name; fixed template is combined with item.label from data-backed option construction."
+    },
+    {
+      "id": "73e1888e34ae9d48",
+      "source": "app/admin/admin.js",
+      "line": 742,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "hierarchyEditorCopy.stageNameAriaLabel.replace(\"{stage}\", () => stage.label)",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "aria-accessibility",
+      "rationale": "Accessible-name template is fixed catalog copy; stage.label remains editable V5 hierarchy data."
+    },
+    {
+      "id": "83c3afdbad5d6e73",
+      "source": "app/admin/admin.js",
+      "line": 857,
+      "column": 84,
+      "sink": "property:textContent",
+      "expression": "item.label",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "catalog-commercial",
+      "rationale": "All current producers are static catalog objects (modules/accessories/services/handles/stones), not V5-authored overrides."
+    },
+    {
+      "id": "9b33babb6ef4a368",
+      "source": "app/admin/admin.js",
+      "line": 918,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "hasSceneEntity ? objectAssetsCopy.sceneEntityPolicy : objectAssetsCopy.nonSceneEntityPolicy",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "ui-visible",
+      "rationale": "Selects between two fixed object-asset policy strings; scene membership only chooses the fixed UI branch."
+    },
+    {
+      "id": "9f886dd6cb3afd53",
+      "source": "app/admin/admin.js",
+      "line": 884,
+      "column": 5,
+      "sink": "property:textContent",
+      "expression": "handleProduct.materialIds.map((materialId) => model.materials.find((item) => item.id === materialId)?.label).filter(Boolean).join(\" · \") || materialAvailabilityCopy.handleMaterialsEmptyState",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "unknown",
+      "rationale": "Joins editable V5 material labels with literal punctuation and falls back to fixed UI copy; keep data and separator outside fixed copy catalog."
+    },
+    {
+      "id": "aa4c8a67e00ddd84",
+      "source": "app/admin/admin.js",
+      "line": 986,
+      "column": 9,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(finishAvailabilityCopy.moduleAvailabilityAriaLabel,\n          { finish: source.label, module: module.referenceLabel })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "aria-accessibility",
+      "rationale": "Accessible-name template is fixed catalog copy; finish label is V5-backed and module reference is static catalog data."
+    },
+    {
+      "id": "e2dd22fdbb5bb6f4",
+      "source": "app/admin/admin.js",
+      "line": 309,
+      "column": 7,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(initialStateCopy.viewerVisibilityAriaLabel, { item: item.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "aria-accessibility",
+      "rationale": "Sink purpose is an accessible name; fixed template is combined with data-backed item.label."
+    },
+    {
+      "id": "e9c64a7dd5ff3ac8",
+      "source": "app/admin/admin.js",
+      "line": 989,
+      "column": 29,
+      "sink": "call:createTextNode",
+      "expression": "module.referenceLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "identifier-or-reference",
+      "rationale": "Static module reference from catalog; this is a reference/identifier shown in the Admin."
+    },
+    {
+      "id": "f4de185952920232",
+      "source": "app/admin/admin.js",
+      "line": 1954,
+      "column": 19,
+      "sink": "native-dialog:prompt-default",
+      "expression": "itemLabel(splitItem.dataset.stageId, splitItem.dataset.splitHierarchyItem)",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "proposedClassification": "unknown",
+      "rationale": "Dynamic hierarchy item label can resolve to V5 title, catalog value, configured hierarchy default, or ID; fixed prompt label is a separate argument."
+    }
+  ],
+  "dispositionCounts": {
+    "aria-accessibility": 6,
+    "ui-visible": 2,
+    "catalog-commercial": 1,
+    "identifier-or-reference": 1,
+    "unknown": 5
+  },
+  "outcome": "Ten candidates have a supported semantic category; five mixed data/copy candidates remain unknown and held. This remains bounded source review, not LOC-006 completion."
+}

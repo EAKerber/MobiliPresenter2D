@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import sys
@@ -10,7 +11,6 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-OVERLAY = ROOT / "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json"
 INVENTORY = ROOT / "architecture/arc13/ui-text-candidates.json"
 
 
@@ -25,8 +25,17 @@ def git_blob_sha(data: bytes) -> str:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--overlay",
+        type=Path,
+        default=Path("docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json"),
+        help="review overlay path relative to the repository root",
+    )
+    args = parser.parse_args()
+    overlay_path = args.overlay if args.overlay.is_absolute() else ROOT / args.overlay
     try:
-        overlay = json.loads(OVERLAY.read_text(encoding="utf-8"))
+        overlay = json.loads(overlay_path.read_text(encoding="utf-8"))
         inventory_bytes = INVENTORY.read_bytes()
         inventory = json.loads(inventory_bytes)
     except (OSError, json.JSONDecodeError) as error:
@@ -38,6 +47,8 @@ def main() -> int:
         return fail("generated inventory schema version changed")
     if inventory.get("generator") != overlay["inventory"].get("generator"):
         return fail("inventory generator identity changed")
+    if not set(overlay.get("taxonomy", [])).issubset(set(inventory.get("classificationCategories", []))):
+        return fail("overlay taxonomy contains a category unsupported by the generated inventory")
     if inventory.get("status") != "candidate-unreviewed":
         return fail("generated inventory must retain candidate-unreviewed status")
     if any(entry.get("classification") != "unreviewed" for entry in inventory.get("entries", [])):
@@ -56,8 +67,9 @@ def main() -> int:
         inventory_by_id.setdefault(entry.get("id"), []).append(entry)
 
     item_ids = [item.get("id") for item in overlay.get("items", [])]
-    if len(item_ids) != 26 or len(set(item_ids)) != 26:
-        return fail("overlay must contain exactly 26 unique IDs")
+    expected_item_count = overlay.get("expectedItemCount", sum(overlay.get("expectedCounts", {}).values()))
+    if len(item_ids) != expected_item_count or len(set(item_ids)) != expected_item_count:
+        return fail(f"overlay must contain exactly {expected_item_count} unique IDs")
     if set(overlay.get("expectedCounts", {})) != set(overlay.get("taxonomy", [])):
         return fail("taxonomy and expected count categories differ")
 
