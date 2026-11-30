@@ -390,6 +390,11 @@
           "source": "docs/architecture/metrics/md-003-normalized-reference-review-2026-11-30.md (PR #701)",
           "sha": "24c699b9283c5dd72fd82091e340c1fa482901d7",
           "detail": "Duas revisões independentes somente leitura, reconciliadas, classificaram semanticamente as 37 linhas de referência abreviada e 82 expansões internas candidatas do plano pinado. Uma busca lexical encontrou 38 campos com barra/reticências; GIT-013 contém TOK/CSS como categorias, não IDs, e TST-016 como menção direta, por isso fica fora da expansão. Nenhuma referência foi aprovada como edge: consumes/requires permanecem candidatos até ligar consumidor, artefato, critério, SHA e condição de bloqueio. Os estados de MD-003 e do registro permanecem inalterados; esforço humano não foi medido."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "Leitura read-only posterior do Admin autenticado no Preview #634: o primeiro estado após login mostrou placeholder e sem etapas; após reload, a versão 9, hierarquia e preço OFF foram carregados. Nenhum save/publish. A sequência converge com o readback anterior e não permite inferir a causa do estado transitório. Não altera status nem mede esforço."
         }
       ],
       "nextAction": "Usar a revisão das 37 referências como fila, validando consumidor, artefato e condição de bloqueio antes de propor edges; manter ambiguidades e intervalos amplos sem promoção. Em paralelo, expandir o denominador além das amostras, fechar ARC e o manifesto dos três caminhos Admin→Buyer, revisar consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
@@ -2667,6 +2672,11 @@
           "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin V5 save/readback and hosted Viewer ON/OFF",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Admin autenticado iniciou na versão V5 5 com publicação OFF. Dois ciclos ON→Save/readback→OFF→Save/readback foram executados somente no deploy preview; ao final, o Admin leu a versão V5 9 com viewerPricePublication.enabled=false. Durante ON, o Viewer renderizou “Valor base do módulo — R$ 900,00” para Módulo 01; a leitura GET sem cabeçalho de versão retornou PublicModulePresentation2D 0.1, 7 módulos e nenhum basePriceCents. Após o último OFF e recarga, o Viewer não mostrou preço. Foram quatro gravações de teste, somente alternando esse controle, com valores restantes inalterados. O código exato de configuration.mjs usa getDeployStore fora de produção e getStore em produção; public-modules.mjs mantém a mesma separação. Os workflows #46341149917, #46341149936, #46341149898 e #46341149900 passaram no head do PR. Isso prova persistência e comportamento ON/OFF de um preview não produtivo; o corpo bruto da resposta 0.2 não foi capturado e aprovação/publicação de produção continuam desconhecidas."
+        },
+        {
+          "source": "Product PR #634 authenticated Admin readback after initial page state and refresh (read-only), Deploy Preview 6b0cdf6fdb1c1999eb5bd562",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "Read-only reread on 2026-11-30 at exact Preview #634 / deploy 6b0cdf6fdb1c1999eb5bd562, source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. The first post-auth accessibility read showed Version — and no stage entries; with no save or publish, a page refresh then showed V5 version 9, the full hierarchy, and 'Configuração v5 carregada'. The Prices tab showed 'Mostrar preços base no Viewer' unchecked (OFF). This agrees with the previously recorded final state; it does not establish why the first read was incomplete and is not production evidence. No data was changed."
         }
       ],
       "nextAction": "Reconcile the full DOM-010 DoD, including explicit production approval/publication disposition and exact PR #634 integration path. Keep the preview flag OFF and do not infer production readiness from the hosted preview; raw 0.2 body remains uncaptured."
