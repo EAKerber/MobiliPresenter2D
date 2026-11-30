@@ -1,0 +1,298 @@
+{
+  "schema": "PlanV09ObligationSample/1",
+  "capturedAt": "2026-11-30T18:44:56Z",
+  "purpose": "Bounded ARC-13 candidate slice for public menu and theme copy across three actual public routes. It extends the ARC-03/10 six-row sample; it is not the complete 125-ID contract-consumer-criterion denominator, an implementation-completion claim, or an effort baseline.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    },
+    "arcDecisions": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/ARCHITECTURE_DECISIONS_ARC01_ARC16_AND_EXECUTION_2026-10-21.md",
+      "ref": "main",
+      "blob": "03f94f72071d98816a1cf664471c457a48b69f0e",
+      "section": "2"
+    }
+  },
+  "pinnedRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "productDevelopment": {
+      "sha": "63b68f353b666e62e314b44ee7020e1a64d02057",
+      "treeSha": "c26ce62ac23c2b63aa3366ccd6555078cd177493"
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "definition": {
+    "unit": "One contract × actual route consumer × atomic acceptance criterion.",
+    "denominatorStatus": "bounded_candidate_sample_only",
+    "complete125IdDenominatorEstablished": false,
+    "implementationCompletionEstablished": false,
+    "effortDenominatorEstablished": false,
+    "sharedGateRule": "A shared workflow is recorded once and linked from each obligation it covers; it is not charged once per route."
+  },
+  "scope": {
+    "candidateContract": "ARC-13",
+    "consumers": [
+      {
+        "consumerId": "public-home",
+        "route": "/",
+        "authoredPage": "architecture/pages/root.page.html",
+        "generatedOutput": "app/index.html"
+      },
+      {
+        "consumerId": "public-about",
+        "route": "/about/",
+        "authoredPage": "architecture/pages/about.page.html",
+        "generatedOutput": "app/about/index.html"
+      },
+      {
+        "consumerId": "public-how-it-works",
+        "route": "/how-it-works/",
+        "authoredPage": "architecture/pages/how-it-works.page.html",
+        "generatedOutput": "app/how-it-works/index.html"
+      }
+    ],
+    "sourceMap": [
+      {
+        "path": "architecture/fragments/primary-header.fragment.html",
+        "mainBlob": "71da449df977d58241d5cc9c3c1aec162772f789",
+        "developmentBlob": "141f30c9a32ea582f8e0a30a24955ca598667108",
+        "role": "Shared static menu and catalog interpolation."
+      },
+      {
+        "path": "app/core/ui-copy.js",
+        "mainBlob": "d7a780552f0e2fd3929560e45f7b0087bee1f21d",
+        "developmentBlob": "3f653a3c08e56cff966b976117b403cd6c936141",
+        "role": "Canonical pt-BR menu and theme copy. Blob differs; equivalent target keys were read, broader catalog equivalence is not asserted."
+      },
+      {
+        "path": "app/core/ui-theme.js",
+        "mainBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "developmentBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "role": "Creates/updates the theme control in the shared header after JavaScript loads."
+      },
+      {
+        "path": "app/landing/header-menu.js",
+        "mainBlob": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "developmentBlob": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "role": "Updates menu open/close accessible label using semantic catalog keys."
+      },
+      {
+        "path": "architecture/pages/root.page.html",
+        "mainBlob": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+        "developmentBlob": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/about.page.html",
+        "mainBlob": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+        "developmentBlob": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/how-it-works.page.html",
+        "mainBlob": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+        "developmentBlob": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "app/index.html",
+        "mainBlob": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+        "developmentBlob": "a31beed14383005a2fc88514c002c95c931f316d",
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/about/index.html",
+        "mainBlob": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+        "developmentBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/how-it-works/index.html",
+        "mainBlob": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+        "developmentBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      }
+    ],
+    "separation": "Viewer and Admin/Configurator are outside this public-route candidate slice. ARC-04 visual equivalence is also outside scope."
+  },
+  "obligations": [
+    {
+      "obligationId": "ARC13-public-home-menu-copy-and-accessible-state",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The public primary menu uses canonical pt-BR catalog values for its navigation name and the menu button's open/close accessible labels, with the labels tracking the expanded state.",
+      "sourceEvidence": "Shared catalog and consumer code are present at the pinned development head; presence and contract assertions do not establish complete user-visible equivalence.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-control-copy-and-accessible-state",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The public theme control uses canonical pt-BR catalog values for its visible mode labels and dynamic accessible name/title as the selected and next theme change.",
+      "sourceEvidence": "Shared catalog and consumer code are present at the pinned development head; presence and contract assertions do not establish complete user-visible equivalence.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-copy-and-accessible-state",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The public primary menu uses canonical pt-BR catalog values for its navigation name and the menu button's open/close accessible labels, with the labels tracking the expanded state.",
+      "sourceEvidence": "Shared catalog and consumer code are present at the pinned development head; presence and contract assertions do not establish complete user-visible equivalence.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-control-copy-and-accessible-state",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The public theme control uses canonical pt-BR catalog values for its visible mode labels and dynamic accessible name/title as the selected and next theme change.",
+      "sourceEvidence": "Shared catalog and consumer code are present at the pinned development head; presence and contract assertions do not establish complete user-visible equivalence.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-copy-and-accessible-state",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The public primary menu uses canonical pt-BR catalog values for its navigation name and the menu button's open/close accessible labels, with the labels tracking the expanded state.",
+      "sourceEvidence": "Shared catalog and consumer code are present at the pinned development head; presence and contract assertions do not establish complete user-visible equivalence.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-control-copy-and-accessible-state",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The public theme control uses canonical pt-BR catalog values for its visible mode labels and dynamic accessible name/title as the selected and next theme change.",
+      "sourceEvidence": "Shared catalog and consumer code are present at the pinned development head; presence and contract assertions do not establish complete user-visible equivalence.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    }
+  ],
+  "sharedGates": [
+    {
+      "gateId": "ARC13-INTEGRITY",
+      "workflow": ".github/workflows/arc13-inventory-integrity.yml",
+      "mainBlob": "6f14415d6a53ebaa4e2ff9e42d7168752307a964",
+      "developmentBlob": "d6839970c84e0882358c43699d46fe57fae398a9",
+      "baseBranches": [
+        "main",
+        "development"
+      ],
+      "relevantChecks": [
+        "catalog structure and parameters",
+        "theme/menu catalog contract",
+        "page compiler/source authority",
+        "inventory provenance and determinism"
+      ],
+      "currentHeadResult": "unknown",
+      "thisDocumentationChangeTriggers": false
+    },
+    {
+      "gateId": "DEV-PUBLIC-NAV",
+      "workflow": ".github/workflows/development-public-navigation-semantic.yml",
+      "developmentBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+      "baseBranches": [
+        "development"
+      ],
+      "relevantChecks": [
+        "public menu semantics",
+        "theme control runtime",
+        "Chromium and WebKit across public pages"
+      ],
+      "currentHeadResult": "unknown",
+      "thisDocumentationChangeTriggers": false
+    },
+    {
+      "gateId": "NAV005-MAIN-ONLY",
+      "workflow": ".github/workflows/nav005-public-header-browser.yml",
+      "mainBlob": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+      "developmentBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+      "baseBranches": [
+        "main"
+      ],
+      "relevantChecks": [
+        "public header browser scenarios"
+      ],
+      "currentHeadResult": "unknown",
+      "limitation": "Its pull-request trigger targets main; do not count it as a development PR gate."
+    }
+  ],
+  "methodAndLimits": {
+    "observation": "The three generated HTML outputs each contain one primary navigation, one menu toggle, and catalog-derived static accessible labels. The authored pages load the shared copy and theme scripts. The theme control is inserted dynamically into shared header actions after JavaScript loads.",
+    "testsMapped": "The current test sources include ui-copy catalog contract, UI theme/menu contract, and public navigation browser scenarios. This maps proof candidates only; no test was run for this documentation slice and no passing exact-head run is claimed.",
+    "nextReview": "Confirm row applicability and atomicity; inspect current run evidence and hosted public behavior; then continue ARC-by-ARC through remaining active contracts and consumers. Keep MD-002 partial."
+  }
+}

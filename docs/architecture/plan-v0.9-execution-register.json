@@ -293,9 +293,14 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
           "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
           "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json",
+          "sha": "b5d35f9a21b45223a1f448dbef724a84beba730f",
+          "detail": "Six bounded ARC-13 candidate obligations map menu and theme copy to three public route consumers. Source and generated-page blobs were read at exact Product main@7ed8afc and development@63b68f3; relevant ARC-13, development navigation, and NAV-005 workflow configurations were mapped. The catalog blob differs between main and development; no full parity is asserted. No current-head gate result, hosted equivalent behavior, human applicability review, complete denominator, or effort estimate is claimed."
         }
       ],
-      "nextAction": "Expand the bounded six-row sample ARC-by-ARC across remaining active contracts, consumers, and atomic criteria; map exact current-head gates and typed dependencies. Keep ARC-04 and the separate Viewer contract distinct, preserve unknowns, and keep MD-002 partial until the active ARC-01…16 obligations are reconciled."
+      "nextAction": "Review applicability and atomicity of the six ARC-13 menu/theme candidates, inspect exact-head workflow evidence and hosted public behavior where needed, then continue the ARC-by-ARC crosswalk across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
     },
     {
       "order": 6,
