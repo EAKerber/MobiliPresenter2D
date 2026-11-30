@@ -270,3 +270,22 @@ A configuração atual explica a ausência sem indicar que o binário/grafo este
 - Portanto, o run consultivo da PR #684 (#46363003458) não é uma execução do grafo. Isso é consistente com a implementação: chamar o workflow live tal como está numa PR produziria leitura fixada na branch `development`, não do head candidato. É um limite deliberado/real do desenho do workflow, não evidência de que a ferramenta seja indisponível.
 
 **Implicação para o piloto:** para avaliar uma alteração da ferramenta/notas/registro, a captura confiável ocorre depois que a mudança chega autorizadamente a `development`; isso preserva comparação de refs ao vivo e não atribui ao candidato um snapshot da base. Se o processo exigir decisão do grafo antes da integração, será necessário um modo candidato separado que faça checkout do `pull_request.head.sha`, fixe o plano DS e leia as refs sem escrita; não reutilizar o job atual fingindo que cobre esse SHA. Não adicionar esse modo ou gate neste piloto sem desenhar e revisar a autoridade, os filtros e os artefatos. Até que exista tal modo, manter o plano PR como checagem de impacto e usar o snapshot M2D pós-integração como readback consultivo; a disposição humana por obrigação/aresta ainda é necessária.
+
+
+## Recibo M2D pós-integração da PR #684 (30/11)
+
+O push documental da PR #684 integrou como `development@0884fa530f36b0f8bf89d6e905eb7865364b0e63` e disparou o workflow live que não roda em PR. [Run #46363491365](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46363491365) terminou com sucesso; duração de workflow foi 25 s, exclusivamente tempo automático, nunca esforço humano.
+
+| Sinal | Resultado no run | Interpretação |
+|---|---|---|
+| Pins exactos | Product main `7ed8afca55270793ba2e1efc1c29226c86624706`; Product development `0884fa530f36b0f8bf89d6e905eb7865364b0e63`; Design System main `9613116b85c6db560659bc3c396c3e6c0ac7a76c`. | O Product development pin coincide com o commit que integrou a PR; DS plan pin declarado exacto. |
+| Inventário | 125 objetivos registrados; diff de árvore Product 552 caminhos, coincidente com `git diff --name-only` independente; refs estáveis durante captura. | Confirma snapshot estrutural reprodutível, não fechamento das 125 IDs nem denominador de obrigações. |
+| Testes da ferramenta | 21 testes próprios de `tools/m2d_ops` passaram. | Testam M2D, não aceitação do produto. |
+| Grafo | 10 arestas; 0 inválidas; 0 ciclos; cinco bites `slice_review_candidate`. | Estrutura válida. Três bites mantêm `asserted_dependency_pending` para TST-002, TST-004 e TST-022; candidatos não são autorização nem prontidão. |
+| Artefato | #15351347296, SHA-256 `b2acc4d5a4b65eff618331b7524253c575615910794859b0223416a66dc5ce39`, retenção até 14 dias. | Arquivo auxiliar expira em 14/12; este recibo durável guarda o readback principal, não substitui inspeção do artefato. |
+
+### Disposição semântica provisória das dez arestas
+
+Esta é uma leitura `agent-readonly`, não a disposição humana prevista no procedimento. As cinco arestas `requires` citam dependências textuais da versão pinada do Plano v0.9 (TST-002→TST-001; TST-004→TST-001/002; TST-022→TST-002/004). Aceitáveis como relações entre objetivos; não significam que todo bite precise esperar fechamento completo do objetivo precedente. As cinco `consumes` apontam para fatias delimitadas: PR #661 local Admin→Buyer; PR #665 Preview DOM-010; run anterior de snapshot TST-001; crosswalk #641 TST-004; readback #647 TST-001/TST-004. A amostra anterior deste documento valida os limites locais/Preview de #661/#665; #641 mapeia os dois helpers às chamadas reais e #647 registra sobreposição, preservando os gates vizinhos. O run antigo citado pela aresta TST-001 é evidência histórica; o novo #46363491365 é a leitura atual dos mesmos pins/contagem/diff.
+
+**Diagnóstico consolidado:** a ferramenta agora executou no ref integrado e verificou sua própria estrutura; o gargalo restante não é ausência de execução. É semântica ainda declarada por agente, avisos sem disposição humana, cobertura de apenas cinco IDs e artefato temporário. O ledger contém duas disposições `agent-readonly` e zero humanas. Nenhuma aresta ou bite fecha objetivo, aprova execução, altera gate crítico ou prova consumer hospedado. Próximo passo: revisão humana de cada aresta e bite com aceitação/rejeição/motivo, transformar links em recibos duráveis, ampliar por família e capturar minutos humanos prospectivos. O recibo automatizado de 25 s não é um ponto de produtividade.
