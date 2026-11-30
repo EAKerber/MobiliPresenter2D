@@ -1,0 +1,407 @@
+{
+  "schema": "ARC13LOC006FixedUiResidualAdjudication/2",
+  "capturedAt": "2026-11-30",
+  "authority": "independent-source-and-sink-review",
+  "purpose": "Bounded review of the 21 remaining exact Admin fixed-UI/accessibility residual IDs. This records source roles only; it does not change generated inventory classifications or claim runtime, visual, accessibility-conformance, or production validation.",
+  "capturedDevelopment": {
+    "ref": "development",
+    "commit": "b16a7f2e23e8249954219d232c66fc5ef2a082ee"
+  },
+  "lineage": {
+    "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2253Z.json",
+    "blob": "aeb82ede203b0d2eb4461a210a7713afed16a6a6",
+    "reviewGroup": "fixedAdminUiAccessibilityResidual",
+    "candidateCount": 21
+  },
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "gitBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "totalEntries": 1035,
+    "generatedClassificationsRemain": "unreviewed"
+  },
+  "sourcePins": {
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    },
+    "app/core/ui-copy.js": {
+      "gitBlob": "3f653a3c08e56cff966b976117b403cd6c936141"
+    },
+    "app/core/presentation-contract.js": {
+      "gitBlob": "db6774c799d66ce98a9267fc2f24832d0fa5898c"
+    },
+    "app/core/pricing-contract.js": {
+      "gitBlob": "d16e7954e80216c4448ddc82410012d8aa889b8b"
+    },
+    "app/data/catalog-data.js": {
+      "gitBlob": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e"
+    },
+    "app/data/hierarchy-defaults.js": {
+      "gitBlob": "c7029771a0ce289ea9f25ceddcf33d0abbaf6adb"
+    }
+  },
+  "summary": {
+    "selected": 21,
+    "reviewed": 18,
+    "held": 3,
+    "byCategory": {
+      "system-message": 1,
+      "unknown": 3,
+      "aria-accessibility": 12,
+      "ui-visible": 3,
+      "identifier-or-reference": 1,
+      "user-or-sensitive-data": 1
+    },
+    "dispositionRule": "Classify only the output's authority and role. Fixed accessible templates and constrained UI captions may be reviewed while their dynamic labels/data remain outside fixed-copy migration. Hold mixed-provenance outputs without a single stable authority."
+  },
+  "items": [
+    {
+      "id": "f66d7959a31c1518",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 152,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "message",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "system-message",
+      "state": "reviewed",
+      "rationale": "This generic status sink displays a system/admin message. The role can be recorded, but caller-provided content and provider errors remain outside fixed UI catalog migration."
+    },
+    {
+      "id": "dcda24dc17164439",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 237,
+      "column": 23,
+      "sink": "helper:setMessage",
+      "expression": "successMessage",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "unknown",
+      "state": "held",
+      "rationale": "Optional successMessage has no current callsite argument and may be caller-authored or future runtime content; the exact source role is not established."
+    },
+    {
+      "id": "ea789e2a7d62b035",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 354,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(nominalDimensionsCopy.axisAriaLabel, { module: label, axis: axisLabel })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "The template is fixed accessible copy. Dynamic module and axis labels remain model/catalog data and are not reclassified as catalog copy."
+    },
+    {
+      "id": "3d66ab842b6fd153",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 367,
+      "column": 3,
+      "sink": "property:title",
+      "expression": "hierarchyEditorCopy.moveUpAriaLabel.replace(\"{item}\", () => label)",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible action template; the item label remains dynamic data."
+    },
+    {
+      "id": "a0c64b1b2ec74d34",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 368,
+      "column": 3,
+      "sink": "call:setAttribute",
+      "expression": "up.title",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Copies the already pinned accessible title into aria-label; this is the same fixed accessible template with a dynamic item label."
+    },
+    {
+      "id": "5d93a68100052390",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 374,
+      "column": 3,
+      "sink": "property:title",
+      "expression": "hierarchyEditorCopy.moveDownAriaLabel.replace(\"{item}\", () => label)",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible action template; the item label remains dynamic data."
+    },
+    {
+      "id": "d54b492d9dbef6ab",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 375,
+      "column": 3,
+      "sink": "call:setAttribute",
+      "expression": "down.title",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Copies the already pinned accessible title into aria-label; this is the same fixed accessible template with a dynamic item label."
+    },
+    {
+      "id": "a638a757036e15b0",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 438,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "hierarchyEditorCopy.choiceOptionsSummary.replace(\"{count}\", String(availableCount))",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "Fixed UI summary template with a system-computed count; retain the count as dynamic context rather than moving it into catalog copy."
+    },
+    {
+      "id": "25003b65625b4ef0",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 552,
+      "column": 5,
+      "sink": "property:textContent",
+      "expression": "value",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "The callsite renders one of the closed hierarchy component tokens (for example choice-grid), not editorial prose; keep the technical identifier unchanged."
+    },
+    {
+      "id": "c65cfb04ca7d2863",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 896,
+      "column": 49,
+      "sink": "property:textContent",
+      "expression": "formatAdminCopy(objectAssetsCopy.heading, { item: label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "The fixed object-assets heading template is UI copy; the interpolated object label remains model/catalog data and must not be migrated as fixed copy."
+    },
+    {
+      "id": "03ff8f208be451ae",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 912,
+      "column": 77,
+      "sink": "property:alt",
+      "expression": "formatAdminCopy(objectAssetsCopy.previewAlt, { asset: title, item: label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed alternative-text template; asset and item names remain dynamic data."
+    },
+    {
+      "id": "91b3c4b7b2b34eed",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 948,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(finishAvailabilityCopy.customerAvailabilityAriaLabel, { finish: source.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible template; finish label remains catalog data."
+    },
+    {
+      "id": "aa8e47fe2d52b482",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 956,
+      "column": 5,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(finishAvailabilityCopy.scopeAriaLabel, { finish: source.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible template; finish label remains catalog data."
+    },
+    {
+      "id": "7665dd90df7d9788",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 976,
+      "column": 7,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(finishAvailabilityCopy.moduleOptionsAriaLabel, { finish: source.label })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible template; finish label remains catalog data."
+    },
+    {
+      "id": "1453c4b4e7b9ba5c",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1054,
+      "column": 105,
+      "sink": "property:textContent",
+      "expression": "text",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "unknown",
+      "state": "held",
+      "rationale": "Generic rule-select output is shared across catalogs, enums, model/entity labels and identifiers; no single stable source authority is proven."
+    },
+    {
+      "id": "7ec4533f432fea28",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1092,
+      "column": 160,
+      "sink": "property:alt",
+      "expression": "materialAvailabilityCopy.texturePreviewAlt.replace(\"{material}\", () => material.label)",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed alternative-text template; material label remains catalog data."
+    },
+    {
+      "id": "edbcbc98e0ebb97f",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1311,
+      "column": 7,
+      "sink": "property:textContent",
+      "expression": "publicLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "unknown",
+      "state": "held",
+      "rationale": "publicLabel combines material, catalog, local adjustment and identifier fallback sources; the displayed value has no single source authority."
+    },
+    {
+      "id": "8f9ca9e7307534a2",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1319,
+      "column": 9,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(pricingEditorCopy.typeAriaLabel, { label: publicLabel })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible template; pricing type label remains constrained catalog/UI data."
+    },
+    {
+      "id": "8753a88b2d0ce197",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1340,
+      "column": 7,
+      "sink": "call:setAttribute",
+      "expression": "formatAdminCopy(pricingEditorCopy.valueAriaLabel, { label: publicLabel })",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "aria-accessibility",
+      "state": "reviewed",
+      "rationale": "Fixed accessible template; pricing value label remains dynamic UI/catalog data."
+    },
+    {
+      "id": "d392fc18136e6758",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1350,
+      "column": 9,
+      "sink": "property:textContent",
+      "expression": "pricingBasisLabels[rule.basis] || `Base: ${rule.basis}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "For the pinned closed pricing basis enum, the rendered value is a translated UI caption; the raw fallback is defensive and should be revisited if the enum expands."
+    },
+    {
+      "id": "c13f85077b9b8494",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1707,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "user.email || adminShellCopy.header.userFallback",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "user-or-sensitive-data",
+      "state": "reviewed",
+      "rationale": "The email is authenticated user data and remains runtime identity; only the fixed empty-email fallback is UI catalog copy."
+    }
+  ],
+  "heldIds": [
+    "dcda24dc17164439",
+    "1453c4b4e7b9ba5c",
+    "edbcbc98e0ebb97f"
+  ],
+  "holdRationale": "The optional success message, generic rule-select and pricing publicLabel combine absent/future or mixed caller/model/catalog/enum/reference values. Their current display and source authority cannot be resolved from the pinned source slice without broader callsite-specific review.",
+  "evidence": {
+    "limitation": "This is semantic/source provenance review only. It does not establish DOM rendering, behavior, screen-reader output, visual quality, or authenticated hosted Admin state.",
+    "taxonomyNotes": "Accessible-name/alt templates are classified by role while model, catalog and user values stay data. The generic setMessage sink is system-message only; caller text stays outside the copy catalog. Component tokens stay technical references.",
+    "inventoryPolicy": "Do not rewrite architecture/arc13/ui-text-candidates.json classifications; validate this additive overlay against its regenerated unreviewed inventory."
+  }
+}
