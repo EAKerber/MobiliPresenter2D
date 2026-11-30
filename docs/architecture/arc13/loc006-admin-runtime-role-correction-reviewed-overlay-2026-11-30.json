@@ -1,0 +1,107 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Superseding semantic-role overlay for three Admin outputs whose fixed UI role is proven while their dynamic values remain data.",
+  "status": "bounded-reviewed",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "07fbc0d50fc12da8371021595163d8cc65832e1f",
+  "supersedes": [
+    {
+      "overlay": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+      "overlayBlob": "103e4f99c957b7da977261c3cae6f72ee4521454",
+      "ids": [
+        "90eefe884c8650c1",
+        "96627977c6a2d374"
+      ]
+    },
+    {
+      "sourceReview": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+      "sourceReviewBlob": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec",
+      "ids": [
+        "f8e1f285dd15ecaa"
+      ]
+    }
+  ],
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match exact candidate ID and complete source/location/sink/expression/owner/route fields; unrelated rows may change."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    }
+  },
+  "taxonomy": [
+    "ui-visible"
+  ],
+  "expectedItemCount": 3,
+  "expectedCounts": {
+    "ui-visible": 3
+  },
+  "items": [
+    {
+      "id": "90eefe884c8650c1",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1237,
+        "column": 21,
+        "sink": "call:createTextNode",
+        "expression": "rulesCopy.legacyDepthTargetLabel.replace(\"{target}\", () => targetLabel)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "The emitted legacy-depth field label has a fixed catalog template. targetLabel is supplied by entityOptions from scene/catalog data or an ID fallback; keep that value as data and do not move it into fixed copy. Classify only the visible UI role."
+      }
+    },
+    {
+      "id": "96627977c6a2d374",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1101,
+        "column": 33,
+        "sink": "call:createTextNode",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "This sink renders a visible checkbox option label. materialTargetOptions combines fixed target labels with a fixed handle prefix and editable/catalog handle names; retain all product labels as data and classify only the output role."
+      }
+    },
+    {
+      "id": "f8e1f285dd15ecaa",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1120,
+        "column": 49,
+        "sink": "property:textContent",
+        "expression": "`${title} · ${materialAvailabilityCopy.validOptionsSuffix}`",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "This heading combines a fixed UI suffix and structural separator with title from materialTargetOptions, which may include a V5 handle name. This follows the role-only treatment used for other fixed summaries; title remains dynamic product data."
+      }
+    }
+  ]
+}
