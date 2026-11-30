@@ -211,9 +211,14 @@
           "source": "Product live ref/roster refresh and current source-map header",
           "sha": "3438548ce09a11dcf79046d861510d4234bef5ef",
           "detail": "Readback 2026-11-30T01:32:46Z: main@19f6/tree 5cf154, development@5e7b/tree d8eefe and Design System main@9613/tree f7939a. Product has 6 refs, 16 open issues, and PRs #634 and #661; the latter targets development and remains a candidate. Complete tree delta is 6/449/83. The 24 previously verified main/development blob pairs remain on unchanged trees. Snapshot refresh only; hosted/visual unknowns remain."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-current-refresh-2026-11-30T0331Z.json",
+          "sha": "814b572a39f7a19fe3d3c04f09af1fd2c510c966",
+          "detail": "Exact remote readback captured 2026-11-30T03:31:37Z. Product main@7ed8afc/tree 7049a00 and development@a21a136/tree bc49b52; DS main@9613116/tree f7939a9. Complete recursive tree comparison: 6 main-only, 454 development-only, 83 shared paths with different blobs. Product has 6 refs, 16 open issues and only PR #634 open; DS has 2 refs and no open PR. This supersedes the 01:32Z roster snapshot that listed #661. Local dirty checkout was excluded. No hosted/authenticated proof claimed."
         }
       ],
-      "nextAction": "Continue exact ARC/consumer/destination reconciliation on unresolved issue rows, preserving unknowns. Keep #227's issue acceptance criteria as its feature contract and human visual acceptance pending; keep #212/#213 separate, with ARC-12 related context only. Do not claim #634 hosted Admin/Viewer proof from local fixtures or a ready preview."
+      "nextAction": "Continue exact ARC/consumer/destination reconciliation on unresolved issue rows, preserving unknowns. Refresh fast-moving remote refs immediately before dependent work. Keep #227 human visual acceptance pending, keep #212/#213 separate, and do not claim #634 hosted Admin/Viewer proof from local fixtures or a ready preview."
     },
     {
       "order": 5,
@@ -255,9 +260,14 @@
           "source": "docs/architecture/metrics/md-003-status-baseline-2026-11-30.json",
           "sha": "f5fe557a54e9ba84edf2e96e87aec0064981d393",
           "detail": "Two independent read-only audits applied the plan's MD-003 DoD and agreed there is no valid shared effort denominator yet. The 125-ID register supports status counts only; MD-002 remains unreviewed and no atomic contract/consumer manifest, explicit effort/criticality weights, or per-stage effort ranges exist. Current low/central/high and calendar forecast remain unknown. The previous 125–250 person-day band is retained only as historical exploratory context and withdrawn as a current estimate. Timeline records state transitions/evidence, not effort or duration. Exact refs, complete recursive tree comparison, branch/PR roster and dimension counts are captured in the snapshot. This metric snapshot and the partial reconciliation are now integrated into Product development by PR #666 (squash 5b7991a0fedc8ca59e4d0c3c34700841e9128214); Product main remains unchanged."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-status-baseline-2026-11-30.json",
+          "sha": "7b20f17f797ac7d70af8a616e9c5222ced79d178",
+          "detail": "Refreshed exact baseline captured 2026-11-30T03:31:37Z at Product main@7ed8afc, development@a21a136, Design System main@9613116. Full recursive Product trees are untruncated; divergence remains 768 commits development-ahead and 67 main-ahead with 6/454/83 path delta. The 125 canonical IDs remain recorded state counts, not effort units; no valid weighted denominator exists. Low/central/high and calendar forecast remain unknown; timeline is evidence/state history, not effort. The historical 125–250 person-day band remains withdrawn as current estimate."
         }
       ],
-      "nextAction": "Complete MD-002's contract/obligation-to-consumer mapping and reconcile remaining MD-001 unknowns. Then freeze a unique obligation × actual consumer manifest with applicability, target, typed dependencies and exact evidence; define separate low/central/high person-days for reconciliation/evidence, implementation, validation, integration and release when required, with criticality weights separate from effort. Have two independent audits apply the same frozen inputs and explain any divergence before publishing per-track percentages with uncertainty. Do not use the historical 125–250 person-day band as the current forecast."
+      "nextAction": "Continue MD-002's contract/obligation-to-consumer mapping and reconcile remaining MD-001 unknowns. Then freeze a unique obligation × actual consumer manifest with applicability, target, typed dependencies and exact evidence; define separate low/central/high person-days for reconciliation/evidence, implementation, validation, integration and release when required, with criticality weights separate from effort. Have two independent audits apply the same frozen inputs and explain any divergence before publishing per-track percentages with uncertainty. Do not use the historical 125–250 person-day band as the current forecast."
     },
     {
       "order": 7,
