@@ -83,18 +83,18 @@ class OpsTests(unittest.TestCase):
         self.assertNotIn('MD-002', ops.plan_hints(text, ids))
     def test_numbered_dod_and_prose_criteria_labels_are_extracted_and_bounded(self):
         text = (
-            "### OPS-NET-001 — Preview policy\\n"
-            "#### 7.7 DoD\\n"
-            "- Configuration is known.\\n"
-            "- Production remains protected.\\n"
-            "### DOC-001 — Index\\n"
-            "Critérios:\\n\\n"
-            "- Preface explains purpose.\\n"
-            "- Index matches structure.\\n\\n"
-            "### DOC-002 — Complete document\\n"
-            "Critérios:\\n"
-            "- Parts I–VIII are present.\\n"
-            "### TST-001 — Next boundary\\n"
+            "### OPS-NET-001 — Preview policy\n"
+            "#### 7.7 DoD\n"
+            "- Configuration is known.\n"
+            "- Production remains protected.\n"
+            "### DOC-001 — Index\n"
+            "Critérios:\n\n"
+            "- Preface explains purpose.\n"
+            "- Index matches structure.\n\n"
+            "### DOC-002 — Complete document\n"
+            "Critérios:\n"
+            "- Parts I–VIII are present.\n"
+            "### TST-001 — Next boundary\n"
         )
         sections = ops.plan_sections(text, {'OPS-NET-001', 'DOC-001', 'DOC-002', 'TST-001'})
         ops_criteria = sections['OPS-NET-001'][0]['criteria']
