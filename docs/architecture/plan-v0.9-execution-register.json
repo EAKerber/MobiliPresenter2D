@@ -186,6 +186,16 @@
           "source": "Current MD-001 paired-source readback at Product main@19f6e2f6, development@d767285 and Design System main@9613116b",
           "sha": "d76728548fa1194363008493618c19001a89724a",
           "detail": "The existing issue/source-map snapshot header predates PR #655 and its cached development SHA is stale. Rechecked all 24 explicit main/development blob-pair expressions parsed from the map against recursive trees at the current main/development SHAs: 24 matched, zero mismatches. This does not refresh the snapshot's issue/PR classifications or verify any runtime/visual claim; MD-001 remains partial."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+          "sha": "cdffabfaa61a079264874c7878b98a888a7ad248",
+          "detail": "Live MD-001 reference refresh at Product main@19f6e2f6/tree 5cf154ab, development@9d6735c/tree f48f5ed, Design System main@9613116b. Current Product divergence: development +755, main +66, merge base 221b54b2; recursive tree delta 6 main-only, 446 development-only, 83 changed. Product has 5 refs, one open PR (#634), and 16 open issues. Current check-run readback for #634: 7 success, 2 neutral, Supabase skipped; TinyFish is out of credits, so authenticated Admin save/readback and Viewer ON/OFF remain unknown. All 24 explicit main/development SHA-pair expressions in the prior map were verified against current trees; its earlier aggregate claim of 32 was not independently reproduced. #227 retains its issue-owned contract and unknown ARC; #212/#213 keep separate consumers and ARC-12 only as related context. Snapshot and visual/hosted proof remain partial."
+        },
+        {
+          "source": "Product M2D Operations live snapshot run #46328443486",
+          "sha": "9d6735c65cb4c5684c1d062757af041fa15ac1eb",
+          "detail": "The post-#656 Operations job completed successfully; its steps include pinning live refs, unit tests, capture/validation of the real repository snapshot, and confirming source refs did not move during capture. The workflow attached no artifact. The ref SHAs and tree comparison in the new MD-001 map were independently read back from GitHub. This run does not by itself close the full MD-001 issue/consumer inventory."
         }
       ],
       "nextAction": "For #227, keep its own issue acceptance criteria as the feature-level contract; record the absence of a feature-specific ARC as unknown rather than inventing an allocation or calling the active feature N/A. Keep ARC-12 related, not issue-authored, for #212/#213. Finish exact ARC/consumer/destination review on the remaining unresolved issue rows, preserve unknowns, and rerun BT-00 on the exact PR head. Do not treat #634's hosted Admin/Viewer proof or #227's human visual acceptance as completed."
@@ -980,6 +990,11 @@
           "source": "Product PR #655 exact post-merge cleanup run #46327401508; job 141549257244; artifact #15336840285",
           "sha": "c3610abe63356a96e7d2109df2a4b09d89c24923",
           "detail": "Merged PR #655 source head c3610abe63356a96e7d2109df2a4b09d89c24923 was processed by the cleanup job. The reviewed receipt records SQUASH_TREE_IDENTICAL against development merge commit d76728548fa1194363008493618c19001a89724a/tree 1a1813c24002500eb2e8667f963f453c957f352f, exact source-branch deletion and readback PASS; Product remained at 5 refs. Artifact ZIP digest sha256:c04abaeba84f00e804c061053fc4f9e51e0e24981a551f23afa4194198bb32ef. This is another causal cleanup case, not proof of all cleanup/preservation scenarios."
+        },
+        {
+          "source": "Product PR #656 exact post-merge cleanup run #46328444319; job 141552503768; artifact #15336539566",
+          "sha": "ed78789055cdff91d68ed1bf0139d86b8674e4b0",
+          "detail": "Merged PR #656 source head ed78789055cdff91d68ed1bf0139d86b8674e4b0 was processed by Merged PR head hygiene. Receipt MergedPrHeadCleanupReceipt 0.1 records SQUASH_TREE_IDENTICAL against development merge commit 9d6735c65cb4c5684c1d062757af041fa15ac1eb/tree f48f5ed698195d399910b1e0ce3be3614536adfd, exact source branch deletion and readback PASS; remaining Product branch count 5. Artifact ZIP digest sha256:6e8bf87131853530459bf2058c7bfebffaffd15c4d776b9e808941e6836633bf. This is another causal cleanup receipt and does not prove all preservation/cleanup scenarios."
         }
       ],
       "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
@@ -3523,13 +3538,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T00:18:41Z",
+    "capturedAt": "2026-11-30T00:29:12Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "d76728548fa1194363008493618c19001a89724a",
+    "productDevelopmentSha": "9d6735c65cb4c5684c1d062757af041fa15ac1eb",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "1a1813c24002500eb2e8667f963f453c957f352f",
+    "productDevelopmentTree": "f48f5ed698195d399910b1e0ce3be3614536adfd",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live Product main/development and Design System main refs were re-read after PR #655 and before this documentation PR. Product had 5 refs and one open PR (#634); this temporary authoring branch raises the count during review. Main remains the stable production line and development the selective integration buffer; no whole-tree merge is recommended."
+    "meaning": "Exact live ref and recursive-tree refresh after Product PR #656 and its verified cleanup. Product main stayed stable; development is the selective integration buffer. At capture Product had 5 refs, one open PR (#634), and 16 open issues; Design System had 2 refs and no open PR/issues. No whole-tree merge is recommended. The authoring branch for this refresh is created after capture."
   }
 }
