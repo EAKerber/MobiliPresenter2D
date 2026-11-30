@@ -3606,9 +3606,14 @@
           "source": "Product PR #736 exact-head gates, post-merge source readback and dynamic-formatting adjudication",
           "sha": "f3a65660b2c78a5f7e5c4e7e506f6f78322080ed",
           "detail": "PR #736 exact head 69d6c5a01f34c3cfade6a61635eb30017a8a3940 passed ARC-13 inventory/provenance run #46532620794 and advisory plan run #46532620781, then squash-integrated into Product development at this SHA; Product main was not changed. The receipt pins app/admin/admin.js blob daf18af367d98bd435a9d882d848311cf2866efb and records two dynamic count summaries as ui-visible while preserving counts as model data; the third title-plus-suffix expression remains held because its title may be V5-authored. Two of three exact dynamic rows have source-review dispositions, but the overlay is not canonical inventory classification: all 1,035 generated occurrences remain unreviewed and LOC-006 stays partial. No runtime, accessibility, or hosted Admin proof is claimed."
+        },
+        {
+          "source": "Product development exact-source review batch 2: 21 Admin UI/accessibility candidates",
+          "sha": "b16a7f2e23e8249954219d232c66fc5ef2a082ee",
+          "detail": "At the pinned Product development source, a bounded review records 18 source-role dispositions and 3 mixed-provenance holds. Receipt docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-adjudication-2026-11-30.json is pinned by blob f384df9cefeff4d4b24318f8fa312ab5f8ab4784; overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json is pinned by blob 2e79a1e2a74361638b126d4cb0bd0f0acc0636ab. The ARC-13 workflow now validates the overlay for PR and push runs. The generated inventory remains 1,035/1,035 unreviewed and no application source changed. This is semantic/source provenance only; exact-head gates and integration have not yet been observed, and no runtime, visual, screen-reader, or hosted Admin evidence is claimed."
         }
       ],
-      "nextAction": "Continue with the three dynamic-formatting candidates using exact generated-row pins; keep the 21 fixed UI/accessibility candidates, five configuration candidates, two runtime-mixed cases and generic polyfill held unless their source authority can be separated. Preserve generated inventory rows as unreviewed."
+      "nextAction": "After this review batch passes the exact-head ARC-13 and plan gates and integrates into development, refresh the current candidate lineage against the exact post-merge inventory and overlay set. Then resume bounded review of product/configuration candidates; keep mixed runtime and unresolved data authorities held. Do not change generated inventory classifications as a side effect."
     },
     {
       "order": 107,
