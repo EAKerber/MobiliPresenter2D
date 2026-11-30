@@ -1,0 +1,70 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Additive review overlay for two exact Admin summaries that combine catalog labels with numeric model counts; the title-based mixed candidate remains held and generated inventory remains unreviewed.",
+  "status": "bounded-reviewed-with-hold",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match exact candidate ID and complete source/location/sink/expression/owner/route fields; unrelated rows may change."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    }
+  },
+  "taxonomy": [
+    "ui-visible"
+  ],
+  "expectedItemCount": 2,
+  "expectedCounts": {
+    "ui-visible": 2
+  },
+  "items": [
+    {
+      "id": "15282cec1e40ad17",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1169,
+        "column": 54,
+        "sink": "property:textContent",
+        "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.selectedCountSuffix}`",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "A UI summary combines a fixed catalog label and suffix with a model-derived selected-item count. Classify the rendered summary role; the count and complete runtime value remain dynamic and must not be moved into fixed catalog copy."
+      }
+    },
+    {
+      "id": "b98cf559b9d16ce2",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1149,
+        "column": 49,
+        "sink": "property:textContent",
+        "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.availableCountSuffix}`",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "A UI summary combines a fixed catalog heading and suffix with a model-derived available-item count. Classify the rendered summary role; the count and complete runtime value remain dynamic and must not be moved into fixed catalog copy."
+      }
+    }
+  ]
+}
