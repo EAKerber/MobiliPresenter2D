@@ -760,6 +760,11 @@
           "source": "Product M2D live snapshot run #46456956956 after PR #691",
           "sha": "1e811fced8cfd93025e7ad7dcfa3c1918c83be32",
           "detail": "Exact post-merge readback pinned Product main@7ed8afca55270793ba2e1efc1e29226c86624706, development@1e811fced8cfd93025e7ad7dcfa3c1918c83be32, Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c and plan@59bb530b14172eb9772b9f89bb62272173f4381c. 125 IDs, 22 M2D unit tests passed, exact tree readback and stable refs; graph pilot reported 10 declared edges, 0 invalid/cycles, five reviewable slices and three asserted-dependency warnings. Agent-authority notes contain no human dispositions. Artifact #15395838348 digest sha256:d69640da52077f11eadf143f6c5b453228e61a09ad70665d572910c3f2f70a4f expires 2026-12-14. Structural snapshot only; TST-001 remains partial."
+        },
+        {
+          "source": "Product M2D live snapshot run #46459640468 after PR #692",
+          "sha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
+          "detail": "Exact readback pinned main@7ed8afca55270793ba2e1efc1e29226c86624706, development@0f9e1756e28d75a9cfa8ba789c060352c07e73d9, Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c and plan@59bb530b14172eb9772b9f89bb62272173f4381c. 125 IDs; 22 M2D tests passed; 10 declared graph edges, 0 invalid/cycles; five candidate slices and three asserted dependency warnings. Artifact #15398665921 digest sha256:625ab94aab627605e8896acaef8c0af54b3cfba37077e1996a046059883b2af3 expires 2026-12-14. Structural evidence only; TST-001 stays partial."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -3846,10 +3851,10 @@
     "targetStatus": "conditional_not_supported_yet",
     "latestReadback": {
       "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 39,
-      "workflowRunId": 46456956956,
+      "runNumber": 40,
+      "workflowRunId": 46459640468,
       "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
-      "productDevelopmentSha": "1e811fced8cfd93025e7ad7dcfa3c1918c83be32",
+      "productDevelopmentSha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
       "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
       "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
       "registeredIds": 125,
@@ -3866,9 +3871,9 @@
         ],
         "humanDispositions": 0
       },
-      "artifactId": 15395838348,
-      "artifactDigest": "sha256:d69640da52077f11eadf143f6c5b453228e61a09ad70665d572910c3f2f70a4f",
-      "artifactExpiresAt": "2026-12-14T16:01:21Z",
+      "artifactId": 15398665921,
+      "artifactDigest": "sha256:625ab94aab627605e8896acaef8c0af54b3cfba37077e1996a046059883b2af3",
+      "artifactExpiresAt": "2026-12-14T16:15:08Z",
       "conclusion": "success",
       "elapsedSecondsMeaning": "automation_only"
     },
@@ -3894,6 +3899,6 @@
       "No merge or production authorization is implied by candidates"
     ],
     "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
-    "nextAction": "Classificar os 125 IDs entre trabalho meta, comportamento e evidência; corrigir os candidatos de extração (incluindo sufixos/ranges sem promovê-los a edges); revisar consumidores e gates contra código e heads exatos; fechar o denominador contrato × consumidor × critério e iniciar recibos humanos por sessão antes de estimar prazo."
+    "nextAction": "Validar a classificação candidata dos 125 IDs com critérios de aceitação; fechar contrato × consumidor efetivo × critério atômico para candidatos de comportamento; qualificar manualmente as referências normalizadas antes de adicioná-las ao grafo; manter gates compartilhados contados uma vez e iniciar recibos humanos prospectivos em sessão de execução."
   }
 }
