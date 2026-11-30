@@ -8,6 +8,17 @@ O repositório já contém a ferramenta M2D Operations V5, o grafo de dependênc
 
 O que faltou foi transformar a saída consultiva em rotina de revisão e recibo. Use este roteiro e preencha um recibo por recorte. O grafo informa dependências; a pessoa revisora decide aplicabilidade, escopo e autorização. Não apague avisos para fazer um recorte parecer pronto.
 
+## Diagnóstico do uso atual
+
+O uso do grafo não falhou por ausência da ferramenta: o workflow `.github/workflows/development-m2d-ops-live-snapshot.yml` executa `snapshot`, `validate`, `status`, `reconcile`, `candidates` e `context`; também falha diante de pin divergente, aresta inválida ou ciclo. O limite está depois do cálculo:
+
+- As notas `tools/m2d_ops/pilot-v5-notes.json` declaram `authority: agent_assertion_not_verified`. As 11 arestas são entradas declaradas/revisadas no arquivo, não descoberta independente pelo programa.
+- O estado `slice_review_candidate` é consultivo. Os cinco recortes não têm, no snapshot, uma disposição humana registrada por recorte; três mantêm avisos de dependência do objetivo completo.
+- A execução salva observação e relatórios em artefato de Actions com retenção de 14 dias. Isso ajuda a reproduzir a captura por um período curto, mas não é um recibo durável no registro.
+- O recibo atual não mede minutos ativos, espera ou retrabalho. Portanto, nem grafo, PR cycle time, nem checks permitem calcular esforço observado.
+
+**Falha de método identificada:** calcular dependências foi confundido com concluir a revisão operacional. A correção de piloto é exigir revisão humana rastreável, registrar justificativa/resultado em fonte durável e medir esforço prospectivamente. Não tornar o workflow obrigatório ou ampliar seu poder de bloqueio antes de validar essa rotina e conhecer a política efetiva de checks.
+
 ## Passos por rodada
 
 1. **Fixar a observação:** anotar ID da observação, SHA do commit, refs e blob do Plano v0.9. Confirmar que as refs ficaram estáveis durante a coleta. Se mudaram, atualizar a observação antes de interpretar.
