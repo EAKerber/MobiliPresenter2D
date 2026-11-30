@@ -308,9 +308,13 @@ def review_bites(candidates,notes):
                           if key.startswith('objective:') and by_key[key].get('dependency_hints')}
         omissions=[k for k in ('intent','acceptance','validation','rollback','destination') if not b.get(k)]
         scope_kind=b.get('scope_kind','objective')
-        invalid_scope=(scope_kind not in ('objective','slice') or
-                       (scope_kind=='slice' and
-                        (not b.get('scope') or b.get('objective_completion_claim') is not False)))
+        if scope_kind not in ('objective','slice'):
+            omissions.append('scope_kind')
+        elif scope_kind=='slice':
+            if not b.get('scope'): omissions.append('scope')
+            if b.get('objective_completion_claim') is not False:
+                omissions.append('objective_completion_claim=false')
+        invalid_scope=bool(omissions and (scope_kind not in ('objective','slice') or scope_kind=='slice'))
         external=b.get('external_blockers') or []
         state=('needs_refresh' if missing else
                'incomplete_proposal' if omissions or not members or invalid_scope else
