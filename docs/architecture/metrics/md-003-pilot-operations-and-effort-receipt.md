@@ -150,3 +150,123 @@ Depois, o check `plan` #141637302559 do run #46355113826 passou no head exato da
 A captura M2D seguinte, #46355785016, passou no próprio `development@82907cb` e mostrou o recorte como `slice_review_candidate`, sem bloqueador externo. Ela ainda registra `objective:TST-022: asserted_dependency_pending`. Isso confirma que a nota corrigida foi consumida pelo grafo depois da integração. Confirma apenas a elegibilidade para revisão desse recorte: não é aprovação humana, fechamento do TST-022, execução nos heads atuais de `main` e `development`, nem validação de toda a matriz de caminhos, contratos e consumidores.
 
 A causa observada foi uma combinação de evidência ligada à execução errada e validador que só checa a estrutura do grafo. O procedimento agora exige conferir a finalidade do workflow, o job/etapa realmente executado, o SHA e a conclusão antes de aceitar a aresta. Ainda não existe um verificador semântico automático; a revisão humana continua necessária. Nenhum código do produto ou gate crítico foi alterado.
+
+
+## Auditoria comparativa de PRs e método (30/11)
+
+A amostra abaixo foi inspecionada por diffs, arquivos tocados e checks de Actions. É uma comparação de composição e evidência, não de horas humanas. Datas de abertura/merge, linhas e quantidade de checks não são medidas de esforço.
+
+| Cadeia | PRs e escopo observado | Evidência e implicação |
+|---|---|---|
+| Ferramenta → parser → snapshot | [#517](https://github.com/EAKerber/MobiliPresenter2D/pull/517) ferramenta, docs, exemplos e testes (8 arquivos, +692); [#580](https://github.com/EAKerber/MobiliPresenter2D/pull/580) parsing de objetivos em negrito (4 arquivos, +54/−9); [#645](https://github.com/EAKerber/MobiliPresenter2D/pull/645) captura ao vivo (1 workflow, +146). | #517 declara 16/16 testes CLI e 518 caminhos comparados; #580 e #645 tiveram checks consultivos. Run posterior #46356690609 validou estrutura, não semântica. O grafo melhora visibilidade, mas não decide se uma aresta prova o consumidor/critério. |
+| Hygiene operacional | [#592](https://github.com/EAKerber/MobiliPresenter2D/pull/592) ferramenta/teste (2 arquivos, +237/−10); [#603](https://github.com/EAKerber/MobiliPresenter2D/pull/603) promoção equivalente em main; [#604](https://github.com/EAKerber/MobiliPresenter2D/pull/604) registros de disposição (2 arquivos); [#632](https://github.com/EAKerber/MobiliPresenter2D/pull/632) prova de aliases squash (6 arquivos). | Checks passaram com autorizações explícitas para aposentadoria de refs. Automatizar verificações repetitivas; preservar aprovação, identidade do alvo, retenção e trilha. Esta lane sensível não é modelo para reduzir gates de produto. |
+| Buyer DTO | [#621](https://github.com/EAKerber/MobiliPresenter2D/pull/621) alterou projeção runtime, teste, inventário e browser (5 arquivos, +86/−10). | Doze execuções de Actions passaram, incluindo fronteira do endpoint Buyer e sessão/Access. Exemplo de pacote pequeno, mas com gates diferentes por consumidor e autorização. |
+| DOM-010 Preview | [#634](https://github.com/EAKerber/MobiliPresenter2D/pull/634) fixture/infra (9 arquivos, +414/−1; ainda aberto); [#665](https://github.com/EAKerber/MobiliPresenter2D/pull/665) recibo manual Preview. | Fixture e checks exatos automatizam parte da coleta; ON/OFF no Preview dá evidência de ambiente, não autorização de produção. Separar automação, prova hospedada e aprovação. |
+| ARC-03/10 e denominador | [#679](https://github.com/EAKerber/MobiliPresenter2D/pull/679) seis obrigações amostradas; [#682](https://github.com/EAKerber/MobiliPresenter2D/pull/682) seis candidatas DOM-010 e índice 125 IDs; [#683](https://github.com/EAKerber/MobiliPresenter2D/pull/683) diagnóstico do uso do grafo e amostra Admin→Buyer. | A documentação recente liga critério, consumidor, SHA, run e limites. Continua sendo amostra; não fecha denominator nem DoD completos. |
+| Admin V5 → Buyer | [#661](https://github.com/EAKerber/MobiliPresenter2D/pull/661), 7 arquivos (+231/−17), dois scripts, workflow, docs e registro. | Admin e Buyer passaram em fixture local; resposta API foi interceptada, então grant/Identity/Blob hospedados não foram comprovados. Decompor renderização e autorização em obrigações distintas. |
+
+A evidência depois da adoção do M2D mostra melhor rastreabilidade de amostras, não aceleração comprovada. Não há minutos prospectivos comparáveis de implementação, documentação, espera e retrabalho antes/depois. PR #634 aberto também não fornece ciclo fechado. Assim, não há base para taxa confiável nem para declarar ≤10 dias úteis plausível hoje.
+
+### Método de piloto enxuto
+
+1. Trabalhar por cadeia vertical contrato→consumidor→critério atômico; mapear fontes e dependências no M2D com SHA/ref fixos.
+2. Conferir manualmente cada aresta contra workflow, job, etapa, SHA e resultado; dispor como aceita/rejeitada/desconhecida, com motivo. Zero ciclos/arestas inválidas é validação estrutural, não prova semântica.
+3. Agrupar obrigações que compartilham implementação e gate; registrar o run uma vez e referenciá-lo nas obrigações cobertas. PR, check ou ID não é unidade de esforço.
+4. Capturar prospectivamente minutos ativos por reconciliação, implementação, evidência/docs, validação e retrabalho. Medir espera separadamente com causa e dependência. Não inferir horas a partir de diff ou calendário da PR.
+5. Expandir de 125/125 âncoras de ID já verificadas para o denominador contrato×consumidor×critério, família por família; duas auditorias reconciliam divergências antes de publicar taxa.
+6. Manter unknown/partial se faltar consumidor, gate, autorização ou prova no destino exigido. Separar desenvolvimento, Preview, publicação e produção.
+
+**Acelerar sem perda de garantia:** PRs menores por cadeia, templates curtos, automação de captura de SHAs/paths/status, reutilização de evidência compartilhada ainda válida, paralelismo de tarefas independentes e evitar repetir auditoria de blob sem mudança. **Adiar explicitamente:** narrativa duplicada, relatórios gerais a cada PR e mapeamento exaustivo de toda a arquitetura antes de concluir fatias autônomas; registrar impactos e pendências. **Não reduzir:** gates críticos de segurança/autorização, CI aplicável, revisão e aprovação requeridas, DoD, estabilidade de main, separação de ambientes ou autorização de operações sensíveis.
+
+### Adoção e regras de parada
+
+Executar cinco pacotes representativos (runtime/autorização, Preview, documentação, TST-004 e TST-022). Sucesso: recibos reproduzíveis com SHA e escopo; dependências dispostas; gates compartilhados contados uma vez; ativo/espera/retrabalho separados; divergências reconciliadas; zero gate crítico contornado. Só então estimar faixa de capacidade e calendário com dependências e margem. Se a taxa medida não sustentar dez dias úteis, rejeitar o prazo como previsão e informar o gargalo. Parar a fatia afetada por ref instável, evidência conflitante, falha de gate crítico, falta de autorização, ciclo/dependência sem resolução ou risco a main; não contornar removendo gates.
+
+**Limites:** a amostra é intencional, mistura documentação, ferramenta, runtime e operação com riscos distintos, e ainda não mede esforço humano prospectivo. Volume de diff, checks e tempo de PR não foram convertidos em horas nem em IDs concluídos.
+
+## Readback do registro de execução (30/11)
+
+Leitura da ref `development` no momento desta observação: o registro Product `docs/architecture/plan-v0.9-execution-register.json` (blob `ad28311af2d4eba55e0860a58bec82ae40451fb8`) contém 125 IDs únicos. A distribuição atual de `reconciliation` é 22 `done`, 33 `partial` e 70 `unreviewed` (total 125); a leitura anterior usada nesta análise tinha 22/31/72. O estado editorial do plano não é estado de implementação.
+
+Dimensões independentes no mesmo snapshot: `local` 16 done / 10 partial / 99 unknown; `development` 21 done / 28 partial / 75 unknown / 1 not_applicable; `main` 11 done / 29 partial / 79 unknown / 6 not_present; `technicalValidation` 20 done / 27 partial / 75 unknown / 3 not_applicable; `approvalPublication` 4 done / 109 unknown / 12 not_applicable. Estas colunas não devem ser somadas como IDs nem colapsadas numa única taxa: representam destinos e gates diferentes.
+
+O Plano Diretor referenciado permanece no Design System `main`, blob `59bb530b14172eb9772b9f89bb62272173f4381c`. A captura foi uma leitura de conteúdo por refs remotas, não uma execução M2D no SHA atual; portanto, ela atualiza o readback estrutural dos contadores, mas não fecha denominator contrato×consumidor×critério, não mede esforço e não altera a estimativa de prazo. Antes de qualquer projeção, pin/reequilibrar as refs exatas e reconciliar as 70 linhas ainda `unreviewed`.
+
+## DOM-010: decomposição candidata dos critérios do plano (30/11)
+
+Fonte normativa: Design System `main`, Plano v0.9 blob `59bb530b14172eb9772b9f89bb62272173f4381c`, seção DOM-010, DoD específico de 30 itens. A tabela abaixo mapeia os itens para consumidores candidatos. Ela é uma leitura inicial do mesmo trecho normativo, não uma segunda auditoria independente e não altera o denominador canônico. Para obrigações contrato×consumidor×critério, itens que atravessam mais de um consumidor foram divididos (#09, #23 e #28). O critério #29 (executar testes DTO/endpoint/browser) é gate/evidência compartilhada, não uma obrigação de produto; contar cada run uma vez e associá-lo às linhas que realmente cobre. O item #30 é uma obrigação de registrar o limite da prova.
+
+A proposta contém 31 linhas candidatas para revisão, cobrindo os 29 critérios de comportamento/evidência do DoD; item #29 fica no mapa de gates. Há onze linhas com evidência parcial herdada de recibos DOM-010 anteriores, mas nenhuma foi revalidada no head atual nesta leitura. “Não verificado” significa ausência de prova conferida nesta decomposição, não falha do produto.
+
+| Critério do plano | Consumer candidato | Evidência/disposição atual |
+|---|---|---|
+| 01 — Confirmar campo no schema V5 | Schema/decoder V5 | Fixture V5 válido; não cobre regra de campo ausente. |
+| 02 — Campo ausente equivale a OFF | Projeção pública de configuração | Não verificado nesta decomposição. |
+| 03 — Rejeitar formatos inválidos | Validador do endpoint/configuração | Não verificado nesta decomposição. |
+| 04 — Controle aparece na aba Preços | Admin UI — formulário de preços | Admin browser #46341149900: controle encontrado e acionado no harness local. |
+| 05 — Controle indisponível se fonte não satisfaz V5 | Admin UI — capacidade da fonte | Não verificado nesta decomposição. |
+| 06 — Checkbox altera somente o rascunho | Admin UI/store de draft | Admin browser #46341149900 verifica draft sem write até Save (API em memória). |
+| 07 — Mensagem explicativa apropriada | Admin UI — feedback de publicação | Harness verifica mensagens de sucesso/erro; suficiência do texto explicativo não auditada. |
+| 08 — Parâmetro público não concede autorização | Endpoint público / limite de autorização | Não verificado nesta decomposição. |
+| 09 — Publicar ON somente em fixture controlada | Admin publish action + ambiente de fixture | Fixture de Preview começa OFF; ON no teste é projeção local. PR #665 reporta ON manual no Preview. |
+| 10 — Confirmar persistência e readback | Admin/configuração persistida | Readback local #46341149900 e Preview manual #665 (versões 4/5); não é prova de produção. |
+| 11 — Solicitar projeção pública 0.2 | Cliente de dados do Viewer | Fonte Buyer/Viewer pede 0.2; Preview #665 renderiza após ON. |
+| 12 — Schema 0.2 quando autorizado | Endpoint público / serializer | Render consistente com 0.2, mas corpo bruto da resposta não foi capturado. |
+| 13 — Expor somente basePriceCents elegível | Projeção pública | Scalar basePriceCents validado pelo consumidor; projeção hosted completa não capturada. |
+| 14 — Sem preço para módulo oculto | Projeção pública / filtro de elegibilidade | Não verificado nesta decomposição. |
+| 15 — Sem preço para regra inválida | Projeção pública / validação de regra | Não verificado nesta decomposição. |
+| 16 — Sem preço para valor zero | Projeção pública / validação de valor | Não verificado nesta decomposição. |
+| 17 — Sem fallback de priceBook | Projeção pública / origem autorizada | Não verificado nesta decomposição. |
+| 18 — Sem margens/regras administrativas | Projeção pública / whitelist | Não verificado nesta decomposição. |
+| 19 — Solicitar projeção legada 0.1 | Cliente de dados do Viewer / request sem header | GET sem header 0.1 reportado em Preview #665. |
+| 20 — 0.1 não contém preços | Endpoint público / serializer 0.1 | Resposta 0.1 sem basePriceCents reportada em Preview #665. |
+| 21 — Desativar permissão na fixture | Admin configuração / draft OFF | OFF/readback manual no Preview #665; confirmar autorização/rota em revisão. |
+| 22 — Publicar novamente | Serviço/ação autenticada de publicação | Publicação OFF/readback v5 reportada em Preview #665; sem autorização de produção. |
+| 23a — Revogar preços após OFF | Projeção/endpoint público | Sem corpo hosted pós-OFF; resultado inferido do Viewer e da leitura manual. |
+| 23b — Revogar o bloco de preço no cliente | Viewer UI após nova leitura | Viewer recarregado sem rótulo/valor após OFF na PR #665. |
+| 24 — Cache no-store | Endpoint HTTP / response headers | Não verificado nesta decomposição. |
+| 25 — Viewer remove bloco visual de preço | Viewer UI | Viewer recarregado sem bloco de preço após OFF na PR #665. |
+| 26 — Dimensões continuam exibidas | Viewer layout | Não verificado nesta decomposição. |
+| 27 — Rótulo distingue preço base de orçamento total | Viewer UI / texto | Preview #665 mostra rótulo “Valor base do módulo”. |
+| 28a — Responsivo | Viewer em breakpoints suportados | Não verificado nesta decomposição. |
+| 28b — Atualiza ao trocar seleção | Viewer state/selection | Não verificado nesta decomposição. |
+| 30 — Registrar garantia local versus publicação real | Registro de evidência/revisão | Fronteira Preview versus produção descrita na PR #665; revisão independente pendente. |
+
+**Revisão necessária antes de canonizar:** confirmar o consumidor real de cada linha nas fontes; decidir se critério pode ser provado por um gate compartilhado; validar os splits 09/23/28 e a unidade do item 30; mapear as 30 linhas do plano aos jobs/etapas e SHAs exatos; registrar aprovação/autorização onde aplicável. Até então, manter a amostra fora do denominator oficial e estados dos IDs inalterados. Minutos ativos, espera e retrabalho não foram capturados por esta leitura; não usar esta decomposição para calcular ritmo ou prazo.
+
+## Reconciliação de evidência DOM-010 com PR #634 e recibo #665 (30/11)
+
+A leitura do código e dos jobs exatos separa fixture local, fixture seed do Preview e interação manual hosted:
+
+- No head #634 `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`, o job [Admin browser #46341149900](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46341149900/job/141592886435) passou, incluindo a etapa “Verify native v5 admin Save and exact readback”. `tests/admin-v5-save-browser.cjs` substitui `getUser()` por usuário Admin stub e atende `/api/configuration` com estado em memória e validação V5 local. O fluxo verifica ON/OFF como rascunho antes de Save, write e readback após reload, conflito, readback adulterado, e estados de erro 404/503. Isso sustenta o comportamento do formulário e do cliente contra uma API de teste; **não** prova Identity, Blob ou persistência hospedada.
+- No mesmo head, [fixture-contract #46341149936](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46341149936/job/141592887273) passou as etapas de inspeção da fonte, contrato isolado da semente e atestação do marcador live para aquele deploy. A fixture grava somente com branch/PR/site/deploy/SHA permitidos, recusa registro existente e inicia em OFF; a função de preparação calcula também uma projeção ON local. O marcador live atesta `initialPricePublication=false`, não publica ON nem prova preço 0.2 hospedado.
+- A [PR #665](https://github.com/EAKerber/MobiliPresenter2D/pull/665) registra a inspeção manual no Deploy Preview da mesma fonte #634: Admin ON/readback na versão 4 e Viewer com “Valor base do módulo — R$ 900,00”; depois OFF/readback na versão 5 e Viewer sem rótulo/valor após reload; GET sem cabeçalho retorna 0.1, sete módulos, sem `basePriceCents`. O consumidor fonte pede 0.2 e valida o scalar antes de renderizar, mas o corpo bruto hosted 0.2 não foi capturado. É evidência do Preview, não de produção.
+
+**Impacto na tabela candidata:** critérios 01/04/06/07/10/21 têm cobertura parcial local/Admin; 09 e 22 têm prova de fixture OFF no Preview/ação ON-OFF reportada manualmente, enquanto ON na projeção foi calculada localmente. Critérios 11–13/19–20/23a–b/25/27 têm evidência parcial de consumidor e/ou Preview, com as ressalvas acima. Critérios 02–03/05/14–18/24/26/28a–b seguem sem prova ligada a esta cadeia. Critério 29: os dois jobs #634 citados passaram, mas não equivalem a executar toda a matriz DTO/endpoint/browser; não somar o mesmo run mais de uma vez. Critério 30 tem documentação da fronteira, ainda sem revisão independente. Nenhum item foi promovido a “done” nesta leitura; a amostra ainda depende de revisão independente e de verificar o mapeamento aos contratos ARC aplicáveis.
+
+**Limite:** os jobs #634 são do head exato `d8695cfc`; #665 documenta uma observação manual nesse mesmo Preview. Nenhum é execução atual de main/development ou validação de produção. Esforço humano ativo, espera e retrabalho não foram medidos prospectivamente.
+
+## Segundo recorte: Buyer DTO, consumidor e autorização (PR #621)
+
+A PR [#621](https://github.com/EAKerber/MobiliPresenter2D/pull/621), head exato `b8f499b733b6bd87a922c3630317a11f4f5bbaf7`, alterou `app/core/published-buyer-projection.js` para preservar `dimension` na allowlist explícita de eventos e ampliou `app/tools/test-published-buyer-projection.js`: eventos authored width/height/depth e dependências passam pelo projection/consume roundtrip; `adminOnlyNotes` é removido. A regressão corrigiu uma perda concreta entre o contrato V5 e o consumidor, sem alterar o browser script nessa PR.
+
+| ID candidato | Contrato × consumidor × critério atômico | Evidência/gate exato | Limite |
+|---|---|---|---|
+| TST002-buyer-private-grant | TST-002 × endpoint Buyer × negar antes do armazenamento quando faltar grant/sessão válida e falhar fechado em erro de sessão/Identity. | [Configuration endpoint authorization boundaries #46229455145](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46229455145/job/141241781525), job `configuration-boundaries`, etapa Buyer endpoint authorization boundary passou; o log também mostra o teste do DTO. | Harness com Identity, sessão e stores stubados/in-memory; não é confirmação de Identity ou Blob hospedados. |
+| DOM001-buyer-event-dto-dimension | DOM-001 × projeção DTO Buyer × manter `dimension` e semântica do evento authored na allowlist, removendo campos internos desconhecidos. | Mesmo run/job #46229455145; `app/tools/test-published-buyer-projection.js` termina `PASS` no exact head. O diff da #621 adiciona asserções para três eixos, dependency/event wire roundtrip e remoção de `adminOnlyNotes`. | Teste de projeção local; não comprova recebimento de uma gravação Admin hospedada. |
+| DOM001-buyer-detail-dimension-consumer | DOM-001 × detalhe do módulo Buyer × aplicar evento set-dimension e exibir largura ajustada de 1.100 mm no detalhe/fatos técnicos. | [Flow layout browser #46229455433](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46229455433/job/141241782286), job browser; log registra `M2D_BUYER_DIMENSION_CONSUMER PASS` no exact head #621. | Fixture V5 local/loopback, com rota `/api/buyer-configuration` interceptada. Não é a mesma gravação que passa pelo endpoint com grant. |
+
+No mesmo PR, o boundary job confirma separadamente negação sem grant antes de abrir storage, expiração, erro de sessão/Identity e leitura autorizada em fixture; isso não compõe uma única transação com o browser. A auditoria de inventário ARC-13 #46229455169 e o plano/inventory consultivo #46229455089 também passaram no exact head, mas são gates compartilhados de proveniência/impacto, não novas obrigações funcionais. O conjunto de 12 Actions runs ligados à PR #621 concluiu com sucesso; não converter 12 checks ou o diff de +86/−10 em 12 unidades ou horas.
+
+**Decomposição e status:** três linhas candidatas, para duas IDs do plano, cobrindo DTO, renderer e autorização. Evidência automatizada forte para o limite local e os gates separados; evidência hospedada não foi estabelecida. `DOM-001` e `TST-002` permanecem parciais no registro. As linhas não são ainda canônicas: precisam de auditoria independente contra o DoD integral de cada ID e seus consumidores. Esforço humano ativo, espera e retrabalho da PR #621 não foram registrados; duração calendário de criação→merge é excluída da estimativa.
+
+
+## Por que o snapshot M2D não aparece nas PRs (reauditoria de workflow, 30/11)
+
+A configuração atual explica a ausência sem indicar que o binário/grafo esteja faltando:
+
+- `.github/workflows/development-m2d-ops-live-snapshot.yml` só dispara em `push` para `development`, com filtros do workflow, `tools/m2d_ops/**`, registro e `design-system/**`. O próprio job faz checkout explícito de `ref: development`, depois fixa Product `main`/`development` e Design System `main`, executa os testes próprios do M2D e captura o snapshot entre refs estáveis.
+- `.github/workflows/development-test-impact-plan.yml` dispara em PR para `development`, mas seu job `plan` testa o seletor/inventário e calcula bundles afetados no SHA da PR. Não chama o snapshot M2D nem as etapas `snapshot/validate/reconcile/candidates/context`.
+- Portanto, o run consultivo da PR #684 (#46363003458) não é uma execução do grafo. Isso é consistente com a implementação: chamar o workflow live tal como está numa PR produziria leitura fixada na branch `development`, não do head candidato. É um limite deliberado/real do desenho do workflow, não evidência de que a ferramenta seja indisponível.
+
+**Implicação para o piloto:** para avaliar uma alteração da ferramenta/notas/registro, a captura confiável ocorre depois que a mudança chega autorizadamente a `development`; isso preserva comparação de refs ao vivo e não atribui ao candidato um snapshot da base. Se o processo exigir decisão do grafo antes da integração, será necessário um modo candidato separado que faça checkout do `pull_request.head.sha`, fixe o plano DS e leia as refs sem escrita; não reutilizar o job atual fingindo que cobre esse SHA. Não adicionar esse modo ou gate neste piloto sem desenhar e revisar a autoridade, os filtros e os artefatos. Até que exista tal modo, manter o plano PR como checagem de impacto e usar o snapshot M2D pós-integração como readback consultivo; a disposição humana por obrigação/aresta ainda é necessária.
