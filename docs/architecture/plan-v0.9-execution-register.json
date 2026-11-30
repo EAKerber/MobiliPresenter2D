@@ -3591,9 +3591,14 @@
           "source": "Product PR #730 exact-head gates, development integration, and current LOC-006 lineage",
           "sha": "8f28de736a74f05d0135c21b7b33e78a485a54f7",
           "detail": "PR #730 adicionou 18 disposições em overlay separado: 6 identificadores/referências, 2 mensagens de estado, 2 rótulos finitos e 8 sinks diagnósticos (sem classificar seus valores como copy fixa). O head exato 7bed9b3f368b9b1ec3579292599cd2b4def954a8 passou ARC-13 run 46525721074 (quatro overlays validados) e plano run 46525720842. Squash-integrada em development@8f28de736a74f05d0135c21b7b33e78a485a54f7; a comparação remota confirma o SHA de merge. A linhagem docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2222Z.json tem blob e1fa92e641cd83adbaef0db393f8ca9198be7f48, 64 candidatos restantes e mantém 1.035 entradas geradas como unreviewed. Product main@7ed8afca55270793ba2e1efc1c29226c86624706 e Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c permanecem inalteradas. LOC-006 segue parcial."
+        },
+        {
+          "source": "Product PR #732 exact-head validation and development readback; current LOC-006 lineage",
+          "sha": "a5fb536d9925b9e6d97c68b0389ff1d9a1a2e171",
+          "detail": "PR #732 adicionou 30 disposições no quinto overlay: 29 classificadas (14 referências DOM, 2 símbolos decorativos, 1 estado dinâmico do paginador, 1 dado de email, 2 rótulos fixos, 7 conteúdos V5 e 2 conteúdos comerciais de catálogo) e um polyfill genérico retido como unknown. O head d5b283c420049d7e9d9cc58b7df07a7b354e1fc9 passou ARC-13 run 46527893920 (cinco overlays validados) e plano run 46527894198. Integrada em development@a5fb536d9925b9e6d97c68b0389ff1d9a1a2e171; comparação remota confirma o SHA de merge. A linhagem docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2235Z.json blob 1a8eca4308aeeb4c212fdd5be60f0160ff5ecc6c registra 35 IDs residuais, com 8 holds e 1.035 ocorrências geradas ainda unreviewed. Product main@7ed8afca55270793ba2e1efc1c29226c86624706 e Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c permanecem inalteradas. LOC-006 segue parcial."
         }
       ],
-      "nextAction": "Revisar os 35 candidatos restantes de interface/acessibilidade, 15 referências técnicas, 2 símbolos e 5 casos de formatação dinâmica; manter em espera os 5 casos de configuração e 2 de runtime com autoridade mista. Preservar LOC-006 parcial até comprovar o DoD completo."
+      "nextAction": "Revisar os 24 candidatos restantes de interface/acessibilidade e 3 casos de formatação dinâmica; manter em espera 5 candidatos de configuração, 2 casos de runtime mistos e 1 polyfill genérico enquanto a autoridade das fontes não puder ser separada."
     },
     {
       "order": 107,
