@@ -112,5 +112,125 @@
     "reworkMinutes": null,
     "reason": "The three rows are a separate DOM-010 runtime candidate slice; no validated shared weighting or effort measurement exists."
   },
-  "nextAction": "Complete authenticated Admin ON/save/readback, verify the exact public V5 0.2 and legacy V1 0.1 projection behavior on this preview, then classify these candidate obligations against the canonical plan before changing completion states."
+  "nextAction": "Complete authenticated Admin ON/save/readback, verify the exact public V5 0.2 and legacy V1 0.1 projection behavior on this preview, then classify these candidate obligations against the canonical plan before changing completion states.",
+  "normalizedPreviewObligationSample": {
+    "schema": "PlanV09ObligationSample/1",
+    "unit": "Candidate obligation = contract × actual consumer × atomic acceptance criterion; rows remain outside canonical denominator pending independent reconciliation.",
+    "obligations": [
+      {
+        "candidateId": "DOM010-admin-on-persisted-readback",
+        "contract": "DOM-010/ARC-12",
+        "consumer": "Admin V5 configuration",
+        "criterion": "Authorized ON change persists and reads back as the new V5 configuration version.",
+        "evidenceState": "partial_preview_manual_receipt",
+        "source": "PR #665 reports ON/readback version 4 on exact Preview; non-production only."
+      },
+      {
+        "candidateId": "DOM010-public-projection-priced-scalar",
+        "contract": "DOM-010/ARC-12",
+        "consumer": "Public API schema 0.2",
+        "criterion": "Authorized projection exposes only validated basePriceCents when enabled.",
+        "evidenceState": "partial_no_raw_02_body",
+        "source": "Consumer source requests 0.2 and validates basePriceCents; Viewer output is consistent with the priced projection, but raw hosted 0.2 body was not captured."
+      },
+      {
+        "candidateId": "DOM010-viewer-renders-enabled-price",
+        "contract": "DOM-010/ARC-12",
+        "consumer": "Viewer",
+        "criterion": "Viewer renders the permitted base price while publication is ON.",
+        "evidenceState": "partial_preview_manual_receipt",
+        "source": "PR #665 reports R$ 900,00 for Módulo 01 on exact Preview; source validates 0.2 before rendering."
+      },
+      {
+        "candidateId": "DOM010-admin-off-persisted-readback",
+        "contract": "DOM-010/ARC-12",
+        "consumer": "Admin V5 configuration",
+        "criterion": "Authorized OFF change persists and reads back as the new V5 configuration version.",
+        "evidenceState": "partial_preview_manual_receipt",
+        "source": "PR #665 reports OFF/readback version 5 on exact Preview."
+      },
+      {
+        "candidateId": "DOM010-viewer-removes-revoked-price",
+        "contract": "DOM-010/ARC-12",
+        "consumer": "Viewer",
+        "criterion": "Viewer removes price after publication is disabled and the page reloads.",
+        "evidenceState": "partial_preview_manual_receipt",
+        "source": "PR #665 reports label/value absent after OFF and reload."
+      },
+      {
+        "candidateId": "DOM010-legacy-projection-no-price",
+        "contract": "DOM-010/ARC-12",
+        "consumer": "Public API legacy schema 0.1",
+        "criterion": "No-header request yields legacy 0.1 projection without basePriceCents.",
+        "evidenceState": "partial_preview_manual_receipt",
+        "source": "PR #665 reports seven modules and no basePriceCents on exact Preview."
+      }
+    ],
+    "canonicalDenominatorChanged": false,
+    "reasons": [
+      "DOM-010 lists 30 DoD criteria; this six-row bounded sample does not reconcile all of them.",
+      "One row relies on rendered output plus exact consumer source because raw 0.2 response was not captured.",
+      "No production authorization or publication is established."
+    ]
+  },
+  "effortReceipt": {
+    "type": "agent_read_only_investigation",
+    "start": "2026-11-30T05:00:41Z",
+    "end": "2026-11-30T05:08:24Z",
+    "activeElapsedMinutes": 7.7,
+    "externalBlockedWaitMinutes": 0,
+    "productReworkMinutes": 0,
+    "humanDeveloperActiveMinutes": null,
+    "humanImplementationMinutes": null,
+    "forecastEligible": false,
+    "note": "Read-only source/evidence audit; includes one corrected query mistake. Do not use as implementation throughput."
+  },
+  "latestM2DReadback": {
+    "runId": 46356690609,
+    "jobId": 141642348519,
+    "exactTestedHead": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+    "result": "PASS",
+    "checkedRegisteredIds": 125,
+    "toolUnitTests": "21 passed; tests of M2D Operations itself, not product acceptance.",
+    "graph": {
+      "reviewedEdges": 10,
+      "invalidEdges": 0,
+      "cycles": 0
+    },
+    "bites": [
+      {
+        "id": "BT-DOM-010-preview-viewer-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": [],
+        "externalBlockers": []
+      },
+      {
+        "id": "BT-TST-00-admin-buyer-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": [
+          "TST-002"
+        ],
+        "externalBlockers": []
+      },
+      {
+        "id": "BT-TST-00-v5-gate-map-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": [
+          "TST-004"
+        ],
+        "externalBlockers": []
+      },
+      {
+        "id": "BT-TST-60-impact-history-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": [
+          "TST-022"
+        ],
+        "externalBlockers": []
+      }
+    ],
+    "currentHeadCaveat": "This run is on the parent of the subsequent docs-only development commit 2345a6e; it is not a run on current development head. Candidate status is advisory and does not close any ID.",
+    "interpretation": "Dependency graph is being executed for bounded pilot slices. Ten reviewed edges are not proof of complete 125-ID dependency coverage; three candidate slices retain asserted-dependency warnings."
+  },
+  "updatedAt": "2026-11-30T05:17:00Z"
 }
