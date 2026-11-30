@@ -57,3 +57,16 @@ The test caller is therefore resolved, but no exact successful run for it at the
 - Preserve the Viewer public-price flag and the Buyer grant boundary as separate contracts.
 - TST-002 and DOM-001 remain partial; exact persisted Admin-to-Buyer record continuity is not proven.
 - Keep local fixture evidence distinct from hosted Identity/Blob behavior.
+
+
+## Atualização após a PR #661 — prova local do registro Admin → Buyer
+
+**Captura:** 2026-11-30T01:32:46Z. **PR:** #661, base `development@5e7b1cabd367743a93cdbd958e0d2894584ec721`; head de código testado `c0e507088eba3070c8bc5caf92b672b09e440514`.
+
+- `Admin hierarchy browser`, run #46335043758: sucesso no head exato; inclui o teste de save/readback Admin.
+- `Flow layout browser`, run #46335043756: todos os passos passaram. O log confirma `M2D_ADMIN_V5_BUYER_FIXTURE_READY`, `M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS` e `M2D_BUYER_V5_PRICE_CONSUMER PASS`. Artefato #15339298811, SHA-256 `b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd`.
+- `Development test impact plan`, run #46335043695: sucesso.
+
+O Admin salvou `itemBase[module-01] = 123456` centavos, confirmou a releitura no V5 e exportou uma fixture temporária. O teste Buyer carregou esse mesmo registro, aplicou a projeção real e renderizou `1.234,56`. A resposta do endpoint foi interceptada no teste; a suite separada continua responsável pela autorização e limites do endpoint.
+
+**Disposição:** a lacuna sintética local Admin→Buyer foi coberta. DOM-001 e TST-002 permanecem parciais até fechar os demais contratos e evidências. A prova não cobre Identity, sessão/grant real, Netlify Blob, publicação hospedada ou aceitação do Viewer. O workflow Buyer já era alcançável por PR; a PR adiciona a execução sequencial do Admin e a passagem da fixture no mesmo job.
