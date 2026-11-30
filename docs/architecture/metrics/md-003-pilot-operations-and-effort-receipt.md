@@ -318,3 +318,10 @@ A reserva de 20% é uma regra de planejamento proposta para o piloto, não um in
 - **Parar a fatia afetada** diante de ref instável, SHA divergente, relação inválida/cíclica, evidência contraditória, gate crítico falho, falta de autorização ou risco à estabilidade de main. Não acelerar removendo gates, misturando desenvolvimento/publicação/produção ou convertendo fila de PR em esforço.
 
 **Registro inicial da medição:** nenhuma sessão humana foi reportada neste recibo; campos de minutos são desconhecidos, não zero. O próximo incremento deve começar o log prospectivo antes da análise/implementação da primeira obrigação. Revisar a cada cinco recibos completos; se a captura consumir mais que a decisão que informa ou não mudar a ordem do trabalho, simplificar o recibo sem perder identidade de obrigação, evidência, tempo ativo e espera.
+
+
+## Adjudicação independente Admin→Buyer e readback do Preview (30/11)
+
+O relatório MD-003 Admin→Buyer conserva a diferença entre cinco asserções observáveis e quatro agrupamentos das auditorias independentes. O julgamento provisório agrupa três cadeias candidatas: round-trip Admin; entrega local do mesmo fixture pela projeção até o preço renderizado no Buyer; e fronteira separada de concessão do Buyer, ainda UNKNOWN. Nenhuma entra no denominador canônico antes do manifesto contrato × consumidor × critério; ARC por cadeia também permanece UNKNOWN. Escrita/leitura e projeção/renderização permanecem subasserções, sem contagem automática como obrigações distintas.
+
+No Preview #634 (d8695cfc, deploy 6b0cdf6fdb1c1999eb5bd562), a sessão autenticada carregou o editor de hierarquia V5 e mostrou a configuração carregada. Não houve gravação/publicação; isso não substitui a prova ON/OFF do Viewer nem a prova de produção. As fontes da amostra #661 mantêm os mesmos blobs em development@5806b0b; os runs continuam históricos, não uma execução do head atual. Minutos ativos, espera e retrabalho continuam não medidos.
