@@ -374,3 +374,16 @@ O snapshot live [run #46492163887, execução #53](https://github.com/EAKerber/M
 | Artefato | #15411209398; SHA-256 `5c1f5979cf9d5e741b9ef0cf02788c76959c176ae2810293d99129d8a8621b5b`; expira em 14/12/2026. | Evidência auxiliar temporária; este recibo mantém a leitura principal. |
 
 **Limite:** run estrutural consultivo não aprova dependências, não valida Admin/Buyer, não fecha IDs e não mede esforço. Os runs funcionais da PR #661 permanecem históricos, sem repetição no head atual. O próximo passo é continuar a adjudicação das obrigações e registrar esforço humano prospectivamente, com espera e retrabalho separados.
+
+## Recibo M2D após a integração da PR #710 (30/11)
+
+O snapshot live [run #46494315264, execução #54](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46494315264) concluiu com sucesso em Product `development@d7370ddb11cb63e546b4c004621226c904446cf5`. Durante a captura, Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`, Product `development@d7370ddb11cb63e546b4c004621226c904446cf5` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` permaneceram estáveis. O pin do plano v0.9 foi `59bb530b14172eb9772b9f89bb62272173f4381c`.
+
+| Sinal | Resultado | Interpretação |
+|---|---|---|
+| Inventário estrutural | 125 IDs registrados; 561 caminhos de diferença entre as árvores Product; a lista coincide exatamente com o `git diff --name-only` independente. | Confirma somente a leitura estrutural e sua reprodutibilidade; não fecha o denominador contrato × consumidor × critério. |
+| Testes da ferramenta | 22 testes próprios de `tools/m2d_ops` passaram. | São testes da ferramenta M2D, não testes de aceitação do produto. |
+| Grafo piloto | 10 arestas declaradas; 0 inválidas; 0 ciclos. | BT-TST-60 continua `slice_review_candidate`, com aviso `asserted_dependency_pending` de TST-022 e sem bloqueador externo. Não é aprovação humana nem fechamento de TST-022. |
+| Artefato | #15414225669; SHA-256 `99a398e391de9a81ef72eb69a105f2aa6295972f18e8b784d2bf4bfa7c73a167`; expira em 14/12/2026. | Evidência auxiliar temporária; este recibo preserva a leitura principal. |
+
+**Limites:** o snapshot confirma refs estáveis, a consistência estrutural e os testes da ferramenta. Não valida os consumidores funcionais, não aprova relações do grafo, não fecha objetivos nem mede minutos ativos, espera ou retrabalho. O run #46494315382 no mesmo SHA foi um evento `push`: inventário passou, mas o job `plan` foi pulado. A evidência de TST-022 permanece limitada ao job plan bem-sucedido no head exato da PR #676, conforme registrado acima; esse recorte não demonstra a matriz completa de impacto.
