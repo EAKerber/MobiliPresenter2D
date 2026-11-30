@@ -22,10 +22,12 @@ const base={
 };
 const on=project({...base,viewerPricePublication:{enabled:true}},catalog,scene);
 const off=project({...base,viewerPricePublication:{enabled:false}},catalog,scene);
+const hiddenDeepLink=project({...base,initialState:{...base.initialState,viewerEntities:Object.fromEntries(ids.map(id=>[id,id!=="module-01"]))}},catalog,scene);
 const venue="http://127.0.0.1:8123";
 await mkdir("artifacts/viewer-base-price",{recursive:true});
 let total=0;
 let consumerScenarios=0;
+let hiddenDeepLinkScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
@@ -104,9 +106,29 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    if(width===390)await page.locator(".block-overview").screenshot({path:`artifacts/viewer-base-price/${name}-${width}-${theme}-${permission}.png`,animations:"disabled"});
    await context.close();total++;
   }
+  const hiddenContext=await browser.newContext({viewport:{width:390,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:"light",reducedMotion:"reduce"});
+  await hiddenContext.route("**/api/public-modules",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(hiddenDeepLink)}));
+  const hiddenPage=await hiddenContext.newPage(),hiddenErrors=[];
+  hiddenPage.on("pageerror",error=>hiddenErrors.push(error.message));
+  await hiddenPage.goto(venue+"/viewer/?module=module-01",{waitUntil:"domcontentloaded",timeout:30000});
+  await hiddenPage.locator(".overview-title").waitFor({state:"visible",timeout:12000});
+  const fallback=hiddenDeepLink.modules.find(module=>module.id==="module-02");
+  assert(fallback,"hidden deep-link fixture includes the first visible module");
+  assert.equal(await hiddenPage.locator(".overview-title").innerText(),fallback.title,"hidden deep link falls back to the first visible published module");
+  assert.ok((await hiddenPage.locator("#sceneSelection").innerText()).includes(fallback.title),"scene caption follows the safe fallback");
+  const hidden=hiddenPage.locator('#sceneStage [data-select-scene-entity="module-01"]');
+  assert.equal(await hidden.isVisible(),false,"hidden deep-link target is not rendered as an available hotspot");
+  assert.equal(await hidden.getAttribute("aria-pressed"),"false","hidden target is not selected");
+  assert.equal(await hidden.getAttribute("aria-disabled"),"true","hidden target remains disabled");
+  assert.equal(await hiddenPage.locator('#sceneStage [data-select-scene-entity="module-02"]').getAttribute("aria-pressed"),"true","first visible fallback is selected");
+  assert.deepEqual(hiddenErrors,[]);
+  hiddenDeepLinkScenarios++;
+  await hiddenContext.close();
  }finally{await browser.close();}
 }
 console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:16}));
 assert.equal(total,16);
 console.log("VIEWER_PUBLIC_CONSUMER_RESULT",JSON.stringify({passed:consumerScenarios,expected:2}));
 assert.equal(consumerScenarios,2,"Chromium and WebKit must each cover the published Viewer consumer path");
+console.log("VIEWER_HIDDEN_DEEPLINK_RESULT",JSON.stringify({passed:hiddenDeepLinkScenarios,expected:2}));
+assert.equal(hiddenDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to a hidden module");
