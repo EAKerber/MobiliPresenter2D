@@ -892,9 +892,14 @@
           "source": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md; Product PR #694 exact-head and post-merge gates",
           "sha": "50fcbab6cf1ee39d1608f407620ea031eb81a487",
           "detail": "Adds one bounded public Viewer assertion-to-consumer slice: production projection fixture to deep-link selection, overview/details, scene caption/hotspot, technical width and cross-module continuity. PR #694 head 48d743d151bf27a3eea4405eef4a8b61c74a3d8f passed Viewer contract #46465062459 and impact plan #46465062420; integrated development run #46465431735 and plan #46465431228 passed. Initial browser assertion failed on omitted empty requirements and was corrected before final green. Browser evidence covers Chromium/WebKit and intercepted in-memory fixture; hidden/unpublished deep-link denial and hosted Identity/Blob/publication remain untested. TST-002 matrix remains partial."
+        },
+        {
+          "source": "Product PR #696 exact-head hidden deep-link browser gate and development integration",
+          "sha": "1ca7e6ca2924f794f5e7f03565b4a4b5d6ec84e7",
+          "detail": "PR #696 exact head 5ce73e960f95949192299694a311a5a1a287c681 passed Viewer contract run #46468247402 and impact-plan run #46468247384; squash-integrated into Product development at 1ca7e6ca2924f794f5e7f03565b4a4b5d6ec84e7. Added a public projection with module-01 hidden, then requested ?module=module-01 in Chromium and WebKit. Both selected visible module-02, kept the scene caption aligned, and exposed module-01 hotspot as hidden, unselected and disabled. This proves hidden-but-present-in-projection behavior in an intercepted in-memory fixture; it does not prove a link to an ID absent from the publication allowlist, hosted endpoint, Identity/Blob or production behavior. No separate post-merge Viewer gate is claimed."
         }
       ],
-      "nextAction": "Extend the matrix across the remaining public Viewer and authorization consumers, including hidden/unpublished negative deep links and hosted boundaries where applicable; keep each assertion tied to its contract, risk, fixture class, and exact gate. Do not count this slice as full TST-002 closure."
+      "nextAction": "Extend the matrix across remaining public Viewer and authorization consumers, including direct links to IDs absent from the publication allowlist and hosted boundaries. Tie each assertion to its contract, risk, fixture class and exact gate; keep TST-002 partial."
     },
     {
       "order": 21,
@@ -2750,9 +2755,14 @@
           "source": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md; Product PR #694 exact-head and post-merge gates",
           "sha": "50fcbab6cf1ee39d1608f407620ea031eb81a487",
           "detail": "Bounded public Viewer consumer slice integrated into development by squash from PR #694 (head 48d743d151bf27a3eea4405eef4a8b61c74a3d8f). Exact PR Viewer contract run #46465062459 and impact plan #46465062420 passed; post-merge Viewer contract #46465431735 and impact plan #46465431228 passed. The first browser candidate 63717cee48f9613520bf866af6396267fba4abea failed because the projection omits empty requirements; the assertion was corrected and final head passed. Covers selected published/visible targets and representative Viewer surfaces only. Hidden/unpublished deep-link rejection, hosted endpoint/publication, Identity/Blob, full DOM-012 DoD, and main destination were not established. Supabase Preview skipped because no DB branch was attached."
+        },
+        {
+          "source": "Product PR #696 exact-head hidden deep-link browser gate and development integration",
+          "sha": "1ca7e6ca2924f794f5e7f03565b4a4b5d6ec84e7",
+          "detail": "PR #696 exact head 5ce73e960f95949192299694a311a5a1a287c681 passed Viewer contract run #46468247402 and impact-plan run #46468247384; squash-integrated into Product development at 1ca7e6ca2924f794f5e7f03565b4a4b5d6ec84e7. Added a public projection with module-01 hidden, then requested ?module=module-01 in Chromium and WebKit. Both selected visible module-02, kept the scene caption aligned, and exposed module-01 hotspot as hidden, unselected and disabled. This proves hidden-but-present-in-projection behavior in an intercepted in-memory fixture; it does not prove a link to an ID absent from the publication allowlist, hosted endpoint, Identity/Blob or production behavior. No separate post-merge Viewer gate is claimed."
         }
       ],
-      "nextAction": "Expand the consumer/risk matrix to the remaining Viewer surfaces and negative hidden/unpublished deep-link behavior; obtain hosted public 0.2 endpoint/publication evidence where applicable. Reconcile main separately before changing its status; keep DOM-012 partial until its full DoD is proven."
+      "nextAction": "Test a direct link to an ID absent from the published module allowlist and obtain hosted public 0.2 endpoint/publication evidence where applicable. Reconcile main separately; keep DOM-012 partial until all consumers and its full DoD are proven."
     },
     {
       "order": 85,
