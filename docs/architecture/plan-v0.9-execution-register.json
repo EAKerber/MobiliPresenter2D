@@ -196,6 +196,11 @@
           "source": "Product M2D Operations live snapshot run #46328443486",
           "sha": "9d6735c65cb4c5684c1d062757af041fa15ac1eb",
           "detail": "The post-#656 Operations job completed successfully; its steps include pinning live refs, unit tests, capture/validation of the real repository snapshot, and confirming source refs did not move during capture. The workflow attached no artifact. The ref SHAs and tree comparison in the new MD-001 map were independently read back from GitHub. This run does not by itself close the full MD-001 issue/consumer inventory."
+        },
+        {
+          "source": "Product M2D Operations live snapshot run #46329596500 after PR #657",
+          "sha": "5c7581986c90824290d1a4b85a23a5f8fc130156",
+          "detail": "The post-#657 Operations job succeeded, including live-ref pinning, Operations unit checks, real repository snapshot capture/validation, and confirmation refs stayed stable. No artifact was attached; current branch/tree values were independently read back through GitHub API."
         }
       ],
       "nextAction": "For #227, keep its own issue acceptance criteria as the feature-level contract; record the absence of a feature-specific ARC as unknown rather than inventing an allocation or calling the active feature N/A. Keep ARC-12 related, not issue-authored, for #212/#213. Finish exact ARC/consumer/destination review on the remaining unresolved issue rows, preserve unknowns, and rerun BT-00 on the exact PR head. Do not treat #634's hosted Admin/Viewer proof or #227's human visual acceptance as completed."
@@ -578,6 +583,11 @@
           "source": "docs/architecture/ci/tst-001-tst-004-admin-v5-migration-crosswalk-2026-11-30.md",
           "sha": "b1a1f14913e585336bb6d0b2ea75e97f56d0c49c",
           "detail": "Bounded exact-source crosswalk at Product main@19f6e2f6 and development@d767285. It adds historical V4→V5 convergence, V5→V3 representability, and publication-preflight ownership/repair assertion mapping. Overlap with published-read, Buyer projection and normal-save crosswalks is explicitly bounded. No exact Actions log proves this command reached PASS at this SHA; required-check policy/caller closure remain unknown. No local tests were run."
+        },
+        {
+          "source": "docs/architecture/ci/tst-002-dom-001-admin-buyer-price-boundary-crosswalk-2026-11-30.md",
+          "sha": "a5b1842fc2b14bb86a5bb4e125096935f7db5cbe",
+          "detail": "Caller mapping resolved for `tests/buyer-v5-browser.cjs`: `flow-layout-browser.yml` includes its PR/push path and invokes it directly. Default CI uses a validated local V5 loopback; optional workflow_dispatch target URL does not change that the test intercepts `/api/buyer-configuration`. It exercises the Buyer renderer but bypasses the grant endpoint. No exact successful run at this development SHA was reviewed."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -685,9 +695,14 @@
           "source": "Product PR #626 exact-head Admin V5 price readback",
           "sha": "c01fbcb366a9f596e1bbdc157a51d5093b96337f",
           "detail": "Extended the existing native V5 Admin browser save flow to reload from the in-memory persisted V5 endpoint after editing cocoa front-finish pricing. Exact-head Admin browser run #46284720985 passed, including restoration of pricing type=amount, 1234 cents, BRL unit, absent percentage basis, and no extra write; all existing hierarchy and isolated-handle steps passed. Impact-plan/inventory run #46284720910 passed on the same exact head. This proves local Admin/V5 fixture readback only, not hosted Identity/Blob."
+        },
+        {
+          "source": "docs/architecture/ci/tst-002-dom-001-admin-buyer-price-boundary-crosswalk-2026-11-30.md",
+          "sha": "a5b1842fc2b14bb86a5bb4e125096935f7db5cbe",
+          "detail": "Bounded source crosswalk at Product development@5c758198. It keeps public Viewer permission (`viewerPricePublication`) distinct from the Buyer grant/session boundary. Admin browser coverage saves/reloads `frontFinishAdjustment` via an in-process fixture; Viewer unit coverage owns public ON/OFF; Buyer browser coverage injects `itemBase` into a separate V5 fixture, calls Buyer projection and intercepts its API route, bypassing the grant-protected endpoint. The workflow caller is confirmed in `flow-layout-browser.yml`; exact same-record Admin-save → protected Buyer endpoint → rendered Buyer continuity remains unproven. No local tests were run; Identity/Blob hosted behavior remains unknown."
         }
       ],
-      "nextAction": "Continue the assertion-to-contract-to-risk matrix for remaining Buyer/Admin pricing roles, defaults, compatibility and persisted-field round trips. Keep hosted Identity/Blob and broader route closure separate; neither this local Admin readback nor the Buyer price proof closes TST-002."
+      "nextAction": "Keep public Viewer permission separate from Buyer grant authorization. Resolve whether one exact Admin-saved V5 itemBase record is consumed by the protected Buyer projection and renderer; current fixtures cover different records and boundaries. Preserve hosted Identity/Blob and complete route closure as UNKNOWN."
     },
     {
       "order": 21,
@@ -995,6 +1010,11 @@
           "source": "Product PR #656 exact post-merge cleanup run #46328444319; job 141552503768; artifact #15336539566",
           "sha": "ed78789055cdff91d68ed1bf0139d86b8674e4b0",
           "detail": "Merged PR #656 source head ed78789055cdff91d68ed1bf0139d86b8674e4b0 was processed by Merged PR head hygiene. Receipt MergedPrHeadCleanupReceipt 0.1 records SQUASH_TREE_IDENTICAL against development merge commit 9d6735c65cb4c5684c1d062757af041fa15ac1eb/tree f48f5ed698195d399910b1e0ce3be3614536adfd, exact source branch deletion and readback PASS; remaining Product branch count 5. Artifact ZIP digest sha256:6e8bf87131853530459bf2058c7bfebffaffd15c4d776b9e808941e6836633bf. This is another causal cleanup receipt and does not prove all preservation/cleanup scenarios."
+        },
+        {
+          "source": "Product PR #657 exact post-merge cleanup run #46329596148; job 141556099766; artifact #15337552802",
+          "sha": "43fef5b7f80215337923a4f09f74e9734de365e3",
+          "detail": "Merged PR #657 source head 43fef5b7f80215337923a4f09f74e9734de365e3 was processed by Merged PR head hygiene. Receipt MergedPrHeadCleanupReceipt 0.1 records SQUASH_TREE_IDENTICAL against development merge commit 5c7581986c90824290d1a4b85a23a5f8fc130156/tree 9f52a2c06d18f20c50ef933924a44469dd52e6a2, exact source branch deletion and readback PASS; remaining Product branch count 5. Artifact ZIP digest sha256:0c6f676bcf009238743db71f2ae1398526c94d2090abef115e9314a2aad6891d. This is another causal cleanup receipt, not proof of all cleanup/preservation scenarios."
         }
       ],
       "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
@@ -1333,9 +1353,14 @@
           "source": "Product PR #626 exact-head Admin V5 price readback",
           "sha": "c01fbcb366a9f596e1bbdc157a51d5093b96337f",
           "detail": "Extended the existing native V5 Admin browser save flow to reload from the in-memory persisted V5 endpoint after editing cocoa front-finish pricing. Exact-head Admin browser run #46284720985 passed, including restoration of pricing type=amount, 1234 cents, BRL unit, absent percentage basis, and no extra write; all existing hierarchy and isolated-handle steps passed. Impact-plan/inventory run #46284720910 passed on the same exact head. This proves local Admin/V5 fixture readback only, not hosted Identity/Blob."
+        },
+        {
+          "source": "docs/architecture/ci/tst-002-dom-001-admin-buyer-price-boundary-crosswalk-2026-11-30.md",
+          "sha": "a5b1842fc2b14bb86a5bb4e125096935f7db5cbe",
+          "detail": "Bounded source crosswalk at Product development@5c758198. It keeps public Viewer permission (`viewerPricePublication`) distinct from the Buyer grant/session boundary. Admin browser coverage saves/reloads `frontFinishAdjustment` via an in-process fixture; Viewer unit coverage owns public ON/OFF; Buyer browser coverage injects `itemBase` into a separate V5 fixture, calls Buyer projection and intercepts its API route, bypassing the grant-protected endpoint. The workflow caller is confirmed in `flow-layout-browser.yml`; exact same-record Admin-save → protected Buyer endpoint → rendered Buyer continuity remains unproven. No local tests were run; Identity/Blob hosted behavior remains unknown."
         }
       ],
-      "nextAction": "Complete remaining V5 schema, DTO, pricing-role, defaults and compatibility slices with consumer-level assertions. Keep hosted Identity/Blob save/readback and full route closure as explicit unknowns; the local Admin typed-price readback and Buyer base-price rendering do not close DOM-001."
+      "nextAction": "Finish the exact persisted-field path for V5 itemBase from Admin save/readback through the authorized Buyer endpoint to the rendered Buyer. Keep the Viewer public flag separate from Buyer grant authorization; current Admin and Buyer fixtures are not the same record. Hosted Identity/Blob remains UNKNOWN."
     },
     {
       "order": 36,
@@ -3538,13 +3563,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T00:29:12Z",
+    "capturedAt": "2026-11-30T00:37:20Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "9d6735c65cb4c5684c1d062757af041fa15ac1eb",
+    "productDevelopmentSha": "5c7581986c90824290d1a4b85a23a5f8fc130156",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "f48f5ed698195d399910b1e0ce3be3614536adfd",
+    "productDevelopmentTree": "9f52a2c06d18f20c50ef933924a44469dd52e6a2",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Exact live ref and recursive-tree refresh after Product PR #656 and its verified cleanup. Product main stayed stable; development is the selective integration buffer. At capture Product had 5 refs, one open PR (#634), and 16 open issues; Design System had 2 refs and no open PR/issues. No whole-tree merge is recommended. The authoring branch for this refresh is created after capture."
+    "meaning": "Exact live refs were re-read after PR #657 and its verified cleanup, before this documentation PR. Product had 5 refs, one open PR (#634), and 16 open issues; Design System had 2 refs and no open PR/issues. Main remains stable and development the selective integration buffer. The current candidate authoring branch was created after capture."
   }
 }
