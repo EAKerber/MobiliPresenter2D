@@ -95,10 +95,18 @@ def plan_sections(markdown, ids):
             end+=1
         excerpts=[]
         for j in range(n+1,end):
-            if re.match(r'^#{2,6}\s+(?:Critério de conclusão|Critérios de conclusão|Critérios|Definition of Done|DoD(?: específico)?)\s*$',lines[j],re.I):
+            if re.match(r'^#{2,6}\s+(?:(?:\d+(?:\.\d+)*\s+)?)(?:Critério de conclusão|Critérios de conclusão|Critérios|Definition of Done|DoD(?: específico)?)\s*$',lines[j],re.I):
                 k=j+1
                 while k<end and not re.match(r'^#{1,6}\s+',lines[k]): k+=1
                 excerpts.append({'line':j+1,'text':'\n'.join(lines[j:k]).strip()})
+            elif re.match(r'^\s*(?:\*\*)?Critérios?:\s*(?:\*\*)?\s*$',lines[j],re.I):
+                k=j+1
+                while k<end and not lines[k].strip(): k+=1
+                first=k
+                while k<end and lines[k].strip() and not re.match(r'^#{1,6}\s+',lines[k]) and not plan_heading(lines[k]):
+                    k+=1
+                if first<k:
+                    excerpts.append({'line':j+1,'text':'\n'.join(lines[j:k]).strip()})
             elif re.match(r'^\*\*Concluído quando:\*\*\s*\S',lines[j],re.I):
                 excerpts.append({'line':j+1,'text':lines[j].strip()})
         hits[ident].append({'heading':line,'startLine':n+1,'endLine':end,'criteria':excerpts})
