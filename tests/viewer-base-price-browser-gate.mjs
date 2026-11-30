@@ -38,9 +38,14 @@ async function assertUnavailableDeepLink(browser,fixture,targetId,fallbackId,tar
  assert.equal(await page.locator(".overview-title").innerText(),fallback.title,"unavailable deep link falls back to the first visible published module");
  assert.ok((await page.locator("#sceneSelection").innerText()).includes(fallback.title),"scene caption follows the safe fallback");
  const target=page.locator('#sceneStage [data-select-scene-entity="'+targetId+'"]');
- assert.equal(await target.isVisible(),false,"unavailable deep-link target is not rendered as an available hotspot");
- assert.equal(await target.getAttribute("aria-pressed"),"false","unavailable target is not selected");
- assert.equal(await target.getAttribute("aria-disabled"),"true","unavailable target remains disabled");
+ if(targetInProjection){
+  assert.equal(await target.count(),1,"hidden projected module retains its hotspot");
+  assert.equal(await target.isVisible(),false,"hidden deep-link target is not rendered as an available hotspot");
+  assert.equal(await target.getAttribute("aria-pressed"),"false","hidden target is not selected");
+  assert.equal(await target.getAttribute("aria-disabled"),"true","hidden target remains disabled");
+ }else{
+  assert.equal(await target.count(),0,"module outside the published allowlist has no hotspot");
+ }
  assert.equal(await page.locator('#sceneStage [data-select-scene-entity="'+fallbackId+'"]').getAttribute("aria-pressed"),"true","first visible fallback is selected");
  assert.deepEqual(errors,[]);
  await context.close();
