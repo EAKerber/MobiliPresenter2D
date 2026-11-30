@@ -202,5 +202,15 @@
     "Collect fresh exact-head gate results for the current candidate when a source-changing package touches these routes.",
     "Extend MD-002 mapping contract-family by contract-family; preserve unknown consumers/gates explicitly.",
     "Only after the full unique obligation inventory and prospective effort sample are reconciled, calculate a 125-ID forecast."
+  ],
+  "scopeExclusions": [
+    {
+      "contractId": "ARC-04",
+      "reason": "ARC-04 requires strict visual and functional fidelity by default. This six-row sample checks only static-header build output and explicit public route/order; it contains no current-head visual or functional comparison that would establish ARC-04. Track ARC-04 in a separate obligation slice."
+    },
+    {
+      "consumerId": "viewer",
+      "reason": "The Viewer has a separate header and route contract; this sample covers only the Home, About, and How-it-works public-page consumers."
+    }
   ]
 }
