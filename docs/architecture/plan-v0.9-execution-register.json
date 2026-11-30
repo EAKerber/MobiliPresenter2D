@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -538,6 +538,16 @@
           "source": "docs/architecture/ci/tst-001-tst-004-mask-assertion-crosswalk-2026-11-29.md",
           "sha": "5294476bad1ba21629c58a8cb76e0f6d00f247de",
           "detail": "Bounded exact-source crosswalk at Product development@69625a6. The candidate-assets PR filter explicitly watches both mask commands and app/**; the push filter is the same but only for main; manual dispatch is enabled. One step runs alpha bounds/metadata and module02 inline-byte parity, then selected glass/hood/stone/module pixel assertions, failing if either command fails. Reachability is verified from source, but no exact post-#652 run/artifact was inspected. No assertion removal is recommended; whole-mask visual correctness and Viewer rendering remain outside this proof."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-published-read-crosswalk-2026-11-30.md",
+          "sha": "67d3441c2840b3d3ca0356eb90715301b6cb89de",
+          "detail": "Bounded exact-source crosswalk at Product main@19f6e2f6 and development@62676f7. The Buyer boundary workflow explicitly filters this command for PR and push to main/development and invokes it once. Assertions cover strong-consistency raw reads and ETag metadata, V3/V5 recognition and raw preservation, Viewer visibility projection and dimensions, fail-closed invalid states, and source-level schema dispatch/no-downgrade behavior. This is code-level evidence only; no exact post-#653 Actions result/artifact was inspected, and hosted Blob/runtime behavior remains unknown."
+        },
+        {
+          "source": "Product PR #653 exact-head integration and post-merge readback",
+          "sha": "62676f778509f1efa3240e58788b80ffe2658537",
+          "detail": "The bounded candidate-assets/mask crosswalk and its register update were squash-integrated into development at this commit. Exact PR head 0fce40811f821b289b55a5464e1938405d0a7cc8 passed plan and inventory checks; Supabase Preview was skipped. Post-merge crosswalk blob 5294476bad1ba21629c58a8cb76e0f6d00f247de is present on development. The mask commands were mapped from source but not executed in this PR."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -722,6 +732,16 @@
           "source": "docs/architecture/ci/tst-001-tst-004-mask-assertion-crosswalk-2026-11-29.md",
           "sha": "5294476bad1ba21629c58a8cb76e0f6d00f247de",
           "detail": "Bounded exact-source crosswalk at Product development@69625a6. The candidate-assets PR filter explicitly watches both mask commands and app/**; the push filter is the same but only for main; manual dispatch is enabled. One step runs alpha bounds/metadata and module02 inline-byte parity, then selected glass/hood/stone/module pixel assertions, failing if either command fails. Reachability is verified from source, but no exact post-#652 run/artifact was inspected. No assertion removal is recommended; whole-mask visual correctness and Viewer rendering remain outside this proof. This closes one candidate-assets/mask trigger slice only; other candidate-asset commands and branch conditions still need crosswalks."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-published-read-crosswalk-2026-11-30.md",
+          "sha": "67d3441c2840b3d3ca0356eb90715301b6cb89de",
+          "detail": "Bounded exact-source crosswalk at Product main@19f6e2f6 and development@62676f7. The Buyer boundary workflow explicitly filters this command for PR and push to main/development and invokes it once. Assertions cover strong-consistency raw reads and ETag metadata, V3/V5 recognition and raw preservation, Viewer visibility projection and dimensions, fail-closed invalid states, and source-level schema dispatch/no-downgrade behavior. This is code-level evidence only; no exact post-#653 Actions result/artifact was inspected, and hosted Blob/runtime behavior remains unknown. The crosswalk covers one read-contract command; other invocations and complete caller closure remain unreviewed."
+        },
+        {
+          "source": "Product PR #653 exact-head integration and post-merge readback",
+          "sha": "62676f778509f1efa3240e58788b80ffe2658537",
+          "detail": "The bounded candidate-assets/mask crosswalk and its register update were squash-integrated into development at this commit. Exact PR head 0fce40811f821b289b55a5464e1938405d0a7cc8 passed plan and inventory checks; Supabase Preview was skipped. Post-merge crosswalk blob 5294476bad1ba21629c58a8cb76e0f6d00f247de is present on development. The mask commands were mapped from source but not executed in this PR."
         }
       ],
       "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
@@ -910,6 +930,11 @@
           "source": "Product PR #652 exact post-merge cleanup run #46325701811; artifact #15336246171",
           "sha": "ec8fda5213612c676b7a3469b1ef929cda305de5",
           "detail": "Merged PR #652 source head ec8fda5213612c676b7a3469b1ef929cda305de5 was checked by Merged Pr Head Cleanup job 141543857844. Log receipt: MergedPrHeadCleanupReceipt 0.1, SQUASH_TREE_IDENTICAL against development merge commit 69625a6e1c072c9c1745dc78681ad5a4215d40af/tree 2087323773cb25d2665f08b6bad56926a975d45d; exact branch deleted; readback PASS; remaining Product branch count 5. Artifact ZIP digest sha256:0953a89ae7b0a843bb67af1f30fbe7c39145e04c8ca3606e4114af6d426e14cf. Run conclusion success. This is one causal receipt and does not complete every preservation/cleanup scenario."
+        },
+        {
+          "source": "Product PR #653 exact post-merge cleanup run #46326257624; artifact #15336227384",
+          "sha": "0fce40811f821b289b55a5464e1938405d0a7cc8",
+          "detail": "Merged PR #653 source head 0fce40811f821b289b55a5464e1938405d0a7cc8 was processed by cleanup job 141545654016. Receipt log records MergedPrHeadCleanupReceipt 0.1, SQUASH_TREE_IDENTICAL against development merge commit 62676f778509f1efa3240e58788b80ffe2658537/tree 106f6b8c17aa50c9057f1fa8fa1c1c0b8e191212; exact branch deletion; readback PASS; 5 remaining Product branches. Artifact ZIP digest sha256:a7c309f62de5585015251d462987c9c72931f4ffe81c03480c5d9cedc27767f1. This is another causal cleanup receipt, not proof of all cleanup/preservation paths."
         }
       ],
       "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
@@ -3453,13 +3478,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-29T23:57:58Z",
+    "capturedAt": "2026-11-30T00:02:42Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "69625a6e1c072c9c1745dc78681ad5a4215d40af",
+    "productDevelopmentSha": "62676f778509f1efa3240e58788b80ffe2658537",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "2087323773cb25d2665f08b6bad56926a975d45d",
+    "productDevelopmentTree": "106f6b8c17aa50c9057f1fa8fa1c1c0b8e191212",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live Product main/development and Design System main refs were re-read after PR #652 and before the candidate-mask crosswalk PR. Main remains the stable production line; development remains the selective integration buffer. Branch listing returned 5 refs before creating this authoring branch. The Product divergence remains development +748/main +66 from merge base 221b54b2; no whole-tree merge is recommended."
+    "meaning": "Live Product main/development and Design System main refs were re-read after PR #653 and before the published-read crosswalk PR. Main remains the stable production line; development remains the selective integration buffer. The Product branch listing returned 5 refs before creating this authoring branch; no whole-tree merge is recommended."
   }
 }
