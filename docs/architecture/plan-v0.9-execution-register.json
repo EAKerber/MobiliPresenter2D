@@ -360,6 +360,11 @@
           "source": "M2D graph adoption diagnosis, exact pilot notes/tool/workflow pins and run #46356690609",
           "sha": "704c727b54d501cdb59d08e76c968e40eeb8b16c",
           "detail": "The graph tool was executed on a bounded set, not missing: run #46356690609 on exact parent 8866f5e checked 125 registered IDs, ran 21 tool unit tests, and reported 10 declared edges (5 requires/5 consumes), zero invalid/cycles. Exact notes authority remains agent_assertion_not_verified; validator returns semantic_validation=not_performed; two ledger entries are agent-readonly, zero human dispositions; artifacts retain 14 days. The same three graph source blobs remain in current development@2cc0596, but the snapshot is not exact-current-head. This identifies a routine/adoption gap, not a need to install another tool. Human implementation effort and full unique-obligation denominator remain unknown."
+        },
+        {
+          "source": "MD-003 parser/denominator re-audit at pinned plan 59bb530b14172eb9772b9f89bb62272173f4381c",
+          "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+          "detail": "Read-only reparse against the canonical Design System plan and current Product development register: 125 unique IDs each match exactly one canonical plan anchor (115 Markdown headings, 10 bold objective markers). M2D's exact acceptance-marker patterns recognize 110 and return no marker for 15 IDs (OPS-NET-001, MD-007, MD-009, RM-01…05, TOK-03, FND-02/03, OPS-NET-002, DOC-001…003). This is a syntax-recognition result, not a finding that those IDs lack criteria; OPS-NET-001 uses a numbered '7.7 DoD' heading and DOC-001…003 use plain 'Critérios:' text. Human review is needed before any parser-rule change or DoD status change. Unique consumer × atomic criterion denominator and active effort remain incomplete."
         }
       ],
       "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row ARC-03/ARC-10 sample, while keeping separate candidate slices such as DOM-010 clearly typed. Start prospective active, waiting, and rework capture across the five purposive pilot slices; do not add candidate rows to the canonical denominator until two independent audits agree or explain divergence."
