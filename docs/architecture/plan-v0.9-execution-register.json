@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-11-29",
+  "updatedAt": "2026-11-30",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -238,14 +238,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/metrics/md-003-status-baseline-2026-11-30.json",
+          "sha": "f5fe557a54e9ba84edf2e96e87aec0064981d393",
+          "detail": "Two independent read-only audits applied the plan's MD-003 DoD and agreed there is no valid shared effort denominator yet. The 125-ID register supports status counts only; MD-002 remains unreviewed and no atomic contract/consumer manifest, explicit effort/criticality weights, or per-stage effort ranges exist. Current low/central/high and calendar forecast remain unknown. The previous 125–250 person-day band is retained only as historical exploratory context and withdrawn as a current estimate. Timeline records state transitions/evidence, not effort or duration. Exact refs, complete recursive tree comparison, branch/PR roster and dimension counts are captured in the snapshot."
+        }
+      ],
+      "nextAction": "Complete MD-002's contract/obligation-to-consumer mapping and reconcile remaining MD-001 unknowns. Then freeze a unique obligation × actual consumer manifest with applicability, target, typed dependencies and exact evidence; define separate low/central/high person-days for reconciliation/evidence, implementation, validation, integration and release when required, with criticality weights separate from effort. Have two independent audits apply the same frozen inputs and explain any divergence before publishing per-track percentages with uncertainty. Do not use the historical 125–250 person-day band as the current forecast."
     },
     {
       "order": 7,
@@ -3613,13 +3619,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T01:32:46Z",
-    "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "5e7b1cabd367743a93cdbd958e0d2894584ec721",
+    "capturedAt": "2026-11-30T02:57:00Z",
+    "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+    "productDevelopmentSha": "afb124ed1a5e9c6727d7c96df6d8ae79048757e4",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
-    "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "d8eefe75cef39d7cfc62c0fc0f68b89446db01b2",
+    "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
+    "productDevelopmentTree": "2927443d3ac0ee7f7eacab055feef0233d097058",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live branch/tree/PR readback before integrating PR #661. Product main remains stable; development is the exact base of #661. Product has 6 refs, 16 open issues, and open PRs #634 and #661. Design System has 2 refs and no open PR. Complete recursive trees confirm 6 main-only, 449 development-only, and 83 shared paths with different blobs. The open PR branch is a candidate and is not included in development tree counts."
+    "meaning": "Exact live readback after Product PR #665 and before creating this MD-003 authoring branch. Product main is stable. Product development is 763 commits ahead and 67 behind main from merge base 221b54b2; complete untruncated recursive tree comparison has 6 main-only, 450 development-only, 83 same-path/different-blob, and 744 same-blob paths. This is inventory, not a whole-tree merge recommendation. Product had 5 refs before this authoring branch, 16 open issues, and one open PR (#634 at d8695cfc). Design System had 2 refs and no open PR. The Product register has 125 IDs. See the exact status readback for reproducible stage counts and the limit on effort estimates."
   }
 }
