@@ -158,6 +158,21 @@ for(const [engineName,engine] of ENGINES){
               id+" public narrow-fit exception is explicitly scoped");
             assert.equal(await page.locator(".viewer-header").count(),0);
             const compact=width<=900;
+            if(compact){
+              await toggle.click();
+              assert.equal(await toggle.getAttribute("aria-expanded"),"true",
+                id+" compact menu opens before checking its visible link copy");
+            }
+            for(const label of ["Ambientes","Como funciona","Quem somos"]){
+              const link=nav.getByRole("link",{name:label,exact:true});
+              assert.equal(await link.count(),1,id+` one primary navigation link named ${label}`);
+              assert.equal(await link.isVisible(),true,id+` primary navigation link ${label} is visibly rendered`);
+            }
+            if(compact){
+              await toggle.click();
+              assert.equal(await toggle.getAttribute("aria-expanded"),"false",
+                id+" compact menu closes after checking its visible link copy");
+            }
             const cta=page.locator(".header-cta");
             assert.equal(await cta.count(),1,id+" one public contact link");
             assert.equal(await cta.getAttribute("aria-label"),"Fale conosco pelo WhatsApp");
