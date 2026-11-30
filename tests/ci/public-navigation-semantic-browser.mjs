@@ -88,6 +88,11 @@ for(const [engineName,engine] of ENGINES){
           const themeName=await page.locator("[data-ui-theme-toggle]").first().getAttribute("aria-label");
           assert.match(themeName||"",/^Tema atual: (Claro|Escuro)\. Ativar (Automático|Claro|Escuro)\.$/,
             id+" icon-only and visible theme control keeps its accessible name");
+          const expectedModeLabel={auto:"Auto",light:"Claro",dark:"Escuro"}[theme];
+          const visibleModeLabel=()=>page.locator("[data-ui-theme-toggle] .ui-theme-toggle__label-short").textContent()
+            .then(text=>text?.trim());
+          assert.equal(await visibleModeLabel(),expectedModeLabel,
+            id+" visible theme label matches the selected mode");
           // Measure the actual target, not just a min-height declaration in CSS.
           const themeButton=page.locator("[data-ui-theme-toggle]");
           const themeTarget=await themeButton.boundingBox();
@@ -108,19 +113,23 @@ for(const [engineName,engine] of ENGINES){
             await page.waitForFunction(()=>document.documentElement.dataset.themeMode==="auto"&&document.documentElement.dataset.theme==="light");
             const autoLight=await themeState();
             assert.deepEqual([autoLight.mode,autoLight.resolved,autoLight.saved],["auto","light","auto"],id+" automatic mode follows light system preference and persists");
+            assert.equal(await visibleModeLabel(),"Auto",id+" visible label follows automatic mode when light resolves");
             assert.ok(autoLight.brandCount>0&&autoLight.brandMatches,id+" light theme selects its approved logo");
             assert.equal(await themeButton.evaluate(button=>document.activeElement===button),true,id+" keyboard theme activation retains focus");
             await page.emulateMedia({colorScheme:"dark"});
             await page.waitForFunction(()=>document.documentElement.dataset.theme==="dark");
             const autoDark=await themeState();
             assert.deepEqual([autoDark.mode,autoDark.resolved,autoDark.saved],["auto","dark","auto"]);
+            assert.equal(await visibleModeLabel(),"Auto",id+" visible label remains automatic when dark resolves");
             assert.ok(autoDark.brandMatches,id+" automatic system change also switches the brand");
             await page.keyboard.press("Enter");
             const explicitLight=await themeState();
             assert.deepEqual([explicitLight.mode,explicitLight.resolved,explicitLight.saved],["light","light","light"],id+" explicit light overrides dark system preference");
+            assert.equal(await visibleModeLabel(),"Claro",id+" visible label updates to explicit light mode");
             await page.keyboard.press("Space");
             const explicitDark=await themeState();
             assert.deepEqual([explicitDark.mode,explicitDark.resolved,explicitDark.saved],["dark","dark","dark"],id+" explicit dark restores the original test theme");
+            assert.equal(await visibleModeLabel(),"Escuro",id+" visible label updates to explicit dark mode");
             assert.ok(explicitDark.brandMatches);
             assert.equal(await themeButton.count(),1,id+" switching theme never duplicates its control");
           }
