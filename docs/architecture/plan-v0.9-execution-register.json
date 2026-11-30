@@ -224,7 +224,7 @@
       "planState": "not_started",
       "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
@@ -232,7 +232,7 @@
         {
           "source": "docs/architecture/inventories/md-002-contract-consumer-slice-arc03c-2026-11-30.json",
           "sha": "30ed820f70996f96129e631273eba6f0c7b1ca50",
-          "detail": "Bounded current-source crosswalk for CMP-002/ARC-03 and ARC-10: three public consumers (Home, About, How-it-works), exact authored/generated source blobs on Product main and development, shared fragment/route/compiler, and tests/workflows mapped by exact blobs. The pages and build source are present in both refs, but source/generated/workflow blobs differ; no visual equivalence is claimed. Viewer is explicitly outside this shared-header slice. Exact-head check outcomes and hosted rendering remain unverified; full ARC-01…16 consumer closure remains open."
+          "detail": "Bounded current-source crosswalk for CMP-002/ARC-03 and ARC-10: three public consumers (Home, About, How-it-works), exact authored/generated source blobs on Product main and development, shared fragment/route/compiler, and tests/workflows mapped by exact blobs. The pages and build source are present in both refs, but source/generated/workflow blobs differ; no visual equivalence is claimed. Viewer is explicitly outside this shared-header slice. Exact-head check outcomes and hosted rendering remain unverified; full ARC-01…16 consumer closure remains open. The partial crosswalk is present in Product development through PR #668 (squash 354393084dc5b8981455d1d14325677ee933dbc0); Product main remains unchanged."
         }
       ],
       "nextAction": "Continue the obligation-to-consumer map across the remaining ARC decisions and relevant Product consumers. Record applicability, exact main/development source blobs, separate consumer contracts, distinct test guarantees, and typed dependencies; mark absent exact-head runs or hosted behavior unverified. Do not infer complete ARC coverage from the ARC-03C three-route slice."
