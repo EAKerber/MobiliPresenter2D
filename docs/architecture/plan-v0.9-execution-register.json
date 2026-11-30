@@ -2652,9 +2652,14 @@
           "source": "Product PR #634 authenticated Admin Preview readback, Deploy Preview 6b0cdf6fdb1c1999eb5bd562",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "Na URL /admin do Preview #634, a sessão autenticada carregou o editor de hierarquia V5 e exibiu “Configuração v5 carregada”. Nenhum save/publish foi acionado. Isso prova o carregamento do painel no Preview, não o readback de escrita, Viewer ON/OFF, projeção pública nem produção; DOM-010 permanece parcial."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin V5 save/readback and hosted Viewer ON/OFF",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Admin autenticado iniciou na versão V5 5 com publicação OFF. Dois ciclos ON→Save/readback→OFF→Save/readback foram executados somente no deploy preview; ao final, o Admin leu a versão V5 9 com viewerPricePublication.enabled=false. Durante ON, o Viewer renderizou “Valor base do módulo — R$ 900,00” para Módulo 01; a leitura GET sem cabeçalho de versão retornou PublicModulePresentation2D 0.1, 7 módulos e nenhum basePriceCents. Após o último OFF e recarga, o Viewer não mostrou preço. Foram quatro gravações de teste, somente alternando esse controle, com valores restantes inalterados. O código exato de configuration.mjs usa getDeployStore fora de produção e getStore em produção; public-modules.mjs mantém a mesma separação. Os workflows #46341149917, #46341149936, #46341149898 e #46341149900 passaram no head do PR. Isso prova persistência e comportamento ON/OFF de um preview não produtivo; o corpo bruto da resposta 0.2 não foi capturado e aprovação/publicação de produção continuam desconhecidas."
         }
       ],
-      "nextAction": "Reconcile the complete DOM-010 DoD against the exact hosted evidence, resolve PR #634's test-fixture integration path without enabling production prices, and record the explicit approval/publication disposition. Refresh the Product branch/tree baseline before publishing aggregate progress."
+      "nextAction": "Reconcile the full DOM-010 DoD, including explicit production approval/publication disposition and exact PR #634 integration path. Keep the preview flag OFF and do not infer production readiness from the hosted preview; raw 0.2 body remains uncaptured."
     },
     {
       "order": 81,
@@ -2770,9 +2775,14 @@
           "source": "Product PR #698 exact-head public Viewer deep-link allowlist gate and development integration",
           "sha": "714c5e509621cf89fe56566fb5221824ed9728e5",
           "detail": "PR #698 exact head 02c96f9ef572644dae3d8d13159f457191dc959f passed Viewer contract run #46470535404 and impact-plan run #46470535382; squash-integrated into Product development at 714c5e509621cf89fe56566fb5221824ed9728e5. Generalized the cross-browser negative deep-link test to distinguish a hidden module that remains in the DTO (hotspot exists but is hidden, disabled, and unselected) from module-01 omitted from the publication allowlist (no hotspot is rendered). In both cases, Chromium and WebKit fall back to visible module-02 and keep the scene caption aligned. The route is intercepted and the DTO is produced locally; hosted public API, Identity/Blob, production readback and full ID closure remain unproven."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin V5 save/readback and hosted Viewer ON/OFF",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Admin autenticado iniciou na versão V5 5 com publicação OFF. Dois ciclos ON→Save/readback→OFF→Save/readback foram executados somente no deploy preview; ao final, o Admin leu a versão V5 9 com viewerPricePublication.enabled=false. Durante ON, o Viewer renderizou “Valor base do módulo — R$ 900,00” para Módulo 01; a leitura GET sem cabeçalho de versão retornou PublicModulePresentation2D 0.1, 7 módulos e nenhum basePriceCents. Após o último OFF e recarga, o Viewer não mostrou preço. Foram quatro gravações de teste, somente alternando esse controle, com valores restantes inalterados. O código exato de configuration.mjs usa getDeployStore fora de produção e getStore em produção; public-modules.mjs mantém a mesma separação. Os workflows #46341149917, #46341149936, #46341149898 e #46341149900 passaram no head do PR. Isso prova persistência e comportamento ON/OFF de um preview não produtivo; o corpo bruto da resposta 0.2 não foi capturado e aprovação/publicação de produção continuam desconhecidas."
         }
       ],
-      "nextAction": "Obtain hosted public 0.2 endpoint/publication evidence where applicable, then complete the remaining Viewer consumer inventory. Reconcile main separately; keep DOM-012 partial until all consumers and its full DoD are proven."
+      "nextAction": "Use the exact preview readback as one hosted pricing-consumer slice; complete the remaining Viewer consumer inventory and the full DOM-012 DoD. Reconcile main separately and do not infer production behavior from the preview."
     },
     {
       "order": 85,
