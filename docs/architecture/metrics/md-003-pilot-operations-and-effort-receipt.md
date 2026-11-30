@@ -4,7 +4,7 @@
 
 ## Resposta sobre a ferramenta
 
-O repositório já contém a ferramenta M2D Operations V5, o grafo de dependências e a semântica de recortes em `docs/architecture/m2d-operations/` (PRs #670 e #672). O snapshot de 30/11 executou o grafo: 11 relações, zero inválidas e zero ciclos. Não há evidência de que falte instalar outra ferramenta.
+O repositório já contém a ferramenta M2D Operations V5, o grafo de dependências e a semântica de recortes em `docs/architecture/m2d-operations/` (PRs #670 e #672). O snapshot #46353908255 havia contado 11 relações; a captura posterior #46356690609, no `development@8866f5e`, contou 10 arestas, zero inválidas e zero ciclos. As notas, o código e o workflow do grafo têm os mesmos blobs nesse head e no `development` atual `2cc0596`, mas a captura mais recente antecede esse head. Não há evidência de que falte instalar outra ferramenta.
 
 O que faltou foi transformar a saída consultiva em rotina de revisão e recibo. Use este roteiro e preencha um recibo por recorte. O grafo informa dependências; a pessoa revisora decide aplicabilidade, escopo e autorização. Não apague avisos para fazer um recorte parecer pronto.
 
@@ -19,6 +19,15 @@ O uso do grafo não falhou por ausência da ferramenta: o workflow `.github/work
 
 **Falha de método identificada:** calcular dependências foi confundido com concluir a revisão operacional. A correção de piloto é exigir revisão humana rastreável, registrar justificativa/resultado em fonte durável e medir esforço prospectivamente. Não tornar o workflow obrigatório ou ampliar seu poder de bloqueio antes de validar essa rotina e conhecer a política efetiva de checks.
 
+## Reauditoria do grafo e causa do baixo aproveitamento (30/11)
+
+No run #46356690609, o M2D conferiu 125 IDs registrados, executou seus 21 testes próprios e reportou 10 arestas sem erro estrutural ou ciclo. As cinco relações requires e cinco consumes estão concentradas em cinco IDs do piloto (TST-001, TST-002, DOM-010, TST-004 e TST-022); isso não é um mapa das dependências de todos os 125 IDs. Quatro dos cinco recortes foram candidatos à revisão; três ainda carregaram aviso de dependência do objetivo completo. BT-DOM-010-preview-viewer-slice não tinha aviso externo, mas continuou candidato consultivo.
+
+A causa operacional não é falta de ferramenta. As notas têm authority: agent_assertion_not_verified: o grafo é abastecido por relações declaradas, não descobertas automaticamente. O código valida forma, nós e ciclos; sua saída declara semantic_validation: not_performed. Assim, uma aresta estruturalmente válida ainda pode apontar para um run que não executou a asserção alegada, como ocorreu na aresta TST-022 revisada no histórico acima. O ledger dessa captura tinha duas decisões agent-readonly e nenhuma disposição humana. Além disso, os relatórios da execução expiram após 14 dias.
+
+Próximo passo do piloto: revisar cada relação e cada obrigação de forma humana, registrar aceitação/rejeição com fonte, etapa, SHA exato e motivo, resolver avisos sem removê-los por conveniência e gravar o recibo durável por recorte. Para TST-022, aceitar somente o run cujo job plan executou as asserções de mapa/caminhos; o run de push com plan=skipped continua evidência inválida para essa relação. Manter o workflow consultivo até os cinco recibos serem reproduzíveis; não torná-lo gate nem reduzir garantias críticas nesta fase.
+
+A captura #46356690609 testou o head pai 8866f5e; depois, development recebeu mudanças documentais até 2cc0596. Os três arquivos operacionais do grafo conservam os mesmos blobs nos dois refs, mas não se declara que o snapshot tenha sido executado no head atual.
 ## Passos por rodada
 
 1. **Fixar a observação:** anotar ID da observação, SHA do commit, refs e blob do Plano v0.9. Confirmar que as refs ficaram estáveis durante a coleta. Se mudaram, atualizar a observação antes de interpretar.
