@@ -1,0 +1,661 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Additive review dispositions for 30 exact LOC-006 occurrences; 29 reviewed and one generic polyfill held. Generated classifications remain unreviewed.",
+  "status": "bounded-reviewed-with-hold",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "a22b2bc6ff9621d6aaadc63d37f91084d62db91c",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match exact candidate ID and complete source/location/sink/expression/owner/route fields; unrelated rows may change."
+  },
+  "pinnedSources": {
+    "app/admin.html": {
+      "gitBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "sha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
+    },
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    },
+    "app/core/browser-compat.js": {
+      "gitBlob": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+      "sha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926"
+    },
+    "app/core/private-navigation.js": {
+      "gitBlob": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+      "sha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
+    }
+  },
+  "taxonomy": [
+    "identifier-or-reference",
+    "decorative-symbol",
+    "system-message",
+    "user-or-sensitive-data",
+    "ui-visible",
+    "v5-authorable-content",
+    "catalog-commercial",
+    "unknown"
+  ],
+  "expectedItemCount": 30,
+  "expectedCounts": {
+    "identifier-or-reference": 14,
+    "decorative-symbol": 2,
+    "system-message": 1,
+    "user-or-sensitive-data": 1,
+    "ui-visible": 2,
+    "v5-authorable-content": 7,
+    "catalog-commercial": 2,
+    "unknown": 1
+  },
+  "items": [
+    {
+      "id": "ff6bef0e24842a23",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 21,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "privateMenu",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "31841ccf46a2a89c",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 40,
+        "column": 13,
+        "sink": "attribute:for",
+        "expression": "passwordInput",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "fe36632025cec163",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 43,
+        "column": 15,
+        "sink": "attribute:aria-controls",
+        "expression": "passwordInput",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "622833e234728bb4",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 51,
+        "column": 13,
+        "sink": "attribute:for",
+        "expression": "newPasswordInput",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "856d910364d6c4b6",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 54,
+        "column": 15,
+        "sink": "attribute:aria-controls",
+        "expression": "newPasswordInput",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "1edd6f3b51b4567d",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 366,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "\"↑\"",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glifo visual redundante ao título/nome acessível do botão; classifica papel visual, sem substituir o nome acessível."
+      }
+    },
+    {
+      "id": "000ced9bad7b8bdc",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 373,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "\"↓\"",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glifo visual redundante ao título/nome acessível do botão; classifica papel visual, sem substituir o nome acessível."
+      }
+    },
+    {
+      "id": "2f3f56759f99a403",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 453,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "choice.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Nome comercial do catálogo; deve permanecer como conteúdo comercial catalogado, não como UI copy."
+      }
+    },
+    {
+      "id": "011b19e4f06730a0",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 497,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "destination.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "231efa4b27ff474e",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 577,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "candidate.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "87df394bc356e048",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 702,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "destination.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "ae62c2806aa1ce7c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 769,
+        "column": 44,
+        "sink": "call:setAttribute",
+        "expression": "disabledReasonId",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "0f18a2fbe2836236",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 780,
+        "column": 50,
+        "sink": "call:setAttribute",
+        "expression": "disabledReasonId",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "22a3bbbf052e3fc0",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 872,
+        "column": 49,
+        "sink": "property:textContent",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Nome comercial do catálogo; deve permanecer como conteúdo comercial catalogado, não como UI copy."
+      }
+    },
+    {
+      "id": "ec6c771fff37ccde",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 907,
+        "column": 26,
+        "sink": "call:setAttribute",
+        "expression": "noteId",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "025446b5987c545a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 934,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "source.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "6cd0e5c8dc1dd944",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 949,
+        "column": 27,
+        "sink": "call:setAttribute",
+        "expression": "globalPolicyId",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "f53e8dc8edfc73c6",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 959,
+        "column": 78,
+        "sink": "property:textContent",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Rótulo fixo vindo de catálogo de UI, com autoridade independente de dados editáveis."
+      }
+    },
+    {
+      "id": "63b02153a49c8cfa",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 962,
+        "column": 25,
+        "sink": "call:setAttribute",
+        "expression": "globalPolicyId",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "8aa9eb21970465e3",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 988,
+        "column": 29,
+        "sink": "call:setAttribute",
+        "expression": "modulePolicyId",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "3051b5a373fe4c5b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1011,
+        "column": 50,
+        "sink": "property:textContent",
+        "expression": "`${index + 1} / ${pages}`",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Estado numérico curto anunciado em região aria-live do paginador; é status dinâmico e não copy do catálogo."
+      }
+    },
+    {
+      "id": "f4b7d6c2dee366db",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1066,
+        "column": 49,
+        "sink": "property:textContent",
+        "expression": "material.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "167036fad0c93022",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1073,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "colorReason.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "5be3c87b3f16c2c7",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1080,
+        "column": 225,
+        "sink": "property:textContent",
+        "expression": "text",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Rótulo fixo vindo de catálogo de UI, com autoridade independente de dados editáveis."
+      }
+    },
+    {
+      "id": "91e9c3d3815dd42f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1085,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "noColorReason.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "62f3502464e4f3a7",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1159,
+        "column": 50,
+        "sink": "property:textContent",
+        "expression": "material.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "838ec166d173a842",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1291,
+        "column": 3,
+        "sink": "call:setAttribute",
+        "expression": "publicationNote.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Elemento de ligação semântica via ID DOM; identifica a relação entre controle, descrição e destino, não é conteúdo textual de interface."
+      }
+    },
+    {
+      "id": "49e3eae97e61cd6c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1457,
+        "column": 45,
+        "sink": "property:title",
+        "expression": "input.value",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Rótulo/título vindo de dado editável do modelo V5; é conteúdo do produto, não copy fixa."
+      }
+    },
+    {
+      "id": "9848824af8d888dc",
+      "expected": {
+        "source": "app/core/browser-compat.js",
+        "sourceSha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926",
+        "line": 40,
+        "column": 13,
+        "sink": "call:createTextNode",
+        "expression": "String(node)",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/admin",
+          "/config/",
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "unknown",
+        "state": "held",
+        "rationale": "Polyfill genérico pode converter qualquer nó/valor em texto; a autoridade do conteúdo não é limitada ao Admin ou ao catálogo."
+      }
+    },
+    {
+      "id": "4ce3af6833776ec2",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 110,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "user?.email || \"\"",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "user-or-sensitive-data",
+        "state": "reviewed",
+        "rationale": "Valor renderizado vem do email da conta autenticada; é dado do usuário, não rótulo de interface."
+      }
+    }
+  ]
+}
