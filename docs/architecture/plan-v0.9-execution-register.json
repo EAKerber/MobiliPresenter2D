@@ -240,7 +240,7 @@
       "planState": "not_started",
       "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
@@ -248,7 +248,7 @@
         {
           "source": "docs/architecture/metrics/md-003-status-baseline-2026-11-30.json",
           "sha": "f5fe557a54e9ba84edf2e96e87aec0064981d393",
-          "detail": "Two independent read-only audits applied the plan's MD-003 DoD and agreed there is no valid shared effort denominator yet. The 125-ID register supports status counts only; MD-002 remains unreviewed and no atomic contract/consumer manifest, explicit effort/criticality weights, or per-stage effort ranges exist. Current low/central/high and calendar forecast remain unknown. The previous 125–250 person-day band is retained only as historical exploratory context and withdrawn as a current estimate. Timeline records state transitions/evidence, not effort or duration. Exact refs, complete recursive tree comparison, branch/PR roster and dimension counts are captured in the snapshot."
+          "detail": "Two independent read-only audits applied the plan's MD-003 DoD and agreed there is no valid shared effort denominator yet. The 125-ID register supports status counts only; MD-002 remains unreviewed and no atomic contract/consumer manifest, explicit effort/criticality weights, or per-stage effort ranges exist. Current low/central/high and calendar forecast remain unknown. The previous 125–250 person-day band is retained only as historical exploratory context and withdrawn as a current estimate. Timeline records state transitions/evidence, not effort or duration. Exact refs, complete recursive tree comparison, branch/PR roster and dimension counts are captured in the snapshot. This metric snapshot and the partial reconciliation are now integrated into Product development by PR #666 (squash 5b7991a0fedc8ca59e4d0c3c34700841e9128214); Product main remains unchanged."
         }
       ],
       "nextAction": "Complete MD-002's contract/obligation-to-consumer mapping and reconcile remaining MD-001 unknowns. Then freeze a unique obligation × actual consumer manifest with applicability, target, typed dependencies and exact evidence; define separate low/central/high person-days for reconciliation/evidence, implementation, validation, integration and release when required, with criticality weights separate from effort. Have two independent audits apply the same frozen inputs and explain any divergence before publishing per-track percentages with uncertainty. Do not use the historical 125–250 person-day band as the current forecast."
