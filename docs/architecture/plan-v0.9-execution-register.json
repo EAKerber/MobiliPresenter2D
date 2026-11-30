@@ -222,14 +222,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/inventories/md-002-contract-consumer-slice-arc03c-2026-11-30.json",
+          "sha": "30ed820f70996f96129e631273eba6f0c7b1ca50",
+          "detail": "Bounded current-source crosswalk for CMP-002/ARC-03 and ARC-10: three public consumers (Home, About, How-it-works), exact authored/generated source blobs on Product main and development, shared fragment/route/compiler, and tests/workflows mapped by exact blobs. The pages and build source are present in both refs, but source/generated/workflow blobs differ; no visual equivalence is claimed. Viewer is explicitly outside this shared-header slice. Exact-head check outcomes and hosted rendering remain unverified; full ARC-01…16 consumer closure remains open."
+        }
+      ],
+      "nextAction": "Continue the obligation-to-consumer map across the remaining ARC decisions and relevant Product consumers. Record applicability, exact main/development source blobs, separate consumer contracts, distinct test guarantees, and typed dependencies; mark absent exact-head runs or hosted behavior unverified. Do not infer complete ARC coverage from the ARC-03C three-route slice."
     },
     {
       "order": 6,
@@ -3619,13 +3625,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T02:57:00Z",
+    "capturedAt": "2026-11-30T03:16:56Z",
     "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
-    "productDevelopmentSha": "afb124ed1a5e9c6727d7c96df6d8ae79048757e4",
+    "productDevelopmentSha": "d50413cc43fa8201d171f5170f0ef41050bbf7f8",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
-    "productDevelopmentTree": "2927443d3ac0ee7f7eacab055feef0233d097058",
+    "productDevelopmentTree": "f21bda7aa4321b53b97f4d663120f9023b0263fb",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Exact live readback after Product PR #665 and before creating this MD-003 authoring branch. Product main is stable. Product development is 763 commits ahead and 67 behind main from merge base 221b54b2; complete untruncated recursive tree comparison has 6 main-only, 450 development-only, 83 same-path/different-blob, and 744 same-blob paths. This is inventory, not a whole-tree merge recommendation. Product had 5 refs before this authoring branch, 16 open issues, and one open PR (#634 at d8695cfc). Design System had 2 refs and no open PR. The Product register has 125 IDs. See the exact status readback for reproducible stage counts and the limit on effort estimates."
+    "meaning": "Exact ref/tree readback after PRs #666 and #667 and before opening this MD-002 PR. Product comparison is development +765/main +67 from merge base 221b54b2; complete untruncated tree delta: 6 main-only, 451 development-only, 83 same-path/different-blob, 744 same-blob. Product had 6 refs including the current authoring branch, 16 open issues, and one open PR (#634). Design System had 2 refs and no open PR. This is a bounded source baseline, not a whole-tree merge recommendation or effort estimate."
   }
 }
