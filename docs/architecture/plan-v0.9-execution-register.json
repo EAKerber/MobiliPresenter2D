@@ -310,9 +310,19 @@
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0432Z.json (post-#677 current structural readback)",
           "sha": "153e17744be2cee0beba74908cfba69abba00ced",
           "detail": "Post-#677 structural readback captured 2026-11-30T04:32:44Z: Product main@7ed8afca/tree 7049a004, development@db2bb32/tree 37e2cad2, Design System main@9613116/tree f7939a9e. The complete recursive tree comparison independently found 6 main-only, 458 development-only, 83 same-path/different-blob, and 744 same-blob paths (547 different paths). M2D live run #46353908255 on the exact development ref passed: 125 registered objectives checked, independent path diff matched, refs stable, 21 unit tests passed, and graph 11 edges/0 invalid/0 cycles. The #677 docs-only event did not change architecture coverage. This is structural evidence only: no active effort, wait, rework, valid effort denominator, or schedule forecast was measured."
+        },
+        {
+          "source": "PR #679 bounded ARC-03/ARC-10 denominator sample (draft); docs/architecture/metrics/md-002-arc03c-obligation-sample-2026-11-30.json",
+          "sha": "8cba9f3628145ecfaf096c5217f2293c61a88623",
+          "detail": "Six unique contract × consumer × criterion rows cover ARC-03/CMP-002 and ARC-10/CMP-004 for Home, About, and How-it-works. At exact current refs Product main@7ed8afc, development@82907cb, and DS main@9613116, 15 shared source/proof paths matched both Product refs and the three development-only paths matched development. Two PR #608 gate runs are linked once each, both on historical head bf6a1baf; no exact-current-head re-run is claimed. Active minutes, waiting, and rework remain null. This is a purposive bounded sample, not the complete denominator or forecast. PR #679 remains draft and unmerged."
+        },
+        {
+          "source": "Development M2D V5 live snapshot run #46355785016 at exact development head 82907cbc61e9a16d62ff4cecf7d9f3d21be104ef",
+          "sha": "82907cbc61e9a16d62ff4cecf7d9f3d21be104ef",
+          "detail": "Snapshot passed after the corrected TST-022 note was integrated. BT-TST-60-impact-history-slice changed from blocked_external on the preceding capture to slice_review_candidate with no external blockers; objective:TST-022 still has asserted_dependency_pending. This proves consumption of the corrected metadata and advisory candidate calculation, not human approval, TST-022 completion, semantic verification by the tool, or current-head gates on main."
         }
       ],
-      "nextAction": "Close the unique contract × consumer × acceptance-criterion map and exact gate links; start prospective effort receipts across the five purposive pilot slices. The 04:32Z structural readback confirms no effort data was captured. Keep the 10-business-day target conditional and do not recalculate a timeline before observed active effort, waiting, rework, and an audited denominator exist."
+      "nextAction": "Human-review the six-row PR #679 sample and keep MD-003 partial. Extend the unique contract × actual consumer × criterion map beyond ARC-03/ARC-10; record active minutes, waiting intervals, rework cause/minutes, and exact gates prospectively as real work occurs. Reconcile all 125 planned IDs to their atomic obligations without counting shared gates repeatedly. Recalculate pace and the ≤10-business-day target only after the denominator and observed throughput are audited; until then calendar forecast remains unknown."
     },
     {
       "order": 7,
@@ -3484,9 +3494,14 @@
           "source": "Product PR #414",
           "sha": "942ebcc62ead98b72e5654c3a0d73c18120367e3",
           "detail": "Bundle consultivo public-video-player, seletor e assertions implementados e integrados em development; o seletor ainda preserva fallback amplo, é advisory e não cobre a DoD completa de TST-022."
+        },
+        {
+          "source": "Product PR #676 exact-head Development test impact plan run #46355113826",
+          "sha": "039ece6d5d0696117a040fe47e43f5445b6556c8",
+          "detail": "No head exato da PR #676, o job plan #141637302559 passou; os passos 'Validate impact map, inventory evidence and historical path cases', 'Validate operations tool when changed' e 'Report affected contract bundles' concluíram com sucesso. O run anterior #46347118573 foi corretamente rejeitado: nele o job plan foi pulado e somente inventory passou. Isso valida a fatia BT-TST-60 no head da PR, não fecha o TST-022 completo nem confirma a seleção em todos os workflows consumidores."
         }
       ],
-      "nextAction": "Completar o mapa path→contrato→consumidor→risco→assertion, validar casos históricos e medir a seleção; conservar fallback conservador e não pular workflows sem evidência."
+      "nextAction": "Completar o mapa path→contrato→consumidor→risco→assertion em todos os workflows aplicáveis; conservar fallback amplo e os gates atuais até confirmar a cobertura completa. A fatia BT-TST-60 e os casos históricos passaram no job plan do run #46355113826 no head exato 039ece6d; TST-022 permanece parcial."
     },
     {
       "order": 113,
