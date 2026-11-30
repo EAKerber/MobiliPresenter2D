@@ -110,7 +110,777 @@
     "activeMinutes": null,
     "waitingMinutes": null,
     "reworkMinutes": null,
-    "reason": "The three rows are a separate DOM-010 runtime candidate slice; no validated shared weighting or effort measurement exists."
+    "reason": "The three rows are a separate DOM-010 runtime candidate slice; no validated shared weighting or effort measurement exists.",
+    "idToSectionAnchorAudit": {
+      "productRegisterRef": "development",
+      "productRegisterBlob": "bfba5a4033625d1c7bd21302f351a389cb41b525",
+      "designSystemPlanRef": "main",
+      "designSystemPlanBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+      "rule": "For each of 125 unique register IDs, match one canonical plan line beginning with a Markdown heading or bold objective and containing exact ID — title.",
+      "idsRegistered": 125,
+      "uniqueIds": 125,
+      "idsMatchedToOnePlanAnchor": 125,
+      "idsMissing": 0,
+      "duplicateAnchors": 0,
+      "markerCounts": {
+        "markdownHeading": 115,
+        "boldObjective": 10
+      },
+      "interpretation": "Closes the structural ID→plan-section index only. It does not establish the unique contract × actual consumer × atomic-criterion denominator; actual consumers, criterion decomposition, typed dependencies and per-obligation gates remain incomplete.",
+      "items": [
+        {
+          "id": "GIT-001",
+          "title": "Criar snapshot operacional dos repositórios",
+          "planLine": 9233,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "OPS-NET-001",
+          "title": "Avaliar desativação dos Deploy Previews automáticos",
+          "planLine": 11574,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-002",
+          "title": "Consolidar a hierarquia documental",
+          "planLine": 9272,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "MD-001",
+          "title": "Congelar o inventário de referência",
+          "planLine": 404,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-002",
+          "title": "Consolidar a cadeia ARC → entrega → consumidor",
+          "planLine": 421,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-003",
+          "title": "Recalibrar métricas",
+          "planLine": 436,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-004",
+          "title": "Auditar os 21 comandos e 21 workflows do baseline ARC-15",
+          "planLine": 452,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-005",
+          "title": "Validar a infraestrutura dos browsers",
+          "planLine": 467,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-006",
+          "title": "Resolver a estratégia de fixture autenticada",
+          "planLine": 484,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-007",
+          "title": "Classificar as PRs atualmente abertas",
+          "planLine": 501,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-008",
+          "title": "Estabelecer política de reconciliação `main` ↔ `development`",
+          "planLine": 518,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-009",
+          "title": "Decompor G2/DS-05A em bloqueios localizados",
+          "planLine": 535,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "MD-010",
+          "title": "Selecionar o primeiro pacote vertical de componentes/tokens",
+          "planLine": 548,
+          "marker": "bold_objective"
+        },
+        {
+          "id": "RM-01",
+          "title": "Criar uma única unidade executável de planejamento",
+          "planLine": 308,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "RM-02",
+          "title": "Substituir documentação narrativa repetida por registros estruturados",
+          "planLine": 328,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "RM-03",
+          "title": "Utilizar bundles de teste por domínio de mudança",
+          "planLine": 342,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "RM-04",
+          "title": "Separar prova local de prova hospedada",
+          "planLine": 362,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "RM-05",
+          "title": "Tornar a integração uma etapa planejada desde o início",
+          "planLine": 377,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-001",
+          "title": "Fixar baseline e mapa de execução",
+          "planLine": 7005,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-002",
+          "title": "Construir matriz assertion → contrato → risco",
+          "planLine": 7045,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-004",
+          "title": "Auditar alcançabilidade dos workflows",
+          "planLine": 7162,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-005",
+          "title": "Determinar required checks e política de status",
+          "planLine": 7208,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-004",
+          "title": "Inventariar a intenção das PRs abertas",
+          "planLine": 9368,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-019",
+          "title": "Auditar o mecanismo de branch hygiene",
+          "planLine": 10014,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-020",
+          "title": "Resolver a política de exclusão automática pós-merge",
+          "planLine": 10078,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-003",
+          "title": "Classificar a divergência `development` versus `main`",
+          "planLine": 9309,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-005",
+          "title": "Criar o DAG de dependências entre pacotes",
+          "planLine": 9407,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-006",
+          "title": "Definir unidade mínima de integração",
+          "planLine": 9452,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-007",
+          "title": "Formalizar extração seletiva com proveniência",
+          "planLine": 9496,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-008",
+          "title": "Definir a política de reconciliação com `main`",
+          "planLine": 9548,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-009",
+          "title": "Criar contrato operacional para PRs",
+          "planLine": 9595,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-010",
+          "title": "Formalizar o preflight de merge",
+          "planLine": 9647,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-011",
+          "title": "Formalizar o readback pós-merge",
+          "planLine": 9686,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-001",
+          "title": "Criar o inventário operacional dos componentes",
+          "planLine": 3385,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-001",
+          "title": "Inventário executável dos contratos V5",
+          "planLine": 5110,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-002",
+          "title": "Distinguir autoria, projeção e estado transitório",
+          "planLine": 5164,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-018",
+          "title": "Revisar e concluir DS PR #119",
+          "planLine": 9969,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TOK-00",
+          "title": "Endurecer o contrato DS → Produto",
+          "planLine": 2316,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TOK-01",
+          "title": "Reconciliar VIS-002C v0.3",
+          "planLine": 2358,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TOK-02",
+          "title": "Fechar P-TOKEN-02A1 e distinguir o alias da conformidade visual",
+          "planLine": 2402,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TOK-03",
+          "title": "Selecionar o primeiro novo token compartilhado",
+          "planLine": 2441,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CSS-00",
+          "title": "Reconstruir a baseline CSS atual",
+          "planLine": 2025,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CSS-01",
+          "title": "Classificar os 98 pares incertos",
+          "planLine": 2077,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CSS-02",
+          "title": "Reconciliar e concluir a PR #271",
+          "planLine": 2140,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CSS-03",
+          "title": "Resolver `.module-number`",
+          "planLine": 2205,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CSS-04",
+          "title": "Resolver `#viewerHint` separadamente",
+          "planLine": 2247,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CSS-05",
+          "title": "Fechar o restante do DS-04 por causa técnica",
+          "planLine": 2284,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "FND-01",
+          "title": "Extrair a primeira primitiva neutra",
+          "planLine": 2486,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "FND-02",
+          "title": "Contratos de estados visuais",
+          "planLine": 2527,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "FND-03",
+          "title": "Famílias CSS compartilhadas de risco crescente",
+          "planLine": 2575,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-016",
+          "title": "Consolidar contraste e CSSOM por contexto",
+          "planLine": 7722,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-002",
+          "title": "Consolidar ARC-03C como autoridade das três páginas",
+          "planLine": 3443,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-003",
+          "title": "Consolidar o controlador único do menu público",
+          "planLine": 3502,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-004",
+          "title": "Fechar NAV-005 para o header público primário",
+          "planLine": 3567,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-012",
+          "title": "Revisar e concluir PR #269 — NAV-005",
+          "planLine": 9727,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-012",
+          "title": "Consolidar o bundle de navegação pública",
+          "planLine": 7537,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-005",
+          "title": "Consolidar o header secundário do Viewer",
+          "planLine": 3635,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-018",
+          "title": "Auditar inicialização, atualização e descarte",
+          "planLine": 4389,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-007",
+          "title": "Consolidar o mecanismo de tema e os slots de inserção",
+          "planLine": 3752,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-015",
+          "title": "Fortalecer os testes do tema",
+          "planLine": 7681,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-008",
+          "title": "Consolidar a identidade da marca",
+          "planLine": 3821,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-009",
+          "title": "Definir famílias de botões por contrato, não por classe",
+          "planLine": 3875,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-010",
+          "title": "Consolidar feedback de interface respeitando sua finalidade",
+          "planLine": 3924,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-011",
+          "title": "Revisar o piloto declarativo da Landing",
+          "planLine": 3979,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-012",
+          "title": "Consolidar o carrossel e a seleção de ambientes",
+          "planLine": 4027,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-013",
+          "title": "Consolidar o painel expansível de Como funciona",
+          "planLine": 4073,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-019",
+          "title": "Formalizar o limite entre build-time e runtime",
+          "planLine": 4451,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-017",
+          "title": "Separar provas geométricas de provas visuais",
+          "planLine": 7772,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-015",
+          "title": "Revisar e concluir PR #278 — geometria do hero",
+          "planLine": 9853,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-019",
+          "title": "Estabelecer política de screenshots e referências visuais",
+          "planLine": 7881,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-021",
+          "title": "Cobrir interações acessíveis não verificadas",
+          "planLine": 7974,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-003",
+          "title": "Consolidar a leitura da configuração publicada",
+          "planLine": 5214,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-004",
+          "title": "Consolidar publicação V5, revisão e ETag",
+          "planLine": 5265,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-009",
+          "title": "Fechar a cobertura de publicação V5",
+          "planLine": 7400,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-005",
+          "title": "Encerrar o alcance dos caminhos históricos V3/V4",
+          "planLine": 5331,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-006",
+          "title": "Consolidar `NormalizedConfiguratorFlow`",
+          "planLine": 5370,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-007",
+          "title": "Consolidar projeções responsivas e componentes de seção",
+          "planLine": 5419,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-008",
+          "title": "Consolidar o contrato de precificação tipada",
+          "planLine": 5460,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-009",
+          "title": "Consolidar a autoria de dados no Admin",
+          "planLine": 5511,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-010",
+          "title": "Consolidar a autorização de preços base no Viewer",
+          "planLine": 5559,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-011",
+          "title": "Fechar cobertura da projeção pública e preços",
+          "planLine": 7491,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-011",
+          "title": "Fortalecer o endpoint Buyer e a fixture autorizada",
+          "planLine": 5640,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-006",
+          "title": "Consolidar o servidor local Buyer V5",
+          "planLine": 7245,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-012",
+          "title": "Consolidar o Viewer como consumidor público restrito",
+          "planLine": 5702,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-013",
+          "title": "Consolidar políticas de acesso por superfície",
+          "planLine": 5748,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-010",
+          "title": "Fechar cobertura de autorização e sessão",
+          "planLine": 7449,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-006",
+          "title": "Formalizar a fronteira do header privado",
+          "planLine": 3699,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-014",
+          "title": "Formalizar o contrato compartilhado de cena e hotspots",
+          "planLine": 4133,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-015",
+          "title": "Consolidar componentes de apresentação do Configurador",
+          "planLine": 4220,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-016",
+          "title": "Preservar a especialização do Viewer e consolidar seus componentes",
+          "planLine": 4273,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "CMP-017",
+          "title": "Consolidar controles do Admin por significado",
+          "planLine": 4330,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOM-014",
+          "title": "Consolidar as fronteiras Core / apresentação",
+          "planLine": 5789,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-013",
+          "title": "Consolidar teclado e foco do Configurador",
+          "planLine": 7577,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-014",
+          "title": "Consolidar os testes de layout responsivo e PiP",
+          "planLine": 7628,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-007",
+          "title": "Corrigir e integrar o browser de vidro/oclusão",
+          "planLine": 7305,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-008",
+          "title": "Isolar testes que alteram arquivos durante a execução",
+          "planLine": 7356,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-013",
+          "title": "Revisar e concluir PR #271 — DS-04",
+          "planLine": 9769,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-016",
+          "title": "Revisar e concluir PR #279 — dispatch UX-04",
+          "planLine": 9886,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-017",
+          "title": "Revisar e concluir PR #280 — browser glass",
+          "planLine": 9924,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-001",
+          "title": "Consolidar o inventário ARC-13",
+          "planLine": 5831,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-002",
+          "title": "Classificar textos por autoridade e função",
+          "planLine": 5883,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-014",
+          "title": "Revisar e concluir PR #274 — ARC-13",
+          "planLine": 9809,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-003",
+          "title": "Definir o catálogo canônico `pt-BR`",
+          "planLine": 5948,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-004",
+          "title": "Extrair textos dos fragmentos e páginas estáticas",
+          "planLine": 6025,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-005",
+          "title": "Extrair textos de controladores e componentes JS",
+          "planLine": 6072,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-006",
+          "title": "Extrair textos do Admin e Configurador sem migrar conteúdo comercial",
+          "planLine": 6123,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-020",
+          "title": "Verificar cobertura de localização por consumidor",
+          "planLine": 7932,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-007",
+          "title": "Automatizar verificação de chaves e consumidores",
+          "planLine": 6169,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "LOC-008",
+          "title": "Fechar cobertura integral ARC-13 por classificação",
+          "planLine": 6209,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-003",
+          "title": "Classificar redundâncias sem eliminar garantias",
+          "planLine": 7113,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-018",
+          "title": "Preservar contratos de assets atuais e replays históricos",
+          "planLine": 7823,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-022",
+          "title": "Criar seleção de bundles por impacto",
+          "planLine": 8026,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-023",
+          "title": "Consolidar infraestrutura de CI compartilhável",
+          "planLine": 8115,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-024",
+          "title": "Diagnosticar e tratar intermitência",
+          "planLine": 8164,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-025",
+          "title": "Formalizar os gates de integração e publicação",
+          "planLine": 8222,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "TST-026",
+          "title": "Implantar recibo mínimo por pacote",
+          "planLine": 8280,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-021",
+          "title": "Reconciliar batches consumidos e pins obsoletos",
+          "planLine": 10159,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-022",
+          "title": "Consolidar a política de preservação e retirada de refs",
+          "planLine": 10209,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-023",
+          "title": "Formalizar o pipeline de publicação Netlify",
+          "planLine": 10266,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "OPS-NET-002",
+          "title": "Aplicar a política aprovada",
+          "planLine": 11688,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-024",
+          "title": "Formalizar rollback por classe de mudança",
+          "planLine": 10338,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "GIT-025",
+          "title": "Consolidar a prontidão de release e handover",
+          "planLine": 10392,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOC-001",
+          "title": "Índice e prefácio",
+          "planLine": 12273,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOC-002",
+          "title": "Documento único integral",
+          "planLine": 12283,
+          "marker": "markdown_heading"
+        },
+        {
+          "id": "DOC-003",
+          "title": "Validação editorial",
+          "planLine": 12296,
+          "marker": "markdown_heading"
+        }
+      ]
+    },
+    "uniqueObligationDenominatorEstablished": false
   },
   "nextAction": "Complete authenticated Admin ON/save/readback, verify the exact public V5 0.2 and legacy V1 0.1 projection behavior on this preview, then classify these candidate obligations against the canonical plan before changing completion states.",
   "normalizedPreviewObligationSample": {
