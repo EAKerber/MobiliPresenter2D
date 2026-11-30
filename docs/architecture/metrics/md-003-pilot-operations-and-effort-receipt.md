@@ -375,8 +375,6 @@ O snapshot live [run #46492163887, execução #53](https://github.com/EAKerber/M
 
 **Limite:** run estrutural consultivo não aprova dependências, não valida Admin/Buyer, não fecha IDs e não mede esforço. Os runs funcionais da PR #661 permanecem históricos, sem repetição no head atual. O próximo passo é continuar a adjudicação das obrigações e registrar esforço humano prospectivamente, com espera e retrabalho separados.
 
-
-
 ## Recibo M2D após a integração da PR #710 (30/11)
 
 O snapshot live [run #46494315264, execução #54](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46494315264) concluiu com sucesso em Product `development@d7370ddb11cb63e546b4c004621226c904446cf5`. Durante a captura, Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`, Product `development@d7370ddb11cb63e546b4c004621226c904446cf5` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` permaneceram estáveis. O pin do plano v0.9 foi `59bb530b14172eb9772b9f89bb62272173f4381c`.
