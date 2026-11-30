@@ -1,0 +1,759 @@
+{
+  "schema": "ARC13AdminCandidateLineage/1",
+  "capturedAt": "2026-11-30",
+  "status": "partial",
+  "purpose": "Pin the exact current Admin-associated generated text candidates to the LOC-006 family receipts that can be linked by their regenerated current candidate IDs. This is a bounded lineage bridge, not a semantic classification or full Admin audit.",
+  "pinnedRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "productDevelopment": {
+      "sha": "a0d8e3d8a7fa7717b0361b33fe29fa3b2fc5ca7c",
+      "treeSha": "45cfde8889aa43992ffeb09fc02ce726fb71b7fc"
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "blob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "entries": 1035,
+    "adminAssociatedEntries": 263,
+    "ownerCounts": {
+      "admin": 239,
+      "sharedRuntime": 24
+    },
+    "classificationCounts": {
+      "unreviewed": 263
+    },
+    "scopeFilter": "owner == admin OR routeConsumers contains /admin",
+    "sourceCounts": {
+      "app/admin.html": 45,
+      "app/admin/admin.js": 194,
+      "app/core/private-navigation.js": 19,
+      "app/core/ui-theme.js": 4,
+      "app/core/browser-compat.js": 1
+    },
+    "generatorSemantics": "Occurrence IDs encode source path, line, column, kind, sink, expression and occurrence index; source content hash is separate."
+  },
+  "currentSourceBlobs": {
+    "app/admin.html": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+    "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+    "app/core/private-navigation.js": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+    "app/core/ui-theme.js": "8c212061cf6c8f46099f23c28cf297cfb48ce50",
+    "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936"
+  },
+  "linkageRule": "A link is exact only when a current inventory ID is recorded in a LOC-006 receipt as a regenerated candidate ID and its current path, sink and value agree. Family labels, matching text alone, old candidate IDs and implementation status do not relabel the current inventory.",
+  "linkedFamilies": [
+    {
+      "family": "admin-editor-footer-save-action-labels",
+      "status": "integrated-development",
+      "receipt": "docs/architecture/arc13/loc006-admin-footer-action-copy-2026-11-27.json",
+      "receiptBlob": "4923e1b6a3874c03d81bb1cb8e1fb7d2eb9e17e8",
+      "exactCurrentCandidateCount": 2,
+      "candidates": [
+        {
+          "id": "29749c7f0e088003",
+          "source": "app/admin.html",
+          "line": 94,
+          "column": 274,
+          "sink": "text:button",
+          "value": "Persistir Puxadores no v3"
+        },
+        {
+          "id": "d0fb41b279381af0",
+          "source": "app/admin.html",
+          "line": 94,
+          "column": 436,
+          "sink": "text:button",
+          "value": "Publicar configuração"
+        }
+      ]
+    },
+    {
+      "family": "admin-materials-library-static-panel-copy",
+      "status": "integrated-development",
+      "receipt": "docs/architecture/arc13/loc006-admin-materials-library-panel-copy-2026-11-27.json",
+      "receiptBlob": "874f9eae88fb4b505f1e69f1436f8b449ab3bbc8",
+      "exactCurrentCandidateCount": 7,
+      "candidates": [
+        {
+          "id": "80de0da5a8521d07",
+          "source": "app/admin.html",
+          "line": 88,
+          "column": 112,
+          "sink": "text:h2",
+          "value": "Biblioteca de cores e texturas"
+        },
+        {
+          "id": "2e2482d5b0686127",
+          "source": "app/admin.html",
+          "line": 88,
+          "column": 206,
+          "sink": "text:p",
+          "value": "A mesma biblioteca pode abastecer frentes, pedras e modelos de puxador."
+        },
+        {
+          "id": "24535a736a4cab10",
+          "source": "app/admin.html",
+          "line": 88,
+          "column": 405,
+          "sink": "text:button",
+          "value": "Adicionar material"
+        },
+        {
+          "id": "4cf6c2327e81548e",
+          "source": "app/admin.html",
+          "line": 89,
+          "column": 124,
+          "sink": "text:h2",
+          "value": "Opções e disponibilidade por acabamento"
+        },
+        {
+          "id": "ea3897ccde9d69d2",
+          "source": "app/admin.html",
+          "line": 89,
+          "column": 239,
+          "sink": "text:p",
+          "value": "Configure separadamente pedras e materiais de cada puxador. Pedra e rodapé compartilham a escolha; a disponibilidade do serviço de rodapé continua independente."
+        },
+        {
+          "id": "19d6a232ead1df24",
+          "source": "app/admin.html",
+          "line": 90,
+          "column": 130,
+          "sink": "text:h2",
+          "value": "Disponibilidade das cores de MDF"
+        },
+        {
+          "id": "35f0c4b0a3e0819a",
+          "source": "app/admin.html",
+          "line": 90,
+          "column": 244,
+          "sink": "text:p",
+          "value": "Ative as cores para clientes e escolha se cada uma vale para o conjunto todo ou para módulos específicos."
+        }
+      ]
+    },
+    {
+      "family": "admin-private-header-static-copy-and-catalog-parity",
+      "status": "integrated-development",
+      "receipt": "docs/architecture/arc13/loc006-admin-private-header-copy-2026-11-27.json",
+      "receiptBlob": "0e03521d1c37f2bba9090e37f0c0c5a52a751592",
+      "exactCurrentCandidateCount": 6,
+      "candidates": [
+        {
+          "id": "7b0753494b736d68",
+          "source": "app/admin.html",
+          "line": 19,
+          "column": 7,
+          "sink": "attribute:aria-label",
+          "value": "Casa em Módulos, início"
+        },
+        {
+          "id": "bbf5c710a80c36d6",
+          "source": "app/admin.html",
+          "line": 19,
+          "column": 146,
+          "sink": "attribute:alt",
+          "value": "Casa em Módulos"
+        },
+        {
+          "id": "9edcbc09de57dabf",
+          "source": "app/admin.html",
+          "line": 19,
+          "column": 474,
+          "sink": "text:strong",
+          "value": "Casa em Módulos"
+        },
+        {
+          "id": "a3b6222b2b967ccd",
+          "source": "app/admin.html",
+          "line": 19,
+          "column": 579,
+          "sink": "text:small",
+          "value": "Administração"
+        },
+        {
+          "id": "34b357f4b8b82539",
+          "source": "app/admin.html",
+          "line": 21,
+          "column": 9,
+          "sink": "attribute:aria-label",
+          "value": "Abrir menu"
+        },
+        {
+          "id": "42744b3303a51cf3",
+          "source": "app/admin.html",
+          "line": 22,
+          "column": 9,
+          "sink": "attribute:aria-label",
+          "value": "Menu do site"
+        }
+      ]
+    }
+  ],
+  "linkageSummary": {
+    "exactCurrentIdLinks": 15,
+    "noExactCurrentIdLinkInInspectedReceipts": 248,
+    "note": "The 248 are unmatched by recorded current ID in the ten LOC-006 Admin receipts inspected; this does not prove they were never reviewed, nor that they are new."
+  },
+  "inspectedReceipts": [
+    {
+      "path": "docs/architecture/arc13/loc006-admin-authentication-copy-2026-11-26.json",
+      "blob": "a4d0ebd0191045d3ee058df6318efe8fcb24c8c5",
+      "family": "admin-authentication-invitation-and-password-recovery-copy",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-footer-action-copy-2026-11-27.json",
+      "blob": "4923e1b6a3874c03d81bb1cb8e1fb7d2eb9e17e8",
+      "family": "admin-editor-footer-save-action-labels",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 2
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-load-state-copy-2026-11-27.json",
+      "blob": "cbd6dc21aedf922ae78878b7894db8d21bd55745",
+      "family": "admin-configuration-load-and-revision-state-copy",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-materials-library-panel-copy-2026-11-27.json",
+      "blob": "874f9eae88fb4b505f1e69f1436f8b449ab3bbc8",
+      "family": "admin-materials-library-static-panel-copy",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 7
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-pricing-control-accessibility-copy-2026-11-27.json",
+      "blob": "9455dc37e9779166a970d4d7141b6bf8078fc957",
+      "family": "admin-pricing-control-accessibility-and-reset-notice-copy",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-private-header-copy-2026-11-27.json",
+      "blob": "0e03521d1c37f2bba9090e37f0c0c5a52a751592",
+      "family": "admin-private-header-static-copy-and-catalog-parity",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 6
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-publication-copy-2026-11-26.json",
+      "blob": "f649db310043cbc8a86f3cfead84bc3e4704f5c1",
+      "family": "admin-configuration-publication-and-isolated-handle-persistence-copy",
+      "status": "development-candidate",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-scene-asset-copy-2026-11-26.json",
+      "blob": "3fbed72f34d1d1a934cf22b0a18215ffbf6b8dfe",
+      "family": "admin-scene-asset-fixed-copy",
+      "status": "candidate-implemented",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-shell-copy-2026-11-26.json",
+      "blob": "e3f82f4be30706f2e48913ea49389ca209ef1357",
+      "family": "admin-editor-shell-copy",
+      "status": "candidate-implemented",
+      "exactCurrentIdLinks": 0
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-user-label-fallback-2026-11-27.json",
+      "blob": "ce5353d99b3b466507647650f8a4e1c8b18f036c",
+      "family": "admin-authenticated-user-label-fallback",
+      "status": "integrated-development",
+      "exactCurrentIdLinks": 0
+    }
+  ],
+  "limitations": [
+    "All 263 current Admin-associated candidates remain classification=unreviewed in the generated inventory.",
+    "No exact-head technical gate was run for this read-only lineage slice.",
+    "No authenticated hosted Admin state was read in the ChatGPT in-app browser; it displayed the login form. The user's report of entering the Admin is not reinterpreted as page readback evidence.",
+    "Matching by text/value alone cannot reliably map a receipt that lacks regenerated current candidate IDs.",
+    "No product behavior, wording, or generated classification was changed.",
+    "Proposed buckets use a fixed precedence over generator hints to create mutually exclusive review groups; they do not establish semantic correctness or change classifications."
+  ],
+  "nextActions": [
+    "Review runtime producer/consumer and product/configuration groups first; the queue is a proposal for human judgement, not an implementation authorization.",
+    "Preserve all current generated classifications; change them only after each candidate's owner, authority, sink, consumer, and semantic role are resolved.",
+    "Reconcile current candidate lineage for the seven LOC-006 receipts with no exact current-ID mapping; do not use text equality alone.",
+    "Obtain exact-head hosted Admin state readback before extending hosted evidence.",
+    "Keep LOC-006, LOC-001, MD-002 and MD-003 partial; this ledger covers only current-ID linkage and proposed review grouping."
+  ],
+  "proposedReviewQueue": {
+    "status": "review-plan-only",
+    "basis": "Human-proposed triage by common-sense precedence using generated classification hints as grouping clues; not a classification result.",
+    "precedence": [
+      "productConfiguration",
+      "diagnosticsErrors",
+      "technicalReferences",
+      "uiSymbols",
+      "runtimeProducerConsumer",
+      "dynamicFormatting",
+      "fixedAdminUiAccessibility"
+    ],
+    "groups": [
+      {
+        "key": "fixedAdminUiAccessibility",
+        "title": "Fixed Admin UI and accessibility review",
+        "assignmentRule": "Fallback after the more specific hints below in precedence order; judge fixed interface wording and accessibility purpose.",
+        "count": 177,
+        "candidateIds": [
+          "011b19e4f06730a0",
+          "025446b5987c545a",
+          "03b29113cc22cbdf",
+          "03ff8f208be451ae",
+          "0495bbbcd7357a26",
+          "04c8445eeea9ed35",
+          "065724dc4c4cadd9",
+          "0801301a97dde0a2",
+          "0a1fe946ae482274",
+          "0af6721d2d68f2e2",
+          "0dfc57022844cd92",
+          "0ec9c26f005e04df",
+          "0feb9f9502847731",
+          "121b66f20dd44186",
+          "13228e547f85bda3",
+          "13db9eddcd68461c",
+          "1453c4b4e7b9ba5c",
+          "1952e416013f806f",
+          "1987e873dd2c4e70",
+          "213ba6869731ac02",
+          "22a3bbbf052e3fc0",
+          "22fd56f265a126bc",
+          "231efa4b27ff474e",
+          "23d6635a319cfe72",
+          "23d7fa8b2f996d0c",
+          "25003b65625b4ef0",
+          "257b96de64e695e2",
+          "2607141ea6c1b7a1",
+          "264aec5944d667e9",
+          "2890dc0d5110107e",
+          "28c821213a5c5783",
+          "295d517f064a63eb",
+          "2a6f31bc42970aad",
+          "2c63df8d515b99c7",
+          "2f3f56759f99a403",
+          "306b4ef03c19d81a",
+          "319eb06f793188fb",
+          "3404cb761cc7cdaa",
+          "35793dbdba5e4b15",
+          "37081939f4349b6e",
+          "37e64fcdcbfdfd92",
+          "3cf1c9a93d603a6b",
+          "3d66ab842b6fd153",
+          "3e07bc7c712888f3",
+          "40ee45fa413b3124",
+          "46df2f373ff037b5",
+          "487aa49b71e50c74",
+          "49e3eae97e61cd6c",
+          "4b8f75b5274c4963",
+          "4d70aca9625dc7a7",
+          "4ea8fdc97ee5d75c",
+          "4f15d58aaeac4187",
+          "51446131d3e37d56",
+          "51e59854977e6938",
+          "56213d480274d5e5",
+          "568567b4a7afc549",
+          "58c1e4517b3c3aa5",
+          "5a6c49f08d2bb81b",
+          "5b5cfbec764f28aa",
+          "5bb1619386097152",
+          "5be3c87b3f16c2c7",
+          "5c783aa0523e3203",
+          "5d93a68100052390",
+          "5e341181d884abbd",
+          "5fc9a67c51f3e6b9",
+          "60c3957a1bdcb304",
+          "61439eaffa56cf4e",
+          "62f3502464e4f3a7",
+          "632e6f0998676abf",
+          "645f66d5e26cee9b",
+          "6492c15b9b697b4f",
+          "64c3f76d7f836c82",
+          "659b9e1af81648a3",
+          "68cea8be5ade5038",
+          "6a3f393318ca1f9c",
+          "6b18e9ffc1f29153",
+          "6b20599f18a5b35c",
+          "6b5b9f4ae306ca6b",
+          "6b7078ab752dcf80",
+          "6ce2126185d4782c",
+          "702c40498072e25d",
+          "7115e00760c631c8",
+          "751851fdd0d29f01",
+          "7665dd90df7d9788",
+          "76b960a59d26e0d3",
+          "7a667b5ef8cebf6c",
+          "7b2892366f1c1353",
+          "7e0ddb16b4946155",
+          "7ec4533f432fea28",
+          "7ff6e3714c19176d",
+          "8177d00939f5166c",
+          "869573d83b1fae35",
+          "86df395a6ca2a62a",
+          "8753a88b2d0ce197",
+          "87df394bc356e048",
+          "8ba28f42a5e5193d",
+          "8ba94d2e15559b7d",
+          "8d586357faeffa9b",
+          "8dd2ba689b9f0a3d",
+          "8f9ca9e7307534a2",
+          "8ff14a3805f1ee4f",
+          "900a0276eaa60788",
+          "90ff0170580050a0",
+          "91b3c4b7b2b34eed",
+          "92af832cef205cb6",
+          "9483ec39934ffe35",
+          "959e0177ad5556da",
+          "9a5b45eaf5794427",
+          "9bb955cdc74a49f3",
+          "9bbcebd44556c436",
+          "9f321dfbea64a9f8",
+          "a0c64b1b2ec74d34",
+          "a0deeeee5fb29260",
+          "a25e7fd2ebd48fa7",
+          "a4babf2c9d9be61d",
+          "a638a757036e15b0",
+          "a66549f1a91b8c54",
+          "a9e4b191958b9a8a",
+          "aa8e47fe2d52b482",
+          "ac9ff692c478f1c4",
+          "acc7e11a9ff755f3",
+          "ae04f5f902cd07aa",
+          "af38cc9abed15b6c",
+          "b080132e8ddc230a",
+          "b0eb07c9625c763e",
+          "b1bcbcc6da11bc36",
+          "b264ad055718beab",
+          "b465e7ac0905e205",
+          "b4f439dbf3d61335",
+          "b62a58021f8cd361",
+          "b94c7f190bcec325",
+          "bc3cd1f158089f24",
+          "c061d4b829e77556",
+          "c09168c1308deb89",
+          "c13f85077b9b8494",
+          "c1ab71873a2abb31",
+          "c65cfb04ca7d2863",
+          "c68c947b9a59ad5c",
+          "c73f155ce1e7f142",
+          "c7e84e8b8e185f0e",
+          "c91c2735f986e33e",
+          "caf90233c46427bf",
+          "cb1d2463746c5248",
+          "cccffc5ca532caf4",
+          "d01e88810547674f",
+          "d31d1ede9a76ba19",
+          "d392fc18136e6758",
+          "d49834399afb3aa2",
+          "d4e5256b9ffcc9f8",
+          "d54b492d9dbef6ab",
+          "d6446d165d173980",
+          "d97b5e2a41aa32a9",
+          "dcda24dc17164439",
+          "e044f8518d231845",
+          "e07278517d0e0d70",
+          "e37c57d14eed3e68",
+          "e46c10852e86aa39",
+          "e76f204f05c85cf8",
+          "e7fd0574033d156b",
+          "e8ab91991471a77a",
+          "ea789e2a7d62b035",
+          "edbcbc98e0ebb97f",
+          "ef62d8688317ae7c",
+          "f05363ace554e612",
+          "f290be0c31e40331",
+          "f431fd90c75c398f",
+          "f4b7d6c2dee366db",
+          "f53e8dc8edfc73c6",
+          "f6536d89683da6d5",
+          "f662ebb32d381e0b",
+          "f66d7959a31c1518",
+          "f9601ea7ded74c1b",
+          "faeffe4244405518",
+          "fbb10db349799c37",
+          "fc13ed32ca8b64ba",
+          "fdd7a6055eb31d9e",
+          "ff3ebfdf85f08c2d"
+        ],
+        "examples": [
+          {
+            "id": "121b66f20dd44186",
+            "source": "app/admin.html",
+            "sink": "text:title",
+            "value": "Administração — Casa em Módulos"
+          },
+          {
+            "id": "51446131d3e37d56",
+            "source": "app/admin.html",
+            "sink": "text:button",
+            "value": "Sair"
+          },
+          {
+            "id": "9bb955cdc74a49f3",
+            "source": "app/admin.html",
+            "sink": "text:p",
+            "value": "Acesso restrito"
+          }
+        ]
+      },
+      {
+        "key": "productConfiguration",
+        "title": "Product and configuration data review",
+        "assignmentRule": "classificationHints contains \"possible-product-or-v5-content\", after any earlier matching rule in the recorded precedence.",
+        "count": 16,
+        "candidateIds": [
+          "037323258c254a35",
+          "15e4069c16da8a83",
+          "1c42e1d3315b82bd",
+          "491dd5c97e2a0ee0",
+          "64a0121e1050398c",
+          "6e63e3e505c9f651",
+          "70ed4d3f09ae9991",
+          "73e1888e34ae9d48",
+          "83c3afdbad5d6e73",
+          "8aa9eb21970465e3",
+          "9b33babb6ef4a368",
+          "9f886dd6cb3afd53",
+          "aa4c8a67e00ddd84",
+          "e2dd22fdbb5bb6f4",
+          "e9c64a7dd5ff3ac8",
+          "f4de185952920232"
+        ],
+        "examples": [
+          {
+            "id": "70ed4d3f09ae9991",
+            "source": "app/admin/admin.js",
+            "sink": "call:setAttribute",
+            "value": null
+          },
+          {
+            "id": "e2dd22fdbb5bb6f4",
+            "source": "app/admin/admin.js",
+            "sink": "call:setAttribute",
+            "value": null
+          },
+          {
+            "id": "037323258c254a35",
+            "source": "app/admin/admin.js",
+            "sink": "call:setAttribute",
+            "value": null
+          }
+        ]
+      },
+      {
+        "key": "diagnosticsErrors",
+        "title": "Diagnostics and error-source review",
+        "assignmentRule": "classificationHints contains \"possible-diagnostic\", after any earlier matching rule in the recorded precedence.",
+        "count": 8,
+        "candidateIds": [
+          "00c7edb670ab7e0d",
+          "4d0fd2c7c6c2d65f",
+          "8f5ad6afc8603eb5",
+          "8f602052fb3d9d89",
+          "90d48dcb8d8dfc49",
+          "d1e52b733afa30fa",
+          "d2445b694e5363d3",
+          "fb24011290b5eef5"
+        ],
+        "examples": [
+          {
+            "id": "d1e52b733afa30fa",
+            "source": "app/admin/admin.js",
+            "sink": "helper:setMessage",
+            "value": null
+          },
+          {
+            "id": "8f602052fb3d9d89",
+            "source": "app/admin/admin.js",
+            "sink": "helper:setMessage",
+            "value": null
+          },
+          {
+            "id": "4d0fd2c7c6c2d65f",
+            "source": "app/admin/admin.js",
+            "sink": "helper:setMessage",
+            "value": null
+          }
+        ]
+      },
+      {
+        "key": "technicalReferences",
+        "title": "Technical reference preservation",
+        "assignmentRule": "classificationHints contains \"non-translatable-reference\", after any earlier matching rule in the recorded precedence.",
+        "count": 13,
+        "candidateIds": [
+          "0f18a2fbe2836236",
+          "167036fad0c93022",
+          "31841ccf46a2a89c",
+          "622833e234728bb4",
+          "63b02153a49c8cfa",
+          "6cd0e5c8dc1dd944",
+          "838ec166d173a842",
+          "856d910364d6c4b6",
+          "91e9c3d3815dd42f",
+          "ae62c2806aa1ce7c",
+          "ec6c771fff37ccde",
+          "fe36632025cec163",
+          "ff6bef0e24842a23"
+        ],
+        "examples": [
+          {
+            "id": "ff6bef0e24842a23",
+            "source": "app/admin.html",
+            "sink": "attribute:aria-controls",
+            "value": "privateMenu"
+          },
+          {
+            "id": "31841ccf46a2a89c",
+            "source": "app/admin.html",
+            "sink": "attribute:for",
+            "value": "passwordInput"
+          },
+          {
+            "id": "fe36632025cec163",
+            "source": "app/admin.html",
+            "sink": "attribute:aria-controls",
+            "value": "passwordInput"
+          }
+        ]
+      },
+      {
+        "key": "uiSymbols",
+        "title": "UI symbol and icon review",
+        "assignmentRule": "classificationHints contains \"symbol-or-icon\", after any earlier matching rule in the recorded precedence.",
+        "count": 2,
+        "candidateIds": [
+          "000ced9bad7b8bdc",
+          "1edd6f3b51b4567d"
+        ],
+        "examples": [
+          {
+            "id": "1edd6f3b51b4567d",
+            "source": "app/admin/admin.js",
+            "sink": "property:textContent",
+            "value": "↑"
+          },
+          {
+            "id": "000ced9bad7b8bdc",
+            "source": "app/admin/admin.js",
+            "sink": "property:textContent",
+            "value": "↓"
+          }
+        ]
+      },
+      {
+        "key": "runtimeProducerConsumer",
+        "title": "Runtime copy: trace producer and consumer",
+        "assignmentRule": "classificationHints contains \"review-consumer\", after any earlier matching rule in the recorded precedence.",
+        "count": 27,
+        "candidateIds": [
+          "02052aab78a273ae",
+          "036a632ee3521b0c",
+          "1354794989257142",
+          "2265a1c97db62d91",
+          "282f542a51ab38bc",
+          "470381ee71ec7c97",
+          "5521231512f05976",
+          "60d2a6b615f1f711",
+          "737bc1b5cb45afdf",
+          "737c5bb6e89fdb81",
+          "7c57071718fb32e1",
+          "87a385154aa652d5",
+          "90eefe884c8650c1",
+          "96627977c6a2d374",
+          "9848824af8d888dc",
+          "9c3ddcb91b86a2b0",
+          "a7b39d9ccc90a9b5",
+          "b0a7088615c9c48a",
+          "c10eb14f88ea3630",
+          "ca252470a14f642c",
+          "e68313d04e805ed5",
+          "ea909178122b79f8",
+          "efd72562ebb3c91f",
+          "f96b377a29f05940",
+          "f9793be793ee7981",
+          "fa397b835d96c035",
+          "ff2683291a65cf11"
+        ],
+        "examples": [
+          {
+            "id": "e68313d04e805ed5",
+            "source": "app/admin/admin.js",
+            "sink": "call:createTextNode",
+            "value": null
+          },
+          {
+            "id": "ca252470a14f642c",
+            "source": "app/admin/admin.js",
+            "sink": "call:createTextNode",
+            "value": null
+          },
+          {
+            "id": "ea909178122b79f8",
+            "source": "app/admin/admin.js",
+            "sink": "call:createTextNode",
+            "value": null
+          }
+        ]
+      },
+      {
+        "key": "dynamicFormatting",
+        "title": "Dynamic value and punctuation review",
+        "assignmentRule": "classificationHints contains \"punctuation-in-dynamic-text\", after any earlier matching rule in the recorded precedence.",
+        "count": 5,
+        "candidateIds": [
+          "15282cec1e40ad17",
+          "3051b5a373fe4c5b",
+          "4ce3af6833776ec2",
+          "b98cf559b9d16ce2",
+          "f8e1f285dd15ecaa"
+        ],
+        "examples": [
+          {
+            "id": "3051b5a373fe4c5b",
+            "source": "app/admin/admin.js",
+            "sink": "property:textContent",
+            "value": null
+          },
+          {
+            "id": "f8e1f285dd15ecaa",
+            "source": "app/admin/admin.js",
+            "sink": "property:textContent",
+            "value": null
+          },
+          {
+            "id": "b98cf559b9d16ce2",
+            "source": "app/admin/admin.js",
+            "sink": "property:textContent",
+            "value": null
+          }
+        ]
+      }
+    ],
+    "validation": {
+      "residualCandidateCount": 248,
+      "assignedCandidateCount": 248,
+      "uniqueAssignedIds": 248,
+      "duplicates": 0,
+      "omissions": 0,
+      "allInventoryStatusesRemain": "unreviewed",
+      "classificationChanged": false
+    },
+    "recommendedNextBatch": [
+      "runtimeProducerConsumer",
+      "productConfiguration"
+    ],
+    "nextBatchRationale": "Trace the 27 producer/consumer-dependent runtime-copy sites first, then resolve 16 product/configuration candidates so commercial or V5 values stay distinct from fixed translatable interface copy."
+  }
+}

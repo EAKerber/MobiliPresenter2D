@@ -248,9 +248,14 @@
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json",
           "sha": "56f9a59709c02559dbedb3f6d8c7251da3e6cb5f",
           "detail": "Bounded ARC-03/ARC-10 slice: 2 contracts × 3 public route consumers = 6 explicit contract-consumer slots. All 15 paths shared with current main match the exact PR #608 tested head. Its public-header-browser run passed 124/124 semantic browser cases across two engines; its ARC13 inventory run passed and the ARC03C source-authority suite passed 6/6. These shared gates evidence the bounded sample and must not be multiplied by route; the dispatch-only visual differential and effective required-check policy remain unknown. Full ARC01…16 denominator remains open."
+        },
+        {
+          "source": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+          "sha": "1a6f178b628e26e6493cd0f3060c506ec0f3e67b",
+          "detail": "Current lineage and proposed review queue pinned to Product development@a0d8e3d8a7fa7717b0361b33fe29fa3b2fc5ca7c, Product main@7ed8afca55270793ba2e1efc1c29226c86624706 and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c. Inventory blob f9e7ef2 has 1,035 entries; 263 Admin-associated candidates (239 Admin-owned, 24 shared-runtime), all still unreviewed. Exact current-ID lineage is 15 candidates across three LOC-006 receipts; the remaining 248 are unmatched by current ID in ten inspected receipts. A precedence-based proposal partitions those 248 into 177 fixed UI/accessibility, 16 product/configuration, 8 diagnostics/errors, 27 runtime-producer/consumer, 13 technical references, 2 symbols, and 5 dynamic-formatting review candidates; no classifications changed."
         }
       ],
-      "nextAction": "Continue the obligation-to-consumer map across the remaining ARC decisions and relevant Product consumers. Record applicability, exact main/development source blobs, separate consumer contracts, distinct test guarantees, and typed dependencies; mark absent exact-head runs or hosted behavior unverified. Do not infer complete ARC coverage from the ARC-03C three-route slice."
+      "nextAction": "Continue the obligation-to-consumer map across remaining ARC decisions and consumers. The Admin current-ID lineage and proposed review queue are pinned at docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json; preserve partial status, do not infer semantic classification or complete ARC coverage, and do not treat unmatched candidates as new or never reviewed. Record applicability, exact source blobs, distinct tests, typed dependencies and exact-head evidence for other obligations."
     },
     {
       "order": 6,
@@ -2909,9 +2914,14 @@
           "source": "Product development ARC-13 inventory at exact HEAD after PR #568",
           "sha": "4078994eda22f2266c0f879d9394f578c6d537f3",
           "detail": "Exact Product development HEAD 4078994eda22f2266c0f879d9394f578c6d537f3 contains inventory blob aa56038564c2e285bcecbfde9efb556f8d6937b9, SHA-256 9ac179005aeadf830539333f1cf5d2bebaff0ba981453e7c50456395d16c882b. ARC-13 schema v4 remains candidate-unreviewed: 561 HTML occurrences, 454 JS sinks, 266 JS text-source records, 1,015 unreviewed occurrences, 0 parse errors, 68 source files, 420 mapped primary-page occurrences and 0 unresolved mappings. The five Admin bootstrap failure strings now have five exact source-to-status-sink links; this is provenance, not a semantic review of all candidates."
+        },
+        {
+          "source": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+          "sha": "1a6f178b628e26e6493cd0f3060c506ec0f3e67b",
+          "detail": "Current lineage and proposed review queue pinned to Product development@a0d8e3d8a7fa7717b0361b33fe29fa3b2fc5ca7c, Product main@7ed8afca55270793ba2e1efc1c29226c86624706 and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c. Inventory blob f9e7ef2 has 1,035 entries; 263 Admin-associated candidates (239 Admin-owned, 24 shared-runtime), all still unreviewed. Exact current-ID lineage is 15 candidates across three LOC-006 receipts; the remaining 248 are unmatched by current ID in ten inspected receipts. A precedence-based proposal partitions those 248 into 177 fixed UI/accessibility, 16 product/configuration, 8 diagnostics/errors, 27 runtime-producer/consumer, 13 technical references, 2 symbols, and 5 dynamic-formatting review candidates; no classifications changed."
         }
       ],
-      "nextAction": "Reconcile the exact current main and development ARC-13 snapshots by stable source/consumer identity; do not transfer positional IDs or infer review from generated classifications. Preserve unreviewed status until owner, authority, sink and consumer are resolved. Specifically close the scoped uiCopy-to-consumer provenance gaps before claiming end-to-end sink linkage."
+      "nextAction": "Use the Admin current-ID lineage and proposed queue at docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json only as a bounded provenance bridge. Reconcile remaining current main/development ARC-13 inventories by stable source/consumer identity; preserve unreviewed status until owner, authority, sink and consumer are resolved, including uiCopy-to-consumer gaps."
     },
     {
       "order": 101,
@@ -3270,9 +3280,14 @@
           "source": "Product PR #596 exact-head checks and production deploy",
           "sha": "3d65f63eeb581268a74fea362a5a3b2964053baf",
           "detail": "Configurator mini-scene accessible names, status announcements and compact stage labels consume the existing shared catalog in main. The control group has group semantics; custom stages keep data-backed names. All 10 applicable workflows passed on exact head 9a1bd26c6e74478a50706bca5ed88e7c83c324e1; browser tests used a synthetic V5 fixture. Netlify production deploy 6b0b437adc79032346c057cd was ready at this main SHA. Authenticated hosted Configurator behavior was not verified. LOC-006 remains partial."
+        },
+        {
+          "source": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+          "sha": "1a6f178b628e26e6493cd0f3060c506ec0f3e67b",
+          "detail": "Current lineage and proposed review queue pinned to Product development@a0d8e3d8a7fa7717b0361b33fe29fa3b2fc5ca7c, Product main@7ed8afca55270793ba2e1efc1c29226c86624706 and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c. Inventory blob f9e7ef2 has 1,035 entries; 263 Admin-associated candidates (239 Admin-owned, 24 shared-runtime), all still unreviewed. Exact current-ID lineage is 15 candidates across three LOC-006 receipts; the remaining 248 are unmatched by current ID in ten inspected receipts. A precedence-based proposal partitions those 248 into 177 fixed UI/accessibility, 16 product/configuration, 8 diagnostics/errors, 27 runtime-producer/consumer, 13 technical references, 2 symbols, and 5 dynamic-formatting review candidates; no classifications changed."
         }
       ],
-      "nextAction": "Reconciliar os textos fixos remanescentes do Admin e do Configurador com seus consumidores e evidências atuais, mantendo dados comerciais como dados. Validar separadamente o ciclo hospedado de concessão temporária quando houver fixture adequada; LOC-006 continua parcial."
+      "nextAction": "Use docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json to remap the 15 exact current-ID candidates and guide human review of the 248 residual candidates by bounded semantic group. Preserve generated unreviewed status until owner, authority, sink, consumer and semantic role are resolved. Reconcile the seven receipts without current-ID links before claiming complete current lineage; validate hosted temporary-grant flow separately when a suitable fixture exists."
     },
     {
       "order": 107,
