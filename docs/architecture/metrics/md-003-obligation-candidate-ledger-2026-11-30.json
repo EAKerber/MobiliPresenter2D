@@ -6249,226 +6249,26 @@
     "sourceProductDevelopmentSha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
     "reviewerType": "three independent agent-readonly reviews reconciled",
     "registeredIds": 125,
-    "candidateClasses": {
-      "repo_process_meta": {
-        "count": 25,
-        "ids": [
-          "GIT-001",
-          "GIT-002",
-          "GIT-004",
-          "GIT-019",
-          "GIT-020",
-          "GIT-003",
-          "GIT-005",
-          "GIT-006",
-          "GIT-007",
-          "GIT-008",
-          "GIT-009",
-          "GIT-010",
-          "GIT-011",
-          "GIT-018",
-          "GIT-012",
-          "GIT-015",
-          "GIT-013",
-          "GIT-016",
-          "GIT-017",
-          "GIT-014",
-          "GIT-021",
-          "GIT-022",
-          "GIT-023",
-          "GIT-024",
-          "GIT-025"
-        ],
-        "treatment": "plan_progress_only"
-      },
-      "conditional_operations": {
-        "count": 2,
-        "ids": [
-          "OPS-NET-001",
-          "OPS-NET-002"
-        ],
-        "treatment": "plan_progress_only"
-      },
-      "methodology_meta": {
-        "count": 10,
-        "ids": [
-          "MD-001",
-          "MD-002",
-          "MD-003",
-          "MD-004",
-          "MD-005",
-          "MD-006",
-          "MD-007",
-          "MD-008",
-          "MD-009",
-          "MD-010"
-        ],
-        "treatment": "plan_progress_only"
-      },
-      "unapproved_method_proposal": {
-        "count": 5,
-        "ids": [
-          "RM-01",
-          "RM-02",
-          "RM-03",
-          "RM-04",
-          "RM-05"
-        ],
-        "treatment": "exclude_until_approved"
-      },
-      "test_validation_infrastructure": {
-        "count": 26,
-        "ids": [
-          "TST-001",
-          "TST-002",
-          "TST-004",
-          "TST-005",
-          "TST-016",
-          "TST-012",
-          "TST-015",
-          "TST-017",
-          "TST-019",
-          "TST-021",
-          "TST-009",
-          "TST-011",
-          "TST-006",
-          "TST-010",
-          "TST-013",
-          "TST-014",
-          "TST-007",
-          "TST-008",
-          "TST-020",
-          "TST-003",
-          "TST-018",
-          "TST-022",
-          "TST-023",
-          "TST-024",
-          "TST-025",
-          "TST-026"
-        ],
-        "treatment": "track_as_validation_not_product_behavior"
-      },
-      "component_behavior_candidate": {
-        "count": 17,
-        "ids": [
-          "CMP-001",
-          "CMP-002",
-          "CMP-003",
-          "CMP-004",
-          "CMP-005",
-          "CMP-007",
-          "CMP-008",
-          "CMP-009",
-          "CMP-010",
-          "CMP-011",
-          "CMP-012",
-          "CMP-013",
-          "CMP-006",
-          "CMP-014",
-          "CMP-015",
-          "CMP-016",
-          "CMP-017"
-        ],
-        "treatment": "candidate_not_counted_without_consumer_criterion"
-      },
-      "domain_inventory_meta": {
-        "count": 2,
-        "ids": [
-          "DOM-001",
-          "DOM-002"
-        ],
-        "treatment": "plan_progress_only"
-      },
-      "token_contract_candidate": {
-        "count": 4,
-        "ids": [
-          "TOK-00",
-          "TOK-01",
-          "TOK-02",
-          "TOK-03"
-        ],
-        "treatment": "candidate_not_counted_without_consumer_criterion"
-      },
-      "css_consumer_candidate": {
-        "count": 6,
-        "ids": [
-          "CSS-00",
-          "CSS-01",
-          "CSS-02",
-          "CSS-03",
-          "CSS-04",
-          "CSS-05"
-        ],
-        "treatment": "candidate_not_counted_without_consumer_criterion"
-      },
-      "foundation_contract_candidate": {
-        "count": 3,
-        "ids": [
-          "FND-01",
-          "FND-02",
-          "FND-03"
-        ],
-        "treatment": "candidate_not_counted_without_consumer_criterion"
-      },
-      "crosscutting_technical_candidate": {
-        "count": 2,
-        "ids": [
-          "CMP-018",
-          "CMP-019"
-        ],
-        "treatment": "candidate_not_counted_without_explicit_crosscutting_criterion"
-      },
-      "domain_contract_candidate": {
-        "count": 12,
-        "ids": [
-          "DOM-003",
-          "DOM-004",
-          "DOM-005",
-          "DOM-006",
-          "DOM-007",
-          "DOM-008",
-          "DOM-009",
-          "DOM-010",
-          "DOM-011",
-          "DOM-012",
-          "DOM-013",
-          "DOM-014"
-        ],
-        "treatment": "candidate_not_counted_without_consumer_criterion"
-      },
-      "localization_inventory_validation_meta": {
-        "count": 4,
-        "ids": [
-          "LOC-001",
-          "LOC-002",
-          "LOC-007",
-          "LOC-008"
-        ],
-        "treatment": "plan_progress_only"
-      },
-      "localized_consumer_candidate": {
-        "count": 4,
-        "ids": [
-          "LOC-003",
-          "LOC-004",
-          "LOC-005",
-          "LOC-006"
-        ],
-        "treatment": "candidate_not_counted_without_consumer_criterion"
-      },
-      "documentation_meta": {
-        "count": 3,
-        "ids": [
-          "DOC-001",
-          "DOC-002",
-          "DOC-003"
-        ],
-        "treatment": "plan_progress_only"
-      }
-    },
     "consumerAuditStillOpen": true,
     "gateAuditStillOpen": true,
     "canonicalBehaviorDenominatorClosed": false,
-    "interpretation": "Provisional type classification only. It is not human approval, completion evidence, or a denominator."
+    "interpretation": "Provisional type classification only. It is not human approval, completion evidence, or a denominator.",
+    "classTreatments": {
+      "repo_process_meta": "plan_progress_only",
+      "conditional_operations": "plan_progress_only",
+      "methodology_meta": "plan_progress_only",
+      "unapproved_method_proposal": "exclude_until_approved",
+      "test_validation_infrastructure": "track_as_validation_not_product_behavior",
+      "component_behavior_candidate": "candidate_not_counted_without_consumer_criterion",
+      "domain_inventory_meta": "plan_progress_only",
+      "token_contract_candidate": "candidate_not_counted_without_consumer_criterion",
+      "css_consumer_candidate": "candidate_not_counted_without_consumer_criterion",
+      "foundation_contract_candidate": "candidate_not_counted_without_consumer_criterion",
+      "crosscutting_technical_candidate": "candidate_not_counted_without_explicit_crosscutting_criterion",
+      "domain_contract_candidate": "candidate_not_counted_without_consumer_criterion",
+      "localization_inventory_validation_meta": "plan_progress_only",
+      "localized_consumer_candidate": "candidate_not_counted_without_consumer_criterion",
+      "documentation_meta": "plan_progress_only"
+    }
   }
 }
