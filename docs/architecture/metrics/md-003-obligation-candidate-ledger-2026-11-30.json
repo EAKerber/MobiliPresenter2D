@@ -116,14 +116,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "OPS-NET-001",
@@ -171,14 +164,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "conditional_operations",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "conditional_operations"
     },
     {
       "id": "GIT-002",
@@ -225,14 +211,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "MD-001",
@@ -271,14 +250,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-002",
@@ -317,14 +289,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-003",
@@ -363,14 +328,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-004",
@@ -409,14 +367,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-005",
@@ -455,14 +406,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-006",
@@ -501,14 +445,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-007",
@@ -541,14 +478,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-008",
@@ -587,14 +517,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-009",
@@ -627,14 +550,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-010",
@@ -673,14 +589,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "methodology_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "RM-01",
@@ -713,14 +622,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "unapproved_method_proposal",
-        "treatment": "exclude_until_approved",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-02",
@@ -753,14 +655,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "unapproved_method_proposal",
-        "treatment": "exclude_until_approved",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-03",
@@ -793,14 +688,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "unapproved_method_proposal",
-        "treatment": "exclude_until_approved",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-04",
@@ -833,14 +721,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "unapproved_method_proposal",
-        "treatment": "exclude_until_approved",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-05",
@@ -873,14 +754,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "unapproved_method_proposal",
-        "treatment": "exclude_until_approved",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "TST-001",
@@ -925,14 +799,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-002",
@@ -979,14 +846,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-004",
@@ -1039,14 +899,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-005",
@@ -1099,14 +952,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-004",
@@ -1153,14 +999,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-019",
@@ -1207,14 +1046,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-020",
@@ -1261,14 +1093,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-003",
@@ -1321,14 +1146,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-005",
@@ -1381,14 +1199,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-006",
@@ -1435,14 +1246,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-007",
@@ -1495,14 +1299,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-008",
@@ -1555,14 +1352,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-009",
@@ -1615,14 +1405,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-010",
@@ -1670,14 +1453,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-011",
@@ -1724,14 +1500,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "CMP-001",
@@ -1776,14 +1545,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "DOM-001",
@@ -1830,14 +1592,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_inventory_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_inventory_meta"
     },
     {
       "id": "DOM-002",
@@ -1884,14 +1639,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_inventory_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_inventory_meta"
     },
     {
       "id": "GIT-018",
@@ -1945,14 +1693,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "TOK-00",
@@ -1999,14 +1740,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "token_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "TOK-01",
@@ -2054,14 +1788,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "token_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "TOK-02",
@@ -2109,14 +1836,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "token_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "TOK-03",
@@ -2159,14 +1879,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "token_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "CSS-00",
@@ -2214,14 +1927,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "css_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-01",
@@ -2268,14 +1974,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "css_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-02",
@@ -2322,14 +2021,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "css_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-03",
@@ -2377,14 +2069,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "css_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-04",
@@ -2431,14 +2116,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "css_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-05",
@@ -2485,14 +2163,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "css_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "FND-01",
@@ -2541,14 +2212,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "foundation_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "foundation_contract_candidate"
     },
     {
       "id": "FND-02",
@@ -2590,14 +2254,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "foundation_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "foundation_contract_candidate"
     },
     {
       "id": "FND-03",
@@ -2644,14 +2301,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "foundation_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "foundation_contract_candidate"
     },
     {
       "id": "TST-016",
@@ -2696,14 +2346,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-002",
@@ -2750,14 +2393,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-003",
@@ -2804,14 +2440,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-004",
@@ -2864,14 +2493,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "GIT-012",
@@ -2929,14 +2551,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "TST-012",
@@ -2997,14 +2612,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-005",
@@ -3052,14 +2660,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-018",
@@ -3106,14 +2707,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "crosscutting_technical_candidate",
-        "treatment": "candidate_not_counted_without_explicit_crosscutting_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "crosscutting_technical_candidate"
     },
     {
       "id": "CMP-007",
@@ -3167,14 +2761,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "TST-015",
@@ -3222,14 +2809,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-008",
@@ -3277,14 +2857,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-009",
@@ -3332,14 +2905,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-010",
@@ -3387,14 +2953,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-011",
@@ -3441,14 +3000,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-012",
@@ -3496,14 +3048,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-013",
@@ -3551,14 +3096,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-019",
@@ -3607,14 +3145,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "crosscutting_technical_candidate",
-        "treatment": "candidate_not_counted_without_explicit_crosscutting_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "crosscutting_technical_candidate"
     },
     {
       "id": "TST-017",
@@ -3662,14 +3193,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-015",
@@ -3716,14 +3240,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "TST-019",
@@ -3784,14 +3301,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-021",
@@ -3857,14 +3367,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-003",
@@ -3911,14 +3414,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-004",
@@ -3965,14 +3461,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-009",
@@ -4026,14 +3515,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-005",
@@ -4086,14 +3568,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-006",
@@ -4146,14 +3621,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-007",
@@ -4201,14 +3669,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-008",
@@ -4256,14 +3717,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-009",
@@ -4312,14 +3766,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-010",
@@ -4367,14 +3814,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-011",
@@ -4427,14 +3867,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-011",
@@ -4483,14 +3916,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-006",
@@ -4538,14 +3964,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-012",
@@ -4593,14 +4012,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-013",
@@ -4648,14 +4060,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-010",
@@ -4702,14 +4107,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-006",
@@ -4756,14 +4154,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-014",
@@ -4810,14 +4201,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-015",
@@ -4865,14 +4249,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-016",
@@ -4919,14 +4296,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-017",
@@ -4973,14 +4343,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "component_behavior_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "DOM-014",
@@ -5057,14 +4420,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "domain_contract_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-013",
@@ -5118,14 +4474,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-014",
@@ -5173,14 +4522,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-007",
@@ -5227,14 +4569,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-008",
@@ -5281,14 +4616,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-013",
@@ -5335,14 +4663,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-016",
@@ -5396,14 +4717,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-017",
@@ -5456,14 +4770,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "LOC-001",
@@ -5511,14 +4818,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localization_inventory_validation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "LOC-002",
@@ -5565,14 +4865,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localization_inventory_validation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "GIT-014",
@@ -5625,14 +4918,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "LOC-003",
@@ -5679,14 +4965,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localized_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "LOC-004",
@@ -5734,14 +5013,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localized_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "LOC-005",
@@ -5789,14 +5061,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localized_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "LOC-006",
@@ -5850,14 +5115,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localized_consumer_candidate",
-        "treatment": "candidate_not_counted_without_consumer_criterion",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "TST-020",
@@ -5926,14 +5184,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "LOC-007",
@@ -5994,14 +5245,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localization_inventory_validation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "LOC-008",
@@ -6074,14 +5318,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "localization_inventory_validation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "TST-003",
@@ -6128,14 +5365,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-018",
@@ -6188,14 +5418,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-022",
@@ -6248,14 +5471,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-023",
@@ -6304,14 +5520,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-024",
@@ -6358,14 +5567,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-025",
@@ -6475,14 +5677,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-026",
@@ -6539,14 +5734,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "test_validation_infrastructure",
-        "treatment": "track_as_validation_not_product_behavior",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-021",
@@ -6599,14 +5787,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-022",
@@ -6667,14 +5848,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-023",
@@ -6728,14 +5902,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "OPS-NET-002",
@@ -6788,14 +5955,7 @@
           "notHardDependency": true
         }
       ],
-      "denominatorReview": {
-        "candidateClass": "conditional_operations",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "conditional_operations"
     },
     {
       "id": "GIT-024",
@@ -6852,14 +6012,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-025",
@@ -6920,14 +6073,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "repo_process_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "DOC-001",
@@ -6966,14 +6112,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "documentation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "documentation_meta"
     },
     {
       "id": "DOC-002",
@@ -7012,14 +6151,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "documentation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "documentation_meta"
     },
     {
       "id": "DOC-003",
@@ -7058,14 +6190,7 @@
         "reworkMinutes": null,
         "gateRuns": []
       },
-      "denominatorReview": {
-        "candidateClass": "documentation_meta",
-        "treatment": "plan_progress_only",
-        "reviewerType": "agent-readonly semantic classification",
-        "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-        "status": "candidate_not_canonical",
-        "rationale": "Classification separates plan work from possible product behavior; actual consumer and atomic criterion remain unreviewed."
-      }
+      "denominatorClass": "documentation_meta"
     }
   ],
   "latestGraphReadback": {
@@ -7124,26 +6249,226 @@
     "sourceProductDevelopmentSha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
     "reviewerType": "three independent agent-readonly reviews reconciled",
     "registeredIds": 125,
-    "candidateClassCounts": {
-      "repo_process_meta": 25,
-      "conditional_operations": 2,
-      "methodology_meta": 10,
-      "unapproved_method_proposal": 5,
-      "test_validation_infrastructure": 26,
-      "component_behavior_candidate": 17,
-      "domain_inventory_meta": 2,
-      "token_contract_candidate": 4,
-      "css_consumer_candidate": 6,
-      "foundation_contract_candidate": 3,
-      "crosscutting_technical_candidate": 2,
-      "domain_contract_candidate": 12,
-      "localization_inventory_validation_meta": 4,
-      "localized_consumer_candidate": 4,
-      "documentation_meta": 3
+    "candidateClasses": {
+      "repo_process_meta": {
+        "count": 25,
+        "ids": [
+          "GIT-001",
+          "GIT-002",
+          "GIT-004",
+          "GIT-019",
+          "GIT-020",
+          "GIT-003",
+          "GIT-005",
+          "GIT-006",
+          "GIT-007",
+          "GIT-008",
+          "GIT-009",
+          "GIT-010",
+          "GIT-011",
+          "GIT-018",
+          "GIT-012",
+          "GIT-015",
+          "GIT-013",
+          "GIT-016",
+          "GIT-017",
+          "GIT-014",
+          "GIT-021",
+          "GIT-022",
+          "GIT-023",
+          "GIT-024",
+          "GIT-025"
+        ],
+        "treatment": "plan_progress_only"
+      },
+      "conditional_operations": {
+        "count": 2,
+        "ids": [
+          "OPS-NET-001",
+          "OPS-NET-002"
+        ],
+        "treatment": "plan_progress_only"
+      },
+      "methodology_meta": {
+        "count": 10,
+        "ids": [
+          "MD-001",
+          "MD-002",
+          "MD-003",
+          "MD-004",
+          "MD-005",
+          "MD-006",
+          "MD-007",
+          "MD-008",
+          "MD-009",
+          "MD-010"
+        ],
+        "treatment": "plan_progress_only"
+      },
+      "unapproved_method_proposal": {
+        "count": 5,
+        "ids": [
+          "RM-01",
+          "RM-02",
+          "RM-03",
+          "RM-04",
+          "RM-05"
+        ],
+        "treatment": "exclude_until_approved"
+      },
+      "test_validation_infrastructure": {
+        "count": 26,
+        "ids": [
+          "TST-001",
+          "TST-002",
+          "TST-004",
+          "TST-005",
+          "TST-016",
+          "TST-012",
+          "TST-015",
+          "TST-017",
+          "TST-019",
+          "TST-021",
+          "TST-009",
+          "TST-011",
+          "TST-006",
+          "TST-010",
+          "TST-013",
+          "TST-014",
+          "TST-007",
+          "TST-008",
+          "TST-020",
+          "TST-003",
+          "TST-018",
+          "TST-022",
+          "TST-023",
+          "TST-024",
+          "TST-025",
+          "TST-026"
+        ],
+        "treatment": "track_as_validation_not_product_behavior"
+      },
+      "component_behavior_candidate": {
+        "count": 17,
+        "ids": [
+          "CMP-001",
+          "CMP-002",
+          "CMP-003",
+          "CMP-004",
+          "CMP-005",
+          "CMP-007",
+          "CMP-008",
+          "CMP-009",
+          "CMP-010",
+          "CMP-011",
+          "CMP-012",
+          "CMP-013",
+          "CMP-006",
+          "CMP-014",
+          "CMP-015",
+          "CMP-016",
+          "CMP-017"
+        ],
+        "treatment": "candidate_not_counted_without_consumer_criterion"
+      },
+      "domain_inventory_meta": {
+        "count": 2,
+        "ids": [
+          "DOM-001",
+          "DOM-002"
+        ],
+        "treatment": "plan_progress_only"
+      },
+      "token_contract_candidate": {
+        "count": 4,
+        "ids": [
+          "TOK-00",
+          "TOK-01",
+          "TOK-02",
+          "TOK-03"
+        ],
+        "treatment": "candidate_not_counted_without_consumer_criterion"
+      },
+      "css_consumer_candidate": {
+        "count": 6,
+        "ids": [
+          "CSS-00",
+          "CSS-01",
+          "CSS-02",
+          "CSS-03",
+          "CSS-04",
+          "CSS-05"
+        ],
+        "treatment": "candidate_not_counted_without_consumer_criterion"
+      },
+      "foundation_contract_candidate": {
+        "count": 3,
+        "ids": [
+          "FND-01",
+          "FND-02",
+          "FND-03"
+        ],
+        "treatment": "candidate_not_counted_without_consumer_criterion"
+      },
+      "crosscutting_technical_candidate": {
+        "count": 2,
+        "ids": [
+          "CMP-018",
+          "CMP-019"
+        ],
+        "treatment": "candidate_not_counted_without_explicit_crosscutting_criterion"
+      },
+      "domain_contract_candidate": {
+        "count": 12,
+        "ids": [
+          "DOM-003",
+          "DOM-004",
+          "DOM-005",
+          "DOM-006",
+          "DOM-007",
+          "DOM-008",
+          "DOM-009",
+          "DOM-010",
+          "DOM-011",
+          "DOM-012",
+          "DOM-013",
+          "DOM-014"
+        ],
+        "treatment": "candidate_not_counted_without_consumer_criterion"
+      },
+      "localization_inventory_validation_meta": {
+        "count": 4,
+        "ids": [
+          "LOC-001",
+          "LOC-002",
+          "LOC-007",
+          "LOC-008"
+        ],
+        "treatment": "plan_progress_only"
+      },
+      "localized_consumer_candidate": {
+        "count": 4,
+        "ids": [
+          "LOC-003",
+          "LOC-004",
+          "LOC-005",
+          "LOC-006"
+        ],
+        "treatment": "candidate_not_counted_without_consumer_criterion"
+      },
+      "documentation_meta": {
+        "count": 3,
+        "ids": [
+          "DOC-001",
+          "DOC-002",
+          "DOC-003"
+        ],
+        "treatment": "plan_progress_only"
+      }
     },
     "consumerAuditStillOpen": true,
     "gateAuditStillOpen": true,
     "canonicalBehaviorDenominatorClosed": false,
-    "interpretation": "This is a provisional type classification only. It is not human approval, completion evidence, or a denominator."
+    "interpretation": "Provisional type classification only. It is not human approval, completion evidence, or a denominator."
   }
 }
