@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09ObligationSample/1",
-  "capturedAt": "2026-11-30T04:51:47Z",
+  "capturedAt": "2026-11-30T04:55:00Z",
   "purpose": "Bounded denominator sample for MD-002/MD-003. Six unique acceptance obligations for two contracts and three actual public consumers. Not the 125-ID denominator, not a completion percentage, and not an effort baseline.",
   "authority": {
     "plan": {
@@ -20,8 +20,8 @@
         "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
       },
       "productDevelopment": {
-        "sha": "42b2a560d5976ff4da23742bbd2f533411bad353",
-        "treeSha": "ba0e13a641c0a16ed998ede39aa6766f8041e9bf"
+        "sha": "82907cbc61e9a16d62ff4cecf7d9f3d21be104ef",
+        "treeSha": "324f70fbeb25078f25c88e51364d66fa1f93684d"
       },
       "designSystemMain": {
         "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
@@ -178,7 +178,7 @@
   "pinAudit": {
     "crosswalkPathsTotal": 18,
     "sharedSourceAndProofPaths": {
-      "checkedAgainst": "Product main, Product development, and Design System main at exact refs above",
+      "checkedAgainst": "Product main@7ed8afc, Product development@82907cb, and Design System main@9613116 at exact refs recorded above",
       "pathCount": 15,
       "productMainMatched": 15,
       "productDevelopmentMatched": 15,
