@@ -1,0 +1,554 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Additive, validated review dispositions for a bounded LOC-006 ARC-13 candidate set. This file does not rewrite generated candidate classifications.",
+  "status": "bounded-reviewed-with-holds",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "4b58a9e9a130439d29fcc9947e06e73122480d0b",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match selected occurrence records by exact ID and pinned source bytes. Unrelated inventory rows may change without invalidating this bounded review."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    }
+  },
+  "taxonomy": [
+    "ui-visible",
+    "v5-authorable-content",
+    "unknown"
+  ],
+  "expectedCounts": {
+    "ui-visible": 23,
+    "v5-authorable-content": 1,
+    "unknown": 2
+  },
+  "items": [
+    {
+      "id": "02052aab78a273ae",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1077,
+        "column": 34,
+        "sink": "call:createTextNode",
+        "expression": "` ${materialAvailabilityCopy.noColor}`",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "036a632ee3521b0c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1246,
+        "column": 102,
+        "sink": "call:createTextNode",
+        "expression": "rulesCopy.eventValueMmLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "1354794989257142",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 571,
+        "column": 27,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.moveSectionToGroup",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "2265a1c97db62d91",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 490,
+        "column": 20,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.moveItemLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "282f542a51ab38bc",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 902,
+        "column": 109,
+        "sink": "call:createTextNode",
+        "expression": "title",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "470381ee71ec7c97",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1288,
+        "column": 45,
+        "sink": "call:createTextNode",
+        "expression": "viewerBasePricePublicationCopy.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "5521231512f05976",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1087,
+        "column": 112,
+        "sink": "call:createTextNode",
+        "expression": "materialAvailabilityCopy.textureAssetLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "60d2a6b615f1f711",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1052,
+        "column": 95,
+        "sink": "call:createTextNode",
+        "expression": "labelText",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "737bc1b5cb45afdf",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 345,
+        "column": 23,
+        "sink": "call:createTextNode",
+        "expression": "axisLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "737c5bb6e89fdb81",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 950,
+        "column": 28,
+        "sink": "call:createTextNode",
+        "expression": "finishAvailabilityCopy.customerAvailability",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "7c57071718fb32e1",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1126,
+        "column": 30,
+        "sink": "call:createTextNode",
+        "expression": "finishAvailabilityCopy.customerAvailability",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "87a385154aa652d5",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 820,
+        "column": 16,
+        "sink": "call:createTextNode",
+        "expression": "labelText",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "90eefe884c8650c1",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1237,
+        "column": 21,
+        "sink": "call:createTextNode",
+        "expression": "rulesCopy.legacyDepthTargetLabel.replace(\"{target}\", () => targetLabel)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "unknown",
+        "state": "held",
+        "rationale": "A mensagem mistura template fixo do catálogo e rótulo derivado da entidade alvo. Mantido como unknown até a fronteira do produtor ser separada."
+      }
+    },
+    {
+      "id": "96627977c6a2d374",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1101,
+        "column": 33,
+        "sink": "call:createTextNode",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "unknown",
+        "state": "held",
+        "rationale": "A opção mistura rótulos fixos do catálogo e nomes de puxadores vindos do V5. Mantido como unknown até separar as fontes."
+      }
+    },
+    {
+      "id": "9c3ddcb91b86a2b0",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1078,
+        "column": 109,
+        "sink": "call:createTextNode",
+        "expression": "materialAvailabilityCopy.kindLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "a7b39d9ccc90a9b5",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 546,
+        "column": 23,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.componentLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "b0a7088615c9c48a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 953,
+        "column": 23,
+        "sink": "call:createTextNode",
+        "expression": "finishAvailabilityCopy.scopeLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "c10eb14f88ea3630",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 736,
+        "column": 22,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.stageNameLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "ca252470a14f642c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 312,
+        "column": 34,
+        "sink": "call:createTextNode",
+        "expression": "initialStateCopy.viewerVisibility",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "e68313d04e805ed5",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 302,
+        "column": 27,
+        "sink": "call:createTextNode",
+        "expression": "initialStateCopy.entityVisibility",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "ea909178122b79f8",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 324,
+        "column": 27,
+        "sink": "call:createTextNode",
+        "expression": "initialStateCopy.serviceActive",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "efd72562ebb3c91f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 620,
+        "column": 15,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.groupName",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "f96b377a29f05940",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 630,
+        "column": 15,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.groupWidth",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "f9793be793ee7981",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 536,
+        "column": 15,
+        "sink": "call:createTextNode",
+        "expression": "hierarchyEditorCopy.sectionName",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    },
+    {
+      "id": "fa397b835d96c035",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1175,
+        "column": 34,
+        "sink": "call:createTextNode",
+        "expression": "name",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "O texto é model.materials[].label vindo de configuração V5 editável; é conteúdo autorável, não rótulo fixo de interface."
+      }
+    },
+    {
+      "id": "ff2683291a65cf11",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1068,
+        "column": 112,
+        "sink": "call:createTextNode",
+        "expression": "materialAvailabilityCopy.baseColor",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Texto fixo do catálogo CASA_UI_COPY consumido no Admin; todos os produtores/chamadores atuais fornecem valor do catálogo, sem promover strings comerciais ou valores editáveis adjacentes."
+      }
+    }
+  ],
+  "invariant": "All matching generated inventory entries remain classification=unreviewed; this overlay is a separate reviewed-disposition layer."
+}
