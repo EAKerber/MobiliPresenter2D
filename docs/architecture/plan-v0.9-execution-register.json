@@ -3571,9 +3571,14 @@
           "source": "Product PR #722 overlay validation and exact-current LOC-006 lineage refresh",
           "sha": "20577fbb79d1ec94b27b1554ce70092ac37eb8e0",
           "detail": "PR #722 introduced a separate fail-closed reviewed-disposition layer without mutating the generated inventory. Exact PR head b432e9c878ff29a73471d5091c5b98a11c03eb24 passed ARC-13 run #46516542164 (including the new validator), plan run #46516542428, and post-merge development@508212aeb428c74eeababf9d9c375a8c4b23ec7c passed ARC-13 run #46516875689 and plan run #46516875620. Current inventory has 1,035 generated entries and 263 Admin-associated candidates (239 admin, 24 shared-runtime), all still unreviewed. The validated overlay resolves 24 of 26 rows (23 ui-visible, 1 v5-authorable-content) and holds two as unknown. The previous queue arrays contain 245 unique IDs even though their embedded validation field says 248; the refresh supersedes stale 27/16 group narrative with exact 26/15 counts. Exact lineage refresh reduces that 245-ID queue to 221 unresolved/held candidates; current queue groups and source pins are in the linked artifact. Product main@7ed8afca and Design System main@9613116 remained unchanged."
+        },
+        {
+          "source": "Product PR #724 exact-head overlays and current LOC-006 lineage refresh",
+          "sha": "edaf68ae732685088ae1523697188c9ddb560dcd",
+          "detail": "PR #724's exact head ed6157c3fd7443dac54ab4eb79ffdbb1eef35911 passed ARC-13 run #46518997312 (both review overlays validated) and plan run #46518997164. After squash integration, development@24c5c775da6b7fe94a3c0cdd4121f598a3cc79fc passed ARC-13 run #46519173241 and plan run #46519173135; the validator step passed after regeneration. Two overlays now cover 41 exact IDs: 34 reviewed (23 ui-visible, 1 V5-authorable, 6 aria-accessibility, 1 catalog-commercial, 1 identifier/reference) and 7 held unknown. The generated inventory remains 1,035 entries, all unreviewed; all 263 Admin-associated entries remain unreviewed. The exact-current lineage has 211 unresolved/held IDs after reviewing only 10 more; seven mixed cases remain held. Product main@7ed8afca and Design System main@9613116 remain unchanged."
         }
       ],
-      "nextAction": "Continue with the 15 productConfiguration candidates in the current exact-head lineage, using source/consumer authority to separate fixed UI from V5-authored or commercial data. Keep mixed cases held as unknown. Then review the 174 fixed Admin UI/accessibility candidates in coherent groups; LOC-006 remains partial until all relevant Admin/Configurator families, runtime evidence, and completion criteria are resolved."
+      "nextAction": "Continue the 174 fixed Admin UI/accessibility candidates in coherent source/sink families, using independent semantic review for each batch and the validated sidecar mechanism. Keep the five product/configuration and two runtime mixed cases held as unknown. Then review the remaining diagnostics, technical references, symbols, and dynamic formatting; LOC-006 remains partial."
     },
     {
       "order": 107,
