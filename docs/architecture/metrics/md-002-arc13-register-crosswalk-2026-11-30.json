@@ -1,0 +1,366 @@
+{
+  "schema": "PlanV09ARC13RegisterCrosswalk/1",
+  "capturedOn": "2026-11-30",
+  "authority": {
+    "productDevelopmentBase": "35692611b78ac5792f9ca11d2fd9d64d452d4aca",
+    "productTree": "39cf3a66e8b06ebec9533fe85784ba78c9d168fe",
+    "candidateDispositionPath": "docs/architecture/metrics/md-002-arc13-candidate-disposition-2026-11-30.json",
+    "candidateDispositionBlob": "e37aa5f48cfc41a9ec1fe30566413d42ee4b4bf8",
+    "designSystemPlan": "EAKerber/MobiliPresenter2D_DesignSystem@main:docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+    "userDelegation": "bounded technical classification only; no canonical denominator or full-ID completion approval"
+  },
+  "mapping": {
+    "status": "bounded_many_to_many_evidence_crosswalk",
+    "oneToOne": false,
+    "rowCount": 21,
+    "registerIds": [
+      "LOC-001",
+      "LOC-002",
+      "LOC-004",
+      "LOC-005"
+    ],
+    "categories": {
+      "LOC-001": "All 21 rows are evidence for a bounded source/route/consumer inventory slice; the full inventory DoD remains open.",
+      "LOC-002": "All 21 rows are evidence for a bounded semantic/authority classification slice; the full occurrence classification remains open.",
+      "LOC-004": "Static generated-page content: menu landmark and three visible navigation-link labels on each of the three public routes (12 rows).",
+      "LOC-005": "Dynamic menu/theme controller copy and state: menu toggle state name, theme accessible name/title, and mode-label content on each route (9 rows)."
+    },
+    "excluded": [
+      "LOC-003 is a completed catalog foundation and is not counted again.",
+      "LOC-006 targets Admin/Configurator and does not apply to this public Viewer-free page sample.",
+      "ARC-04 visual equivalence is outside this sample.",
+      "GIT-014 is not inferred from shared ARC-13 terminology."
+    ]
+  },
+  "rowLinks": [
+    {
+      "obligationId": "ARC13-public-home-menu-landmark-name",
+      "route": "/",
+      "criterionFamily": "menu-landmark-name",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-004"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-004": "static_generated_page_text"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-menu-toggle-state-name",
+      "route": "/",
+      "criterionFamily": "menu-toggle-state-name",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-about-copy",
+      "route": "/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.about",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-environments-copy",
+      "route": "/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.environments",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-how-it-works-copy",
+      "route": "/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.howItWorks",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-accessible-name-title",
+      "route": "/",
+      "criterionFamily": "theme-accessible-name-title",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-mode-label-content",
+      "route": "/",
+      "criterionFamily": "theme-mode-label-content",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-landmark-name",
+      "route": "/about/",
+      "criterionFamily": "menu-landmark-name",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-004"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-004": "static_generated_page_text"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-toggle-state-name",
+      "route": "/about/",
+      "criterionFamily": "menu-toggle-state-name",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-about-copy",
+      "route": "/about/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.about",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-environments-copy",
+      "route": "/about/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.environments",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-how-it-works-copy",
+      "route": "/about/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.howItWorks",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-accessible-name-title",
+      "route": "/about/",
+      "criterionFamily": "theme-accessible-name-title",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-mode-label-content",
+      "route": "/about/",
+      "criterionFamily": "theme-mode-label-content",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-landmark-name",
+      "route": "/how-it-works/",
+      "criterionFamily": "menu-landmark-name",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-004"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-004": "static_generated_page_text"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-toggle-state-name",
+      "route": "/how-it-works/",
+      "criterionFamily": "menu-toggle-state-name",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-about-copy",
+      "route": "/how-it-works/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.about",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-environments-copy",
+      "route": "/how-it-works/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.environments",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-how-it-works-copy",
+      "route": "/how-it-works/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.howItWorks",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-accessible-name-title",
+      "route": "/how-it-works/",
+      "criterionFamily": "theme-accessible-name-title",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-mode-label-content",
+      "route": "/how-it-works/",
+      "criterionFamily": "theme-mode-label-content",
+      "relatedRegisterIds": [
+        "LOC-001",
+        "LOC-002",
+        "LOC-005"
+      ],
+      "relations": {
+        "LOC-001": "slice_evidence_for",
+        "LOC-002": "slice_evidence_for",
+        "LOC-005": "dynamic_controller_state_and_accessible_copy"
+      }
+    }
+  ],
+  "reconciliation": {
+    "perIdStatesChanged": 0,
+    "fullObjectivesClosed": 0,
+    "canonicalDenominatorExpanded": 0,
+    "registerCountsAtBase": {
+      "total": 125,
+      "done": 22,
+      "partial": 34,
+      "unreviewed": 69
+    },
+    "effortMeasured": false,
+    "note": "This crosswalk organizes bounded evidence; it does not convert candidate rows into new plan IDs or promote any LOC objective."
+  },
+  "nextAction": "Run the current exact-development Viewer lifecycle/navigation gate; then pursue one current-head hosted Preview evidence batch for the public projection boundary. Keep DOM-010 and DOM-012 partial until their full DoD is met."
+}

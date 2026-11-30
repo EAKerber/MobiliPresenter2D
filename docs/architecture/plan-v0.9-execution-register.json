@@ -328,9 +328,14 @@
           "source": "docs/architecture/metrics/md-002-arc13-candidate-disposition-2026-11-30.json",
           "sha": "e37aa5f48cfc41a9ec1fe30566413d42ee4b4bf8",
           "detail": "Delegated technical disposition at Product development@4a91df85626838b78ca296a7d585a64f02056207: all 21 rows in historical ARC-13 menu/theme v2 are supported for the bounded three-route working inventory. Current NAV-004/005 run #46506016758 passed on the exact development head with 124 Chromium/WebKit cases; ARC-13 run #46502228088 passed on d9f5cbf, and its workflow/test/source inputs are unchanged at current development. Fifteen current main source pins match; development has 15/17 pins matching the historical sample and two test pins superseded. This does not create 21 register IDs, approve the full inventory, close MD-002, or measure effort."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json",
+          "sha": "38ee3bcdd5809546e3cb35513ecdfb9188ea15c7",
+          "detail": "A bounded many-to-many evidence crosswalk links the 21 public ARC-13 rows to LOC-001/LOC-002 (inventory/classification slice), LOC-004 (12 static generated-page rows), and LOC-005 (9 dynamic menu/theme rows). LOC-003 is not counted again; LOC-006, ARC-04, and GIT-014 are not inferred. No plan-ID status changes, denominator expansion, or effort closure."
         }
       ],
-      "nextAction": "Record an explicit row-to-register-ID crosswalk before any 125-ID roll-up; then continue with a separate Viewer publication/consumer slice, keeping ARC-04 visual equivalence separate. The 21 ARC-13 rows are supported only for the bounded working inventory; keep MD-002 and full plan IDs partial until their full DoD is proven."
+      "nextAction": "The 21-row crosswalk is recorded as bounded evidence for LOC-001/002/004/005, not a 1:1 mapping or full-ID closure. Run the existing Viewer lifecycle/navigation gate on the current development head; then collect one exact-head hosted Preview evidence batch for the public projection boundary. Keep DOM-010, DOM-012, and ARC-04 partial/separate."
     },
     {
       "order": 6,
