@@ -65,12 +65,12 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     assert.equal(await selected.getAttribute("aria-pressed"),"true","scene selection must agree with overview selection");
     assert.deepEqual(
      await page.locator(".detail-panel--components .detail-row span").allTextContents(),
-     published.components,
+     published.components||[],
      "detail components must come from the public DTO"
     );
     assert.deepEqual(
      await page.locator(".detail-panel--requirements .detail-row span").allTextContents(),
-     published.requirements,
+     published.requirements||[],
      "detail requirements must come from the public DTO"
     );
     const front=page.locator('#block-views svg[aria-label^="Vista frontal"]');
@@ -84,12 +84,12 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     assert.equal(await page.locator(".dimension-pill").innerText(),nextPublished.dimensionLabel,"scene selection must update public dimensions");
     assert.deepEqual(
      await page.locator(".detail-panel--components .detail-row span").allTextContents(),
-     nextPublished.components,
+     nextPublished.components||[],
      "scene selection must update public detail components"
     );
     assert.deepEqual(
      await page.locator(".detail-panel--requirements .detail-row span").allTextContents(),
-     nextPublished.requirements,
+     nextPublished.requirements||[],
      "scene selection must update public requirements"
     );
     assert.equal(await page.locator(`#sceneStage [data-select-scene-entity="${nextPublished.id}"]`).getAttribute("aria-pressed"),"true",
