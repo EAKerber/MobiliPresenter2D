@@ -13,7 +13,7 @@
     "repository": "EAKerber/MobiliPresenter2D",
     "ref": "development",
     "path": "docs/architecture/plan-v0.9-execution-register.json",
-    "blobSha": "f0f6a12247990921bef8b0b17d1288f6117dc655"
+    "blobSha": "0950168f3d0c24e94bfbdc46bf505b9aa0148f5c"
   },
   "counts": {
     "registeredIds": 125,
@@ -45,7 +45,24 @@
     "normalizedInternalIdReferenceCandidates": 82,
     "normalizedReferenceRows": 37,
     "slashSuffixNormalizedCandidates": 36,
-    "ellipsisRangeNormalizedCandidates": 46
+    "ellipsisRangeNormalizedCandidates": 46,
+    "denominatorCandidateClassCounts": {
+      "repo_process_meta": 25,
+      "conditional_operations": 2,
+      "methodology_meta": 10,
+      "unapproved_method_proposal": 5,
+      "test_validation_infrastructure": 26,
+      "component_behavior_candidate": 17,
+      "domain_inventory_meta": 2,
+      "token_contract_candidate": 4,
+      "css_consumer_candidate": 6,
+      "foundation_contract_candidate": 3,
+      "crosscutting_technical_candidate": 2,
+      "domain_contract_candidate": 12,
+      "localization_inventory_validation_meta": 4,
+      "localized_consumer_candidate": 4,
+      "documentation_meta": 3
+    }
   },
   "interpretation": {
     "extractedCriteria": "Source-linked text only; compound text is not yet decomposed into unique atomic obligations.",
@@ -98,7 +115,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "OPS-NET-001",
@@ -145,7 +163,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "conditional_operations"
     },
     {
       "id": "GIT-002",
@@ -191,7 +210,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "MD-001",
@@ -229,7 +249,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-002",
@@ -267,7 +288,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-003",
@@ -305,7 +327,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-004",
@@ -343,7 +366,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-005",
@@ -381,7 +405,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-006",
@@ -419,7 +444,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-007",
@@ -451,7 +477,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-008",
@@ -489,7 +516,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-009",
@@ -521,7 +549,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "MD-010",
@@ -559,7 +588,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "methodology_meta"
     },
     {
       "id": "RM-01",
@@ -591,7 +621,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-02",
@@ -623,7 +654,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-03",
@@ -655,7 +687,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-04",
@@ -687,7 +720,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "RM-05",
@@ -719,7 +753,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "unapproved_method_proposal"
     },
     {
       "id": "TST-001",
@@ -763,7 +798,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-002",
@@ -809,7 +845,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-004",
@@ -861,7 +898,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-005",
@@ -913,7 +951,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-004",
@@ -959,7 +998,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-019",
@@ -1005,7 +1045,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-020",
@@ -1051,7 +1092,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-003",
@@ -1103,7 +1145,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-005",
@@ -1155,7 +1198,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-006",
@@ -1201,7 +1245,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-007",
@@ -1253,7 +1298,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-008",
@@ -1305,7 +1351,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-009",
@@ -1357,7 +1404,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-010",
@@ -1404,7 +1452,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-011",
@@ -1450,7 +1499,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "CMP-001",
@@ -1494,7 +1544,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "DOM-001",
@@ -1540,7 +1591,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_inventory_meta"
     },
     {
       "id": "DOM-002",
@@ -1586,7 +1638,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_inventory_meta"
     },
     {
       "id": "GIT-018",
@@ -1639,7 +1692,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "TOK-00",
@@ -1685,7 +1739,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "TOK-01",
@@ -1732,7 +1787,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "TOK-02",
@@ -1779,7 +1835,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "TOK-03",
@@ -1821,7 +1878,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "token_contract_candidate"
     },
     {
       "id": "CSS-00",
@@ -1868,7 +1926,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-01",
@@ -1914,7 +1973,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-02",
@@ -1960,7 +2020,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-03",
@@ -2007,7 +2068,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-04",
@@ -2053,7 +2115,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "CSS-05",
@@ -2099,7 +2162,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "css_consumer_candidate"
     },
     {
       "id": "FND-01",
@@ -2147,7 +2211,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "foundation_contract_candidate"
     },
     {
       "id": "FND-02",
@@ -2188,7 +2253,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "foundation_contract_candidate"
     },
     {
       "id": "FND-03",
@@ -2234,7 +2300,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "foundation_contract_candidate"
     },
     {
       "id": "TST-016",
@@ -2278,7 +2345,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-002",
@@ -2324,7 +2392,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-003",
@@ -2370,7 +2439,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-004",
@@ -2422,7 +2492,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "GIT-012",
@@ -2479,7 +2550,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "TST-012",
@@ -2539,7 +2611,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-005",
@@ -2586,7 +2659,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-018",
@@ -2632,7 +2706,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "crosscutting_technical_candidate"
     },
     {
       "id": "CMP-007",
@@ -2685,7 +2760,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "TST-015",
@@ -2732,7 +2808,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-008",
@@ -2779,7 +2856,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-009",
@@ -2826,7 +2904,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-010",
@@ -2873,7 +2952,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-011",
@@ -2919,7 +2999,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-012",
@@ -2966,7 +3047,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-013",
@@ -3013,7 +3095,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-019",
@@ -3061,7 +3144,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "crosscutting_technical_candidate"
     },
     {
       "id": "TST-017",
@@ -3108,7 +3192,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-015",
@@ -3154,7 +3239,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "TST-019",
@@ -3214,7 +3300,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-021",
@@ -3279,7 +3366,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-003",
@@ -3325,7 +3413,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-004",
@@ -3371,7 +3460,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-009",
@@ -3424,7 +3514,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-005",
@@ -3476,7 +3567,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-006",
@@ -3528,7 +3620,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-007",
@@ -3575,7 +3668,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-008",
@@ -3622,7 +3716,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-009",
@@ -3670,7 +3765,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-010",
@@ -3717,7 +3813,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-011",
@@ -3769,7 +3866,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-011",
@@ -3817,7 +3915,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-006",
@@ -3864,7 +3963,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "DOM-012",
@@ -3911,7 +4011,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "DOM-013",
@@ -3958,7 +4059,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-010",
@@ -4004,7 +4106,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "CMP-006",
@@ -4050,7 +4153,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-014",
@@ -4096,7 +4200,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-015",
@@ -4143,7 +4248,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-016",
@@ -4189,7 +4295,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "CMP-017",
@@ -4235,7 +4342,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "component_behavior_candidate"
     },
     {
       "id": "DOM-014",
@@ -4311,7 +4419,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "domain_contract_candidate"
     },
     {
       "id": "TST-013",
@@ -4364,7 +4473,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-014",
@@ -4411,7 +4521,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-007",
@@ -4457,7 +4568,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-008",
@@ -4503,7 +4615,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-013",
@@ -4549,7 +4662,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-016",
@@ -4602,7 +4716,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-017",
@@ -4654,7 +4769,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "LOC-001",
@@ -4701,7 +4817,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "LOC-002",
@@ -4747,7 +4864,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "GIT-014",
@@ -4799,7 +4917,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "LOC-003",
@@ -4845,7 +4964,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "LOC-004",
@@ -4892,7 +5012,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "LOC-005",
@@ -4939,7 +5060,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "LOC-006",
@@ -4992,7 +5114,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localized_consumer_candidate"
     },
     {
       "id": "TST-020",
@@ -5060,7 +5183,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "LOC-007",
@@ -5120,7 +5244,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "LOC-008",
@@ -5192,7 +5317,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "localization_inventory_validation_meta"
     },
     {
       "id": "TST-003",
@@ -5238,7 +5364,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-018",
@@ -5290,7 +5417,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-022",
@@ -5342,7 +5470,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-023",
@@ -5390,7 +5519,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-024",
@@ -5436,7 +5566,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-025",
@@ -5545,7 +5676,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "TST-026",
@@ -5601,7 +5733,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "test_validation_infrastructure"
     },
     {
       "id": "GIT-021",
@@ -5653,7 +5786,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-022",
@@ -5713,7 +5847,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-023",
@@ -5766,7 +5901,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "OPS-NET-002",
@@ -5818,7 +5954,8 @@
           "condition": "OPS-NET-001 decision and explicit approval of the change",
           "notHardDependency": true
         }
-      ]
+      ],
+      "denominatorClass": "conditional_operations"
     },
     {
       "id": "GIT-024",
@@ -5874,7 +6011,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "GIT-025",
@@ -5934,7 +6072,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "repo_process_meta"
     },
     {
       "id": "DOC-001",
@@ -5972,7 +6111,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "documentation_meta"
     },
     {
       "id": "DOC-002",
@@ -6010,7 +6150,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "documentation_meta"
     },
     {
       "id": "DOC-003",
@@ -6048,7 +6189,8 @@
         "waitingMinutes": null,
         "reworkMinutes": null,
         "gateRuns": []
-      }
+      },
+      "denominatorClass": "documentation_meta"
     }
   ],
   "latestGraphReadback": {
@@ -6101,5 +6243,32 @@
       "RM-01 through RM-05 are proposed method revisions, not accepted implementation obligations.",
       "Normalization candidates are not accepted dependency edges."
     ]
+  },
+  "denominatorReview": {
+    "sourcePlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "sourceProductDevelopmentSha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
+    "reviewerType": "three independent agent-readonly reviews reconciled",
+    "registeredIds": 125,
+    "consumerAuditStillOpen": true,
+    "gateAuditStillOpen": true,
+    "canonicalBehaviorDenominatorClosed": false,
+    "interpretation": "Provisional type classification only. It is not human approval, completion evidence, or a denominator.",
+    "classTreatments": {
+      "repo_process_meta": "plan_progress_only",
+      "conditional_operations": "plan_progress_only",
+      "methodology_meta": "plan_progress_only",
+      "unapproved_method_proposal": "exclude_until_approved",
+      "test_validation_infrastructure": "track_as_validation_not_product_behavior",
+      "component_behavior_candidate": "candidate_not_counted_without_consumer_criterion",
+      "domain_inventory_meta": "plan_progress_only",
+      "token_contract_candidate": "candidate_not_counted_without_consumer_criterion",
+      "css_consumer_candidate": "candidate_not_counted_without_consumer_criterion",
+      "foundation_contract_candidate": "candidate_not_counted_without_consumer_criterion",
+      "crosscutting_technical_candidate": "candidate_not_counted_without_explicit_crosscutting_criterion",
+      "domain_contract_candidate": "candidate_not_counted_without_consumer_criterion",
+      "localization_inventory_validation_meta": "plan_progress_only",
+      "localized_consumer_candidate": "candidate_not_counted_without_consumer_criterion",
+      "documentation_meta": "plan_progress_only"
+    }
   }
 }

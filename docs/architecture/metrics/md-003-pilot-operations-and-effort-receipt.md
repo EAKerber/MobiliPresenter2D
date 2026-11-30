@@ -330,3 +330,10 @@ No Preview #634 (d8695cfc, deploy 6b0cdf6fdb1c1999eb5bd562), a sessão autentica
 ## Auditoria semântica do ledger candidato (30/11)
 
 Relatório da auditoria independente: `docs/architecture/metrics/md-003-candidate-ledger-audit-2026-11-30.md`. Ela confirma que DOC-001–003 têm critérios já extraídos; OPS-NET-002 tem procedimento condicional com saída de cancelamento justificado; os cinco RM são propostas de método; e dez relações do piloto M2D não representam dez revisões humanas. A varredura encontrou 82 referências adicionais a IDs, normalizadas de 37 sufixos/ranges abreviados. Continuam apenas candidatos de interpretação, não edges ou bloqueios aceitos. Nenhum estado dos 125 IDs foi alterado.
+
+
+## Classificação candidata do denominador (30/11)
+
+Relatório: `docs/architecture/metrics/md-003-denominator-classification-2026-11-30.md`. A leitura independente classificou os 125 itens em trabalho meta, propostas ainda não aprovadas, engenharia de teste/gates e candidatos de comportamento. Essa separação não cria pesos nem fecha o denominador contrato × consumidor × critério. Estados 22/33/70, consumidor/gate unreviewed e esforço humano não medido permanecem inalterados.
+
+O M2D live snapshot run #40 (#46459640468) confirmou o SHA integrado `0f9e1756e28d75a9cfa8ba789c060352c07e73d9`, 22 testes unitários, 125 IDs e 10 relações estruturais declaradas; sem inválidas ou ciclos. Artifact #15398665921, digest `sha256:625ab94aab627605e8896acaef8c0af54b3cfba37077e1996a046059883b2af3`, expira em 14/12/2026. A fonte de notas continua `agent_assertion_not_verified`, sem disposição humana.
