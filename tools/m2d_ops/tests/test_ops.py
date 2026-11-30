@@ -130,6 +130,41 @@ class OpsTests(unittest.TestCase):
         self.assertEqual(bite['blocked_members'],{'objective:DOM-010':'asserted_dependency_pending'})
         self.assertNotEqual(bite['state'],'agent_proposal_reviewable')
 
+    def test_scoped_slice_keeps_objective_dependencies_as_warnings(self):
+        self.n['edges']=[{'from':'DOM-010','to':'TST-011','type':'requires',
+                          'reason':'formal objective dependency','evidence':['plan section']}]
+        self.n['bites']=[{'id':'B-slice','members':['objective:DOM-010'],
+                          'scope_kind':'slice','scope':'local consumer assertion only',
+                          'objective_completion_claim':False,
+                          'intent':'review a bounded consumer slice','acceptance':'fixture reaches renderer',
+                          'validation':['exact test run'],'rollback':'retain partial objective',
+                          'destination':'development'}]
+        bite=ops.candidates(self.o,self.n)['bites'][0]
+        self.assertEqual(bite['state'],'slice_review_candidate')
+        self.assertEqual(bite['blocked_members'],{'objective:DOM-010':'asserted_dependency_pending'})
+        self.assertIn('objective:DOM-010',bite['objective_dependency_hints'])
+        self.assertFalse(bite['proposal']['objective_completion_claim'])
+
+    def test_scoped_slice_requires_explicit_scope_and_nonclosure(self):
+        self.n['bites']=[{'id':'B-invalid-slice','members':['objective:DOM-010'],
+                          'scope_kind':'slice','intent':'review a slice','acceptance':'one assertion',
+                          'validation':['test'],'rollback':'keep partial','destination':'development'}]
+        bite=ops.candidates(self.o,self.n)['bites'][0]
+        self.assertEqual(bite['state'],'incomplete_proposal')
+        self.assertIn('scope',bite['missing_fields'])
+
+    def test_external_blocker_keeps_scoped_slice_blocked(self):
+        self.n['bites']=[{'id':'B-external','members':['objective:DOM-010'],
+                          'scope_kind':'slice','scope':'authorized branch-rule read',
+                          'objective_completion_claim':False,
+                          'intent':'read applicable branch rules','acceptance':'record effective checks',
+                          'validation':['authorized settings read'],'rollback':'no setting changes',
+                          'destination':'development',
+                          'external_blockers':['authorized branch-rule read unavailable']}]
+        bite=ops.candidates(self.o,self.n)['bites'][0]
+        self.assertEqual(bite['state'],'blocked_external')
+        self.assertEqual(bite['external_blockers'],['authorized branch-rule read unavailable'])
+
     def test_artifact_ancestry_and_bite(self):
         self.n['nodes']=[{'id':'artifact:old','kind':'implementation','reference':'commit/path'}]
         self.n['edges']=[{'from':'DOM-010','to':'artifact:old','type':'derived_from','reason':'technical provenance','evidence':['fixture']}]
