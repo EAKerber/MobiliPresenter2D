@@ -33,3 +33,8 @@ Local verification on the isolated candidate: Viewer price/writeback, workflow-t
 - TST-002 gains this assertion-to-consumer candidate and remains **partial**; it is not a complete risk-based matrix.
 - No Identity, session grant, Netlify Blob, raw hosted 0.2 response, production approval, or production publication is proven here.
 - Product `main` and Design System `main` are unchanged.
+
+
+## Additional hosted price-boundary readback
+
+On the exact Product PR #634 Deploy Preview (deploy `6b0cdf6fdb1c1999eb5bd562`, source `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`), authenticated Admin V5 persistence was exercised with two ON/OFF save-and-readback cycles. While ON, the public Viewer rendered the base price for module 01; a no-header GET continued to return schema 0.1 with seven modules and no `basePriceCents`. After the final OFF save and reload, the Viewer showed no price. The V5 configuration ended at version 9 with publication OFF. The exact preview source routes configuration reads/writes and public reads through `getDeployStore`, while production uses `getStore`; no production state was read or written. This adds one hosted non-production consumer proof. The raw 0.2 response body was not captured, other Viewer consumers remain out of scope, and neither DOM-010 nor DOM-012 is closed.
