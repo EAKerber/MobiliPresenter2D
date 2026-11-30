@@ -150,3 +150,36 @@ Depois, o check `plan` #141637302559 do run #46355113826 passou no head exato da
 A captura M2D seguinte, #46355785016, passou no próprio `development@82907cb` e mostrou o recorte como `slice_review_candidate`, sem bloqueador externo. Ela ainda registra `objective:TST-022: asserted_dependency_pending`. Isso confirma que a nota corrigida foi consumida pelo grafo depois da integração. Confirma apenas a elegibilidade para revisão desse recorte: não é aprovação humana, fechamento do TST-022, execução nos heads atuais de `main` e `development`, nem validação de toda a matriz de caminhos, contratos e consumidores.
 
 A causa observada foi uma combinação de evidência ligada à execução errada e validador que só checa a estrutura do grafo. O procedimento agora exige conferir a finalidade do workflow, o job/etapa realmente executado, o SHA e a conclusão antes de aceitar a aresta. Ainda não existe um verificador semântico automático; a revisão humana continua necessária. Nenhum código do produto ou gate crítico foi alterado.
+
+
+## Auditoria comparativa de PRs e método (30/11)
+
+A amostra abaixo foi inspecionada por diffs, arquivos tocados e checks de Actions. É uma comparação de composição e evidência, não de horas humanas. Datas de abertura/merge, linhas e quantidade de checks não são medidas de esforço.
+
+| Cadeia | PRs e escopo observado | Evidência e implicação |
+|---|---|---|
+| Ferramenta → parser → snapshot | [#517](https://github.com/EAKerber/MobiliPresenter2D/pull/517) ferramenta, docs, exemplos e testes (8 arquivos, +692); [#580](https://github.com/EAKerber/MobiliPresenter2D/pull/580) parsing de objetivos em negrito (4 arquivos, +54/−9); [#645](https://github.com/EAKerber/MobiliPresenter2D/pull/645) captura ao vivo (1 workflow, +146). | #517 declara 16/16 testes CLI e 518 caminhos comparados; #580 e #645 tiveram checks consultivos. Run posterior #46356690609 validou estrutura, não semântica. O grafo melhora visibilidade, mas não decide se uma aresta prova o consumidor/critério. |
+| Hygiene operacional | [#592](https://github.com/EAKerber/MobiliPresenter2D/pull/592) ferramenta/teste (2 arquivos, +237/−10); [#603](https://github.com/EAKerber/MobiliPresenter2D/pull/603) promoção equivalente em main; [#604](https://github.com/EAKerber/MobiliPresenter2D/pull/604) registros de disposição (2 arquivos); [#632](https://github.com/EAKerber/MobiliPresenter2D/pull/632) prova de aliases squash (6 arquivos). | Checks passaram com autorizações explícitas para aposentadoria de refs. Automatizar verificações repetitivas; preservar aprovação, identidade do alvo, retenção e trilha. Esta lane sensível não é modelo para reduzir gates de produto. |
+| Buyer DTO | [#621](https://github.com/EAKerber/MobiliPresenter2D/pull/621) alterou projeção runtime, teste, inventário e browser (5 arquivos, +86/−10). | Doze execuções de Actions passaram, incluindo fronteira do endpoint Buyer e sessão/Access. Exemplo de pacote pequeno, mas com gates diferentes por consumidor e autorização. |
+| DOM-010 Preview | [#634](https://github.com/EAKerber/MobiliPresenter2D/pull/634) fixture/infra (9 arquivos, +414/−1; ainda aberto); [#665](https://github.com/EAKerber/MobiliPresenter2D/pull/665) recibo manual Preview. | Fixture e checks exatos automatizam parte da coleta; ON/OFF no Preview dá evidência de ambiente, não autorização de produção. Separar automação, prova hospedada e aprovação. |
+| ARC-03/10 e denominador | [#679](https://github.com/EAKerber/MobiliPresenter2D/pull/679) seis obrigações amostradas; [#682](https://github.com/EAKerber/MobiliPresenter2D/pull/682) seis candidatas DOM-010 e índice 125 IDs; [#683](https://github.com/EAKerber/MobiliPresenter2D/pull/683) diagnóstico do uso do grafo e amostra Admin→Buyer. | A documentação recente liga critério, consumidor, SHA, run e limites. Continua sendo amostra; não fecha denominator nem DoD completos. |
+| Admin V5 → Buyer | [#661](https://github.com/EAKerber/MobiliPresenter2D/pull/661), 7 arquivos (+231/−17), dois scripts, workflow, docs e registro. | Admin e Buyer passaram em fixture local; resposta API foi interceptada, então grant/Identity/Blob hospedados não foram comprovados. Decompor renderização e autorização em obrigações distintas. |
+
+A evidência depois da adoção do M2D mostra melhor rastreabilidade de amostras, não aceleração comprovada. Não há minutos prospectivos comparáveis de implementação, documentação, espera e retrabalho antes/depois. PR #634 aberto também não fornece ciclo fechado. Assim, não há base para taxa confiável nem para declarar ≤10 dias úteis plausível hoje.
+
+### Método de piloto enxuto
+
+1. Trabalhar por cadeia vertical contrato→consumidor→critério atômico; mapear fontes e dependências no M2D com SHA/ref fixos.
+2. Conferir manualmente cada aresta contra workflow, job, etapa, SHA e resultado; dispor como aceita/rejeitada/desconhecida, com motivo. Zero ciclos/arestas inválidas é validação estrutural, não prova semântica.
+3. Agrupar obrigações que compartilham implementação e gate; registrar o run uma vez e referenciá-lo nas obrigações cobertas. PR, check ou ID não é unidade de esforço.
+4. Capturar prospectivamente minutos ativos por reconciliação, implementação, evidência/docs, validação e retrabalho. Medir espera separadamente com causa e dependência. Não inferir horas a partir de diff ou calendário da PR.
+5. Expandir de 125/125 âncoras de ID já verificadas para o denominador contrato×consumidor×critério, família por família; duas auditorias reconciliam divergências antes de publicar taxa.
+6. Manter unknown/partial se faltar consumidor, gate, autorização ou prova no destino exigido. Separar desenvolvimento, Preview, publicação e produção.
+
+**Acelerar sem perda de garantia:** PRs menores por cadeia, templates curtos, automação de captura de SHAs/paths/status, reutilização de evidência compartilhada ainda válida, paralelismo de tarefas independentes e evitar repetir auditoria de blob sem mudança. **Adiar explicitamente:** narrativa duplicada, relatórios gerais a cada PR e mapeamento exaustivo de toda a arquitetura antes de concluir fatias autônomas; registrar impactos e pendências. **Não reduzir:** gates críticos de segurança/autorização, CI aplicável, revisão e aprovação requeridas, DoD, estabilidade de main, separação de ambientes ou autorização de operações sensíveis.
+
+### Adoção e regras de parada
+
+Executar cinco pacotes representativos (runtime/autorização, Preview, documentação, TST-004 e TST-022). Sucesso: recibos reproduzíveis com SHA e escopo; dependências dispostas; gates compartilhados contados uma vez; ativo/espera/retrabalho separados; divergências reconciliadas; zero gate crítico contornado. Só então estimar faixa de capacidade e calendário com dependências e margem. Se a taxa medida não sustentar dez dias úteis, rejeitar o prazo como previsão e informar o gargalo. Parar a fatia afetada por ref instável, evidência conflitante, falha de gate crítico, falta de autorização, ciclo/dependência sem resolução ou risco a main; não contornar removendo gates.
+
+**Limites:** a amostra é intencional, mistura documentação, ferramenta, runtime e operação com riscos distintos, e ainda não mede esforço humano prospectivo. Volume de diff, checks e tempo de PR não foram convertidos em horas nem em IDs concluídos.
