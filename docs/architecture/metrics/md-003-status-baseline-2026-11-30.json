@@ -1,0 +1,127 @@
+{
+  "schema": "PlanV09MetricReadback/1",
+  "capturedAt": "2026-11-30T02:57:00Z",
+  "sourceRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738",
+      "treeEntries": 953,
+      "blobEntries": 833,
+      "recursiveResponseTruncated": false
+    },
+    "productDevelopment": {
+      "sha": "afb124ed1a5e9c6727d7c96df6d8ae79048757e4",
+      "treeSha": "2927443d3ac0ee7f7eacab055feef0233d097058",
+      "treeEntries": 1621,
+      "blobEntries": 1277,
+      "recursiveResponseTruncated": false
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+      "treeEntries": 614,
+      "blobEntries": 572,
+      "recursiveResponseTruncated": false
+    }
+  },
+  "productDivergence": {
+    "status": "diverged",
+    "developmentAheadCommits": 763,
+    "mainAheadCommits": 67,
+    "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+    "completeTreePathCounts": {
+      "mainOnly": 6,
+      "developmentOnly": 450,
+      "samePathDifferentBlob": 83,
+      "sameBlob": 744
+    },
+    "interpretation": "Difference inventory only; not a whole-tree integration recommendation."
+  },
+  "repositoryRoster": {
+    "productRefs": 5,
+    "productOpenIssues": 16,
+    "productOpenPullRequests": [
+      {
+        "number": 634,
+        "head": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+        "base": "main",
+        "state": "open"
+      }
+    ],
+    "designSystemRefs": 2,
+    "designSystemOpenPullRequests": 0,
+    "productRefReadbackSource": "GitHub REST branches?per_page=100; captured before creating this metrics PR branch."
+  },
+  "denominator": {
+    "canonicalPlanIds": 125,
+    "validEffortDenominatorEstablished": false,
+    "rule": "The 125 canonical IDs are not equal-effort units. An effort denominator must be contract/obligation × actual consumer; map cross-cutting IDs to those obligations without duplicating shared gates."
+  },
+  "observedRegisterStates": {
+    "registerPath": "docs/architecture/plan-v0.9-execution-register.json",
+    "registerBlobAtSourceDevelopment": "639c506260ff2f74998a1510dcb936569611e8a7",
+    "dimensionCounts": {
+      "reconciliation": {
+        "done": 22,
+        "partial": 31,
+        "unreviewed": 72
+      },
+      "development": {
+        "done": 21,
+        "partial": 26,
+        "unknown": 77,
+        "not_applicable": 1
+      },
+      "main": {
+        "done": 11,
+        "partial": 29,
+        "unknown": 79,
+        "not_present": 6
+      },
+      "technicalValidation": {
+        "done": 20,
+        "partial": 25,
+        "unknown": 77,
+        "not_applicable": 3
+      },
+      "approvalPublication": {
+        "done": 4,
+        "unknown": 109,
+        "not_applicable": 12
+      }
+    },
+    "interpretation": "These are counts of recorded states by dimension. They are not percentages of effort or implementation coverage, and the dimensions overlap."
+  },
+  "estimate": {
+    "currentStatus": "unknown",
+    "currentLowPersonDays": null,
+    "currentCentralPersonDays": null,
+    "currentHighPersonDays": null,
+    "priorExploratoryBandPersonDays": {
+      "low": 125,
+      "high": 250,
+      "status": "withdrawn_as_current_estimate"
+    },
+    "priorBandDisposition": "Retain as historical conversation estimate only; it was not produced from a shared contract-consumer manifest and calibrated rules, so it is not reproducible and must not be used as a current completion forecast.",
+    "calendarForecast": "unknown",
+    "reason": "The current register has no contract-consumer obligations, explicit effort/criticality weights, dependency classes, or per-stage effort ranges. MD-002 remains unreviewed, and two independent audits confirmed that current evidence cannot support a shared denominator or low/central/high forecast."
+  },
+  "method": {
+    "requiredStages": [
+      "reconciliation/evidence",
+      "implementation",
+      "technical_validation",
+      "integration",
+      "release_when_required"
+    ],
+    "evidenceRule": "Missing evidence is unverified, not presumed implementation failure.",
+    "timelineRule": "Timeline is an append-only record of state transitions and supporting evidence; it is not an effort log or calendar forecast.",
+    "criticalityRule": "Keep criticality separate from person-day effort. Define explicit criticality weights for priority/coverage rollups, and effort ranges for work sizing; do not multiply one into the other.",
+    "nextSteps": [
+      "Complete the contract/obligation-to-consumer map under MD-002 and reconcile MD-001 unknowns.",
+      "Create unique obligation rows with plan IDs, real consumer, target, applicability, dependencies, evidence, stage states, and low/central/high effort per stage.",
+      "Publish criticality weighting rules separately from effort estimates; count shared gates once and reference all obligations they cover.",
+      "Have two independent audits apply the exact same frozen manifest and rules; explain any remaining divergence before publishing per-track percentages and uncertainty."
+    ]
+  }
+}
