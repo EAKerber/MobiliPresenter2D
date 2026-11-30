@@ -3576,9 +3576,14 @@
           "source": "Product PR #724 exact-head overlays and current LOC-006 lineage refresh",
           "sha": "edaf68ae732685088ae1523697188c9ddb560dcd",
           "detail": "PR #724's exact head ed6157c3fd7443dac54ab4eb79ffdbb1eef35911 passed ARC-13 run #46518997312 (both review overlays validated) and plan run #46518997164. After squash integration, development@24c5c775da6b7fe94a3c0cdd4121f598a3cc79fc passed ARC-13 run #46519173241 and plan run #46519173135; the validator step passed after regeneration. Two overlays now cover 41 exact IDs: 34 reviewed (23 ui-visible, 1 V5-authorable, 6 aria-accessibility, 1 catalog-commercial, 1 identifier/reference) and 7 held unknown. The generated inventory remains 1,035 entries, all unreviewed; all 263 Admin-associated entries remain unreviewed. The exact-current lineage has 211 unresolved/held IDs after reviewing only 10 more; seven mixed cases remain held. Product main@7ed8afca and Design System main@9613116 remain unchanged."
+        },
+        {
+          "source": "Product PR #726 exact-head gates, development integration, and current LOC-006 lineage docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2202Z.json",
+          "sha": "72213f6a9ae19a204caf4ccfd1e57d8f5cf8c076",
+          "detail": "PR #726 reviewed 129 exact Admin UI candidates (98 ui-visible, 22 system-message, 9 aria-accessibility) through an additive overlay; all 45 excluded fixed-UI candidates remain open, along with the separate product/configuration, diagnostics, technical-reference, symbol, runtime-mixed, and dynamic-formatting groups. The exact PR head 65badf538915eb6ff03aeb34171cb58111e1c30c passed ARC-13 run 46522327281 (three overlays validated) and plan run 46522327269. Squash-integrated into development at 72213f6a9ae19a204caf4ccfd1e57d8f5cf8c076; compare readback confirms development equals that merge SHA. The updated lineage docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2202Z.json has blob dc01114b0a074ba8c4b5051e5d93ce011c56b54e, records 82 unresolved IDs, and keeps generated inventory 1,035/1,035 unreviewed. Product main remains 7ed8afca55270793ba2e1efc1c29226c86624706; Design System main remains 9613116b85c6db560659bc3c396c3e6c0ac7a76c. LOC-006 remains partial; no product behavior or authenticated current-head readback is claimed."
         }
       ],
-      "nextAction": "Continue the 174 fixed Admin UI/accessibility candidates in coherent source/sink families, using independent semantic review for each batch and the validated sidecar mechanism. Keep the five product/configuration and two runtime mixed cases held as unknown. Then review the remaining diagnostics, technical references, symbols, and dynamic formatting; LOC-006 remains partial."
+      "nextAction": "Review the remaining 45 fixed Admin UI/accessibility IDs, then the 8 diagnostics, 15 technical references, 2 symbols and 5 dynamic-formatting candidates. Keep the five product/configuration and two runtime mixed cases held as unknown; preserve LOC-006 partial until its full DoD is verified."
     },
     {
       "order": 107,
