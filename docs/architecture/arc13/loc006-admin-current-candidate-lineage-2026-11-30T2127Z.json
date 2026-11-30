@@ -434,5 +434,11 @@
     "Authenticated hosted Admin readback was completed on Preview #634 at source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. It supersedes the older login-unavailable note for that preview only and is not current-head hosted evidence.",
     "The two mixed runtime values are held as unknown and remain in the unresolved queue."
   ],
-  "nextAction": "Continue with the 15 productConfiguration candidates as the next bounded source review, preserving all mixed or data-backed values as unknown until source authority is clear; then proceed through the 174 fixed Admin UI/accessibility candidates in coherent groups."
+  "nextAction": "Continue with the 15 productConfiguration candidates as the next bounded source review, preserving all mixed or data-backed values as unknown until source authority is clear; then proceed through the 174 fixed Admin UI/accessibility candidates in coherent groups.",
+  "sourceLineageCorrections": {
+    "previousLineageArtifact": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json (blob b29407583fdd9d843907b4a4765ba6fd69cccdee) remains unchanged for history.",
+    "verifiedQueue": "The previous candidateIds arrays contain 245 unique IDs (174+15+8+15+2+26+5). Their embedded validation field says 248 and is stale; the arrays and counts in this refresh govern.",
+    "staleGroupNarrative": "The previous narrative's 27 runtime and 16 product/configuration figures are stale; exact current groups were 26 runtime and 15 product/configuration.",
+    "hostedAccess": "The previous note that authenticated Admin readback was unavailable is superseded for Preview #634 by the authenticated readback at source SHA d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. That result does not prove current development@508212a."
+  }
 }
