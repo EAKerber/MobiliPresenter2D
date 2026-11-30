@@ -293,9 +293,14 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
           "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
           "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "a28ce38663b602277cea3e34a09ec947fbd1c972",
+          "detail": "Two independent read-only audits reconcile five candidate Admin→Buyer rows against exact PR #661 head 49d3adf. Admin save and reload pass locally; Buyer render passes with the same job fixture; Buyer projection is only partially observed because API response is intercepted; private grant remains UNKNOWN. Exact ARC mapping and round-trip atomicity remain unresolved. Candidate rows are not included in the canonical denominator, and no effort or completion estimate is inferred."
         }
       ],
-      "nextAction": "Expand the bounded six-row sample ARC-by-ARC across remaining active contracts, consumers, and atomic criteria; map exact current-head gates and typed dependencies. Keep ARC-04 and the separate Viewer contract distinct, preserve unknowns, and keep MD-002 partial until the active ARC-01…16 obligations are reconciled."
+      "nextAction": "Reconcile exact ARC mappings and acceptance-unit boundaries for the five Admin→Buyer candidate rows; keep them out of the canonical denominator until the contract × consumer × criterion manifest is agreed. Then expand the bounded sample ARC-by-ARC across remaining active contracts/consumers, including ARC-04 and the separate Viewer, while preserving unknowns."
     },
     {
       "order": 6,
@@ -375,9 +380,14 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
           "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
           "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "a28ce38663b602277cea3e34a09ec947fbd1c972",
+          "detail": "Two independent read-only audits reconcile five candidate Admin→Buyer rows against exact PR #661 head 49d3adf. Admin save and reload pass locally; Buyer render passes with the same job fixture; Buyer projection is only partially observed because API response is intercepted; private grant remains UNKNOWN. Exact ARC mapping and round-trip atomicity remain unresolved. Candidate rows are not included in the canonical denominator, and no effort or completion estimate is inferred."
         }
       ],
-      "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row ARC-03/ARC-10 sample, while keeping separate candidate slices such as DOM-010 clearly typed. Start prospective active, waiting, and rework capture across the five purposive pilot slices; do not add candidate rows to the canonical denominator until two independent audits agree or explain divergence."
+      "nextAction": "Freeze the unique contract × actual consumer × atomic-criterion denominator only after resolving round-trip versus separate write/readback, Buyer projection versus render, and exact ARC mapping for the reviewed candidate sample. Then expand beyond ARC-03/ARC-10 and keep distinct slices such as DOM-010 typed separately. Begin prospective active, waiting and rework capture across five pilot slices; do not derive effort or forecast from PR/workflow duration."
     },
     {
       "order": 7,
