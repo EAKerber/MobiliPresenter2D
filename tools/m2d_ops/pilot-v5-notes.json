@@ -1,0 +1,79 @@
+{
+  "schema": "M2DOpsNotes/0.1",
+  "authority": "agent_assertion_not_verified",
+  "nodes": [
+    {
+      "id": "artifact:pr-661",
+      "kind": "local-integration-evidence",
+      "reference": "https://github.com/EAKerber/MobiliPresenter2D/pull/661 (tested code head c0e507088eba3070c8bc5caf92b672b09e440514; same local V5 fixture; endpoint intercepted; in-memory store)"
+    },
+    {
+      "id": "artifact:pr-665",
+      "kind": "hosted-preview-evidence",
+      "reference": "https://github.com/EAKerber/MobiliPresenter2D/pull/665 (Preview source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452; Admin ON/OFF and Viewer rendering; not production)"
+    }
+  ],
+  "edges": [
+    {
+      "from": "TST-002",
+      "to": "TST-001",
+      "type": "requires",
+      "reason": "Formal objective-level dependency stated in the pinned v0.9 plan. This does not prove every TST-002 slice must wait.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-002 Dependencies: TST-001"
+      ]
+    },
+    {
+      "from": "TST-004",
+      "to": "TST-001",
+      "type": "requires",
+      "reason": "Explicit first dependency in TST-004. The source also abbreviates TST-001/002; see the separate reviewed edge.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-004 Dependencies: TST-001/002"
+      ]
+    },
+    {
+      "from": "TST-004",
+      "to": "TST-002",
+      "type": "requires",
+      "reason": "Human-normalized second ID in TST-004's slash shorthand; kept explicit for review.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-004 Dependencies: TST-001/002"
+      ]
+    },
+    {
+      "from": "TST-002",
+      "to": "artifact:pr-661",
+      "type": "consumes",
+      "reason": "Bounded local evidence for the same Admin-saved V5 itemBase fixture reaching Buyer projection and rendering.",
+      "evidence": [
+        "PR #661 exact code-head browser checks; local in-memory store; Buyer endpoint intercepted"
+      ]
+    },
+    {
+      "from": "DOM-010",
+      "to": "artifact:pr-665",
+      "type": "consumes",
+      "reason": "Bounded non-production Preview evidence for Admin ON/OFF and Viewer price rendering.",
+      "evidence": [
+        "PR #665 exact Preview evidence; no production approval/publication claim"
+      ]
+    }
+  ],
+  "bites": [
+    {
+      "id": "BT-TST-00-V5-local-evidence-review",
+      "members": [
+        "objective:TST-002"
+      ],
+      "intent": "Review and disposition the existing local Admin-to-Buyer evidence as a bounded slice.",
+      "acceptance": "Confirm same-record fixture chain and retain hosted Identity/Blob/route gaps as unknown.",
+      "validation": [
+        "PR #661 evidence and exact-head checks"
+      ],
+      "rollback": "Keep TST-002 partial and preserve the current gates if the evidence cannot be reproduced.",
+      "destination": "development",
+      "scope": "Existing local evidence only; does not claim closure of TST-002."
+    }
+  ]
+}
