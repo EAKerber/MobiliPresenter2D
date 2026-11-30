@@ -1,0 +1,158 @@
+{
+  "schema": "PlanV09CurrentReferenceReadback/1",
+  "capturedAt": "2026-11-30T03:31:37Z",
+  "purpose": "Exact remote readback to refresh MD-001 roster/tree evidence and MD-003 source refs. Captured before creating this temporary evidence branch.",
+  "repositories": {
+    "product": {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "refs": [
+        {
+          "name": "main",
+          "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+          "treeSha": "7049a004ec119c089741e5aae05685009ff49738",
+          "treeEntries": 953,
+          "blobEntries": 833,
+          "protected": false
+        },
+        {
+          "name": "development",
+          "sha": "a21a1367667edd56c4aa94b0cc168fcc2e542278",
+          "treeSha": "bc49b5292149da032a678421551a603a37163837",
+          "treeEntries": 1626,
+          "blobEntries": 1281,
+          "protected": false
+        },
+        {
+          "name": "codex/dom001-admin-form-map-index-20261126",
+          "sha": "f75affc29e8c035c5aacedb729ecf89e43dd0c6f",
+          "protected": false
+        },
+        {
+          "name": "codex/dom010-preview-v5-fixture-20261129",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "protected": false
+        },
+        {
+          "name": "codex/md002-development-readback-20261130",
+          "sha": "f7092599bb5c6041ce03e3efd345cccf7b5874ae",
+          "protected": false
+        },
+        {
+          "name": "codex/tst001-exact-ref-inventory-20261126",
+          "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+          "protected": false
+        }
+      ],
+      "openIssues": 16,
+      "openPullRequests": [
+        {
+          "number": 634,
+          "state": "open",
+          "base": "main",
+          "head": "codex/dom010-preview-v5-fixture-20261129",
+          "headSha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452"
+        }
+      ],
+      "divergence": {
+        "status": "diverged",
+        "developmentAheadCommits": 768,
+        "mainAheadCommits": 67,
+        "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "completeTreePathCounts": {
+          "mainOnly": 6,
+          "developmentOnly": 454,
+          "samePathDifferentBlob": 83,
+          "sameBlob": 744
+        },
+        "interpretation": "Difference inventory only; not a whole-tree integration recommendation."
+      }
+    },
+    "designSystem": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "refs": [
+        {
+          "name": "main",
+          "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+          "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+          "treeEntries": 614,
+          "blobEntries": 572,
+          "protected": false
+        },
+        {
+          "name": "proposal/ds-hygiene-vnext-batch-20261128",
+          "sha": "d4a2b205d00bb850da55c1369f3e1092c8d4a8a8",
+          "protected": false
+        }
+      ],
+      "openPullRequests": []
+    }
+  },
+  "evidenceSources": {
+    "productBranchApi": "https://api.github.com/repos/EAKerber/MobiliPresenter2D/branches?per_page=100",
+    "designSystemBranchApi": "https://api.github.com/repos/EAKerber/MobiliPresenter2D_DesignSystem/branches?per_page=100",
+    "productCompareApi": "https://api.github.com/repos/EAKerber/MobiliPresenter2D/compare/main...development",
+    "recursiveTreesComplete": true,
+    "productRegister": {
+      "path": "docs/architecture/plan-v0.9-execution-register.json",
+      "blob": "c03dad53c4d5add5cedc6008f837486655c20baa"
+    },
+    "designSystemAuthority": {
+      "path": "docs/ARCHITECTURE_DECISIONS_ARC01_ARC16_AND_EXECUTION_2026-10-21.md",
+      "blob": "03f94f72071d98816a1cf664471c457a48b69f0e"
+    },
+    "planV09": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    }
+  },
+  "localCheckout": {
+    "branch": "codex/loc006-admin-assets-copy-20261126",
+    "head": "c04826106119e799493c431d079491630d327809",
+    "workingTree": "dirty",
+    "usedForRemoteReadback": false
+  },
+  "notes": [
+    "The previous MD-001 readback at 01:32Z reported two open Product PRs; current live query reports only #634.",
+    "Product development advanced from 66fd82d to a21a136 via #670; main remains unchanged.",
+    "Product has 6 refs and Design System 2 at capture; this evidence branch was created after the capture and is not included.",
+    "No code tests, hosted runtime proof, authenticated Admin/Viewer proof, or production readback are claimed."
+  ],
+  "canonicalPlanIdCount": 125,
+  "recordedRegisterStateCounts": {
+    "reconciliation": {
+      "done": 22,
+      "partial": 33,
+      "unreviewed": 70
+    },
+    "development": {
+      "done": 21,
+      "unknown": 75,
+      "partial": 28,
+      "not_applicable": 1
+    },
+    "main": {
+      "done": 11,
+      "partial": 29,
+      "unknown": 79,
+      "not_present": 6
+    },
+    "technicalValidation": {
+      "not_applicable": 3,
+      "partial": 27,
+      "unknown": 75,
+      "done": 20
+    },
+    "approvalPublication": {
+      "not_applicable": 12,
+      "unknown": 109,
+      "done": 4
+    }
+  },
+  "effortAssessment": {
+    "currentForecast": "unknown",
+    "prior125To250PersonDayBand": "withdrawn as current estimate",
+    "timelineMeaning": "state transitions and evidence only; not effort or calendar duration",
+    "validEffortDenominatorEstablished": false
+  }
+}
