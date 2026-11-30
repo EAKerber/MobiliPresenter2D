@@ -165,38 +165,6 @@
       "docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json": "fc082fa2c174a434b0b2a695340dcf57183ab685",
       "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-adjudication-2026-11-30.json": "f384df9cefeff4d4b24318f8fa312ab5f8ab4784",
       "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json": "2e79a1e2a74361638b126d4cb0bd0f0acc0636ab"
-    },
-    "validationEvidence": {
-      "productPR738": {
-        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/738",
-        "head": "6b218ec8fcbb4ca03640fa3b70b8744585d6c51f",
-        "exactHeadArc13Run": {
-          "id": 46537304449,
-          "run": 400,
-          "conclusion": "success"
-        },
-        "impactPlanRun": {
-          "id": 46537304511,
-          "run": 659,
-          "conclusion": "success"
-        },
-        "mergedCommit": "483384c37b6af11ba118f3ffcb97b5383f51f944"
-      },
-      "postMerge": {
-        "development": "483384c37b6af11ba118f3ffcb97b5383f51f944",
-        "arc13Run": {
-          "id": 46537400836,
-          "run": 401,
-          "conclusion": "success"
-        },
-        "impactPlanWorkflowRun": {
-          "id": 46537400808,
-          "inventoryJob": "success",
-          "planJob": "skipped"
-        },
-        "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
-        "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
-      }
     }
   },
   "currentState": {
@@ -366,29 +334,38 @@
     },
     "latestIntegration": {
       "pullRequest": {
-        "number": 734,
-        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/734",
-        "head": "c6e090775520707fcf1e7f1deeb84566c9b90ca6",
+        "number": 738,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/738",
+        "head": "6b218ec8fcbb4ca03640fa3b70b8744585d6c51f",
         "exactHeadArc13Run": {
-          "id": 46531224625,
-          "run": 396,
+          "id": 46537304449,
+          "run": 400,
           "conclusion": "success",
-          "validatedOverlays": 6
+          "validatedOverlays": 8
         },
         "impactPlanRun": {
-          "id": 46531224658,
-          "run": 651,
+          "id": 46537304511,
+          "run": 659,
           "conclusion": "success"
         }
       },
       "postMerge": {
-        "development": "34eea565d1886c628a966f348b8352cdcf33e55a",
-        "branchReadback": "development compares identical to merge SHA",
-        "productMain": "7ed8afca55270793ba2e1efc1e29226c86624706",
-        "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
-        "postMergeRuns": "No post-merge push run was returned by the connected Actions endpoint."
+        "development": "483384c37b6af11ba118f3ffcb97b5383f51f944",
+        "branchReadback": "development equals squash merge SHA",
+        "arc13Run": {
+          "id": 46537400836,
+          "run": 401,
+          "conclusion": "success"
+        },
+        "impactPlanWorkflowRun": {
+          "id": 46537400808,
+          "inventoryJob": "success",
+          "planJob": "skipped"
+        },
+        "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+        "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
       },
-      "limits": "Exact PR-head ARC-13 regenerated the inventory, validated all six overlays, preserved all 1,035 generated rows as unreviewed, and passed the plan check. Product main and Design System main are unchanged. No app source changed."
+      "limits": "No application source changed. The exact-head advisory plan run passed; the post-merge advisory workflow's inventory job passed and its plan job was skipped. The exact-head ARC-13 run validated all eight overlays."
     },
     "preCorrectionIntegration": {
       "pullRequest": {
