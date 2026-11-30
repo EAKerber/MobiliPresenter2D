@@ -378,7 +378,7 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (PR-chain audit and 30/11 register readback)",
-          "sha": "86ea11efb988d9e0f2b60d6042f9841a73aabbde",
+          "sha": "11abc1a374fbd610b77844519b02f76a483d14b7",
           "detail": "Adds a comparative audit of real PR chains (#517/#580/#645, #592/#603/#604/#632, #621, #634/#665, #679/#682/#683/#661), distinguishing evidence traceability from measured implementation speed, plus a pilot method and stop rules. Read-only current register snapshot used blob ad28311af2d4eba55e0860a58bec82ae40451fb8 and Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c: 125 IDs, reconciliation 22 done / 33 partial / 70 unreviewed. Other destination/gate dimensions are reported separately. This is structural readback only; unique contract×consumer×criterion denominator and prospective human effort remain unmeasured, so no 10-business-day forecast is supported."
         }
       ],
