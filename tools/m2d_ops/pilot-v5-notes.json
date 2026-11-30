@@ -197,13 +197,11 @@
       "intent": "Review the impact selector and historical path cases only after locating a run whose successful job actually executes those assertions.",
       "acceptance": "A run on the exact candidate head executes the impact-plan job and selected historical path cases pass; this does not close the complete path-to-contract-to-consumer matrix.",
       "validation": [
-        "Run #46347118573 is rejected as proof: its successful job was inventory; its plan job was skipped on the push event. The artifact is tst-001-workflow-inventory, not an impact-map assertion result."
+        "Run #46347118573 is rejected as proof: its successful job was inventory; its plan job was skipped on the push event. The artifact is tst-001-workflow-inventory, not an impact-map assertion result.",
+        "Run #46355113826 on exact PR head 039ece6d5d0696117a040fe47e43f5445b6556c8: job plan #141637302559 succeeded; step 'Validate impact map, inventory evidence and historical path cases' completed successfully. This validates the bounded selector/history slice only."
       ],
       "rollback": "Keep TST-022 partial and retain conservative fallback behavior.",
-      "destination": "development",
-      "external_blockers": [
-        "No exact successful impact-plan/path-history run has been identified for the pilot head."
-      ]
+      "destination": "development"
     }
   ],
   "reviewLedger": [
@@ -218,6 +216,13 @@
       "disposition": "rejected",
       "evidence": "GitHub run #46347118573 is .github/workflows/development-test-impact-plan.yml at head a21a1367667edd56c4aa94b0cc168fcc2e542278, event push. The run metadata reports job inventory=success and plan=skipped; the successful job log uploads tst-001-workflow-inventory. It does not validate the impact map or historical path cases.",
       "followUp": "Find a PR-triggered exact-head run with the actual plan job and relevant path assertions; keep TST-022 partial."
+    },
+    {
+      "reviewerType": "agent-readonly",
+      "reviewedAt": "2026-11-30",
+      "disposition": "accepted-for-bounded-slice",
+      "evidence": "GitHub Actions run #46355113826 on exact Product PR #676 head 039ece6d5d0696117a040fe47e43f5445b6556c8. Job plan #141637302559 succeeded; steps 'Validate impact map, inventory evidence and historical path cases', 'Validate operations tool when changed', and 'Report affected contract bundles' all completed successfully. This follows the rejected unrelated push run #46347118573.",
+      "followUp": "Treat BT-TST-60-impact-history-slice as validated on this exact PR head after integration into development; keep TST-022 partial and continue the complete path-to-contract-to-consumer-risk-assertion map."
     }
   ]
 }
