@@ -303,9 +303,14 @@
           "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json (atomicity review)",
           "sha": "402c223c902267a89915085e5b7581052415b635",
           "detail": "The first six ARC-13 candidate rows were reviewed against plan v0.9 §5.5 and current test sources, then split into 12 route-specific candidate rows: four independently testable assertions across three consumers. Historical exact-head runs for PRs #307 and #340 are recorded but not treated as proof on current refs because relevant catalog/page/test blobs differ. No current exact-head gate result or hosted equivalence is claimed."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json",
+          "sha": "1206b76f7d10eb4a43186d26379813e45627d86b",
+          "detail": "Independent review of the visible primary-navigation copy supports one ARC-13 criterion per route for three shared labels (15 total candidates across five criteria and three routes). Exact Product main@7ed8afc and development@1b7c322 source/catalog/generated-page readback shows the same approved copy; tests/arc03c-source-authority.test.mjs maps the key/value assertions and static no-JS output. Current ARC-13 exact-head gate result remains unknown; no product test was run for this docs-only update. MD-002 remains partial; denominator and effort are not closed."
         }
       ],
-      "nextAction": "Confirm applicability and consumer boundaries for the 12 ARC-13 candidates, review public navigation-link copy as a separate family, then continue the ARC-by-ARC crosswalk across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
+      "nextAction": "Confirm applicability and consumer boundaries for the 15 ARC-13 candidates, then continue the ARC-by-ARC crosswalk across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
     },
     {
       "order": 6,
@@ -405,6 +410,11 @@
           "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "Leitura read-only posterior do Admin autenticado no Preview #634: o primeiro estado após login mostrou placeholder e sem etapas; após reload, a versão 9, hierarquia e preço OFF foram carregados. Nenhum save/publish. A sequência converge com o readback anterior e não permite inferir a causa do estado transitório. Não altera status nem mede esforço."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+          "sha": "3cc02cd67e4f7a7662a91d383f55cfad2ec417f3",
+          "detail": "Success on exact Product development@1b7c322, with main@7ed8afc and Design System main/plan@9613116/59bb530; refs were stable through capture. M2D checked 125 registered IDs, ran 22 unit tests of the M2D tool (not product acceptance tests), and found 10 declared pilot edges, 0 invalid edges and 0 cycles. Five bites remain slice_review_candidate; TST-002/TST-004/TST-022 retain asserted_dependency_pending warnings; human dispositions remain zero. Artifact #15410958975, sha256:b583ba334bd0713302ffd0db7032a83daecfcb5545c09b8994e24534be46bc0b, expires 2026-12-14. Structural/consultive evidence only; it does not establish denominator closure, effort, or forecast."
         }
       ],
       "nextAction": "Usar a revisão das 37 referências como fila, validando consumidor, artefato e condição de bloqueio antes de propor edges; manter ambiguidades e intervalos amplos sem promoção. Em paralelo, expandir o denominador além das amostras, fechar ARC e o manifesto dos três caminhos Admin→Buyer, revisar consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
@@ -3922,10 +3932,10 @@
     "targetStatus": "conditional_not_supported_yet",
     "latestReadback": {
       "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 40,
-      "workflowRunId": 46459640468,
-      "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
-      "productDevelopmentSha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
+      "runNumber": 52,
+      "workflowRunId": 46489619000,
+      "productMainSha": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "productDevelopmentSha": "1b7c322791b5220ab9410752aeacab5182516570",
       "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
       "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
       "registeredIds": 125,
@@ -3942,9 +3952,9 @@
         ],
         "humanDispositions": 0
       },
-      "artifactId": 15398665921,
-      "artifactDigest": "sha256:625ab94aab627605e8896acaef8c0af54b3cfba37077e1996a046059883b2af3",
-      "artifactExpiresAt": "2026-12-14T16:15:08Z",
+      "artifactId": 15410958975,
+      "artifactDigest": "sha256:b583ba334bd0713302ffd0db7032a83daecfcb5545c09b8994e24534be46bc0b",
+      "artifactExpiresAt": "2026-12-14T18:55:59Z",
       "conclusion": "success",
       "elapsedSecondsMeaning": "automation_only"
     },
@@ -3970,6 +3980,6 @@
       "No merge or production authorization is implied by candidates"
     ],
     "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
-    "nextAction": "Validar a classificação candidata dos 125 IDs com critérios de aceitação; fechar contrato × consumidor efetivo × critério atômico para candidatos de comportamento; qualificar manualmente as referências normalizadas antes de adicioná-las ao grafo; manter gates compartilhados contados uma vez e iniciar recibos humanos prospectivos em sessão de execução."
+    "nextAction": "Validar manualmente aplicabilidade e condições das arestas/candidatos M2D sem promover estados por inferência; ampliar o denominador contrato × consumidor × critério e iniciar recibos prospectivos de minutos humanos ativos, espera e retrabalho nos recortes. A captura automática e o tamanho do PR não são esforço."
   }
 }

@@ -346,3 +346,17 @@ Este adendo complementa a captura inicial acima; a observação de login continu
 Foram exercitados dois ciclos autenticados de ON→salvar/recarregar/ler de volta→OFF→salvar/recarregar/ler de volta. A configuração terminou em V5 versão 9, publicação OFF. Durante ON, o Viewer público renderizou o preço base do módulo 01. A chamada GET sem cabeçalho retornou `PublicModulePresentation2D 0.1`, sete módulos e sem `basePriceCents`; após o OFF final e reload, o Viewer não mostrou o preço. Nenhum estado de produção foi lido ou escrito.
 
 **Limite de separação:** isso é evidência não produtiva de DOM-010 e do consumidor público Viewer. Não chamou `/api/buyer-configuration`, não validou Identity nem a concessão privada do Buyer, e não capturou o corpo bruto da projeção 0.2. Portanto, a terceira cadeia privada Admin→Buyer continua UNKNOWN; TST-002/DOM-001 continuam parciais e DOM-010/DOM-012 também não são fechados. Minutos ativos, espera e retrabalho não foram medidos.
+
+
+## Recibo M2D pós-integração da PR #708 (30/11)
+
+A integração documental da PR #708 chegou a `development@1b7c322791b5220ab9410752aeacab5182516570`. O workflow M2D live snapshot [run #46489619000, execução #52](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46489619000) concluiu com sucesso no SHA exato. Durante a captura, Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`, Product `development@1b7c322791b5220ab9410752aeacab5182516570` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` permaneceram estáveis; o pin do plano v0.9 foi `59bb530b14172eb9772b9f89bb62272173f4381c`.
+
+| Sinal | Resultado | Interpretação |
+|---|---|---|
+| Inventário estrutural | 125 IDs registrados; refs lidas de forma estável. | Não fecha o denominador contrato × consumidor × critério. |
+| Testes da ferramenta | 22 testes próprios de `tools/m2d_ops` passaram. | São testes do M2D, não testes de aceitação do produto. |
+| Grafo piloto | 10 arestas declaradas; 0 inválidas; 0 ciclos. | Cinco recortes continuam `slice_review_candidate`; avisos de dependência declarada permanecem em TST-002, TST-004 e TST-022. Disposição humana: zero. |
+| Artefato | #15410958975; SHA-256 `b583ba334bd0713302ffd0db7032a83daecfcb5545c09b8994e24534be46bc0b`; expira em 14/12/2026. | Evidência auxiliar temporária; este recibo preserva o readback principal. |
+
+**Limite:** execução e estrutura consultivas não aprovam arestas, não fecham IDs, não demonstram esforço humano nem sustentam uma previsão. A duração do workflow é automação. A próxima etapa continua sendo disposição humana rastreável por candidato e medição prospectiva de minutos ativos, espera e retrabalho.
