@@ -1,0 +1,63 @@
+{
+  "schema": "PlanV09MergedPrCleanupEvidence/1",
+  "capturedAt": "2026-11-30T03:40:43Z",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "purpose": "Durable evidence for two exact merged-PR cleanup outcomes. The automatic mechanism deletes only when exact preservation proof passes and fails closed on overlapping squash deltas.",
+  "outcomes": [
+    {
+      "pr": 669,
+      "mergedAt": "2026-11-30T03:20:22Z",
+      "sourceBranch": "codex/md002-development-readback-20261130",
+      "sourceHead": "f7092599bb5c6041ce03e3efd345cccf7b5874ae",
+      "mergeCommit": "66fd82d3a9cb25417dfc1a1f3094a033e3cb0f8e",
+      "controlBranch": "development",
+      "controlShaAtReceipt": "3390394f5040c6dea5d4f530a72ec9f2e8d1d9c7",
+      "proof": "SQUASH_TREE_IDENTICAL",
+      "branchDeleted": true,
+      "postDeleteReadback": "PASS",
+      "remainingProductRefs": 6,
+      "workflow": {
+        "runId": 46346446503,
+        "attempt": 2,
+        "jobId": 141616028982,
+        "artifactId": 15344819469,
+        "artifactName": "m2d-merged-pr-head-cleanup-46346446503",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46346446503"
+      },
+      "result": "PASS"
+    },
+    {
+      "pr": 671,
+      "mergedAt": "2026-11-30T03:34:09Z",
+      "sourceBranch": "codex/md001-md003-current-readback-20261130",
+      "sourceHead": "45eff0c5b2bb8aa08f1a0c7956e3df48fb348956",
+      "mergeCommit": "3390394f5040c6dea5d4f530a72ec9f2e8d1d9c7",
+      "proof": "SQUASH_TREE_MISMATCH:overlapping-delta",
+      "branchDeleted": false,
+      "postDeleteReadback": "NOT_APPLIED",
+      "remainingProductRefsAtReceipt": 7,
+      "workflow": {
+        "runId": 46348148798,
+        "attempt": 1,
+        "jobId": 141615242269,
+        "artifactId": 15345435647,
+        "artifactName": "m2d-merged-pr-head-cleanup-46348148798",
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46348148798"
+      },
+      "result": "PRESERVED"
+    }
+  ],
+  "interpretation": [
+    "The eligible #669 target was removed only after exact PR-head, identical-tree, and post-delete readback proof.",
+    "The #671 branch remains because the automatic workflow could not prove its overlapping squash delta; no manual deletion was attempted.",
+    "This supports one verified cleanup and one correct fail-closed preservation, not blanket authorization to delete merged branches."
+  ],
+  "currentLimits": {
+    "productMain": "7ed8afca55270793ba2e1efc1e29226c86624706",
+    "productDevelopmentAtCapture": "3390394f5040c6dea5d4f530a72ec9f2e8d1d9c7",
+    "productRefCountAtCapture": 6,
+    "productOpenPullRequest": "#634",
+    "noApplicationTestsRun": true,
+    "noProductionOrNetlifySettingsChanged": true
+  }
+}

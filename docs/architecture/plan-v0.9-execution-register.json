@@ -1057,9 +1057,14 @@
           "source": "Product PR #657 exact post-merge cleanup run #46329596148; job 141556099766; artifact #15337552802",
           "sha": "43fef5b7f80215337923a4f09f74e9734de365e3",
           "detail": "Merged PR #657 source head 43fef5b7f80215337923a4f09f74e9734de365e3 was processed by Merged PR head hygiene. Receipt MergedPrHeadCleanupReceipt 0.1 records SQUASH_TREE_IDENTICAL against development merge commit 5c7581986c90824290d1a4b85a23a5f8fc130156/tree 9f52a2c06d18f20c50ef933924a44469dd52e6a2, exact source branch deletion and readback PASS; remaining Product branch count 5. Artifact ZIP digest sha256:0c6f676bcf009238743db71f2ae1398526c94d2090abef115e9314a2aad6891d. This is another causal cleanup receipt, not proof of all cleanup/preservation scenarios."
+        },
+        {
+          "source": "docs/architecture/git/git-020-merged-pr-cleanup-receipts-2026-11-30.json",
+          "sha": "f856f05847e2a5405e0bb7e9fef66faacd829adf",
+          "detail": "Durable record of real post-merge branch-hygiene outcomes: PR #669 was deleted after exact PR-head and SQUASH_TREE_IDENTICAL proof with post-delete readback PASS (Actions run 46346446503, attempt 2, remaining refs 6). PR #671 was preserved because the same workflow returned SQUASH_TREE_MISMATCH:overlapping-delta (run 46348148798); no delete was applied. This is one deletion receipt plus one fail-closed preservation, not blanket retirement authority."
         }
       ],
-      "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
+      "nextAction": "Keep GIT-020 partial. The first exact deletion receipt and a fail-closed overlap receipt are now durable. Obtain causal receipts on later eligible merges and separately review protection, open-PR dependency, inventory-drift, and recovery scenarios before declaring the policy complete."
     },
     {
       "order": 26,
