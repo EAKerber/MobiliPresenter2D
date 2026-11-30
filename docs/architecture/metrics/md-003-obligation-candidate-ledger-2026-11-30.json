@@ -1,0 +1,5632 @@
+{
+  "schema": "PlanV09ObligationCandidateLedger/0.1",
+  "generatedAt": "2026-11-30",
+  "authority": "source_extraction_candidate_not_human_audited",
+  "purpose": "Review queue toward the unique obligation denominator; not a completion/status/effort forecast.",
+  "source": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "ref": "main",
+    "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+    "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
+  },
+  "registerSource": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "ref": "development",
+    "path": "docs/architecture/plan-v0.9-execution-register.json",
+    "blobSha": "bb052334c76252ced0129c35df0604c4aff1c0c3"
+  },
+  "counts": {
+    "registeredIds": 125,
+    "idsWithSection": 125,
+    "idsWithAtLeastOneExtractedCriterionBlock": 114,
+    "idsWithoutExtractedCriterionBlock": 11,
+    "idsWithoutCriterionBlock": [
+      "MD-007",
+      "MD-009",
+      "RM-01",
+      "RM-02",
+      "RM-03",
+      "RM-04",
+      "RM-05",
+      "TOK-03",
+      "FND-02",
+      "FND-03",
+      "OPS-NET-002"
+    ],
+    "dependencyHintRows": 107,
+    "rawDependencyMentions": 151,
+    "directMentionsToRegisteredIds": 145,
+    "humanReviewedDependencyEdges": 10,
+    "consumersAudited": 0,
+    "gatesAudited": 0,
+    "effortReceipts": 0
+  },
+  "interpretation": {
+    "extractedCriteria": "Source-linked text only; compound text is not yet decomposed into unique atomic obligations.",
+    "dependencyHints": "Raw mentions; shorthand and external references require human interpretation. Not hard edges.",
+    "consumerAndGate": "Unreviewed. Empty lists mean not yet audited, not none.",
+    "effort": "Null means not measured."
+  },
+  "entries": [
+    {
+      "id": "GIT-001",
+      "title": "Criar snapshot operacional dos repositórios",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9233,
+          "heading": "GIT-001 — Criar snapshot operacional dos repositórios",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9266,
+              "sourceText": "#### DoD\n\nSnapshot reproduzível, com SHAs e limitações explícitas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9236,
+          "text": "nenhuma",
+          "mentions": []
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "OPS-NET-001",
+      "title": "Avaliar desativação dos Deploy Previews automáticos",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 11574,
+          "heading": "OPS-NET-001 — Avaliar desativação dos Deploy Previews automáticos",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 11664,
+              "sourceText": "#### 7.7 DoD\n\nOPS-NET-001 poderá ser `done` quando:\n\n- A configuração atual for conhecida.\n- O impacto nos required checks for identificado.\n- O custo operacional for avaliado.\n- O método de preview deliberado for definido.\n- A produção permanecer protegida.\n- Houver decisão explícita de manter, desativar ou modular a política.\n- A decisão estiver registrada no plano.\n\nA alteração de configuração não faz parte desse DoD.\n\nEla pertence a OPS-NET-002, se necessária.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 11579,
+          "text": "GIT-001 e TST-005",
+          "mentions": [
+            "GIT-001",
+            "TST-005"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-002",
+      "title": "Consolidar a hierarquia documental",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9272,
+          "heading": "GIT-002 — Consolidar a hierarquia documental",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9303,
+              "sourceText": "#### DoD\n\nUm agente consegue determinar qual documento consultar para cada tipo de informação sem reconstruir uma sequência de handovers.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9275,
+          "text": "GIT-001",
+          "mentions": [
+            "GIT-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-001",
+      "title": "Congelar o inventário de referência",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 404,
+          "heading": "MD-001 — Congelar o inventário de referência",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 419,
+              "sourceText": "**Concluído quando:** todos os itens ativos tiverem identidade, finalidade, branch-alvo e classificação verificáveis.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-002",
+      "title": "Consolidar a cadeia ARC → entrega → consumidor",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 421,
+          "heading": "MD-002 — Consolidar a cadeia ARC → entrega → consumidor",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 434,
+              "sourceText": "**Concluído quando:** nenhuma decisão ARC depender apenas de uma indicação genérica de “parcial”.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-003",
+      "title": "Recalibrar métricas",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 436,
+          "heading": "MD-003 — Recalibrar métricas",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 448,
+              "sourceText": "**Concluído quando:** duas auditorias independentes, usando o mesmo manifesto e as mesmas regras, chegarem ao mesmo resultado ou explicarem claramente a divergência.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-004",
+      "title": "Auditar os 21 comandos e 21 workflows do baseline ARC-15",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 452,
+          "heading": "MD-004 — Auditar os 21 comandos e 21 workflows do baseline ARC-15",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 465,
+              "sourceText": "**Concluído quando:** cada workflow tiver finalidade, trigger e garantia própria explícitos.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-005",
+      "title": "Validar a infraestrutura dos browsers",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 467,
+          "heading": "MD-005 — Validar a infraestrutura dos browsers",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 482,
+              "sourceText": "**Concluído quando:** os testes que dependem do Configurador não puderem passar ou falhar silenciosamente sobre a Home, e os erros de pré-condição estiverem diferenciados dos defeitos do produto.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-006",
+      "title": "Resolver a estratégia de fixture autenticada",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 484,
+          "heading": "MD-006 — Resolver a estratégia de fixture autenticada",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 497,
+              "sourceText": "**Concluído quando:** os testes protegidos tiverem um caminho válido de execução, sem ampliar permissões do produto.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-007",
+      "title": "Classificar as PRs atualmente abertas",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 501,
+          "heading": "MD-007 — Classificar as PRs atualmente abertas",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-008",
+      "title": "Estabelecer política de reconciliação `main` ↔ `development`",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 518,
+          "heading": "MD-008 — Estabelecer política de reconciliação main ↔ development",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 531,
+              "sourceText": "**Concluído quando:** cada família de mudança tiver destino, precedência e teste de integração definidos.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-009",
+      "title": "Decompor G2/DS-05A em bloqueios localizados",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 535,
+          "heading": "MD-009 — Decompor G2/DS-05A em bloqueios localizados",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "MD-010",
+      "title": "Selecionar o primeiro pacote vertical de componentes/tokens",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 548,
+          "heading": "MD-010 — Selecionar o primeiro pacote vertical de componentes/tokens",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 563,
+              "sourceText": "**Concluído quando:** a família tiver consumidores migrados, equivalência demonstrada e nenhuma implementação editável paralela injustificada.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "RM-01",
+      "title": "Criar uma única unidade executável de planejamento",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 308,
+          "heading": "RM-01 — Criar uma única unidade executável de planejamento",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "RM-02",
+      "title": "Substituir documentação narrativa repetida por registros estruturados",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 328,
+          "heading": "RM-02 — Substituir documentação narrativa repetida por registros estruturados",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "RM-03",
+      "title": "Utilizar bundles de teste por domínio de mudança",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 342,
+          "heading": "RM-03 — Utilizar bundles de teste por domínio de mudança",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "RM-04",
+      "title": "Separar prova local de prova hospedada",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 362,
+          "heading": "RM-04 — Separar prova local de prova hospedada",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "RM-05",
+      "title": "Tornar a integração uma etapa planejada desde o início",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 377,
+          "heading": "RM-05 — Tornar a integração uma etapa planejada desde o início",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-001",
+      "title": "Fixar baseline e mapa de execução",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7005,
+          "heading": "TST-001 — Fixar baseline e mapa de execução",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7039,
+              "sourceText": "#### DoD\n\nO inventário reproduz a CI atual e distingue workflows existentes, candidatos e históricos.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7009,
+          "text": "nenhuma além da confirmação das branches",
+          "mentions": []
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-002",
+      "title": "Construir matriz assertion → contrato → risco",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7045,
+          "heading": "TST-002 — Construir matriz assertion → contrato → risco",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7107,
+              "sourceText": "#### DoD\n\nOs contratos críticos possuem assertions identificadas e nenhuma garantia é considerada coberta somente pela presença do nome de um teste.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7049,
+          "text": "TST-001",
+          "mentions": [
+            "TST-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-004",
+      "title": "Auditar alcançabilidade dos workflows",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7162,
+          "heading": "TST-004 — Auditar alcançabilidade dos workflows",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7202,
+              "sourceText": "#### DoD\n\nCada contrato crítico possui pelo menos um caminho de execução real na integração relevante, com filtros e comandos coerentes.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7166,
+          "text": "TST-001/002",
+          "mentions": [
+            "TST-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-005",
+      "title": "Determinar required checks e política de status",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7208,
+          "heading": "TST-005 — Determinar required checks e política de status",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7237,
+              "sourceText": "#### DoD\n\nO conjunto obrigatório é conhecido ou permanece explicitamente `UNKNOWN` com razão e ação de resolução. Nunca será presumido.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7212,
+          "text": "TST-001/004",
+          "mentions": [
+            "TST-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-004",
+      "title": "Inventariar a intenção das PRs abertas",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9368,
+          "heading": "GIT-004 — Inventariar a intenção das PRs abertas",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9399,
+              "sourceText": "#### DoD\n\nCada PR aberta possui uma disposição e um critério verificável para integração, reestruturação, manutenção ou encerramento.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9371,
+          "text": "GIT-001",
+          "mentions": [
+            "GIT-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-019",
+      "title": "Auditar o mecanismo de branch hygiene",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10014,
+          "heading": "GIT-019 — Auditar o mecanismo de branch hygiene",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10072,
+              "sourceText": "#### DoD\n\nO mecanismo possui modelo de autorização claro, preserva seus gates atuais e não permite exclusão fora de escopo.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10017,
+          "text": "GIT-001",
+          "mentions": [
+            "GIT-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-020",
+      "title": "Resolver a política de exclusão automática pós-merge",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10078,
+          "heading": "GIT-020 — Resolver a política de exclusão automática pós-merge",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10153,
+              "sourceText": "#### DoD\n\nExclusão técnica e autorização possuem contratos separados, sem reduzir as proteções existentes.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10082,
+          "text": "GIT-019",
+          "mentions": [
+            "GIT-019"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-003",
+      "title": "Classificar a divergência `development` versus `main`",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9309,
+          "heading": "GIT-003 — Classificar a divergência development versus main",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9362,
+              "sourceText": "#### DoD\n\nTodas as diferenças materialmente relevantes possuem destino e justificativa; nenhuma alteração é promovida apenas por ser mais recente.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9312,
+          "text": "GIT-001/002",
+          "mentions": [
+            "GIT-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-005",
+      "title": "Criar o DAG de dependências entre pacotes",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9407,
+          "heading": "GIT-005 — Criar o DAG de dependências entre pacotes",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9446,
+              "sourceText": "#### DoD\n\nO caminho crítico é explícito e os pacotes independentes podem avançar sem bloquear uns aos outros.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9410,
+          "text": "GIT-003/004",
+          "mentions": [
+            "GIT-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-006",
+      "title": "Definir unidade mínima de integração",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9452,
+          "heading": "GIT-006 — Definir unidade mínima de integração",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9490,
+              "sourceText": "#### DoD\n\nPacotes possuem fronteiras técnicas claras e não exigem merges de alterações independentes para produzir uma entrega útil.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9455,
+          "text": "GIT-005",
+          "mentions": [
+            "GIT-005"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-007",
+      "title": "Formalizar extração seletiva com proveniência",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9496,
+          "heading": "GIT-007 — Formalizar extração seletiva com proveniência",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9542,
+              "sourceText": "#### DoD\n\nConteúdo integrado possui origem identificada, contrato preservado e ausência de dependências históricas desnecessárias.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9499,
+          "text": "GIT-003/006",
+          "mentions": [
+            "GIT-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-008",
+      "title": "Definir a política de reconciliação com `main`",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9548,
+          "heading": "GIT-008 — Definir a política de reconciliação com main",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9587,
+              "sourceText": "#### DoD\n\nA candidata incorpora a autoridade atual da `main` sem absorver incidentalmente o restante da `development`.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9551,
+          "text": "GIT-005/007",
+          "mentions": [
+            "GIT-005"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-009",
+      "title": "Criar contrato operacional para PRs",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9595,
+          "heading": "GIT-009 — Criar contrato operacional para PRs",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9641,
+              "sourceText": "#### DoD\n\nToda PR de integração apresenta contrato, evidência e condição de conclusão diretamente verificáveis.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9598,
+          "text": "GIT-005/006",
+          "mentions": [
+            "GIT-005"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-010",
+      "title": "Formalizar o preflight de merge",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9647,
+          "heading": "GIT-010 — Formalizar o preflight de merge",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9680,
+              "sourceText": "#### DoD\n\nToda integração possui recibo de preflight e não depende apenas do indicador visual de checks verdes.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9650,
+          "text": "GIT-009, TST-025",
+          "mentions": [
+            "GIT-009",
+            "TST-025"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-011",
+      "title": "Formalizar o readback pós-merge",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9686,
+          "heading": "GIT-011 — Formalizar o readback pós-merge",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9715,
+              "sourceText": "#### DoD\n\nA integração está comprovada no destino, não apenas na branch de origem.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9689,
+          "text": "GIT-010",
+          "mentions": [
+            "GIT-010"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-001",
+      "title": "Criar o inventário operacional dos componentes",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3385,
+          "heading": "CMP-001 — Criar o inventário operacional dos componentes",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3435,
+              "sourceText": "##### DoD específico\n\nTodo componente priorizado possui owner, consumidores, fonte de estado, variantes, risco e testes relacionados.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3389,
+          "text": "baseline CSS da Parte III",
+          "mentions": []
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-001",
+      "title": "Inventário executável dos contratos V5",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5110,
+          "heading": "DOM-001 — Inventário executável dos contratos V5",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5158,
+              "sourceText": "#### DoD específico\n\nCada contrato prioritário possui uma autoridade identificada, consumidores conhecidos e pelo menos um método definido de verificação.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5114,
+          "text": "baseline do repositório e CMP-001",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-002",
+      "title": "Distinguir autoria, projeção e estado transitório",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5164,
+          "heading": "DOM-002 — Distinguir autoria, projeção e estado transitório",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5206,
+              "sourceText": "#### DoD específico\n\nNenhuma nova implementação de apresentação precisa conhecer ou modificar a estrutura administrativa completa quando uma projeção adequada já existe.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5168,
+          "text": "DOM-001",
+          "mentions": [
+            "DOM-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-018",
+      "title": "Revisar e concluir DS PR #119",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9969,
+          "heading": "GIT-018 — Revisar e concluir DS PR #119",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10006,
+              "sourceText": "#### DoD\n\nDocumentação atual integrada, evidência preservada e um único ponteiro operacional vigente.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9972,
+          "text": "GIT-002, TST-002/004 na parte documental",
+          "mentions": [
+            "GIT-002",
+            "TST-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TOK-00",
+      "title": "Endurecer o contrato DS → Produto",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2316,
+          "heading": "TOK-00 — Endurecer o contrato DS → Produto",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2352,
+              "sourceText": "#### Critério de conclusão\n\nO sistema consegue distinguir mecanicamente referência, candidata e integração autorizada, sem depender de interpretação do nome do arquivo.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2320,
+          "text": "CSS-00",
+          "mentions": [
+            "CSS-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TOK-01",
+      "title": "Reconciliar VIS-002C v0.3",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2358,
+          "heading": "TOK-01 — Reconciliar VIS-002C v0.3",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2396,
+              "sourceText": "#### Critério de conclusão\n\nTodos os dez contextos possuem estado rastreável, os consumidores ativos correspondem ao mapeamento e a documentação não declara uma condição de publicação incompatível com o código observado.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2362,
+          "text": "TOK-00 e CSS-00",
+          "mentions": [
+            "TOK-00",
+            "CSS-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TOK-02",
+      "title": "Fechar P-TOKEN-02A1 e distinguir o alias da conformidade visual",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2402,
+          "heading": "TOK-02 — Fechar P-TOKEN-02A1 e distinguir o alias da conformidade visual",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2435,
+              "sourceText": "#### Critério de conclusão\n\nAlias validado e integrado, com conformidade VIS-002 tratada separadamente.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2406,
+          "text": "CSS-00 e TOK-00",
+          "mentions": [
+            "CSS-00",
+            "TOK-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TOK-03",
+      "title": "Selecionar o primeiro novo token compartilhado",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2441,
+          "heading": "TOK-03 — Selecionar o primeiro novo token compartilhado",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2445,
+          "text": "AR2-03, CSS-01, TOK-00",
+          "mentions": [
+            "AR2-03",
+            "CSS-01",
+            "TOK-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CSS-00",
+      "title": "Reconstruir a baseline CSS atual",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2025,
+          "heading": "CSS-00 — Reconstruir a baseline CSS atual",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2071,
+              "sourceText": "#### Critério de conclusão\n\nNenhum pacote de CSS utiliza uma baseline sem SHA ou desconhece as folhas co-carregadas por seus consumidores.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2029,
+          "text": "MD-001 e MD-008 da Parte I",
+          "mentions": [
+            "MD-001",
+            "MD-008"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CSS-01",
+      "title": "Classificar os 98 pares incertos",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2077,
+          "heading": "CSS-01 — Classificar os 98 pares incertos",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2130,
+              "sourceText": "#### Critério de conclusão\n\nCada par possui classe de incerteza, prova necessária e relação explícita com os pacotes que efetivamente bloqueia.\n\n**A classificação de todos os pares é o objetivo deste pacote; a correção de todos eles não é pré-requisito para começar os demais.**\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2081,
+          "text": "CSS-00",
+          "mentions": [
+            "CSS-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CSS-02",
+      "title": "Reconciliar e concluir a PR #271",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2140,
+          "heading": "CSS-02 — Reconciliar e concluir a PR #271",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2199,
+              "sourceText": "#### Critério de conclusão\n\nCorreções integradas, consumidores relevantes validados e nenhuma alteração de domínio introduzida.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2144,
+          "text": "CSS-00; fixture pertinente para o Configurador",
+          "mentions": [
+            "CSS-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CSS-03",
+      "title": "Resolver `.module-number`",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2205,
+          "heading": "CSS-03 — Resolver .module-number",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2239,
+              "sourceText": "#### Critério de conclusão\n\nContraste adequado no consumidor real, sem alteração de domínio ou regressão de geometria.\n\n**Observação:** o valor de 13,02:1 é evidência da candidata local, não resultado garantido de qualquer versão hospedada.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2209,
+          "text": "CSS-00, CSS-01 para a família correspondente",
+          "mentions": [
+            "CSS-00",
+            "CSS-01"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CSS-04",
+      "title": "Resolver `#viewerHint` separadamente",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2247,
+          "heading": "CSS-04 — Resolver #viewerHint separadamente",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2278,
+              "sourceText": "#### Critério de conclusão\n\nCor e contraste corretos para o hint e para os demais consumidores realmente afetados; diferença entre branches reconciliada sem conflito semântico.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2251,
+          "text": "CSS-00 e fixture de Configurador válida",
+          "mentions": [
+            "CSS-00"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CSS-05",
+      "title": "Fechar o restante do DS-04 por causa técnica",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2284,
+          "heading": "CSS-05 — Fechar o restante do DS-04 por causa técnica",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2308,
+              "sourceText": "#### Critério de conclusão\n\nNenhum subitem permanece com estado ambíguo: todos estão corrigidos, pendentes com prova necessária, excecionados ou não aplicáveis ao código atual.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2287,
+          "text": "CSS-01",
+          "mentions": [
+            "CSS-01"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "FND-01",
+      "title": "Extrair a primeira primitiva neutra",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2486,
+          "heading": "FND-01 — Extrair a primeira primitiva neutra",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 2521,
+              "sourceText": "#### Critério de conclusão\n\nUma única responsabilidade compartilhada, consumidores preservados e nenhuma regressão de semântica ou foco.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2489,
+          "text": "CSS-00, AR2-01 e AR2-02",
+          "mentions": [
+            "CSS-00",
+            "AR2-01",
+            "AR2-02"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "FND-02",
+      "title": "Contratos de estados visuais",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2527,
+          "heading": "FND-02 — Contratos de estados visuais",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2530,
+          "text": "FND-01, AR2-04 e classificação EST",
+          "mentions": [
+            "FND-01",
+            "AR2-04"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "FND-03",
+      "title": "Famílias CSS compartilhadas de risco crescente",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 2575,
+          "heading": "FND-03 — Famílias CSS compartilhadas de risco crescente",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 2578,
+          "text": "FND-01/02 e matriz G3",
+          "mentions": [
+            "FND-01"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-016",
+      "title": "Consolidar contraste e CSSOM por contexto",
+      "priority": "P0/P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7722,
+          "heading": "TST-016 — Consolidar contraste e CSSOM por contexto",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7764,
+              "sourceText": "#### DoD\n\nPares do escopo possuem classificação sustentada por CSSOM/runtime ou incerteza explicitamente registrada; alterações aprovadas não causam regressões nos consumidores afetados.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7725,
+          "text": "Parte III e G2",
+          "mentions": []
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-002",
+      "title": "Consolidar ARC-03C como autoridade das três páginas",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3443,
+          "heading": "CMP-002 — Consolidar ARC-03C como autoridade das três páginas",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3496,
+              "sourceText": "##### DoD específico\n\nExiste uma única fonte autoral por página e por fragmento compartilhado; os artefatos publicados coincidem com ela; os testes de drift e isolamento passam.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3447,
+          "text": "CMP-001",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-003",
+      "title": "Consolidar o controlador único do menu público",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3502,
+          "heading": "CMP-003 — Consolidar o controlador único do menu público",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3561,
+              "sourceText": "##### DoD específico\n\nOs três consumidores utilizam um único controlador, com comportamento e semântica consistentes, sem regressões nas interações próprias das páginas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3506,
+          "text": "CMP-002",
+          "mentions": [
+            "CMP-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-004",
+      "title": "Fechar NAV-005 para o header público primário",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3567,
+          "heading": "CMP-004 — Fechar NAV-005 para o header público primário",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3627,
+              "sourceText": "##### DoD específico\n\nHeader primário homologado, gerado de fonte única, funcional nas três rotas e integrado sem alterações não relacionadas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3571,
+          "text": "CMP-002/003",
+          "mentions": [
+            "CMP-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-012",
+      "title": "Revisar e concluir PR #269 — NAV-005",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9727,
+          "heading": "GIT-012 — Revisar e concluir PR #269 — NAV-005",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9763,
+              "sourceText": "#### DoD\n\nNAV-005 primário integrado, com HTML de fonte única e sem regressão nos consumidores.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9730,
+          "text": "CMP-002/003/004, TST-012",
+          "mentions": [
+            "CMP-002",
+            "TST-012"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-012",
+      "title": "Consolidar o bundle de navegação pública",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7537,
+          "heading": "TST-012 — Consolidar o bundle de navegação pública",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7571,
+              "sourceText": "#### DoD\n\nContratos NAV por profundidade validados e teste de menu acionado quando seus arquivos implementadores mudam.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7540,
+          "text": "CMP-002…005",
+          "mentions": [
+            "CMP-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-005",
+      "title": "Consolidar o header secundário do Viewer",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3635,
+          "heading": "CMP-005 — Consolidar o header secundário do Viewer",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3693,
+              "sourceText": "##### DoD específico\n\nO Viewer conserva a variante NAV-005 de segunda profundidade, com ordem espacial e semântica comprovadas na branch-alvo.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3639,
+          "text": "CMP-003 para comportamento comum; não depende da conclusão visual integral de CMP-004",
+          "mentions": [
+            "CMP-003",
+            "CMP-004"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-018",
+      "title": "Auditar inicialização, atualização e descarte",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4389,
+          "heading": "CMP-018 — Auditar inicialização, atualização e descarte",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4443,
+              "sourceText": "#### DoD específico\n\nCada controlador prioritário possui classe de lifecycle declarada e testes coerentes com seu comportamento real.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4393,
+          "text": "CMP-001",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-007",
+      "title": "Consolidar o mecanismo de tema e os slots de inserção",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3752,
+          "heading": "CMP-007 — Consolidar o mecanismo de tema e os slots de inserção",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3813,
+              "sourceText": "##### DoD específico\n\nTema centralizado, consumidores corretamente identificados e nenhuma divergência introduzida em marca, preferência ou navegação.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3756,
+          "text": "CMP-001 e CMP-005/006 para análise de slots",
+          "mentions": [
+            "CMP-001",
+            "CMP-005"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-015",
+      "title": "Fortalecer os testes do tema",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7681,
+          "heading": "TST-015 — Fortalecer os testes do tema",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7716,
+              "sourceText": "#### DoD\n\nO teste valida o comportamento do tema e sua integração real, com assertions proporcionais ao contrato e sem dependências textuais injustificadas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7684,
+          "text": "CMP-007, TOK-002",
+          "mentions": [
+            "CMP-007",
+            "TOK-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-008",
+      "title": "Consolidar a identidade da marca",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3821,
+          "heading": "CMP-008 — Consolidar a identidade da marca",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3869,
+              "sourceText": "##### DoD específico\n\nUma autoridade reconhecível para os assets e seu comportamento compartilhado; variantes dimensionais preservadas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3825,
+          "text": "CMP-001, CMP-007 e tokens da Parte III",
+          "mentions": [
+            "CMP-001",
+            "CMP-007"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-009",
+      "title": "Definir famílias de botões por contrato, não por classe",
+      "priority": "P2",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3875,
+          "heading": "CMP-009 — Definir famílias de botões por contrato, não por classe",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3918,
+              "sourceText": "##### DoD específico\n\nPelo menos uma família consolidada com consumidores reais, variantes explícitas e redução de responsabilidade duplicada demonstrada.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3879,
+          "text": "CMP-001 e FND-02",
+          "mentions": [
+            "CMP-001",
+            "FND-02"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-010",
+      "title": "Consolidar feedback de interface respeitando sua finalidade",
+      "priority": "P2",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3924,
+          "heading": "CMP-010 — Consolidar feedback de interface respeitando sua finalidade",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3971,
+              "sourceText": "##### DoD específico\n\nEstados comuns possuem apresentação consistente; os significados operacionais e os anúncios acessíveis permanecem corretos.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3928,
+          "text": "CMP-001 e FND-02",
+          "mentions": [
+            "CMP-001",
+            "FND-02"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-011",
+      "title": "Revisar o piloto declarativo da Landing",
+      "priority": "P2",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3979,
+          "heading": "CMP-011 — Revisar o piloto declarativo da Landing",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4021,
+              "sourceText": "##### DoD específico\n\nA intenção declarativa foi avaliada, a duplicação real foi tratada ou justificada, e o protótipo não fica indefinidamente como proposta concorrente.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3983,
+          "text": "CMP-001",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-012",
+      "title": "Consolidar o carrossel e a seleção de ambientes",
+      "priority": "P2",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4027,
+          "heading": "CMP-012 — Consolidar o carrossel e a seleção de ambientes",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4067,
+              "sourceText": "##### DoD específico\n\nSeleção atômica e consistente, imagens e CTAs sincronizados, comportamento responsivo preservado e ausência de duplicação de controlador.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4031,
+          "text": "CMP-001 e CMP-011 para avaliação de dados",
+          "mentions": [
+            "CMP-001",
+            "CMP-011"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-013",
+      "title": "Consolidar o painel expansível de Como funciona",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4073,
+          "heading": "CMP-013 — Consolidar o painel expansível de Como funciona",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4125,
+              "sourceText": "##### DoD específico\n\nUm único painel expansível, estado acessível coerente e layout estável nas larguras relevantes.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4077,
+          "text": "CMP-001 e CMP-002",
+          "mentions": [
+            "CMP-001",
+            "CMP-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-019",
+      "title": "Formalizar o limite entre build-time e runtime",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4451,
+          "heading": "CMP-019 — Formalizar o limite entre build-time e runtime",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4507,
+              "sourceText": "#### DoD específico\n\nCada rota possui uma estratégia de composição declarada, sem autoridades concorrentes e sem dependência desnecessária de JS.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4455,
+          "text": "CMP-002, CMP-015 e CMP-016",
+          "mentions": [
+            "CMP-002",
+            "CMP-015",
+            "CMP-016"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-017",
+      "title": "Separar provas geométricas de provas visuais",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7772,
+          "heading": "TST-017 — Separar provas geométricas de provas visuais",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7817,
+              "sourceText": "#### DoD\n\nGeometria é ancorada a evidência independente do DOM; interação de fullscreen possui teste próprio ou pendência explicitamente documentada.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7775,
+          "text": "CMP-008, TST-002",
+          "mentions": [
+            "CMP-008",
+            "TST-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-015",
+      "title": "Revisar e concluir PR #278 — geometria do hero",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9853,
+          "heading": "GIT-015 — Revisar e concluir PR #278 — geometria do hero",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9880,
+              "sourceText": "#### DoD\n\nTeste de geometria integrado e ancorado no asset real; sem alegar cobertura de fullscreen que ele não possui.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9856,
+          "text": "TST-017",
+          "mentions": [
+            "TST-017"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-019",
+      "title": "Estabelecer política de screenshots e referências visuais",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7881,
+          "heading": "TST-019 — Estabelecer política de screenshots e referências visuais",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7924,
+              "sourceText": "#### DoD\n\nCapturas possuem contexto reproduzível, referência apropriada e interpretação vinculada ao contrato avaliado.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7884,
+          "text": "TST-015…018",
+          "mentions": [
+            "TST-015"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-021",
+      "title": "Cobrir interações acessíveis não verificadas",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7974,
+          "heading": "TST-021 — Cobrir interações acessíveis não verificadas",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 8018,
+              "sourceText": "#### DoD\n\nOs estados acessíveis prioritários estão comprovados; revisão estática não é apresentada como prova assistiva quando esta for necessária.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7977,
+          "text": "TST-012…016 e TST-020",
+          "mentions": [
+            "TST-012",
+            "TST-020"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-003",
+      "title": "Consolidar a leitura da configuração publicada",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5214,
+          "heading": "DOM-003 — Consolidar a leitura da configuração publicada",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5259,
+              "sourceText": "#### DoD específico\n\nFontes válidas, ausentes e inválidas são distinguíveis; não existe substituição silenciosa de V5 inválido por defaults.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5218,
+          "text": "DOM-001",
+          "mentions": [
+            "DOM-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-004",
+      "title": "Consolidar publicação V5, revisão e ETag",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5265,
+          "heading": "DOM-004 — Consolidar publicação V5, revisão e ETag",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5325,
+              "sourceText": "#### DoD específico\n\nSave V5 preserva CAS, revisão e readback; conflitos e respostas não verificadas não são tratados como sucesso.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5269,
+          "text": "DOM-003",
+          "mentions": [
+            "DOM-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-009",
+      "title": "Fechar a cobertura de publicação V5",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7400,
+          "heading": "TST-009 — Fechar a cobertura de publicação V5",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7443,
+              "sourceText": "#### DoD\n\nMudanças relevantes na publicação acionam testes de sucesso e falha, com proof de não escrita nos casos proibidos.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7403,
+          "text": "DOM-003/004, TST-002",
+          "mentions": [
+            "DOM-003",
+            "TST-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-005",
+      "title": "Encerrar o alcance dos caminhos históricos V3/V4",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5331,
+          "heading": "DOM-005 — Encerrar o alcance dos caminhos históricos V3/V4",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5362,
+              "sourceText": "#### DoD específico\n\nV5 permanece a autoridade atual; caminhos históricos não podem assumir controle sobre uma fonte V5, e a recuperação necessária continua possível.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5335,
+          "text": "DOM-003/004",
+          "mentions": [
+            "DOM-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-006",
+      "title": "Consolidar `NormalizedConfiguratorFlow`",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5370,
+          "heading": "DOM-006 — Consolidar NormalizedConfiguratorFlow",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5413,
+              "sourceText": "#### DoD específico\n\nO Configurador deriva uma única estrutura normalizada; componentes não inventam etapas nem reinterpretam dependências.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5374,
+          "text": "DOM-001/002",
+          "mentions": [
+            "DOM-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-007",
+      "title": "Consolidar projeções responsivas e componentes de seção",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5419,
+          "heading": "DOM-007 — Consolidar projeções responsivas e componentes de seção",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5454,
+              "sourceText": "#### DoD específico\n\nLayout altera a forma de apresentar, não o significado ou a validade das escolhas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5423,
+          "text": "DOM-006, CMP-015",
+          "mentions": [
+            "DOM-006",
+            "CMP-015"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-008",
+      "title": "Consolidar o contrato de precificação tipada",
+      "priority": "P0/P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5460,
+          "heading": "DOM-008 — Consolidar o contrato de precificação tipada",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5503,
+              "sourceText": "#### DoD específico\n\nUma única autoridade de cálculo permanece ativa; valores exibidos correspondem ao contrato de preço correto.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5464,
+          "text": "DOM-001, DOM-004",
+          "mentions": [
+            "DOM-001",
+            "DOM-004"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-009",
+      "title": "Consolidar a autoria de dados no Admin",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5511,
+          "heading": "DOM-009 — Consolidar a autoria de dados no Admin",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5553,
+              "sourceText": "#### DoD específico\n\nCampos administrativos continuam editando o documento V5; nenhuma regra comercial foi deslocada para um componente visual.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5515,
+          "text": "DOM-004, DOM-006, CMP-017",
+          "mentions": [
+            "DOM-004",
+            "DOM-006",
+            "CMP-017"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-010",
+      "title": "Consolidar a autorização de preços base no Viewer",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5559,
+          "heading": "DOM-010 — Consolidar a autorização de preços base no Viewer",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5632,
+              "sourceText": "#### DoD específico\n\nOFF por ausência ou publicação, ON exclusivamente mediante autorização persistida, projeção restrita e apresentação correta no Viewer.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5563,
+          "text": "DOM-004, DOM-008",
+          "mentions": [
+            "DOM-004",
+            "DOM-008"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-011",
+      "title": "Fechar cobertura da projeção pública e preços",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7491,
+          "heading": "TST-011 — Fechar cobertura da projeção pública e preços",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7529,
+              "sourceText": "#### DoD\n\nPublicação de preços protegida por testes de allowlist, autorização, compatibilidade e apresentação, sem depender de uma única camada de teste.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7494,
+          "text": "DOM-010/012",
+          "mentions": [
+            "DOM-010"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-011",
+      "title": "Fortalecer o endpoint Buyer e a fixture autorizada",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5640,
+          "heading": "DOM-011 — Fortalecer o endpoint Buyer e a fixture autorizada",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5696,
+              "sourceText": "#### DoD específico\n\nConfigurador pode ser reproduzido localmente com V5 válido; backend continua falhando fechado para ausência de publicação ou autorização.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5644,
+          "text": "DOM-003, DOM-006, DOM-007",
+          "mentions": [
+            "DOM-003",
+            "DOM-006",
+            "DOM-007"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-006",
+      "title": "Consolidar o servidor local Buyer V5",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7245,
+          "heading": "TST-006 — Consolidar o servidor local Buyer V5",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7299,
+              "sourceText": "#### DoD\n\nTodos os consumidores previstos utilizam uma fixture V5 validada, com readiness explícito e ciclo de vida controlado.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7249,
+          "text": "DOM-011, TST-001",
+          "mentions": [
+            "DOM-011",
+            "TST-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-012",
+      "title": "Consolidar o Viewer como consumidor público restrito",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5702,
+          "heading": "DOM-012 — Consolidar o Viewer como consumidor público restrito",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5742,
+              "sourceText": "#### DoD específico\n\nViewer renderiza exclusivamente dados do DTO público válido e não amplia a superfície de exposição.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5706,
+          "text": "DOM-010, CMP-016",
+          "mentions": [
+            "DOM-010",
+            "CMP-016"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-013",
+      "title": "Consolidar políticas de acesso por superfície",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5748,
+          "heading": "DOM-013 — Consolidar políticas de acesso por superfície",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5783,
+              "sourceText": "#### DoD específico\n\nNenhuma autorização depende apenas do DOM; endpoints protegidos rejeitam operações não autorizadas e a interface representa corretamente o estado conhecido.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5752,
+          "text": "DOM-001, DOM-011",
+          "mentions": [
+            "DOM-001",
+            "DOM-011"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-010",
+      "title": "Fechar cobertura de autorização e sessão",
+      "priority": "P0",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7449,
+          "heading": "TST-010 — Fechar cobertura de autorização e sessão",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7485,
+              "sourceText": "#### DoD\n\nPolítica de acesso protegida por assertions comportamentais e fronteiras entre fixture local e sessão real documentadas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7452,
+          "text": "DOM-013",
+          "mentions": [
+            "DOM-013"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-006",
+      "title": "Formalizar a fronteira do header privado",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 3699,
+          "heading": "CMP-006 — Formalizar a fronteira do header privado",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 3746,
+              "sourceText": "##### DoD específico\n\nOs três consumidores apresentam o conjunto correto de ações por estado, sem regressão de autenticação e sem dependência do controlador público.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 3703,
+          "text": "CMP-001",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-014",
+      "title": "Formalizar o contrato compartilhado de cena e hotspots",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4133,
+          "heading": "CMP-014 — Formalizar o contrato compartilhado de cena e hotspots",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4214,
+              "sourceText": "##### DoD específico\n\nContrato compartilhado preservado, skins contextuais verificadas, seleção e foco corretos, ciclo de vida comprovado no uso real.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4137,
+          "text": "CMP-001, baseline CSS, fixture de cena",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-015",
+      "title": "Consolidar componentes de apresentação do Configurador",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4220,
+          "heading": "CMP-015 — Consolidar componentes de apresentação do Configurador",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4267,
+              "sourceText": "##### DoD específico\n\nComponentes de apresentação possuem correspondência rastreável entre contrato, DOM, estado e CSS; nenhuma regra de negócio foi transferida para a camada visual.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4224,
+          "text": "CMP-001, CMP-014 e fixture Buyer V5",
+          "mentions": [
+            "CMP-001",
+            "CMP-014"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-016",
+      "title": "Preservar a especialização do Viewer e consolidar seus componentes",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4273,
+          "heading": "CMP-016 — Preservar a especialização do Viewer e consolidar seus componentes",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4324,
+              "sourceText": "##### DoD específico\n\nViewer estável, renderers com responsabilidades separadas, projeção pública preservada e interfaces compartilhadas sem dependência indevida do Admin.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4277,
+          "text": "CMP-014 e projeção pública válida",
+          "mentions": [
+            "CMP-014"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "CMP-017",
+      "title": "Consolidar controles do Admin por significado",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 4330,
+          "heading": "CMP-017 — Consolidar controles do Admin por significado",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 4381,
+              "sourceText": "##### DoD específico\n\nComponentes visuais reaproveitados onde há equivalência; autorizações, validações e persistência mantidas nos respectivos contratos.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 4334,
+          "text": "CMP-001 e fixture de administração",
+          "mentions": [
+            "CMP-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOM-014",
+      "title": "Consolidar as fronteiras Core / apresentação",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5789,
+          "heading": "DOM-014 — Consolidar as fronteiras Core / apresentação",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5823,
+              "sourceText": "#### DoD específico\n\nComponentes recebem os dados de que precisam e não assumem responsabilidade de validação, preço, persistência ou autorização.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5793,
+          "text": "DOM-006…013",
+          "mentions": [
+            "DOM-006"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-013",
+      "title": "Consolidar teclado e foco do Configurador",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7577,
+          "heading": "TST-013 — Consolidar teclado e foco do Configurador",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7622,
+              "sourceText": "#### DoD\n\nA navegação é testada sobre estado inicial válido, com falha reproduzível ou diagnóstico suficiente para classificar intermitência.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7580,
+          "text": "DOM-006/007, TST-006",
+          "mentions": [
+            "DOM-006",
+            "TST-006"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-014",
+      "title": "Consolidar os testes de layout responsivo e PiP",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7628,
+          "heading": "TST-014 — Consolidar os testes de layout responsivo e PiP",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7675,
+              "sourceText": "#### DoD\n\nBreakpoints relevantes e interações de risco possuem cobertura, sem transformar a matriz combinatória inteira em requisito universal.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7631,
+          "text": "CMP-015, DOM-007",
+          "mentions": [
+            "CMP-015",
+            "DOM-007"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-007",
+      "title": "Corrigir e integrar o browser de vidro/oclusão",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7305,
+          "heading": "TST-007 — Corrigir e integrar o browser de vidro/oclusão",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7350,
+              "sourceText": "#### DoD\n\nO teste realmente abre o Configurador, executa suas assertions e fornece relatório confiável no commit integrado.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7309,
+          "text": "TST-006",
+          "mentions": [
+            "TST-006"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-008",
+      "title": "Isolar testes que alteram arquivos durante a execução",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7356,
+          "heading": "TST-008 — Isolar testes que alteram arquivos durante a execução",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7392,
+              "sourceText": "#### DoD\n\nAs provas negativas de drift continuam funcionando, sem exigir alteração temporária do checkout ativo.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7360,
+          "text": "TST-001",
+          "mentions": [
+            "TST-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-013",
+      "title": "Revisar e concluir PR #271 — DS-04",
+      "priority": "P0/P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9769,
+          "heading": "GIT-013 — Revisar e concluir PR #271 — DS-04",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9803,
+              "sourceText": "#### DoD\n\nO conjunto integrado possui prova de seus consumidores reais; pendências de G2 permanecem individualizadas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9772,
+          "text": "G2 e TOK/CSS pertinentes, TST-016",
+          "mentions": [
+            "TST-016"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-016",
+      "title": "Revisar e concluir PR #279 — dispatch UX-04",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9886,
+          "heading": "GIT-016 — Revisar e concluir PR #279 — dispatch UX-04",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9918,
+              "sourceText": "#### DoD\n\nWorkflow integrado e gate realmente executado no SHA correto, se o item tiver como entrega a validação UX-04 completa.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9889,
+          "text": "TST-004/005, contrato UX-04",
+          "mentions": [
+            "TST-004",
+            "UX-04"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-017",
+      "title": "Revisar e concluir PR #280 — browser glass",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9924,
+          "heading": "GIT-017 — Revisar e concluir PR #280 — browser glass",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9963,
+              "sourceText": "#### DoD\n\nTeste de oclusão executável e integrado, com fixture correta, teardown e resultado no head pertinente.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9927,
+          "text": "TST-006/007",
+          "mentions": [
+            "TST-006"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-001",
+      "title": "Consolidar o inventário ARC-13",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5831,
+          "heading": "LOC-001 — Consolidar o inventário ARC-13",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5877,
+              "sourceText": "#### DoD específico\n\nInventário atualizado, válido, com proveniência e classificação pendente explicitamente identificada.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5835,
+          "text": "CMP-002, DOM-001",
+          "mentions": [
+            "CMP-002",
+            "DOM-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-002",
+      "title": "Classificar textos por autoridade e função",
+      "priority": "P0",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5883,
+          "heading": "LOC-002 — Classificar textos por autoridade e função",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 5940,
+              "sourceText": "#### DoD específico\n\nToda ocorrência possui classificação, owner e destino; nenhuma classe `uncertain` é silenciosamente tratada como texto de UI.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5887,
+          "text": "LOC-001",
+          "mentions": [
+            "LOC-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-014",
+      "title": "Revisar e concluir PR #274 — ARC-13",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 9809,
+          "heading": "GIT-014 — Revisar e concluir PR #274 — ARC-13",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 9847,
+              "sourceText": "#### DoD\n\nInventário ARC-13 confiável e integrado, com escopo distinto da implementação do catálogo.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 9812,
+          "text": "LOC-001/002, fonte ARC-03C",
+          "mentions": [
+            "LOC-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-003",
+      "title": "Definir o catálogo canônico `pt-BR`",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 5948,
+          "heading": "LOC-003 — Definir o catálogo canônico pt-BR",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 6019,
+              "sourceText": "#### DoD específico\n\nUma fonte `pt-BR` versionada existe e possui consumidores reais, com validação e sem dependência de biblioteca pesada ou serviço externo.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 5952,
+          "text": "LOC-002",
+          "mentions": [
+            "LOC-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-004",
+      "title": "Extrair textos dos fragmentos e páginas estáticas",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 6025,
+          "heading": "LOC-004 — Extrair textos dos fragmentos e páginas estáticas",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 6066,
+              "sourceText": "#### DoD específico\n\nHTML final contém os textos corretos, a fonte autoral é única e a migração não prejudica disponibilidade sem JavaScript.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 6029,
+          "text": "LOC-003, CMP-002",
+          "mentions": [
+            "LOC-003",
+            "CMP-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-005",
+      "title": "Extrair textos de controladores e componentes JS",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 6072,
+          "heading": "LOC-005 — Extrair textos de controladores e componentes JS",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 6117,
+              "sourceText": "#### DoD específico\n\nTextos dinâmicos têm fonte canônica, permanecem semanticamente corretos e não alteram o funcionamento da interface.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 6076,
+          "text": "LOC-003, CMP-018",
+          "mentions": [
+            "LOC-003",
+            "CMP-018"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-006",
+      "title": "Extrair textos do Admin e Configurador sem migrar conteúdo comercial",
+      "priority": "P1/P2",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 6123,
+          "heading": "LOC-006 — Extrair textos do Admin e Configurador sem migrar conteúdo comercial",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 6161,
+              "sourceText": "#### DoD específico\n\nTextos fixos de UI migrados; nomes, valores e descrições comerciais continuam sob sua autoridade correta.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 6127,
+          "text": "LOC-005, DOM-009/011",
+          "mentions": [
+            "LOC-005",
+            "DOM-009"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-020",
+      "title": "Verificar cobertura de localização por consumidor",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7932,
+          "heading": "TST-020 — Verificar cobertura de localização por consumidor",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7968,
+              "sourceText": "#### DoD\n\nTexto localizável migrado e seus estados ficam cobertos por verificações de catálogo, DOM e acessibilidade.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7935,
+          "text": "LOC-003…008",
+          "mentions": [
+            "LOC-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-007",
+      "title": "Automatizar verificação de chaves e consumidores",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 6169,
+          "heading": "LOC-007 — Automatizar verificação de chaves e consumidores",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 6203,
+              "sourceText": "#### DoD específico\n\nO CI detecta regressões relevantes de catálogo e os consumidores migrados são rastreáveis até suas chaves.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 6173,
+          "text": "LOC-003…006",
+          "mentions": [
+            "LOC-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "LOC-008",
+      "title": "Fechar cobertura integral ARC-13 por classificação",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 6209,
+          "heading": "LOC-008 — Fechar cobertura integral ARC-13 por classificação",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 6245,
+              "sourceText": "#### DoD específico\n\nCobertura integral dos textos realmente localizáveis no escopo, exceções classificadas e migração validada; não há lacunas silenciosas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 6213,
+          "text": "LOC-001…007",
+          "mentions": [
+            "LOC-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-003",
+      "title": "Classificar redundâncias sem eliminar garantias",
+      "priority": "P1",
+      "currentReconciliation": "done",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7113,
+          "heading": "TST-003 — Classificar redundâncias sem eliminar garantias",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7156,
+              "sourceText": "#### DoD\n\nToda eliminação ou consolidação possui equivalência demonstrada e nenhuma assertion exclusiva desaparece silenciosamente.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7117,
+          "text": "TST-002",
+          "mentions": [
+            "TST-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-018",
+      "title": "Preservar contratos de assets atuais e replays históricos",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 7823,
+          "heading": "TST-018 — Preservar contratos de assets atuais e replays históricos",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 7875,
+              "sourceText": "#### DoD\n\nAssets atuais continuam protegidos; replays históricos permanecem reproduzíveis e nenhuma aprovação semântica é inferida de checks técnicos.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 7826,
+          "text": "TST-003/004",
+          "mentions": [
+            "TST-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-022",
+      "title": "Criar seleção de bundles por impacto",
+      "priority": "P0/P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 8026,
+          "heading": "TST-022 — Criar seleção de bundles por impacto",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 8109,
+              "sourceText": "#### DoD\n\nA seleção de testes é explicável, cobre dependências reais e possui fallback seguro para mudanças desconhecidas.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 8029,
+          "text": "TST-002/004",
+          "mentions": [
+            "TST-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-023",
+      "title": "Consolidar infraestrutura de CI compartilhável",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 8115,
+          "heading": "TST-023 — Consolidar infraestrutura de CI compartilhável",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 8158,
+              "sourceText": "#### DoD\n\nInfraestrutura comum reduz custo demonstravelmente, sem perda de assertions ou status necessários.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 8118,
+          "text": "TST-003, TST-006, TST-022",
+          "mentions": [
+            "TST-003",
+            "TST-006",
+            "TST-022"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-024",
+      "title": "Diagnosticar e tratar intermitência",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 8164,
+          "heading": "TST-024 — Diagnosticar e tratar intermitência",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 8214,
+              "sourceText": "#### DoD\n\nFalhas recorrentes possuem diagnóstico e ação definidos; rerun verde não apaga uma causa ainda desconhecida.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 8167,
+          "text": "TST-002",
+          "mentions": [
+            "TST-002"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-025",
+      "title": "Formalizar os gates de integração e publicação",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 8222,
+          "heading": "TST-025 — Formalizar os gates de integração e publicação",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 8274,
+              "sourceText": "#### DoD\n\nIntegração e publicação são registradas como fatos distintos, com SHA, ambiente e evidência próprios.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 8225,
+          "text": "TST-005, TST-009…024",
+          "mentions": [
+            "TST-005",
+            "TST-009"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "TST-026",
+      "title": "Implantar recibo mínimo por pacote",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 8280,
+          "heading": "TST-026 — Implantar recibo mínimo por pacote",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 8352,
+              "sourceText": "#### DoD\n\nUm pacote pode ser compreendido e retomado sem reler toda a narrativa do turno anterior.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 8284,
+          "text": "TST-001/002/025",
+          "mentions": [
+            "TST-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-021",
+      "title": "Reconciliar batches consumidos e pins obsoletos",
+      "priority": "P1",
+      "currentReconciliation": "partial",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10159,
+          "heading": "GIT-021 — Reconciliar batches consumidos e pins obsoletos",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10203,
+              "sourceText": "#### DoD\n\nBatches antigos não podem produzir exclusões novas nem estados enganosos, e sua proveniência continua disponível.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10162,
+          "text": "GIT-019/020",
+          "mentions": [
+            "GIT-019"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-022",
+      "title": "Consolidar a política de preservação e retirada de refs",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10209,
+          "heading": "GIT-022 — Consolidar a política de preservação e retirada de refs",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10258,
+              "sourceText": "#### DoD\n\nA limpeza é resultado de conclusão técnica, com autorização e prova de não perda de conteúdo relevante.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10212,
+          "text": "GIT-003/004/019/021",
+          "mentions": [
+            "GIT-003"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-023",
+      "title": "Formalizar o pipeline de publicação Netlify",
+      "priority": "P0/P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10266,
+          "heading": "GIT-023 — Formalizar o pipeline de publicação Netlify",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10332,
+              "sourceText": "#### DoD\n\nO pipeline possui fonte, build, artefato, commit e ambiente rastreáveis; a publicação é distinguida da integração.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10269,
+          "text": "GIT-010/011, TST-025",
+          "mentions": [
+            "GIT-010",
+            "TST-025"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "OPS-NET-002",
+      "title": "Aplicar a política aprovada",
+      "priority": "Condicional",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 11688,
+          "heading": "OPS-NET-002 — Aplicar a política aprovada",
+          "criteriaCandidates": []
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 11692,
+          "text": "OPS-NET-001 e aprovação da alteração.",
+          "mentions": [
+            "OPS-NET-001"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "criterion_not_found",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-024",
+      "title": "Formalizar rollback por classe de mudança",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10338,
+          "heading": "GIT-024 — Formalizar rollback por classe de mudança",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10386,
+              "sourceText": "#### DoD\n\nCada pacote de integração possui rollback viável e específico, inclusive para efeitos que não podem ser revertidos por Git.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10341,
+          "text": "GIT-006/010/023",
+          "mentions": [
+            "GIT-006"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "GIT-025",
+      "title": "Consolidar a prontidão de release e handover",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 10392,
+          "heading": "GIT-025 — Consolidar a prontidão de release e handover",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 10425,
+              "sourceText": "#### DoD\n\nO próximo agente consegue retomar o trabalho a partir de IDs, contratos, commits e pendências, sem reconstruir a história inteira.\n\n---",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [
+        {
+          "line": 10395,
+          "text": "GIT-011/018/023/024",
+          "mentions": [
+            "GIT-011"
+          ]
+        }
+      ],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOC-001",
+      "title": "Índice e prefácio",
+      "priority": "P1",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 12273,
+          "heading": "DOC-001 — Índice e prefácio",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 12275,
+              "sourceText": "Critérios:\n\n- O prefácio explica origem, finalidade e limites.\n- O índice reflete a estrutura real.\n- Existe orientação para leitura integral e execução operacional.\n- A hierarquia documental é clara.\n- O texto não confunde plano com trabalho concluído.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOC-002",
+      "title": "Documento único integral",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 12283,
+          "heading": "DOC-002 — Documento único integral",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 12285,
+              "sourceText": "Critérios:\n\n- Partes I–VIII incorporadas.\n- Conteúdo técnico preservado.\n- IDs consistentes.\n- Dependências reconciliadas.\n- Contradições resolvidas.\n- Repetições reduzidas.\n- Anexos incorporados.\n- Referências completas.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    },
+    {
+      "id": "DOC-003",
+      "title": "Validação editorial",
+      "priority": "P0",
+      "currentReconciliation": "unreviewed",
+      "planSourceOccurrences": [
+        {
+          "headingLine": 12296,
+          "heading": "DOC-003 — Validação editorial",
+          "criteriaCandidates": [
+            {
+              "sectionLine": 12298,
+              "sourceText": "Critérios:\n\n- Índice e títulos correspondem.\n- Nenhum ID está ausente ou duplicado indevidamente.\n- Nenhum status foi atribuído por suposição.\n- Os links funcionam ou estão classificados.\n- As afirmações temporais estão datadas.\n- Os comandos e paths são compatíveis com os repositórios consultados.\n- Os contratos homologados estão preservados.\n- As tarefas prioritárias possuem próximos passos acionáveis.\n- O documento é legível sem contexto da conversa.\n- O anexo operacional pode ser atualizado sem reescrever os capítulos.",
+              "atomicity": "human_review_required"
+            }
+          ]
+        }
+      ],
+      "dependencyHints": [],
+      "consumer": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "gate": {
+        "auditState": "unreviewed",
+        "references": []
+      },
+      "obligations": {
+        "auditState": "candidate_extracted",
+        "atomicBreakdown": "human_review_required"
+      },
+      "effortReceipt": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "gateRuns": []
+      }
+    }
+  ]
+}
