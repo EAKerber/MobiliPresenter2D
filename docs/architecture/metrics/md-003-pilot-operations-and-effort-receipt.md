@@ -66,3 +66,19 @@ Revisor e data:
 - **Recalcular ritmo:** reportar minutos ativos por obrigação concluída e classe de trabalho, faixa observada e limites da amostra. Incluir espera e dependências ao converter capacidade em calendário; não chamar o resultado de garantia.
 - **Alvo de até 10 dias úteis:** mantê-lo condicional. Só tratá-lo como plausível se a capacidade medida cobrir o denominador reconciliado com margem para gates, dependências e interrupções; caso contrário, declarar o gargalo e uma faixa mais honesta.
 - **Parar e preservar:** ref instável, evidência divergente, dependência inválida/cíclica, gate crítico falho, falta de autorização, mudança de escopo ou risco à estabilidade de `main` interrompem a etapa afetada. Não contornar removendo gates ou publicando/integrando sem autorização.
+
+## Verificação de fonte do recorte TST-004 (30/11)
+
+**Disposição desta leitura:** o recorte de mapeamento de fonte e chamadas V5 está sustentado para revisão técnica nos pins abaixo; isso não é aprovação humana do piloto, fechamento do TST-004, evidência de gate obrigatório ou autorização para consolidar/remover invocações.
+
+| Ref | `test-v5-normal-save.js` | `test-v5-endpoint-safety.js` |
+|---|---|---|
+| Product main `19f6e2f6a257767af4833988950d3b04b8542f6a` (pin da revisão #641) | `1e0377916e9d38b441c609bd3a55e28beb824bbe` | `fe16a7d94c254f1f8b7d860ef897816d6a04e399` |
+| Product development `7cb319ffca7613c299252b1f8de0985181440495` (pin da revisão #641) | `1e0377916e9d38b441c609bd3a55e28beb824bbe` | `1634ef10b00f45ba56dc4807c2f00d4607af7ee1` |
+| Product development atual `cf22a27c1547e823cf1f0f7fd394f35cd49a64c1` (#675 merge) | `1e0377916e9d38b441c609bd3a55e28beb824bbe` | `1634ef10b00f45ba56dc4807c2f00d4607af7ee1` |
+
+A comparação de `7cb319f` a `development` encontrou 35 commits posteriores, sem alteração dos dois helpers acima. No inventário completo dessa comparação, o único workflow modificado foi `.github/workflows/flow-layout-browser.yml`; portanto, os caminhos de workflow e as chamadas V5 descritos no relatório #641 não sofreram alteração nesse intervalo. Main continua no pin exato usado por #641. A revisão fonte confirma o cruzamento declarado: normal-save é executado por Viewer em main e por Viewer+Buyer em development; endpoint-safety é executado pelos conjuntos Buyer, Access e Viewer nos dois refs.
+
+Isso comprova repetição de execução do mesmo arquivo nos fluxos identificados, mas não torna os fluxos redundantes: eles também cobrem contratos diferentes. A política efetiva de required checks e a suficiência de um único proprietário para todo o fechamento de caminhos de disparo continuam desconhecidas. **Ação:** conservar todas as invocações e gates; manter TST-001/TST-004 parciais até validar a política e qualquer proposta de divisão de asserções.
+
+**Limites da medição:** a leitura foi retrospectiva e não teve cronômetro prospectivo. Minutos ativos, espera e retrabalho seguem “não medidos”, não zero. PR cycle time e quantidade de checks não foram convertidos em esforço. Nenhuma taxa ou prazo para 125 IDs é derivado deste recorte.
