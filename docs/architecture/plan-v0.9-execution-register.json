@@ -298,9 +298,14 @@
           "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json",
           "sha": "b5d35f9a21b45223a1f448dbef724a84beba730f",
           "detail": "Six bounded ARC-13 candidate obligations map menu and theme copy to three public route consumers. Source and generated-page blobs were read at exact Product main@7ed8afc and development@63b68f3; relevant ARC-13, development navigation, and NAV-005 workflow configurations were mapped. The catalog blob differs between main and development; no full parity is asserted. No current-head gate result, hosted equivalent behavior, human applicability review, complete denominator, or effort estimate is claimed."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json (atomicity review)",
+          "sha": "402c223c902267a89915085e5b7581052415b635",
+          "detail": "The first six ARC-13 candidate rows were reviewed against plan v0.9 §5.5 and current test sources, then split into 12 route-specific candidate rows: four independently testable assertions across three consumers. Historical exact-head runs for PRs #307 and #340 are recorded but not treated as proof on current refs because relevant catalog/page/test blobs differ. No current exact-head gate result or hosted equivalence is claimed."
         }
       ],
-      "nextAction": "Review applicability and atomicity of the six ARC-13 menu/theme candidates, inspect exact-head workflow evidence and hosted public behavior where needed, then continue the ARC-by-ARC crosswalk across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
+      "nextAction": "Confirm applicability and consumer boundaries for the 12 ARC-13 candidates, review public navigation-link copy as a separate family, then continue the ARC-by-ARC crosswalk across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
     },
     {
       "order": 6,
