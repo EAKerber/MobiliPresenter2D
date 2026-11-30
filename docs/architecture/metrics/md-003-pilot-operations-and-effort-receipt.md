@@ -324,7 +324,7 @@ A reserva de 20% é uma regra de planejamento proposta para o piloto, não um in
 
 O relatório MD-003 Admin→Buyer conserva a diferença entre cinco asserções observáveis e quatro agrupamentos das auditorias independentes. O julgamento provisório agrupa três cadeias candidatas: round-trip Admin; entrega local do mesmo fixture pela projeção até o preço renderizado no Buyer; e fronteira separada de concessão do Buyer, ainda UNKNOWN. Nenhuma entra no denominador canônico antes do manifesto contrato × consumidor × critério; ARC por cadeia também permanece UNKNOWN. Escrita/leitura e projeção/renderização permanecem subasserções, sem contagem automática como obrigações distintas.
 
-No Preview #634 (d8695cfc, deploy 6b0cdf6fdb1c1999eb5bd562), a sessão autenticada carregou o editor de hierarquia V5 e mostrou a configuração carregada. Não houve gravação/publicação; isso não substitui a prova ON/OFF do Viewer nem a prova de produção. As fontes da amostra #661 mantêm os mesmos blobs em development@5806b0b; os runs continuam históricos, não uma execução do head atual. Minutos ativos, espera e retrabalho continuam não medidos.
+Na captura inicial do Preview #634 (d8695cfc, deploy 6b0cdf6fdb1c1999eb5bd562), a sessão autenticada apenas carregou o editor de hierarquia V5; nenhuma configuração foi salva naquela observação. Um readback posterior controlado está registrado no adendo abaixo. As fontes da amostra local #661 mantêm os mesmos blobs em development@5806b0b; os runs continuam históricos, não uma execução do head atual. Minutos ativos, espera e retrabalho continuam não medidos.
 
 
 ## Auditoria semântica do ledger candidato (30/11)
@@ -337,3 +337,12 @@ Relatório da auditoria independente: `docs/architecture/metrics/md-003-candidat
 Relatório: `docs/architecture/metrics/md-003-denominator-classification-2026-11-30.md`. A leitura independente classificou os 125 itens em trabalho meta, propostas ainda não aprovadas, engenharia de teste/gates e candidatos de comportamento. Essa separação não cria pesos nem fecha o denominador contrato × consumidor × critério. Estados 22/33/70, consumidor/gate unreviewed e esforço humano não medido permanecem inalterados.
 
 O M2D live snapshot run #40 (#46459640468) confirmou o SHA integrado `0f9e1756e28d75a9cfa8ba789c060352c07e73d9`, 22 testes unitários, 125 IDs e 10 relações estruturais declaradas; sem inválidas ou ciclos. Artifact #15398665921, digest `sha256:625ab94aab627605e8896acaef8c0af54b3cfba37077e1996a046059883b2af3`, expira em 14/12/2026. A fonte de notas continua `agent_assertion_not_verified`, sem disposição humana.
+
+
+## Adendo: readback hospedado posterior do Preview #634 (30/11)
+
+Este adendo complementa a captura inicial acima; a observação de login continua correta para aquele momento, mas já não descreve todo o trabalho hospedado realizado depois. O crosswalk `docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md`, integrado pela PR #700 em Product development `86c09642af246bdbda26737f9f525b8f22d6f499`, e o recibo atualizado `md-002-dom010-preview-slice-2026-11-30.json` registram o readback posterior no Preview #634, deploy `6b0cdf6fdb1c1999eb5bd562`, fonte `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`.
+
+Foram exercitados dois ciclos autenticados de ON→salvar/recarregar/ler de volta→OFF→salvar/recarregar/ler de volta. A configuração terminou em V5 versão 9, publicação OFF. Durante ON, o Viewer público renderizou o preço base do módulo 01. A chamada GET sem cabeçalho retornou `PublicModulePresentation2D 0.1`, sete módulos e sem `basePriceCents`; após o OFF final e reload, o Viewer não mostrou o preço. Nenhum estado de produção foi lido ou escrito.
+
+**Limite de separação:** isso é evidência não produtiva de DOM-010 e do consumidor público Viewer. Não chamou `/api/buyer-configuration`, não validou Identity nem a concessão privada do Buyer, e não capturou o corpo bruto da projeção 0.2. Portanto, a terceira cadeia privada Admin→Buyer continua UNKNOWN; TST-002/DOM-001 continuam parciais e DOM-010/DOM-012 também não são fechados. Minutos ativos, espera e retrabalho não foram medidos.
