@@ -110,6 +110,7 @@ jobs:
         run: |
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-product-configuration-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json
       - name: Verify provenance coverage and unreviewed status
         run: |
           node <<'NODE'
