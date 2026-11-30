@@ -70,3 +70,25 @@ The test caller is therefore resolved, but no exact successful run for it at the
 O Admin salvou `itemBase[module-01] = 123456` centavos, confirmou a releitura no V5 e exportou uma fixture temporária. O teste Buyer carregou esse mesmo registro, aplicou a projeção real e renderizou `1.234,56`. A resposta do endpoint foi interceptada no teste; a suite separada continua responsável pela autorização e limites do endpoint.
 
 **Disposição:** a lacuna sintética local Admin→Buyer foi coberta. DOM-001 e TST-002 permanecem parciais até fechar os demais contratos e evidências. A prova não cobre Identity, sessão/grant real, Netlify Blob, publicação hospedada ou aceitação do Viewer. O workflow Buyer já era alcançável por PR; a PR adiciona a execução sequencial do Admin e a passagem da fixture no mesmo job.
+
+## Releitura do consumidor TST-002 e repetição de CI (30/11)
+
+**Refs comparados:** Product `development@5806b0b95f2cc732214594a79ecf69455216a0b2` e o head exato integrado da PR #661 `49d3adf63819832f7118c8bd17aa71af90ab9625`. Os quatro arquivos abaixo têm blobs idênticos nos dois refs, então o fluxo continua presente no estado atual:
+
+| Arquivo | Blob atual e no head #661 | Papel |
+|---|---|---|
+| `.github/workflows/admin-hierarchy-browser.yml` | `1e580d88c70d3423731a8eac4684b79603a1f166` | Invoca `tests/admin-v5-save-browser.cjs` como verificação ampla do Admin |
+| `.github/workflows/flow-layout-browser.yml` | `3e0167343fe718e9f0b676641da2f980df273571` | Invoca o mesmo script para salvar/reler a fixture que o teste Buyer consome no mesmo job |
+| `tests/admin-v5-save-browser.cjs` | `fa1209673ddcd4817f3d6b426054d5fe039a0573` | Cenários amplos de edição, validação e readback; exporta fixture quando `ADMIN_V5_FIXTURE_OUTPUT` é definido |
+| `tests/buyer-v5-browser.cjs` | `658484289d5c7f5cdfd747d871898e38a86d5443` | Carrega a fixture, valida o registro, aplica a projeção Buyer e verifica o preço renderizado |
+
+**Evidência no head exato da PR #661:**
+
+- [Admin hierarchy browser #46335973409](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46335973409), head `49d3adf`: sucesso; o log registra `admin native v5 browser save: PASS`.
+- [Flow layout browser #46335973443](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46335973443), mesmo head: sucesso; o log registra `M2D_ADMIN_V5_BUYER_FIXTURE_READY`, depois `M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS` e `M2D_BUYER_V5_PRICE_CONSUMER PASS`.
+- [Plano + inventário #46335973381](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46335973381): ambos os jobs passaram. A checagem de preview Supabase foi `skipped`; ela não é prova do comportamento do produto.
+- Nos logs, a etapa Admin ampla durou cerca de 12,3 s no workflow Admin e 13,5 s no Flow. Esse é tempo de runner para a mesma etapa, não esforço humano. Parte do trabalho no Flow é necessária para criar e passar o registro ao Buyer; o tempo removível ainda não foi medido.
+
+**Oportunidade de eficiência, sem reduzir garantia:** manter o teste Admin amplo no workflow Admin; considerar separar um cenário estreito de save + readback de `itemBase[module-01]` que gere a fixture do Buyer. O Flow executaria só esse cenário preparatório, seguido pelo teste Buyer já existente. Preservar a asserção de que o Buyer consome o mesmo registro exportado, todos os gates Admin/Buyer e a fronteira de autorização separada. Antes de adotar, verificar novamente os filtros PR/push/manual dos dois workflows e executar todos os gates aplicáveis no head exato. Esta é uma proposta para uma PR futura, não uma mudança aplicada.
+
+**Limite da amostra:** o endpoint Buyer é interceptado no teste e o store é em memória; a cadeia prova continuidade local do registro, não Identity/Blob hospedado. Minutos humanos ativos, espera e retrabalho continuam não medidos.
