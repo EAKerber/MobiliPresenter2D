@@ -729,7 +729,7 @@
           "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
         }
       ],
-      "nextAction": "Keep public Viewer permission separate from Buyer grant authorization. Resolve whether one exact Admin-saved V5 itemBase record is consumed by the protected Buyer projection and renderer; current fixtures cover different records and boundaries. Preserve hosted Identity/Blob and complete route closure as UNKNOWN."
+      "nextAction": "Reconcile the bounded PR #661 local Admin save/readback → same V5 fixture → Buyer projection/render slice against the assertion/contract matrix. The same local record reaches the real Buyer projection and renderer, but the endpoint response is intercepted and the store is in memory; do not claim protected-route same-persisted-record, hosted Identity/Blob/session/grant, or complete route closure. Keep Viewer public-price visibility separate from Buyer grant authorization. TST-002 remains partial until the remaining consumers, assertions, and hosted boundaries are reconciled."
     },
     {
       "order": 21,
