@@ -219,7 +219,7 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json (MD-001 scoped evidence)",
-          "sha": "43f8624223f89386e261cc716ee834149d9f6104",
+          "sha": "508d31060a0b8cf47b2a9ceb13079357c6994d14",
           "detail": "Exact live snapshot after PR #673 at Product main@7ed8afc/tree 7049a00, development@1288358/tree 94f116d and Design System main@9613116/tree f7939a9. Complete tree delta 6/456/83/744 and ancestry 771/67. The M2D V5 run #46348755522 passed: 125 objectives, 545 paths exactly matched independent git diff, stable refs, graph 11 edges/0 invalid/0 cycles; five bites are review candidates only. A bounded ARC-03/ARC-10 crosswalk covers six contract×consumer slots and 18 source/proof paths; all 18 pins match current refs (three paths are intentionally development-only). The full effort denominator, exact gate results per obligation, active effort, wait, and rework time remain unmeasured; forecast stays unknown."
         }
       ],
@@ -243,6 +243,11 @@
           "source": "docs/architecture/inventories/md-002-contract-consumer-slice-arc03c-2026-11-30.json",
           "sha": "30ed820f70996f96129e631273eba6f0c7b1ca50",
           "detail": "Bounded current-source crosswalk for CMP-002/ARC-03 and ARC-10: three public consumers (Home, About, How-it-works), exact authored/generated source blobs on Product main and development, shared fragment/route/compiler, and tests/workflows mapped by exact blobs. The pages and build source are present in both refs, but source/generated/workflow blobs differ; no visual equivalence is claimed. Viewer is explicitly outside this shared-header slice. Exact-head check outcomes and hosted rendering remain unverified; full ARC-01…16 consumer closure remains open. The partial crosswalk is present in Product development through PR #668 (squash 354393084dc5b8981455d1d14325677ee933dbc0); Product main remains unchanged."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json",
+          "sha": "508d31060a0b8cf47b2a9ceb13079357c6994d14",
+          "detail": "Bounded ARC-03/ARC-10 slice: 2 contracts × 3 public route consumers = 6 explicit contract-consumer slots. All 15 paths shared with current main match the exact PR #608 tested head. Its public-header-browser run passed 124/124 semantic browser cases across two engines; its ARC13 inventory run passed and the ARC03C source-authority suite passed 6/6. These shared gates evidence the bounded sample and must not be multiplied by route; the dispatch-only visual differential and effective required-check policy remain unknown. Full ARC01…16 denominator remains open."
         }
       ],
       "nextAction": "Continue the obligation-to-consumer map across the remaining ARC decisions and relevant Product consumers. Record applicability, exact main/development source blobs, separate consumer contracts, distinct test guarantees, and typed dependencies; mark absent exact-head runs or hosted behavior unverified. Do not infer complete ARC coverage from the ARC-03C three-route slice."
@@ -273,8 +278,8 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json (MD-003 scoped evidence)",
-          "sha": "43f8624223f89386e261cc716ee834149d9f6104",
-          "detail": "Exact live snapshot after PR #673 at Product main@7ed8afc/tree 7049a00, development@1288358/tree 94f116d and Design System main@9613116/tree f7939a9. Complete tree delta 6/456/83/744 and ancestry 771/67. The M2D V5 run #46348755522 passed: 125 objectives, 545 paths exactly matched independent git diff, stable refs, graph 11 edges/0 invalid/0 cycles; five bites are review candidates only. A bounded ARC-03/ARC-10 crosswalk covers six contract×consumer slots and 18 source/proof paths; all 18 pins match current refs (three paths are intentionally development-only). The full effort denominator, exact gate results per obligation, active effort, wait, and rework time remain unmeasured; forecast stays unknown."
+          "sha": "508d31060a0b8cf47b2a9ceb13079357c6994d14",
+          "detail": "Exact live snapshot after PR #673 at Product main@7ed8afc/tree 7049a00, development@1288358/tree 94f116d and Design System main@9613116/tree f7939a9. Complete tree delta 6/456/83/744 and ancestry 771/67. The M2D V5 run #46348755522 passed: 125 objectives, 545 paths exactly matched independent git diff, stable refs, graph 11 edges/0 invalid/0 cycles; five bites are review candidates only. A bounded ARC-03/ARC-10 crosswalk covers six contract×consumer slots and 18 source/proof paths; all 18 pins match current refs (three paths are intentionally development-only). The full effort denominator, exact gate results per obligation, active effort, wait, and rework time remain unmeasured; forecast stays unknown. PR #608's exact-head public-header-browser and inventory gates also passed; the source-authority test passed 6/6, and all 15 shared source/proof pins for this bounded slice remain identical at current main. The on-demand published-page differential result and effective required-check policy remain unverified."
         }
       ],
       "nextAction": "Continue MD-002 beyond the six-pair ARC-03/ARC-10 sample. Freeze unique contract × actual consumer × acceptance-criterion rows with applicability, target, dependencies, evidence and stage states; attach shared gates once. Prospectively record active effort, waiting, rework cause, and exact gate runs on a purposive sample; keep effort/criticality separate and obtain two independent audits before any completion percentage or forecast. Keep the ten-business-day horizon conditional until the denominator and observed rate support it."
@@ -633,7 +638,7 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json (TST-001 scoped evidence)",
-          "sha": "43f8624223f89386e261cc716ee834149d9f6104",
+          "sha": "508d31060a0b8cf47b2a9ceb13079357c6994d14",
           "detail": "Exact live snapshot after PR #673 at Product main@7ed8afc/tree 7049a00, development@1288358/tree 94f116d and Design System main@9613116/tree f7939a9. Complete tree delta 6/456/83/744 and ancestry 771/67. The M2D V5 run #46348755522 passed: 125 objectives, 545 paths exactly matched independent git diff, stable refs, graph 11 edges/0 invalid/0 cycles; five bites are review candidates only. A bounded ARC-03/ARC-10 crosswalk covers six contract×consumer slots and 18 source/proof paths; all 18 pins match current refs (three paths are intentionally development-only). The full effort denominator, exact gate results per obligation, active effort, wait, and rework time remain unmeasured; forecast stays unknown."
         }
       ],
