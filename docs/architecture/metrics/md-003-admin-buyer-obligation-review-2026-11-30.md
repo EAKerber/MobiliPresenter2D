@@ -69,4 +69,11 @@ A comparação de 4d43a62 até 5806b0b encontrou somente um documento de cobertu
 
 ## Preview #634 — leitura autenticada do Admin (30/11)
 
-Na aba do Preview #634, deploy 6b0cdf6fdb1c1999eb5bd562, o Admin autenticado abriu a versão 5 e mostrou “Configuração v5 carregada”, a hierarquia de etapas e os controles de publicação. Nenhuma configuração foi salva ou publicada. A observação confirma apenas que o painel Admin carregou nesse Preview; não prova readback de escrita, projeção pública, ON/OFF de preço no Viewer ou produção. O SHA associado à PR é d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452; manter DOM-010 parcial.
+A leitura inicial da aba do Preview #634, deploy 6b0cdf6fdb1c1999eb5bd562, confirmou apenas que o painel Admin V5 carregou; naquela observação ainda não houve gravação. Essa limitação foi superada parcialmente por um readback autenticado posterior, registrado no crosswalk da PR #700 e detalhado no recibo DOM-010 atualizado. A evidência posterior não altera as três cadeias Admin→Buyer nem prova concessão privada do Buyer; consultar a seção abaixo.
+
+
+## Readback posterior do Preview #634: escopo separado do Buyer
+
+No deploy exato `6b0cdf6fdb1c1999eb5bd562`, originado do head `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`, foram feitos dois ciclos de publicação V5 ON/OFF com salvar, recarregar e ler de volta. A configuração terminou na versão 9, com publicação OFF. Enquanto ON, o Viewer público mostrou o preço base do módulo 01; uma chamada sem cabeçalho retornou o contrato 0.1 com sete módulos e sem `basePriceCents`; após o OFF final, o preço desapareceu. O readback está registrado em `docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md` na Product development `86c09642af246bdbda26737f9f525b8f22d6f499`.
+
+Esse teste exercitou o limite de publicação de preço do Viewer público em Preview. Não chamou `/api/buyer-configuration`, não validou Identity ou concessão privada do Buyer, não capturou o corpo bruto 0.2 e não leu/escreveu produção. Portanto, a cadeia de grant continua UNKNOWN; DOM-011/TST-002 não recebem prova hospedada por este recorte, e DOM-010/DOM-012 seguem parciais.

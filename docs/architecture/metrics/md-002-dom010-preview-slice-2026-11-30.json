@@ -35,7 +35,7 @@
       "contract": "DOM-010 Viewer price publication",
       "consumer": "Admin pricing controls",
       "acceptanceCriterion": "ON and OFF changes are saved, reloaded, and read back through the V5 payload without writing before Save.",
-      "evidenceState": "pass-on-local-in-memory-fixture; hosted-admin-unverified",
+      "evidenceState": "partial-hosted-preview-ui-save-reload; raw-v5-payload-not-captured",
       "evidence": [
         {
           "kind": "GitHub Actions",
@@ -49,6 +49,15 @@
           "observedAt": "2026-11-30",
           "url": "https://deploy-preview-634--mobilipresenter2d.netlify.app/admin",
           "result": "The exact preview tab still displayed the restricted-access login form during review. An authenticated hosted Admin save/reload/readback was not observed."
+        },
+        {
+          "kind": "Authenticated hosted browser readback documented in PR #700",
+          "observedAt": "2026-11-30",
+          "url": "https://deploy-preview-634--mobilipresenter2d.netlify.app/admin",
+          "deployId": "6b0cdf6fdb1c1999eb5bd562",
+          "previewSourceHead": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "recordedAtProductDevelopment": "86c09642af246bdbda26737f9f525b8f22d6f499",
+          "result": "Two ON→save/reload/readback→OFF→save/reload/readback cycles were exercised in this Deploy Preview. The authenticated Admin showed the V5 configuration restored with publication OFF at version 9. This proves the hosted UI save/readback slice only; the raw V5 payload and production state were not captured/read."
         }
       ]
     },
@@ -57,12 +66,21 @@
       "contract": "DOM-010 Viewer price publication",
       "consumer": "public module projection",
       "acceptanceCriterion": "After authenticated Admin publication is saved, verify the priced V5 projection and the legacy V1 projection without prices on the exact Deploy Preview.",
-      "evidenceState": "pending-authenticated-hosted-readback",
+      "evidenceState": "partial-hosted-viewer-on-off-and-legacy-v1-observed; raw-v5-0.2-body-not-captured",
       "evidence": [
         {
           "kind": "PR scope statement",
           "pr": 634,
           "result": "The exact-preview proof is specified as V5 priced 0.2 projection and legacy 0.1 projection without prices; no such hosted projection result is recorded in the current evidence."
+        },
+        {
+          "kind": "Authenticated hosted Viewer and public projection readback documented in PR #700",
+          "observedAt": "2026-11-30",
+          "url": "https://deploy-preview-634--mobilipresenter2d.netlify.app",
+          "deployId": "6b0cdf6fdb1c1999eb5bd562",
+          "previewSourceHead": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "recordedAtProductDevelopment": "86c09642af246bdbda26737f9f525b8f22d6f499",
+          "result": "With publication ON, the deployed Viewer rendered the base price for module 01. A no-header GET to /api/public-modules returned PublicModulePresentation2D 0.1 with seven modules and no basePriceCents. After the final OFF save and Viewer reload, the price was absent. The raw 0.2 response body was not captured; source requests for 0.2 and rendered output do not substitute for that body."
         }
       ]
     }
@@ -1036,5 +1054,19 @@
     },
     "rootCause": "Execution of the dependency-graph tool was mistaken for operational adoption. Relations are supplied assertions rather than discovered mappings; validation checks structure/nodes/cycles but not whether the cited workflow step semantically proves the relation. Five pilot slices are advisory and lack durable human dispositions. Snapshot evidence expires after 14 days.",
     "nextStep": "Review every edge against exact source, workflow/job/step, tested SHA and result; accept or reject with rationale. Record one durable human receipt per pilot slice, resolve dependency warnings without hiding them, and collect active/wait/rework minutes by stage. Keep the workflow advisory until five receipts are reproducible; preserve all critical gates."
+  },
+  "laterHostedReadback": {
+    "observedAt": "2026-11-30",
+    "recordedInProductDevelopment": "86c09642af246bdbda26737f9f525b8f22d6f499",
+    "source": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md (PR #700)",
+    "previewDeployId": "6b0cdf6fdb1c1999eb5bd562",
+    "previewSourceHead": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+    "scope": "Authenticated, non-production Admin V5 save/readback and public Viewer ON/OFF; no production read or write.",
+    "limits": [
+      "Raw hosted V5 payload not captured.",
+      "Raw hosted 0.2 public projection body not captured.",
+      "Buyer private grant and endpoint authorization not exercised.",
+      "DOM-010 and DOM-012 remain partial."
+    ]
   }
 }
