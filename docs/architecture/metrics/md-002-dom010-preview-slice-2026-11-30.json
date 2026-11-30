@@ -1,0 +1,116 @@
+{
+  "schema": "PlanV09BoundedRuntimeSlice/1",
+  "capturedAt": "2026-11-30T05:11:18Z",
+  "status": "candidate-evidence-only",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "refs": {
+    "productMain": "7ed8afca55270793ba2e1efc1e29226c86624706",
+    "productDevelopment": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+    "pr": 634,
+    "prBase": "7ed8afca55270793ba2e1efc1c29226c86624706",
+    "prHead": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+    "deployId": "6b0cdf6fdb1c1999eb5bd562",
+    "deployPreview": "https://deploy-preview-634--mobilipresenter2d.netlify.app"
+  },
+  "purpose": "Extend the operational contract-consumer review with a bounded runtime slice for the exact DOM-010 Deploy Preview fixture. This is not a canonical acceptance-contract decision and does not close DOM-010, MD-002, MD-003, or any ARC.",
+  "candidateObligations": [
+    {
+      "candidateId": "DOM-010-preview-fixture-target-and-readback",
+      "contract": "DOM-010 preview fixture",
+      "consumer": "one Netlify Deploy Preview build and its deploy-scoped Blobs store",
+      "acceptanceCriterion": "Only the allowlisted PR branch/site/PR identity may write; write once without overwriting; read back a valid V5 record with an exact digest and viewer price publication OFF.",
+      "evidenceState": "pass-on-exact-preview-head",
+      "evidence": [
+        {
+          "kind": "GitHub Actions",
+          "runId": 46341149936,
+          "jobId": 141592887273,
+          "head": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "result": "The fixture contract suite passed 6/6 and the live marker attestation returned DOM010_DEPLOY_STORE_V5_VERIFIED for PR 634, branch codex/dom010-preview-v5-fixture-20261129, site 20c0dc08-2490-4418-8eec-b298c90cfcce, deploy 6b0cdf6fdb1c1999eb5bd562, exact commit d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452, schema ConfiguratorAdministration2D 5.0, publication OFF."
+        }
+      ]
+    },
+    {
+      "candidateId": "DOM-010-admin-v5-publication-roundtrip",
+      "contract": "DOM-010 Viewer price publication",
+      "consumer": "Admin pricing controls",
+      "acceptanceCriterion": "ON and OFF changes are saved, reloaded, and read back through the V5 payload without writing before Save.",
+      "evidenceState": "pass-on-local-in-memory-fixture; hosted-admin-unverified",
+      "evidence": [
+        {
+          "kind": "GitHub Actions",
+          "runId": 46341149900,
+          "jobId": 141592886435,
+          "head": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "result": "The Admin hierarchy browser job passed its native V5 save and exact readback step. The PR explicitly identifies this as a local in-memory V5 fixture, not hosted Identity/Blob evidence."
+        },
+        {
+          "kind": "browser observation",
+          "observedAt": "2026-11-30",
+          "url": "https://deploy-preview-634--mobilipresenter2d.netlify.app/admin",
+          "result": "The exact preview tab still displayed the restricted-access login form during review. An authenticated hosted Admin save/reload/readback was not observed."
+        }
+      ]
+    },
+    {
+      "candidateId": "DOM-010-public-module-price-projection",
+      "contract": "DOM-010 Viewer price publication",
+      "consumer": "public module projection",
+      "acceptanceCriterion": "After authenticated Admin publication is saved, verify the priced V5 projection and the legacy V1 projection without prices on the exact Deploy Preview.",
+      "evidenceState": "pending-authenticated-hosted-readback",
+      "evidence": [
+        {
+          "kind": "PR scope statement",
+          "pr": 634,
+          "result": "The exact-preview proof is specified as V5 priced 0.2 projection and legacy 0.1 projection without prices; no such hosted projection result is recorded in the current evidence."
+        }
+      ]
+    }
+  ],
+  "sourceAndGateCrosswalk": [
+    {
+      "path": ".github/workflows/dom010-preview-v5-fixture.yml",
+      "blob": "e63fc6dfaac0e46c30f72736420489324c1ef9ad",
+      "role": "Exact-head contract tests and live preview marker attestation"
+    },
+    {
+      "path": "netlify.toml",
+      "blob": "7bc232d92bae4fc1609f529efdc142419a1812ff",
+      "role": "Deploy Preview-only plugin registration"
+    },
+    {
+      "path": "netlify/plugins/dom010-preview-v5-fixture/index.js",
+      "blob": "bbe16bf51198ba407e002ea8a2167ecf46f3d29e",
+      "role": "Build hook writes to the deploy-scoped store and publishes the verification marker"
+    },
+    {
+      "path": "scripts/ci/dom010-preview-v5-fixture.mjs",
+      "blob": "56eb04bb197bcfb15c722d93453583da19fcf042",
+      "role": "Exact target allowlist, V5 fixture creation, non-overwrite and digest readback"
+    },
+    {
+      "path": "scripts/ci/dom010-preview-v5-fixture-attest.mjs",
+      "blob": "54d686c7edf3e820dd436fb09e64892ff2dc20ed",
+      "role": "Checks marker identity, deploy, commit, store/key/schema and OFF state"
+    },
+    {
+      "path": "tests/ci/dom010-preview-v5-fixture.test.mjs",
+      "blob": "ea6b8a9f00408a3fd07d4d64495eacca35d90b8c",
+      "role": "Six focused fixture contract tests"
+    },
+    {
+      "path": "tests/admin-v5-save-browser.cjs",
+      "blob": "f97b6042d403a3876ec424dd73c2c3b892b51e58",
+      "role": "Local in-memory Admin V5 ON/OFF save/reload regression"
+    }
+  ],
+  "denominatorAndEffortLimits": {
+    "canonicalDenominatorChanged": false,
+    "candidateRowsNotAddedToTheSixRowArc03Arc10Sample": true,
+    "activeMinutes": null,
+    "waitingMinutes": null,
+    "reworkMinutes": null,
+    "reason": "The three rows are a separate DOM-010 runtime candidate slice; no validated shared weighting or effort measurement exists."
+  },
+  "nextAction": "Complete authenticated Admin ON/save/readback, verify the exact public V5 0.2 and legacy V1 0.1 projection behavior on this preview, then classify these candidate obligations against the canonical plan before changing completion states."
+}
