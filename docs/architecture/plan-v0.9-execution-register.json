@@ -415,6 +415,16 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
           "sha": "3cc02cd67e4f7a7662a91d383f55cfad2ec417f3",
           "detail": "Success on exact Product development@1b7c322, with main@7ed8afc and Design System main/plan@9613116/59bb530; refs were stable through capture. M2D checked 125 registered IDs, ran 22 unit tests of the M2D tool (not product acceptance tests), and found 10 declared pilot edges, 0 invalid edges and 0 cycles. Five bites remain slice_review_candidate; TST-002/TST-004/TST-022 retain asserted_dependency_pending warnings; human dispositions remain zero. Artifact #15410958975, sha256:b583ba334bd0713302ffd0db7032a83daecfcb5545c09b8994e24534be46bc0b, expires 2026-12-14. Structural/consultive evidence only; it does not establish denominator closure, effort, or forecast."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "e0e7c3a5221629e33cca252470cfa95174eb81f8",
+          "detail": "Revalidated at Product development@8f90efcebcd13a8530f373be924de0ec545af7bd: Admin save/readback and Buyer source/test/workflow blobs remain identical to the PR #661 evidence sources. The browser assertion confirms the Admin-authored 123456-cent value rendered as 1.234,56 through the real projection, but has no independent DTO-shape assertion and intercepts the Buyer endpoint. Keep three candidate chains (Admin round-trip, Buyer end-to-end price, private Buyer grant); projection/render remain one Buyer criterion unless the canonical manifest separately requires an asserted DTO obligation. Functional runs remain historical; ARC for Buyer price and hosted grant remain unresolved; TST-002/DOM-001 partial, no effort measured."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+          "sha": "13f9a96c33482fa4c0942a5717a032712bbcccad",
+          "detail": "Product M2D live snapshot run #46492163887 (workflow run #53) passed on exact development@8f90efc with main@7ed8afc and Design System main/plan@9613116/59bb530b. Stable refs; 125 IDs; 22 M2D unit tests (not product acceptance); 10 declared edges, 0 invalid/cycles; five candidate bites, warnings for TST-002/TST-004/TST-022, 0 human dispositions. Artifact #15411209398, sha256:5c1f5979cf9d5e741b9ef0cf02788c76959c176ae2810293d99129d8a8621b5b, expires 2026-12-14. No effort estimate or obligation closure."
         }
       ],
       "nextAction": "Usar a revisão das 37 referências como fila, validando consumidor, artefato e condição de bloqueio antes de propor edges; manter ambiguidades e intervalos amplos sem promoção. Em paralelo, expandir o denominador além das amostras, fechar ARC e o manifesto dos três caminhos Admin→Buyer, revisar consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
@@ -3932,10 +3942,10 @@
     "targetStatus": "conditional_not_supported_yet",
     "latestReadback": {
       "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 52,
-      "workflowRunId": 46489619000,
+      "runNumber": 53,
+      "workflowRunId": 46492163887,
       "productMainSha": "7ed8afca55270793ba2e1efc1c29226c86624706",
-      "productDevelopmentSha": "1b7c322791b5220ab9410752aeacab5182516570",
+      "productDevelopmentSha": "8f90efcebcd13a8530f373be924de0ec545af7bd",
       "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
       "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
       "registeredIds": 125,
@@ -3952,9 +3962,9 @@
         ],
         "humanDispositions": 0
       },
-      "artifactId": 15410958975,
-      "artifactDigest": "sha256:b583ba334bd0713302ffd0db7032a83daecfcb5545c09b8994e24534be46bc0b",
-      "artifactExpiresAt": "2026-12-14T18:55:59Z",
+      "artifactId": 15411209398,
+      "artifactDigest": "sha256:5c1f5979cf9d5e741b9ef0cf02788c76959c176ae2810293d99129d8a8621b5b",
+      "artifactExpiresAt": "2026-12-14T19:10:04Z",
       "conclusion": "success",
       "elapsedSecondsMeaning": "automation_only"
     },

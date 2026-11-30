@@ -360,3 +360,17 @@ A integração documental da PR #708 chegou a `development@1b7c322791b5220ab9410
 | Artefato | #15410958975; SHA-256 `b583ba334bd0713302ffd0db7032a83daecfcb5545c09b8994e24534be46bc0b`; expira em 14/12/2026. | Evidência auxiliar temporária; este recibo preserva o readback principal. |
 
 **Limite:** execução e estrutura consultivas não aprovam arestas, não fecham IDs, não demonstram esforço humano nem sustentam uma previsão. A duração do workflow é automação. A próxima etapa continua sendo disposição humana rastreável por candidato e medição prospectiva de minutos ativos, espera e retrabalho.
+
+
+## Recibo M2D pós-integração da PR #709 (30/11)
+
+O snapshot live [run #46492163887, execução #53](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46492163887) concluiu com sucesso no Product `development@8f90efcebcd13a8530f373be924de0ec545af7bd`, posterior à integração da PR #709. Leu Product `main@7ed8afca55270793ba2e1efc1e29226c86624706` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c`; o pin do plano permaneceu `59bb530b14172eb9772b9f89bb62272173f4381c`. O job confirmou a janela estável das refs antes e depois da captura.
+
+| Sinal | Resultado | Interpretação |
+|---|---|---|
+| Inventário estrutural | 125 IDs registrados; captura concluída com pins estáveis. | Não fecha o denominador de obrigações contrato × consumidor × critério. |
+| Testes da ferramenta | 22 testes próprios de `tools/m2d_ops` passaram. | Não são testes de aceitação do produto. |
+| Grafo piloto | 10 arestas declaradas; 0 inválidas; 0 ciclos. | Cinco bites seguem `slice_review_candidate`; TST-002, TST-004 e TST-022 têm avisos de dependência declarada; disposições humanas: zero. |
+| Artefato | #15411209398; SHA-256 `5c1f5979cf9d5e741b9ef0cf02788c76959c176ae2810293d99129d8a8621b5b`; expira em 14/12/2026. | Evidência auxiliar temporária; este recibo mantém a leitura principal. |
+
+**Limite:** run estrutural consultivo não aprova dependências, não valida Admin/Buyer, não fecha IDs e não mede esforço. Os runs funcionais da PR #661 permanecem históricos, sem repetição no head atual. O próximo passo é continuar a adjudicação das obrigações e registrar esforço humano prospectivamente, com espera e retrabalho separados.
