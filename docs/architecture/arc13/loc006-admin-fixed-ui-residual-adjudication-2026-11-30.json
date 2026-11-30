@@ -2,7 +2,7 @@
   "schema": "ARC13LOC006FixedUiResidualAdjudication/1",
   "capturedAt": "2026-11-30",
   "authority": "independent-source-and-sink-review",
-  "purpose": "Bounded semantic review of the 24 exact fixed-Admin-UI/accessibility residual IDs; generated inventory classifications remain unreviewed.",
+  "purpose": "Bounded semantic review of the 24 exact fixed-Admin-UI/accessibility residual IDs plus the 3 residual dynamic-formatting IDs; generated inventory classifications remain unreviewed.",
   "capturedDevelopment": {
     "ref": "development",
     "commit": "8329f94b92e80ea27645bf58757dbd5e7179cff6"
@@ -10,8 +10,11 @@
   "lineage": {
     "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2235Z.json",
     "blob": "1a8eca4308aeeb4c212fdd5be60f0160ff5ecc6c",
-    "reviewGroup": "fixedAdminUiAccessibility",
-    "candidateCount": 24
+    "reviewGroup": [
+      "fixedAdminUiAccessibility",
+      "dynamicFormatting"
+    ],
+    "candidateCount": 27
   },
   "inventory": {
     "path": "architecture/arc13/ui-text-candidates.json",
@@ -33,12 +36,12 @@
     }
   },
   "summary": {
-    "selected": 24,
-    "reviewed": 3,
-    "held": 21,
+    "selected": 27,
+    "reviewed": 5,
+    "held": 22,
     "byCategory": {
-      "ui-visible": 3,
-      "unknown": 21
+      "ui-visible": 5,
+      "unknown": 22
     },
     "dispositionRule": "Classify only the output's authority. Dynamic system-generated numeric context may remain attached to fixed UI copy; model/catalog/user-derived display values stay held."
   },
@@ -52,7 +55,9 @@
       "sink": "property:textContent",
       "expression": "adminLoadCopy.revisionLabel.replace(\"{revision}\", String(revision || 1))",
       "owner": "admin",
-      "routeConsumers": ["/admin"],
+      "routeConsumers": [
+        "/admin"
+      ],
       "classification": "ui-visible",
       "state": "reviewed",
       "rationale": "The fixed revisionLabel template comes from the canonical UI catalog. The interpolated number is a system revision, not authored model copy; classify the fixed label while retaining its numeric context."
@@ -66,7 +71,9 @@
       "sink": "property:textContent",
       "expression": "String(index + 1).padStart(2, \"0\")",
       "owner": "admin",
-      "routeConsumers": ["/admin"],
+      "routeConsumers": [
+        "/admin"
+      ],
       "classification": "ui-visible",
       "state": "reviewed",
       "rationale": "Generated two-digit stage ordinal is presentation scaffolding, not the stage's model-authored name or order definition."
@@ -80,10 +87,44 @@
       "sink": "property:textContent",
       "expression": "pricingTypeLabels[type] || type",
       "owner": "admin",
-      "routeConsumers": ["/admin"],
+      "routeConsumers": [
+        "/admin"
+      ],
       "classification": "ui-visible",
       "state": "reviewed",
       "rationale": "The pinned pricing contract closes valid types to amount and percentage, and the pinned UI catalog labels both. The raw-value fallback is unreachable under this contract; re-review if the contract adds a type."
+    },
+    {
+      "id": "15282cec1e40ad17",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1169,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.selectedCountSuffix}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "The visible summary combines fixed catalog label/suffix with a model-derived numeric count. Classify its rendered UI role without treating the count or complete value as fixed catalog copy."
+    },
+    {
+      "id": "b98cf559b9d16ce2",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1149,
+      "column": 3,
+      "sink": "property:textContent",
+      "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.availableCountSuffix}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "The visible summary combines fixed catalog heading/suffix with a model-derived numeric count. Classify its rendered UI role without treating the count or complete value as fixed catalog copy."
     }
   ],
   "heldIds": [
@@ -107,9 +148,10 @@
     "c65cfb04ca7d2863",
     "c13f85077b9b8494",
     "a638a757036e15b0",
-    "d392fc18136e6758"
+    "d392fc18136e6758",
+    "f8e1f285dd15ecaa"
   ],
-  "holdRationale": "The 12 accessibility outputs include dynamic model labels or user/catalog values. The remaining 9 dynamic/mixed outputs include generic message/value producers, authorable/catalog-derived labels or preview alt, user email, availability count, or a technical fallback. Candidate-level exact row pins remain available from the generated inventory and are intentionally not duplicated in this adjudication receipt.",
+  "holdRationale": "The 12 accessibility outputs include dynamic model labels or user/catalog values. The remaining 9 dynamic/mixed outputs include generic message/value producers, authorable/catalog-derived labels or preview alt, user email, availability count, or a technical fallback. Candidate-level exact row pins remain available from the generated inventory and are intentionally not duplicated in this adjudication receipt. The remaining dynamic-formatting candidate may include a model-authored handle label; it stays held.",
   "evidence": {
     "pricingAuthority": "At the pinned pricing-contract blob, ROLE_CAPABILITIES permits only amount and percentage across pricing roles. The pinned UI catalog maps amount to 'Valor fixo' and percentage to 'Percentual'.",
     "limitation": "This review assigns content role only. It does not claim visual, runtime, accessibility conformance, or production evidence."
