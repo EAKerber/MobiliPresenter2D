@@ -146,7 +146,7 @@ jobs:
               "",
               "### V5 dependency-graph pilot (advisory)",
               f"- Reviewed edges: {len(pilot.get('edges', []))}; invalid edges: {len(pilot.get('invalid_edges', []))}; dependency cycles: {len(pilot.get('dependency_cycles', []))}",
-              *[f"- Bite `{b['proposal'].get('id')}`: **{b['state']}**; blocked members: {b.get('blocked_members', {})}" for b in pilot.get('bites', [])],
+              *[f"- Bite `{b['proposal'].get('id')}`: **{b['state']}**; objective dependency warnings: {b.get('blocked_members', {})}; external blockers: {b.get('external_blockers', [])}" for b in pilot.get('bites', [])],
               "- A reviewable proposal is not approval, readiness, or an execution instruction.",
               "- Observation, context, candidate report, and notes are attached as a 14-day artifact; they are not committed.",
               ""
