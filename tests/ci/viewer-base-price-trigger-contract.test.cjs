@@ -49,6 +49,8 @@ test('development Viewer price gate watches every contract input and executes th
     'app/core/scene-component.js', 'app/core/scene-geometry.js',
     'app/core/state.js', 'app/core/technical-drawings.js',
     'app/core/validation.js', 'app/core/visibility.js',
+    'app/core/ui-copy.js', 'app/core/ui-theme.js',
+    'app/data/mask-data.js', 'app/public-theme.css', 'app/ui-theme.css',
     'app/data/hierarchy-defaults.js', 'app/data/configurator-settings.js',
     'app/data/presentation-policy-defaults.js', 'app/data/catalog-data.js',
     'app/data/mock-price-book.js', 'app/data/scene-data.js',
