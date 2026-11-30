@@ -1,0 +1,1010 @@
+{
+  "schema": "PlanV09ObligationSample/1",
+  "capturedAt": "2026-11-30 19:50:47 UTC",
+  "purpose": "Revised bounded ARC-13 candidate slice for public menu-control, theme-control, and visible primary-navigation copy across Home, About, and How-it-works. It is not the complete 125-ID denominator, an implementation-completion claim, or an effort baseline.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    },
+    "arcDecisions": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/ARCHITECTURE_DECISIONS_ARC01_ARC16_AND_EXECUTION_2026-10-21.md",
+      "ref": "main",
+      "blob": "03f94f72071d98816a1cf664471c457a48b69f0e",
+      "section": "2"
+    }
+  },
+  "pinnedRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "productDevelopment": {
+      "sha": "f1cf2ceef700fbd4da72fb3e0036820204cd0025",
+      "treeSha": "6e5608f6e5fc8883cf34544c845b61c0d1d5b5a8"
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "definition": {
+    "unit": "One contract × actual route consumer × atomic acceptance criterion.",
+    "denominatorStatus": "bounded_candidate_sample_only",
+    "complete125IdDenominatorEstablished": false,
+    "implementationCompletionEstablished": false,
+    "effortDenominatorEstablished": false,
+    "sharedGateRule": "A shared workflow is recorded once and linked from each obligation it covers; it is not charged once per route.",
+    "atomicityNote": "Seven candidate criteria per route: static navigation landmark name; menu button open/close accessible-name invariant; theme visible mode label family; theme accessible-name/title state-message family; and separate visible label criteria for environments, howItWorks, and about. The three navigation labels are separate because each key/value is independently asserted and can fail without the other two; a shared gate is linked once and does not collapse distinct criteria. State families remain grouped across their mode/state examples. This is still a bounded candidate sample, not human-approved canonical inventory.",
+    "obligationsPerConsumer": 7
+  },
+  "scope": {
+    "candidateContract": "ARC-13",
+    "consumers": [
+      {
+        "consumerId": "public-home",
+        "route": "/",
+        "authoredPage": "architecture/pages/root.page.html",
+        "generatedOutput": "app/index.html"
+      },
+      {
+        "consumerId": "public-about",
+        "route": "/about/",
+        "authoredPage": "architecture/pages/about.page.html",
+        "generatedOutput": "app/about/index.html"
+      },
+      {
+        "consumerId": "public-how-it-works",
+        "route": "/how-it-works/",
+        "authoredPage": "architecture/pages/how-it-works.page.html",
+        "generatedOutput": "app/how-it-works/index.html"
+      }
+    ],
+    "sourceMap": [
+      {
+        "path": "architecture/fragments/primary-header.fragment.html",
+        "mainBlob": "71da449df977d58241d5cc9c3c1aec162772f789",
+        "developmentBlob": "141f30c9a32ea582f8e0a30a24955ca598667108",
+        "role": "Shared static menu and catalog interpolation."
+      },
+      {
+        "path": "app/core/ui-copy.js",
+        "mainBlob": "d7a780552f0e2fd3929560e45f7b0087bee1f21d",
+        "developmentBlob": "3f653a3c08e56cff966b976117b403cd6c936141",
+        "role": "Canonical pt-BR menu and theme copy. Blob differs; equivalent target keys were read, broader catalog equivalence is not asserted."
+      },
+      {
+        "path": "app/core/ui-theme.js",
+        "mainBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "developmentBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "role": "Creates/updates the theme control in the shared header after JavaScript loads."
+      },
+      {
+        "path": "app/landing/header-menu.js",
+        "mainBlob": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "developmentBlob": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "role": "Updates menu open/close accessible label using semantic catalog keys."
+      },
+      {
+        "path": "architecture/pages/root.page.html",
+        "mainBlob": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+        "developmentBlob": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/about.page.html",
+        "mainBlob": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+        "developmentBlob": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/how-it-works.page.html",
+        "mainBlob": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+        "developmentBlob": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "app/index.html",
+        "mainBlob": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+        "developmentBlob": "a31beed14383005a2fc88514c002c95c931f316d",
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/about/index.html",
+        "mainBlob": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+        "developmentBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/how-it-works/index.html",
+        "mainBlob": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+        "developmentBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      }
+    ],
+    "separation": "Viewer and Admin/Configurator are outside this public-route candidate slice. ARC-04 visual equivalence is also outside scope.",
+    "familyBoundary": "Covers the public menu control's accessible labels, public theme control's mode labels/names, and visible primary-navigation link labels. Other header copy, route destinations/active-link behavior, Viewer and Admin/Configurator, and ARC-04 visual equivalence remain outside this bounded candidate slice.",
+    "criteria": [
+      {
+        "criterionId": "menu-landmark-name",
+        "label": "menu landmark accessible name",
+        "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+        "linkedGateIds": [
+          "ARC13-INTEGRITY"
+        ]
+      },
+      {
+        "criterionId": "menu-toggle-state-name",
+        "label": "menu toggle state and accessible name",
+        "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+        "linkedGateIds": [
+          "ARC13-INTEGRITY",
+          "DEV-PUBLIC-NAV"
+        ]
+      },
+      {
+        "criterionId": "theme-mode-label-content",
+        "label": "theme mode label content",
+        "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+        "linkedGateIds": [
+          "ARC13-INTEGRITY"
+        ]
+      },
+      {
+        "criterionId": "theme-accessible-name-title",
+        "label": "theme accessible name and title",
+        "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+        "linkedGateIds": [
+          "ARC13-INTEGRITY",
+          "DEV-PUBLIC-NAV"
+        ]
+      },
+      {
+        "criterionId": "primary-navigation-link-copy",
+        "label": "visible primary-navigation link copy",
+        "criterion": "The generated public primary navigation exposes the approved visible pt-BR link labels from the catalog: environments “Ambientes”, howItWorks “Como funciona”, and about “Quem somos”.",
+        "linkedGateIds": [
+          "ARC13-INTEGRITY"
+        ]
+      }
+    ]
+  },
+  "obligations": [
+    {
+      "obligationId": "ARC13-public-home-menu-landmark-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-menu-toggle-state-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-about-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Quem somos\" for navigation.about in the / route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.about; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-environments-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Ambientes\" for navigation.environments in the / route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.environments; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-how-it-works-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Como funciona\" for navigation.howItWorks in the / route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.howItWorks; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-accessible-name-title",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-mode-label-content",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-landmark-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-toggle-state-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-about-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Quem somos\" for navigation.about in the /about/ route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.about; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-environments-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Ambientes\" for navigation.environments in the /about/ route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.environments; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-how-it-works-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Como funciona\" for navigation.howItWorks in the /about/ route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.howItWorks; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-accessible-name-title",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-mode-label-content",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-landmark-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-toggle-state-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-about-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Quem somos\" for navigation.about in the /how-it-works/ route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.about; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-environments-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Ambientes\" for navigation.environments in the /how-it-works/ route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.environments; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-how-it-works-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Como funciona\" for navigation.howItWorks in the /how-it-works/ route.",
+      "sourceEvidence": "The primary-header fragment consumes the catalog value for navigation.howItWorks; the source-authority test independently asserts this exact key/value and checks each generated public route before JavaScript. Current source pins are in sourceReadback; no current-head ARC-13 gate result is claimed.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-accessible-name-title",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-mode-label-content",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+      "sourceEvidence": "The current pinned sources and generated output expose this consumer path; static contract assertions map the source/output relationship. This is a candidate obligation, not a completeness or runtime-equivalence claim.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    }
+  ],
+  "sharedGates": [
+    {
+      "gateId": "ARC13-INTEGRITY",
+      "workflow": ".github/workflows/arc13-inventory-integrity.yml",
+      "mainBlob": "6f14415d6a53ebaa4e2ff9e42d7168752307a964",
+      "developmentBlob": "d6839970c84e0882358c43699d46fe57fae398a9",
+      "baseBranches": [
+        "main",
+        "development"
+      ],
+      "relevantChecks": [
+        "catalog structure and parameters",
+        "theme/menu catalog contract",
+        "page compiler/source authority",
+        "inventory provenance and determinism"
+      ],
+      "currentHeadResult": "unknown",
+      "thisDocumentationChangeTriggers": false
+    },
+    {
+      "gateId": "DEV-PUBLIC-NAV",
+      "workflow": ".github/workflows/development-public-navigation-semantic.yml",
+      "developmentBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+      "baseBranches": [
+        "development"
+      ],
+      "relevantChecks": [
+        "public menu semantics",
+        "theme control runtime",
+        "Chromium and WebKit across public pages"
+      ],
+      "currentHeadResult": "unknown",
+      "thisDocumentationChangeTriggers": false
+    },
+    {
+      "gateId": "NAV005-MAIN-ONLY",
+      "workflow": ".github/workflows/nav005-public-header-browser.yml",
+      "mainBlob": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+      "developmentBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+      "baseBranches": [
+        "main"
+      ],
+      "relevantChecks": [
+        "public header browser scenarios"
+      ],
+      "currentHeadResult": "unknown",
+      "limitation": "Its pull-request trigger targets main; do not count it as a development PR gate."
+    }
+  ],
+  "methodAndLimits": {
+    "observation": "Current pins are Product main@7ed8afca and Product development@f1cf2cee, with Design System main@9613116b. All 32 available main/development blob comparisons across the 17 source/gate/proof paths match the directly read contents at those exact refs. The generated outputs contain the catalog-backed menu copy before JavaScript; the three visible navigation labels are distinct candidate obligations per route.",
+    "testsMapped": "The exact source and test blobs are pinned. ARC13-INTEGRITY and DEV-PUBLIC-NAV current-head results remain unknown; historical PR #307/#340 runs are not current-head proof. NAV005-MAIN-ONLY targets main and is not a development PR gate. The test source asserts each of the three visible link label values separately and checks all three generated public routes. The browser test checks theme aria-label but not title; the unit contract checks both. The unit harness verifies auto/dark visible theme labels but does not assert visible text after switching to light. No product test was run as part of this documentation review.",
+    "nextReview": "Keep all 21 rows as candidate only. Close the visible theme-label light-mode assertion gap before claiming that family fully covered; obtain exact-head ARC13 and development navigation gate results; record human applicability disposition. Continue the ARC-by-ARC consumer crosswalk with ARC-04 and Viewer kept separate. MD-002 remains partial."
+  },
+  "proofMap": {
+    "tests/arc03c-source-authority.test.mjs": {
+      "mainBlob": "daf244da63e8154aa84fed57570f3a9d0200e1c7",
+      "developmentBlob": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995",
+      "covers": [
+        "static catalog-backed navigation landmark name",
+        "static closed-state menu label in generated HTML",
+        "catalog-backed public header output",
+        "approved visible link labels (environments, howItWorks, about) and static presence in all three generated public pages before JavaScript"
+      ]
+    },
+    "tests/ui-theme-contract.cjs": {
+      "mainBlob": "9cd680de5be788c41423f7b0eefcc1f716fb7aa9",
+      "developmentBlob": "6e4f61a69760c1600d5b09cc4c1cabeaed34855b",
+      "covers": [
+        "full/compact theme label values and fallback",
+        "dynamic theme accessible name/title",
+        "public menu open/close fallback and labels"
+      ]
+    },
+    "tests/ci/public-navigation-semantic-browser.mjs": {
+      "mainBlob": "89df67df3b8abcf79d08219fe211328f56d451c4",
+      "developmentBlob": "e4c3fea49c9b8a9b19940ae2a662ee1aba6dd67c",
+      "covers": [
+        "runtime menu state/name across primary public routes",
+        "runtime theme control accessible name on public routes"
+      ],
+      "routes": [
+        "/",
+        "/about/",
+        "/how-it-works/",
+        "/viewer/"
+      ]
+    },
+    "tools/arc13/ui-copy-contract.test.mjs": {
+      "developmentBlob": "8f67755d5e6f2ee1fbca83489745dbaa58754b88",
+      "covers": [
+        "canonical catalog keys and values",
+        "parameter signature completeness"
+      ]
+    }
+  },
+  "historicalExecutions": [
+    {
+      "pr": 307,
+      "head": "aa4096d78d2bc2b6a7303e6e63af23f731f16502",
+      "result": "20/20 associated workflow runs succeeded",
+      "relevantRuns": [
+        {
+          "id": 45083477694,
+          "workflow": "ARC-13 inventory provenance and determinism"
+        },
+        {
+          "id": 45083477737,
+          "workflow": "Development public NAV-004 / NAV-005 semantic gate"
+        },
+        {
+          "id": 45083477804,
+          "workflow": "NAV-005 public header browser gate"
+        }
+      ]
+    },
+    {
+      "pr": 340,
+      "head": "16cec859579b3a8fbe645f4199d954c95d0bc0b2",
+      "result": "10/10 associated workflow runs succeeded",
+      "relevantRuns": [
+        {
+          "id": 45295789303,
+          "workflow": "ARC-13 inventory provenance and determinism"
+        },
+        {
+          "id": 45295789340,
+          "workflow": "Development public NAV-004 / NAV-005 semantic gate"
+        },
+        {
+          "id": 45295789392,
+          "workflow": "NAV-005 public header browser gate"
+        }
+      ]
+    }
+  ],
+  "revision": 2,
+  "supersedes": {
+    "path": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json",
+    "blob": "1206b76f7d10eb4a43186d26379813e45627d86b",
+    "reason": "Atomicity review separates the three independently asserted primary-navigation labels."
+  },
+  "sourceReadback": {
+    "capturedAt": "2026-11-30 19:50:47 UTC",
+    "method": "GitHub contents API blob read at exact refs",
+    "matchedBlobComparisons": 32,
+    "totalBlobComparisons": 32,
+    "paths": 17,
+    "comparisons": [
+      {
+        "path": "architecture/fragments/primary-header.fragment.html",
+        "ref": "main",
+        "expected": "71da449df977d58241d5cc9c3c1aec162772f789",
+        "actual": "71da449df977d58241d5cc9c3c1aec162772f789",
+        "match": true,
+        "role": "Shared static menu and catalog interpolation."
+      },
+      {
+        "path": "architecture/fragments/primary-header.fragment.html",
+        "ref": "development",
+        "expected": "141f30c9a32ea582f8e0a30a24955ca598667108",
+        "actual": "141f30c9a32ea582f8e0a30a24955ca598667108",
+        "match": true,
+        "role": "Shared static menu and catalog interpolation."
+      },
+      {
+        "path": "app/core/ui-copy.js",
+        "ref": "main",
+        "expected": "d7a780552f0e2fd3929560e45f7b0087bee1f21d",
+        "actual": "d7a780552f0e2fd3929560e45f7b0087bee1f21d",
+        "match": true,
+        "role": "Canonical pt-BR menu and theme copy. Blob differs; equivalent target keys were read, broader catalog equivalence is not asserted."
+      },
+      {
+        "path": "app/core/ui-copy.js",
+        "ref": "development",
+        "expected": "3f653a3c08e56cff966b976117b403cd6c936141",
+        "actual": "3f653a3c08e56cff966b976117b403cd6c936141",
+        "match": true,
+        "role": "Canonical pt-BR menu and theme copy. Blob differs; equivalent target keys were read, broader catalog equivalence is not asserted."
+      },
+      {
+        "path": "app/core/ui-theme.js",
+        "ref": "main",
+        "expected": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "actual": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "match": true,
+        "role": "Creates/updates the theme control in the shared header after JavaScript loads."
+      },
+      {
+        "path": "app/core/ui-theme.js",
+        "ref": "development",
+        "expected": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "actual": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "match": true,
+        "role": "Creates/updates the theme control in the shared header after JavaScript loads."
+      },
+      {
+        "path": "app/landing/header-menu.js",
+        "ref": "main",
+        "expected": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "actual": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "match": true,
+        "role": "Updates menu open/close accessible label using semantic catalog keys."
+      },
+      {
+        "path": "app/landing/header-menu.js",
+        "ref": "development",
+        "expected": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "actual": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "match": true,
+        "role": "Updates menu open/close accessible label using semantic catalog keys."
+      },
+      {
+        "path": "architecture/pages/root.page.html",
+        "ref": "main",
+        "expected": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+        "actual": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+        "match": true,
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/root.page.html",
+        "ref": "development",
+        "expected": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "actual": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "match": true,
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/about.page.html",
+        "ref": "main",
+        "expected": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+        "actual": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+        "match": true,
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/about.page.html",
+        "ref": "development",
+        "expected": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "actual": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "match": true,
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/how-it-works.page.html",
+        "ref": "main",
+        "expected": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+        "actual": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+        "match": true,
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "architecture/pages/how-it-works.page.html",
+        "ref": "development",
+        "expected": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "actual": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "match": true,
+        "role": "Authored public page and shared compiler input."
+      },
+      {
+        "path": "app/index.html",
+        "ref": "main",
+        "expected": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+        "actual": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+        "match": true,
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/index.html",
+        "ref": "development",
+        "expected": "a31beed14383005a2fc88514c002c95c931f316d",
+        "actual": "a31beed14383005a2fc88514c002c95c931f316d",
+        "match": true,
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/about/index.html",
+        "ref": "main",
+        "expected": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+        "actual": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+        "match": true,
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/about/index.html",
+        "ref": "development",
+        "expected": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+        "actual": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+        "match": true,
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/how-it-works/index.html",
+        "ref": "main",
+        "expected": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+        "actual": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+        "match": true,
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": "app/how-it-works/index.html",
+        "ref": "development",
+        "expected": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+        "actual": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+        "match": true,
+        "role": "Generated route output; contains static menu markup and catalog labels."
+      },
+      {
+        "path": ".github/workflows/arc13-inventory-integrity.yml",
+        "ref": "main",
+        "expected": "6f14415d6a53ebaa4e2ff9e42d7168752307a964",
+        "actual": "6f14415d6a53ebaa4e2ff9e42d7168752307a964",
+        "match": true,
+        "role": "shared gate workflow"
+      },
+      {
+        "path": ".github/workflows/arc13-inventory-integrity.yml",
+        "ref": "development",
+        "expected": "d6839970c84e0882358c43699d46fe57fae398a9",
+        "actual": "d6839970c84e0882358c43699d46fe57fae398a9",
+        "match": true,
+        "role": "shared gate workflow"
+      },
+      {
+        "path": ".github/workflows/development-public-navigation-semantic.yml",
+        "ref": "development",
+        "expected": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+        "actual": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+        "match": true,
+        "role": "shared gate workflow"
+      },
+      {
+        "path": ".github/workflows/nav005-public-header-browser.yml",
+        "ref": "main",
+        "expected": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+        "actual": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+        "match": true,
+        "role": "shared gate workflow"
+      },
+      {
+        "path": ".github/workflows/nav005-public-header-browser.yml",
+        "ref": "development",
+        "expected": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+        "actual": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+        "match": true,
+        "role": "shared gate workflow"
+      },
+      {
+        "path": "tests/arc03c-source-authority.test.mjs",
+        "ref": "main",
+        "expected": "daf244da63e8154aa84fed57570f3a9d0200e1c7",
+        "actual": "daf244da63e8154aa84fed57570f3a9d0200e1c7",
+        "match": true,
+        "role": "proof/test source"
+      },
+      {
+        "path": "tests/arc03c-source-authority.test.mjs",
+        "ref": "development",
+        "expected": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995",
+        "actual": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995",
+        "match": true,
+        "role": "proof/test source"
+      },
+      {
+        "path": "tests/ui-theme-contract.cjs",
+        "ref": "main",
+        "expected": "9cd680de5be788c41423f7b0eefcc1f716fb7aa9",
+        "actual": "9cd680de5be788c41423f7b0eefcc1f716fb7aa9",
+        "match": true,
+        "role": "proof/test source"
+      },
+      {
+        "path": "tests/ui-theme-contract.cjs",
+        "ref": "development",
+        "expected": "6e4f61a69760c1600d5b09cc4c1cabeaed34855b",
+        "actual": "6e4f61a69760c1600d5b09cc4c1cabeaed34855b",
+        "match": true,
+        "role": "proof/test source"
+      },
+      {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "ref": "main",
+        "expected": "89df67df3b8abcf79d08219fe211328f56d451c4",
+        "actual": "89df67df3b8abcf79d08219fe211328f56d451c4",
+        "match": true,
+        "role": "proof/test source"
+      },
+      {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "ref": "development",
+        "expected": "e4c3fea49c9b8a9b19940ae2a662ee1aba6dd67c",
+        "actual": "e4c3fea49c9b8a9b19940ae2a662ee1aba6dd67c",
+        "match": true,
+        "role": "proof/test source"
+      },
+      {
+        "path": "tools/arc13/ui-copy-contract.test.mjs",
+        "ref": "development",
+        "expected": "8f67755d5e6f2ee1fbca83489745dbaa58754b88",
+        "actual": "8f67755d5e6f2ee1fbca83489745dbaa58754b88",
+        "match": true,
+        "role": "proof/test source"
+      }
+    ]
+  },
+  "reviewLedger": [
+    {
+      "reviewerType": "agent-readonly",
+      "reviewedAt": "2026-11-30",
+      "review": "The first independent review grouped the three visible link labels as one family per route because they share catalog, generated consumer and gate."
+    },
+    {
+      "reviewerType": "agent-readonly",
+      "reviewedAt": "2026-11-30",
+      "review": "The second independent review found each label can fail independently and recommended separate route-level criteria; it also identified missing visible light-mode label assertion and title's unit-only coverage."
+    },
+    {
+      "reviewerType": "coordinator-adjudication",
+      "reviewedAt": "2026-11-30",
+      "disposition": "split",
+      "evidence": "tests/arc03c-source-authority.test.mjs asserts each exact label value in a separate loop condition, while the catalog uses three distinct keys. A single shared gate may cover all rows, but gate sharing does not collapse independent acceptance criteria. The second review better matches the sample's own atomicity rule. Keep 21 rows candidate-only, not human-approved."
+    }
+  ],
+  "knownEvidenceGaps": [
+    {
+      "criterionFamily": "theme-visible-mode-label",
+      "gap": "The ui-theme-contract harness asserts visible Auto/Automático and Escuro labels but does not assert the visible label after switching to light; browser gate covers aria-label and control presence, not visible label text.",
+      "state": "candidate_test_coverage_gap"
+    },
+    {
+      "criterionFamily": "theme-accessible-name-title",
+      "gap": "The development public-navigation browser gate asserts aria-label; title is verified by ui-theme-contract unit test only.",
+      "state": "partial_gate_coverage"
+    },
+    {
+      "criterionFamily": "exactHeadGate",
+      "gap": "No current exact-head ARC13-INTEGRITY or DEV-PUBLIC-NAV run is claimed by this documentation sample.",
+      "state": "unknown"
+    }
+  ],
+  "candidateCounts": {
+    "consumerCount": 3,
+    "criteriaPerConsumer": 7,
+    "obligationRows": 21,
+    "denominatorStatus": "bounded_candidate_sample_only",
+    "humanDisposition": "not recorded"
+  }
+}
