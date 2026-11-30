@@ -1,0 +1,59 @@
+# TST-002 / DOM-001 — Admin price state and Buyer projection boundary
+
+**Captured:** 2026-11-30T00:37:20Z  
+**Product refs:** main `19f6e2f6a257767af4833988950d3b04b8542f6a`; development `5c7581986c90824290d1a4b85a23a5f8fc130156`  
+**Development tree:** `9f52a2c06d18f20c50ef933924a44469dd52e6a2`  
+**Design System main:** `9613116b85c6db560659bc3c396c3e6c0ac7a76c`  
+**Product refs:** 5 before creating this documentation branch; #634 is the only open PR.  
+**Scope:** Source crosswalk for typed pricing across Admin authoring, public Viewer publication, and the private Buyer projection. These are separate authorization and transport boundaries.
+
+## Exact development source pins
+
+| File | Blob |
+|---|---|
+| `app/admin/admin.js` | `daf18af367d98bd435a9d882d848311cf2866efb` |
+| `tests/admin-v5-save-browser.cjs` | `3bf48092b6691edd8c0bc3cf3570a27b1b5d80e8` |
+| `app/core/v5-normal-save.js` | `e9da3059ec2bbb566a0ac4c087553d383451e2e7` |
+| `app/tools/test-v5-normal-save.js` | `1e0377916e9d38b441c609bd3a55e28beb824bbe` |
+| `tests/viewer-price-v5-save.test.cjs` | `e9ad71cbdd0a4b26e2ee099adf516fc297b509f4` |
+| `tests/viewer-base-price-publication.test.cjs` | `72359965aeeed41e263328b359645982ccfcae86` |
+| `app/core/public-module-projection.js` | `fff325e9699f806f0e4d599b05374aa7c3d2c43f` |
+| `app/core/published-buyer-projection.js` | `079f0d9f575243364fb0369022d000c452a3e6ba` |
+| `tests/buyer-v5-browser.cjs` | `19b54c29f6a39bc673930fa9154d58ee913ab63e` |
+| `netlify/functions/buyer-configuration.mjs` | `aaace7bc2187aca4b1c484962f239ae00b20de80` |
+| `tests/buyer-configuration-endpoint.test.mjs` | `f61eb8d670f76b65f44967781dbde5f26e50efc2` |
+| `app/core/pricing-contract.js` | `d16e7954e80216c4448ddc82410012d8aa889b8b` |
+| `.github/workflows/admin-hierarchy-browser.yml` | `1e580d88c70d3423731a8eac4684b79603a1f166` |
+| `.github/workflows/viewer-base-price-contract-gate.yml` | `150ab1df45360af81ef05b6418422290d2d1692a` |
+| `.github/workflows/buyer-configuration-boundary.yml` | `ed4917c6054c97ac705899f4ef5b503b698d73e7` |
+| `.github/workflows/development-viewer-price-gate.yml` | `83425307d97dc8a5dffc76caade44cc7adc26c71` |
+| `.github/workflows/flow-layout-browser.yml` | `b3e9bff718d1e376a412987f38526fbd52fa1398` |
+
+## What each boundary establishes
+
+- **Admin authoring and UI readback:** the Viewer price switch is disabled only for non-V5 sources, defaults off when the V5 permission is absent, and changes a draft without saving. The Admin browser test saves and reloads a typed `frontFinishAdjustment` amount. It does not save/reload an `itemBase` amount or persist the switch in the same browser scenario.
+- **Public Viewer permission and projection:** `viewerPricePublication.enabled` is the explicit public-Viewer permission. The V5 save unit test covers valid ON/OFF persistence/readback against a stub store. The projection test covers the narrow public DTO, valid/invalid price entries, and revocation when switched off. These do not prove real Netlify Blob behavior.
+- **Private Buyer projection:** `published-buyer-projection.js` builds a distinct `BuyerConfiguratorPayload 1.0` with typed `pricingRules`. The Buyer endpoint enforces the separate grant/session boundary before returning that projection. The Buyer browser script manually constructs an in-memory V5 record with an `itemBase` amount, calls the real Buyer projection, intercepts `/api/buyer-configuration` to return that fixture, and asserts the rendered amount. This exercises the Buyer page and renderer but bypasses the grant-protected endpoint; it does not consume the record produced by the Admin save/readback browser scenario.
+- **Do not conflate the permissions:** the public Viewer flag controls only the public Viewer DTO. Buyer access is controlled by its temporary-session/grant boundary. Current Buyer projection accepts V5 pricing independently of `viewerPricePublication`; the public-Viewer OFF state is not the Buyer access rule.
+
+## Overlap and remaining seam
+
+The Viewer save and projection tests intentionally overlap on the public ON/OFF permission, while covering different seams (persistence/CAS versus DTO projection). The Buyer endpoint test covers authorization and DTO allowlisting; the Buyer browser test covers a rendered consumer; the Admin browser test covers visible editing and one typed-price save/readback. Do not count those repeated subclaims as separate end-to-end proof.
+
+The specific unproven seam is whether one exact V5 record containing an Admin-authored `itemBase` amount, after the Admin save/readback boundary, is the same record consumed and rendered by the authorized Buyer path. The current Admin browser fixture persists a different pricing role; the Buyer browser fixture injects its own hand-authored V5 record. Identity/Blob-backed Buyer end-to-end behavior remains unknown. This is a bounded candidate for future integration coverage, not evidence that the Buyer should follow the public Viewer flag.
+
+## Workflow reachability and execution limits
+
+- `admin-hierarchy-browser.yml` lists `tests/admin-v5-save-browser.cjs` in its PR path filter and invokes it directly. Its push trigger is limited to `main`; the PR trigger has no explicit target-branch filter.
+- `viewer-base-price-contract-gate.yml` targets PRs and pushes to `main` and `development`, plus manual dispatch. It runs the Viewer price unit tests and their contract scripts.
+- `buyer-configuration-boundary.yml` targets PRs and pushes to `main` and `development`; it runs the Buyer endpoint authorization test, but its current command list does not invoke `tests/buyer-v5-browser.cjs`.
+- `development-viewer-price-gate.yml` targets PRs/pushes to `development` and directly checks the Viewer wire contract. It does not establish the Admin-save-to-Buyer-render path.
+- `flow-layout-browser.yml` lists and invokes `tests/buyer-v5-browser.cjs` on pull requests with matching paths, pushes to `main`, and manual dispatch. The default CI path uses a validated local V5 loopback fixture; dispatch can supply an optional deployed URL. The test still intercepts the Buyer API route, so it does not exercise the grant-protected function or hosted Identity/Blob.
+
+The test caller is therefore resolved, but no exact successful run for it at the captured development SHA was reviewed. Required-check policy remains unknown. No local tests were run.
+
+## Disposition
+
+- Preserve the Viewer public-price flag and the Buyer grant boundary as separate contracts.
+- TST-002 and DOM-001 remain partial; exact persisted Admin-to-Buyer record continuity is not proven.
+- Keep local fixture evidence distinct from hosted Identity/Blob behavior.
