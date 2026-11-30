@@ -4,7 +4,7 @@
 
 ## Resposta sobre a ferramenta
 
-O repositório já contém a ferramenta M2D Operations V5, o grafo de dependências e a semântica de recortes em `docs/architecture/m2d-operations/` (PRs #670 e #672). O snapshot #46353908255 havia contado 11 relações; a captura posterior #46356690609, no `development@8866f5e`, contou 10 arestas, zero inválidas e zero ciclos. As notas, o código e o workflow do grafo têm os mesmos blobs nesse head e no `development` atual `2cc0596`, mas a captura mais recente antecede esse head. Não há evidência de que falte instalar outra ferramenta.
+O repositório já contém a ferramenta M2D Operations V5, o grafo de dependências e a semântica de recortes em `docs/architecture/m2d-operations/` (PRs #670 e #672). O snapshot #46353908255 havia contado 11 relações; a captura posterior #46356690609, no `development@8866f5e`, contou 10 arestas, zero inválidas e zero ciclos. Naquele readback, as notas, o código e o workflow tinham os mesmos blobs em `development@2cc0596`; esse SHA é histórico, não o atual. A execução #38 em `development@46cb96f` é o snapshot posterior registrado abaixo. Não há evidência de que falte instalar outra ferramenta.
 
 O que faltou foi transformar a saída consultiva em rotina de revisão e recibo. Use este roteiro e preencha um recibo por recorte. O grafo informa dependências; a pessoa revisora decide aplicabilidade, escopo e autorização. Não apague avisos para fazer um recorte parecer pronto.
 
