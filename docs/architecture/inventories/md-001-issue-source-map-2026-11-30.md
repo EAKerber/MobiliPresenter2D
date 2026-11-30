@@ -1,6 +1,20 @@
 # MD-001 — mapa de issues, fontes e refs
 
-**Captura:** 2026-11-30T00:29:12Z  
+## Readback atualizado — 2026-11-30T01:05:49Z
+
+**Refs exatas:** Produto `main@19f6e2f6a257767af4833988950d3b04b8542f6a` / tree `5cf154ab8a764b2b7622062e072406cca18e92ed`; `development@77b87f5f84a4583b457f6d8f782c79c3c175bb16` / tree `498ebef5e1133ac10684651c3cbd5901da794cf2`; Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` / tree `f7939a9e5fcc19f813060a45e9e6e7a2276ff83c`. Merge base Produto: `221b54b2a41ecc8c338d1bf2cf67280cf165ce95`.
+
+**Refs e trabalho aberto:** Produto tem 5 branches: `main`, `development`, `codex/dom001-admin-form-map-index-20261126`, `codex/dom010-preview-v5-fixture-20261129` e `codex/tst001-exact-ref-inventory-20261126`. Há 16 issues abertas (#192, #205–#208, #212, #213, #215, #216, #218, #222, #225, #227–#229 e #232) e uma PR aberta: #634, base `main`, head `41439ab5c1da1777b14e64dfb0beda763cf0d6cb`. O Design System tem 2 branches (`main` e `proposal/ds-hygiene-vnext-batch-20261128`) e nenhuma PR aberta; a branch `proposal` está 5 commits atrás de `main` e não tem commits exclusivos. Não a tratei como PR ativa nem fiz limpeza.
+
+**Divergência de árvores no Produto:** a leitura recursiva das duas árvores foi completa e não truncada: `main` contém 833 blobs e `development` 1.276; há 6 caminhos só em `main`, 449 só em `development` e 83 caminhos compartilhados com blobs diferentes. O compare de histórico continua mostrando 66 commits exclusivos de `main` e 758 de `development`; são contagens de ancestry, não de funcionalidades ausentes. A disposição dos seis caminhos de `main` está registrada em [GIT-003](../git/git-003-main-only-disposition-2026-11-30.md).
+
+**Proveniência revalidada:** os 24 pares explícitos `main blob / development blob` listados neste mapa foram buscados novamente nessas refs; todos os 24 pares correspondem aos SHAs registrados. Isso confirma os pins das fontes, não a aceitação funcional, hosted ou visual.
+
+**Integração documental recente:** a PR #659 foi squash-integrada somente em `development` no SHA acima. Os gates documentais de plano e inventário passaram no head exato da PR; a branch temporária foi removida automaticamente e o Produto retornou a 5 refs. `main` e produção não foram alteradas por essa PR.
+
+**Limites atuais:** a PR #634 continua aberta e não prova login real Identity/Blob hospedado; os aceites humanos/visuais pendentes, inclusive #227, permanecem desconhecidos até evidência adequada. O snapshot anterior e suas evidências foram preservados abaixo como histórico.
+
+**Snapshot anterior:** 2026-11-30T00:29:12Z  
 **Produto:** main `19f6e2f6a257767af4833988950d3b04b8542f6a`; development `9d6735c65cb4c5684c1d062757af041fa15ac1eb`  
 **Produto trees:** main `5cf154ab8a764b2b7622062e072406cca18e92ed`; development `f48f5ed698195d399910b1e0ce3be3614536adfd`  
 **Design System:** main `9613116b85c6db560659bc3c396c3e6c0ac7a76c`, tree `f7939a9e5fcc19f813060a45e9e6e7a2276ff83c`  
