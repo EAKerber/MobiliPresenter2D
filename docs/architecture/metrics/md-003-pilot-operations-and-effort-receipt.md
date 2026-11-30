@@ -200,37 +200,37 @@ A proposta contém 31 linhas candidatas para revisão, cobrindo os 29 critérios
 
 | Critério do plano | Consumer candidato | Evidência/disposição atual |
 |---|---|---|
-| 01 — Confirmar campo no schema V5 | Schema/decoder V5 | Não verificado nesta decomposição. |
+| 01 — Confirmar campo no schema V5 | Schema/decoder V5 | Fixture V5 válido; não cobre regra de campo ausente. |
 | 02 — Campo ausente equivale a OFF | Projeção pública de configuração | Não verificado nesta decomposição. |
 | 03 — Rejeitar formatos inválidos | Validador do endpoint/configuração | Não verificado nesta decomposição. |
-| 04 — Controle aparece na aba Preços | Admin UI — formulário de preços | Não verificado nesta decomposição. |
+| 04 — Controle aparece na aba Preços | Admin UI — formulário de preços | Admin browser #46341149900: controle encontrado e acionado no harness local. |
 | 05 — Controle indisponível se fonte não satisfaz V5 | Admin UI — capacidade da fonte | Não verificado nesta decomposição. |
-| 06 — Checkbox altera somente o rascunho | Admin UI/store de draft | Não verificado nesta decomposição. |
-| 07 — Mensagem explicativa apropriada | Admin UI — feedback de publicação | Não verificado nesta decomposição. |
+| 06 — Checkbox altera somente o rascunho | Admin UI/store de draft | Admin browser #46341149900 verifica draft sem write até Save (API em memória). |
+| 07 — Mensagem explicativa apropriada | Admin UI — feedback de publicação | Harness verifica mensagens de sucesso/erro; suficiência do texto explicativo não auditada. |
 | 08 — Parâmetro público não concede autorização | Endpoint público / limite de autorização | Não verificado nesta decomposição. |
-| 09 — Publicar ON somente em fixture controlada | Admin publish action + ambiente de fixture | Candidato; separar consumidor e gate na revisão. |
-| 10 — Confirmar persistência e readback | Admin/configuração persistida | Candidato parcial em Preview consta no recibo DOM-010; conferir fonte/run atual. |
-| 11 — Solicitar projeção pública 0.2 | Cliente de dados do Viewer | Fonte do Viewer indica header 0.2; readback hospedado precisa estar ligado ao SHA. |
-| 12 — Schema 0.2 quando autorizado | Endpoint público / serializer | Candidato parcial; body bruto 0.2 não capturado na evidência anterior. |
-| 13 — Expor somente basePriceCents elegível | Projeção pública | Fonte do consumidor valida scalar; prova hospedada não completa. |
+| 09 — Publicar ON somente em fixture controlada | Admin publish action + ambiente de fixture | Fixture de Preview começa OFF; ON no teste é projeção local. PR #665 reporta ON manual no Preview. |
+| 10 — Confirmar persistência e readback | Admin/configuração persistida | Readback local #46341149900 e Preview manual #665 (versões 4/5); não é prova de produção. |
+| 11 — Solicitar projeção pública 0.2 | Cliente de dados do Viewer | Fonte Buyer/Viewer pede 0.2; Preview #665 renderiza após ON. |
+| 12 — Schema 0.2 quando autorizado | Endpoint público / serializer | Render consistente com 0.2, mas corpo bruto da resposta não foi capturado. |
+| 13 — Expor somente basePriceCents elegível | Projeção pública | Scalar basePriceCents validado pelo consumidor; projeção hosted completa não capturada. |
 | 14 — Sem preço para módulo oculto | Projeção pública / filtro de elegibilidade | Não verificado nesta decomposição. |
 | 15 — Sem preço para regra inválida | Projeção pública / validação de regra | Não verificado nesta decomposição. |
 | 16 — Sem preço para valor zero | Projeção pública / validação de valor | Não verificado nesta decomposição. |
 | 17 — Sem fallback de priceBook | Projeção pública / origem autorizada | Não verificado nesta decomposição. |
 | 18 — Sem margens/regras administrativas | Projeção pública / whitelist | Não verificado nesta decomposição. |
-| 19 — Solicitar projeção legada 0.1 | Cliente de dados do Viewer / request sem header | Candidato parcial: resposta sem header foi reportada em Preview; conferir corpo/sha. |
-| 20 — 0.1 não contém preços | Endpoint público / serializer 0.1 | Candidato parcial: leitura sem header registrada; não equivale a execução no head atual. |
-| 21 — Desativar permissão na fixture | Admin configuração / draft OFF | Candidato parcial: OFF/readback Preview foi registrado; conferir autorização e SHA. |
-| 22 — Publicar novamente | Serviço/ação autenticada de publicação | Candidato parcial: Preview reportado; não inferir autorização de produção. |
-| 23a — Revogar preços após OFF | Projeção/endpoint público | Candidato parcial: reportado após reload no Preview. |
-| 23b — Revogar o bloco de preço no cliente | Viewer UI após nova leitura | Candidato parcial: reportado após reload no Preview. |
+| 19 — Solicitar projeção legada 0.1 | Cliente de dados do Viewer / request sem header | GET sem header 0.1 reportado em Preview #665. |
+| 20 — 0.1 não contém preços | Endpoint público / serializer 0.1 | Resposta 0.1 sem basePriceCents reportada em Preview #665. |
+| 21 — Desativar permissão na fixture | Admin configuração / draft OFF | OFF/readback manual no Preview #665; confirmar autorização/rota em revisão. |
+| 22 — Publicar novamente | Serviço/ação autenticada de publicação | Publicação OFF/readback v5 reportada em Preview #665; sem autorização de produção. |
+| 23a — Revogar preços após OFF | Projeção/endpoint público | Sem corpo hosted pós-OFF; resultado inferido do Viewer e da leitura manual. |
+| 23b — Revogar o bloco de preço no cliente | Viewer UI após nova leitura | Viewer recarregado sem rótulo/valor após OFF na PR #665. |
 | 24 — Cache no-store | Endpoint HTTP / response headers | Não verificado nesta decomposição. |
-| 25 — Viewer remove bloco visual de preço | Viewer UI | Candidato parcial: Preview ON/OFF registrado; head e captura runtime precisam ser ligados. |
+| 25 — Viewer remove bloco visual de preço | Viewer UI | Viewer recarregado sem bloco de preço após OFF na PR #665. |
 | 26 — Dimensões continuam exibidas | Viewer layout | Não verificado nesta decomposição. |
-| 27 — Rótulo distingue preço base de orçamento total | Viewer UI / texto | Não verificado nesta decomposição. |
+| 27 — Rótulo distingue preço base de orçamento total | Viewer UI / texto | Preview #665 mostra rótulo “Valor base do módulo”. |
 | 28a — Responsivo | Viewer em breakpoints suportados | Não verificado nesta decomposição. |
 | 28b — Atualiza ao trocar seleção | Viewer state/selection | Não verificado nesta decomposição. |
-| 30 — Registrar garantia local versus publicação real | Registro de evidência/revisão | Documento/recibo pendente de auditoria humana. |
+| 30 — Registrar garantia local versus publicação real | Registro de evidência/revisão | Fronteira Preview versus produção descrita na PR #665; revisão independente pendente. |
 
 **Revisão necessária antes de canonizar:** confirmar o consumidor real de cada linha nas fontes; decidir se critério pode ser provado por um gate compartilhado; validar os splits 09/23/28 e a unidade do item 30; mapear as 30 linhas do plano aos jobs/etapas e SHAs exatos; registrar aprovação/autorização onde aplicável. Até então, manter a amostra fora do denominator oficial e estados dos IDs inalterados. Minutos ativos, espera e retrabalho não foram capturados por esta leitura; não usar esta decomposição para calcular ritmo ou prazo.
 
