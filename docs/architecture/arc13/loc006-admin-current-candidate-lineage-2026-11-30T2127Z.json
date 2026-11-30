@@ -1,0 +1,444 @@
+{
+  "schema": "ARC13LOC006CandidateLineageRefresh/1",
+  "capturedAt": "2026-11-30T21:27:30Z",
+  "purpose": "Exact-current lineage refresh after the bounded Admin runtime review overlay; replaces stale residual counts without modifying historical lineage.",
+  "pinnedRefs": {
+    "productDevelopment": {
+      "ref": "development",
+      "commit": "508212aeb428c74eeababf9d9c375a8c4b23ec7c",
+      "tree": "b3b7c3e879369e3d2b74e16e240282ced05b595b"
+    },
+    "productMain": {
+      "ref": "main",
+      "commit": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "tree": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "designSystemMain": {
+      "ref": "main",
+      "commit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "provenance": {
+    "previousLineage": {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+      "blob": "b29407583fdd9d843907b4a4765ba6fd69cccdee",
+      "capturedDevelopment": {
+        "sha": "cf22a27c1547e823cf1f0f7fd394a35cd49a64c1",
+        "treeSha": "f511ea6871c989901aca7c685ada7b601a1e6626"
+      }
+    },
+    "sourceAdjudication": {
+      "path": "docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json",
+      "blob": "4b58a9e9a130439d29fcc9947e06e73122480d0b"
+    },
+    "reviewedOverlay": {
+      "path": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+      "blob": "103e4f99c957b7da977261c3cae6f72ee4521454"
+    },
+    "inventory": {
+      "path": "architecture/arc13/ui-text-candidates.json",
+      "blob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+      "schemaVersion": 4,
+      "totalEntries": 1035,
+      "allGeneratedUnreviewed": 1035
+    },
+    "currentSourceBlobs": {
+      "app/admin.html": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "app/core/private-navigation.js": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+      "app/core/ui-theme.js": "8c212061cf6c8f46099f23c28cf297cfb48ce50",
+      "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+      "app/core/ui-copy.js": "3f653a3c08e56cff966b976117b403cd6c936141",
+      "app/core/administration-v5.js": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32",
+      "tools/arc13/scan-ui-inventory.py": "317e56c477f8bc4c220b3b6ec75170bb1cff69b0",
+      "tools/arc13/scan-js-sinks.mjs": "857b78475721045e22344156a0b11ae4d535b7e4",
+      "architecture/generated/primary-pages.manifest.json": "cf5d7b430ab1f380ef7d271ba5fae0dddfd46a4d",
+      "scripts/compile-primary-pages.mjs": "59a0d33848e37af3e215383665ddd063c8889249"
+    }
+  },
+  "currentState": {
+    "adminAssociatedCandidates": {
+      "total": 263,
+      "owners": {
+        "admin": 239,
+        "shared-runtime": 24
+      },
+      "generatedUnreviewed": 263
+    },
+    "previousUnlinkedReviewQueue": {
+      "count": 245,
+      "unique": true,
+      "sourceLineageBlob": "b29407583fdd9d843907b4a4765ba6fd69cccdee"
+    },
+    "overlayDisposition": {
+      "candidateIds": 26,
+      "reviewed": 24,
+      "heldUnknown": 2,
+      "counts": {
+        "ui-visible": 23,
+        "v5-authorable-content": 1,
+        "unknown": 2
+      },
+      "generatedInventoryRowsRemainUnreviewed": true
+    },
+    "exactIdLinkage": {
+      "previousExactLinks": 18,
+      "newOverlayIds": 26,
+      "uniqueExactLinksAfterOverlay": 44,
+      "noExactIdLinksRemaining": 219
+    },
+    "unresolvedReviewQueue": {
+      "count": 221,
+      "groups": [
+        {
+          "key": "fixedAdminUiAccessibility",
+          "title": "Fixed Admin UI and accessibility review",
+          "previousCount": 174,
+          "resolvedCount": 0,
+          "remainingCount": 174,
+          "heldIds": [],
+          "candidateIds": [
+            "011b19e4f06730a0",
+            "025446b5987c545a",
+            "03ff8f208be451ae",
+            "0495bbbcd7357a26",
+            "04c8445eeea9ed35",
+            "065724dc4c4cadd9",
+            "0801301a97dde0a2",
+            "0a1fe946ae482274",
+            "0af6721d2d68f2e2",
+            "0dfc57022844cd92",
+            "0ec9c26f005e04df",
+            "0feb9f9502847731",
+            "121b66f20dd44186",
+            "13228e547f85bda3",
+            "13db9eddcd68461c",
+            "1453c4b4e7b9ba5c",
+            "1952e416013f806f",
+            "1987e873dd2c4e70",
+            "213ba6869731ac02",
+            "22a3bbbf052e3fc0",
+            "22fd56f265a126bc",
+            "231efa4b27ff474e",
+            "23d6635a319cfe72",
+            "23d7fa8b2f996d0c",
+            "25003b65625b4ef0",
+            "257b96de64e695e2",
+            "2607141ea6c1b7a1",
+            "264aec5944d667e9",
+            "2890dc0d5110107e",
+            "28c821213a5c5783",
+            "295d517f064a63eb",
+            "2a6f31bc42970aad",
+            "2c63df8d515b99c7",
+            "2f3f56759f99a403",
+            "306b4ef03c19d81a",
+            "319eb06f793188fb",
+            "3404cb761cc7cdaa",
+            "35793dbdba5e4b15",
+            "37081939f4349b6e",
+            "37e64fcdcbfdfd92",
+            "3cf1c9a93d603a6b",
+            "3d66ab842b6fd153",
+            "3e07bc7c712888f3",
+            "40ee45fa413b3124",
+            "46df2f373ff037b5",
+            "487aa49b71e50c74",
+            "49e3eae97e61cd6c",
+            "4b8f75b5274c4963",
+            "4d70aca9625dc7a7",
+            "4ea8fdc97ee5d75c",
+            "4f15d58aaeac4187",
+            "51e59854977e6938",
+            "56213d480274d5e5",
+            "568567b4a7afc549",
+            "58c1e4517b3c3aa5",
+            "5a6c49f08d2bb81b",
+            "5b5cfbec764f28aa",
+            "5bb1619386097152",
+            "5be3c87b3f16c2c7",
+            "5c783aa0523e3203",
+            "5d93a68100052390",
+            "5e341181d884abbd",
+            "5fc9a67c51f3e6b9",
+            "60c3957a1bdcb304",
+            "61439eaffa56cf4e",
+            "62f3502464e4f3a7",
+            "632e6f0998676abf",
+            "645f66d5e26cee9b",
+            "6492c15b9b697b4f",
+            "64c3f76d7f836c82",
+            "659b9e1af81648a3",
+            "68cea8be5ade5038",
+            "6a3f393318ca1f9c",
+            "6b18e9ffc1f29153",
+            "6b20599f18a5b35c",
+            "6b5b9f4ae306ca6b",
+            "6b7078ab752dcf80",
+            "6ce2126185d4782c",
+            "702c40498072e25d",
+            "7115e00760c631c8",
+            "751851fdd0d29f01",
+            "7665dd90df7d9788",
+            "76b960a59d26e0d3",
+            "7a667b5ef8cebf6c",
+            "7b2892366f1c1353",
+            "7e0ddb16b4946155",
+            "7ec4533f432fea28",
+            "7ff6e3714c19176d",
+            "8177d00939f5166c",
+            "869573d83b1fae35",
+            "86df395a6ca2a62a",
+            "8753a88b2d0ce197",
+            "87df394bc356e048",
+            "8ba28f42a5e5193d",
+            "8ba94d2e15559b7d",
+            "8d586357faeffa9b",
+            "8dd2ba689b9f0a3d",
+            "8f9ca9e7307534a2",
+            "8ff14a3805f1ee4f",
+            "90ff0170580050a0",
+            "91b3c4b7b2b34eed",
+            "92af832cef205cb6",
+            "9483ec39934ffe35",
+            "959e0177ad5556da",
+            "9a5b45eaf5794427",
+            "9bb955cdc74a49f3",
+            "9bbcebd44556c436",
+            "9f321dfbea64a9f8",
+            "a0c64b1b2ec74d34",
+            "a0deeeee5fb29260",
+            "a25e7fd2ebd48fa7",
+            "a4babf2c9d9be61d",
+            "a638a757036e15b0",
+            "a66549f1a91b8c54",
+            "a9e4b191958b9a8a",
+            "aa8e47fe2d52b482",
+            "ac9ff692c478f1c4",
+            "acc7e11a9ff755f3",
+            "ae04f5f902cd07aa",
+            "af38cc9abed15b6c",
+            "b080132e8ddc230a",
+            "b0eb07c9625c763e",
+            "b1bcbcc6da11bc36",
+            "b264ad055718beab",
+            "b465e7ac0905e205",
+            "b4f439dbf3d61335",
+            "b62a58021f8cd361",
+            "b94c7f190bcec325",
+            "bc3cd1f158089f24",
+            "c061d4b829e77556",
+            "c09168c1308deb89",
+            "c13f85077b9b8494",
+            "c1ab71873a2abb31",
+            "c65cfb04ca7d2863",
+            "c68c947b9a59ad5c",
+            "c73f155ce1e7f142",
+            "c7e84e8b8e185f0e",
+            "c91c2735f986e33e",
+            "caf90233c46427bf",
+            "cb1d2463746c5248",
+            "cccffc5ca532caf4",
+            "d01e88810547674f",
+            "d31d1ede9a76ba19",
+            "d392fc18136e6758",
+            "d49834399afb3aa2",
+            "d4e5256b9ffcc9f8",
+            "d54b492d9dbef6ab",
+            "d6446d165d173980",
+            "d97b5e2a41aa32a9",
+            "dcda24dc17164439",
+            "e044f8518d231845",
+            "e07278517d0e0d70",
+            "e37c57d14eed3e68",
+            "e46c10852e86aa39",
+            "e76f204f05c85cf8",
+            "e7fd0574033d156b",
+            "e8ab91991471a77a",
+            "ea789e2a7d62b035",
+            "edbcbc98e0ebb97f",
+            "ef62d8688317ae7c",
+            "f05363ace554e612",
+            "f290be0c31e40331",
+            "f431fd90c75c398f",
+            "f4b7d6c2dee366db",
+            "f53e8dc8edfc73c6",
+            "f6536d89683da6d5",
+            "f662ebb32d381e0b",
+            "f66d7959a31c1518",
+            "f9601ea7ded74c1b",
+            "faeffe4244405518",
+            "fbb10db349799c37",
+            "fc13ed32ca8b64ba",
+            "fdd7a6055eb31d9e",
+            "ff3ebfdf85f08c2d"
+          ]
+        },
+        {
+          "key": "productConfiguration",
+          "title": "Product and configuration data review",
+          "previousCount": 15,
+          "resolvedCount": 0,
+          "remainingCount": 15,
+          "heldIds": [],
+          "candidateIds": [
+            "037323258c254a35",
+            "15e4069c16da8a83",
+            "1c42e1d3315b82bd",
+            "491dd5c97e2a0ee0",
+            "64a0121e1050398c",
+            "6e63e3e505c9f651",
+            "70ed4d3f09ae9991",
+            "73e1888e34ae9d48",
+            "83c3afdbad5d6e73",
+            "9b33babb6ef4a368",
+            "9f886dd6cb3afd53",
+            "aa4c8a67e00ddd84",
+            "e2dd22fdbb5bb6f4",
+            "e9c64a7dd5ff3ac8",
+            "f4de185952920232"
+          ]
+        },
+        {
+          "key": "diagnosticsErrors",
+          "title": "Diagnostics and error-source review",
+          "previousCount": 8,
+          "resolvedCount": 0,
+          "remainingCount": 8,
+          "heldIds": [],
+          "candidateIds": [
+            "00c7edb670ab7e0d",
+            "4d0fd2c7c6c2d65f",
+            "8f5ad6afc8603eb5",
+            "8f602052fb3d9d89",
+            "90d48dcb8d8dfc49",
+            "d1e52b733afa30fa",
+            "d2445b694e5363d3",
+            "fb24011290b5eef5"
+          ]
+        },
+        {
+          "key": "technicalReferences",
+          "title": "Technical reference preservation",
+          "previousCount": 15,
+          "resolvedCount": 0,
+          "remainingCount": 15,
+          "heldIds": [],
+          "candidateIds": [
+            "0f18a2fbe2836236",
+            "167036fad0c93022",
+            "31841ccf46a2a89c",
+            "622833e234728bb4",
+            "63b02153a49c8cfa",
+            "6cd0e5c8dc1dd944",
+            "838ec166d173a842",
+            "856d910364d6c4b6",
+            "91e9c3d3815dd42f",
+            "ae62c2806aa1ce7c",
+            "ec6c771fff37ccde",
+            "fe36632025cec163",
+            "ff6bef0e24842a23",
+            "8aa9eb21970465e3",
+            "9848824af8d888dc"
+          ]
+        },
+        {
+          "key": "uiSymbols",
+          "title": "UI symbol and icon review",
+          "previousCount": 2,
+          "resolvedCount": 0,
+          "remainingCount": 2,
+          "heldIds": [],
+          "candidateIds": [
+            "000ced9bad7b8bdc",
+            "1edd6f3b51b4567d"
+          ]
+        },
+        {
+          "key": "runtimeProducerConsumer",
+          "title": "Runtime copy: trace producer and consumer",
+          "previousCount": 26,
+          "resolvedCount": 24,
+          "remainingCount": 2,
+          "heldIds": [
+            "90eefe884c8650c1",
+            "96627977c6a2d374"
+          ],
+          "candidateIds": [
+            "90eefe884c8650c1",
+            "96627977c6a2d374"
+          ]
+        },
+        {
+          "key": "dynamicFormatting",
+          "title": "Dynamic value and punctuation review",
+          "previousCount": 5,
+          "resolvedCount": 0,
+          "remainingCount": 5,
+          "heldIds": [],
+          "candidateIds": [
+            "15282cec1e40ad17",
+            "3051b5a373fe4c5b",
+            "4ce3af6833776ec2",
+            "b98cf559b9d16ce2",
+            "f8e1f285dd15ecaa"
+          ]
+        }
+      ]
+    }
+  },
+  "validation": {
+    "pullRequest": {
+      "number": 722,
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/722",
+      "head": "b432e9c878ff29a73471d5091c5b98a11c03eb24",
+      "base": "508212aeb428c74eeababf9d9c375a8c4b23ec7c",
+      "exactHeadArc13Run": {
+        "run": 378,
+        "id": 46516542164,
+        "conclusion": "success",
+        "jobs": [
+          "inventory",
+          "plan"
+        ],
+        "validatorStep": "success"
+      },
+      "impactPlanRun": {
+        "run": 619,
+        "id": 46516542428,
+        "conclusion": "success"
+      },
+      "supabasePreview": "skipped: project preview branches disabled"
+    },
+    "postMerge": {
+      "development": "508212aeb428c74eeababf9d9c375a8c4b23ec7c",
+      "arc13Run": {
+        "run": 379,
+        "id": 46516875689,
+        "conclusion": "success",
+        "validatorStep": "success"
+      },
+      "impactPlanRun": {
+        "run": 620,
+        "id": 46516875620,
+        "conclusion": "success"
+      },
+      "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+    }
+  },
+  "limits": [
+    "The generated inventory still classifies all 1,035 entries, including all 263 Admin-associated entries, as unreviewed; the overlay is a separate validated review layer.",
+    "LOC-006 remains partial; a bounded review batch is not full Admin/Configurator completion.",
+    "Authenticated hosted Admin readback was completed on Preview #634 at source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. It supersedes the older login-unavailable note for that preview only and is not current-head hosted evidence.",
+    "The two mixed runtime values are held as unknown and remain in the unresolved queue."
+  ],
+  "nextAction": "Continue with the 15 productConfiguration candidates as the next bounded source review, preserving all mixed or data-backed values as unknown until source authority is clear; then proceed through the 174 fixed Admin UI/accessibility candidates in coherent groups.",
+  "sourceLineageCorrections": {
+    "previousLineageArtifact": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json (blob b29407583fdd9d843907b4a4765ba6fd69cccdee) remains unchanged for history.",
+    "verifiedQueue": "The previous candidateIds arrays contain 245 unique IDs (174+15+8+15+2+26+5). Their embedded validation field says 248 and is stale; the arrays and counts in this refresh govern.",
+    "staleGroupNarrative": "The previous narrative's 27 runtime and 16 product/configuration figures are stale; exact current groups were 26 runtime and 15 product/configuration.",
+    "hostedAccess": "The previous note that authenticated Admin readback was unavailable is superseded for Preview #634 by the authenticated readback at source SHA d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. That result does not prove current development@508212a."
+  }
+}
