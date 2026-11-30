@@ -161,7 +161,25 @@
       "idsWithNoRecognizedAcceptanceMarker": 15,
       "idsWithMultipleRecognizedMarkers": 0,
       "markerRule": "Exact plan_sections parser labels: Critério de conclusão, Critérios de conclusão, Critérios, Definition of Done, DoD, DoD específico, or bold Concluído quando.",
-      "limitation": "This is parser-visible structure only, not an atomic acceptance-obligation count. The 15 IDs without a recognized marker may still have criteria in prose. For the 110 marked IDs, criteria have not been split into unique contract × actual consumer × criterion rows or mapped to exact gates."
+      "limitation": "This is parser-visible structure only, not an atomic acceptance-obligation count. The 15 IDs without a recognized marker may still have criteria in prose. For the 110 marked IDs, criteria have not been split into unique contract × actual consumer × criterion rows or mapped to exact gates.",
+      "idsWithoutRecognizedAcceptanceMarker": [
+        "RM-01",
+        "RM-02",
+        "RM-03",
+        "RM-04",
+        "RM-05",
+        "MD-007",
+        "MD-009",
+        "TOK-03",
+        "FND-02",
+        "FND-03",
+        "OPS-NET-001",
+        "OPS-NET-002",
+        "DOC-001",
+        "DOC-002",
+        "DOC-003"
+      ],
+      "markerScope": "Count of recognized marker sections/statements within each canonical ID section, using the operations-tool parser; not a count of atomic criteria. A recognized section can contain multiple acceptance bullets."
     },
     "fullContractConsumerCriterionRowsEstablished": false,
     "exactGatePerUniqueObligationEstablished": false
