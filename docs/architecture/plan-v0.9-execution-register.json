@@ -2435,9 +2435,14 @@
           "source": "Product PR #634 exact Deploy Preview 634; authenticated Admin V5 save/readback and public default projection",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "On Deploy Preview 634 (deploy 6b0cdf6fdb1c1999eb5bd562, exact PR head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), the authenticated Admin published viewer base-price visibility ON and confirmed server readback (configuration version 2), then published OFF and confirmed readback (version 3). The public GET /api/public-modules without a version header returned PublicModulePresentation2D 0.1 with 7 modules and no basePriceCents. This is real non-production V5 persistence evidence and the unpriced default projection. The hosted 0.2 response with X-Public-Modules-Version: 0.2 was not obtained; browser page evaluation exposes no fetch API. This does not prove the hosted priced projection or production approval, so this entry remains partial."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview 634; authenticated Admin V5 readback and Viewer consumer projection",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "On Deploy Preview 634 (deploy 6b0cdf6fdb1c1999eb5bd562, exact source head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), Admin published viewer base-price visibility ON and confirmed readback at version 4. The deployed /viewer/ rendered “Valor base do módulo — R$ 900,00” for Módulo 01. The exact-head consumer source app/viewer/public-data.js (blob fde86e84745daa16e803d769af22f1e6c3857919) requests X-Public-Modules-Version: 0.2 and rejects basePriceCents unless the response schema is 0.2; app/viewer/viewer.js (blob 01e295c1be5778daa3f746d73e3bea88c835ffa7) renders only the validated scalar. Therefore the rendered value is end-to-end evidence of the hosted priced projection, although the raw 0.2 response body was not captured. Admin then published OFF and confirmed version 5/readback; after Viewer reload the price label/value were absent. A no-header GET from this same exact preview earlier returned 0.1 with 7 modules and no basePriceCents. This proves the non-production ON/0.2 and OFF/legacy behavior; it does not prove production approval or production publication, so DOM-010 remains open."
         }
       ],
-      "nextAction": "Obtain an exact-preview response for GET /api/public-modules with X-Public-Modules-Version: 0.2 and verify valid basePriceCents; preserve the already observed default 0.1/no-price result. Then reassess DOM-010 DoD without treating the synthetic contract gate as hosted evidence. Refresh the register's branch/tree baseline from live refs before publishing aggregate progress."
+      "nextAction": "Reconcile the complete DOM-010 DoD against the exact hosted evidence, resolve PR #634's test-fixture integration path without enabling production prices, and record the explicit approval/publication disposition. Refresh the Product branch/tree baseline before publishing aggregate progress."
     },
     {
       "order": 81,
