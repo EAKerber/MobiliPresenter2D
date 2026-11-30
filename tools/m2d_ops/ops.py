@@ -294,14 +294,23 @@ def hygiene_history(notes):
     return out
 
 def review_bites(candidates,notes):
-    """Review agent-proposed packages without turning them into scheduling instructions."""
-    current={c['key'] for c in candidates}; result=[]
+    """Review proposals and surface blocked members without implying readiness."""
+    current={c['key'] for c in candidates}
+    by_key={c['key']:c for c in candidates}
+    result=[]
     for b in notes.get('bites',[]):
-        members=b.get('members') or []; missing=sorted(set(members)-current)
+        members=b.get('members') or []
+        missing=sorted(set(members)-current)
+        blocked={key:by_key[key].get('state','unknown') for key in sorted(set(members)&current)
+                 if by_key[key].get('state') not in ('review_candidate',)}
         omissions=[k for k in ('intent','acceptance','validation','rollback','destination') if not b.get(k)]
-        state='needs_refresh' if missing else 'incomplete_proposal' if omissions or not members else 'agent_proposal_reviewable'
-        result.append({'proposal':b,'state':state,'missing_candidates':missing,'missing_fields':omissions,
-                       'note':'Not an approval, a proof of readiness, or an execution instruction.'})
+        state=('needs_refresh' if missing else
+               'incomplete_proposal' if omissions or not members else
+               'blocked_by_member' if blocked else
+               'agent_proposal_reviewable')
+        result.append({'proposal':b,'state':state,'missing_candidates':missing,
+                       'blocked_members':blocked,'missing_fields':omissions,
+                       'note':'Reviewable is not approval, readiness, or an execution instruction; resolve every blocked member and verify the scope.'})
     return result
 
 def status(o,notes):
