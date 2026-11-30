@@ -1,7 +1,7 @@
 {
   "schema": "PlanV09ObligationSample/1",
-  "capturedAt": "2026-11-30T18:49:00Z",
-  "purpose": "Bounded ARC-13 candidate slice for public menu-control and theme-control labels across Home, About, and How-it-works. It is not the complete 125-ID contract-consumer-criterion denominator, an implementation-completion claim, or an effort baseline.",
+  "capturedAt": "2026-11-30T19:05:00Z",
+  "purpose": "Bounded ARC-13 candidate slice for public menu-control, theme-control, and visible primary-navigation link copy across Home, About, and How-it-works. It is not the complete 125-ID contract-consumer-criterion denominator, an implementation-completion claim, or an effort baseline.",
   "authority": {
     "plan": {
       "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
@@ -23,8 +23,8 @@
       "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
     },
     "productDevelopment": {
-      "sha": "63b68f353b666e62e314b44ee7020e1a64d02057",
-      "treeSha": "c26ce62ac23c2b63aa3366ccd6555078cd177493"
+      "sha": "1b7c322791b5220ab9410752aeacab5182516570",
+      "treeSha": "c415bd465a4462000005129d48ca8a8486ed04f0"
     },
     "designSystemMain": {
       "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
@@ -38,7 +38,7 @@
     "implementationCompletionEstablished": false,
     "effortDenominatorEstablished": false,
     "sharedGateRule": "A shared workflow is recorded once and linked from each obligation it covers; it is not charged once per route.",
-    "atomicityNote": "Independently testable assertions are separate rows. Four criteria are mapped per route: static navigation landmark name, menu toggle state/name, theme mode label content, and theme accessible name/title. Shared workflow executions remain single evidence objects."
+    "atomicityNote": "Independently testable assertions are separate rows. Five criteria are mapped per route: static navigation landmark name, menu toggle state/name, theme mode label content, theme accessible name/title, and visible primary-navigation link copy. The three visible link labels are grouped as one criterion per route because they share the same catalog family, generated consumer, and proof gate. Shared workflow executions remain single evidence objects."
   },
   "scope": {
     "candidateContract": "ARC-13",
@@ -125,7 +125,7 @@
       }
     ],
     "separation": "Viewer and Admin/Configurator are outside this public-route candidate slice. ARC-04 visual equivalence is also outside scope.",
-    "familyBoundary": "Covers the public menu control's accessible labels and the public theme control's mode labels/names. The visible navigation-link copy family and other header copy are not enumerated in this bounded slice and remain for later ARC-13 coverage.",
+    "familyBoundary": "Covers the public menu control's accessible labels, public theme control's mode labels/names, and visible primary-navigation link labels. Other header copy, route destinations/active-link behavior, Viewer and Admin/Configurator, and ARC-04 visual equivalence remain outside this bounded candidate slice.",
     "criteria": [
       {
         "criterionId": "menu-landmark-name",
@@ -159,6 +159,14 @@
         "linkedGateIds": [
           "ARC13-INTEGRITY",
           "DEV-PUBLIC-NAV"
+        ]
+      },
+      {
+        "criterionId": "primary-navigation-link-copy",
+        "label": "visible primary-navigation link copy",
+        "criterion": "The generated public primary navigation exposes the approved visible pt-BR link labels from the catalog: environments “Ambientes”, howItWorks “Como funciona”, and about “Quem somos”.",
+        "linkedGateIds": [
+          "ARC13-INTEGRITY"
         ]
       }
     ]
@@ -385,6 +393,60 @@
         "reworkMinutes": null,
         "reason": "No prospective human effort receipt exists."
       }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-link-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterion": "The generated public primary navigation exposes the approved visible pt-BR link labels from the catalog: environments “Ambientes”, howItWorks “Como funciona”, and about “Quem somos”.",
+      "sourceEvidence": "The shared primary-header fragment uses copy.navigation.environments/howItWorks/about. At Product main@7ed8afc and development@1b7c322, the catalog values are “Ambientes”, “Como funciona”, and “Quem somos”; each generated route contains the same visible trio before JavaScript. The source-authority test checks the three key/value pairs and all three generated pages. Route destinations and aria-current behavior are separate navigation behavior. Candidate only; no test was run for this documentation change.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-link-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterion": "The generated public primary navigation exposes the approved visible pt-BR link labels from the catalog: environments “Ambientes”, howItWorks “Como funciona”, and about “Quem somos”.",
+      "sourceEvidence": "The shared primary-header fragment uses copy.navigation.environments/howItWorks/about. At Product main@7ed8afc and development@1b7c322, the catalog values are “Ambientes”, “Como funciona”, and “Quem somos”; each generated route contains the same visible trio before JavaScript. The source-authority test checks the three key/value pairs and all three generated pages. Route destinations and aria-current behavior are separate navigation behavior. Candidate only; no test was run for this documentation change.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-link-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterion": "The generated public primary navigation exposes the approved visible pt-BR link labels from the catalog: environments “Ambientes”, howItWorks “Como funciona”, and about “Quem somos”.",
+      "sourceEvidence": "The shared primary-header fragment uses copy.navigation.environments/howItWorks/about. At Product main@7ed8afc and development@1b7c322, the catalog values are “Ambientes”, “Como funciona”, and “Quem somos”; each generated route contains the same visible trio before JavaScript. The source-authority test checks the three key/value pairs and all three generated pages. Route destinations and aria-current behavior are separate navigation behavior. Candidate only; no test was run for this documentation change.",
+      "evidenceState": "candidate_source_and_test_mapping_only_current_head_runtime_gate_not_run",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective human effort receipt exists."
+      }
     }
   ],
   "sharedGates": [
@@ -437,9 +499,9 @@
     }
   ],
   "methodAndLimits": {
-    "observation": "The exact pinned generated outputs each contain one primary navigation with catalog-backed landmark and closed menu labels. The public header loads shared copy/theme logic; ui-theme.js creates the theme control after JavaScript loads. The candidate rows now separate independently testable outputs.",
-    "testsMapped": "Current test source blobs and relevant workflow configurations are mapped. Historical PR #307/#340 runs passed on their exact heads, but the current catalog, authored/generated HTML, and some tests differ from those heads. Therefore no historical run is carried forward as current-head proof; current exact-head execution remains unknown. No test was run for this documentation correction.",
-    "nextReview": "Confirm the 12 candidate rows' applicability and consumer boundaries; review remaining public navigation-link copy separately; then continue ARC-by-ARC across remaining contracts and consumers. Keep MD-002 partial."
+    "observation": "The exact pinned generated outputs each contain one primary navigation with catalog-backed landmark and closed menu labels. The public header loads shared copy/theme logic; ui-theme.js creates the theme control after JavaScript loads. The candidate rows now separate independently testable outputs. The visible primary navigation exposes the same three approved catalog labels on all three pinned routes; destinations and aria-current behavior are excluded from this copy criterion.",
+    "testsMapped": "Current test source blobs and relevant workflow configurations are mapped. Historical PR #307/#340 runs passed on their exact heads, but the current catalog, authored/generated HTML, and some tests differ from those heads. Therefore no historical run is carried forward as current-head proof; current exact-head execution remains unknown. No test was run for this documentation correction. The source-authority test contains the exact three key/value pairs and asserts the visible labels in each generated page; no test was run for this documentation update.",
+    "nextReview": "Confirm applicability and consumer boundaries for all 15 candidates, then continue ARC-by-ARC across remaining active contracts and consumers. Keep ARC-04 and Viewer separate and MD-002 partial."
   },
   "proofMap": {
     "tests/arc03c-source-authority.test.mjs": {
@@ -448,7 +510,8 @@
       "covers": [
         "static catalog-backed navigation landmark name",
         "static closed-state menu label in generated HTML",
-        "catalog-backed public header output"
+        "catalog-backed public header output",
+        "approved visible link labels (environments, howItWorks, about) and static presence in all three generated public pages before JavaScript"
       ]
     },
     "tests/ui-theme-contract.cjs": {
