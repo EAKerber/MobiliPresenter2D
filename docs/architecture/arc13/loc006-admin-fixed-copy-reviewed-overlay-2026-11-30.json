@@ -1,0 +1,2702 @@
+{
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Validated, additive review dispositions for 129 fixed Admin UI/accessibility candidate occurrences. Generated candidate classifications remain unchanged.",
+  "status": "bounded-reviewed",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-fixed-copy-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "b684198c5ed757fab58ead515958f2e785548c12",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match each selected occurrence by exact ID and its complete source, location, sink, expression, owner and route fields. Unrelated generated inventory rows may change without invalidating this bounded review."
+  },
+  "pinnedSources": {
+    "app/admin.html": {
+      "gitBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "sha256": "e0cb89e37cfafd247b58cc9da0383b0d6f185c0b939848a80c7262a5e962f79f"
+    },
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "1979c4168b8d6f373f450ece9aedf5a5246a4ead65581cd295eddcb6aef085d3"
+    },
+    "app/core/private-navigation.js": {
+      "gitBlob": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+      "sha256": "ca29495ddc85e0ad70469c6a85dd57ffb1ef15f51578807cd19d48e5ec6ccf17"
+    },
+    "app/core/ui-theme.js": {
+      "gitBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+      "sha256": "6697181f1e786137246f6f9cca3336aa636ff517906bff18d4a7e273146ba58c"
+    }
+  },
+  "taxonomy": [
+    "ui-visible",
+    "system-message",
+    "aria-accessibility"
+  ],
+  "expectedItemCount": 129,
+  "expectedCounts": {
+    "ui-visible": 98,
+    "system-message": 22,
+    "aria-accessibility": 9
+  },
+  "items": [
+    {
+      "id": "121b66f20dd44186",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 13,
+        "column": 50,
+        "sink": "text:title",
+        "expression": "Administração — Casa em Módulos",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "9bb955cdc74a49f3",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 34,
+        "column": 69,
+        "sink": "text:p",
+        "expression": "Acesso restrito",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "6492c15b9b697b4f",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 35,
+        "column": 49,
+        "sink": "text:h1",
+        "expression": "Painel administrativo",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "86df395a6ca2a62a",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 36,
+        "column": 60,
+        "sink": "text:p",
+        "expression": "Entre com uma conta administrativa convidada para editar as etapas e os itens disponíveis no configurador.",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "257b96de64e695e2",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 38,
+        "column": 58,
+        "sink": "text:span",
+        "expression": "E-mail",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "fdd7a6055eb31d9e",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 40,
+        "column": 77,
+        "sink": "text:label",
+        "expression": "Senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "51e59854977e6938",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 43,
+        "column": 15,
+        "sink": "attribute:aria-label",
+        "expression": "Mostrar senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "8dd2ba689b9f0a3d",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 43,
+        "column": 15,
+        "sink": "attribute:title",
+        "expression": "Mostrar senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "7ff6e3714c19176d",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 43,
+        "column": 198,
+        "sink": "text:button",
+        "expression": "Mostrar",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "a4babf2c9d9be61d",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 46,
+        "column": 125,
+        "sink": "text:button",
+        "expression": "Entrar",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b1bcbcc6da11bc36",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 46,
+        "column": 241,
+        "sink": "text:button",
+        "expression": "Esqueci minha senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "065724dc4c4cadd9",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 51,
+        "column": 83,
+        "sink": "text:label",
+        "expression": "Nova senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "28c821213a5c5783",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 54,
+        "column": 15,
+        "sink": "attribute:aria-label",
+        "expression": "Mostrar senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "3404cb761cc7cdaa",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 54,
+        "column": 15,
+        "sink": "attribute:title",
+        "expression": "Mostrar senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "4ea8fdc97ee5d75c",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 54,
+        "column": 204,
+        "sink": "text:button",
+        "expression": "Mostrar",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "cb1d2463746c5248",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 57,
+        "column": 126,
+        "sink": "text:button",
+        "expression": "Salvar senha",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "61439eaffa56cf4e",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 63,
+        "column": 69,
+        "sink": "text:p",
+        "expression": "Acesso restrito",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "caf90233c46427bf",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 63,
+        "column": 129,
+        "sink": "text:h1",
+        "expression": "Esta conta não é administradora",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "7a667b5ef8cebf6c",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 64,
+        "column": 73,
+        "sink": "text:span",
+        "expression": "Peça a um responsável para adicionar o papel ",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "6b7078ab752dcf80",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+        "line": 64,
+        "column": 189,
+        "sink": "text:span",
+        "expression": " à sua conta no Netlify Identity.",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "9f321dfbea64a9f8",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 52,
+        "column": 1,
+        "sink": "property:textContent",
+        "expression": "adminLoadCopy.revisionPending",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "22fd56f265a126bc",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 92,
+        "column": 52,
+        "sink": "property:textContent",
+        "expression": "authenticationCopy[key]",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "5b5cfbec764f28aa",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 102,
+        "column": 34,
+        "sink": "property:textContent",
+        "expression": "value",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "3cf1c9a93d603a6b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 107,
+        "column": 34,
+        "sink": "call:setAttribute",
+        "expression": "value",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "af38cc9abed15b6c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 112,
+        "column": 34,
+        "sink": "call:setAttribute",
+        "expression": "value",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "e46c10852e86aa39",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 117,
+        "column": 34,
+        "sink": "property:textContent",
+        "expression": "value",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "264aec5944d667e9",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 122,
+        "column": 34,
+        "sink": "property:textContent",
+        "expression": "value",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "645f66d5e26cee9b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 162,
+        "column": 3,
+        "sink": "call:setAttribute",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "13db9eddcd68461c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 163,
+        "column": 3,
+        "sink": "property:title",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "c1ab71873a2abb31",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 164,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "revealed ? authenticationCopy.hidePasswordAction : authenticationCopy.showPasswordAction",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "13228e547f85bda3",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 335,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "nominalDimensionsCopy.legend",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "f662ebb32d381e0b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 339,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "nominalDimensionsCopy.note",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "8ff14a3805f1ee4f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 442,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.choiceOptionsNote",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "1987e873dd2c4e70",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 456,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "choice.available ? hierarchyEditorCopy.choiceAvailable : hierarchyEditorCopy.choiceUnavailable",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "702c40498072e25d",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 510,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.newSection",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "ef62d8688317ae7c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 520,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.removeItem",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "751851fdd0d29f01",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 596,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.moveSectionToNewGroup",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "9a5b45eaf5794427",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 603,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.mergeSection",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "5fc9a67c51f3e6b9",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 661,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.mergeGroup",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "40ee45fa413b3124",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 669,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.stagePanelNote",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b080132e8ddc230a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 683,
+        "column": 3,
+        "sink": "call:setAttribute",
+        "expression": "hierarchyEditorCopy.availableItemsAriaLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "659b9e1af81648a3",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 685,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.availableItemsHeading",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "2a6f31bc42970aad",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 688,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.availableItemsHint",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b62a58021f8cd361",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 708,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.addItem",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "5bb1619386097152",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 717,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.allItemsPlaced",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "6b18e9ffc1f29153",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 766,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.removeStage",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "37081939f4349b6e",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 790,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "disabledReason",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "90ff0170580050a0",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 801,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.emptyStageHint",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "ac9ff692c478f1c4",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 809,
+        "column": 3,
+        "sink": "call:setAttribute",
+        "expression": "hierarchyEditorCopy.newStageTypeLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "a9e4b191958b9a8a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 811,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.newStageTypes[option.value] || option.textContent",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "9483ec39934ffe35",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 814,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hierarchyEditorCopy.addStage",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "e37c57d14eed3e68",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 882,
+        "column": 49,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.handleMaterialsHeading",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "213ba6869731ac02",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 904,
+        "column": 71,
+        "sink": "property:textContent",
+        "expression": "objectAssetsCopy.defaultSelection",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "6a3f393318ca1f9c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 913,
+        "column": 47,
+        "sink": "property:textContent",
+        "expression": "objectAssetsCopy.previewUnavailable",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "fc13ed32ca8b64ba",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 914,
+        "column": 60,
+        "sink": "property:textContent",
+        "expression": "objectAssetsCopy.emptyPreview",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "a66549f1a91b8c54",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 970,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "finishAvailabilityCopy.globalAvailabilityPolicy",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "d31d1ede9a76ba19",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 997,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "finishAvailabilityCopy.localAssociationPolicy",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "3e07bc7c712888f3",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1009,
+        "column": 129,
+        "sink": "property:textContent",
+        "expression": "paginationCopy.previous",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "2890dc0d5110107e",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1012,
+        "column": 117,
+        "sink": "property:textContent",
+        "expression": "paginationCopy.next",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "4d70aca9625dc7a7",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1031,
+        "column": 58,
+        "sink": "helper:setMessage",
+        "expression": "materialAvailabilityCopy.lastMaterialValidation",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "f9601ea7ded74c1b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1072,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.colorDisabledReason",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "e7fd0574033d156b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1084,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.noColorDisabledReason",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "76b960a59d26e0d3",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1089,
+        "column": 79,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.onlyColor",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b0eb07c9625c763e",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1094,
+        "column": 56,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.validForSummary",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "4f15d58aaeac4187",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1104,
+        "column": 137,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.removeMaterial",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "92af832cef205cb6",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1127,
+        "column": 78,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.handleAvailabilityNote",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "c061d4b829e77556",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1140,
+        "column": 80,
+        "sink": "property:textContent",
+        "expression": "materialAvailabilityCopy.baseboardAvailabilityNote",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "37e64fcdcbfdfd92",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1205,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.dependenciesHeading",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "8ba28f42a5e5193d",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1206,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.dependenciesHint",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "e76f204f05c85cf8",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1207,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.addDependency",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "0feb9f9502847731",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1212,
+        "column": 51,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.dependencyItemHeading",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "c68c947b9a59ad5c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1214,
+        "column": 147,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.removeDependency",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "04c8445eeea9ed35",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1220,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.eventsHeading",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "306b4ef03c19d81a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1221,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.eventsHint",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "0ec9c26f005e04df",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1222,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.addEvent",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "e07278517d0e0d70",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1229,
+        "column": 51,
+        "sink": "property:textContent",
+        "expression": "legacyDepth ? rulesCopy.eventHeadings.legacyDepth : stateChange ? rulesCopy.eventHeadings.stateChange : rulesCopy.eventHeadings.dimension",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b264ad055718beab",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1249,
+        "column": 137,
+        "sink": "property:textContent",
+        "expression": "rulesCopy.removeEvent",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b94c7f190bcec325",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1280,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "viewerBasePricePublicationCopy.title",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "e8ab91991471a77a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1293,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "publicationInput.disabled\n    ? viewerBasePricePublicationCopy.requiresV5\n    : viewerBasePricePublicationCopy.explanation",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "2607141ea6c1b7a1",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1301,
+        "column": 51,
+        "sink": "property:textContent",
+        "expression": "pricingEditorCopy.roleLabels[role]",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "f05363ace554e612",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1359,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "pricingEditorCopy.publishedValuesNotice",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "d4e5256b9ffcc9f8",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1556,
+        "column": 106,
+        "sink": "helper:setMessage",
+        "expression": "materialAvailabilityCopy.lastHandleAvailabilityValidation",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "e044f8518d231845",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1600,
+        "column": 17,
+        "sink": "native-dialog:prompt",
+        "expression": "hierarchyEditorCopy.newStagePrompt",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "56213d480274d5e5",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1600,
+        "column": 17,
+        "sink": "native-dialog:prompt-default",
+        "expression": "defaultLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "632e6f0998676abf",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1608,
+        "column": 17,
+        "sink": "native-dialog:prompt",
+        "expression": "materialAvailabilityCopy.createPrompt",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "8d586357faeffa9b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1608,
+        "column": 17,
+        "sink": "native-dialog:prompt-default",
+        "expression": "materialAvailabilityCopy.createDefault",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "f6536d89683da6d5",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1654,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "publicationSwitch.checked\n      ? viewerBasePricePublicationCopy.enabledDraft\n      : viewerBasePricePublicationCopy.disabledDraft",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "35793dbdba5e4b15",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1674,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "pricingEditorCopy.typeChangedResetNotice",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "d6446d165d173980",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1722,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "adminLoadCopy.retryLoad",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "b465e7ac0905e205",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1756,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "type === \"invite\"\n    ? authenticationCopy.inviteTitle\n    : authenticationCopy.recoveryTitle",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "0dfc57022844cd92",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1759,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "type === \"invite\" ? authenticationCopy.acceptInvite : authenticationCopy.updatePassword",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "0af6721d2d68f2e2",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1766,
+        "column": 3,
+        "sink": "helper:setMessage",
+        "expression": "authenticationCopy.loginProgress",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "2c63df8d515b99c7",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1779,
+        "column": 22,
+        "sink": "helper:setMessage",
+        "expression": "authenticationCopy.missingEmail",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "a25e7fd2ebd48fa7",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1782,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "authenticationCopy.recoverySuccess",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "cccffc5ca532caf4",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1888,
+        "column": 7,
+        "sink": "helper:setMessage",
+        "expression": "nominalDimensionsCopy.invalidValueMessage",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "0801301a97dde0a2",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1954,
+        "column": 19,
+        "sink": "native-dialog:prompt",
+        "expression": "hierarchyEditorCopy.newSectionPrompt",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "9bbcebd44556c436",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 1976,
+        "column": 19,
+        "sink": "native-dialog:prompt",
+        "expression": "hierarchyEditorCopy.newGroupPrompt",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "46df2f373ff037b5",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2024,
+        "column": 25,
+        "sink": "native-dialog:confirm",
+        "expression": "publicationCopy.handlesConfirmation",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "d01e88810547674f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2028,
+        "column": 9,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.handlesCancelled",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "6b5b9f4ae306ca6b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2033,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.handlesRechecking",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "8177d00939f5166c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2053,
+        "column": 7,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.handlesAlreadyPersisted",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "6b20599f18a5b35c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2063,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.handlesPersisting",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "23d7fa8b2f996d0c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2096,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "hasLocalDraft ? publicationCopy.handlesPersistedWithDraft : publicationCopy.handlesPersisted",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "faeffe4244405518",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2124,
+        "column": 7,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.hierarchyPublishing",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "8ba94d2e15559b7d",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2158,
+        "column": 7,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.hierarchyPublished",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "ae04f5f902cd07aa",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2177,
+        "column": 9,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.hierarchyDraftBlocked",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "5a6c49f08d2bb81b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2185,
+        "column": 9,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.pricePublicationBlocked",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "6ce2126185d4782c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2195,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.compatiblePublishing",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "0a1fe946ae482274",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+        "line": 2213,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "publicationCopy.compatiblePublished",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "d49834399afb3aa2",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 18,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "label",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "f290be0c31e40331",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 29,
+        "column": 7,
+        "sink": "property:textContent",
+        "expression": "title",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "f431fd90c75c398f",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 112,
+        "column": 28,
+        "sink": "helper:addGroup",
+        "expression": "copy(\"navigation.privateMenu.privatePages\", \"Páginas privadas\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "1952e416013f806f",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 115,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateMenu.configurator\", \"Configurador\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "4b8f75b5274c4963",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 116,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateMenu.administration\", \"Administração\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "fbb10db349799c37",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 117,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateMenu.manageAccesses\", \"Gerenciar acessos\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "c7e84e8b8e185f0e",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 119,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateMenu.configurator\", \"Configurador\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "d97b5e2a41aa32a9",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 120,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateMenu.manageAccesses\", \"Gerenciar acessos\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "c91c2735f986e33e",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 122,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateMenu.configurator\", \"Configurador\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "487aa49b71e50c74",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 126,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "copy(\"navigation.privateAccessState.loading\", \"Verificando acesso…\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "5c783aa0523e3203",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 131,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "23d6635a319cfe72",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 134,
+        "column": 29,
+        "sink": "helper:makeLink",
+        "expression": "copy(\"navigation.privateAccessState.anonymousAdminEntry\", \"Entrar na administração\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "319eb06f793188fb",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 138,
+        "column": 9,
+        "sink": "property:textContent",
+        "expression": "copy(\"navigation.privateAccessState.denied\", \"Esta conta não tem acesso às páginas de gestão.\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Fixed status/validation/result text from the approved source review; dynamic values and mixed message templates are excluded."
+      }
+    },
+    {
+      "id": "ff3ebfdf85f08c2d",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 141,
+        "column": 27,
+        "sink": "helper:addGroup",
+        "expression": "copy(\"navigation.privateMenu.publicPages\", \"Páginas públicas\")",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "7b2892366f1c1353",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 142,
+        "column": 67,
+        "sink": "helper:makeLink",
+        "expression": "label",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "64c3f76d7f836c82",
+      "expected": {
+        "source": "app/core/private-navigation.js",
+        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
+        "line": 152,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "label",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "7e0ddb16b4946155",
+      "expected": {
+        "source": "app/core/ui-theme.js",
+        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "line": 64,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "format(TOGGLE_ARIA, labels)",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/",
+          "/about/",
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/",
+          "/how-it-works/",
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Fixed accessible control label from the approved source review; no user-entered or data-backed value is included."
+      }
+    },
+    {
+      "id": "acc7e11a9ff755f3",
+      "expected": {
+        "source": "app/core/ui-theme.js",
+        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "line": 65,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "format(TOGGLE_TITLE, labels)",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/",
+          "/about/",
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/",
+          "/how-it-works/",
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "869573d83b1fae35",
+      "expected": {
+        "source": "app/core/ui-theme.js",
+        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "line": 68,
+        "column": 17,
+        "sink": "property:textContent",
+        "expression": "FULL[mode]",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/",
+          "/about/",
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/",
+          "/how-it-works/",
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    },
+    {
+      "id": "295d517f064a63eb",
+      "expected": {
+        "source": "app/core/ui-theme.js",
+        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "line": 69,
+        "column": 18,
+        "sink": "property:textContent",
+        "expression": "SHORT[mode]",
+        "owner": "shared-runtime",
+        "routeConsumers": [
+          "/",
+          "/about/",
+          "/access/",
+          "/access/manage",
+          "/admin",
+          "/config/",
+          "/how-it-works/",
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed Admin UI text from the approved source review; bounded to the identified finite source/output."
+      }
+    }
+  ]
+}
