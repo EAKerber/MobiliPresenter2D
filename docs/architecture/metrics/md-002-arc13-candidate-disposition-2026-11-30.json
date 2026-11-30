@@ -1,0 +1,727 @@
+{
+  "schema": "PlanV09ARC13CandidateDisposition/1",
+  "capturedOn": "2026-11-30",
+  "purpose": "Delegated technical disposition and current evidence readback for the historical 21-row ARC-13 menu/theme candidate sample.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "blob": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+    },
+    "userDelegation": {
+      "source": "explicit user instruction in this thread",
+      "scope": "make bounded common-sense decisions for inventory classification",
+      "limit": "working inventory only; no production authorization or claim of full-plan completion"
+    },
+    "sample": {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "path": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-v2-2026-11-30.json",
+      "blob": "a1074876d0428418aad3f892bf30a788f7955207",
+      "sampleSchema": "PlanV09ObligationSample/1"
+    }
+  },
+  "pinnedRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "productDevelopment": {
+      "sha": "4a91df85626838b78ca296a7d585a64f02056207",
+      "treeSha": "a42c487c65e77f8660cae49e15a8bde7f0033934"
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "slice": {
+    "contract": "ARC-13",
+    "consumers": [
+      {
+        "consumerId": "public-home",
+        "route": "/",
+        "authoredPage": "architecture/pages/root.page.html",
+        "generatedOutput": "app/index.html"
+      },
+      {
+        "consumerId": "public-about",
+        "route": "/about/",
+        "authoredPage": "architecture/pages/about.page.html",
+        "generatedOutput": "app/about/index.html"
+      },
+      {
+        "consumerId": "public-how-it-works",
+        "route": "/how-it-works/",
+        "authoredPage": "architecture/pages/how-it-works.page.html",
+        "generatedOutput": "app/how-it-works/index.html"
+      }
+    ],
+    "obligationsPerConsumer": 7,
+    "obligationCount": 21,
+    "sampleUnit": "contract × actual route consumer × atomic acceptance criterion",
+    "disposition": "All 21 rows are supported for this bounded working inventory.",
+    "rationale": "The exact current browser gate covers dynamic states and visible link labels; the ARC-13 integrity run covers unchanged catalog, theme/menu, source-authority and inventory inputs. Each visible link key is independently asserted; shared gates do not collapse route-level outputs.",
+    "provenance": "This is a delegated agent assessment, not a human approval or canonical full-scope denominator."
+  },
+  "rows": [
+    {
+      "obligationId": "ARC13-public-home-menu-landmark-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "menu-landmark-name",
+      "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-menu-toggle-state-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "menu-toggle-state-name",
+      "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-about-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.about",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Quem somos\" for navigation.about in the / route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-environments-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.environments",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Ambientes\" for navigation.environments in the / route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-primary-navigation-how-it-works-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.howItWorks",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Como funciona\" for navigation.howItWorks in the / route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-accessible-name-title",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "theme-accessible-name-title",
+      "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-home-theme-mode-label-content",
+      "contractId": "ARC-13",
+      "consumerId": "public-home",
+      "route": "/",
+      "criterionFamily": "theme-mode-label-content",
+      "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-landmark-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "menu-landmark-name",
+      "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-menu-toggle-state-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "menu-toggle-state-name",
+      "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-about-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.about",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Quem somos\" for navigation.about in the /about/ route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-environments-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.environments",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Ambientes\" for navigation.environments in the /about/ route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-primary-navigation-how-it-works-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.howItWorks",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Como funciona\" for navigation.howItWorks in the /about/ route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-accessible-name-title",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "theme-accessible-name-title",
+      "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-about-theme-mode-label-content",
+      "contractId": "ARC-13",
+      "consumerId": "public-about",
+      "route": "/about/",
+      "criterionFamily": "theme-mode-label-content",
+      "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-landmark-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "menu-landmark-name",
+      "criterion": "The generated public navigation landmark exposes the approved pt-BR catalog name “Navegação principal” before JavaScript.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-menu-toggle-state-name",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "menu-toggle-state-name",
+      "criterion": "The generated menu button starts with the approved closed-state name “Abrir menu”; when JavaScript changes expanded state, its accessible name switches to the matching open/close catalog value.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-about-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.about",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Quem somos\" for navigation.about in the /how-it-works/ route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-environments-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.environments",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Ambientes\" for navigation.environments in the /how-it-works/ route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-primary-navigation-how-it-works-copy",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "primary-navigation-link-copy:navigation.howItWorks",
+      "criterion": "The generated primary navigation exposes the approved visible pt-BR catalog value \"Como funciona\" for navigation.howItWorks in the /how-it-works/ route.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-accessible-name-title",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "theme-accessible-name-title",
+      "criterion": "After initialization and mode changes, the control’s accessible name and title describe the current and next modes using canonical catalog values.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY",
+        "DEV-PUBLIC-NAV"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "ARC13-public-how-it-works-theme-mode-label-content",
+      "contractId": "ARC-13",
+      "consumerId": "public-how-it-works",
+      "route": "/how-it-works/",
+      "criterionFamily": "theme-mode-label-content",
+      "criterion": "After theme initialization, the control’s full/compact text nodes are populated from the canonical catalog for auto, light, and dark modes.",
+      "linkedGateIds": [
+        "ARC13-INTEGRITY"
+      ],
+      "disposition": "supported_for_bounded_working_inventory",
+      "humanApproved": false,
+      "canonicalDenominatorIncluded": false,
+      "implementationComplete": false,
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    }
+  ],
+  "overlapAndCounting": {
+    "publicRoutes": 3,
+    "criteriaPerRoute": 7,
+    "candidateRows": 21,
+    "sharedRuntime": "The header, menu, theme control and workflow implementations are shared across routes; do not multiply implementation effort by route.",
+    "distinctAcceptance": "The three visible link keys (about, environments, howItWorks) remain separate per-route criteria because each can fail independently.",
+    "sharedGateRule": "Record each shared workflow once and link it to all rows it actually covers.",
+    "historicSamples": "This v2 sample supersedes earlier 12-row and 15-row drafts; never sum them."
+  },
+  "planCrosswalk": {
+    "mappingStatus": "context_only_not_a_1_to_1_register_mapping",
+    "directContract": "ARC-13",
+    "relatedObjectives": [
+      {
+        "id": "LOC-001",
+        "relation": "candidate inventory/source/consumer mapping; slice only, does not close the 1,026-candidate inventory DoD"
+      },
+      {
+        "id": "LOC-002",
+        "relation": "semantic classification of UI/accessibility text; slice only"
+      },
+      {
+        "id": "LOC-004",
+        "relation": "static generated navigation content is relevant context, not a 1:1 row-to-objective mapping"
+      },
+      {
+        "id": "LOC-005",
+        "relation": "dynamic menu/theme state copy is relevant context, not a 1:1 row-to-objective mapping"
+      }
+    ],
+    "foundation": {
+      "id": "LOC-003",
+      "status": "done_in_register",
+      "treatment": "canonical catalog is source authority; do not add it again as a new obligation"
+    },
+    "registerRollup": "These 21 candidate rows are not 21 of the 125 registered plan IDs. No row-to-ID mapping or denominator addition is claimed."
+  },
+  "currentEvidence": {
+    "arc13Integrity": {
+      "workflow": ".github/workflows/arc13-inventory-integrity.yml",
+      "currentWorkflowBlob": "d6839970c84e0882358c43699d46fe57fae398a9",
+      "runId": 46502228088,
+      "runNumber": 377,
+      "event": "push",
+      "headSha": "d9f5cbfb1495d4217eeba4c490a0defa4ae6ee98",
+      "conclusion": "success",
+      "job": "inventory",
+      "jobConclusion": "success",
+      "scope": "source-map normalization, catalog/theme/menu contracts, source authority, inventory reproducibility/provenance",
+      "currentApplicability": "The compare from d9f5cbf to current development has only three documentation changes and tests/ci/public-navigation-semantic-browser.mjs. ARC-13 workflow and its tests/ui-theme-contract.cjs, tests/arc03c-source-authority.test.mjs, source, and catalog inputs are unchanged."
+    },
+    "publicNavigation": {
+      "workflow": ".github/workflows/development-public-navigation-semantic.yml",
+      "currentWorkflowBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+      "runId": 46506016758,
+      "runNumber": 153,
+      "event": "push",
+      "headSha": "4a91df85626838b78ca296a7d585a64f02056207",
+      "conclusion": "success",
+      "job": "public-nav-contract",
+      "jobConclusion": "success",
+      "coverage": "124 scenarios across Chromium and WebKit; verifies public routes and theme/menu states, including visible exact-name checks for Ambientes, Como funciona and Quem somos."
+    },
+    "mainOnlyGate": {
+      "workflow": ".github/workflows/nav005-public-header-browser.yml",
+      "currentWorkflowBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+      "treatment": "main-only gate; not counted as current development PR evidence"
+    },
+    "priorAddendum": {
+      "path": "docs/architecture/metrics/md-002-arc13-theme-gate-readback-2026-11-30.json",
+      "blob": "6374a94866628f9c2a27da46a85b553e998ee9f2",
+      "treatment": "retained as historical; this artifact supersedes its old NAV run #150/current-source pins with #153 and current development pins"
+    }
+  },
+  "sourceReadback": {
+    "method": "Fetched each sample source/test/workflow path from exact main and development refs.",
+    "mainPinPairsVerified": 15,
+    "developmentPaths": 17,
+    "developmentPinsMatchingSample": 15,
+    "developmentPinsUpdatedSinceSample": [
+      {
+        "path": "tests/ui-theme-contract.cjs",
+        "previousBlob": "6e4f61a69760c1600d5b09cc4c1cabeaed34855b",
+        "currentBlob": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb"
+      },
+      {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "previousBlob": "e4c3fea49c9b8a9b19940ae2a662ee1aba6dd67c",
+        "currentBlob": "223367d2dc4cd40c34410074bc79bbf5e0e7369c"
+      }
+    ],
+    "currentDevelopmentBlobs": [
+      {
+        "path": "architecture/fragments/primary-header.fragment.html",
+        "sampleDevelopmentBlob": "141f30c9a32ea582f8e0a30a24955ca598667108",
+        "currentDevelopmentBlob": "141f30c9a32ea582f8e0a30a24955ca598667108",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "app/core/ui-copy.js",
+        "sampleDevelopmentBlob": "3f653a3c08e56cff966b976117b403cd6c936141",
+        "currentDevelopmentBlob": "3f653a3c08e56cff966b976117b403cd6c936141",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "app/core/ui-theme.js",
+        "sampleDevelopmentBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "currentDevelopmentBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "app/landing/header-menu.js",
+        "sampleDevelopmentBlob": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "currentDevelopmentBlob": "b56900009aca9cc7212b5f2134a310ff539be86b",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "architecture/pages/root.page.html",
+        "sampleDevelopmentBlob": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "currentDevelopmentBlob": "c438e9b14ddf1692ddf2b86916e99f98f2887266",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "architecture/pages/about.page.html",
+        "sampleDevelopmentBlob": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "currentDevelopmentBlob": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "architecture/pages/how-it-works.page.html",
+        "sampleDevelopmentBlob": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "currentDevelopmentBlob": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "app/index.html",
+        "sampleDevelopmentBlob": "a31beed14383005a2fc88514c002c95c931f316d",
+        "currentDevelopmentBlob": "a31beed14383005a2fc88514c002c95c931f316d",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "app/about/index.html",
+        "sampleDevelopmentBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+        "currentDevelopmentBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "app/how-it-works/index.html",
+        "sampleDevelopmentBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+        "currentDevelopmentBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "tests/arc03c-source-authority.test.mjs",
+        "sampleDevelopmentBlob": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995",
+        "currentDevelopmentBlob": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995",
+        "matchesSamplePin": true
+      },
+      {
+        "path": "tests/ui-theme-contract.cjs",
+        "sampleDevelopmentBlob": "6e4f61a69760c1600d5b09cc4c1cabeaed34855b",
+        "currentDevelopmentBlob": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb",
+        "matchesSamplePin": false
+      },
+      {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "sampleDevelopmentBlob": "e4c3fea49c9b8a9b19940ae2a662ee1aba6dd67c",
+        "currentDevelopmentBlob": "223367d2dc4cd40c34410074bc79bbf5e0e7369c",
+        "matchesSamplePin": false
+      },
+      {
+        "path": "tools/arc13/ui-copy-contract.test.mjs",
+        "sampleDevelopmentBlob": "8f67755d5e6f2ee1fbca83489745dbaa58754b88",
+        "currentDevelopmentBlob": "8f67755d5e6f2ee1fbca83489745dbaa58754b88",
+        "matchesSamplePin": true
+      },
+      {
+        "path": ".github/workflows/arc13-inventory-integrity.yml",
+        "sampleDevelopmentBlob": "d6839970c84e0882358c43699d46fe57fae398a9",
+        "currentDevelopmentBlob": "d6839970c84e0882358c43699d46fe57fae398a9",
+        "matchesSamplePin": true
+      },
+      {
+        "path": ".github/workflows/development-public-navigation-semantic.yml",
+        "sampleDevelopmentBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+        "currentDevelopmentBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc",
+        "matchesSamplePin": true
+      },
+      {
+        "path": ".github/workflows/nav005-public-header-browser.yml",
+        "sampleDevelopmentBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+        "currentDevelopmentBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52",
+        "matchesSamplePin": true
+      }
+    ]
+  },
+  "registerStateAtCapture": {
+    "registeredIds": 125,
+    "uniqueIds": 125,
+    "reconciliationCounts": {
+      "done": 22,
+      "partial": 34,
+      "unreviewed": 69
+    },
+    "interpretation": "Status counts only; not a weighted completion percentage or throughput."
+  },
+  "effort": {
+    "activeMinutes": null,
+    "waitingMinutes": null,
+    "reworkMinutes": null,
+    "status": "not_measured",
+    "forecast": "not_estimable_yet",
+    "reason": "The candidate rows are not a complete unique-obligation denominator, and no comparable prospective human effort/capacity sample exists."
+  },
+  "exclusions": [
+    "Viewer, Admin and Configurator consumers.",
+    "Visual equivalence ARC-04.",
+    "Full ARC-13 consumer/route inventory and full MD-002 denominator.",
+    "Production publication, identity/blob boundaries, or behavior beyond the cited preview evidence."
+  ],
+  "nextAction": "Continue MD-002 with a separate route/consumer slice. First establish an explicit row-to-register-ID crosswalk; then review Viewer publication/consumer obligations and keep ARC-04 visual equivalence separate. Keep MD-002 and all related full IDs partial.",
+  "readbackReconciliation": {
+    "latestM2DRun": {
+      "workflow": "Development M2D Operations live snapshot",
+      "runId": 46492163887,
+      "runNumber": 53,
+      "recordedDevelopmentSha": "8f90efcebcd13a8530f373be924de0ec545af7bd",
+      "conclusion": "success"
+    },
+    "discrepancy": "At that same recorded development SHA, direct counting of the 125 entries gives 22 done, 34 partial, 69 unreviewed, while the embedded pilotControl.registerReconciliation said 22/33/70.",
+    "correction": "The new register summary corrects only the aggregate to the direct entry counts. No individual plan-ID reconciliation state changes."
+  }
+}

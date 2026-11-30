@@ -323,9 +323,14 @@
           "source": "docs/architecture/metrics/md-002-arc13-theme-gate-readback-2026-11-30.json",
           "sha": "6374a94866628f9c2a27da46a85b553e998ee9f2",
           "detail": "Current Product development tree e7a449b is identical to the PR #716 tree whose exact-tree public navigation gate run #150 passed 124 Chromium/WebKit scenarios. ARC-13 run #377 passed on d9f5cbf; compare to current development shows only tests/ci/public-navigation-semantic-browser.mjs changed, outside ARC-13 workflow inputs, while the tested ARC-13 contract/unit source pins remain unchanged. The visible mode label and dynamic aria-label/title gaps are covered by browser and unit assertions. The 21 rows remain candidates with no human dispositions; sample scope remains public Home/About/How-it-works only."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-candidate-disposition-2026-11-30.json",
+          "sha": "e37aa5f48cfc41a9ec1fe30566413d42ee4b4bf8",
+          "detail": "Delegated technical disposition at Product development@4a91df85626838b78ca296a7d585a64f02056207: all 21 rows in historical ARC-13 menu/theme v2 are supported for the bounded three-route working inventory. Current NAV-004/005 run #46506016758 passed on the exact development head with 124 Chromium/WebKit cases; ARC-13 run #46502228088 passed on d9f5cbf, and its workflow/test/source inputs are unchanged at current development. Fifteen current main source pins match; development has 15/17 pins matching the historical sample and two test pins superseded. This does not create 21 register IDs, approve the full inventory, close MD-002, or measure effort."
         }
       ],
-      "nextAction": "Review applicability and proof coverage for the 21 ARC-13 candidates; record human dispositions with exact consumer and acceptance evidence. Continue the ARC-by-ARC crosswalk with ARC-04 and Viewer separate; keep MD-002 partial until the candidate scope and remaining route families are dispositioned."
+      "nextAction": "Record an explicit row-to-register-ID crosswalk before any 125-ID roll-up; then continue with a separate Viewer publication/consumer slice, keeping ARC-04 visual equivalence separate. The 21 ARC-13 rows are supported only for the bounded working inventory; keep MD-002 and full plan IDs partial until their full DoD is proven."
     },
     {
       "order": 6,
@@ -3996,9 +4001,11 @@
     "registerReconciliation": {
       "registeredIds": 125,
       "done": 22,
-      "partial": 33,
-      "unreviewed": 70,
-      "meaning": "reconciliation states, not the obligation denominator or throughput"
+      "partial": 34,
+      "unreviewed": 69,
+      "meaning": "Direct counts from entries[].reconciliation in Product development at capture SHA 4a91df85626838b78ca296a7d585a64f02056207; status counts, not the unique obligation denominator or throughput.",
+      "sourceRef": "development",
+      "sourceSha": "4a91df85626838b78ca296a7d585a64f02056207"
     },
     "measurement": {
       "humanActiveMinutes": "not_measured",
