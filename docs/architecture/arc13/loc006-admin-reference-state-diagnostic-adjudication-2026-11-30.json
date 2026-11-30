@@ -1,0 +1,268 @@
+{
+  "schema": "ARC13LOC006AdminReferenceStateDiagnosticAdjudication/1",
+  "capturedAt": "2026-11-30",
+  "authority": "independent-source-and-sink-review",
+  "purpose": "Bounded adjudication of 10 fixed Admin reference/state/label candidates and 8 diagnostic sinks. Diagnostic outputs are not treated as fixed copy.",
+  "capturedDevelopment": {
+    "ref": "development",
+    "commit": "eb9666a355bf90563e8137e0e15cdeb5a7354629"
+  },
+  "lineage": {
+    "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2214Z.json",
+    "blob": "80269b4947ae77b35d424b1fd86ae4032b2fd70a",
+    "groups": [
+      "fixedAdminUiAccessibility",
+      "diagnosticsErrors"
+    ],
+    "candidateCounts": {
+      "fixedAdminUiAccessibility": 45,
+      "diagnosticsErrors": 8
+    }
+  },
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "gitBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "totalEntries": 1035,
+    "generatedClassificationsRemain": "unreviewed"
+  },
+  "sourcePins": {
+    "app/admin.html": {
+      "gitBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "sha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
+    },
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    }
+  },
+  "summary": {
+    "reviewed": 18,
+    "excludedOrHeld": 64,
+    "byCategory": {
+      "identifier-or-reference": 6,
+      "system-message": 2,
+      "ui-visible": 2,
+      "diagnostic": 8
+    },
+    "excludedRationale": "The other 64 unresolved IDs remain in their queue groups; data-bearing and mixed-authority strings, references or templates are not promoted to fixed UI copy."
+  },
+  "items": [
+    {
+      "id": "c09168c1308deb89",
+      "source": "app/admin.html",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+      "line": 64,
+      "column": 131,
+      "sink": "text:code",
+      "expression": "admin",
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "A saída é um identificador de papel/tipo ou uma referência de ativo; não é rótulo de interface e permanece fora do catálogo de copy."
+    },
+    {
+      "id": "58c1e4517b3c3aa5",
+      "source": "app/admin.html",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+      "line": 80,
+      "column": 214,
+      "sink": "attribute:value",
+      "expression": "custom",
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "A saída é um identificador de papel/tipo ou uma referência de ativo; não é rótulo de interface e permanece fora do catálogo de copy."
+    },
+    {
+      "id": "5e341181d884abbd",
+      "source": "app/admin.html",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+      "line": 80,
+      "column": 246,
+      "sink": "attribute:value",
+      "expression": "finishes",
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "A saída é um identificador de papel/tipo ou uma referência de ativo; não é rótulo de interface e permanece fora do catálogo de copy."
+    },
+    {
+      "id": "c73f155ce1e7f142",
+      "source": "app/admin.html",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f",
+      "line": 80,
+      "column": 280,
+      "sink": "attribute:value",
+      "expression": "services",
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "A saída é um identificador de papel/tipo ou uma referência de ativo; não é rótulo de interface e permanece fora do catálogo de copy."
+    },
+    {
+      "id": "d1e52b733afa30fa",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 233,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "errors[0]",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "b4f439dbf3d61335",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 636,
+      "column": 5,
+      "sink": "property:textContent",
+      "expression": "value === 2 ? hierarchyEditorCopy.groupColumnOptions.two : hierarchyEditorCopy.groupColumnOptions.one",
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "Rótulo fixo da interface selecionado entre alternativas finitas, sem transportar nome ou valor editável."
+    },
+    {
+      "id": "a0deeeee5fb29260",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 905,
+      "column": 103,
+      "sink": "property:textContent",
+      "expression": "path",
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "A saída é um identificador de papel/tipo ou uma referência de ativo; não é rótulo de interface e permanece fora do catálogo de copy."
+    },
+    {
+      "id": "bc3cd1f158089f24",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1090,
+      "column": 118,
+      "sink": "property:textContent",
+      "expression": "path",
+      "classification": "identifier-or-reference",
+      "state": "reviewed",
+      "rationale": "A saída é um identificador de papel/tipo ou uma referência de ativo; não é rótulo de interface e permanece fora do catálogo de copy."
+    },
+    {
+      "id": "959e0177ad5556da",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1344,
+      "column": 7,
+      "sink": "property:textContent",
+      "expression": "percentage ? \"%\" : \"R$\"",
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "Rótulo fixo da interface selecionado entre alternativas finitas, sem transportar nome ou valor editável."
+    },
+    {
+      "id": "60c3957a1bdcb304",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1430,
+      "column": 3,
+      "sink": "helper:setMessage",
+      "expression": "repair?.ok && repair.needed\n      ? adminLoadCopy.handlesRepairNeeded\n      : published.schemaVersion === hierarchyCore.SCHEMA\n        ? adminLoadCopy.version5Loaded\n        : adminLoadCopy.hierarchyDraftLoaded",
+      "classification": "system-message",
+      "state": "reviewed",
+      "rationale": "Texto fixo de estado ou validação selecionado por estado finito; representa uma mensagem operacional do Admin."
+    },
+    {
+      "id": "7115e00760c631c8",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1596,
+      "column": 41,
+      "sink": "helper:setMessage",
+      "expression": "hierarchyEditorCopy.stageLimitValidation.replace(\"{limit}\", \"12\")",
+      "classification": "system-message",
+      "state": "reviewed",
+      "rationale": "Texto fixo de estado ou validação selecionado por estado finito; representa uma mensagem operacional do Admin."
+    },
+    {
+      "id": "8f602052fb3d9d89",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1717,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "4d0fd2c7c6c2d65f",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1771,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || authenticationCopy.loginFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "fb24011290b5eef5",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1784,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || authenticationCopy.recoveryFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "90d48dcb8d8dfc49",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1798,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || authenticationCopy.updatePasswordFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "8f5ad6afc8603eb5",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 2102,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || publicationCopy.handlesFailureFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "00c7edb670ab7e0d",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 2216,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || publicationCopy.publicationFailureFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    },
+    {
+      "id": "d2445b694e5363d3",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 2251,
+      "column": 5,
+      "sink": "helper:setMessage",
+      "expression": "error.message || authenticationCopy.accessInitializationFallback",
+      "classification": "diagnostic",
+      "state": "reviewed",
+      "rationale": "O sink recebe objeto/erro de validação, Identity, API ou persistência. Classifica a função diagnóstica, não afirma que o conteúdo emitido é copy fixa ou seguro para catalogar."
+    }
+  ]
+}
