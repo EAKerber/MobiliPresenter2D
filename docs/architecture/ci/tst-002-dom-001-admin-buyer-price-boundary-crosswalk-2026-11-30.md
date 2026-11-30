@@ -27,12 +27,13 @@
 | `.github/workflows/viewer-base-price-contract-gate.yml` | `150ab1df45360af81ef05b6418422290d2d1692a` |
 | `.github/workflows/buyer-configuration-boundary.yml` | `ed4917c6054c97ac705899f4ef5b503b698d73e7` |
 | `.github/workflows/development-viewer-price-gate.yml` | `83425307d97dc8a5dffc76caade44cc7adc26c71` |
+| `.github/workflows/flow-layout-browser.yml` | `b3e9bff718d1e376a412987f38526fbd52fa1398` |
 
 ## What each boundary establishes
 
 - **Admin authoring and UI readback:** the Viewer price switch is disabled only for non-V5 sources, defaults off when the V5 permission is absent, and changes a draft without saving. The Admin browser test saves and reloads a typed `frontFinishAdjustment` amount. It does not save/reload an `itemBase` amount or persist the switch in the same browser scenario.
 - **Public Viewer permission and projection:** `viewerPricePublication.enabled` is the explicit public-Viewer permission. The V5 save unit test covers valid ON/OFF persistence/readback against a stub store. The projection test covers the narrow public DTO, valid/invalid price entries, and revocation when switched off. These do not prove real Netlify Blob behavior.
-- **Private Buyer projection:** `published-buyer-projection.js` builds a distinct `BuyerConfiguratorPayload 1.0` with typed `pricingRules`. The Buyer endpoint enforces the separate grant/session boundary before returning that projection. The Buyer browser script manually constructs an in-memory V5 record with an `itemBase` amount and asserts the rendered amount; it does not consume the record produced by the Admin save/readback browser scenario.
+- **Private Buyer projection:** `published-buyer-projection.js` builds a distinct `BuyerConfiguratorPayload 1.0` with typed `pricingRules`. The Buyer endpoint enforces the separate grant/session boundary before returning that projection. The Buyer browser script manually constructs an in-memory V5 record with an `itemBase` amount, calls the real Buyer projection, intercepts `/api/buyer-configuration` to return that fixture, and asserts the rendered amount. This exercises the Buyer page and renderer but bypasses the grant-protected endpoint; it does not consume the record produced by the Admin save/readback browser scenario.
 - **Do not conflate the permissions:** the public Viewer flag controls only the public Viewer DTO. Buyer access is controlled by its temporary-session/grant boundary. Current Buyer projection accepts V5 pricing independently of `viewerPricePublication`; the public-Viewer OFF state is not the Buyer access rule.
 
 ## Overlap and remaining seam
@@ -47,8 +48,9 @@ The specific unproven seam is whether one exact V5 record containing an Admin-au
 - `viewer-base-price-contract-gate.yml` targets PRs and pushes to `main` and `development`, plus manual dispatch. It runs the Viewer price unit tests and their contract scripts.
 - `buyer-configuration-boundary.yml` targets PRs and pushes to `main` and `development`; it runs the Buyer endpoint authorization test, but its current command list does not invoke `tests/buyer-v5-browser.cjs`.
 - `development-viewer-price-gate.yml` targets PRs/pushes to `development` and directly checks the Viewer wire contract. It does not establish the Admin-save-to-Buyer-render path.
+- `flow-layout-browser.yml` lists and invokes `tests/buyer-v5-browser.cjs` on pull requests with matching paths, pushes to `main`, and manual dispatch. The default CI path uses a validated local V5 loopback fixture; dispatch can supply an optional deployed URL. The test still intercepts the Buyer API route, so it does not exercise the grant-protected function or hosted Identity/Blob.
 
-This slice did not establish a caller for `tests/buyer-v5-browser.cjs` in the complete workflow inventory, nor an exact successful run for that script at the captured development SHA. Required-check policy remains unknown. No local tests were run.
+The test caller is therefore resolved, but no exact successful run for it at the captured development SHA was reviewed. Required-check policy remains unknown. No local tests were run.
 
 ## Disposition
 
