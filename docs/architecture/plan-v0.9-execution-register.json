@@ -548,6 +548,16 @@
           "source": "Product PR #653 exact-head integration and post-merge readback",
           "sha": "62676f778509f1efa3240e58788b80ffe2658537",
           "detail": "The bounded candidate-assets/mask crosswalk and its register update were squash-integrated into development at this commit. Exact PR head 0fce40811f821b289b55a5464e1938405d0a7cc8 passed plan and inventory checks; Supabase Preview was skipped. Post-merge crosswalk blob 5294476bad1ba21629c58a8cb76e0f6d00f247de is present on development. The mask commands were mapped from source but not executed in this PR."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-public-modules-endpoint-crosswalk-2026-11-30.md",
+          "sha": "117e5ebf8da5bbf2f7f4a74ce84ce89e1d5ae2e0",
+          "detail": "Bounded exact-source crosswalk at Product main@19f6e2f6 and development@20a83c7. The Viewer contract workflow explicitly triggers this command for PR and push paths and manual dispatch; the command is fourth in a shell chain after V5 administration, normal-save and endpoint-safety checks. It owns HTTP behavior, production/preview store routing, public fallback, forged-upstream rejection and persisted-flag price authorization. DTO/schema/price subsets overlap with projection, wire and publication tests, so do not count them as independent guarantees. No exact post-#654 command run/artifact or exhaustive caller/required-check closure was inspected; live provider behavior remains unknown."
+        },
+        {
+          "source": "Product PR #654 exact-head integration and post-merge readback",
+          "sha": "20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037",
+          "detail": "The bounded published V3/V5 read crosswalk and register update were squash-integrated to development at this commit. Exact PR head 4c277c73d68149f1eae0ee0889feee1f0d38ab76 passed plan and inventory checks; Supabase Preview was skipped. The crosswalk blob 67d3441c2840b3d3ca0356eb90715301b6cb89de is present on development. No hosted Blob/runtime proof was claimed."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -742,6 +752,16 @@
           "source": "Product PR #653 exact-head integration and post-merge readback",
           "sha": "62676f778509f1efa3240e58788b80ffe2658537",
           "detail": "The bounded candidate-assets/mask crosswalk and its register update were squash-integrated into development at this commit. Exact PR head 0fce40811f821b289b55a5464e1938405d0a7cc8 passed plan and inventory checks; Supabase Preview was skipped. Post-merge crosswalk blob 5294476bad1ba21629c58a8cb76e0f6d00f247de is present on development. The mask commands were mapped from source but not executed in this PR."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-public-modules-endpoint-crosswalk-2026-11-30.md",
+          "sha": "117e5ebf8da5bbf2f7f4a74ce84ce89e1d5ae2e0",
+          "detail": "Bounded exact-source crosswalk at Product main@19f6e2f6 and development@20a83c7. The Viewer contract workflow explicitly triggers this command for PR and push paths and manual dispatch; the command is fourth in a shell chain after V5 administration, normal-save and endpoint-safety checks. It owns HTTP behavior, production/preview store routing, public fallback, forged-upstream rejection and persisted-flag price authorization. DTO/schema/price subsets overlap with projection, wire and publication tests, so do not count them as independent guarantees. No exact post-#654 command run/artifact or exhaustive caller/required-check closure was inspected; live provider behavior remains unknown. This closes only one endpoint command's trigger/ownership slice."
+        },
+        {
+          "source": "Product PR #654 exact-head integration and post-merge readback",
+          "sha": "20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037",
+          "detail": "The bounded published V3/V5 read crosswalk and register update were squash-integrated to development at this commit. Exact PR head 4c277c73d68149f1eae0ee0889feee1f0d38ab76 passed plan and inventory checks; Supabase Preview was skipped. The crosswalk blob 67d3441c2840b3d3ca0356eb90715301b6cb89de is present on development. No hosted Blob/runtime proof was claimed."
         }
       ],
       "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
@@ -935,6 +955,11 @@
           "source": "Product PR #653 exact post-merge cleanup run #46326257624; artifact #15336227384",
           "sha": "0fce40811f821b289b55a5464e1938405d0a7cc8",
           "detail": "Merged PR #653 source head 0fce40811f821b289b55a5464e1938405d0a7cc8 was processed by cleanup job 141545654016. Receipt log records MergedPrHeadCleanupReceipt 0.1, SQUASH_TREE_IDENTICAL against development merge commit 62676f778509f1efa3240e58788b80ffe2658537/tree 106f6b8c17aa50c9057f1fa8fa1c1c0b8e191212; exact branch deletion; readback PASS; 5 remaining Product branches. Artifact ZIP digest sha256:a7c309f62de5585015251d462987c9c72931f4ffe81c03480c5d9cedc27767f1. This is another causal cleanup receipt, not proof of all cleanup/preservation paths."
+        },
+        {
+          "source": "Product PR #654 exact post-merge cleanup run #46326733159; artifact #15336650335",
+          "sha": "4c277c73d68149f1eae0ee0889feee1f0d38ab76",
+          "detail": "Merged PR #654 source head 4c277c73d68149f1eae0ee0889feee1f0d38ab76 was processed by cleanup job 141547156332. MergedPrHeadCleanupReceipt 0.1 records SQUASH_TREE_IDENTICAL against development commit 20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037/tree 7ad5b20cd8bcc883a24a84c1a2883978139a7f31, exact branch deletion and readback PASS, with 5 remaining Product branches. Artifact ZIP digest sha256:fd4a843a45de2d050ca0dd56550f54fc1de26d88ea7474ae61f2a575bf5172ef. Run conclusion success; this is another causal receipt but not all cleanup/preservation scenarios."
         }
       ],
       "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
@@ -3478,13 +3503,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T00:02:42Z",
+    "capturedAt": "2026-11-30T00:09:41Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "62676f778509f1efa3240e58788b80ffe2658537",
+    "productDevelopmentSha": "20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "106f6b8c17aa50c9057f1fa8fa1c1c0b8e191212",
+    "productDevelopmentTree": "7ad5b20cd8bcc883a24a84c1a2883978139a7f31",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live Product main/development and Design System main refs were re-read after PR #653 and before the published-read crosswalk PR. Main remains the stable production line; development remains the selective integration buffer. The Product branch listing returned 5 refs before creating this authoring branch; no whole-tree merge is recommended."
+    "meaning": "Live Product main/development and Design System main refs were re-read after PR #654 and before the public-modules endpoint crosswalk PR. Main remains the stable production line; development is the selective integration buffer. Product branch listing returned 5 refs before creating this authoring branch; no whole-tree merge is recommended."
   }
 }
