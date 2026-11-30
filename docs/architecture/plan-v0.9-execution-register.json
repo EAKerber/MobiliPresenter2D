@@ -3611,9 +3611,19 @@
           "source": "Product development exact-source review batch 2: 21 Admin UI/accessibility candidates",
           "sha": "b16a7f2e23e8249954219d232c66fc5ef2a082ee",
           "detail": "At the pinned Product development source, a bounded review records 18 source-role dispositions and 3 mixed-provenance holds. Receipt docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-adjudication-2026-11-30.json is pinned by blob f384df9cefeff4d4b24318f8fa312ab5f8ab4784; overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json is pinned by blob 2e79a1e2a74361638b126d4cb0bd0f0acc0636ab. The ARC-13 workflow now validates the overlay for PR and push runs. The generated inventory remains 1,035/1,035 unreviewed and no application source changed. This is semantic/source provenance only; exact-head gates and integration have not yet been observed, and no runtime, visual, screen-reader, or hosted Admin evidence is claimed."
+        },
+        {
+          "source": "Product PR #738 exact-head gates, development integration, and current LOC-006 lineage refresh",
+          "sha": "483384c37b6af11ba118f3ffcb97b5383f51f944",
+          "detail": "PR #738 head 6b218ec8fcbb4ca03640fa3b70b8744585d6c51f passed exact-head ARC-13 run #46537304449 (all eight overlays validated) and advisory plan run #46537304511, then squash-integrated into development at 483384c37b6af11ba118f3ffcb97b5383f51f944. Post-merge development ARC-13 run #46537400836 passed; the post-merge advisory workflow inventory job passed while its plan job was skipped by the workflow. Product main remained 7ed8afca55270793ba2e1efc1c29226c86624706 and Design System main remained 9613116b85c6db560659bc3c396c3e6c0ac7a76c. The refreshed lineage docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2333Z.json (blob 83cd520e7cc6d63e45a9e6632818a0bf8f2f8513) records 245 exact candidate IDs across eight overlays, 233 source-role dispositions and 12 held unknown; all 1,035 generated inventory entries remain unreviewed."
+        },
+        {
+          "source": "Exact-current LOC-006 Admin candidate lineage after PR #738",
+          "sha": "483384c37b6af11ba118f3ffcb97b5383f51f944",
+          "detail": "The pinned current lineage records Product development tree f46d870b8aa5e3096cbf88f94a36d5cdabbad0dc, Product main tree 7049a004ec119c089741e5aae05685009ff49738, and Design System main tree f7939a9e5fcc19f813060a45e9e6e7a2276ff83c. All 263 Admin-associated generated candidates now have exact ID linkage, but all remain generated-unreviewed; 12 are still held/unresolved (3 fixed UI/accessibility, 5 product/configuration, 1 technical reference, 2 runtime mixed, 1 dynamic-formatting)."
         }
       ],
-      "nextAction": "After this review batch passes the exact-head ARC-13 and plan gates and integrates into development, refresh the current candidate lineage against the exact post-merge inventory and overlay set. Then resume bounded review of product/configuration candidates; keep mixed runtime and unresolved data authorities held. Do not change generated inventory classifications as a side effect."
+      "nextAction": "Continue LOC-006 with the five product/configuration candidates, reviewing each source's authority and consumer boundary before any copy migration. Keep three fixed UI, one technical reference, two runtime producer/consumer, and one dynamic-formatting candidate held. Once LOC-006's remaining candidates are resolved or explicitly bounded, resume the next open v0.9 items; keep the global generated inventory unreviewed."
     },
     {
       "order": 107,
