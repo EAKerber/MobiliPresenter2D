@@ -3484,9 +3484,14 @@
           "source": "Product PR #414",
           "sha": "942ebcc62ead98b72e5654c3a0d73c18120367e3",
           "detail": "Bundle consultivo public-video-player, seletor e assertions implementados e integrados em development; o seletor ainda preserva fallback amplo, é advisory e não cobre a DoD completa de TST-022."
+        },
+        {
+          "source": "Product PR #676 exact-head Development test impact plan run #46355113826",
+          "sha": "039ece6d5d0696117a040fe47e43f5445b6556c8",
+          "detail": "No head exato da PR #676, o job plan #141637302559 passou; os passos 'Validate impact map, inventory evidence and historical path cases', 'Validate operations tool when changed' e 'Report affected contract bundles' concluíram com sucesso. O run anterior #46347118573 foi corretamente rejeitado: nele o job plan foi pulado e somente inventory passou. Isso valida a fatia BT-TST-60 no head da PR, não fecha o TST-022 completo nem confirma a seleção em todos os workflows consumidores."
         }
       ],
-      "nextAction": "Completar o mapa path→contrato→consumidor→risco→assertion, validar casos históricos e medir a seleção; conservar fallback conservador e não pular workflows sem evidência."
+      "nextAction": "Completar o mapa path→contrato→consumidor→risco→assertion em todos os workflows aplicáveis; conservar fallback amplo e os gates atuais até confirmar a cobertura completa. A fatia BT-TST-60 e os casos históricos passaram no job plan do run #46355113826 no head exato 039ece6d; TST-022 permanece parcial."
     },
     {
       "order": 113,
