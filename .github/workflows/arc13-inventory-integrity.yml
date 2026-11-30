@@ -27,6 +27,8 @@ on:
       - 'docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-fixed-ui-residual-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json'
+      - 'docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json'
+      - 'docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json'
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/loc002-ui-control-copy-2026-11-22.json'
       - 'scripts/compile-primary-pages.mjs'
@@ -67,6 +69,8 @@ on:
       - 'docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-fixed-ui-residual-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json'
+      - 'docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json'
+      - 'docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json'
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/loc002-ui-control-copy-2026-11-22.json'
       - 'scripts/compile-primary-pages.mjs'
@@ -126,6 +130,7 @@ jobs:
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json
       - name: Verify provenance coverage and unreviewed status
         run: |
           node <<'NODE'
