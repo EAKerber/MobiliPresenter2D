@@ -887,9 +887,14 @@
           "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
           "sha": "45e77f4047ebdf12570e1e00463c170b5513b3ff",
           "detail": "Duas leituras independentes revisaram PR #661 no head exato 49d3adf63819832f7118c8bd17aa71af90ab9625. Três cadeias candidatas foram julgadas provisoriamente, mantendo-as fora do denominador: round-trip Admin local; caminho do fixture pela projeção até render Buyer (API interceptada, projeção sem assertion própria); concessão privada do Buyer UNKNOWN. ARC por cadeia e tempo humano seguem UNKNOWN/não medido. Workflow e dois testes foram revalidados nos mesmos blobs no development@5806b0b; os runs continuam históricos."
+        },
+        {
+          "source": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md; Product PR #694 exact-head and post-merge gates",
+          "sha": "50fcbab6cf1ee39d1608f407620ea031eb81a487",
+          "detail": "Adds one bounded public Viewer assertion-to-consumer slice: production projection fixture to deep-link selection, overview/details, scene caption/hotspot, technical width and cross-module continuity. PR #694 head 48d743d151bf27a3eea4405eef4a8b61c74a3d8f passed Viewer contract #46465062459 and impact plan #46465062420; integrated development run #46465431735 and plan #46465431228 passed. Initial browser assertion failed on omitted empty requirements and was corrected before final green. Browser evidence covers Chromium/WebKit and intercepted in-memory fixture; hidden/unpublished deep-link denial and hosted Identity/Blob/publication remain untested. TST-002 matrix remains partial."
         }
       ],
-      "nextAction": "Concluir o manifesto contrato × consumidor × critério do recorte: conservar round-trip Admin, entrega Buyer local e concessão de acesso como três cadeias candidatas; definir ARC exato e critério de atomicidade antes de incluí-las no denominador. Manter a concessão UNKNOWN e o ID parcial até cobrir os demais consumidores, assertions e fronteiras hospedadas."
+      "nextAction": "Extend the matrix across the remaining public Viewer and authorization consumers, including hidden/unpublished negative deep links and hosted boundaries where applicable; keep each assertion tied to its contract, risk, fixture class, and exact gate. Do not count this slice as full TST-002 closure."
     },
     {
       "order": 21,
@@ -2733,15 +2738,21 @@
       "title": "Consolidar o Viewer como consumidor público restrito",
       "chapter": "V",
       "priority": "P1",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "planState": "in_progress",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md; Product PR #694 exact-head and post-merge gates",
+          "sha": "50fcbab6cf1ee39d1608f407620ea031eb81a487",
+          "detail": "Bounded public Viewer consumer slice integrated into development by squash from PR #694 (head 48d743d151bf27a3eea4405eef4a8b61c74a3d8f). Exact PR Viewer contract run #46465062459 and impact plan #46465062420 passed; post-merge Viewer contract #46465431735 and impact plan #46465431228 passed. The first browser candidate 63717cee48f9613520bf866af6396267fba4abea failed because the projection omits empty requirements; the assertion was corrected and final head passed. Covers selected published/visible targets and representative Viewer surfaces only. Hidden/unpublished deep-link rejection, hosted endpoint/publication, Identity/Blob, full DOM-012 DoD, and main destination were not established. Supabase Preview skipped because no DB branch was attached."
+        }
+      ],
+      "nextAction": "Expand the consumer/risk matrix to the remaining Viewer surfaces and negative hidden/unpublished deep-link behavior; obtain hosted public 0.2 endpoint/publication evidence where applicable. Reconcile main separately before changing its status; keep DOM-012 partial until its full DoD is proven."
     },
     {
       "order": 85,
