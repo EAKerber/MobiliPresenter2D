@@ -196,7 +196,7 @@ O Plano Diretor referenciado permanece no Design System `main`, blob `59bb530b14
 
 Fonte normativa: Design System `main`, Plano v0.9 blob `59bb530b14172eb9772b9f89bb62272173f4381c`, seção DOM-010, DoD específico de 30 itens. A tabela abaixo mapeia os itens para consumidores candidatos. Ela é uma leitura inicial do mesmo trecho normativo, não uma segunda auditoria independente e não altera o denominador canônico. Para obrigações contrato×consumidor×critério, itens que atravessam mais de um consumidor foram divididos (#09, #23 e #28). O critério #29 (executar testes DTO/endpoint/browser) é gate/evidência compartilhada, não uma obrigação de produto; contar cada run uma vez e associá-lo às linhas que realmente cobre. O item #30 é uma obrigação de registrar o limite da prova.
 
-A proposta contém 31 linhas candidatas para revisão, cobrindo os 29 critérios de comportamento/evidência do DoD; item #29 fica no mapa de gates. Há oito linhas com evidência parcial herdada de recibos DOM-010 anteriores, mas nenhuma foi revalidada no head atual nesta leitura. “Não verificado” significa ausência de prova conferida nesta decomposição, não falha do produto.
+A proposta contém 31 linhas candidatas para revisão, cobrindo os 29 critérios de comportamento/evidência do DoD; item #29 fica no mapa de gates. Há onze linhas com evidência parcial herdada de recibos DOM-010 anteriores, mas nenhuma foi revalidada no head atual nesta leitura. “Não verificado” significa ausência de prova conferida nesta decomposição, não falha do produto.
 
 | Critério do plano | Consumer candidato | Evidência/disposição atual |
 |---|---|---|
