@@ -4,7 +4,7 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 const workflow = readFileSync(join(__dirname, '..', '..', '.github', 'workflows', 'viewer-base-price-contract-gate.yml'), 'utf8');
-const lines = workflow.split('\n');
+const lines = workflow.split(/\r?\n/);
 
 function sectionAt(header) {
   const start = lines.indexOf(header);
@@ -44,7 +44,13 @@ test('development Viewer price gate watches every contract input and executes th
   const requiredPaths = [
     'app/admin/**', 'app/admin.html',
     'app/core/administration-v5.js', 'app/core/public-module-projection.js',
+    'app/core/browser-compat.js', 'app/core/finishes.js',
     'app/core/pricing-contract.js', 'app/core/flow-model.js',
+    'app/core/scene-component.js', 'app/core/scene-geometry.js',
+    'app/core/state.js', 'app/core/technical-drawings.js',
+    'app/core/validation.js', 'app/core/visibility.js',
+    'app/core/ui-copy.js', 'app/core/ui-theme.js',
+    'app/data/mask-data.js', 'app/public-theme.css', 'app/ui-theme.css',
     'app/data/hierarchy-defaults.js', 'app/data/configurator-settings.js',
     'app/data/presentation-policy-defaults.js', 'app/data/catalog-data.js',
     'app/data/mock-price-book.js', 'app/data/scene-data.js',

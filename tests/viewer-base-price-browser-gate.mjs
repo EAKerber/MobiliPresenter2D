@@ -25,6 +25,7 @@ const off=project({...base,viewerPricePublication:{enabled:false}},catalog,scene
 const venue="http://127.0.0.1:8123";
 await mkdir("artifacts/viewer-base-price",{recursive:true});
 let total=0;
+let consumerScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
@@ -53,6 +54,51 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    }else{
     assert.equal(await price.count(),0,"OFF must render no price");
    }
+   if(width===1366&&theme==="light"&&permission==="on"){
+    const published=fixture.modules.find(module=>module.id==="module-01");
+    const nextPublished=fixture.modules.find(module=>module.id==="module-02");
+    assert.ok(published&&nextPublished,"consumer scenario requires two published modules");
+    assert.equal(await page.locator(".overview-title").innerText(),published.title,"deep-linked overview must use the validated public module");
+    assert.equal(await dimension.innerText(),published.dimensionLabel,"overview dimensions must come from the public DTO");
+    assert.equal(await page.locator("#sceneSelection").innerText(),`Selecionado: 01 · ${published.title}`,"deep link must select the same module in the scene");
+    const selected=page.locator(`#sceneStage [data-select-scene-entity="${published.id}"]`);
+    assert.equal(await selected.getAttribute("aria-pressed"),"true","scene selection must agree with overview selection");
+    assert.deepEqual(
+     await page.locator(".detail-panel--components .detail-row span").allTextContents(),
+     published.components||[],
+     "detail components must come from the public DTO"
+    );
+    assert.deepEqual(
+     await page.locator(".detail-panel--requirements .detail-row span").allTextContents(),
+     published.requirements||[],
+     "detail requirements must come from the public DTO"
+    );
+    const front=page.locator('#block-views svg[aria-label^="Vista frontal"]');
+    const frontLabel=await front.getAttribute("aria-label");
+    assert.ok(frontLabel,"published module must render a technical front view");
+    assert.ok(frontLabel.includes(new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(published.nominalDimensionsMm.width)),
+     "technical view width must use published nominal dimensions");
+    await page.locator(`#sceneStage [data-select-scene-entity="${nextPublished.id}"]`).click();
+    await page.waitForFunction(title=>document.querySelector("#sceneSelection")?.textContent.includes(title),nextPublished.title);
+    assert.equal(await page.locator(".overview-title").innerText(),nextPublished.title,"scene selection must update the overview from the same public DTO");
+    assert.equal(await page.locator(".dimension-pill").innerText(),nextPublished.dimensionLabel,"scene selection must update public dimensions");
+    assert.deepEqual(
+     await page.locator(".detail-panel--components .detail-row span").allTextContents(),
+     nextPublished.components||[],
+     "scene selection must update public detail components"
+    );
+    assert.deepEqual(
+     await page.locator(".detail-panel--requirements .detail-row span").allTextContents(),
+     nextPublished.requirements||[],
+     "scene selection must update public requirements"
+    );
+    assert.equal(await page.locator(`#sceneStage [data-select-scene-entity="${nextPublished.id}"]`).getAttribute("aria-pressed"),"true",
+     "the second scene selection must be reflected by its hotspot");
+    const nextFrontLabel=await page.locator('#block-views svg[aria-label^="Vista frontal"]').getAttribute("aria-label");
+    assert.ok(nextFrontLabel.includes(new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(nextPublished.nominalDimensionsMm.width)),
+     "selection must update technical dimensions from the public DTO");
+    consumerScenarios++;
+   }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow");
    assert.deepEqual(errors,[]);
    if(width===390)await page.locator(".block-overview").screenshot({path:`artifacts/viewer-base-price/${name}-${width}-${theme}-${permission}.png`,animations:"disabled"});
@@ -62,3 +108,5 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
 }
 console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:16}));
 assert.equal(total,16);
+console.log("VIEWER_PUBLIC_CONSUMER_RESULT",JSON.stringify({passed:consumerScenarios,expected:2}));
+assert.equal(consumerScenarios,2,"Chromium and WebKit must each cover the published Viewer consumer path");
