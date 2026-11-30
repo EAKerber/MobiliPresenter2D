@@ -380,9 +380,14 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (PR-chain audit and 30/11 register readback)",
           "sha": "695de9baed29a61e58e84fcc133e9f2870802be3",
           "detail": "Adds a comparative audit of real PR chains (#517/#580/#645, #592/#603/#604/#632, #621, #634/#665, #679/#682/#683/#661), distinguishing evidence traceability from measured implementation speed, plus a pilot method and stop rules. Read-only current register snapshot used blob ad28311af2d4eba55e0860a58bec82ae40451fb8 and Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c: 125 IDs, reconciliation 22 done / 33 partial / 70 unreviewed. Other destination/gate dimensions are reported separately. The DOM-010 candidate matrix contains 31 lines from the 30 DoD items (the shared test requirement is mapped as gates), with explicit caveats. Source review of PR #634 confirms local Admin/readback and Preview fixture evidence but no hosted ON endpoint/body capture; PR #665 records manual Preview ON/OFF Viewer behavior with no raw 0.2 body. The separate PR #621 sample adds three candidate lines for DOM-001/TST-002: Buyer event DTO preserves authored dimensions while stripping unknown metadata; the real Buyer detail renderer applies the width event; and the Buyer endpoint denies before storage without a valid grant. Exact projection, flow-browser and endpoint-boundary Actions passed; browser/Identity/Blob evidence remains local/stubbed and split across runs, not a single end-to-end transaction. Human active/wait/rework remains unmeasured. The workflows explain why M2D is absent from PR checks: the live snapshot only runs on `push` to `development` and checks out that fixed ref; the PR impact plan validates inventory/bundles but does not execute snapshot/reconcile/candidates. The current PR plan run is therefore not a graph run. A candidate-head graph mode would need a separate safe implementation; do not count it as adopted yet. These rows are not canonical until independent review. Post-merge Product M2D live snapshot #46363491365 passed on exact development@0884fa5, with 125 IDs, exact plan pin, stable refs, 552 tree paths matching independent git diff, 21 tool unit tests and 10 valid/acyclic declared edges; three slices retain asserted-dependency warnings. Its 25-second elapsed runtime is automation only. Artifact #15351347296 expires after 14 days; the durable receipt is in this document. Semantic dispositions remain agent-readonly, with zero human dispositions. This is structural readback only; unique contract×consumer×criterion denominator and prospective human effort remain unmeasured, so no 10-business-day forecast is supported."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "45e77f4047ebdf12570e1e00463c170b5513b3ff",
+          "detail": "Duas auditorias independentes da amostra Admin→Buyer divergiram no agrupamento das subasserções; o julgamento documenta três cadeias candidatas e mantém o denominador em aberto até manifesto e ARC por cadeia. Os três arquivos de suporte foram revalidados sem mudança em development@5806b0b. UI autenticada do Preview #634 carregou V5 sem salvar/publicar. Nenhuma evidência de esforço foi criada."
         }
       ],
-      "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row ARC-03/ARC-10 sample, while keeping separate candidate slices such as DOM-010 clearly typed. Start prospective active, waiting, and rework capture across the five purposive pilot slices; do not add candidate rows to the canonical denominator until two independent audits agree or explain divergence."
+      "nextAction": "Expandir o denominador único para além dos recortes amostrados. Antes, fechar ARC e manifesto dos três caminhos Admin→Buyer, revisar dependências/consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
     },
     {
       "order": 7,
@@ -867,9 +872,14 @@
           "source": "PR #661 local Admin-save/readback to Buyer-render chain",
           "sha": "c0e507088eba3070c8bc5caf92b672b09e440514",
           "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "45e77f4047ebdf12570e1e00463c170b5513b3ff",
+          "detail": "Duas leituras independentes revisaram PR #661 no head exato 49d3adf63819832f7118c8bd17aa71af90ab9625. Três cadeias candidatas foram julgadas provisoriamente, mantendo-as fora do denominador: round-trip Admin local; caminho do fixture pela projeção até render Buyer (API interceptada, projeção sem assertion própria); concessão privada do Buyer UNKNOWN. ARC por cadeia e tempo humano seguem UNKNOWN/não medido. Workflow e dois testes foram revalidados nos mesmos blobs no development@5806b0b; os runs continuam históricos."
         }
       ],
-      "nextAction": "Reconcile the bounded PR #661 local Admin save/readback → same V5 fixture → Buyer projection/render slice against the assertion/contract matrix. The same local record reaches the real Buyer projection and renderer, but the endpoint response is intercepted and the store is in memory; do not claim protected-route same-persisted-record, hosted Identity/Blob/session/grant, or complete route closure. Keep Viewer public-price visibility separate from Buyer grant authorization. TST-002 remains partial until the remaining consumers, assertions, and hosted boundaries are reconciled."
+      "nextAction": "Concluir o manifesto contrato × consumidor × critério do recorte: conservar round-trip Admin, entrega Buyer local e concessão de acesso como três cadeias candidatas; definir ARC exato e critério de atomicidade antes de incluí-las no denominador. Manter a concessão UNKNOWN e o ID parcial até cobrir os demais consumidores, assertions e fronteiras hospedadas."
     },
     {
       "order": 21,
@@ -1555,9 +1565,14 @@
           "source": "PR #661 local Admin-save/readback to Buyer-render chain",
           "sha": "c0e507088eba3070c8bc5caf92b672b09e440514",
           "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "45e77f4047ebdf12570e1e00463c170b5513b3ff",
+          "detail": "Duas leituras independentes revisaram PR #661 no head exato 49d3adf63819832f7118c8bd17aa71af90ab9625. Três cadeias candidatas foram julgadas provisoriamente, mantendo-as fora do denominador: round-trip Admin local; caminho do fixture pela projeção até render Buyer (API interceptada, projeção sem assertion própria); concessão privada do Buyer UNKNOWN. ARC por cadeia e tempo humano seguem UNKNOWN/não medido. Workflow e dois testes foram revalidados nos mesmos blobs no development@5806b0b; os runs continuam históricos."
         }
       ],
-      "nextAction": "Finish the exact persisted-field path for V5 itemBase from Admin save/readback through the authorized Buyer endpoint to the rendered Buyer. Keep the Viewer public flag separate from Buyer grant authorization; current Admin and Buyer fixtures are not the same record. Hosted Identity/Blob remains UNKNOWN."
+      "nextAction": "Usar o relatório MD-003 como auditoria limitada: round-trip Admin, entrega local pela projeção/render e concessão Buyer separada. Definir ARC e critério exato por cadeia antes de fechar o inventário; a API interceptada não comprova grant, Identity/Blob hospedado nem persistência real. Manter parcial."
     },
     {
       "order": 36,
@@ -2607,6 +2622,11 @@
           "source": "docs/architecture/metrics/md-002-dom010-preview-slice-2026-11-30.json",
           "sha": "704c727b54d501cdb59d08e76c968e40eeb8b16c",
           "detail": "DOM-010 remains a bounded Preview candidate slice. It now includes six normalized candidate obligations, an agent-only 7.7-minute read-only investigation receipt, and a full structural ID→section audit: all 125 unique register IDs match exactly one canonical item line in the pinned Design System plan (115 Markdown headings, 10 bold objective markers). This proves only ID-to-section traceability; the unique contract × actual consumer × atomic-criterion denominator remains unclosed. Active human implementation, wait, and rework minutes remain null."
+        },
+        {
+          "source": "Product PR #634 authenticated Admin Preview readback, Deploy Preview 6b0cdf6fdb1c1999eb5bd562",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "Na URL /admin do Preview #634, a sessão autenticada carregou o editor de hierarquia V5 e exibiu “Configuração v5 carregada”. Nenhum save/publish foi acionado. Isso prova o carregamento do painel no Preview, não o readback de escrita, Viewer ON/OFF, projeção pública nem produção; DOM-010 permanece parcial."
         }
       ],
       "nextAction": "Reconcile the complete DOM-010 DoD against the exact hosted evidence, resolve PR #634's test-fixture integration path without enabling production prices, and record the explicit approval/publication disposition. Refresh the Product branch/tree baseline before publishing aggregate progress."
