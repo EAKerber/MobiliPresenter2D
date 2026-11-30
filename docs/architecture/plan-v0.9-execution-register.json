@@ -293,14 +293,9 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
           "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
           "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
-        },
-        {
-          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
-          "sha": "a28ce38663b602277cea3e34a09ec947fbd1c972",
-          "detail": "Two independent read-only audits reconcile five candidate Admin→Buyer rows against exact PR #661 head 49d3adf. Admin save and reload pass locally; Buyer render passes with the same job fixture; Buyer projection is only partially observed because API response is intercepted; private grant remains UNKNOWN. Exact ARC mapping and round-trip atomicity remain unresolved. Candidate rows are not included in the canonical denominator, and no effort or completion estimate is inferred."
         }
       ],
-      "nextAction": "Reconcile exact ARC mappings and acceptance-unit boundaries for the five Admin→Buyer candidate rows; keep them out of the canonical denominator until the contract × consumer × criterion manifest is agreed. Then expand the bounded sample ARC-by-ARC across remaining active contracts/consumers, including ARC-04 and the separate Viewer, while preserving unknowns."
+      "nextAction": "Expand the bounded six-row sample ARC-by-ARC across remaining active contracts, consumers, and atomic criteria; map exact current-head gates and typed dependencies. Keep ARC-04 and the separate Viewer contract distinct, preserve unknowns, and keep MD-002 partial until the active ARC-01…16 obligations are reconciled."
     },
     {
       "order": 6,
@@ -382,12 +377,17 @@
           "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
         },
         {
+          "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (PR-chain audit and 30/11 register readback)",
+          "sha": "695de9baed29a61e58e84fcc133e9f2870802be3",
+          "detail": "Adds a comparative audit of real PR chains (#517/#580/#645, #592/#603/#604/#632, #621, #634/#665, #679/#682/#683/#661), distinguishing evidence traceability from measured implementation speed, plus a pilot method and stop rules. Read-only current register snapshot used blob ad28311af2d4eba55e0860a58bec82ae40451fb8 and Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c: 125 IDs, reconciliation 22 done / 33 partial / 70 unreviewed. Other destination/gate dimensions are reported separately. The DOM-010 candidate matrix contains 31 lines from the 30 DoD items (the shared test requirement is mapped as gates), with explicit caveats. Source review of PR #634 confirms local Admin/readback and Preview fixture evidence but no hosted ON endpoint/body capture; PR #665 records manual Preview ON/OFF Viewer behavior with no raw 0.2 body. The separate PR #621 sample adds three candidate lines for DOM-001/TST-002: Buyer event DTO preserves authored dimensions while stripping unknown metadata; the real Buyer detail renderer applies the width event; and the Buyer endpoint denies before storage without a valid grant. Exact projection, flow-browser and endpoint-boundary Actions passed; browser/Identity/Blob evidence remains local/stubbed and split across runs, not a single end-to-end transaction. Human active/wait/rework remains unmeasured. The workflows explain why M2D is absent from PR checks: the live snapshot only runs on `push` to `development` and checks out that fixed ref; the PR impact plan validates inventory/bundles but does not execute snapshot/reconcile/candidates. The current PR plan run is therefore not a graph run. A candidate-head graph mode would need a separate safe implementation; do not count it as adopted yet. These rows are not canonical until independent review. Post-merge Product M2D live snapshot #46363491365 passed on exact development@0884fa5, with 125 IDs, exact plan pin, stable refs, 552 tree paths matching independent git diff, 21 tool unit tests and 10 valid/acyclic declared edges; three slices retain asserted-dependency warnings. Its 25-second elapsed runtime is automation only. Artifact #15351347296 expires after 14 days; the durable receipt is in this document. Semantic dispositions remain agent-readonly, with zero human dispositions. This is structural readback only; unique contract×consumer×criterion denominator and prospective human effort remain unmeasured, so no 10-business-day forecast is supported."
+        },
+        {
           "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
-          "sha": "a28ce38663b602277cea3e34a09ec947fbd1c972",
-          "detail": "Two independent read-only audits reconcile five candidate Admin→Buyer rows against exact PR #661 head 49d3adf. Admin save and reload pass locally; Buyer render passes with the same job fixture; Buyer projection is only partially observed because API response is intercepted; private grant remains UNKNOWN. Exact ARC mapping and round-trip atomicity remain unresolved. Candidate rows are not included in the canonical denominator, and no effort or completion estimate is inferred."
+          "sha": "9f6972d90c750a17f4cb49ca7b8e821e2e90b9c7",
+          "detail": "Duas auditorias independentes da amostra Admin→Buyer divergiram no agrupamento das subasserções; o julgamento documenta três cadeias candidatas e mantém o denominador em aberto até manifesto e ARC por cadeia. A proveniência dos arquivos da PR #661 foi verificada no development atual. UI autenticada do Preview #634 carregou V5 sem salvar/publicar. Nenhuma evidência de esforço foi criada."
         }
       ],
-      "nextAction": "Freeze the unique contract × actual consumer × atomic-criterion denominator only after resolving round-trip versus separate write/readback, Buyer projection versus render, and exact ARC mapping for the reviewed candidate sample. Then expand beyond ARC-03/ARC-10 and keep distinct slices such as DOM-010 typed separately. Begin prospective active, waiting and rework capture across five pilot slices; do not derive effort or forecast from PR/workflow duration."
+      "nextAction": "Expandir o denominador único para além dos recortes amostrados. Antes, fechar ARC e manifesto dos três caminhos Admin→Buyer, revisar dependências/consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
     },
     {
       "order": 7,
@@ -872,9 +872,14 @@
           "source": "PR #661 local Admin-save/readback to Buyer-render chain",
           "sha": "c0e507088eba3070c8bc5caf92b672b09e440514",
           "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "9f6972d90c750a17f4cb49ca7b8e821e2e90b9c7",
+          "detail": "Duas leituras independentes revisaram PR #661 no head exato 49d3adf63819832f7118c8bd17aa71af90ab9625. Três cadeias candidatas foram julgadas provisoriamente, mantendo-as fora do denominador: round-trip Admin local; caminho do fixture pela projeção até render Buyer (API interceptada, projeção sem assertion própria); concessão privada do Buyer UNKNOWN. ARC por cadeia e tempo humano seguem UNKNOWN/não medido. Os blobs de workflow e dos dois testes são idênticos entre development@6e03a48 e @4d43a62; os runs continuam históricos."
         }
       ],
-      "nextAction": "Reconcile the bounded PR #661 local Admin save/readback → same V5 fixture → Buyer projection/render slice against the assertion/contract matrix. The same local record reaches the real Buyer projection and renderer, but the endpoint response is intercepted and the store is in memory; do not claim protected-route same-persisted-record, hosted Identity/Blob/session/grant, or complete route closure. Keep Viewer public-price visibility separate from Buyer grant authorization. TST-002 remains partial until the remaining consumers, assertions, and hosted boundaries are reconciled."
+      "nextAction": "Concluir o manifesto contrato × consumidor × critério do recorte: conservar round-trip Admin, entrega Buyer local e concessão de acesso como três cadeias candidatas; definir ARC exato e critério de atomicidade antes de incluí-las no denominador. Manter a concessão UNKNOWN e o ID parcial até cobrir os demais consumidores, assertions e fronteiras hospedadas."
     },
     {
       "order": 21,
@@ -1560,9 +1565,14 @@
           "source": "PR #661 local Admin-save/readback to Buyer-render chain",
           "sha": "c0e507088eba3070c8bc5caf92b672b09e440514",
           "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "sha": "9f6972d90c750a17f4cb49ca7b8e821e2e90b9c7",
+          "detail": "Duas leituras independentes revisaram PR #661 no head exato 49d3adf63819832f7118c8bd17aa71af90ab9625. Três cadeias candidatas foram julgadas provisoriamente, mantendo-as fora do denominador: round-trip Admin local; caminho do fixture pela projeção até render Buyer (API interceptada, projeção sem assertion própria); concessão privada do Buyer UNKNOWN. ARC por cadeia e tempo humano seguem UNKNOWN/não medido. Os blobs de workflow e dos dois testes são idênticos entre development@6e03a48 e @4d43a62; os runs continuam históricos."
         }
       ],
-      "nextAction": "Finish the exact persisted-field path for V5 itemBase from Admin save/readback through the authorized Buyer endpoint to the rendered Buyer. Keep the Viewer public flag separate from Buyer grant authorization; current Admin and Buyer fixtures are not the same record. Hosted Identity/Blob remains UNKNOWN."
+      "nextAction": "Usar o relatório MD-003 como auditoria limitada: round-trip Admin, entrega local pela projeção/render e concessão Buyer separada. Definir ARC e critério exato por cadeia antes de fechar o inventário; a API interceptada não comprova grant, Identity/Blob hospedado nem persistência real. Manter parcial."
     },
     {
       "order": 36,
@@ -2612,6 +2622,11 @@
           "source": "docs/architecture/metrics/md-002-dom010-preview-slice-2026-11-30.json",
           "sha": "704c727b54d501cdb59d08e76c968e40eeb8b16c",
           "detail": "DOM-010 remains a bounded Preview candidate slice. It now includes six normalized candidate obligations, an agent-only 7.7-minute read-only investigation receipt, and a full structural ID→section audit: all 125 unique register IDs match exactly one canonical item line in the pinned Design System plan (115 Markdown headings, 10 bold objective markers). This proves only ID-to-section traceability; the unique contract × actual consumer × atomic-criterion denominator remains unclosed. Active human implementation, wait, and rework minutes remain null."
+        },
+        {
+          "source": "Product PR #634 authenticated Admin Preview readback, Deploy Preview 6b0cdf6fdb1c1999eb5bd562",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "Na URL /admin do Preview #634, a sessão autenticada carregou o editor de hierarquia V5 e exibiu “Configuração v5 carregada”. Nenhum save/publish foi acionado. Isso prova o carregamento do painel no Preview, não o readback de escrita, Viewer ON/OFF, projeção pública nem produção; DOM-010 permanece parcial."
         }
       ],
       "nextAction": "Reconcile the complete DOM-010 DoD against the exact hosted evidence, resolve PR #634's test-fixture integration path without enabling production prices, and record the explicit approval/publication disposition. Refresh the Product branch/tree baseline before publishing aggregate progress."
@@ -3818,5 +3833,42 @@
     "productDevelopmentTree": "94f116dd0a50590b47f5e7cd68af3f20d6125ee7",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
     "meaning": "Exact live snapshot after PR #673 and current development-m2d-ops-live-snapshot run #46348755522. Complete Product tree comparison: 6 main-only, 456 development-only, 83 same-path/different-blob, 744 same-blob; development is 771 commits ahead and main 67 ahead from merge base 221b54b2. The snapshot checked all 125 registered objectives, its 545-path delta matched independent git diff, and refs remained stable during capture. Product roster: 6 refs, 16 open issues, only PR #634 open; Design System: 2 refs, no open PRs. Exact current refs and graph evidence are in docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json. Difference inventory only, not a merge recommendation or effort estimate."
+  },
+  "pilotControl": {
+    "version": "M2D-V5-125ID/1",
+    "currentObjective": "Recalibrar o Plano Diretor v0.9 por obrigações únicas (contrato × consumidor × critério), medir esforço humano e estimar o restante dos 125 IDs.",
+    "targetBusinessDays": 10,
+    "targetStatus": "conditional_not_supported_yet",
+    "latestReadback": {
+      "workflow": "Development M2D Operations live snapshot",
+      "runNumber": 38,
+      "productDevelopmentSha": "46cb96f7853178465aded8db2a616140864bc0f7",
+      "conclusion": "success",
+      "elapsedSeconds": 22,
+      "elapsedSecondsMeaning": "automation_only"
+    },
+    "registerReconciliation": {
+      "registeredIds": 125,
+      "done": 22,
+      "partial": 33,
+      "unreviewed": 70,
+      "meaning": "reconciliation states, not the obligation denominator or throughput"
+    },
+    "measurement": {
+      "humanActiveMinutes": "not_measured",
+      "waitingMinutes": "not_measured",
+      "reworkMinutes": "not_measured",
+      "status": "prospective_capture_required"
+    },
+    "forecastRule": "Only retain <=10 business days when the audited unique-obligation denominator and observed per-class effort/capacity, shared gates counted once, observed dependency waits, and an explicit 20% planning reserve fit within 10 business days. Otherwise report a measured range and dominant bottleneck; without denominator or class evidence report not_estimable_yet.",
+    "guardrails": [
+      "M2D graph remains advisory; human semantic review required",
+      "No critical-gate reduction",
+      "Keep main stable and development as buffer",
+      "Separate development, publication, and production",
+      "No merge or production authorization is implied by candidates"
+    ],
+    "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+    "nextAction": "Close the contract × actual consumer × atomic acceptance criterion denominator for all 125 IDs; independently audit dependency/obligation rows; start session-level active, wait, and rework capture before the first new work session; then recompute the forecast."
   }
 }
