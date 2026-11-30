@@ -23,19 +23,19 @@
   "sourcePins": {
     "app/admin.html": {
       "gitBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
-      "sha256": "e0cb89e37cfafd247b58cc9da0383b0d6f185c0b939848a80c7262a5e962f79f"
+      "sha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     "app/admin/admin.js": {
       "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
-      "sha256": "1979c4168b8d6f373f450ece9aedf5a5246a4ead65581cd295eddcb6aef085d3"
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     "app/core/private-navigation.js": {
       "gitBlob": "4338f018bfd94ce61bc8750b6667e77215c37dae",
-      "sha256": "ca29495ddc85e0ad70469c6a85dd57ffb1ef15f51578807cd19d48e5ec6ccf17"
+      "sha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     "app/core/ui-theme.js": {
       "gitBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
-      "sha256": "6697181f1e786137246f6f9cca3336aa636ff517906bff18d4a7e273146ba58c"
+      "sha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456"
     }
   },
   "summary": {
@@ -58,7 +58,8 @@
       "expression": "Administração — Casa em Módulos",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "9bb955cdc74a49f3",
@@ -69,7 +70,8 @@
       "expression": "Acesso restrito",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "6492c15b9b697b4f",
@@ -80,7 +82,8 @@
       "expression": "Painel administrativo",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "86df395a6ca2a62a",
@@ -91,7 +94,8 @@
       "expression": "Entre com uma conta administrativa convidada para editar as etapas e os itens disponíveis no configurador.",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "257b96de64e695e2",
@@ -102,7 +106,8 @@
       "expression": "E-mail",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "fdd7a6055eb31d9e",
@@ -113,7 +118,8 @@
       "expression": "Senha",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "51e59854977e6938",
@@ -124,7 +130,8 @@
       "expression": "Mostrar senha",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "8dd2ba689b9f0a3d",
@@ -135,7 +142,8 @@
       "expression": "Mostrar senha",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "7ff6e3714c19176d",
@@ -146,7 +154,8 @@
       "expression": "Mostrar",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "a4babf2c9d9be61d",
@@ -157,7 +166,8 @@
       "expression": "Entrar",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "b1bcbcc6da11bc36",
@@ -168,7 +178,8 @@
       "expression": "Esqueci minha senha",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "065724dc4c4cadd9",
@@ -179,7 +190,8 @@
       "expression": "Nova senha",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "28c821213a5c5783",
@@ -190,7 +202,8 @@
       "expression": "Mostrar senha",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "3404cb761cc7cdaa",
@@ -201,7 +214,8 @@
       "expression": "Mostrar senha",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "4ea8fdc97ee5d75c",
@@ -212,7 +226,8 @@
       "expression": "Mostrar",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "cb1d2463746c5248",
@@ -223,7 +238,8 @@
       "expression": "Salvar senha",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "61439eaffa56cf4e",
@@ -234,7 +250,8 @@
       "expression": "Acesso restrito",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "caf90233c46427bf",
@@ -245,7 +262,8 @@
       "expression": "Esta conta não é administradora",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "7a667b5ef8cebf6c",
@@ -256,7 +274,8 @@
       "expression": "Peça a um responsável para adicionar o papel ",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "6b7078ab752dcf80",
@@ -267,7 +286,8 @@
       "expression": " à sua conta no Netlify Identity.",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "d1643f5b8434b84c576f3c3baff6c7a78ec0182fe409a681b24472e727b64f3f"
     },
     {
       "id": "9f321dfbea64a9f8",
@@ -278,7 +298,8 @@
       "expression": "adminLoadCopy.revisionPending",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "22fd56f265a126bc",
@@ -289,7 +310,8 @@
       "expression": "authenticationCopy[key]",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "5b5cfbec764f28aa",
@@ -300,7 +322,8 @@
       "expression": "value",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "3cf1c9a93d603a6b",
@@ -311,7 +334,8 @@
       "expression": "value",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "af38cc9abed15b6c",
@@ -322,7 +346,8 @@
       "expression": "value",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e46c10852e86aa39",
@@ -333,7 +358,8 @@
       "expression": "value",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "264aec5944d667e9",
@@ -344,7 +370,8 @@
       "expression": "value",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "645f66d5e26cee9b",
@@ -355,7 +382,8 @@
       "expression": "label",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "13db9eddcd68461c",
@@ -366,7 +394,8 @@
       "expression": "label",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "c1ab71873a2abb31",
@@ -377,7 +406,8 @@
       "expression": "revealed ? authenticationCopy.hidePasswordAction : authenticationCopy.showPasswordAction",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "13228e547f85bda3",
@@ -388,7 +418,8 @@
       "expression": "nominalDimensionsCopy.legend",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "f662ebb32d381e0b",
@@ -399,7 +430,8 @@
       "expression": "nominalDimensionsCopy.note",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "8ff14a3805f1ee4f",
@@ -410,7 +442,8 @@
       "expression": "hierarchyEditorCopy.choiceOptionsNote",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "1987e873dd2c4e70",
@@ -421,7 +454,8 @@
       "expression": "choice.available ? hierarchyEditorCopy.choiceAvailable : hierarchyEditorCopy.choiceUnavailable",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "702c40498072e25d",
@@ -432,7 +466,8 @@
       "expression": "hierarchyEditorCopy.newSection",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "ef62d8688317ae7c",
@@ -443,7 +478,8 @@
       "expression": "hierarchyEditorCopy.removeItem",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "751851fdd0d29f01",
@@ -454,7 +490,8 @@
       "expression": "hierarchyEditorCopy.moveSectionToNewGroup",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "9a5b45eaf5794427",
@@ -465,7 +502,8 @@
       "expression": "hierarchyEditorCopy.mergeSection",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "5fc9a67c51f3e6b9",
@@ -476,7 +514,8 @@
       "expression": "hierarchyEditorCopy.mergeGroup",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "40ee45fa413b3124",
@@ -487,7 +526,8 @@
       "expression": "hierarchyEditorCopy.stagePanelNote",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "b080132e8ddc230a",
@@ -498,7 +538,8 @@
       "expression": "hierarchyEditorCopy.availableItemsAriaLabel",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "659b9e1af81648a3",
@@ -509,7 +550,8 @@
       "expression": "hierarchyEditorCopy.availableItemsHeading",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "2a6f31bc42970aad",
@@ -520,7 +562,8 @@
       "expression": "hierarchyEditorCopy.availableItemsHint",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "b62a58021f8cd361",
@@ -531,7 +574,8 @@
       "expression": "hierarchyEditorCopy.addItem",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "5bb1619386097152",
@@ -542,7 +586,8 @@
       "expression": "hierarchyEditorCopy.allItemsPlaced",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "6b18e9ffc1f29153",
@@ -553,7 +598,8 @@
       "expression": "hierarchyEditorCopy.removeStage",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "37081939f4349b6e",
@@ -564,7 +610,8 @@
       "expression": "disabledReason",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "90ff0170580050a0",
@@ -575,7 +622,8 @@
       "expression": "hierarchyEditorCopy.emptyStageHint",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "ac9ff692c478f1c4",
@@ -586,7 +634,8 @@
       "expression": "hierarchyEditorCopy.newStageTypeLabel",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "a9e4b191958b9a8a",
@@ -597,7 +646,8 @@
       "expression": "hierarchyEditorCopy.newStageTypes[option.value] || option.textContent",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "9483ec39934ffe35",
@@ -608,7 +658,8 @@
       "expression": "hierarchyEditorCopy.addStage",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e37c57d14eed3e68",
@@ -619,7 +670,8 @@
       "expression": "materialAvailabilityCopy.handleMaterialsHeading",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "213ba6869731ac02",
@@ -630,7 +682,8 @@
       "expression": "objectAssetsCopy.defaultSelection",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "6a3f393318ca1f9c",
@@ -641,7 +694,8 @@
       "expression": "objectAssetsCopy.previewUnavailable",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "fc13ed32ca8b64ba",
@@ -652,7 +706,8 @@
       "expression": "objectAssetsCopy.emptyPreview",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "a66549f1a91b8c54",
@@ -663,7 +718,8 @@
       "expression": "finishAvailabilityCopy.globalAvailabilityPolicy",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "d31d1ede9a76ba19",
@@ -674,7 +730,8 @@
       "expression": "finishAvailabilityCopy.localAssociationPolicy",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "3e07bc7c712888f3",
@@ -685,7 +742,8 @@
       "expression": "paginationCopy.previous",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "2890dc0d5110107e",
@@ -696,7 +754,8 @@
       "expression": "paginationCopy.next",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "4d70aca9625dc7a7",
@@ -707,7 +766,8 @@
       "expression": "materialAvailabilityCopy.lastMaterialValidation",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "f9601ea7ded74c1b",
@@ -718,7 +778,8 @@
       "expression": "materialAvailabilityCopy.colorDisabledReason",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e7fd0574033d156b",
@@ -729,7 +790,8 @@
       "expression": "materialAvailabilityCopy.noColorDisabledReason",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "76b960a59d26e0d3",
@@ -740,7 +802,8 @@
       "expression": "materialAvailabilityCopy.onlyColor",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "b0eb07c9625c763e",
@@ -751,7 +814,8 @@
       "expression": "materialAvailabilityCopy.validForSummary",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "4f15d58aaeac4187",
@@ -762,7 +826,8 @@
       "expression": "materialAvailabilityCopy.removeMaterial",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "92af832cef205cb6",
@@ -773,7 +838,8 @@
       "expression": "materialAvailabilityCopy.handleAvailabilityNote",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "c061d4b829e77556",
@@ -784,7 +850,8 @@
       "expression": "materialAvailabilityCopy.baseboardAvailabilityNote",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "37e64fcdcbfdfd92",
@@ -795,7 +862,8 @@
       "expression": "rulesCopy.dependenciesHeading",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "8ba28f42a5e5193d",
@@ -806,7 +874,8 @@
       "expression": "rulesCopy.dependenciesHint",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e76f204f05c85cf8",
@@ -817,7 +886,8 @@
       "expression": "rulesCopy.addDependency",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "0feb9f9502847731",
@@ -828,7 +898,8 @@
       "expression": "rulesCopy.dependencyItemHeading",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "c68c947b9a59ad5c",
@@ -839,7 +910,8 @@
       "expression": "rulesCopy.removeDependency",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "04c8445eeea9ed35",
@@ -850,7 +922,8 @@
       "expression": "rulesCopy.eventsHeading",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "306b4ef03c19d81a",
@@ -861,7 +934,8 @@
       "expression": "rulesCopy.eventsHint",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "0ec9c26f005e04df",
@@ -872,7 +946,8 @@
       "expression": "rulesCopy.addEvent",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e07278517d0e0d70",
@@ -883,7 +958,8 @@
       "expression": "legacyDepth ? rulesCopy.eventHeadings.legacyDepth : stateChange ? rulesCopy.eventHeadings.stateChange : rulesCopy.eventHeadings.dimension",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "b264ad055718beab",
@@ -894,7 +970,8 @@
       "expression": "rulesCopy.removeEvent",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "b94c7f190bcec325",
@@ -905,7 +982,8 @@
       "expression": "viewerBasePricePublicationCopy.title",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e8ab91991471a77a",
@@ -916,7 +994,8 @@
       "expression": "publicationInput.disabled\n    ? viewerBasePricePublicationCopy.requiresV5\n    : viewerBasePricePublicationCopy.explanation",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "2607141ea6c1b7a1",
@@ -927,7 +1006,8 @@
       "expression": "pricingEditorCopy.roleLabels[role]",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "f05363ace554e612",
@@ -938,7 +1018,8 @@
       "expression": "pricingEditorCopy.publishedValuesNotice",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "d4e5256b9ffcc9f8",
@@ -949,7 +1030,8 @@
       "expression": "materialAvailabilityCopy.lastHandleAvailabilityValidation",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "e044f8518d231845",
@@ -960,7 +1042,8 @@
       "expression": "hierarchyEditorCopy.newStagePrompt",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "56213d480274d5e5",
@@ -971,7 +1054,8 @@
       "expression": "defaultLabel",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "632e6f0998676abf",
@@ -982,7 +1066,8 @@
       "expression": "materialAvailabilityCopy.createPrompt",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "8d586357faeffa9b",
@@ -993,7 +1078,8 @@
       "expression": "materialAvailabilityCopy.createDefault",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "f6536d89683da6d5",
@@ -1004,7 +1090,8 @@
       "expression": "publicationSwitch.checked\n      ? viewerBasePricePublicationCopy.enabledDraft\n      : viewerBasePricePublicationCopy.disabledDraft",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "35793dbdba5e4b15",
@@ -1015,7 +1102,8 @@
       "expression": "pricingEditorCopy.typeChangedResetNotice",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "d6446d165d173980",
@@ -1026,7 +1114,8 @@
       "expression": "adminLoadCopy.retryLoad",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "b465e7ac0905e205",
@@ -1037,7 +1126,8 @@
       "expression": "type === \"invite\"\n    ? authenticationCopy.inviteTitle\n    : authenticationCopy.recoveryTitle",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "0dfc57022844cd92",
@@ -1048,7 +1138,8 @@
       "expression": "type === \"invite\" ? authenticationCopy.acceptInvite : authenticationCopy.updatePassword",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "0af6721d2d68f2e2",
@@ -1059,7 +1150,8 @@
       "expression": "authenticationCopy.loginProgress",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "2c63df8d515b99c7",
@@ -1070,7 +1162,8 @@
       "expression": "authenticationCopy.missingEmail",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "a25e7fd2ebd48fa7",
@@ -1081,7 +1174,8 @@
       "expression": "authenticationCopy.recoverySuccess",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "cccffc5ca532caf4",
@@ -1092,7 +1186,8 @@
       "expression": "nominalDimensionsCopy.invalidValueMessage",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "0801301a97dde0a2",
@@ -1103,7 +1198,8 @@
       "expression": "hierarchyEditorCopy.newSectionPrompt",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "9bbcebd44556c436",
@@ -1114,7 +1210,8 @@
       "expression": "hierarchyEditorCopy.newGroupPrompt",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "46df2f373ff037b5",
@@ -1125,7 +1222,8 @@
       "expression": "publicationCopy.handlesConfirmation",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "d01e88810547674f",
@@ -1136,7 +1234,8 @@
       "expression": "publicationCopy.handlesCancelled",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "6b5b9f4ae306ca6b",
@@ -1147,7 +1246,8 @@
       "expression": "publicationCopy.handlesRechecking",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "8177d00939f5166c",
@@ -1158,7 +1258,8 @@
       "expression": "publicationCopy.handlesAlreadyPersisted",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "6b20599f18a5b35c",
@@ -1169,7 +1270,8 @@
       "expression": "publicationCopy.handlesPersisting",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "23d7fa8b2f996d0c",
@@ -1180,7 +1282,8 @@
       "expression": "hasLocalDraft ? publicationCopy.handlesPersistedWithDraft : publicationCopy.handlesPersisted",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "faeffe4244405518",
@@ -1191,7 +1294,8 @@
       "expression": "publicationCopy.hierarchyPublishing",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "8ba94d2e15559b7d",
@@ -1202,7 +1306,8 @@
       "expression": "publicationCopy.hierarchyPublished",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "ae04f5f902cd07aa",
@@ -1213,7 +1318,8 @@
       "expression": "publicationCopy.hierarchyDraftBlocked",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "5a6c49f08d2bb81b",
@@ -1224,7 +1330,8 @@
       "expression": "publicationCopy.pricePublicationBlocked",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "6ce2126185d4782c",
@@ -1235,7 +1342,8 @@
       "expression": "publicationCopy.compatiblePublishing",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "0a1fe946ae482274",
@@ -1246,7 +1354,8 @@
       "expression": "publicationCopy.compatiblePublished",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
     },
     {
       "id": "d49834399afb3aa2",
@@ -1257,7 +1366,8 @@
       "expression": "label",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "f290be0c31e40331",
@@ -1268,7 +1378,8 @@
       "expression": "title",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "f431fd90c75c398f",
@@ -1279,7 +1390,8 @@
       "expression": "copy(\"navigation.privateMenu.privatePages\", \"Páginas privadas\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "1952e416013f806f",
@@ -1290,7 +1402,8 @@
       "expression": "copy(\"navigation.privateMenu.configurator\", \"Configurador\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "4b8f75b5274c4963",
@@ -1301,7 +1414,8 @@
       "expression": "copy(\"navigation.privateMenu.administration\", \"Administração\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "fbb10db349799c37",
@@ -1312,7 +1426,8 @@
       "expression": "copy(\"navigation.privateMenu.manageAccesses\", \"Gerenciar acessos\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "c7e84e8b8e185f0e",
@@ -1323,7 +1438,8 @@
       "expression": "copy(\"navigation.privateMenu.configurator\", \"Configurador\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "d97b5e2a41aa32a9",
@@ -1334,7 +1450,8 @@
       "expression": "copy(\"navigation.privateMenu.manageAccesses\", \"Gerenciar acessos\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "c91c2735f986e33e",
@@ -1345,7 +1462,8 @@
       "expression": "copy(\"navigation.privateMenu.configurator\", \"Configurador\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "487aa49b71e50c74",
@@ -1356,7 +1474,8 @@
       "expression": "copy(\"navigation.privateAccessState.loading\", \"Verificando acesso…\")",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "5c783aa0523e3203",
@@ -1367,7 +1486,8 @@
       "expression": "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "23d6635a319cfe72",
@@ -1378,7 +1498,8 @@
       "expression": "copy(\"navigation.privateAccessState.anonymousAdminEntry\", \"Entrar na administração\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "319eb06f793188fb",
@@ -1389,7 +1510,8 @@
       "expression": "copy(\"navigation.privateAccessState.denied\", \"Esta conta não tem acesso às páginas de gestão.\")",
       "classification": "system-message",
       "state": "reviewed",
-      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem."
+      "rationale": "Mensagem fixa de status, validação, resultado ou erro escolhida por uma transição finita. A classificação descreve o papel da saída no sink, sem afirmar que o estado do processo foi validado em hospedagem.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "ff3ebfdf85f08c2d",
@@ -1400,7 +1522,8 @@
       "expression": "copy(\"navigation.privateMenu.publicPages\", \"Páginas públicas\")",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "7b2892366f1c1353",
@@ -1411,7 +1534,8 @@
       "expression": "label",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "64c3f76d7f836c82",
@@ -1422,7 +1546,8 @@
       "expression": "label",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     {
       "id": "7e0ddb16b4946155",
@@ -1433,7 +1558,8 @@
       "expression": "format(TOGGLE_ARIA, labels)",
       "classification": "aria-accessibility",
       "state": "reviewed",
-      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável."
+      "rationale": "Nome acessível fixo ou derivado somente de um conjunto fechado de rótulos de controle, sem incluir conteúdo de usuário ou valor editável.",
+      "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456"
     },
     {
       "id": "acc7e11a9ff755f3",
@@ -1444,7 +1570,8 @@
       "expression": "format(TOGGLE_TITLE, labels)",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456"
     },
     {
       "id": "869573d83b1fae35",
@@ -1455,7 +1582,8 @@
       "expression": "FULL[mode]",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456"
     },
     {
       "id": "295d517f064a63eb",
@@ -1466,7 +1594,9 @@
       "expression": "SHORT[mode]",
       "classification": "ui-visible",
       "state": "reviewed",
-      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote."
+      "rationale": "Saída limitada a rótulo, instrução, título, aviso ou diálogo fixo do Admin, selecionado de catálogo/HTML ou por estado/enum fechado. Dados de catálogo, nomes editáveis, IDs e valores comerciais não são classificados neste lote.",
+      "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456"
     }
-  ]
+  ],
+  "provenanceCorrection": "Source SHA-256 values are taken from the exact candidate inventory source pins (and cross-checked against each selected expected.sourceSha256); Git blob pins remain unchanged."
 }
