@@ -81,6 +81,34 @@ class OpsTests(unittest.TestCase):
         self.assertIn('HTML legível sem JavaScript.', static['criteria'][0]['text'])
         self.assertEqual(ops.plan_hints(text, ids)['MD-001'][0]['mentions'], ['GIT-001'])
         self.assertNotIn('MD-002', ops.plan_hints(text, ids))
+    def test_numbered_dod_and_prose_criteria_labels_are_extracted_and_bounded(self):
+        text = (
+            "### OPS-NET-001 — Preview policy\\n"
+            "#### 7.7 DoD\\n"
+            "- Configuration is known.\\n"
+            "- Production remains protected.\\n"
+            "### DOC-001 — Index\\n"
+            "Critérios:\\n\\n"
+            "- Preface explains purpose.\\n"
+            "- Index matches structure.\\n\\n"
+            "### DOC-002 — Complete document\\n"
+            "Critérios:\\n"
+            "- Parts I–VIII are present.\\n"
+            "### TST-001 — Next boundary\\n"
+        )
+        sections = ops.plan_sections(text, {'OPS-NET-001', 'DOC-001', 'DOC-002', 'TST-001'})
+        ops_criteria = sections['OPS-NET-001'][0]['criteria']
+        doc1_criteria = sections['DOC-001'][0]['criteria']
+        doc2_criteria = sections['DOC-002'][0]['criteria']
+        self.assertEqual(len(ops_criteria), 1)
+        self.assertIn("#### 7.7 DoD", ops_criteria[0]['text'])
+        self.assertIn("Production remains protected.", ops_criteria[0]['text'])
+        self.assertEqual(len(doc1_criteria), 1)
+        self.assertIn("- Index matches structure.", doc1_criteria[0]['text'])
+        self.assertNotIn("Parts I–VIII", doc1_criteria[0]['text'])
+        self.assertEqual(len(doc2_criteria), 1)
+        self.assertIn("- Parts I–VIII are present.", doc2_criteria[0]['text'])
+        self.assertEqual(sections['TST-001'][0]['criteria'], [])
     def test_no_unreviewed_is_not_started(self):
         c=ops.candidates(self.o,self.n);t=next(x for x in c['candidates'] if x.get('id')=='TST-011');self.assertEqual(t['kind'],'reconcile_existing_first');self.assertTrue(c['possible_groups'])
     def test_explicit_dependencies_and_cycles(self):
