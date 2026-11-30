@@ -448,3 +448,12 @@ Evidence artifact: `docs/architecture/metrics/md-002-arc13-candidate-disposition
 The 21 bounded public menu/theme rows are linked many-to-many as evidence for LOC-001 and LOC-002; the 12 static page rows also support LOC-004, and the 9 dynamic menu/theme rows support LOC-005. This is not a 1:1 mapping to 21 of the 125 IDs. LOC-003 is the already-completed foundation; LOC-006 (Admin/Configurator), ARC-04 visual equivalence, and GIT-014 are not inferred from this sample. No per-ID status, denominator, or effort state changed. The exact row mapping and limits are recorded in `docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json`.
 
 The next narrow action is a fresh exact-development run of the existing Viewer lifecycle/navigation gate; its lifecycle assertions already exist, so no duplicate source/test code is proposed. After that, use one exact-head hosted Preview batch for the public projection boundary and keep DOM-010/012 partial until their full DoD is evidenced.
+
+
+## Adjudicação de 26 textos runtime do Admin (30/11)
+
+O recibo aditivo `docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json` registra o parecer de fonte sobre 26 ocorrências candidatas em Product `development@791af7d90a628f62489298cc6c7e8bb8692a8695` (tree `7ac5c244219fbd2bb8bfdaa074e7f2164d38616a`). A classificação provisória separa 23 rótulos/templates fixos do catálogo Admin, um nome editável de material vindo da configuração V5 e duas ocorrências mistas entre template de interface e rótulos de entidades. Os dois casos mistos permanecem em revisão.
+
+O scanner `tools/arc13/scan-ui-inventory.py` continua emitindo `unreviewed` para esses sinks e ainda não oferece uma entrada determinística de pareceres revisados. Portanto, o parecer não altera os 26 registros gerados, as contagens canônicas, o denominador ou o estado parcial de LOC-006. O passo seguinte é recapturar a linhagem no head exato atual, especificar e validar o overlay reproduzível, e só então promover classificações em lote. O recibo de linhagem anterior permanece intacto; este artefato corrige aditivamente seus pins de fonte, a aritmética da fila e o alcance do readback hospedado.
+
+O Admin autenticado foi revisado anteriormente no Preview #634 em fonte `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`; isso substitui a afirmação antiga de que não houve leitura autenticada naquele preview, mas não comprova o head atual. Não é necessário pedir novo login para repetir esse resultado histórico.

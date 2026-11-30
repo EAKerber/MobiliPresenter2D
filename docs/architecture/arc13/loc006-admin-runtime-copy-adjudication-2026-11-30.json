@@ -1,0 +1,473 @@
+{
+  "schema": "LOC006AdminRuntimeCopyAdjudication/1",
+  "capturedDate": "2026-11-30",
+  "purpose": "Additive source-level adjudication of one 26-row ARC-13 Admin runtimeProducerConsumer review queue; not a generated-inventory override or full LOC-006 completion.",
+  "status": "bounded-source-review",
+  "pinnedRefs": {
+    "productDevelopment": {
+      "ref": "development",
+      "commit": "791af7d90a628f62489298cc6c7e8bb8692a8695",
+      "tree": "7ac5c244219fbd2bb8bfdaa074e7f2164d38616a"
+    },
+    "productMain": {
+      "ref": "main",
+      "commit": "7ed8afca55270793ba2e1efc1c29226c86624706"
+    },
+    "designSystemMain": {
+      "ref": "main",
+      "commit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+    }
+  },
+  "sourceBlobs": {
+    "architecture/arc13/ui-text-candidates.json": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+    "app/core/ui-copy.js": "3f653a3c08e56cff966b976117b403cd6c936141",
+    "app/core/private-navigation.js": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+    "app/core/ui-theme.js": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+    "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+    "app/core/administration-v5.js": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32",
+    "tools/arc13/scan-ui-inventory.py": "317e56c477f8bc4c220b3b6ec75170bb1cff69b0"
+  },
+  "queue": {
+    "key": "runtimeProducerConsumer",
+    "count": 26,
+    "source": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+    "lineageBlob": "b29407583fdd9d843907b4a4765ba6fd69cccdee",
+    "decisionCounts": {
+      "ui-visible": 23,
+      "v5-authorable-content": 1,
+      "hold-mixed": 2
+    }
+  },
+  "rows": [
+    {
+      "id": "02052aab78a273ae",
+      "source": "app/admin/admin.js",
+      "line": 1077,
+      "column": 34,
+      "sink": "call:createTextNode",
+      "expression": "` ${materialAvailabilityCopy.noColor}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.materials.noColor",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "036a632ee3521b0c",
+      "source": "app/admin/admin.js",
+      "line": 1246,
+      "column": 102,
+      "sink": "call:createTextNode",
+      "expression": "rulesCopy.eventValueMmLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.rules.eventValueMmLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "1354794989257142",
+      "source": "app/admin/admin.js",
+      "line": 571,
+      "column": 27,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.moveSectionToGroup",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.moveSectionToGroup",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "2265a1c97db62d91",
+      "source": "app/admin/admin.js",
+      "line": 490,
+      "column": 20,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.moveItemLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.moveItemLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "282f542a51ab38bc",
+      "source": "app/admin/admin.js",
+      "line": 902,
+      "column": 109,
+      "sink": "call:createTextNode",
+      "expression": "title",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.objectAssets.fields[copyKey]",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "470381ee71ec7c97",
+      "source": "app/admin/admin.js",
+      "line": 1288,
+      "column": 45,
+      "sink": "call:createTextNode",
+      "expression": "viewerBasePricePublicationCopy.label",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.pricing.viewerBasePricePublication.label",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "5521231512f05976",
+      "source": "app/admin/admin.js",
+      "line": 1087,
+      "column": 112,
+      "sink": "call:createTextNode",
+      "expression": "materialAvailabilityCopy.textureAssetLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.materials.textureAssetLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "60d2a6b615f1f711",
+      "source": "app/admin/admin.js",
+      "line": 1052,
+      "column": 95,
+      "sink": "call:createTextNode",
+      "expression": "labelText",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.materials.* and uiCopy.admin.rules.* at all current call sites",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "737bc1b5cb45afdf",
+      "source": "app/admin/admin.js",
+      "line": 345,
+      "column": 23,
+      "sink": "call:createTextNode",
+      "expression": "axisLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.nominalDimensions.axisLabels[axis]",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "737c5bb6e89fdb81",
+      "source": "app/admin/admin.js",
+      "line": 950,
+      "column": 28,
+      "sink": "call:createTextNode",
+      "expression": "finishAvailabilityCopy.customerAvailability",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.finishes.customerAvailability",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "7c57071718fb32e1",
+      "source": "app/admin/admin.js",
+      "line": 1126,
+      "column": 30,
+      "sink": "call:createTextNode",
+      "expression": "finishAvailabilityCopy.customerAvailability",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.finishes.customerAvailability",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "87a385154aa652d5",
+      "source": "app/admin/admin.js",
+      "line": 820,
+      "column": 16,
+      "sink": "call:createTextNode",
+      "expression": "labelText",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.objectContentFields.* and uiCopy.admin.materials.{name,groupName} at all current call sites",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "90eefe884c8650c1",
+      "source": "app/admin/admin.js",
+      "line": 1237,
+      "column": 21,
+      "sink": "call:createTextNode",
+      "expression": "rulesCopy.legacyDepthTargetLabel.replace(\"{target}\", () => targetLabel)",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "hold-mixed",
+      "sourceAuthority": "uiCopy.admin.rules.legacyDepthTargetLabel template plus entity-derived targetLabel",
+      "rationale": "Template is fixed copy while substituted entity label may be data-backed; retain unresolved until producer boundary is separated."
+    },
+    {
+      "id": "96627977c6a2d374",
+      "source": "app/admin/admin.js",
+      "line": 1101,
+      "column": 33,
+      "sink": "call:createTextNode",
+      "expression": "label",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "hold-mixed",
+      "sourceAuthority": "materialTargetOptions(): fixed catalog labels mixed with V5-backed item.label for handle targets",
+      "rationale": "Mixed producer; do not force a single classification until catalog prompt and dynamic product label are split or the taxonomy supports mixed."
+    },
+    {
+      "id": "9c3ddcb91b86a2b0",
+      "source": "app/admin/admin.js",
+      "line": 1078,
+      "column": 109,
+      "sink": "call:createTextNode",
+      "expression": "materialAvailabilityCopy.kindLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.materials.kindLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "a7b39d9ccc90a9b5",
+      "source": "app/admin/admin.js",
+      "line": 546,
+      "column": 23,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.componentLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.componentLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "b0a7088615c9c48a",
+      "source": "app/admin/admin.js",
+      "line": 953,
+      "column": 23,
+      "sink": "call:createTextNode",
+      "expression": "finishAvailabilityCopy.scopeLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.finishes.scopeLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "c10eb14f88ea3630",
+      "source": "app/admin/admin.js",
+      "line": 736,
+      "column": 22,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.stageNameLabel",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.stageNameLabel",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "ca252470a14f642c",
+      "source": "app/admin/admin.js",
+      "line": 312,
+      "column": 34,
+      "sink": "call:createTextNode",
+      "expression": "initialStateCopy.viewerVisibility",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.initialState.viewerVisibility",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "e68313d04e805ed5",
+      "source": "app/admin/admin.js",
+      "line": 302,
+      "column": 27,
+      "sink": "call:createTextNode",
+      "expression": "initialStateCopy.entityVisibility",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.initialState.entityVisibility",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "ea909178122b79f8",
+      "source": "app/admin/admin.js",
+      "line": 324,
+      "column": 27,
+      "sink": "call:createTextNode",
+      "expression": "initialStateCopy.serviceActive",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.initialState.serviceActive",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "efd72562ebb3c91f",
+      "source": "app/admin/admin.js",
+      "line": 620,
+      "column": 15,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.groupName",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.groupName",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "f96b377a29f05940",
+      "source": "app/admin/admin.js",
+      "line": 630,
+      "column": 15,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.groupWidth",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.groupWidth",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "f9793be793ee7981",
+      "source": "app/admin/admin.js",
+      "line": 536,
+      "column": 15,
+      "sink": "call:createTextNode",
+      "expression": "hierarchyEditorCopy.sectionName",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.hierarchyEditor.sectionName",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    },
+    {
+      "id": "fa397b835d96c035",
+      "source": "app/admin/admin.js",
+      "line": 1175,
+      "column": 34,
+      "sink": "call:createTextNode",
+      "expression": "name",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "v5-authorable-content",
+      "sourceAuthority": "model.materials[].label from the authenticated V5 configuration model",
+      "rationale": "Rendered from configured material records; the Admin allows this value to be authored/edited, so it is product content rather than fixed interface copy."
+    },
+    {
+      "id": "ff2683291a65cf11",
+      "source": "app/admin/admin.js",
+      "line": 1068,
+      "column": 112,
+      "sink": "call:createTextNode",
+      "expression": "materialAvailabilityCopy.baseColor",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "currentGeneratedClassification": "unreviewed",
+      "proposedDisposition": "ui-visible",
+      "sourceAuthority": "uiCopy.admin.materials.baseColor",
+      "rationale": "Every current producer/call site supplies a fixed canonical catalog label or template; editable adjacent values do not alter the authority of this label."
+    }
+  ],
+  "mechanismAndLimits": {
+    "generatedInventory": "The scanner emits classification=unreviewed for sink occurrences. It has no reviewed override input. This adjudication is therefore source-level evidence only; generated records remain unreviewed.",
+    "persistentState": "No per-ID classification, aggregate count, denominator, or LOC-006 status is promoted by this receipt. LOC-006 remains partial.",
+    "nextMechanism": "Design a deterministic, provenance-preserving overlay/schema for reviewed dispositions; then re-run generation and test the overlay against exact source IDs/blobs before promoting any row."
+  },
+  "lineageCorrections": {
+    "priorLineageArtifact": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json remains historical and unchanged.",
+    "staleCapture": "The prior lineage captured development@cf22a27c1547e823cf1f0f7fd394a35cd49a64c1, not current development@791af7d.",
+    "malformedPin": "The prior ui-theme.js blob pin is 39 characters; current exact blob is 8c212061cf6c8f46099f23c28cf297cfb48ce50d.",
+    "queueArithmetic": "The prior narrative says 27 runtime + 16 product/configuration - one duplicate; the current queue arrays total 26 runtime + 15 product/configuration + 8 diagnostics + 15 technical references + 2 symbols + 5 dynamic formatting = 71.",
+    "hostedAdmin": "Authenticated Admin readback on Preview #634 was already completed at source SHA d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. It supersedes the earlier login-unavailable claim for that preview only; it is not evidence for current development@791af7d. Do not request the user to log in again."
+  },
+  "outcome": "The 23 fixed catalog strings are good candidates for ui-visible classification; one V5-editable material label is product content; two mixed values stay on hold. This is not canonical inventory classification until the overlay is implemented and reproducibly validated."
+}
