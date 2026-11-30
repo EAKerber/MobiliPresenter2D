@@ -163,8 +163,20 @@ async function main() {
     });
 
     // A V5-authored price must survive the published DTO and reach the real Buyer renderer.
-    const authoredPricing = structuredClone(v5);
-    authoredPricing.pricing.roles.itemBase["module-01"] = { type: "amount", cents: 123456 };
+    const adminAuthoredFixturePath = process.env.ADMIN_AUTHORED_V5_FIXTURE;
+    const authoredPricing = adminAuthoredFixturePath
+      ? JSON.parse(fs.readFileSync(adminAuthoredFixturePath, "utf8"))
+      : structuredClone(v5);
+    if (adminAuthoredFixturePath) {
+      assert.equal(authoredPricing.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredPricing, configuration, catalog, priceBook, scene), []);
+      assert.equal(authoredPricing.pricing.roles.itemBase["module-01"]?.type, "amount");
+      assert.equal(authoredPricing.pricing.roles.itemBase["module-01"]?.cents, 123456,
+        "Buyer consumes the exact itemBase value saved and read back by Admin");
+      console.log("M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS");
+    } else {
+      authoredPricing.pricing.roles.itemBase["module-01"] = { type: "amount", cents: 123456 };
+    }
     await openFixture("authoredPricing", authoredPricing, async page => {
       await page.locator('#moduleList [data-select-entity="module-01"]').click();
       const renderedBaseAmount = page.locator(".module-detail__price-breakdown dd strong").first();
