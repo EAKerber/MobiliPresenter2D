@@ -163,5 +163,54 @@
     "Capture raw exact Preview 0.2 response body and digest with explicit no-header 0.1 comparison.",
     "Reconcile all 30 DOM-010 DoD criteria, authorization boundary, review decision, and publication disposition.",
     "Keep status partial until required criterion-level evidence and approval are proven."
-  ]
+  ],
+  "latestM2DReadback": {
+    "runId": 46356690609,
+    "jobId": 141642348519,
+    "head": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+    "result": "PASS",
+    "registeredObjectivesChecked": 125,
+    "unitTests": {
+      "passed": 21,
+      "scope": "M2D Operations tool's own tests; not product acceptance tests."
+    },
+    "dependencyGraph": {
+      "reviewedEdges": 10,
+      "invalidEdges": 0,
+      "cycles": 0
+    },
+    "candidateSlices": [
+      {
+        "bite": "BT-DOM-010-preview-viewer-slice",
+        "state": "slice_review_candidate",
+        "warnings": [],
+        "externalBlockers": []
+      },
+      {
+        "bite": "BT-TST-00-admin-buyer-slice",
+        "state": "slice_review_candidate",
+        "warnings": [
+          "objective:TST-002: asserted_dependency_pending"
+        ],
+        "externalBlockers": []
+      },
+      {
+        "bite": "BT-TST-00-v5-gate-map-slice",
+        "state": "slice_review_candidate",
+        "warnings": [
+          "objective:TST-004: asserted_dependency_pending"
+        ],
+        "externalBlockers": []
+      },
+      {
+        "bite": "BT-TST-60-impact-history-slice",
+        "state": "slice_review_candidate",
+        "warnings": [
+          "objective:TST-022: asserted_dependency_pending"
+        ],
+        "externalBlockers": []
+      }
+    ],
+    "meaning": "Graph tooling is executed and useful for bounded advisory slices. 10 edges and 4 candidate slices do not demonstrate full dependency coverage of 125 IDs; 3 candidates retain objective-dependency warnings. Candidate state is not closure, approval, or validation of all criteria."
+  }
 }

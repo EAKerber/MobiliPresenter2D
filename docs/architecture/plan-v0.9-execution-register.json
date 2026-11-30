@@ -278,6 +278,11 @@
           "source": "docs/architecture/metrics/md-002-dom010-preview-sample-2026-11-30.json",
           "sha": "ef0d0b263bb97f10c4fa77f92923603faeb34464",
           "detail": "Bounded six-row DOM-010 sample across Admin V5, public projections 0.2/0.1, and Viewer. PR #634 Preview deploy 6b0cdf6fdb1c1999eb5bd562; manual Preview sequence is documented by merged PR #665. The hosted raw 0.2 body was not captured; 0.2 remains inferred from exact consumer source plus rendered result. PR #634 workflow checks were fixture/local/mocked scopes, not hosted authenticated persistence or raw response proof. DOM-010 remains partial (30 DoD criteria); no production approval/publication is claimed. A 7.7-minute read-only agent audit window is recorded separately from developer implementation effort; human implementation minutes remain null."
+        },
+        {
+          "source": "Product M2D Operations V5 live snapshot run #46356690609, exact development@8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+          "sha": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+          "detail": "PASS; checked 125 registered IDs and ran 21 M2D Operations unit tests (tool tests, not product acceptance). The advisory graph reviewed 10 edges, 0 invalid/0 cycles. BT-DOM-010-preview-viewer-slice was slice_review_candidate with no objective warning or external blocker; three other slices also became candidates but retain asserted_dependency_pending warnings for TST-002, TST-004, and TST-022. This proves the graph runs on a bounded set, not complete dependency coverage or objective closure."
         }
       ],
       "nextAction": "Expand the normalized denominator across remaining contracts/consumers/criteria. For the DOM-010 slice, capture exact Preview 0.2 response evidence and reconcile all 30 DoD criteria; keep ARC-04 separate and preserve unknowns."
@@ -340,6 +345,11 @@
           "source": "docs/architecture/metrics/md-002-dom010-preview-sample-2026-11-30.json",
           "sha": "ef0d0b263bb97f10c4fa77f92923603faeb34464",
           "detail": "Bounded six-row DOM-010 sample across Admin V5, public projections 0.2/0.1, and Viewer. PR #634 Preview deploy 6b0cdf6fdb1c1999eb5bd562; manual Preview sequence is documented by merged PR #665. The hosted raw 0.2 body was not captured; 0.2 remains inferred from exact consumer source plus rendered result. PR #634 workflow checks were fixture/local/mocked scopes, not hosted authenticated persistence or raw response proof. DOM-010 remains partial (30 DoD criteria); no production approval/publication is claimed. A 7.7-minute read-only agent audit window is recorded separately from developer implementation effort; human implementation minutes remain null."
+        },
+        {
+          "source": "Product M2D Operations V5 live snapshot run #46356690609, exact development@8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+          "sha": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+          "detail": "PASS; checked 125 registered IDs and ran 21 M2D Operations unit tests (tool tests, not product acceptance). The advisory graph reviewed 10 edges, 0 invalid/0 cycles. BT-DOM-010-preview-viewer-slice was slice_review_candidate with no objective warning or external blocker; three other slices also became candidates but retain asserted_dependency_pending warnings for TST-002, TST-004, and TST-022. This proves the graph runs on a bounded set, not complete dependency coverage or objective closure."
         }
       ],
       "nextAction": "Continue broadening the audited contract × consumer × criterion denominator and collect prospective human active time, waits, rework, and required gates by stage. The 7.7-minute entry is agent read-only investigation, not developer implementation throughput. Full denominator and forecast remain unknown; keep the 10-business-day target conditional until two independent audits and representative effort receipts support it."
@@ -2557,6 +2567,11 @@
           "source": "Product PR #634 exact Deploy Preview 634; authenticated Admin V5 readback and Viewer consumer projection",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "On Deploy Preview 634 (deploy 6b0cdf6fdb1c1999eb5bd562, exact source head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), Admin published viewer base-price visibility ON and confirmed readback at version 4. The deployed /viewer/ rendered “Valor base do módulo — R$ 900,00” for Módulo 01. The exact-head consumer source app/viewer/public-data.js (blob fde86e84745daa16e803d769af22f1e6c3857919) requests X-Public-Modules-Version: 0.2 and rejects basePriceCents unless the response schema is 0.2; app/viewer/viewer.js (blob 01e295c1be5778daa3f746d73e3bea88c835ffa7) renders only the validated scalar. Therefore the rendered value is end-to-end evidence of the hosted priced projection, although the raw 0.2 response body was not captured. Admin then published OFF and confirmed version 5/readback; after Viewer reload the price label/value were absent. A no-header GET from this same exact preview earlier returned 0.1 with 7 modules and no basePriceCents. This proves the non-production ON/0.2 and OFF/legacy behavior; it does not prove production approval or production publication, so DOM-010 remains open."
+        },
+        {
+          "source": "Product M2D Operations V5 live snapshot run #46356690609, exact development@8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+          "sha": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+          "detail": "PASS; checked 125 registered IDs and ran 21 M2D Operations unit tests (tool tests, not product acceptance). The advisory graph reviewed 10 edges, 0 invalid/0 cycles. BT-DOM-010-preview-viewer-slice was slice_review_candidate with no objective warning or external blocker; three other slices also became candidates but retain asserted_dependency_pending warnings for TST-002, TST-004, and TST-022. This proves the graph runs on a bounded set, not complete dependency coverage or objective closure."
         }
       ],
       "nextAction": "Reconcile the complete DOM-010 DoD against the exact hosted evidence, resolve PR #634's test-fixture integration path without enabling production prices, and record the explicit approval/publication disposition. Refresh the Product branch/tree baseline before publishing aggregate progress."
