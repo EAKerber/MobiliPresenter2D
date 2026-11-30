@@ -118,6 +118,18 @@ class OpsTests(unittest.TestCase):
     def test_hygiene_receipt_historical_not_live(self):
         self.n['hygieneReceipts']=[{'schemaVersion':'MergedPrHeadCleanupReceipt 0.1','pullRequest':506,'result':'DELETED','readback':'PASS','proof':{'proof':'SQUASH_TREE_IDENTICAL'}}]
         self.assertIn('historical',ops.hygiene_history(self.n)[0]['authority'])
+    def test_bite_surfaces_blocked_member_instead_of_reviewable(self):
+        self.n['edges']=[{'from':'DOM-010','to':'TST-011','type':'requires',
+                          'reason':'formal fixture dependency','evidence':['plan section']}]
+        self.n['bites']=[{'id':'B-blocked','members':['objective:DOM-010'],
+                          'intent':'bounded price slice','acceptance':'same fixture reaches consumer',
+                          'validation':['exact test run'],'rollback':'leave objective partial',
+                          'destination':'development'}]
+        bite=ops.candidates(self.o,self.n)['bites'][0]
+        self.assertEqual(bite['state'],'blocked_by_member')
+        self.assertEqual(bite['blocked_members'],{'objective:DOM-010':'asserted_dependency_pending'})
+        self.assertNotEqual(bite['state'],'agent_proposal_reviewable')
+
     def test_artifact_ancestry_and_bite(self):
         self.n['nodes']=[{'id':'artifact:old','kind':'implementation','reference':'commit/path'}]
         self.n['edges']=[{'from':'DOM-010','to':'artifact:old','type':'derived_from','reason':'technical provenance','evidence':['fixture']}]
