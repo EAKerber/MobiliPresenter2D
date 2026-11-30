@@ -3621,9 +3621,19 @@
           "source": "Exact-current LOC-006 Admin candidate lineage after PR #738",
           "sha": "483384c37b6af11ba118f3ffcb97b5383f51f944",
           "detail": "The pinned current lineage records Product development tree f46d870b8aa5e3096cbf88f94a36d5cdabbad0dc, Product main tree 7049a004ec119c089741e5aae05685009ff49738, and Design System main tree f7939a9e5fcc19f813060a45e9e6e7a2276ff83c. All 263 Admin-associated generated candidates now have exact ID linkage, but all remain generated-unreviewed; 12 are still held/unresolved (3 fixed UI/accessibility, 5 product/configuration, 1 technical reference, 2 runtime mixed, 1 dynamic-formatting)."
+        },
+        {
+          "source": "Product development runtime output-role correction: three mixed Admin outputs",
+          "sha": "9d343b365f5d544623ebe5d50ae08967c8fe86ad",
+          "detail": "Exact source review records three visible UI roles while leaving target/entity/handle/title values as scene, catalog, or V5 data. The receipt docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json is blob 07fbc0d50fc12da8371021595163d8cc65832e1f; overlay docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json is blob 161d3b0d028098f5fdf8b38bb25ddf5b92b91e10 and explicitly supersedes two earlier mixed holds. No application source changed; generated inventory classifications remain unreviewed."
+        },
+        {
+          "source": "LOC-006 exact lineage correction after PR #739",
+          "sha": "9d343b365f5d544623ebe5d50ae08967c8fe86ad",
+          "detail": "The refreshed lineage docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2347Z.json (blob 04aebde4bdde4e994a164e636d5d3c83532d02d0) corrects the T2333 overlay arithmetic: the dynamic-count overlay contained two IDs, not the three recorded in its source review. It then counts superseded decisions explicitly: 245 unique overlay IDs, 236 effective reviewed roles and 9 held unknown; the files contain 247 rows because two prior holds remain as history. All 1,035 generated inventory entries remain unreviewed; LOC-006 remains partial."
         }
       ],
-      "nextAction": "Continue LOC-006 with the five product/configuration candidates, reviewing each source's authority and consumer boundary before any copy migration. Keep three fixed UI, one technical reference, two runtime producer/consumer, and one dynamic-formatting candidate held. Once LOC-006's remaining candidates are resolved or explicitly bounded, resume the next open v0.9 items; keep the global generated inventory unreviewed."
+      "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
     },
     {
       "order": 107,

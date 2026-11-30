@@ -1,0 +1,390 @@
+{
+  "schema": "ARC13LOC006CandidateLineageRefresh/1",
+  "capturedAt": "2026-11-30T23:47:45Z",
+  "purpose": "Exact-current Product Admin candidate lineage refresh after PR #739 and role-only review of three mixed Admin outputs. Preserves generated inventory as unreviewed and records precedence for superseded mixed-hold dispositions.",
+  "pinnedRefs": {
+    "productDevelopment": {
+      "ref": "development",
+      "commit": "9d343b365f5d544623ebe5d50ae08967c8fe86ad",
+      "tree": "4b4874eb5a82d2311c20d32059f6226296940edf"
+    },
+    "productMain": {
+      "ref": "main",
+      "commit": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "tree": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "designSystemMain": {
+      "ref": "main",
+      "commit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    },
+    "treeReadback": "Exact commit and tree SHAs were read from GitHub branch commit objects at capture time."
+  },
+  "provenance": {
+    "previousCurrentLineage": {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2333Z.json",
+      "blob": "83cd520e7cc6d63e45a9e6632818a0bf8f2f8513",
+      "capturedDevelopment": {
+        "ref": "development",
+        "commit": "483384c37b6af11ba118f3ffcb97b5383f51f944"
+      },
+      "note": "The earlier T2333 count included the third dynamic candidate from its adjudication receipt as if it were an overlay row; the actual dynamic-count overlay covers two IDs. This refresh corrects that arithmetic."
+    },
+    "historicalLineage": {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+      "blob": "b29407583fdd9d843907b4a4765ba6fd69cccdee",
+      "capturedDevelopment": {
+        "sha": "cf22a27c1547e823cf1f0f7fd394a35cd49a64c1",
+        "treeSha": "f511ea6871c989901aca7c685ada7b601a1e6626"
+      }
+    },
+    "sourceAdjudications": [
+      {
+        "path": "docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json",
+        "blob": "4b58a9e9a130439d29fcc9947e06e73122480d0b"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-product-configuration-adjudication-2026-11-30.json",
+        "blob": "696adae0c5dee9fc1c53be5054799171a49e7a31"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-copy-adjudication-2026-11-30.json",
+        "blob": "232ef577636750bce1b1627fe36d01acfac85f7e"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-adjudication-2026-11-30.json",
+        "blob": "8fc1c2df577da136e3c85efca556b47aca6bf2f7"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-adjudication-2026-11-30.json",
+        "blob": "a22b2bc6ff9621d6aaadc63d37f91084d62db91c"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-adjudication-2026-11-30.json",
+        "blob": "36bc01bb5d1aadee3fc244f2b035a71bd8069141"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+        "blob": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-adjudication-2026-11-30.json",
+        "blob": "f384df9cefeff4d4b24318f8fa312ab5f8ab4784"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json",
+        "blob": "07fbc0d50fc12da8371021595163d8cc65832e1f"
+      }
+    ],
+    "reviewedOverlays": [
+      {
+        "path": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+        "blob": "103e4f99c957b7da977261c3cae6f72ee4521454",
+        "items": 26,
+        "reviewed": 24,
+        "held": 2
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-product-configuration-reviewed-overlay-2026-11-30.json",
+        "blob": "c4407ecaf5ddf8b1d688af4a120cdeb12ff39c07",
+        "items": 15,
+        "reviewed": 10,
+        "held": 5
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json",
+        "blob": "0f5de1632430361fe71021f247604465822f4abf",
+        "items": 129,
+        "reviewed": 129,
+        "held": 0
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json",
+        "blob": "ee2475aa364e55785234f003dccf39576485de4b",
+        "items": 18,
+        "reviewed": 18,
+        "held": 0
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json",
+        "blob": "c2b13a9b33b4bd156f127ac985783fc5c5cf028a",
+        "items": 30,
+        "reviewed": 29,
+        "held": 1
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json",
+        "blob": "ba3603aac7bf184691e62c34b6cf5051673c2543",
+        "items": 3,
+        "reviewed": 3,
+        "held": 0
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json",
+        "blob": "fc082fa2c174a434b0b2a695340dcf57183ab685",
+        "items": 3,
+        "reviewed": 2,
+        "held": 1
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json",
+        "blob": "2e79a1e2a74361638b126d4cb0bd0f0acc0636ab",
+        "items": 21,
+        "reviewed": 18,
+        "held": 3
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json",
+        "blob": "161d3b0d028098f5fdf8b38bb25ddf5b92b91e10",
+        "items": 3,
+        "reviewed": 3,
+        "held": 0,
+        "supersedes": [
+          {
+            "path": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+            "ids": [
+              "90eefe884c8650c1",
+              "96627977c6a2d374"
+            ]
+          },
+          {
+            "path": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+            "ids": [
+              "f8e1f285dd15ecaa"
+            ]
+          }
+        ]
+      }
+    ],
+    "inventory": {
+      "path": "architecture/arc13/ui-text-candidates.json",
+      "blob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+      "schemaVersion": 4,
+      "totalEntries": 1035,
+      "allGeneratedUnreviewed": 1035
+    },
+    "currentSourceBlobs": {
+      "architecture/arc13/ui-text-candidates.json": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+      "app/admin.html": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "app/core/ui-copy.js": "3f653a3c08e56cff966b976117b403cd6c936141",
+      "app/core/private-navigation.js": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+      "app/core/ui-theme.js": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+      "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+      "app/core/administration-v5.js": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32",
+      "app/data/catalog-data.js": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e",
+      "app/data/hierarchy-defaults.js": "c7029771a0ce289ea9f25ceddcf33d0abbaf6adb",
+      "tools/arc13/scan-ui-inventory.py": "317e56c477f8bc4c220b3b6ec75170bb1cff69b0",
+      "tools/arc13/scan-js-sinks.mjs": "857b78475721045e22344156a0b11ae4d535b7e4",
+      "tools/arc13/validate-reviewed-dispositions.py": "ee548c4b36216508d66fa121530d88cb1e544182",
+      ".github/workflows/arc13-inventory-integrity.yml": "1d26666f0aaa887a8c241efbe089cfad817652cc",
+      "architecture/generated/primary-pages.manifest.json": "cf5d7b430ab1f380ef7d271ba5fae0dddfd46a4d",
+      "scripts/compile-primary-pages.mjs": "59a0d33848e37af3e215383665ddd063c8889249",
+      "docs/architecture/arc13/loc006-admin-fixed-copy-adjudication-2026-11-30.json": "232ef577636750bce1b1627fe36d01acfac85f7e",
+      "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json": "0f5de1632430361fe71021f247604465822f4abf",
+      "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-adjudication-2026-11-30.json": "8fc1c2df577da136e3c85efca556b47aca6bf2f7",
+      "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json": "ee2475aa364e55785234f003dccf39576485de4b",
+      "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-adjudication-2026-11-30.json": "a22b2bc6ff9621d6aaadc63d37f91084d62db91c",
+      "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json": "c2b13a9b33b4bd156f127ac985783fc5c5cf028a",
+      "docs/architecture/arc13/loc006-admin-fixed-ui-residual-adjudication-2026-11-30.json": "36bc01bb5d1aadee3fc244f2b035a71bd8069141",
+      "docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json": "ba3603aac7bf184691e62c34b6cf5051673c2543",
+      "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec",
+      "docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json": "fc082fa2c174a434b0b2a695340dcf57183ab685",
+      "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-adjudication-2026-11-30.json": "f384df9cefeff4d4b24318f8fa312ab5f8ab4784",
+      "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json": "2e79a1e2a74361638b126d4cb0bd0f0acc0636ab",
+      "docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json": "07fbc0d50fc12da8371021595163d8cc65832e1f",
+      "docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json": "161d3b0d028098f5fdf8b38bb25ddf5b92b91e10"
+    }
+  },
+  "currentState": {
+    "adminAssociatedCandidates": {
+      "total": 263,
+      "owners": {
+        "admin": 239,
+        "shared-runtime": 24
+      },
+      "generatedUnreviewed": 263
+    },
+    "reviewOverlays": {
+      "candidateIds": 245,
+      "overlayRowsIncludingSuperseded": 247,
+      "supersededPriorDispositions": 2,
+      "reviewed": 236,
+      "heldUnknown": 9,
+      "categories": {
+        "ui-visible": 138,
+        "system-message": 26,
+        "aria-accessibility": 27,
+        "v5-authorable-content": 8,
+        "catalog-commercial": 3,
+        "identifier-or-reference": 22,
+        "diagnostic": 8,
+        "decorative-symbol": 2,
+        "user-or-sensitive-data": 2,
+        "unknown": 9
+      },
+      "generatedInventoryRowsRemainUnreviewed": true,
+      "effectiveDispositionRule": "The runtime role-correction overlay supersedes the two earlier mixed/unknown decisions for its exact IDs; unique candidate IDs are counted once, while superseded history remains retained."
+    },
+    "exactIdLinkage": {
+      "previousExactLinks": 206,
+      "newReferenceSymbolDynamicOverlayIds": 30,
+      "newFixedUiResidualOverlayIds": 3,
+      "newDynamicCountsReviewIds": 3,
+      "newFixedUiResidualBatch2OverlayIds": 21,
+      "latestRuntimeRoleCorrectionIds": 3,
+      "uniqueExactLinksAfterOverlays": 263,
+      "noExactIdLinksRemaining": 0,
+      "scope": "Exact ID linkage across the current 263 Admin-associated generated candidates; linkage is not semantic completion."
+    },
+    "unresolvedReviewQueue": {
+      "count": 9,
+      "groups": [
+        {
+          "key": "fixedAdminUiAccessibility",
+          "title": "Fixed Admin UI and accessibility review",
+          "previousCount": 21,
+          "resolvedInThisBatch": 18,
+          "remainingCount": 3,
+          "heldIds": [
+            "1453c4b4e7b9ba5c",
+            "dcda24dc17164439",
+            "edbcbc98e0ebb97f"
+          ],
+          "candidateIds": [
+            "1453c4b4e7b9ba5c",
+            "dcda24dc17164439",
+            "edbcbc98e0ebb97f"
+          ]
+        },
+        {
+          "key": "productConfiguration",
+          "title": "Product and configuration data review",
+          "previousCount": 5,
+          "resolvedInThisBatch": 0,
+          "remainingCount": 5,
+          "heldIds": [
+            "1c42e1d3315b82bd",
+            "491dd5c97e2a0ee0",
+            "64a0121e1050398c",
+            "9f886dd6cb3afd53",
+            "f4de185952920232"
+          ],
+          "candidateIds": [
+            "1c42e1d3315b82bd",
+            "491dd5c97e2a0ee0",
+            "64a0121e1050398c",
+            "9f886dd6cb3afd53",
+            "f4de185952920232"
+          ]
+        },
+        {
+          "key": "technicalReferences",
+          "title": "Technical reference preservation",
+          "previousCount": 1,
+          "resolvedInThisBatch": 0,
+          "remainingCount": 1,
+          "heldIds": [
+            "9848824af8d888dc"
+          ],
+          "candidateIds": [
+            "9848824af8d888dc"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceLineageCorrections": {
+    "previousValidationResidual": "The historical lineage's validation field said 248, but its explicit candidate-ID arrays contained 245 unique IDs. The 2026-11-30T2127Z refresh corrected that and pinned the queue to development@508212a.",
+    "currentResidual": "The 35-ID residual fell by three to 32. The sixth overlay classifies three source-authority-separated fixed Admin UI outputs; 21 fixed UI/accessibility IDs are held explicitly. Five configuration candidates, one generic polyfill, two runtime-mixed cases, and three dynamic-formatting cases remain unresolved. All generated inventory rows remain unreviewed.",
+    "categoryCounts": "The old narrative's 27 runtime and 16 product/configuration counts were corrected to 26 and 15 from exact arrays.",
+    "access": "The authenticated Admin Preview #634 readback belongs to source SHA d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452 and does not prove current development.",
+    "thirdOverlayValidation": "Correction: PR #726's ARC-13 workflow had a path filter for the third overlay but only invoked validation for the two previous overlays. PR #728 added the third validator call, aligned SHA-256 source pins, and passed on its exact head; the new run validates all three overlays. The earlier PR #726 run is not evidence for the third overlay.",
+    "dynamicCountReview": "PR #736 adds source-level dispositions for two dynamic count summaries and holds one mixed title/count candidate; all three rows remain generated-unreviewed.",
+    "fixedUiResidualBatch2": "PR #738 reviewed 18 of 21 exact fixed Admin UI/accessibility candidates and held three mixed-provenance outputs. Exact overlay IDs now cover all 263 Admin-associated candidates; 12 remain held across five queue groups.",
+    "previousT2333OverlayArithmetic": "Correction: the prior T2333 refresh counted all three rows in the dynamic-count adjudication receipt as overlay IDs, but its overlay contains only two. Before the role correction, the eight overlay files contained 244 unique IDs (233 reviewed, 11 held). The third dynamic candidate was receipt-only.",
+    "runtimeRoleCorrection": "The new role-only overlay classifies three rendered outputs as ui-visible while leaving entity/handle/title values as data. It supersedes two mixed holds from the prior runtime overlay and resolves one dynamic-formatting receipt-only hold. Historical artifacts remain preserved.",
+    "productConfigurationReview": "Two independent source reviews reconfirmed the five product/configuration IDs already held unknown in the existing 15-row overlay. Their mixed catalog, editable V5, hierarchy-default, ID, punctuation, or UI fallback sources remain data; no duplicate overlay was added."
+  },
+  "validation": {
+    "pullRequest": {
+      "number": 724,
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/724",
+      "head": "ed6157c3fd7443dac54ab4eb79ffdbb1eef35911",
+      "exactHeadArc13Run": {
+        "id": 46518997312,
+        "run": 380,
+        "conclusion": "success",
+        "validatedOverlays": 2
+      },
+      "impactPlanRun": {
+        "id": 46518997164,
+        "run": 625,
+        "conclusion": "success"
+      },
+      "supabasePreview": "skipped: preview branches disabled"
+    },
+    "postMerge": {
+      "development": "24c5c775da6b7fe94a3c0cdd4121f598a3cc79fc",
+      "arc13Run": {
+        "id": 46519173241,
+        "run": 381,
+        "conclusion": "success",
+        "validatorStep": "success"
+      },
+      "impactPlanRun": {
+        "id": 46519173135,
+        "run": 626,
+        "conclusion": "success"
+      },
+      "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+    },
+    "latestIntegration": {
+      "pullRequest": {
+        "number": 739,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/739",
+        "head": "fb8b0f181624920b5eef44fc367b7633f129b36c",
+        "impactPlanRun": {
+          "id": 46538455049,
+          "run": 661,
+          "conclusion": "success"
+        }
+      },
+      "postMerge": {
+        "development": "9d343b365f5d544623ebe5d50ae08967c8fe86ad",
+        "branchReadback": "development equals squash merge SHA",
+        "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+        "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+      },
+      "limits": "PR #739 changed documentation only; ARC-13 was not triggered by the lineage path filter. The exact plan check passed. The latest exact ARC-13 validation remains post-#738 run #46537400836."
+    },
+    "preCorrectionIntegration": {
+      "pullRequest": {
+        "number": 726,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/726",
+        "head": "65badf538915eb6ff03aeb34171cb58111e1c30c",
+        "arc13Run": {
+          "id": 46522327281,
+          "run": 382,
+          "conclusion": "success",
+          "overlaysActuallyValidated": 2
+        },
+        "impactPlanRun": {
+          "id": 46522327269,
+          "run": 629,
+          "conclusion": "success"
+        }
+      }
+    }
+  },
+  "limits": [
+    "All 1,035 generated inventory entries remain unreviewed, including all 263 Admin-associated candidates.",
+    "Nine effective reviewed overlays cover 245 unique candidate IDs: 236 current source-role dispositions and 9 held unknown. The overlay files contain 247 rows because a new overlay supersedes two earlier held rows; history remains preserved.",
+    "All 263 Admin-associated candidates have exact ID linkage in source receipts or overlays; 9 remain held/unresolved, so linkage is not completion.",
+    "Current explicit unresolved queue: 3 fixed UI/accessibility, 5 product/configuration, and 1 technical-reference candidate. The two runtime mixed rows and the one dynamic-formatting row were re-adjudicated as visible UI roles; their dynamic values remain data.",
+    "Active minutes, waiting, and rework remain unmeasured; no reliable completion-time estimate is supported.",
+    "No exact-current-head authenticated Admin browser readback is recorded; earlier authenticated Preview #634 evidence is tied to an older source SHA."
+  ],
+  "nextAction": "Treat the remaining nine LOC-006 candidates as explicit holds until their source authorities can be separated or requirements change. Continue with the next highest-priority open v0.9 obligation; preserve LOC-006 as partial and all generated inventory classifications as unreviewed."
+}
