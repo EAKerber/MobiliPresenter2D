@@ -1,10 +1,10 @@
 {
   "schema": "ARC13ReviewedDispositionOverlay/1",
-  "purpose": "Additive review overlay for five source-authority-separated Admin UI outputs. The other 22 exact residual IDs remain held in the source review; generated inventory remains unreviewed.",
+  "purpose": "Additive review overlay for three exact source-authority-separated Admin UI outputs. The other 21 fixed-UI residual IDs remain held in the source review; generated inventory remains unreviewed.",
   "status": "bounded-reviewed-with-hold",
   "reviewedAt": "2026-11-30",
   "sourceReview": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-adjudication-2026-11-30.json",
-  "sourceReviewBlob": "c1f7840c00431ac7a5935e55304976f384287496",
+  "sourceReviewBlob": "36bc01bb5d1aadee3fc244f2b035a71bd8069141",
   "inventory": {
     "path": "architecture/arc13/ui-text-candidates.json",
     "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
@@ -21,9 +21,9 @@
   "taxonomy": [
     "ui-visible"
   ],
-  "expectedItemCount": 5,
+  "expectedItemCount": 3,
   "expectedCounts": {
-    "ui-visible": 5
+    "ui-visible": 3
   },
   "items": [
     {
@@ -84,46 +84,6 @@
         "classification": "ui-visible",
         "state": "reviewed",
         "rationale": "The pinned pricing contract closes valid types to amount and percentage, and the pinned UI catalog labels both. The raw-value fallback is unreachable under this contract; re-review if the contract adds a type."
-      }
-    },
-    {
-      "id": "15282cec1e40ad17",
-      "expected": {
-        "source": "app/admin/admin.js",
-        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
-        "line": 1169,
-        "column": 76,
-        "sink": "property:textContent",
-        "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.selectedCountSuffix}`",
-        "owner": "admin",
-        "routeConsumers": [
-          "/admin"
-        ]
-      },
-      "disposition": {
-        "classification": "ui-visible",
-        "state": "reviewed",
-        "rationale": "The visible summary combines fixed catalog label/suffix with a model-derived numeric count. Classify its rendered UI role without treating the count or complete value as fixed catalog copy."
-      }
-    },
-    {
-      "id": "b98cf559b9d16ce2",
-      "expected": {
-        "source": "app/admin/admin.js",
-        "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
-        "line": 1149,
-        "column": 71,
-        "sink": "property:textContent",
-        "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.availableCountSuffix}`",
-        "owner": "admin",
-        "routeConsumers": [
-          "/admin"
-        ]
-      },
-      "disposition": {
-        "classification": "ui-visible",
-        "state": "reviewed",
-        "rationale": "The visible summary combines fixed catalog heading/suffix with a model-derived numeric count. Classify its rendered UI role without treating the count or complete value as fixed catalog copy."
       }
     }
   ]
