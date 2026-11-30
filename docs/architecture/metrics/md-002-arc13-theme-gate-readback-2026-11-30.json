@@ -1,0 +1,91 @@
+{
+  "schema": "PlanV09ARC13ThemeGateReadback/1",
+  "capturedAt": "2026-11-30T20:15:22Z",
+  "purpose": "Current proof addendum for the bounded 21-row ARC-13 menu/theme sample. It updates the evidence state without rewriting the historical sample or treating candidates as approved obligations.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    },
+    "candidateSample": {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "path": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-v2-2026-11-30.json",
+      "blob": "a1074876d0428418aad3f892bf30a788f7955207",
+      "disposition": "historical bounded candidate sample; no human dispositions implied"
+    }
+  },
+  "pinnedRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "productDevelopment": {
+      "sha": "fd2a6065b66f6a85939ff6407d1b994766cf4b85",
+      "treeSha": "e7a449bc1a17c364c3353c5a4f59138147168227"
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    }
+  },
+  "proof": {
+    "visibleThemeModeLabel": {
+      "state": "covered_for_bounded_sample",
+      "testFile": "tests/ci/public-navigation-semantic-browser.mjs",
+      "blob": "0152e86a6d966e6493a3e9d85e2bc172d75c542e",
+      "unitFile": "tests/ui-theme-contract.cjs",
+      "unitBlob": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb",
+      "assertions": "Checks visible Auto/Claro/Escuro mode copy on initial states and after system-preference and explicit-mode changes."
+    },
+    "accessibleNameAndTitle": {
+      "state": "covered_for_bounded_sample",
+      "browserAssertions": "The exact next-mode aria-label and title are asserted initially and after Auto, explicit light, and explicit dark transitions.",
+      "source": "tests/ci/public-navigation-semantic-browser.mjs"
+    },
+    "gates": [
+      {
+        "name": "Development public NAV-004 / NAV-005 semantic gate (local browsers)",
+        "runId": 46503013553,
+        "runNumber": 150,
+        "event": "pull_request",
+        "headSha": "e7c23b73f243d91516aff8adf5cd59a4eff5fd54",
+        "conclusion": "success",
+        "coverage": "124 behavioral scenarios across Chromium and WebKit",
+        "treeSha": "e7a449bc1a17c364c3353c5a4f59138147168227"
+      },
+      {
+        "name": "ARC-13 inventory provenance and determinism",
+        "runId": 46502228088,
+        "runNumber": 377,
+        "event": "push",
+        "headSha": "d9f5cbfb1495d4217eeba4c490a0defa4ae6ee98",
+        "conclusion": "success",
+        "coverage": "ARC-13 source-map normalization, catalog/menu/theme contracts, technical drawing copy, primary-page source authority, inventory reproducibility and provenance"
+      },
+      {
+        "name": "Development Viewer NAV005 newer-intent semantic reconciliation (offline)",
+        "runId": 46502228029,
+        "runNumber": 175,
+        "event": "push",
+        "headSha": "d9f5cbfb1495d4217eeba4c490a0defa4ae6ee98",
+        "conclusion": "success",
+        "coverage": "current independent Viewer semantic gate"
+      }
+    ],
+    "treeRelation": {
+      "pr": "Product PR #716",
+      "mergeCommit": "fd2a6065b66f6a85939ff6407d1b994766cf4b85",
+      "prHeadTreeSha": "e7a449bc1a17c364c3353c5a4f59138147168227",
+      "developmentTreeSha": "e7a449bc1a17c364c3353c5a4f59138147168227",
+      "statement": "PR-head browser gate run #150 and current development have identical trees. The ARC-13 run #377 covers the unchanged ARC-13 inputs; the sole tree change from its head is the public navigation browser test file, outside the ARC-13 workflow trigger/input set."
+    }
+  },
+  "remainingEvidenceGaps": [
+    "The 21 entries remain candidate criteria; human applicability and disposition are not recorded.",
+    "The sample covers three public routes only. Viewer, Admin, and configurator remain outside this ARC-13 slice.",
+    "This readback does not establish the full canonical obligation denominator, total implementation completion, or effort baseline."
+  ]
+}

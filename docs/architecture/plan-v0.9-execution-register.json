@@ -318,9 +318,14 @@
           "source": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-v2-2026-11-30.json",
           "sha": "a1074876d0428418aad3f892bf30a788f7955207",
           "detail": "Revised bounded ARC-13 menu/theme sample after independent atomicity review. Three independently asserted navigation labels are separate rows; 21 candidates total across 3 public routes. Current Product main/development and DS main are pinned; 32/32 available source/gate/proof blob comparisons match. Visible light-mode label assertion remains a gap; current ARC-13 gates and human dispositions remain unknown. No full denominator or effort claim."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc13-theme-gate-readback-2026-11-30.json",
+          "sha": "6374a94866628f9c2a27da46a85b553e998ee9f2",
+          "detail": "Current Product development tree e7a449b is identical to the PR #716 tree whose exact-tree public navigation gate run #150 passed 124 Chromium/WebKit scenarios. ARC-13 run #377 passed on d9f5cbf; compare to current development shows only tests/ci/public-navigation-semantic-browser.mjs changed, outside ARC-13 workflow inputs, while the tested ARC-13 contract/unit source pins remain unchanged. The visible mode label and dynamic aria-label/title gaps are covered by browser and unit assertions. The 21 rows remain candidates with no human dispositions; sample scope remains public Home/About/How-it-works only."
         }
       ],
-      "nextAction": "Review applicability and proof coverage for the 21 ARC-13 candidates; resolve the visible light-mode label gap and obtain exact-head ARC-13 / development navigation gate evidence. Continue the ARC-by-ARC crosswalk with ARC-04 and Viewer separate; keep MD-002 partial."
+      "nextAction": "Review applicability and proof coverage for the 21 ARC-13 candidates; record human dispositions with exact consumer and acceptance evidence. Continue the ARC-by-ARC crosswalk with ARC-04 and Viewer separate; keep MD-002 partial until the candidate scope and remaining route families are dispositioned."
     },
     {
       "order": 6,
