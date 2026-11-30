@@ -494,3 +494,14 @@ A PR [#730](https://github.com/EAKerber/MobiliPresenter2D/pull/730) integrou 18 
 Os quatro overlays cobrem 188 IDs, com 181 disposições classificadas e 7 retidas como `unknown`. O inventário gerado continua com 1.035 entradas `unreviewed`, incluindo as 263 associadas ao Admin. A fila caiu de 82 para **64 candidatos**: 35 de interface/acessibilidade, 5 de configuração mantidos em espera, 15 referências técnicas, 2 símbolos, 2 casos runtime mantidos em espera e 5 formatações dinâmicas. Os oito sinks diagnósticos anteriores foram classificados como tal, sem afirmar copy fixa.
 
 A linhagem atual [`docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2222Z.json`](https://github.com/EAKerber/MobiliPresenter2D/blob/development/docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2222Z.json) fixa esses números e os pins. Product `main@7ed8afca55270793ba2e1efc1c29226c86624706` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` permanecem inalteradas. LOC-006 segue parcial; esforço ativo, espera e retrabalho não foram medidos.
+
+
+## Quinto overlay LOC-006 e fila atualizada (30/11)
+
+A PR [#732](https://github.com/EAKerber/MobiliPresenter2D/pull/732) integrou 30 disposições delimitadas: 14 referências DOM, 2 símbolos de ordenação, 1 estado numérico do paginador, 1 dado de email autenticado, 2 rótulos fixos, 7 conteúdos editáveis V5 e 2 nomes comerciais de catálogo. O polyfill genérico de `replaceChildren` foi mantido em `unknown`/held por poder receber qualquer valor.
+
+O head exato `d5b283c420049d7e9d9cc58b7df07a7b354e1fc9` passou ARC-13 [run #46527893920](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46527893920), que validou os cinco overlays, e o plano [run #46527894198](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46527894198). Após o squash, Product `development@a5fb536d9925b9e6d97c68b0389ff1d9a1a2e171` foi confirmado por comparação remota.
+
+Os cinco overlays cobrem 218 IDs: 210 classificados e 8 retidos. O inventário gerado continua com 1.035 registros `unreviewed`, incluindo os 263 associados ao Admin. A fila caiu de 64 para **35 candidatos**: 24 de interface/acessibilidade, 5 de configuração em espera, 1 polyfill retido, 3 formatações dinâmicas e 2 casos runtime mistos em espera. A linhagem [`docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2235Z.json`](https://github.com/EAKerber/MobiliPresenter2D/blob/development/docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2235Z.json) fixa as contagens e pins.
+
+Product `main@7ed8afca55270793ba2e1efc1c29226c86624706` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` permanecem inalteradas. LOC-006 continua parcial. Minutos ativos, espera e retrabalho não foram medidos.
