@@ -26,11 +26,6 @@
       "id": "artifact:run-live-snapshot",
       "kind": "exact-cross-repository-readback",
       "reference": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46347118640 (development a21a1367667edd56c4aa94b0cc168fcc2e542278; 125 registered objectives, exact tree-diff match)"
-    },
-    {
-      "id": "artifact:run-impact-plan",
-      "kind": "impact-selector-validation",
-      "reference": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46347118573 (development a21a1367667edd56c4aa94b0cc168fcc2e542278; impact map, inventory evidence, historical path cases)"
     }
   ],
   "edges": [
@@ -123,15 +118,6 @@
       "evidence": [
         "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-022 Dependencies: TST-002/004"
       ]
-    },
-    {
-      "from": "TST-022",
-      "to": "artifact:run-impact-plan",
-      "type": "consumes",
-      "reason": "Bounded validation that the impact map and selected historical path cases pass on the exact pilot head.",
-      "evidence": [
-        "Run #46347118573 exact head and successful plan/inventory jobs"
-      ]
     }
   ],
   "bites": [
@@ -206,15 +192,32 @@
         "objective:TST-022"
       ],
       "scope_kind": "slice",
-      "scope": "Review the impact-map validation and historical path cases exercised by the pilot PR check.",
+      "scope": "Reconcile the impact map, exact workflow job/step, and historical path cases; inventory output by itself does not validate selector behavior.",
       "objective_completion_claim": false,
-      "intent": "Check one bounded selector validation slice against its exact workflow run.",
-      "acceptance": "Impact map, inventory evidence, and historical path cases pass on the pinned pilot head; this does not close the path-to-contract-to-consumer matrix.",
+      "intent": "Review the impact selector and historical path cases only after locating a run whose successful job actually executes those assertions.",
+      "acceptance": "A run on the exact candidate head executes the impact-plan job and selected historical path cases pass; this does not close the complete path-to-contract-to-consumer matrix.",
       "validation": [
-        "Run #46347118573"
+        "Run #46347118573 is rejected as proof: its successful job was inventory; its plan job was skipped on the push event. The artifact is tst-001-workflow-inventory, not an impact-map assertion result."
       ],
       "rollback": "Keep TST-022 partial and retain conservative fallback behavior.",
-      "destination": "development"
+      "destination": "development",
+      "external_blockers": [
+        "No exact successful impact-plan/path-history run has been identified for the pilot head."
+      ]
+    }
+  ],
+  "reviewLedger": [
+    {
+      "reviewerType": "agent-readonly",
+      "reviewedAt": "2026-11-30",
+      "edge": {
+        "from": "TST-022",
+        "to": "artifact:run-impact-plan",
+        "type": "consumes"
+      },
+      "disposition": "rejected",
+      "evidence": "GitHub run #46347118573 is .github/workflows/development-test-impact-plan.yml at head a21a1367667edd56c4aa94b0cc168fcc2e542278, event push. The run metadata reports job inventory=success and plan=skipped; the successful job log uploads tst-001-workflow-inventory. It does not validate the impact map or historical path cases.",
+      "followUp": "Find a PR-triggered exact-head run with the actual plan job and relevant path assertions; keep TST-022 partial."
     }
   ]
 }
