@@ -1,0 +1,216 @@
+{
+  "schema": "PlanV09ObligationSample/1",
+  "capturedAt": "2026-11-30T04:55:00Z",
+  "purpose": "Bounded denominator sample for MD-002/MD-003. Six unique acceptance obligations for two contracts and three actual public consumers. Not the 125-ID denominator, not a completion percentage, and not an effort baseline.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    },
+    "sourceCrosswalk": {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "path": "docs/architecture/inventories/md-002-contract-consumer-slice-arc03c-2026-11-30.json",
+      "blob": "30ed820f70996f96129e631273eba6f0c7b1ca50"
+    },
+    "exactCurrentRefs": {
+      "productMain": {
+        "sha": "7ed8afca55270793ba2e1efc1c29226c86624706",
+        "treeSha": "7049a004ec119c089741e5aae05685009ff49738"
+      },
+      "productDevelopment": {
+        "sha": "82907cbc61e9a16d62ff4cecf7d9f3d21be104ef",
+        "treeSha": "324f70fbeb25078f25c88e51364d66fa1f93684d"
+      },
+      "designSystemMain": {
+        "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+      }
+    }
+  },
+  "definition": {
+    "unit": "One contract × actual consumer × atomic acceptance criterion.",
+    "sharedGateRule": "A shared workflow run is recorded once and linked from every obligation it covers; it is never charged once per route.",
+    "denominatorStatus": "bounded_sample_only",
+    "complete125IdDenominatorEstablished": false,
+    "effortDenominatorEstablished": false
+  },
+  "obligations": [
+    {
+      "obligationId": "ARC03-public-home-static-primary-header",
+      "contractId": "ARC-03",
+      "planId": "CMP-002",
+      "consumerId": "public-home",
+      "criterion": "The shared primary header is compiled into accessible static HTML before JavaScript.",
+      "implementationReadback": "Authored page, generated output, shared header fragment and compiler are present at both current Product refs; relevant blobs differ between main and development where the source crosswalk records different versions. Presence does not establish equivalence or complete DoD.",
+      "linkedSharedGates": [
+        "NAV005-PR608",
+        "ARC13-PR608"
+      ],
+      "evidenceState": "partial_historical_exact_head_not_current_head",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective effort receipt exists for this obligation."
+      }
+    },
+    {
+      "obligationId": "ARC03-public-about-static-primary-header",
+      "contractId": "ARC-03",
+      "planId": "CMP-002",
+      "consumerId": "public-about",
+      "criterion": "The shared primary header is compiled into accessible static HTML before JavaScript.",
+      "implementationReadback": "Authored page, generated output, shared header fragment and compiler are present at both current Product refs; relevant blobs differ between main and development where the source crosswalk records different versions. Presence does not establish equivalence or complete DoD.",
+      "linkedSharedGates": [
+        "NAV005-PR608",
+        "ARC13-PR608"
+      ],
+      "evidenceState": "partial_historical_exact_head_not_current_head",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective effort receipt exists for this obligation."
+      }
+    },
+    {
+      "obligationId": "ARC03-public-how-it-works-static-primary-header",
+      "contractId": "ARC-03",
+      "planId": "CMP-002",
+      "consumerId": "public-how-it-works",
+      "criterion": "The shared primary header is compiled into accessible static HTML before JavaScript.",
+      "implementationReadback": "Authored page, generated output, shared header fragment and compiler are present at both current Product refs; relevant blobs differ between main and development where the source crosswalk records different versions. Presence does not establish equivalence or complete DoD.",
+      "linkedSharedGates": [
+        "NAV005-PR608",
+        "ARC13-PR608"
+      ],
+      "evidenceState": "partial_historical_exact_head_not_current_head",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective effort receipt exists for this obligation."
+      }
+    },
+    {
+      "obligationId": "ARC10-public-home-explicit-public-route-order",
+      "contractId": "ARC-10",
+      "planId": "CMP-004",
+      "consumerId": "public-home",
+      "criterion": "The public route and order remain explicit in HTML, sharing only the common build-time fragment.",
+      "implementationReadback": "Authored page and generated output are present at both current Product refs; relevant blobs differ between main and development where the source crosswalk records different versions. Presence does not establish equivalence or complete DoD.",
+      "linkedSharedGates": [
+        "NAV005-PR608",
+        "ARC13-PR608"
+      ],
+      "evidenceState": "partial_historical_exact_head_not_current_head",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective effort receipt exists for this obligation."
+      }
+    },
+    {
+      "obligationId": "ARC10-public-about-explicit-public-route-order",
+      "contractId": "ARC-10",
+      "planId": "CMP-004",
+      "consumerId": "public-about",
+      "criterion": "The public route and order remain explicit in HTML, sharing only the common build-time fragment.",
+      "implementationReadback": "Authored page and generated output are present at both current Product refs; relevant blobs differ between main and development where the source crosswalk records different versions. Presence does not establish equivalence or complete DoD.",
+      "linkedSharedGates": [
+        "NAV005-PR608",
+        "ARC13-PR608"
+      ],
+      "evidenceState": "partial_historical_exact_head_not_current_head",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective effort receipt exists for this obligation."
+      }
+    },
+    {
+      "obligationId": "ARC10-public-how-it-works-explicit-public-route-order",
+      "contractId": "ARC-10",
+      "planId": "CMP-004",
+      "consumerId": "public-how-it-works",
+      "criterion": "The public route and order remain explicit in HTML, sharing only the common build-time fragment.",
+      "implementationReadback": "Authored page and generated output are present at both current Product refs; relevant blobs differ between main and development where the source crosswalk records different versions. Presence does not establish equivalence or complete DoD.",
+      "linkedSharedGates": [
+        "NAV005-PR608",
+        "ARC13-PR608"
+      ],
+      "evidenceState": "partial_historical_exact_head_not_current_head",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null,
+        "reason": "No prospective effort receipt exists for this obligation."
+      }
+    }
+  ],
+  "sharedGateRuns": [
+    {
+      "gateId": "NAV005-PR608",
+      "workflow": "NAV-005 public header browser",
+      "runId": 46222073276,
+      "jobId": 141218819757,
+      "testedHead": "bf6a1baffe9025b58e66c53997c928872ca9631f",
+      "conclusion": "success",
+      "result": "124 semantic browser scenarios passed in Chromium and WebKit; step also checked authored/generated page integrity.",
+      "exactCurrentHeadExecution": false,
+      "interpretation": "Related historical gate evidence only. The exact run head is not the current Product main or development head."
+    },
+    {
+      "gateId": "ARC13-PR608",
+      "workflow": "ARC-13 inventory provenance and determinism",
+      "runId": 46222073409,
+      "jobId": 141218800708,
+      "testedHead": "bf6a1baffe9025b58e66c53997c928872ca9631f",
+      "conclusion": "success",
+      "result": "Exact PR #608 head; source-authority suite passed 6/6 and inventory/provenance assertions passed.",
+      "exactCurrentHeadExecution": false,
+      "interpretation": "Related historical gate evidence only. It does not establish the full ARC-13 DoD."
+    }
+  ],
+  "pinAudit": {
+    "crosswalkPathsTotal": 18,
+    "sharedSourceAndProofPaths": {
+      "checkedAgainst": "Product main@7ed8afc, Product development@82907cb, and Design System main@9613116 at exact refs recorded above",
+      "pathCount": 15,
+      "productMainMatched": 15,
+      "productDevelopmentMatched": 15,
+      "designSystemPlanBlobMatched": true
+    },
+    "developmentOnlyPaths": {
+      "pathCount": 3,
+      "productDevelopmentMatched": 3,
+      "expectedAbsentFromProductMain": true
+    },
+    "meaning": "Source identity/readback only. It does not prove runtime equivalence or current-head gate execution."
+  },
+  "sharedWorkAccounting": {
+    "mappedSharedRuns": 2,
+    "chargedRunCount": 2,
+    "routeMultiplication": "none",
+    "limitation": "No active execution minutes, wait intervals, or rework minutes were captured; run count and PR elapsed time are not effort."
+  },
+  "nextWork": [
+    "Human-review these six obligation rows and confirm consumer applicability and criterion atomicity.",
+    "Collect fresh exact-head gate results for the current candidate when a source-changing package touches these routes.",
+    "Extend MD-002 mapping contract-family by contract-family; preserve unknown consumers/gates explicitly.",
+    "Only after the full unique obligation inventory and prospective effort sample are reconciled, calculate a 125-ID forecast."
+  ],
+  "scopeExclusions": [
+    {
+      "contractId": "ARC-04",
+      "reason": "ARC-04 requires strict visual and functional fidelity by default. This six-row sample checks only static-header build output and explicit public route/order; it contains no current-head visual or functional comparison that would establish ARC-04. Track ARC-04 in a separate obligation slice."
+    },
+    {
+      "consumerId": "viewer",
+      "reason": "The Viewer has a separate header and route contract; this sample covers only the Home, About, and How-it-works public-page consumers."
+    }
+  ]
+}
