@@ -181,6 +181,11 @@
           "source": "Updated Product MD-001 issue/source map after PR #650",
           "sha": "94ae58289674ad10423940f5197e9a238e9aed3e",
           "detail": "Source map now pins Product main 19f6e2f6 and development 5d2264e7, current Design System main 9613116b, and 32/32 explicit main/development path-blob matches. The map records three live retained Product work branches, keeps #227 ARC unknown rather than assigning N/A, records ARC-12 only as related for #212/#213, corrects #232 cross-gate test allocation, and keeps #192/#229 umbrella targets N/A and #208 implementation N/A."
+        },
+        {
+          "source": "Current MD-001 paired-source readback at Product main@19f6e2f6, development@d767285 and Design System main@9613116b",
+          "sha": "d76728548fa1194363008493618c19001a89724a",
+          "detail": "The existing issue/source-map snapshot header predates PR #655 and its cached development SHA is stale. Rechecked all 24 explicit main/development blob-pair expressions parsed from the map against recursive trees at the current main/development SHAs: 24 matched, zero mismatches. This does not refresh the snapshot's issue/PR classifications or verify any runtime/visual claim; MD-001 remains partial."
         }
       ],
       "nextAction": "For #227, keep its own issue acceptance criteria as the feature-level contract; record the absence of a feature-specific ARC as unknown rather than inventing an allocation or calling the active feature N/A. Keep ARC-12 related, not issue-authored, for #212/#213. Finish exact ARC/consumer/destination review on the remaining unresolved issue rows, preserve unknowns, and rerun BT-00 on the exact PR head. Do not treat #634's hosted Admin/Viewer proof or #227's human visual acceptance as completed."
@@ -558,6 +563,11 @@
           "source": "Product PR #654 exact-head integration and post-merge readback",
           "sha": "20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037",
           "detail": "The bounded published V3/V5 read crosswalk and register update were squash-integrated to development at this commit. Exact PR head 4c277c73d68149f1eae0ee0889feee1f0d38ab76 passed plan and inventory checks; Supabase Preview was skipped. The crosswalk blob 67d3441c2840b3d3ca0356eb90715301b6cb89de is present on development. No hosted Blob/runtime proof was claimed."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-admin-v5-migration-crosswalk-2026-11-30.md",
+          "sha": "b1a1f14913e585336bb6d0b2ea75e97f56d0c49c",
+          "detail": "Bounded exact-source crosswalk at Product main@19f6e2f6 and development@d767285. It adds historical V4→V5 convergence, V5→V3 representability, and publication-preflight ownership/repair assertion mapping. Overlap with published-read, Buyer projection and normal-save crosswalks is explicitly bounded. No exact Actions log proves this command reached PASS at this SHA; required-check policy/caller closure remain unknown. No local tests were run."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -762,6 +772,11 @@
           "source": "Product PR #654 exact-head integration and post-merge readback",
           "sha": "20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037",
           "detail": "The bounded published V3/V5 read crosswalk and register update were squash-integrated to development at this commit. Exact PR head 4c277c73d68149f1eae0ee0889feee1f0d38ab76 passed plan and inventory checks; Supabase Preview was skipped. The crosswalk blob 67d3441c2840b3d3ca0356eb90715301b6cb89de is present on development. No hosted Blob/runtime proof was claimed."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-admin-v5-migration-crosswalk-2026-11-30.md",
+          "sha": "b1a1f14913e585336bb6d0b2ea75e97f56d0c49c",
+          "detail": "Bounded crosswalk for non-duplicated V4/V3↔V5 migration, lossy downgrade refusal and preflight repair/ownership guards. Existing normalization, invalid-input, and valid-save assertions overlap earlier slices and are not double-counted. This does not close the complete command or TST-004; no exact run output was read."
         }
       ],
       "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
@@ -960,6 +975,11 @@
           "source": "Product PR #654 exact post-merge cleanup run #46326733159; artifact #15336650335",
           "sha": "4c277c73d68149f1eae0ee0889feee1f0d38ab76",
           "detail": "Merged PR #654 source head 4c277c73d68149f1eae0ee0889feee1f0d38ab76 was processed by cleanup job 141547156332. MergedPrHeadCleanupReceipt 0.1 records SQUASH_TREE_IDENTICAL against development commit 20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037/tree 7ad5b20cd8bcc883a24a84c1a2883978139a7f31, exact branch deletion and readback PASS, with 5 remaining Product branches. Artifact ZIP digest sha256:fd4a843a45de2d050ca0dd56550f54fc1de26d88ea7474ae61f2a575bf5172ef. Run conclusion success; this is another causal receipt but not all cleanup/preservation scenarios."
+        },
+        {
+          "source": "Product PR #655 exact post-merge cleanup run #46327401508; job 141549257244; artifact #15336840285",
+          "sha": "c3610abe63356a96e7d2109df2a4b09d89c24923",
+          "detail": "Merged PR #655 source head c3610abe63356a96e7d2109df2a4b09d89c24923 was processed by the cleanup job. The reviewed receipt records SQUASH_TREE_IDENTICAL against development merge commit d76728548fa1194363008493618c19001a89724a/tree 1a1813c24002500eb2e8667f963f453c957f352f, exact source-branch deletion and readback PASS; Product remained at 5 refs. Artifact ZIP digest sha256:c04abaeba84f00e804c061053fc4f9e51e0e24981a551f23afa4194198bb32ef. This is another causal cleanup case, not proof of all cleanup/preservation scenarios."
         }
       ],
       "nextAction": "Keep GIT-020 partial; obtain causal receipts on later eligible merges, and review other preservation/protection scenarios separately."
@@ -3503,13 +3523,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T00:09:41Z",
+    "capturedAt": "2026-11-30T00:18:41Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "20a83c7c7a3745d9a8a7769dcb6fa95e3f05d037",
+    "productDevelopmentSha": "d76728548fa1194363008493618c19001a89724a",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "7ad5b20cd8bcc883a24a84c1a2883978139a7f31",
+    "productDevelopmentTree": "1a1813c24002500eb2e8667f963f453c957f352f",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Live Product main/development and Design System main refs were re-read after PR #654 and before the public-modules endpoint crosswalk PR. Main remains the stable production line; development is the selective integration buffer. Product branch listing returned 5 refs before creating this authoring branch; no whole-tree merge is recommended."
+    "meaning": "Live Product main/development and Design System main refs were re-read after PR #655 and before this documentation PR. Product had 5 refs and one open PR (#634); this temporary authoring branch raises the count during review. Main remains the stable production line and development the selective integration buffer; no whole-tree merge is recommended."
   }
 }
