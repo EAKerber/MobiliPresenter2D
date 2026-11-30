@@ -268,9 +268,14 @@
           "source": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json — corrected lineage and review proposal",
           "sha": "b29407583fdd9d843907b4a4765ba6fd69cccdee",
           "detail": "Updated ARC-13 Admin candidate lineage captured from Product development@cf22a27c1547e823cf1f0f7fd394a35cd49a64c1 (tree f511ea6871c989901aca7c685ada7b601a1e6626), with Product main@7ed8afca55270793ba2e1efc1e29226c86624706 and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c. Inventory f9e7ef2: 1,035 total, 263 Admin-associated, all still unreviewed. Receipt scan inspected 18 LOC-006 artifacts (excluding the ledger itself); 18 exact current-ID links span five receipts, leaving 245 candidates without exact-ID links in those receipts. Corrected hint precedence moves the technical reference/mechanism cases ahead of product hints and removes the three newly linked logout candidates from the residual queue. A separate source-review proposal covers 71 current IDs but changes no canonical classifications; hosted Admin readback remains unavailable because the shared browser tab displayed login."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc03c-obligation-sample-2026-11-30.json",
+          "sha": "7f90c0e973d510de587d410bd29a0ea62ea6cd84",
+          "detail": "Bounded six-row denominator sample: ARC-03 static primary header and ARC-10 explicit public route/order across Home, About and How-it-works; 36/36 source/proof blob reads matched the frozen crosswalk at Product main@7ed8afc and development@82907cb. Two shared gate runs from exact PR #608 head are linked once but remain historical, not current-head proof. ARC-04 and the separate Viewer header are explicitly excluded; active effort, waiting, rework, full denominator and forecast remain unknown."
         }
       ],
-      "nextAction": "Continue the obligation-to-consumer map across remaining ARC decisions and consumers. Use the corrected Admin lineage and 71 source-review proposals as bounded evidence only; preserve partial status, do not infer semantic classification or complete ARC coverage, and do not treat unmatched candidates as new or never reviewed. Record applicability, exact source blobs, distinct tests, typed dependencies and exact-head evidence for other obligations."
+      "nextAction": "Expand the bounded six-row sample ARC-by-ARC across remaining active contracts, consumers, and atomic criteria; map exact current-head gates and typed dependencies. Keep ARC-04 and the separate Viewer contract distinct, preserve unknowns, and keep MD-002 partial until the active ARC-01…16 obligations are reconciled."
     },
     {
       "order": 6,
@@ -320,9 +325,14 @@
           "source": "Development M2D V5 live snapshot run #46355785016 at exact development head 82907cbc61e9a16d62ff4cecf7d9f3d21be104ef",
           "sha": "82907cbc61e9a16d62ff4cecf7d9f3d21be104ef",
           "detail": "Snapshot passed after the corrected TST-022 note was integrated. BT-TST-60-impact-history-slice changed from blocked_external on the preceding capture to slice_review_candidate with no external blockers; objective:TST-022 still has asserted_dependency_pending. This proves consumption of the corrected metadata and advisory candidate calculation, not human approval, TST-022 completion, semantic verification by the tool, or current-head gates on main."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-arc03c-obligation-sample-2026-11-30.json",
+          "sha": "7f90c0e973d510de587d410bd29a0ea62ea6cd84",
+          "detail": "Bounded six-row denominator sample: ARC-03 static primary header and ARC-10 explicit public route/order across Home, About and How-it-works; 36/36 source/proof blob reads matched the frozen crosswalk at Product main@7ed8afc and development@82907cb. Two shared gate runs from exact PR #608 head are linked once but remain historical, not current-head proof. ARC-04 and the separate Viewer header are explicitly excluded; active effort, waiting, rework, full denominator and forecast remain unknown."
         }
       ],
-      "nextAction": "Human-review the six-row PR #679 sample and keep MD-003 partial. Extend the unique contract × actual consumer × criterion map beyond ARC-03/ARC-10; record active minutes, waiting intervals, rework cause/minutes, and exact gates prospectively as real work occurs. Reconcile all 125 planned IDs to their atomic obligations without counting shared gates repeatedly. Recalculate pace and the ≤10-business-day target only after the denominator and observed throughput are audited; until then calendar forecast remains unknown."
+      "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row sample; then collect prospective active minutes, waiting, and rework by stage across the five purposive pilot slices. The current sample contains no effort measurements. Keep the 10-business-day target conditional and do not forecast before two independent audits agree or explain divergence."
     },
     {
       "order": 7,
