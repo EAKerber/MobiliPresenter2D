@@ -441,3 +441,10 @@ Counting rule: keep each visible navigation key × route as a distinct acceptanc
 Effort remains unmeasured: active, waiting and rework minutes are null; no unique-obligation denominator supports a forecast. The ten-day target remains unsupported. Next, establish the row-to-register-ID crosswalk and continue with a separate Viewer/publication consumer slice; keep ARC-04 visual evidence separate.
 
 Evidence artifact: `docs/architecture/metrics/md-002-arc13-candidate-disposition-2026-11-30.json`.
+
+
+## ARC-13 row-to-register crosswalk (2026-11-30)
+
+The 21 bounded public menu/theme rows are linked many-to-many as evidence for LOC-001 and LOC-002; the 12 static page rows also support LOC-004, and the 9 dynamic menu/theme rows support LOC-005. This is not a 1:1 mapping to 21 of the 125 IDs. LOC-003 is the already-completed foundation; LOC-006 (Admin/Configurator), ARC-04 visual equivalence, and GIT-014 are not inferred from this sample. No per-ID status, denominator, or effort state changed. The exact row mapping and limits are recorded in `docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json`.
+
+The next narrow action is a fresh exact-development run of the existing Viewer lifecycle/navigation gate; its lifecycle assertions already exist, so no duplicate source/test code is proposed. After that, use one exact-head hosted Preview batch for the public projection boundary and keep DOM-010/012 partial until their full DoD is evidenced.
