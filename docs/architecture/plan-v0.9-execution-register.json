@@ -1600,9 +1600,14 @@
           "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
           "sha": "45e77f4047ebdf12570e1e00463c170b5513b3ff",
           "detail": "Duas leituras independentes revisaram PR #661 no head exato 49d3adf63819832f7118c8bd17aa71af90ab9625. Três cadeias candidatas foram julgadas provisoriamente, mantendo-as fora do denominador: round-trip Admin local; caminho do fixture pela projeção até render Buyer (API interceptada, projeção sem assertion própria); concessão privada do Buyer UNKNOWN. ARC por cadeia e tempo humano seguem UNKNOWN/não medido. Workflow e dois testes foram revalidados nos mesmos blobs no development@5806b0b; os runs continuam históricos."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md (candidate ARC mapping)",
+          "sha": "6c4e0279f4d0e25828d488ca8c96690a0527ccce",
+          "detail": "Agent-only source-based review maps the three candidate Admin→Buyer chains provisionally to ARC-12 (domain/application owns save, projection, authorization; UI presents states). ARC-11 is not assigned without a demonstrated shared Viewer consumer; ARC-16 remains package-closure criteria. Current development source pins reviewed: admin.js daf18af, Admin browser fa12096, Buyer projection 079f0d9, Buyer browser 6584842, Buyer endpoint aaace7b and workflows flow-layout 3e01673/admin hierarchy 1e580d8/Buyer boundary ed4917c. PR #661 browser runs are historical exact-head local fixtures; private hosted grant remains UNKNOWN. No state or canonical denominator changed."
         }
       ],
-      "nextAction": "Usar o relatório MD-003 como auditoria limitada: round-trip Admin, entrega local pela projeção/render e concessão Buyer separada. Definir ARC e critério exato por cadeia antes de fechar o inventário; a API interceptada não comprova grant, Identity/Blob hospedado nem persistência real. Manter parcial."
+      "nextAction": "Consolidar as três linhas em manifesto contrato × consumidor × critério usando ARC-12 como candidato provisório; manter ARC-11 sem atribuição sem consumidor Viewer compartilhado demonstrado. Revalidar gates no head que integrar o manifesto e preservar a concessão Buyer como UNKNOWN até prova autorizada de sessão/endpoint."
     },
     {
       "order": 36,
