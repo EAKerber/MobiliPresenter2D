@@ -42,3 +42,31 @@ Contar cada execução uma vez: Admin hierarchy #46335973409, Flow layout browse
 - Manter as cinco linhas como candidatas fora do denominador canônico até congelar a regra para round-trip, projeção/render e ARC por linha.
 - Preservar a fronteira de grant como UNKNOWN; planejar prova negativa/positiva em harness autorizado separado, sem promover a fixture local a prova hospedada.
 - Não atualizar o percentual ou a previsão de prazo com estas linhas ou com duração de PR/workflow.
+
+## Adjudicação da amostra Admin→Buyer e limites (30/11)
+
+As duas leituras independentes concordam sobre a evidência e seus limites, mas agrupam os registros de forma diferente: uma lista cinco asserções (escrita, leitura, projeção, renderização e concessão); a outra agrupa projeção e renderização e lista quatro candidatas. A contagem de asserções não deve virar contagem de obrigações.
+
+**Julgamento provisório por contrato × consumidor × critério:** conservar três cadeias candidatas neste recorte, sem incluí-las ainda no denominador canônico:
+
+1. **Admin V5, salvar e reabrir:** um round-trip; escrita e leitura são evidências distintas do mesmo critério de restauração. Passou no fixture local em memória.
+2. **Entrega de preço no Buyer:** um fluxo do mesmo fixture pela projeção até o preço renderizado. O render passou localmente; a resposta de API foi interceptada e não há assertion independente do campo DTO, então a projeção continua parcial.
+3. **Concessão de acesso do Buyer:** fronteira de autorização separada; permanece UNKNOWN nesta amostra.
+
+Este agrupamento evita contar etapas internas de um fluxo como obrigações independentes. Se o manifesto canônico definir critérios autônomos para projeção e renderização, eles poderão ser separados com justificativa. ARC exato por cadeia continua UNKNOWN; TST-002 e DOM-001 permanecem parciais. Não há minutos ativos, espera ou retrabalho medidos.
+
+## Readback de proveniência no development atual (30/11)
+
+O Product development avançou de 6e03a488fa8fadbfb2a52c3d84f7ec3e2d013180 para 4d43a6255d0a8bf738c714dc63b3d9f8d5501655. A comparação exata encontrou quatro arquivos alterados: o recibo piloto, o registro e dois arquivos do M2D Operations (tools/m2d_ops/ops.py e tools/m2d_ops/tests/test_ops.py). Os três arquivos que sustentam os runs históricos da PR #661 mantêm os mesmos blobs nos dois heads:
+
+| Fonte | Blob nos dois heads |
+|---|---|
+| .github/workflows/flow-layout-browser.yml | 3e0167343fe718e9f0b676641da2f980df273571 |
+| tests/admin-v5-save-browser.cjs | fa1209673ddcd4817f3d6b426054d5fe039a0573 |
+| tests/buyer-v5-browser.cjs | 658484289d5c7f5cdfd747d871898e38a86d5443 |
+
+Isso confirma que o workflow e os testes usados na evidência histórica continuam presentes sem alteração no head atual. Não transforma os runs #46335973409, #46335973443 e #46335973381 em execução do head atual, nem acrescenta prova de Identity/Blob hospedado, grant real, publicação ou esforço humano.
+
+## Preview #634 — leitura autenticada do Admin (30/11)
+
+Na aba do Preview #634, deploy 6b0cdf6fdb1c1999eb5bd562, o Admin autenticado abriu a versão 5 e mostrou “Configuração v5 carregada”, a hierarquia de etapas e os controles de publicação. Nenhuma configuração foi salva ou publicada. A observação confirma apenas que o painel Admin carregou nesse Preview; não prova readback de escrita, projeção pública, ON/OFF de preço no Viewer ou produção. O SHA associado à PR é d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452; manter DOM-010 parcial.
