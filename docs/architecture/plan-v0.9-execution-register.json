@@ -375,6 +375,11 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
           "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
           "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (PR-chain audit and 30/11 register readback)",
+          "sha": "86ea11efb988d9e0f2b60d6042f9841a73aabbde",
+          "detail": "Adds a comparative audit of real PR chains (#517/#580/#645, #592/#603/#604/#632, #621, #634/#665, #679/#682/#683/#661), distinguishing evidence traceability from measured implementation speed, plus a pilot method and stop rules. Read-only current register snapshot used blob ad28311af2d4eba55e0860a58bec82ae40451fb8 and Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c: 125 IDs, reconciliation 22 done / 33 partial / 70 unreviewed. Other destination/gate dimensions are reported separately. This is structural readback only; unique contract×consumer×criterion denominator and prospective human effort remain unmeasured, so no 10-business-day forecast is supported."
         }
       ],
       "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row ARC-03/ARC-10 sample, while keeping separate candidate slices such as DOM-010 clearly typed. Start prospective active, waiting, and rework capture across the five purposive pilot slices; do not add candidate rows to the canonical denominator until two independent audits agree or explain divergence."
