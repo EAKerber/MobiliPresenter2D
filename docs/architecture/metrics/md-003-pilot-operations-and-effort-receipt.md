@@ -191,3 +191,45 @@ Leitura da ref `development` no momento desta observação: o registro Product `
 Dimensões independentes no mesmo snapshot: `local` 16 done / 10 partial / 99 unknown; `development` 21 done / 28 partial / 75 unknown / 1 not_applicable; `main` 11 done / 29 partial / 79 unknown / 6 not_present; `technicalValidation` 20 done / 27 partial / 75 unknown / 3 not_applicable; `approvalPublication` 4 done / 109 unknown / 12 not_applicable. Estas colunas não devem ser somadas como IDs nem colapsadas numa única taxa: representam destinos e gates diferentes.
 
 O Plano Diretor referenciado permanece no Design System `main`, blob `59bb530b14172eb9772b9f89bb62272173f4381c`. A captura foi uma leitura de conteúdo por refs remotas, não uma execução M2D no SHA atual; portanto, ela atualiza o readback estrutural dos contadores, mas não fecha denominator contrato×consumidor×critério, não mede esforço e não altera a estimativa de prazo. Antes de qualquer projeção, pin/reequilibrar as refs exatas e reconciliar as 70 linhas ainda `unreviewed`.
+
+## DOM-010: decomposição candidata dos critérios do plano (30/11)
+
+Fonte normativa: Design System `main`, Plano v0.9 blob `59bb530b14172eb9772b9f89bb62272173f4381c`, seção DOM-010, DoD específico de 30 itens. A tabela abaixo mapeia os itens para consumidores candidatos. Ela é uma leitura inicial do mesmo trecho normativo, não uma segunda auditoria independente e não altera o denominador canônico. Para obrigações contrato×consumidor×critério, itens que atravessam mais de um consumidor foram divididos (#09, #23 e #28). O critério #29 (executar testes DTO/endpoint/browser) é gate/evidência compartilhada, não uma obrigação de produto; contar cada run uma vez e associá-lo às linhas que realmente cobre. O item #30 é uma obrigação de registrar o limite da prova.
+
+A proposta contém 31 linhas candidatas para revisão, cobrindo os 29 critérios de comportamento/evidência do DoD; item #29 fica no mapa de gates. Há oito linhas com evidência parcial herdada de recibos DOM-010 anteriores, mas nenhuma foi revalidada no head atual nesta leitura. “Não verificado” significa ausência de prova conferida nesta decomposição, não falha do produto.
+
+| Critério do plano | Consumer candidato | Evidência/disposição atual |
+|---|---|---|
+| 01 — Confirmar campo no schema V5 | Schema/decoder V5 | Não verificado nesta decomposição. |
+| 02 — Campo ausente equivale a OFF | Projeção pública de configuração | Não verificado nesta decomposição. |
+| 03 — Rejeitar formatos inválidos | Validador do endpoint/configuração | Não verificado nesta decomposição. |
+| 04 — Controle aparece na aba Preços | Admin UI — formulário de preços | Não verificado nesta decomposição. |
+| 05 — Controle indisponível se fonte não satisfaz V5 | Admin UI — capacidade da fonte | Não verificado nesta decomposição. |
+| 06 — Checkbox altera somente o rascunho | Admin UI/store de draft | Não verificado nesta decomposição. |
+| 07 — Mensagem explicativa apropriada | Admin UI — feedback de publicação | Não verificado nesta decomposição. |
+| 08 — Parâmetro público não concede autorização | Endpoint público / limite de autorização | Não verificado nesta decomposição. |
+| 09 — Publicar ON somente em fixture controlada | Admin publish action + ambiente de fixture | Candidato; separar consumidor e gate na revisão. |
+| 10 — Confirmar persistência e readback | Admin/configuração persistida | Candidato parcial em Preview consta no recibo DOM-010; conferir fonte/run atual. |
+| 11 — Solicitar projeção pública 0.2 | Cliente de dados do Viewer | Fonte do Viewer indica header 0.2; readback hospedado precisa estar ligado ao SHA. |
+| 12 — Schema 0.2 quando autorizado | Endpoint público / serializer | Candidato parcial; body bruto 0.2 não capturado na evidência anterior. |
+| 13 — Expor somente basePriceCents elegível | Projeção pública | Fonte do consumidor valida scalar; prova hospedada não completa. |
+| 14 — Sem preço para módulo oculto | Projeção pública / filtro de elegibilidade | Não verificado nesta decomposição. |
+| 15 — Sem preço para regra inválida | Projeção pública / validação de regra | Não verificado nesta decomposição. |
+| 16 — Sem preço para valor zero | Projeção pública / validação de valor | Não verificado nesta decomposição. |
+| 17 — Sem fallback de priceBook | Projeção pública / origem autorizada | Não verificado nesta decomposição. |
+| 18 — Sem margens/regras administrativas | Projeção pública / whitelist | Não verificado nesta decomposição. |
+| 19 — Solicitar projeção legada 0.1 | Cliente de dados do Viewer / request sem header | Candidato parcial: resposta sem header foi reportada em Preview; conferir corpo/sha. |
+| 20 — 0.1 não contém preços | Endpoint público / serializer 0.1 | Candidato parcial: leitura sem header registrada; não equivale a execução no head atual. |
+| 21 — Desativar permissão na fixture | Admin configuração / draft OFF | Candidato parcial: OFF/readback Preview foi registrado; conferir autorização e SHA. |
+| 22 — Publicar novamente | Serviço/ação autenticada de publicação | Candidato parcial: Preview reportado; não inferir autorização de produção. |
+| 23a — Revogar preços após OFF | Projeção/endpoint público | Candidato parcial: reportado após reload no Preview. |
+| 23b — Revogar o bloco de preço no cliente | Viewer UI após nova leitura | Candidato parcial: reportado após reload no Preview. |
+| 24 — Cache no-store | Endpoint HTTP / response headers | Não verificado nesta decomposição. |
+| 25 — Viewer remove bloco visual de preço | Viewer UI | Candidato parcial: Preview ON/OFF registrado; head e captura runtime precisam ser ligados. |
+| 26 — Dimensões continuam exibidas | Viewer layout | Não verificado nesta decomposição. |
+| 27 — Rótulo distingue preço base de orçamento total | Viewer UI / texto | Não verificado nesta decomposição. |
+| 28a — Responsivo | Viewer em breakpoints suportados | Não verificado nesta decomposição. |
+| 28b — Atualiza ao trocar seleção | Viewer state/selection | Não verificado nesta decomposição. |
+| 30 — Registrar garantia local versus publicação real | Registro de evidência/revisão | Documento/recibo pendente de auditoria humana. |
+
+**Revisão necessária antes de canonizar:** confirmar o consumidor real de cada linha nas fontes; decidir se critério pode ser provado por um gate compartilhado; validar os splits 09/23/28 e a unidade do item 30; mapear as 30 linhas do plano aos jobs/etapas e SHAs exatos; registrar aprovação/autorização onde aplicável. Até então, manter a amostra fora do denominator oficial e estados dos IDs inalterados. Minutos ativos, espera e retrabalho não foram capturados por esta leitura; não usar esta decomposição para calcular ritmo ou prazo.
