@@ -1,0 +1,190 @@
+{
+  "schema": "PlanV09MetricReadback/1",
+  "capturedAt": "2026-11-30T03:42:54Z",
+  "supersedes": "docs/architecture/metrics/md-003-status-baseline-2026-11-30.json captured 2026-11-30T03:31:37Z for current-ref readback only; the earlier artifact is preserved",
+  "sourceRefs": {
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "treeSha": "7049a004ec119c089741e5aae05685009ff49738",
+      "treeEntries": 953,
+      "blobEntries": 833,
+      "recursiveResponseTruncated": false
+    },
+    "productDevelopment": {
+      "sha": "1288358fe9e41c6292ae8d0788d8f4916fa825fe",
+      "treeSha": "94f116dd0a50590b47f5e7cd68af3f20d6125ee7",
+      "treeEntries": 1628,
+      "blobEntries": 1283,
+      "recursiveResponseTruncated": false
+    },
+    "designSystemMain": {
+      "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+      "treeEntries": 614,
+      "blobEntries": 572,
+      "recursiveResponseTruncated": false
+    }
+  },
+  "productDivergence": {
+    "status": "diverged",
+    "developmentAheadCommits": 771,
+    "mainAheadCommits": 67,
+    "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+    "completeTreePathCounts": {
+      "mainOnly": 6,
+      "developmentOnly": 456,
+      "samePathDifferentBlob": 83,
+      "sameBlob": 744
+    },
+    "totalDifferentPaths": 545,
+    "interpretation": "Exact path inventory only; not a whole-tree integration recommendation or a count of missing features."
+  },
+  "repositoryRoster": {
+    "productRefs": 6,
+    "productOpenIssues": 16,
+    "productOpenPullRequests": [
+      {
+        "number": 634,
+        "head": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+        "base": "main",
+        "state": "open"
+      }
+    ],
+    "designSystemRefs": 2,
+    "designSystemOpenPullRequests": 0
+  },
+  "denominator": {
+    "canonicalPlanIds": 125,
+    "validEffortDenominatorEstablished": false,
+    "rule": "Use one unique acceptance obligation per canonical contract × actual consumer × criterion. Link all relevant evidence/gates to that row; do not count a shared gate once per consumer.",
+    "boundedSample": {
+      "source": "docs/architecture/inventories/md-002-contract-consumer-slice-arc03c-2026-11-30.json",
+      "sourceBlob": "30ed820f70996f96129e631273eba6f0c7b1ca50",
+      "contracts": [
+        "ARC-03",
+        "ARC-10"
+      ],
+      "consumers": [
+        "public-home",
+        "public-about",
+        "public-how-it-works"
+      ],
+      "explicitContractConsumerSlots": 6,
+      "sourceAndProofPathsChecked": 18,
+      "currentRefBlobMismatches": 0,
+      "expectedDevelopmentOnlyPaths": 3,
+      "exactConsumerGateResultsVerified": false,
+      "status": "partial",
+      "limitation": "The crosswalk states applicability and contracts but does not enumerate a separate acceptance criterion and exact current-head gate result for each of the six slots. This is one bounded sample, not the 125-ID denominator."
+    }
+  },
+  "observedRegisterStates": {
+    "registerPath": "docs/architecture/plan-v0.9-execution-register.json",
+    "dimensionCounts": {
+      "reconciliation": {
+        "done": 22,
+        "partial": 33,
+        "unreviewed": 70
+      },
+      "development": {
+        "done": 21,
+        "unknown": 75,
+        "partial": 28,
+        "not_applicable": 1
+      },
+      "main": {
+        "done": 11,
+        "partial": 29,
+        "unknown": 79,
+        "not_present": 6
+      },
+      "technicalValidation": {
+        "not_applicable": 3,
+        "partial": 27,
+        "unknown": 75,
+        "done": 20
+      },
+      "approvalPublication": {
+        "not_applicable": 12,
+        "unknown": 109,
+        "done": 4
+      }
+    },
+    "interpretation": "Recorded states in separate, overlapping dimensions; not percentages of implementation or effort."
+  },
+  "v5ShadowPilot": {
+    "workflowRun": 46348755522,
+    "url": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46348755522",
+    "artifactId": 15344904912,
+    "artifactSha256": "1c2af207608f4161f57df389902ae629f2a039a572bddbf5fa1eec70efcfe3a8",
+    "artifactExpiresAt": "2026-12-14T03:42:55Z",
+    "conclusion": "success",
+    "registeredObjectivesChecked": 125,
+    "productTreeDifferences": 545,
+    "independentGitDiffMatched": true,
+    "refsStableDuringCapture": true,
+    "graph": {
+      "edges": 11,
+      "invalidEdges": 0,
+      "dependencyCycles": 0
+    },
+    "bites": [
+      {
+        "id": "BT-TST-00-live-snapshot-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": 0,
+        "externalBlockers": 0
+      },
+      {
+        "id": "BT-TST-00-admin-buyer-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": 1,
+        "externalBlockers": 0
+      },
+      {
+        "id": "BT-DOM-010-preview-viewer-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": 0,
+        "externalBlockers": 0
+      },
+      {
+        "id": "BT-TST-00-v5-gate-map-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": 1,
+        "externalBlockers": 0
+      },
+      {
+        "id": "BT-TST-60-impact-history-slice",
+        "state": "slice_review_candidate",
+        "objectiveDependencyWarnings": 1,
+        "externalBlockers": 0
+      }
+    ],
+    "interpretation": "All five are candidates for review only. No candidate means execution authorization, readiness, merge approval, or objective closure."
+  },
+  "effortAndEstimate": {
+    "activeEffortRecorded": false,
+    "waitingTimeRecorded": false,
+    "reworkEffortRecorded": false,
+    "actualGatesPerUniqueObligationEstablished": false,
+    "availableProxy": "PR open-to-merge timestamps and check-run counts exist for selected PRs, but do not measure active effort or required-check policy.",
+    "observedMethodIteration": "The first M2D pilot exposed an over-broad whole-objective block for bounded review; PR #672 added slice semantics. This is one method refinement, not a measured amount of saved effort or a verified false block in executed work.",
+    "currentLowPersonDays": null,
+    "currentCentralPersonDays": null,
+    "currentHighPersonDays": null,
+    "calendarForecast": "unknown",
+    "tenBusinessDayTarget": "conditional stretch only; not supported until a complete denominator and observed active effort/throughput are available",
+    "nextMeasurement": "For a purposive sample spanning implementation, evidence/documentation, and CI/tooling, record active minutes by stage, waiting separately, rework minutes and cause, exact check runs, and obligations covered. Shared gate runs count once."
+  },
+  "safetyAndAuthority": {
+    "productMainUnchanged": true,
+    "designSystemMainUnchanged": true,
+    "criticalGatesRemoved": 0,
+    "requiredCheckPolicy": "unknown: this readback does not establish effective branch protection or required checks.",
+    "planAuthority": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "ref": "main",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    }
+  }
+}
