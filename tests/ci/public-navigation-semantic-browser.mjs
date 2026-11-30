@@ -337,6 +337,18 @@ for(const [engineName,engine] of ENGINES){
             };
             await next.click();
             await waitCarousel(1);
+            const finalScrollExtent=await page.evaluate(()=>{
+              const viewport=document.querySelector("#environmentWindow");
+              const bounds=viewport.getBoundingClientRect();
+              const cards=[...viewport.querySelectorAll("[data-environment-id]")];
+              const last=cards[cards.length-1].getBoundingClientRect();
+              const lastContentEnd=last.right+viewport.scrollLeft-(bounds.left+viewport.clientLeft);
+              return {scrollWidth:viewport.scrollWidth,lastContentEnd,
+                trailingBlank:viewport.scrollWidth-lastContentEnd};
+            });
+            assert.ok(finalScrollExtent.trailingBlank>=-8&&finalScrollExtent.trailingBlank<=8,
+              id+" final carousel extent must end at the last card without phantom trailing space: "+
+              JSON.stringify(finalScrollExtent));
             assert.deepEqual(await dots.evaluateAll(items=>items.map(dot=>dot.getAttribute("aria-current"))),
               ["false","true"],id+" carousel advances independently of header navigation");
             await previous.click();
