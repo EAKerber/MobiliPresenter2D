@@ -25,6 +25,7 @@ on:
       - 'tests/flow-layout-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
+      - 'tests/admin-v5-save-browser.cjs'
       - 'tests/ci/nav-flow-responsive-crossbrowser.cjs'
       - '.github/workflows/flow-layout-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
@@ -94,6 +95,11 @@ jobs:
       - name: Install browser test tooling
         run: |
           npm install --prefix /tmp/flow-layout-tools --no-audit --no-fund playwright@1.62.1
+      - name: Save and read back an Admin-authored V5 base price
+        env:
+          NODE_PATH: /tmp/flow-layout-tools/node_modules
+          ADMIN_V5_FIXTURE_OUTPUT: /tmp/admin-authored-v5.json
+        run: node tests/admin-v5-save-browser.cjs
       - name: Test hierarchy-driven buyer layout
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
@@ -101,6 +107,7 @@ jobs:
       - name: Verify buyer v3/v5 response parity and invalid-v5 failure
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
+          ADMIN_AUTHORED_V5_FIXTURE: /tmp/admin-authored-v5.json
         run: node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review
       - name: Test dynamic navigation across 700/701 and 1050/1051 breakpoints
         env:
@@ -114,6 +121,7 @@ jobs:
           path: |
             /tmp/flow-layout-review
             /tmp/buyer-v5-review
+            /tmp/admin-authored-v5.json
           if-no-files-found: ignore
 
       - name: Stop local Buyer V5 fixture

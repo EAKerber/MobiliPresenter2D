@@ -206,6 +206,11 @@
           "source": "Product MD-001 live issue/source map refresh after PR #659",
           "sha": "9b80cf7c04ef752846072d70c3e0760d05917080",
           "detail": "Captured 2026-11-30T01:05:49Z at Product main@19f6e2f6a257767af4833988950d3b04b8542f6a/tree 5cf154ab8a764b2b7622062e072406cca18e92ed, development@77b87f5f84a4583b457f6d8f782c79c3c175bb16/tree 498ebef5e1133ac10684651c3cbd5901da794cf2, and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c/tree f7939a9e5fcc19f813060a45e9e6e7a2276ff83c. Verified complete recursive trees; re-fetched all 24 explicit main/development source pairs and confirmed 24/24 blob matches. Live roster: Product 16 open issues and only PR #634; Design System no open PR. This closes the snapshot/pin-refresh slice only. Issue-level ARC/consumer/destination review, hosted Admin/Viewer evidence, and #227 visual acceptance remain partial/unknown."
+        },
+        {
+          "source": "Product live ref/roster refresh and current source-map header",
+          "sha": "3438548ce09a11dcf79046d861510d4234bef5ef",
+          "detail": "Readback 2026-11-30T01:32:46Z: main@19f6/tree 5cf154, development@5e7b/tree d8eefe and Design System main@9613/tree f7939a. Product has 6 refs, 16 open issues, and PRs #634 and #661; the latter targets development and remains a candidate. Complete tree delta is 6/449/83. The 24 previously verified main/development blob pairs remain on unchanged trees. Snapshot refresh only; hosted/visual unknowns remain."
         }
       ],
       "nextAction": "Continue exact ARC/consumer/destination reconciliation on unresolved issue rows, preserving unknowns. Keep #227's issue acceptance criteria as its feature contract and human visual acceptance pending; keep #212/#213 separate, with ARC-12 related context only. Do not claim #634 hosted Admin/Viewer proof from local fixtures or a ready preview."
@@ -705,6 +710,11 @@
           "source": "docs/architecture/ci/tst-002-dom-001-admin-buyer-price-boundary-crosswalk-2026-11-30.md",
           "sha": "a5b1842fc2b14bb86a5bb4e125096935f7db5cbe",
           "detail": "Bounded source crosswalk at Product development@5c758198. It keeps public Viewer permission (`viewerPricePublication`) distinct from the Buyer grant/session boundary. Admin browser coverage saves/reloads `frontFinishAdjustment` via an in-process fixture; Viewer unit coverage owns public ON/OFF; Buyer browser coverage injects `itemBase` into a separate V5 fixture, calls Buyer projection and intercepts its API route, bypassing the grant-protected endpoint. The workflow caller is confirmed in `flow-layout-browser.yml`; exact same-record Admin-save → protected Buyer endpoint → rendered Buyer continuity remains unproven. No local tests were run; Identity/Blob hosted behavior remains unknown."
+        },
+        {
+          "source": "PR #661 local Admin-save/readback to Buyer-render chain",
+          "sha": "c0e507088eba3070c8bc5caf92b672b09e440514",
+          "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
         }
       ],
       "nextAction": "Keep public Viewer permission separate from Buyer grant authorization. Resolve whether one exact Admin-saved V5 itemBase record is consumed by the protected Buyer projection and renderer; current fixtures cover different records and boundaries. Preserve hosted Identity/Blob and complete route closure as UNKNOWN."
@@ -1137,9 +1147,14 @@
           "source": "Current Product tree-difference readback recorded in the refreshed MD-001 map",
           "sha": "9b80cf7c04ef752846072d70c3e0760d05917080",
           "detail": "After the documentation-only PR #659, current pins are main@19f6e2f6a257767af4833988950d3b04b8542f6a and development@77b87f5f84a4583b457f6d8f782c79c3c175bb16, at merge base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95. Complete untruncated trees: 833 main blobs, 1,276 development blobs; 6 main-only, 449 development-only, 83 shared paths with different blobs. Commit compare: 66 commits only on main and 758 only on development. The six main-only paths remain dispositioned by the prior GIT-003 report; the 83 shared differences remain unresolved by family."
+        },
+        {
+          "source": "docs/architecture/git/git-003-shared-path-family-classification-2026-11-30.md",
+          "sha": "1d2f3fe488cfc152780b280f6108207ef5cedf9c",
+          "detail": "Path-family triage at exact main@19f6/tree 5cf154 and development@5e7/tree d8eefe, merge base 221b54b. Recursive trees complete: 6 main-only, 449 development-only, 83 shared different blobs. The 83 paths are listed under seven consumer families. This first pass is path/contract-family grouping, not per-file proof of runtime equivalence or missing behavior; GIT-003 remains partial and main is unchanged."
         }
       ],
-      "nextAction": "Classify the 83 shared paths with different blobs by consumer family using refreshed exact refs; identify already-equivalent behavior versus genuine runtime deltas, then prepare only small packages with an applicable gate. Keep main stable and do not infer missing features from commit counts."
+      "nextAction": "Review the 83 path-family clusters semantically, distinguish equivalent behavior from true consumer/runtime deltas, and select only small packages with exact source pins and applicable gates. No whole-tree merge."
     },
     {
       "order": 27,
@@ -1378,6 +1393,11 @@
           "source": "docs/architecture/ci/tst-002-dom-001-admin-buyer-price-boundary-crosswalk-2026-11-30.md",
           "sha": "a5b1842fc2b14bb86a5bb4e125096935f7db5cbe",
           "detail": "Bounded source crosswalk at Product development@5c758198. It keeps public Viewer permission (`viewerPricePublication`) distinct from the Buyer grant/session boundary. Admin browser coverage saves/reloads `frontFinishAdjustment` via an in-process fixture; Viewer unit coverage owns public ON/OFF; Buyer browser coverage injects `itemBase` into a separate V5 fixture, calls Buyer projection and intercepts its API route, bypassing the grant-protected endpoint. The workflow caller is confirmed in `flow-layout-browser.yml`; exact same-record Admin-save → protected Buyer endpoint → rendered Buyer continuity remains unproven. No local tests were run; Identity/Blob hosted behavior remains unknown."
+        },
+        {
+          "source": "PR #661 local Admin-save/readback to Buyer-render chain",
+          "sha": "c0e507088eba3070c8bc5caf92b672b09e440514",
+          "detail": "Exact-code-head gates passed at 2026-11-30T01:32:46Z: Admin hierarchy browser #46335043758; Flow layout browser #46335043756, including logs M2D_ADMIN_V5_BUYER_FIXTURE_READY, M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS, M2D_BUYER_V5_PRICE_CONSUMER PASS, and dynamic navigation; advisory test-impact plan #46335043695 passed. Artifact #15339298811 digest sha256:b11ec68851f8aee7799d35793624141eb4c9fe16ff5a1f9ef4458101176069fd. Same synthetic V5 itemBase record saved/read back in Admin at 123456 cents was projected and rendered by Buyer as R$ 1.234,56. The route is intercepted and store is in-memory: hosted Identity/Blob/grant proof remains unknown. PR #661 targets development; main unchanged. This closes only the bounded local chain; both IDs remain partial."
         }
       ],
       "nextAction": "Finish the exact persisted-field path for V5 itemBase from Admin save/readback through the authorized Buyer endpoint to the rendered Buyer. Keep the Viewer public flag separate from Buyer grant authorization; current Admin and Buyer fixtures are not the same record. Hosted Identity/Blob remains UNKNOWN."
@@ -3583,13 +3603,13 @@
     "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
   },
   "baselineReadback": {
-    "capturedAt": "2026-11-30T01:05:49Z",
+    "capturedAt": "2026-11-30T01:32:46Z",
     "productMainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "productDevelopmentSha": "77b87f5f84a4583b457f6d8f782c79c3c175bb16",
+    "productDevelopmentSha": "5e7b1cabd367743a93cdbd958e0d2894584ec721",
     "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
     "productMainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed",
-    "productDevelopmentTree": "498ebef5e1133ac10684651c3cbd5901da794cf2",
+    "productDevelopmentTree": "d8eefe75cef39d7cfc62c0fc0f68b89446db01b2",
     "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Fresh live readback after Product PR #659: recursive trees were complete and untruncated. Product main remained stable; development contains the #659 documentation squash. Product has 5 refs, 16 open issues, and one open PR (#634 at head 41439ab5c1da1777b14e64dfb0beda763cf0d6cb); Design System has 2 refs and no open PR. Exact issue IDs, ref names, tree-difference counts, and pin verification are recorded in docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md. This records sources and state, not product acceptance or runtime proof."
+    "meaning": "Live branch/tree/PR readback before integrating PR #661. Product main remains stable; development is the exact base of #661. Product has 6 refs, 16 open issues, and open PRs #634 and #661. Design System has 2 refs and no open PR. Complete recursive trees confirm 6 main-only, 449 development-only, and 83 shared paths with different blobs. The open PR branch is a candidate and is not included in development tree counts."
   }
 }

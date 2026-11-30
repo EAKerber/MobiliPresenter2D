@@ -147,14 +147,21 @@ async function main() {
     assert.equal(putCount, 0, "turning the switch off also requires explicit Save");
     const cocoa = page.locator('input[data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const type = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
+    const itemBase = page.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
+    assert.equal(await itemBase.count(), 1, "Admin exposes the module base-price field");
     await type.selectOption("amount");
     await cocoa.fill("12.34");
     await cocoa.press("Tab");
+    await itemBase.fill("1234.56");
+    await itemBase.press("Tab");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "native v5 payload, never flattened");
     assert.equal(lastPut.pricing.roles.frontFinishAdjustment.cocoa.type, "amount");
+    assert.equal(lastPut.pricing.roles.itemBase["module-01"].type, "amount");
+    assert.equal(lastPut.pricing.roles.itemBase["module-01"].cents, 123456);
     assert.equal(current.pricing.roles.frontFinishAdjustment.cocoa.cents, 1234);
+    assert.equal(current.pricing.roles.itemBase["module-01"].cents, 123456);
     assert.equal(putCount, 1);
     assert.equal(await page.locator("#persistHandlesButton").isHidden(), true);
     assert.equal(await page.locator("#revisionLabel").textContent(), "Versão " + current.revision + " · editor hierárquico");
@@ -165,6 +172,7 @@ async function main() {
     await page.locator('[data-admin-tab="pricing"]').click();
     const reloadedCocoaPrice = page.locator('input[data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const reloadedCocoaType = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
+    const reloadedItemBase = page.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
     assert.equal(await reloadedCocoaType.inputValue(), "amount",
       "fresh Admin readback restores the authored V5 pricing type");
     assert.equal(await reloadedCocoaPrice.inputValue(), "12.34",
@@ -172,6 +180,8 @@ async function main() {
     assert.equal(await reloadedCocoaPrice.locator("xpath=..").locator(".pricing-unit").textContent(), "R$");
     assert.equal(await reloadedCocoaPrice.locator("xpath=..").locator(".pricing-basis").count(), 0,
       "amount readback has no stale percentage basis");
+    assert.equal(await reloadedItemBase.inputValue(), "1234.56",
+      "fresh Admin readback restores the authored V5 base price");
     assert.equal(putCount, 1, "reloading the persisted price performs no additional write");
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-move-hierarchy-group="finishes|stone|-1"]').click();
@@ -833,6 +843,16 @@ async function main() {
       && !document.getElementById("editorPanel")?.hidden
       && document.getElementById("saveMessage")?.textContent === copy,
     loadStateCopy.version5Loaded);
+    const fixtureOutput = process.env.ADMIN_V5_FIXTURE_OUTPUT;
+    if (fixtureOutput) {
+      assert.equal(current.schemaVersion, administrationV5.SCHEMA);
+      assert.equal(current.pricing.roles.itemBase["module-01"]?.type, "amount");
+      assert.equal(current.pricing.roles.itemBase["module-01"]?.cents, 123456);
+      assert.deepEqual(administrationV5.validate(current, configuration, catalog, priceBook, scene), []);
+      fs.mkdirSync(path.dirname(fixtureOutput), { recursive: true });
+      fs.writeFileSync(fixtureOutput, JSON.stringify(current, null, 2));
+      console.log("M2D_ADMIN_V5_BUYER_FIXTURE_READY " + fixtureOutput);
+    }
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
