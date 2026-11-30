@@ -1117,9 +1117,14 @@
           "source": "Exact development source audit and candidate assertion map, with previously verified CI",
           "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
           "detail": "PR #614 and #615 integrated only to development, their exact-tree cleanup runs 46226417242 and 46226665432 succeeded; both head refs absent on fresh readback. Main and DS unchanged."
+        },
+        {
+          "source": "Product exact main-only tree-path disposition",
+          "sha": "9aa2b9aed015d9c5fe2d9869280c5bedab2602ad",
+          "detail": "On 2026-11-30, live pins main@19f6e2f6a257767af4833988950d3b04b8542f6a and development@3f4cef398ccfbb1fef8ebd2d70b1df6565de0232 were compared at merge base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95. Exact tree review found 6 main-only paths, 448 development-only paths, and 83 shared paths with different blobs; commit compare reports 66 main-only and 757 development-only commits. All six main-only paths are dispositioned in the cited report: two workflows remain main-scoped, three manifests are exact/historical hygiene evidence, and one ARC-13 snapshot is dated. GIT-003 stays partial; no runtime path was approved, and the 83 shared-path differences remain for family classification. Review was read-only; no tests were run."
         }
       ],
-      "nextAction": "Continue selective development integration; retain environment and applicable gate disclosures in PRs."
+      "nextAction": "Classify the 83 shared paths with different blobs by consumer family using refreshed exact refs; identify already-equivalent behavior versus genuine runtime deltas, then prepare only small packages with an applicable gate. Keep main stable and do not infer missing features from commit counts."
     },
     {
       "order": 27,
