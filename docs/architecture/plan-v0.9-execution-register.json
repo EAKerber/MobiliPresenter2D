@@ -755,6 +755,11 @@
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0432Z.json (post-#677 current structural readback)",
           "sha": "153e17744be2cee0beba74908cfba69abba00ced",
           "detail": "Post-#677 structural readback captured 2026-11-30T04:32:44Z: Product main@7ed8afca/tree 7049a004, development@db2bb32/tree 37e2cad2, Design System main@9613116/tree f7939a9e. The complete recursive tree comparison independently found 6 main-only, 458 development-only, 83 same-path/different-blob, and 744 same-blob paths (547 different paths). M2D live run #46353908255 on the exact development ref passed: 125 registered objectives checked, independent path diff matched, refs stable, 21 unit tests passed, and graph 11 edges/0 invalid/0 cycles. The #677 docs-only event did not change architecture coverage. This is structural evidence only: no active effort, wait, rework, valid effort denominator, or schedule forecast was measured."
+        },
+        {
+          "source": "Product M2D live snapshot run #46456956956 after PR #691",
+          "sha": "1e811fced8cfd93025e7ad7dcfa3c1918c83be32",
+          "detail": "Exact post-merge readback pinned Product main@7ed8afca55270793ba2e1efc1e29226c86624706, development@1e811fced8cfd93025e7ad7dcfa3c1918c83be32, Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c and plan@59bb530b14172eb9772b9f89bb62272173f4381c. 125 IDs, 22 M2D unit tests passed, exact tree readback and stable refs; graph pilot reported 10 declared edges, 0 invalid/cycles, five reviewable slices and three asserted-dependency warnings. Agent-authority notes contain no human dispositions. Artifact #15395838348 digest sha256:d69640da52077f11eadf143f6c5b453228e61a09ad70665d572910c3f2f70a4f expires 2026-12-14. Structural snapshot only; TST-001 remains partial."
         }
       ],
       "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
@@ -3841,10 +3846,30 @@
     "targetStatus": "conditional_not_supported_yet",
     "latestReadback": {
       "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 38,
-      "productDevelopmentSha": "46cb96f7853178465aded8db2a616140864bc0f7",
+      "runNumber": 39,
+      "workflowRunId": 46456956956,
+      "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "productDevelopmentSha": "1e811fced8cfd93025e7ad7dcfa3c1918c83be32",
+      "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+      "registeredIds": 125,
+      "unitTestsPassed": 22,
+      "graphPilot": {
+        "declaredEdges": 10,
+        "invalidEdges": 0,
+        "cycles": 0,
+        "reviewableSlices": 5,
+        "assertedDependencyWarnings": [
+          "TST-002",
+          "TST-004",
+          "TST-022"
+        ],
+        "humanDispositions": 0
+      },
+      "artifactId": 15395838348,
+      "artifactDigest": "sha256:d69640da52077f11eadf143f6c5b453228e61a09ad70665d572910c3f2f70a4f",
+      "artifactExpiresAt": "2026-12-14T16:01:21Z",
       "conclusion": "success",
-      "elapsedSeconds": 22,
       "elapsedSecondsMeaning": "automation_only"
     },
     "registerReconciliation": {
@@ -3869,6 +3894,6 @@
       "No merge or production authorization is implied by candidates"
     ],
     "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
-    "nextAction": "Close the contract × actual consumer × atomic acceptance criterion denominator for all 125 IDs; independently audit dependency/obligation rows; start session-level active, wait, and rework capture before the first new work session; then recompute the forecast."
+    "nextAction": "Classificar os 125 IDs entre trabalho meta, comportamento e evidência; corrigir os candidatos de extração (incluindo sufixos/ranges sem promovê-los a edges); revisar consumidores e gates contra código e heads exatos; fechar o denominador contrato × consumidor × critério e iniciar recibos humanos por sessão antes de estimar prazo."
   }
 }
