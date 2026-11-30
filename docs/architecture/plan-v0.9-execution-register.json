@@ -273,9 +273,14 @@
           "source": "docs/architecture/metrics/md-002-arc03c-obligation-sample-2026-11-30.json",
           "sha": "7f90c0e973d510de587d410bd29a0ea62ea6cd84",
           "detail": "Bounded six-row denominator sample: ARC-03 static primary header and ARC-10 explicit public route/order across Home, About and How-it-works; 36/36 source/proof blob reads matched the frozen crosswalk at Product main@7ed8afc and development@82907cb. Two shared gate runs from exact PR #608 head are linked once but remain historical, not current-head proof. ARC-04 and the separate Viewer header are explicitly excluded; active effort, waiting, rework, full denominator and forecast remain unknown."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-dom010-preview-sample-2026-11-30.json",
+          "sha": "ef0d0b263bb97f10c4fa77f92923603faeb34464",
+          "detail": "Bounded six-row DOM-010 sample across Admin V5, public projections 0.2/0.1, and Viewer. PR #634 Preview deploy 6b0cdf6fdb1c1999eb5bd562; manual Preview sequence is documented by merged PR #665. The hosted raw 0.2 body was not captured; 0.2 remains inferred from exact consumer source plus rendered result. PR #634 workflow checks were fixture/local/mocked scopes, not hosted authenticated persistence or raw response proof. DOM-010 remains partial (30 DoD criteria); no production approval/publication is claimed. A 7.7-minute read-only agent audit window is recorded separately from developer implementation effort; human implementation minutes remain null."
         }
       ],
-      "nextAction": "Expand the bounded six-row sample ARC-by-ARC across remaining active contracts, consumers, and atomic criteria; map exact current-head gates and typed dependencies. Keep ARC-04 and the separate Viewer contract distinct, preserve unknowns, and keep MD-002 partial until the active ARC-01…16 obligations are reconciled."
+      "nextAction": "Expand the normalized denominator across remaining contracts/consumers/criteria. For the DOM-010 slice, capture exact Preview 0.2 response evidence and reconcile all 30 DoD criteria; keep ARC-04 separate and preserve unknowns."
     },
     {
       "order": 6,
@@ -330,9 +335,14 @@
           "source": "docs/architecture/metrics/md-002-arc03c-obligation-sample-2026-11-30.json",
           "sha": "7f90c0e973d510de587d410bd29a0ea62ea6cd84",
           "detail": "Bounded six-row denominator sample: ARC-03 static primary header and ARC-10 explicit public route/order across Home, About and How-it-works; 36/36 source/proof blob reads matched the frozen crosswalk at Product main@7ed8afc and development@82907cb. Two shared gate runs from exact PR #608 head are linked once but remain historical, not current-head proof. ARC-04 and the separate Viewer header are explicitly excluded; active effort, waiting, rework, full denominator and forecast remain unknown."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-dom010-preview-sample-2026-11-30.json",
+          "sha": "ef0d0b263bb97f10c4fa77f92923603faeb34464",
+          "detail": "Bounded six-row DOM-010 sample across Admin V5, public projections 0.2/0.1, and Viewer. PR #634 Preview deploy 6b0cdf6fdb1c1999eb5bd562; manual Preview sequence is documented by merged PR #665. The hosted raw 0.2 body was not captured; 0.2 remains inferred from exact consumer source plus rendered result. PR #634 workflow checks were fixture/local/mocked scopes, not hosted authenticated persistence or raw response proof. DOM-010 remains partial (30 DoD criteria); no production approval/publication is claimed. A 7.7-minute read-only agent audit window is recorded separately from developer implementation effort; human implementation minutes remain null."
         }
       ],
-      "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row sample; then collect prospective active minutes, waiting, and rework by stage across the five purposive pilot slices. The current sample contains no effort measurements. Keep the 10-business-day target conditional and do not forecast before two independent audits agree or explain divergence."
+      "nextAction": "Continue broadening the audited contract × consumer × criterion denominator and collect prospective human active time, waits, rework, and required gates by stage. The 7.7-minute entry is agent read-only investigation, not developer implementation throughput. Full denominator and forecast remain unknown; keep the 10-business-day target conditional until two independent audits and representative effort receipts support it."
     },
     {
       "order": 7,

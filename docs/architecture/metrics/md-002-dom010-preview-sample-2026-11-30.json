@@ -1,0 +1,167 @@
+{
+  "schema": "PlanV09ObligationSample/1",
+  "capturedAt": "2026-11-30T05:08:24Z",
+  "purpose": "Recorte de evidência para DOM-010 no Preview. Seis obrigações normalizadas por contrato × consumidor × critério. Não fecha o ID nem o denominador total de 125.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    },
+    "productMain": {
+      "sha": "7ed8afca55270793ba2e1efc1c29226c86624706"
+    },
+    "productDevelopmentBeforeSample": {
+      "sha": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60"
+    },
+    "relatedPreview": {
+      "pr": 634,
+      "head": "d8695cfc14514c9e4f8c9e4a1edd8d2134bf4fb2",
+      "deployId": "6b0cdf6fdb1c1999eb5bd562",
+      "environment": "Preview only"
+    }
+  },
+  "definition": {
+    "unit": "One contract × actual consumer × atomic acceptance criterion.",
+    "denominatorStatus": "bounded_sample_only",
+    "complete125IdDenominatorEstablished": false,
+    "effortDenominatorEstablished": false
+  },
+  "obligations": [
+    {
+      "obligationId": "DOM010-admin-on-persisted-readback",
+      "contractId": "DOM-010/ARC-12",
+      "consumerId": "Admin V5 configuration",
+      "criterion": "Authorized ON change is persisted and read back as the new V5 configuration version.",
+      "evidenceState": "partial_preview_manual_receipt",
+      "evidence": "PR #665 receipt reports ON and readback at configuration version 4 on exact Preview deploy; no production evidence.",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "DOM010-public-projection-priced-scalar",
+      "contractId": "DOM-010/ARC-12",
+      "consumerId": "GET /api/public-modules schema 0.2",
+      "criterion": "Authorized public response exposes only the validated basePriceCents scalar when enabled.",
+      "evidenceState": "partial_inferred_no_raw_body",
+      "evidence": "Exact consumer source on PR #634 validates 0.2/basePriceCents and rendered result is consistent; raw hosted 0.2 response body was not captured.",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "DOM010-viewer-renders-enabled-price",
+      "contractId": "DOM-010/ARC-12",
+      "consumerId": "Viewer",
+      "criterion": "Viewer renders the permitted base price when the authorized public projection is enabled.",
+      "evidenceState": "partial_preview_manual_receipt",
+      "evidence": "PR #665 receipt reports 'Valor base do módulo — R$ 900,00' for Módulo 01 on Preview; exact consumer source requests and validates 0.2.",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "DOM010-admin-off-persisted-readback",
+      "contractId": "DOM-010/ARC-12",
+      "consumerId": "Admin V5 configuration",
+      "criterion": "Authorized OFF change is persisted and read back as the new V5 configuration version.",
+      "evidenceState": "partial_preview_manual_receipt",
+      "evidence": "PR #665 receipt reports OFF and readback at version 5 on exact Preview deploy; no production evidence.",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "DOM010-viewer-removes-revoked-price",
+      "contractId": "DOM-010/ARC-12",
+      "consumerId": "Viewer",
+      "criterion": "Viewer removes the price after the source is disabled and the page is reloaded.",
+      "evidenceState": "partial_preview_manual_receipt",
+      "evidence": "PR #665 receipt reports price label/value absent after OFF and reload on Preview; no production evidence.",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    },
+    {
+      "obligationId": "DOM010-public-legacy-projection-no-price",
+      "contractId": "DOM-010/ARC-12",
+      "consumerId": "GET /api/public-modules schema 0.1",
+      "criterion": "Legacy no-header request returns the unpriced 0.1 projection.",
+      "evidenceState": "partial_preview_manual_receipt",
+      "evidence": "PR #665 receipt reports no-header 0.1 response with seven modules and no basePriceCents; this does not capture raw 0.2 body or prove publication.",
+      "effort": {
+        "activeMinutes": null,
+        "waitingMinutes": null,
+        "reworkMinutes": null
+      }
+    }
+  ],
+  "linkedEvidence": [
+    {
+      "source": "Product PR #634 exact head and Preview deploy",
+      "head": "d8695cfc14514c9e4f8c9e4a1edd8d2134bf4fb2",
+      "deployId": "6b0cdf6fdb1c1999eb5bd562",
+      "state": "open_not_merged",
+      "scope": "Isolated deploy-scoped synthetic V5 fixture, starts OFF; no production write."
+    },
+    {
+      "source": "Product PR #665 manual Preview receipt",
+      "state": "merged_to_development",
+      "scope": "Manual ON/OFF readback, Viewer render/removal, and legacy 0.1 no-header observation on the exact PR #634 Preview."
+    },
+    {
+      "source": "PR #634 fixture-contract run #46341149936/job #141592887273",
+      "conclusion": "success",
+      "scope": "Six fixture/marker tests; does not validate hosted authenticated Admin behavior or raw hosted 0.2 response."
+    },
+    {
+      "source": "PR #634 browser run #46341149900/job #141592886435",
+      "conclusion": "success",
+      "scope": "Admin V5 browser save/readback local in-memory path; not hosted identity/blob proof."
+    },
+    {
+      "source": "PR #634 public workflow #46341149898",
+      "conclusion": "success",
+      "scope": "Static allowlist/no-leak and mocked/local public projection smoke; not raw exact Preview 0.2 body."
+    },
+    {
+      "source": "Product main and development Viewer source",
+      "scope": "Current main source matched Preview viewer.js; development differed in line endings only and normalized content matched. Source readback is not runtime proof."
+    }
+  ],
+  "exclusions": [
+    "DOM-010 has 30 plan DoD criteria; this six-row sample is not the full ID closure.",
+    "No production authorization/publication is claimed.",
+    "No raw hosted 0.2 payload was captured; priced projection evidence remains partial.",
+    "This is a read-only investigation effort receipt; it is not developer implementation throughput or a forecast input."
+  ],
+  "effortMeasurement": {
+    "type": "agent_read_only_audit_window",
+    "startedAt": "2026-11-30T05:00:41Z",
+    "endedAt": "2026-11-30T05:08:24Z",
+    "elapsedActiveMinutes": 7.7,
+    "blockedExternalWaitMinutes": 0,
+    "productReworkMinutes": 0,
+    "correction": "One read-only query used a commit SHA where a tree SHA was needed; corrected within the same window.",
+    "humanDeveloperActiveMinutes": null,
+    "humanImplementationMinutes": null,
+    "suitableFor125IdImplementationThroughput": false
+  },
+  "nextWork": [
+    "Capture raw exact Preview 0.2 response body and digest with explicit no-header 0.1 comparison.",
+    "Reconcile all 30 DOM-010 DoD criteria, authorization boundary, review decision, and publication disposition.",
+    "Keep status partial until required criterion-level evidence and approval are proven."
+  ]
+}
