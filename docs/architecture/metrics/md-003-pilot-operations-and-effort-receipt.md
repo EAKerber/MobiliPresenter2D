@@ -387,3 +387,33 @@ O snapshot live [run #46494315264, execução #54](https://github.com/EAKerber/M
 | Artefato | #15414225669; SHA-256 `99a398e391de9a81ef72eb69a105f2aa6295972f18e8b784d2bf4bfa7c73a167`; expira em 14/12/2026. | Evidência auxiliar temporária; este recibo preserva a leitura principal. |
 
 **Limites:** o snapshot confirma refs estáveis, a consistência estrutural e os testes da ferramenta. Não valida os consumidores funcionais, não aprova relações do grafo, não fecha objetivos nem mede minutos ativos, espera ou retrabalho. O run #46494315382 no mesmo SHA foi um evento `push`: inventário passou, mas o job `plan` foi pulado. A evidência de TST-022 permanece limitada ao job plan bem-sucedido no head exato da PR #676, conforme registrado acima; esse recorte não demonstra a matriz completa de impacto.
+
+
+
+## Reavaliação ARC-13 e snapshot posterior à PR #712 (30/11)
+
+A revisão independente da amostra ARC-13 encontrou divergência sobre agrupar ou separar os três textos visíveis da navegação. A decisão do recorte revisado é separá-los: `navigation.environments`, `navigation.howItWorks` e `navigation.about` são valores distintos, e o teste de fonte os verifica separadamente. Compartilhar fonte e gate reduz execuções duplicadas, mas não combina critérios que podem falhar individualmente. A amostra v2 em `md-002-arc13-menu-theme-sample-v2-2026-11-30.json` substitui a contagem candidata de 15 por **21 linhas** (sete critérios por rota). Isso não altera o denominador completo nem constitui aprovação humana.
+
+Na revalidação exata de Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`, Product `development@f1cf2ceef700fbd4da72fb3e0036820204cd0025` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c`, 32/32 comparações disponíveis de blobs de 17 caminhos de fonte, workflow e prova coincidiram. O readback não prova execução dos gates ARC-13 no head atual.
+
+A auditoria também mantém duas lacunas visíveis no mapa de prova:
+
+- O teste de contrato verifica conteúdo Auto/Escuro, mas não compara o texto visível depois de mudar para Claro. O gate de navegador verifica o `aria-label` e a presença do controle, não o texto visível desse estado.
+- O teste de contrato verifica `aria-label` e `title`; o gate de navegador público verifica o `aria-label`, não o `title`.
+
+Os gates ARC13-INTEGRITY e DEV-PUBLIC-NAV continuam sem resultado de head atual nesta amostra. O NAV-005 do `main` não conta como gate para uma PR destinada a `development`. A amostra permanece candidata, limitada a três páginas públicas; ARC-04, Viewer, Admin/Configurador, outras strings localizáveis, aprovação humana e esforço prospectivo ficam fora.
+
+### Evidência atual do recorte de impacto TST-022
+
+A PR #712 executou o gate consultivo de impacto no head exato `e23784209a6a71317cc4798fd4d0fd3a8de34643`: run [#46497668706](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46497668706), job `plan` e `inventory` concluídos com sucesso; o job `plan` validou o mapa de impacto, os casos históricos e os bundles. A PR alterou apenas documentação e registro, então a execução atualiza a evidência do seletor sobre o mesmo código e testes do head integrado `f1cf2ceef700fbd4da72fb3e0036820204cd0025`. No push pós-integração, run #603 passou apenas `inventory`; `plan` foi pulado pelo trigger.
+
+O M2D live snapshot pós-integração [run #46497866562, execução #55](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46497866562) passou em `development@f1cf2ceef700fbd4da72fb3e0036820204cd0025`, com Product `main@7ed8afca55270793ba2e1efc1e29226c86624706` e Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c` estáveis.
+
+| Sinal | Resultado | Interpretação |
+|---|---|---|
+| Inventário estrutural | 125 IDs; 562 caminhos de diferença Product; igualdade com a comparação independente de caminhos. | Confere estrutura e snapshot, não fecha o denominador. |
+| Testes da ferramenta | 22 testes próprios de `tools/m2d_ops` passaram. | Não são testes de aceitação do produto. |
+| Grafo piloto | 10 arestas declaradas; 0 inválidas; 0 ciclos. BT-TST-60 permaneceu `slice_review_candidate`, aviso de dependência de TST-022 e sem bloqueador externo. | Cálculo consultivo; sem decisão humana e sem fechamento integral. |
+| Artefato | #15414992643; SHA-256 `4ee2e05b8c167e5574d6698013250b4130131898cfc590eb6d6994dae0bd8260`; expira em 14/12/2026. | Evidência auxiliar; o recibo preserva o resultado. |
+
+**Limites:** a execução #602 fortalece a evidência da fatia de seletores e caminhos históricos, mas não fecha TST-022 nem comprova todos os consumidores, riscos e assertions. A execução #55 também não aprova arestas, comportamento de produto, a amostra ARC-13 ou qualquer ID completo. Nenhuma captura mediu minutos humanos ativos, espera ou retrabalho; a previsão continua sem base.
