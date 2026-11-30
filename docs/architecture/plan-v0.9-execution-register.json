@@ -385,9 +385,14 @@
           "source": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
           "sha": "45e77f4047ebdf12570e1e00463c170b5513b3ff",
           "detail": "Duas auditorias independentes da amostra Admin→Buyer divergiram no agrupamento das subasserções; o julgamento documenta três cadeias candidatas e mantém o denominador em aberto até manifesto e ARC por cadeia. Os três arquivos de suporte foram revalidados sem mudança em development@5806b0b. UI autenticada do Preview #634 carregou V5 sem salvar/publicar. Nenhuma evidência de esforço foi criada."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-normalized-reference-review-2026-11-30.md (PR #701)",
+          "sha": "24c699b9283c5dd72fd82091e340c1fa482901d7",
+          "detail": "Duas revisões independentes somente leitura, reconciliadas, classificaram semanticamente as 37 linhas de referência abreviada e 82 expansões internas candidatas do plano pinado. Uma busca lexical encontrou 38 campos com barra/reticências; GIT-013 contém TOK/CSS como categorias, não IDs, e TST-016 como menção direta, por isso fica fora da expansão. Nenhuma referência foi aprovada como edge: consumes/requires permanecem candidatos até ligar consumidor, artefato, critério, SHA e condição de bloqueio. Os estados de MD-003 e do registro permanecem inalterados; esforço humano não foi medido."
         }
       ],
-      "nextAction": "Expandir o denominador único para além dos recortes amostrados. Antes, fechar ARC e manifesto dos três caminhos Admin→Buyer, revisar dependências/consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
+      "nextAction": "Usar a revisão das 37 referências como fila, validando consumidor, artefato e condição de bloqueio antes de propor edges; manter ambiguidades e intervalos amplos sem promoção. Em paralelo, expandir o denominador além das amostras, fechar ARC e o manifesto dos três caminhos Admin→Buyer, revisar consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
     },
     {
       "order": 7,
