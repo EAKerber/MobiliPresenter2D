@@ -3586,9 +3586,14 @@
           "source": "Product PR #728 exact-head correction and development readback; corrected LOC-006 lineage",
           "sha": "50c63841c0a2b3453f0f8519bd09fd376cbeb850",
           "detail": "PR #728 alinhou os pins SHA-256 dos quatro arquivos com os valores do inventário e acrescentou a terceira chamada de validação ao ARC-13. O head exato 31757c94681a412cc9df8236413bbd41088a77ae passou ARC-13 run 46524632634 (três overlays validados) e o plano run 46524632589. Integrada por squash em development@50c63841c0a2b3453f0f8519bd09fd376cbeb850; comparação remota confirma o merge SHA. A linhagem corrigida docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2214Z.json tem blob 80269b4947ae77b35d424b1fd86ae4032b2fd70a. Product main@7ed8afca55270793ba2e1efc1c29226c86624706 e Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c permanecem inalteradas. LOC-006 permanece parcial."
+        },
+        {
+          "source": "Product PR #730 exact-head gates, development integration, and current LOC-006 lineage",
+          "sha": "8f28de736a74f05d0135c21b7b33e78a485a54f7",
+          "detail": "PR #730 adicionou 18 disposições em overlay separado: 6 identificadores/referências, 2 mensagens de estado, 2 rótulos finitos e 8 sinks diagnósticos (sem classificar seus valores como copy fixa). O head exato 7bed9b3f368b9b1ec3579292599cd2b4def954a8 passou ARC-13 run 46525721074 (quatro overlays validados) e plano run 46525720842. Squash-integrada em development@8f28de736a74f05d0135c21b7b33e78a485a54f7; a comparação remota confirma o SHA de merge. A linhagem docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2222Z.json tem blob e1fa92e641cd83adbaef0db393f8ca9198be7f48, 64 candidatos restantes e mantém 1.035 entradas geradas como unreviewed. Product main@7ed8afca55270793ba2e1efc1c29226c86624706 e Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c permanecem inalteradas. LOC-006 segue parcial."
         }
       ],
-      "nextAction": "Review the remaining 45 fixed Admin UI/accessibility IDs, then the 8 diagnostics, 15 technical references, 2 symbols and 5 dynamic-formatting candidates. Keep the five product/configuration and two runtime mixed cases held as unknown; preserve LOC-006 partial until its full DoD is verified."
+      "nextAction": "Revisar os 35 candidatos restantes de interface/acessibilidade, 15 referências técnicas, 2 símbolos e 5 casos de formatação dinâmica; manter em espera os 5 casos de configuração e 2 de runtime com autoridade mista. Preservar LOC-006 parcial até comprovar o DoD completo."
     },
     {
       "order": 107,

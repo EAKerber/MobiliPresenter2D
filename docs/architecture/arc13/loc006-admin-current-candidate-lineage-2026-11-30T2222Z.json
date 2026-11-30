@@ -1,0 +1,390 @@
+{
+  "schema": "ARC13LOC006CandidateLineageRefresh/1",
+  "capturedAt": "2026-11-30T22:22:00Z",
+  "purpose": "Exact-current LOC-006 lineage after correcting the third overlay validator and integrating the fourth bounded Admin disposition overlay.",
+  "pinnedRefs": {
+    "productDevelopment": {
+      "ref": "development",
+      "commit": "8f28de736a74f05d0135c21b7b33e78a485a54f7"
+    },
+    "productMain": {
+      "ref": "main",
+      "commit": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "tree": "7049a004ec119c089741e5aae05685009ff49738"
+    },
+    "designSystemMain": {
+      "ref": "main",
+      "commit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+      "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    },
+    "treeReadback": "The connected GitHub commit/compare responses expose exact commit SHA but not its tree SHA; source and artifact blob pins below are exact."
+  },
+  "provenance": {
+    "previousCurrentLineage": {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2214Z.json",
+      "blob": "80269b4947ae77b35d424b1fd86ae4032b2fd70a",
+      "capturedDevelopment": {
+        "ref": "development",
+        "commit": "50c63841c0a2b3453f0f8519bd09fd376cbeb850"
+      }
+    },
+    "historicalLineage": {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+      "blob": "b29407583fdd9d843907b4a4765ba6fd69cccdee",
+      "capturedDevelopment": {
+        "sha": "cf22a27c1547e823cf1f0f7fd394a35cd49a64c1",
+        "treeSha": "f511ea6871c989901aca7c685ada7b601a1e6626"
+      }
+    },
+    "sourceAdjudications": [
+      {
+        "path": "docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json",
+        "blob": "4b58a9e9a130439d29fcc9947e06e73122480d0b"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-product-configuration-adjudication-2026-11-30.json",
+        "blob": "696adae0c5dee9fc1c53be5054799171a49e7a31"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-copy-adjudication-2026-11-30.json",
+        "blob": "232ef577636750bce1b1627fe36d01acfac85f7e"
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-adjudication-2026-11-30.json",
+        "blob": "8fc1c2df577da136e3c85efca556b47aca6bf2f7"
+      }
+    ],
+    "reviewedOverlays": [
+      {
+        "path": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+        "blob": "103e4f99c957b7da977261c3cae6f72ee4521454",
+        "items": 26,
+        "reviewed": 24,
+        "held": 2
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-product-configuration-reviewed-overlay-2026-11-30.json",
+        "blob": "c4407ecaf5ddf8b1d688af4a120cdeb12ff39c07",
+        "items": 15,
+        "reviewed": 10,
+        "held": 5
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json",
+        "blob": "0f5de1632430361fe71021f247604465822f4abf",
+        "items": 129,
+        "reviewed": 129,
+        "held": 0
+      },
+      {
+        "path": "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json",
+        "blob": "ee2475aa364e55785234f003dccf39576485de4b",
+        "items": 18,
+        "reviewed": 18,
+        "held": 0
+      }
+    ],
+    "inventory": {
+      "path": "architecture/arc13/ui-text-candidates.json",
+      "blob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+      "schemaVersion": 4,
+      "totalEntries": 1035,
+      "allGeneratedUnreviewed": 1035
+    },
+    "currentSourceBlobs": {
+      "architecture/arc13/ui-text-candidates.json": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+      "app/admin.html": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "app/core/ui-copy.js": "3f653a3c08e56cff966b976117b403cd6c936141",
+      "app/core/private-navigation.js": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+      "app/core/ui-theme.js": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
+      "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+      "app/core/administration-v5.js": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32",
+      "app/data/catalog-data.js": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e",
+      "app/data/hierarchy-defaults.js": "c7029771a0ce289ea9f25ceddcf33d0abbaf6adb",
+      "tools/arc13/scan-ui-inventory.py": "317e56c477f8bc4c220b3b6ec75170bb1cff69b0",
+      "tools/arc13/scan-js-sinks.mjs": "857b78475721045e22344156a0b11ae4d535b7e4",
+      "tools/arc13/validate-reviewed-dispositions.py": "ee548c4b36216508d66fa121530d88cb1e544182",
+      ".github/workflows/arc13-inventory-integrity.yml": "cfdfcef943f66914d8bfd1a404d8ce1e30cdedb5",
+      "architecture/generated/primary-pages.manifest.json": "cf5d7b430ab1f380ef7d271ba5fae0dddfd46a4d",
+      "scripts/compile-primary-pages.mjs": "59a0d33848e37af3e215383665ddd063c8889249",
+      "docs/architecture/arc13/loc006-admin-fixed-copy-adjudication-2026-11-30.json": "232ef577636750bce1b1627fe36d01acfac85f7e",
+      "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json": "0f5de1632430361fe71021f247604465822f4abf",
+      "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-adjudication-2026-11-30.json": "8fc1c2df577da136e3c85efca556b47aca6bf2f7",
+      "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json": "ee2475aa364e55785234f003dccf39576485de4b"
+    }
+  },
+  "currentState": {
+    "adminAssociatedCandidates": {
+      "total": 263,
+      "owners": {
+        "admin": 239,
+        "shared-runtime": 24
+      },
+      "generatedUnreviewed": 263
+    },
+    "reviewOverlays": {
+      "candidateIds": 188,
+      "reviewed": 181,
+      "heldUnknown": 7,
+      "categories": {
+        "ui-visible": 125,
+        "system-message": 24,
+        "aria-accessibility": 15,
+        "v5-authorable-content": 1,
+        "catalog-commercial": 1,
+        "identifier-or-reference": 7,
+        "diagnostic": 8,
+        "unknown": 7
+      },
+      "generatedInventoryRowsRemainUnreviewed": true
+    },
+    "exactIdLinkage": {
+      "previousExactLinks": 188,
+      "newReferenceStateDiagnosticOverlayIds": 18,
+      "uniqueExactLinksAfterOverlays": 206,
+      "noExactIdLinksRemaining": 57
+    },
+    "unresolvedReviewQueue": {
+      "count": 64,
+      "groups": [
+        {
+          "key": "fixedAdminUiAccessibility",
+          "title": "Fixed Admin UI and accessibility review",
+          "previousCount": 174,
+          "resolvedInThisBatch": 10,
+          "remainingCount": 35,
+          "heldIds": [],
+          "candidateIds": [
+            "011b19e4f06730a0",
+            "025446b5987c545a",
+            "03ff8f208be451ae",
+            "0495bbbcd7357a26",
+            "1453c4b4e7b9ba5c",
+            "22a3bbbf052e3fc0",
+            "231efa4b27ff474e",
+            "25003b65625b4ef0",
+            "2f3f56759f99a403",
+            "3d66ab842b6fd153",
+            "49e3eae97e61cd6c",
+            "568567b4a7afc549",
+            "5be3c87b3f16c2c7",
+            "5d93a68100052390",
+            "62f3502464e4f3a7",
+            "68cea8be5ade5038",
+            "7665dd90df7d9788",
+            "7ec4533f432fea28",
+            "8753a88b2d0ce197",
+            "87df394bc356e048",
+            "8f9ca9e7307534a2",
+            "91b3c4b7b2b34eed",
+            "a0c64b1b2ec74d34",
+            "a638a757036e15b0",
+            "aa8e47fe2d52b482",
+            "c13f85077b9b8494",
+            "c65cfb04ca7d2863",
+            "d392fc18136e6758",
+            "d54b492d9dbef6ab",
+            "dcda24dc17164439",
+            "ea789e2a7d62b035",
+            "edbcbc98e0ebb97f",
+            "f4b7d6c2dee366db",
+            "f53e8dc8edfc73c6",
+            "f66d7959a31c1518"
+          ]
+        },
+        {
+          "key": "productConfiguration",
+          "title": "Product and configuration data review",
+          "previousCount": 15,
+          "resolvedInThisBatch": 10,
+          "remainingCount": 5,
+          "heldIds": [
+            "1c42e1d3315b82bd",
+            "491dd5c97e2a0ee0",
+            "64a0121e1050398c",
+            "9f886dd6cb3afd53",
+            "f4de185952920232"
+          ],
+          "candidateIds": [
+            "1c42e1d3315b82bd",
+            "491dd5c97e2a0ee0",
+            "64a0121e1050398c",
+            "9f886dd6cb3afd53",
+            "f4de185952920232"
+          ]
+        },
+        {
+          "key": "diagnosticsErrors",
+          "title": "Diagnostics and error-source review",
+          "previousCount": 8,
+          "resolvedInThisBatch": 8,
+          "remainingCount": 0,
+          "heldIds": [],
+          "candidateIds": []
+        },
+        {
+          "key": "technicalReferences",
+          "title": "Technical reference preservation",
+          "previousCount": 15,
+          "resolvedInThisBatch": 0,
+          "remainingCount": 15,
+          "heldIds": [],
+          "candidateIds": [
+            "0f18a2fbe2836236",
+            "167036fad0c93022",
+            "31841ccf46a2a89c",
+            "622833e234728bb4",
+            "63b02153a49c8cfa",
+            "6cd0e5c8dc1dd944",
+            "838ec166d173a842",
+            "856d910364d6c4b6",
+            "91e9c3d3815dd42f",
+            "ae62c2806aa1ce7c",
+            "ec6c771fff37ccde",
+            "fe36632025cec163",
+            "ff6bef0e24842a23",
+            "8aa9eb21970465e3",
+            "9848824af8d888dc"
+          ]
+        },
+        {
+          "key": "uiSymbols",
+          "title": "UI symbol and icon review",
+          "previousCount": 2,
+          "resolvedInThisBatch": 0,
+          "remainingCount": 2,
+          "heldIds": [],
+          "candidateIds": [
+            "000ced9bad7b8bdc",
+            "1edd6f3b51b4567d"
+          ]
+        },
+        {
+          "key": "runtimeProducerConsumer",
+          "title": "Runtime copy: trace producer and consumer",
+          "previousCount": 2,
+          "resolvedInThisBatch": 0,
+          "remainingCount": 2,
+          "heldIds": [
+            "90eefe884c8650c1",
+            "96627977c6a2d374"
+          ],
+          "candidateIds": [
+            "90eefe884c8650c1",
+            "96627977c6a2d374"
+          ]
+        },
+        {
+          "key": "dynamicFormatting",
+          "title": "Dynamic value and punctuation review",
+          "previousCount": 5,
+          "resolvedInThisBatch": 0,
+          "remainingCount": 5,
+          "heldIds": [],
+          "candidateIds": [
+            "15282cec1e40ad17",
+            "3051b5a373fe4c5b",
+            "4ce3af6833776ec2",
+            "b98cf559b9d16ce2",
+            "f8e1f285dd15ecaa"
+          ]
+        }
+      ]
+    }
+  },
+  "sourceLineageCorrections": {
+    "previousValidationResidual": "The historical lineage's validation field said 248, but its explicit candidate-ID arrays contained 245 unique IDs. The 2026-11-30T2127Z refresh corrected that and pinned the queue to development@508212a.",
+    "currentResidual": "The 245-ID residual was reduced to 221 after the first overlay, 211 after the second, 82 after the 129-row fixed-copy batch, and 64 after reviewing 10 finite-reference/state/label items and 8 diagnostic sinks. Seven mixed items remain held. The third overlay validation gap discovered after PR #726 was corrected by PR #728; its exact-head run validates all three earlier overlays.",
+    "categoryCounts": "The old narrative's 27 runtime and 16 product/configuration counts were corrected to 26 and 15 from exact arrays.",
+    "access": "The authenticated Admin Preview #634 readback belongs to source SHA d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452 and does not prove current development.",
+    "thirdOverlayValidation": "Correction: PR #726's ARC-13 workflow had a path filter for the third overlay but only invoked validation for the two previous overlays. PR #728 added the third validator call, aligned SHA-256 source pins, and passed on its exact head; the new run validates all three overlays. The earlier PR #726 run is not evidence for the third overlay."
+  },
+  "validation": {
+    "pullRequest": {
+      "number": 724,
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/724",
+      "head": "ed6157c3fd7443dac54ab4eb79ffdbb1eef35911",
+      "exactHeadArc13Run": {
+        "id": 46518997312,
+        "run": 380,
+        "conclusion": "success",
+        "validatedOverlays": 2
+      },
+      "impactPlanRun": {
+        "id": 46518997164,
+        "run": 625,
+        "conclusion": "success"
+      },
+      "supabasePreview": "skipped: preview branches disabled"
+    },
+    "postMerge": {
+      "development": "24c5c775da6b7fe94a3c0cdd4121f598a3cc79fc",
+      "arc13Run": {
+        "id": 46519173241,
+        "run": 381,
+        "conclusion": "success",
+        "validatorStep": "success"
+      },
+      "impactPlanRun": {
+        "id": 46519173135,
+        "run": 626,
+        "conclusion": "success"
+      },
+      "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+    },
+    "latestIntegration": {
+      "pullRequest": {
+        "number": 730,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/730",
+        "head": "7bed9b3f368b9b1ec3579292599cd2b4def954a8",
+        "exactHeadArc13Run": {
+          "id": 46525721074,
+          "run": 386,
+          "conclusion": "success",
+          "overlaysValidated": 4
+        },
+        "impactPlanRun": {
+          "id": 46525720842,
+          "run": 637,
+          "conclusion": "success"
+        }
+      },
+      "postMerge": {
+        "development": "8f28de736a74f05d0135c21b7b33e78a485a54f7",
+        "branchReadback": "development compares identical to merge SHA",
+        "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+        "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+      },
+      "limits": "Exact PR-head gates passed. A separate post-merge push-run conclusion was not available through the connected endpoint."
+    },
+    "preCorrectionIntegration": {
+      "pullRequest": {
+        "number": 726,
+        "url": "https://github.com/EAKerber/MobiliPresenter2D/pull/726",
+        "head": "65badf538915eb6ff03aeb34171cb58111e1c30c",
+        "arc13Run": {
+          "id": 46522327281,
+          "run": 382,
+          "conclusion": "success",
+          "overlaysActuallyValidated": 2
+        },
+        "impactPlanRun": {
+          "id": 46522327269,
+          "run": 629,
+          "conclusion": "success"
+        }
+      }
+    }
+  },
+  "limits": [
+    "All 1,035 generated inventory entries remain unreviewed, including all 263 Admin-associated candidates.",
+    "Sidecar overlays are separate from generated classification; LOC-006 remains partial.",
+    "Seven mixed items remain held as unknown (five product/configuration, two runtime).",
+    "Thirty-five fixed Admin UI/accessibility candidates and 29 candidates in other unresolved groups remain.",
+    "Minutos ativos, espera e retrabalho continuam não medidos.",
+    "No exact-current-head authenticated Admin browser readback is recorded; Preview #634 authentication is tied to its older source SHA."
+  ],
+  "nextAction": "Review the remaining 35 fixed Admin UI/accessibility candidates, 15 technical references, 2 symbols, 5 dynamic-formatting cases, 5 product/configuration holds, and 2 runtime mixed holds. Retain ambiguous/data-bearing values as unknown."
+}
