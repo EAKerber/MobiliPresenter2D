@@ -224,8 +224,8 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json",
-          "sha": "fc70fd5bd00c5ba5755148cb8a8d7ff87af28bf3",
-          "detail": "Latest exact live readback: docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json (blob fc70fd5bd00c5ba5755148cb8a8d7ff87af28bf3). M2D run #46351261361 pinned Product main@7ed8afca, development@cf22a27c and Design System main@9613116b; all 547 tree-delta paths matched independent git diff, refs stayed stable. Complete tree counts: 6 main-only, 458 development-only, 83 same-path/different-blob, 744 same-blob. Roster readback: Product 7 branches, 16 open issues, 2 open PRs; Design System 2 branches, no open PRs. This is a path inventory, not an integration recommendation."
+          "sha": "a4dbdc1d996fb46bb74064345add6b648ad97317",
+          "detail": "Latest exact live readback: docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json (blob a4dbdc1d996fb46bb74064345add6b648ad97317). M2D run #46351261361 pinned Product main@7ed8afca, development@cf22a27c and Design System main@9613116b; all 547 tree-delta paths matched independent git diff, refs stayed stable. Complete tree counts: 6 main-only, 458 development-only, 83 same-path/different-blob, 744 same-blob. Roster readback: Product 7 branches, 16 open issues, 2 open PRs; Design System 2 branches, no open PRs. This is a path inventory, not an integration recommendation."
         }
       ],
       "nextAction": "Continue exact ARC/consumer/destination reconciliation on unresolved issue rows, preserving unknowns. The latest ref/roster/tree snapshot is pinned in MD-003 evidence; refresh fast-moving refs again immediately before dependent Git work. Keep #227 human visual acceptance pending, keep #212/#213 separate, and do not claim #634 hosted Admin/Viewer proof from local fixtures."
@@ -288,8 +288,8 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json",
-          "sha": "fc70fd5bd00c5ba5755148cb8a8d7ff87af28bf3",
-          "detail": "Latest post-#675 snapshot is pinned in docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json (blob fc70fd5bd00c5ba5755148cb8a8d7ff87af28bf3). The current canonical plan has 125/125 registered IDs matched to a plan heading. The M2D plan_sections parser recognizes an explicit acceptance marker for 110 IDs; 15 have no marker recognized by that parser. This is a structure audit, not an atomic obligation denominator: consumers, criteria decomposition, exact gates, active effort, waiting and rework remain unmeasured. No effort forecast recalculated."
+          "sha": "a4dbdc1d996fb46bb74064345add6b648ad97317",
+          "detail": "Latest post-#675 snapshot is pinned in docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json (blob a4dbdc1d996fb46bb74064345add6b648ad97317). The current canonical plan has 125/125 registered IDs matched to a plan heading. The M2D plan_sections parser recognizes an explicit acceptance marker for 110 IDs; 15 have no marker recognized by that parser. This is a structure audit, not an atomic obligation denominator: consumers, criteria decomposition, exact gates, active effort, waiting and rework remain unmeasured. No effort forecast recalculated."
         }
       ],
       "nextAction": "Fechar o mapa de obrigações únicas contrato × consumidor × critério e gates exatos; iniciar recibos prospectivos de esforço ativo, espera e retrabalho nos cinco recortes do piloto. O audit estrutural da plan_sections é apenas semente, não denominador fechado. Manter a meta de 10 dias úteis condicional e não recalcular prazo antes de dados observados."
@@ -653,7 +653,7 @@
         },
         {
           "source": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json",
-          "sha": "fc70fd5bd00c5ba5755148cb8a8d7ff87af28bf3",
+          "sha": "a4dbdc1d996fb46bb74064345add6b648ad97317",
           "detail": "M2D live workflow run #46351261361 on exact development@cf22a27c completed successfully: 21/21 unit tests, exact plan pin, 125 IDs, stable Product/Design System refs, and 547 path delta matching independent git diff. V5 graph: 11 edges, 0 invalid, 0 cycles; five bites are slice_review_candidate, three with dependency warnings. Artifact #15346880263 digest sha256:50d63d61f756b21f6ccfe98834d47f4e1bda82b5ec712c8679b8ee01b2997b48 expires 2026-12-14. Notes authority remains agent_assertion_not_verified; graph computation does not supply human dispositions or effort logs."
         }
       ],
