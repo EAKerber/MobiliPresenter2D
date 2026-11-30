@@ -1002,5 +1002,39 @@
     "currentHeadCaveat": "This run is on the parent of the subsequent docs-only development commit 2345a6e; it is not a run on current development head. Candidate status is advisory and does not close any ID.",
     "interpretation": "Dependency graph is being executed for bounded pilot slices. Ten reviewed edges are not proof of complete 125-ID dependency coverage; three candidate slices retain asserted-dependency warnings."
   },
-  "updatedAt": "2026-11-30T05:17:00Z"
+  "updatedAt": "2026-11-30 05:26:04 UTC",
+  "graphUseDiagnosis": {
+    "authority": "Tool present and executed on the bounded pilot.",
+    "evidence": {
+      "notesBlob": "d2ad52de062f1e554351a84888f26660f8fd44c9",
+      "validatorBlob": "bc0d04ff87ff296c42495be3d17ecd457b995116",
+      "workflowBlob": "ae3f83053c7e617ca2dd03b0b38b749a3d6b7805",
+      "sameBlobsAtTestedHeadAndCurrentDevelopment": true,
+      "snapshotRun": 46356690609,
+      "testedHead": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
+      "developmentAfterDocsMerge": "2cc05968e4dc0a9c35a3e4d543c6bd83e869681b",
+      "exactCurrentHeadSnapshot": false
+    },
+    "observedLimits": {
+      "notesAuthority": "agent_assertion_not_verified",
+      "declaredEdges": 10,
+      "typeCounts": {
+        "requires": 5,
+        "consumes": 5
+      },
+      "objectiveNodes": [
+        "TST-001",
+        "TST-002",
+        "DOM-010",
+        "TST-004",
+        "TST-022"
+      ],
+      "validatorSemanticValidation": "not_performed",
+      "reviewLedgerEntries": 2,
+      "humanDispositionEntries": 0,
+      "artifactRetentionDays": 14
+    },
+    "rootCause": "Execution of the dependency-graph tool was mistaken for operational adoption. Relations are supplied assertions rather than discovered mappings; validation checks structure/nodes/cycles but not whether the cited workflow step semantically proves the relation. Five pilot slices are advisory and lack durable human dispositions. Snapshot evidence expires after 14 days.",
+    "nextStep": "Review every edge against exact source, workflow/job/step, tested SHA and result; accept or reject with rationale. Record one durable human receipt per pilot slice, resolve dependency warnings without hiding them, and collect active/wait/rework minutes by stage. Keep the workflow advisory until five receipts are reproducible; preserve all critical gates."
+  }
 }
