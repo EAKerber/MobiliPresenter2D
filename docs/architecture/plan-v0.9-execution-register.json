@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-11-29",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2430,9 +2430,14 @@
           "source": "Product Viewer base-price publication contract gate #46285577387",
           "sha": "e2fb80680488a64c7986925e87a467f2a8523610",
           "detail": "Exact development head e2fb80680488a64c7986925e87a467f2a8523610 passed the complete price-contract workflow: V5 publication/authorization tests (including ON/OFF savePublishedV5, conditional write and public DTO projection), trigger and wire contracts, Admin V5/normal-save/endpoint-safety/public-modules validations, syntax checks, build, and Playwright cross-engine browser gate without Netlify. All steps succeeded and browser diagnostics artifact viewer-base-price-browser was attached. The store and Identity in this test path are injected/in-memory; this confirms the software contract and browser gate only, not a real hosted Identity/Blob persistence/readback. A Node 20 deprecation warning was emitted for workflow actions."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview 634; authenticated Admin V5 save/readback and public default projection",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "On Deploy Preview 634 (deploy 6b0cdf6fdb1c1999eb5bd562, exact PR head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), the authenticated Admin published viewer base-price visibility ON and confirmed server readback (configuration version 2), then published OFF and confirmed readback (version 3). The public GET /api/public-modules without a version header returned PublicModulePresentation2D 0.1 with 7 modules and no basePriceCents. This is real non-production V5 persistence evidence and the unpriced default projection. The hosted 0.2 response with X-Public-Modules-Version: 0.2 was not obtained; browser page evaluation exposes no fetch API. This does not prove the hosted priced projection or production approval, so this entry remains partial."
         }
       ],
-      "nextAction": "A prova local de contrato e browser do Viewer está registrada, mas DOM-010 continua parcial. Validar em ambiente não produtivo uma publicação real autorizada por campo V5 persistido e seu readback ponta a ponta (Admin, Identity/Blob e projeção do Viewer). Manter a evidência simulada separada da operação real; não marcar o ID como concluído até fechar esse caminho."
+      "nextAction": "Obtain an exact-preview response for GET /api/public-modules with X-Public-Modules-Version: 0.2 and verify valid basePriceCents; preserve the already observed default 0.1/no-price result. Then reassess DOM-010 DoD without treating the synthetic contract gate as hosted evidence. Refresh the register's branch/tree baseline from live refs before publishing aggregate progress."
     },
     {
       "order": 81,
