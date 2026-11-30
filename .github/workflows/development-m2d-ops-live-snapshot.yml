@@ -87,11 +87,21 @@ jobs:
             > "$RUNNER_TEMP/m2d-operations-observation.json"
 
           python tools/m2d_ops/ops.py validate "$RUNNER_TEMP/m2d-operations-observation.json" \
+            --notes tools/m2d_ops/pilot-v5-notes.json \
             > "$RUNNER_TEMP/m2d-operations-validation.json"
           python tools/m2d_ops/ops.py status "$RUNNER_TEMP/m2d-operations-observation.json" \
+            --notes tools/m2d_ops/pilot-v5-notes.json \
             > "$RUNNER_TEMP/m2d-operations-status.json"
           python tools/m2d_ops/ops.py reconcile "$RUNNER_TEMP/m2d-operations-observation.json" \
+            --notes tools/m2d_ops/pilot-v5-notes.json \
             > "$RUNNER_TEMP/m2d-operations-reconciliation.json"
+          python tools/m2d_ops/ops.py candidates "$RUNNER_TEMP/m2d-operations-observation.json" \
+            --notes tools/m2d_ops/pilot-v5-notes.json --objective \
+            > "$RUNNER_TEMP/m2d-operations-pilot-candidates.json"
+          python tools/m2d_ops/ops.py context "$RUNNER_TEMP/m2d-operations-observation.json" TST-002 \
+            --notes tools/m2d_ops/pilot-v5-notes.json \
+            > "$RUNNER_TEMP/m2d-operations-pilot-context-TST-002.json"
+          cp tools/m2d_ops/pilot-v5-notes.json "$RUNNER_TEMP/m2d-operations-pilot-notes.json"
           git diff --name-only "$PRODUCT_MAIN_SHA" "$PRODUCT_DEVELOPMENT_SHA" \
             | LC_ALL=C sort -u > "$RUNNER_TEMP/git-diff-paths.txt"
 
@@ -104,6 +114,7 @@ jobs:
           validation = json.loads((root / "m2d-operations-validation.json").read_text(encoding="utf-8"))
           status = json.loads((root / "m2d-operations-status.json").read_text(encoding="utf-8"))
           reconciliation = json.loads((root / "m2d-operations-reconciliation.json").read_text(encoding="utf-8"))
+          pilot = json.loads((root / "m2d-operations-pilot-candidates.json").read_text(encoding="utf-8"))
           git_paths = (root / "git-diff-paths.txt").read_text(encoding="utf-8").splitlines()
           ops_paths = sorted({row["path"] for row in reconciliation["differences"]})
 
@@ -113,6 +124,10 @@ jobs:
               raise SystemExit("M2D_OPS_DESIGN_SYSTEM_PLAN_PIN_MISMATCH")
           if validation.get("planCheck", {}).get("complete") is not True:
               raise SystemExit("M2D_OPS_PLAN_REGISTER_ID_CHECK_FAILED")
+          if validation.get("invalid_edges"):
+              raise SystemExit(f"M2D_OPS_PILOT_INVALID_EDGES: {validation['invalid_edges']}")
+          if validation.get("dependency_cycles"):
+              raise SystemExit(f"M2D_OPS_PILOT_DEPENDENCY_CYCLE: {validation['dependency_cycles']}")
           if git_paths != ops_paths:
               missing = sorted(set(git_paths) - set(ops_paths))
               extra = sorted(set(ops_paths) - set(git_paths))
@@ -129,7 +144,11 @@ jobs:
               f"- Design System plan pin: exact",
               f"- Observation: `{status['observationId']}`",
               "",
-              "The observation is generated in the runner and is not committed or uploaded.",
+              "### V5 dependency-graph pilot (advisory)",
+              f"- Reviewed edges: {len(pilot.get('edges', []))}; invalid edges: {len(pilot.get('invalid_edges', []))}; dependency cycles: {len(pilot.get('dependency_cycles', []))}",
+              *[f"- Bite `{b['proposal'].get('id')}`: **{b['state']}**; blocked members: {b.get('blocked_members', {})}" for b in pilot.get('bites', [])],
+              "- A reviewable proposal is not approval, readiness, or an execution instruction.",
+              "- Observation, context, candidate report, and notes are attached as a 14-day artifact; they are not committed.",
               ""
           ]
           pathlib.Path(sys.argv[2]).write_text("\n".join(lines), encoding="utf-8")
@@ -144,3 +163,18 @@ jobs:
           design_system_live_after="$(git -C design-system ls-remote origin refs/heads/main | LC_ALL=C sort)"
           test "$PRODUCT_LIVE_BEFORE" = "$product_live_after"
           test "$DESIGN_SYSTEM_LIVE_BEFORE" = "$design_system_live_after"
+
+      - name: Upload M2D Operations shadow-pilot evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: m2d-ops-shadow-pilot-${{ github.run_id }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/m2d-operations-observation.json
+            ${{ runner.temp }}/m2d-operations-validation.json
+            ${{ runner.temp }}/m2d-operations-status.json
+            ${{ runner.temp }}/m2d-operations-reconciliation.json
+            ${{ runner.temp }}/m2d-operations-pilot-candidates.json
+            ${{ runner.temp }}/m2d-operations-pilot-context-TST-002.json
+            ${{ runner.temp }}/m2d-operations-pilot-notes.json
+          if-no-files-found: error
+          retention-days: 14
