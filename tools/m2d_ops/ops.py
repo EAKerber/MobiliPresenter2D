@@ -294,7 +294,7 @@ def hygiene_history(notes):
     return out
 
 def review_bites(candidates,notes):
-    """Review proposals and surface blocked members without implying readiness."""
+    """Review objective proposals and scoped slices without implying readiness."""
     current={c['key'] for c in candidates}
     by_key={c['key']:c for c in candidates}
     result=[]
@@ -303,16 +303,36 @@ def review_bites(candidates,notes):
         missing=sorted(set(members)-current)
         blocked={key:by_key[key].get('state','unknown') for key in sorted(set(members)&current)
                  if by_key[key].get('state') not in ('review_candidate',)}
+        dependency_hints={key:by_key[key].get('dependency_hints',[])
+                          for key in sorted(set(members)&current)
+                          if key.startswith('objective:') and by_key[key].get('dependency_hints')}
         omissions=[k for k in ('intent','acceptance','validation','rollback','destination') if not b.get(k)]
+        scope_kind=b.get('scope_kind','objective')
+        if scope_kind not in ('objective','slice'):
+            omissions.append('scope_kind')
+        elif scope_kind=='slice':
+            if not b.get('scope'): omissions.append('scope')
+            if b.get('objective_completion_claim') is not False:
+                omissions.append('objective_completion_claim=false')
+        invalid_scope=bool(omissions and (scope_kind not in ('objective','slice') or scope_kind=='slice'))
+        external=b.get('external_blockers') or []
         state=('needs_refresh' if missing else
-               'incomplete_proposal' if omissions or not members else
-               'blocked_by_member' if blocked else
+               'incomplete_proposal' if omissions or not members or invalid_scope else
+               'blocked_external' if external else
+               'blocked_by_member' if blocked and scope_kind=='objective' else
+               'slice_review_candidate' if scope_kind=='slice' else
                'agent_proposal_reviewable')
+        if state=='slice_review_candidate':
+            note='Bounded slice may be reviewed independently; objective-level dependency warnings remain and no objective closure or execution approval is implied.'
+        elif state=='blocked_by_member':
+            note='A whole-objective proposal is blocked by one or more members; resolve them before review. This is not approval or readiness.'
+        else:
+            note='Reviewable is not approval, readiness, or an execution instruction; verify the scope and evidence.'
         result.append({'proposal':b,'state':state,'missing_candidates':missing,
-                       'blocked_members':blocked,'missing_fields':omissions,
-                       'note':'Reviewable is not approval, readiness, or an execution instruction; resolve every blocked member and verify the scope.'})
+                       'blocked_members':blocked,'objective_dependency_hints':dependency_hints,
+                       'external_blockers':external,'missing_fields':omissions,
+                       'note':note})
     return result
-
 def status(o,notes):
     dims={k:dict(collections.Counter(e.get(k,'unknown') for e in o['entries'])) for k in FIELDS}
     families={}

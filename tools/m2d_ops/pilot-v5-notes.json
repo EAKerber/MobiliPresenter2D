@@ -11,6 +11,26 @@
       "id": "artifact:pr-665",
       "kind": "hosted-preview-evidence",
       "reference": "https://github.com/EAKerber/MobiliPresenter2D/pull/665 (Preview source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452; Admin ON/OFF and Viewer rendering; not production)"
+    },
+    {
+      "id": "artifact:pr-641",
+      "kind": "v5-gate-crosswalk",
+      "reference": "https://github.com/EAKerber/MobiliPresenter2D/pull/641 (merged 2e3e990c7b5765bffa71459218641b9b207eddbf; helper assertions mapped to invocations)"
+    },
+    {
+      "id": "artifact:pr-647",
+      "kind": "v5-inventory-crosswalk",
+      "reference": "https://github.com/EAKerber/MobiliPresenter2D/pull/647 (merged 71d3bd77fe10cb01ee97fc41ce49f20108a622b9; preserves TST-001 partial)"
+    },
+    {
+      "id": "artifact:run-live-snapshot",
+      "kind": "exact-cross-repository-readback",
+      "reference": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46347118640 (development a21a1367667edd56c4aa94b0cc168fcc2e542278; 125 registered objectives, exact tree-diff match)"
+    },
+    {
+      "id": "artifact:run-impact-plan",
+      "kind": "impact-selector-validation",
+      "reference": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46347118573 (development a21a1367667edd56c4aa94b0cc168fcc2e542278; impact map, inventory evidence, historical path cases)"
     }
   ],
   "edges": [
@@ -58,22 +78,143 @@
       "evidence": [
         "PR #665 exact Preview evidence; no production approval/publication claim"
       ]
+    },
+    {
+      "from": "TST-001",
+      "to": "artifact:run-live-snapshot",
+      "type": "consumes",
+      "reason": "Bounded live-readback slice for the current refs, plan pin, registered objective count, and independent tree delta.",
+      "evidence": [
+        "Run #46347118640 exact Product main/development and Design System main refs"
+      ]
+    },
+    {
+      "from": "TST-004",
+      "to": "artifact:pr-641",
+      "type": "consumes",
+      "reason": "Bounded map of V5 helper assertions to exact workflow invocations; distinct neighboring assertions remain.",
+      "evidence": [
+        "PR #641 merged crosswalk"
+      ]
+    },
+    {
+      "from": "TST-004",
+      "to": "artifact:pr-647",
+      "type": "consumes",
+      "reason": "Bounded V5 overlap inventory; it explicitly keeps TST-001 partial.",
+      "evidence": [
+        "PR #647 merged readback"
+      ]
+    },
+    {
+      "from": "TST-022",
+      "to": "TST-002",
+      "type": "requires",
+      "reason": "Formal objective-level dependency stated in the pinned v0.9 plan.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-022 Dependencies: TST-002/004"
+      ]
+    },
+    {
+      "from": "TST-022",
+      "to": "TST-004",
+      "type": "requires",
+      "reason": "Human-normalized second ID in TST-022 slash shorthand.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-022 Dependencies: TST-002/004"
+      ]
+    },
+    {
+      "from": "TST-022",
+      "to": "artifact:run-impact-plan",
+      "type": "consumes",
+      "reason": "Bounded validation that the impact map and selected historical path cases pass on the exact pilot head.",
+      "evidence": [
+        "Run #46347118573 exact head and successful plan/inventory jobs"
+      ]
     }
   ],
   "bites": [
     {
-      "id": "BT-TST-00-V5-local-evidence-review",
+      "id": "BT-TST-00-live-snapshot-slice",
+      "members": [
+        "objective:TST-001"
+      ],
+      "scope_kind": "slice",
+      "scope": "Reproduce current live refs, exact plan pin, 125 registered IDs, and exact path-delta comparison only; does not close the 21-family workflow crosswalk.",
+      "objective_completion_claim": false,
+      "intent": "Review the reproducible current-state readback as one inventory slice.",
+      "acceptance": "The three source SHAs are pinned, plan pin matches, registered count is 125, refs remain stable, and paths match independent git diff.",
+      "validation": [
+        "Run #46347118640"
+      ],
+      "rollback": "Keep TST-001 partial; retain prior snapshot and gates if a ref moves or a check fails.",
+      "destination": "development"
+    },
+    {
+      "id": "BT-TST-00-admin-buyer-slice",
       "members": [
         "objective:TST-002"
       ],
-      "intent": "Review and disposition the existing local Admin-to-Buyer evidence as a bounded slice.",
-      "acceptance": "Confirm same-record fixture chain and retain hosted Identity/Blob/route gaps as unknown.",
+      "scope_kind": "slice",
+      "scope": "Review the exact local Admin save/readback → same V5 fixture → Buyer projection/render chain from PR #661.",
+      "objective_completion_claim": false,
+      "intent": "Reconcile only the local Admin-to-Buyer same-record evidence.",
+      "acceptance": "Same synthetic itemBase record reaches the Buyer projection and renderer; intercepted endpoint and in-memory store stay explicit limitations.",
       "validation": [
-        "PR #661 evidence and exact-head checks"
+        "PR #661 exact-code-head browser checks"
       ],
-      "rollback": "Keep TST-002 partial and preserve the current gates if the evidence cannot be reproduced.",
-      "destination": "development",
-      "scope": "Existing local evidence only; does not claim closure of TST-002."
+      "rollback": "Keep TST-002 partial; do not infer hosted Identity/Blob, session/grant, or complete protected-route proof.",
+      "destination": "development"
+    },
+    {
+      "id": "BT-DOM-010-preview-viewer-slice",
+      "members": [
+        "objective:DOM-010"
+      ],
+      "scope_kind": "slice",
+      "scope": "Review exact non-production Preview Admin ON/OFF readback and Viewer render/removal from PR #665.",
+      "objective_completion_claim": false,
+      "intent": "Reconcile the bounded hosted Preview evidence for Viewer base-price behavior.",
+      "acceptance": "ON shows the price, OFF removes it, default 0.1 behavior is preserved, and no production approval/publication is claimed.",
+      "validation": [
+        "PR #665 exact Preview evidence"
+      ],
+      "rollback": "Keep DOM-010 partial and leave production unchanged.",
+      "destination": "development"
+    },
+    {
+      "id": "BT-TST-00-v5-gate-map-slice",
+      "members": [
+        "objective:TST-004"
+      ],
+      "scope_kind": "slice",
+      "scope": "Review V5 normal-save and endpoint-safety helper assertions against the exact workflow callers mapped in PRs #641 and #647.",
+      "objective_completion_claim": false,
+      "intent": "Reconcile only the mapped V5 command-to-gate intersections.",
+      "acceptance": "Repeated invocations are distinguished from neighboring contracts; all existing gates are preserved; TST-004 remains partial.",
+      "validation": [
+        "PR #641 crosswalk",
+        "PR #647 exact readback"
+      ],
+      "rollback": "Keep the broader TST-004 matrix open and do not consolidate commands.",
+      "destination": "development"
+    },
+    {
+      "id": "BT-TST-60-impact-history-slice",
+      "members": [
+        "objective:TST-022"
+      ],
+      "scope_kind": "slice",
+      "scope": "Review the impact-map validation and historical path cases exercised by the pilot PR check.",
+      "objective_completion_claim": false,
+      "intent": "Check one bounded selector validation slice against its exact workflow run.",
+      "acceptance": "Impact map, inventory evidence, and historical path cases pass on the pinned pilot head; this does not close the path-to-contract-to-consumer matrix.",
+      "validation": [
+        "Run #46347118573"
+      ],
+      "rollback": "Keep TST-022 partial and retain conservative fallback behavior.",
+      "destination": "development"
     }
   ]
 }
