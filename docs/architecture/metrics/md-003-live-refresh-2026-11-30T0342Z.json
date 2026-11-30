@@ -75,7 +75,75 @@
       "expectedDevelopmentOnlyPaths": 3,
       "exactConsumerGateResultsVerified": false,
       "status": "partial",
-      "limitation": "The crosswalk states applicability and contracts but does not enumerate a separate acceptance criterion and exact current-head gate result for each of the six slots. This is one bounded sample, not the 125-ID denominator."
+      "limitation": "The crosswalk states applicability and contracts but does not enumerate a separate acceptance criterion and exact current-head gate result for each of the six slots. This is one bounded sample, not the 125-ID denominator.",
+      "gateCoverage": {
+        "verifiedAgainstCurrentMainAt": "7ed8afca55270793ba2e1efc1c29226c86624706",
+        "sameMainPathsAsPR608Head": {
+          "matched": 15,
+          "total": 15,
+          "pr608Head": "bf6a1baffe9025b58e66c53997c928872ca9631f"
+        },
+        "contractConsumerPairs": [
+          {
+            "contractId": "ARC-03",
+            "consumerId": "public-home",
+            "criterion": "Shared header is compiled into accessible static HTML before JavaScript."
+          },
+          {
+            "contractId": "ARC-03",
+            "consumerId": "public-about",
+            "criterion": "Shared header is compiled into accessible static HTML before JavaScript."
+          },
+          {
+            "contractId": "ARC-03",
+            "consumerId": "public-how-it-works",
+            "criterion": "Shared header is compiled into accessible static HTML before JavaScript."
+          },
+          {
+            "contractId": "ARC-10",
+            "consumerId": "public-home",
+            "criterion": "Public route and order remain explicit in HTML, sharing only the common build-time fragment."
+          },
+          {
+            "contractId": "ARC-10",
+            "consumerId": "public-about",
+            "criterion": "Public route and order remain explicit in HTML, sharing only the common build-time fragment."
+          },
+          {
+            "contractId": "ARC-10",
+            "consumerId": "public-how-it-works",
+            "criterion": "Public route and order remain explicit in HTML, sharing only the common build-time fragment."
+          }
+        ],
+        "exactHeadGateRuns": [
+          {
+            "check": "public-header-browser",
+            "workflow": "NAV-005 public header browser gate",
+            "conclusion": "success",
+            "runId": 46222073276,
+            "jobId": 141218819757,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46222073276/job/141218819757",
+            "result": "124/124 semantic browser scenarios; 2 engines, 4 routes including the separate Viewer route. Home, About, and How-it-works routes are included."
+          },
+          {
+            "check": "inventory",
+            "workflow": "ARC-13 inventory provenance and determinism",
+            "conclusion": "success",
+            "runId": 46222073409,
+            "jobId": 141218800708,
+            "url": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46222073409/job/141218800708",
+            "result": "Exact PR #608 head; ARC-03C source-authority suite passed 6/6 and inventory/provenance assertions passed."
+          }
+        ],
+        "sharedInvocationRule": "These two workflow runs jointly cover the six bounded slots; do not multiply the shared test/gate workload by three consumers. This establishes observed coverage, not required-check policy.",
+        "manualDifferentialWorkflow": {
+          "path": ".github/workflows/arc03c-static-page-build-gate.yml",
+          "trigger": "workflow_dispatch only",
+          "test": "tests/arc03c-published-pages-browser-differential.mjs",
+          "currentExactHeadResult": "unverified"
+        },
+        "requiredCheckPolicy": "unknown"
+      }
     }
   },
   "observedRegisterStates": {
@@ -186,5 +254,86 @@
       "ref": "main",
       "blob": "59bb530b14172eb9772b9f89bb62272173f4381c"
     }
+  },
+  "sampledPRs": [
+    {
+      "pr": 597,
+      "category": "implementation and browser regression",
+      "base": "main",
+      "files": 5,
+      "changedLines": {
+        "additions": 46,
+        "deletions": 36
+      },
+      "checkRuns": {
+        "success": 13,
+        "neutral": 2,
+        "skipped": 1
+      },
+      "prOpenToMergeSeconds": 174,
+      "activeEffortRecorded": false
+    },
+    {
+      "pr": 606,
+      "category": "catalog and page compiler implementation",
+      "base": "main",
+      "files": 10,
+      "generatedFileDiff": {
+        "files": 2,
+        "additions": 5221,
+        "deletions": 2295
+      },
+      "checkRuns": {
+        "success": 18,
+        "neutral": 2,
+        "skipped": 1
+      },
+      "prOpenToMergeSeconds": 170,
+      "activeEffortRecorded": false,
+      "interpretation": "Large generated-diff volume is not an effort measure."
+    },
+    {
+      "pr": 608,
+      "category": "test and CI coverage",
+      "base": "main",
+      "files": 4,
+      "checkRuns": {
+        "success": 14,
+        "neutral": 2,
+        "skipped": 1
+      },
+      "prOpenToMergeSeconds": 333,
+      "activeEffortRecorded": false
+    },
+    {
+      "pr": 661,
+      "category": "local Admin-to-Buyer evidence and browser test chain",
+      "base": "development",
+      "files": 7,
+      "checkRuns": {
+        "success": 5,
+        "skipped": 1
+      },
+      "prOpenToMergeSeconds": 759,
+      "activeEffortRecorded": false
+    },
+    {
+      "pr": 668,
+      "category": "contract-consumer documentation crosswalk",
+      "base": "development",
+      "files": 2,
+      "checkRuns": {
+        "success": 3,
+        "skipped": 1
+      },
+      "prOpenToMergeSeconds": 37,
+      "activeEffortRecorded": false
+    }
+  ],
+  "sampleMethod": {
+    "selection": "Purposive cross-section by work type, not a random or statistically representative sample.",
+    "cycleTimeDefinition": "GitHub PR created_at to merged_at; elapsed queue/cycle interval, not active author effort or person-days.",
+    "reworkEvidence": "One method-design iteration: #670 whole-objective bite behavior led to scoped slices in #672. Both PRs' checks passed; no measured rework minutes or verified executed-work false-block rate.",
+    "checkRuns": "Observed GitHub check-run outcomes only. Neutral/skipped outcomes are retained as such; these are not a branch-protection required-check list."
   }
 }
