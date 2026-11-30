@@ -288,6 +288,11 @@
           "source": "Product M2D Operations V5 run #46356690609 on development parent 8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
           "sha": "8866f5ecd22d9ce4bc0058378f2bf56a70036c60",
           "detail": "PASS; 125 registered IDs checked and 21 M2D Operations tool unit tests passed (not product acceptance tests). Advisory graph: 10 edges, 0 invalid, 0 cycles. BT-DOM-010-preview-viewer-slice is slice_review_candidate without dependency warning; three other candidate bites have asserted_dependency_pending warnings for TST-002, TST-004, and TST-022. The run predates subsequent docs-only development commit 2345a6e, so it is not exact-current-head evidence. This confirms use on bounded slices, not full graph coverage or ID closure."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
+          "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
+          "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
         }
       ],
       "nextAction": "Expand the bounded six-row sample ARC-by-ARC across remaining active contracts, consumers, and atomic criteria; map exact current-head gates and typed dependencies. Keep ARC-04 and the separate Viewer contract distinct, preserve unknowns, and keep MD-002 partial until the active ARC-01…16 obligations are reconciled."
@@ -365,6 +370,11 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (15 criterion-marker exceptions classified)",
           "sha": "a389be8f523f50209277ac7ae4ce7cdcadcb36e0",
           "detail": "The parser finds a criterion marker for 110/125 unique plan IDs. Manual excerpt inspection classifies four clear syntax false negatives (OPS-NET-001 prefixed DoD, DOC-001…003 plain Critérios), TOK-03 as a distinct removal criterion rather than clear objective closure, and ten IDs with no recognized closure marker whose outputs/procedures need human sufficiency review (MD-007, MD-009, RM-01…05, FND-02/03, OPS-NET-002). This does not assert those ten lack criteria. Keep MD-003 partial and do not infer status."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md (candidate Admin→Buyer obligations from PR #661)",
+          "sha": "16fa2c0c309e1327f83b9ba7564b72efc7caef9d",
+          "detail": "Four candidate rows separate Admin V5 write, readback, Buyer projection/render, and private Buyer grant boundary. At exact PR #661 head 49d3adf, Admin browser run #46335973409 and Flow layout browser run #46335973443 passed; the latter consumed the same synthetic 123456-cent itemBase record and rendered R$ 1.234,56. Advisory plan run #46335973381 passed. The Buyer API response was intercepted, so the private grant/endpoint row is not verified here; no Identity/Blob evidence. PR diff mix: 2 browser scripts, 1 workflow, 3 documents, 1 register; +231/−17 is change volume, and ~12m39 PR calendar time is not active effort. Human active/wait/rework minutes remain unknown."
         }
       ],
       "nextAction": "Expand the unique contract × actual consumer × acceptance-criterion denominator beyond the six-row ARC-03/ARC-10 sample, while keeping separate candidate slices such as DOM-010 clearly typed. Start prospective active, waiting, and rework capture across the five purposive pilot slices; do not add candidate rows to the canonical denominator until two independent audits agree or explain divergence."
