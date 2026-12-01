@@ -3,7 +3,13 @@
 **Estado:** parcial — este documento cobre a família de cena e hotspots, não todo o inventário operacional de componentes.
 
 
-## Leitura atual — 2026-12-01 — recorte da cena compartilhada
+## Reconciliação pós-integração — 2026-12-01
+
+Captura Product development `930cadf5dc0cdb79b449c77cbccafa894e4fb15a`, anterior à PR de correção do registro. As PRs #755 e #760 estão integradas (merges `b24c9dc3b03125e625da8fe8071a01b314081449` e `930cadf5dc0cdb79b449c77cbccafa894e4fb15a`). Stone browser [#46575136698](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46575136698) e [#46585714516](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46585714516), ARC-13 [#46575136486](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46575136486) e [#46585714498](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46585714498) concluíram com sucesso. Os shells Configurator e Viewer, bem como a fonte compilada do Viewer, carregam `app/core/scene-component.css` (blob `af6c518a703f49e7125f7f0067eb55d5c776b57f`). As PRs #752–#754 acrescentaram testes focais; os gates Stone exercitam os dois consumidores com fixture local. Não há prova de equivalência pixel a pixel ou runtime hospedado.
+
+CMP-014 passa a constar como parcial no registro; a evidência pré-integração anteriormente atribuída a MD-007 foi realocada com proveniência. CMP-001 permanece parcial por lacunas fora desta família. Não repetir o inventário de consumidores ou o teste focal já entregues sem alteração relevante; continuar lifecycle/remount, cobertura residual e DoD completo no objetivo CMP-014. O checkpoint abaixo é histórico: a frase de que a extração estava em revisão e os testes focais ainda faltavam não descreve o estado pós-merge.
+
+## Checkpoint histórico — 2026-12-01 — recorte da cena compartilhada (pré-integração)
 
 Este checkpoint atualiza o estado das fontes e fecha a busca de carregadores/chamadores apenas para `scene-component.js` e `scene-geometry.js`. **CMP-001 continua partial**: os demais componentes e rotas do DoD, o owner humano e as relações completas de texto/eventos/autorização ainda não foram fechados.
 
