@@ -704,6 +704,8 @@ assert.equal(finishes.resolveMaskAsset(module04Entity, visibilityState), "assets
 const indexHtml = fs.readFileSync(path.join(projectRoot, "config", "index.html"), "utf8");
 const appJs = fs.readFileSync(path.join(projectRoot, "app.js"), "utf8");
 const styles = fs.readFileSync(path.join(projectRoot, "styles.css"), "utf8");
+const viewerStyles = fs.readFileSync(path.join(projectRoot, "viewer/viewer.css"), "utf8");
+const sceneComponentCss = fs.readFileSync(path.join(projectRoot, "core/scene-component.css"), "utf8");
 const adminHtml = fs.readFileSync(path.join(projectRoot, "admin.html"), "utf8");
 const adminJs = fs.readFileSync(path.join(projectRoot, "admin/admin.js"), "utf8");
 const adminCss = fs.readFileSync(path.join(projectRoot, "admin/admin.css"), "utf8");
@@ -963,8 +965,22 @@ assert.equal(styles.includes("@container flow-steps (max-width: 500px)"), true);
 assert.equal(styles.includes(".structure-layer--shadow"), true);
 assert.equal(styles.includes("background-position: 0 0"), true, "texture origin follows the preview reference");
 assert.equal(styles.includes(".module-detail__selection-toggle.is-selected"), true, "selected detail control is visibly distinct");
-assert.equal(styles.includes(".scene-hotspot[data-marker-side=\"bottom\"] .scene-hotspot__tag"), true, "aerial labels render below their modules");
-assert.equal(styles.includes(".scene-hotspot[data-marker-side=\"right\"] .scene-hotspot__tag"), true, "narrow panels can place their marker at the side");
+const sharedTagRule = sceneComponentCss.match(/\.scene-hotspot__tag\s*\{([^}]*)\}/)?.[1] || "";
+const configuratorTagSkin = styles.match(/\.scene-hotspot__tag\s*\{([^}]*)\}/)?.[1] || "";
+const viewerTagSkin = viewerStyles.match(/\.scene-hotspot__tag\s*\{([^}]*)\}/)?.[1] || "";
+assert.equal(sharedTagRule.includes("position: absolute;"), true, "shared scene CSS owns hotspot label positioning");
+assert.equal(sharedTagRule.includes("width: 26px;") && sharedTagRule.includes("height: 26px;"), true, "shared scene CSS owns hotspot label dimensions");
+for (const trigger of [".scene-hotspot:hover .scene-hotspot__tag", ".scene-hotspot:focus-visible .scene-hotspot__tag", ".scene-hotspot.is-selected .scene-hotspot__tag"]) {
+  assert.equal(sceneComponentCss.includes(trigger), true, `shared scene CSS owns label reveal for ${trigger}`);
+}
+for (const side of ["bottom", "right", "left"]) {
+  assert.equal(sceneComponentCss.includes(`.scene-hotspot[data-marker-side="${side}"] .scene-hotspot__tag`), true,
+    `shared scene CSS owns the ${side} marker placement`);
+}
+assert.equal(/position:|width:|height:|top:|left:/.test(configuratorTagSkin), false, "Configurator keeps label skin without duplicating geometry");
+assert.equal(/position:|width:|height:|top:|left:/.test(viewerTagSkin), false, "Viewer keeps label skin without duplicating geometry");
+assert.equal(configuratorTagSkin.includes("color: var(--accent-strong);"), true, "Configurator retains its contextual label color");
+assert.equal(viewerTagSkin.includes("color: #d8cbbb;"), true, "Viewer retains its distinct contextual label color");
 assert.equal(styles.includes(".module-detail__carousel-navigation"), true, "carousel dots and arrows share one navigation row");
 assert.equal(styles.includes(".layer-status__indicator"), true, "only the decorative scene-status dot is styled as a dot");
 assert.equal(styles.includes("module-detail-selection-trace"), true, "excluded modules receive the gold selection trace");

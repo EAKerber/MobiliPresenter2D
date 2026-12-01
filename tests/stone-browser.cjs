@@ -78,12 +78,51 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
           minWidth: computed.minWidth,
           minHeight: computed.minHeight,
           zIndex: computed.zIndex,
-          isolation: computed.isolation
+          isolation: computed.isolation,
+          opacity: computed.opacity,
+          transition: computed.transition
         };
       };
       const sharedSheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
         .find(link => new URL(link.href).pathname === '/core/scene-component.css');
-      const sceneRect = document.querySelector(sceneSelector)?.getBoundingClientRect();
+      const sceneElement = document.querySelector(sceneSelector);
+      const sceneRect = sceneElement?.getBoundingClientRect();
+      const markerSidePositions = {};
+      for (const side of ['default', 'bottom', 'right', 'left']) {
+        const button = document.createElement('button');
+        button.className = 'scene-hotspot';
+        button.style.left = '120px';
+        button.style.top = '120px';
+        button.style.width = '28px';
+        button.style.height = '28px';
+        if (side !== 'default') button.dataset.markerSide = side;
+        const tag = document.createElement('span');
+        tag.className = 'scene-hotspot__tag';
+        button.append(tag);
+        sceneElement.append(button);
+        const computed = getComputedStyle(tag);
+        const buttonRect = button.getBoundingClientRect();
+        const tagRect = tag.getBoundingClientRect();
+        const alignmentDelta = ['default', 'bottom'].includes(side)
+          ? tagRect.left + tagRect.width / 2 - (buttonRect.left + buttonRect.width / 2)
+          : tagRect.top + tagRect.height / 2 - (buttonRect.top + buttonRect.height / 2);
+        const placementGap = side === 'default'
+          ? buttonRect.top - tagRect.bottom
+          : side === 'bottom'
+            ? tagRect.top - buttonRect.bottom
+            : side === 'right'
+              ? tagRect.left - buttonRect.right
+              : buttonRect.left - tagRect.right;
+        markerSidePositions[side] = {
+          position: computed.position,
+          width: computed.width,
+          height: computed.height,
+          display: computed.display,
+          alignmentDelta,
+          placementGap
+        };
+        button.remove();
+      }
       const bounds = selector => {
         const rect = document.querySelector(selector)?.getBoundingClientRect();
         return rect && sceneRect ? {
@@ -101,6 +140,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
         finish: style('.finish-layer'),
         hotspots: style('.scene-hotspots'),
         hotspot: style('.scene-hotspot'),
+        tag: style('.scene-hotspot__tag'),
+        markerSidePositions,
         sceneBounds: sceneRect ? {width: sceneRect.width, height: sceneRect.height} : null,
         fullBounds: ['.scene-layer', '.layer-group', '.layer-group img', '.finish-layer', '.scene-hotspots']
           .map(selector => bounds(selector)),
@@ -133,6 +174,23 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     assert.equal(contract.hotspot.minWidth, '28px', `${consumer} hotspot keeps the shared minimum hit width`);
     assert.equal(contract.hotspot.minHeight, '28px', `${consumer} hotspot keeps the shared minimum hit height`);
     assert.equal(contract.hotspot.pointerEvents, 'auto', `${consumer} hotspot remains interactive`);
+    assert(contract.tag, `${consumer} renders shared hotspot labels`);
+    assert.equal(contract.tag.position, 'absolute', `${consumer} hotspot labels use shared absolute positioning`);
+    assert.deepEqual([contract.tag.width, contract.tag.height, contract.tag.display], ['26px', '26px', 'grid'],
+      `${consumer} hotspot labels keep shared dimensions and centering layout`);
+    assert.equal(contract.tag.pointerEvents, 'none', `${consumer} labels do not intercept hotspot interaction`);
+    assert(contract.tag.transition.includes('opacity'), `${consumer} labels share the visibility transition`);
+    for (const side of ['default', 'bottom', 'right', 'left']) {
+      const marker = contract.markerSidePositions[side];
+      assert(marker, `${consumer} exposes the ${side} shared marker placement`);
+      assert.equal(marker.position, 'absolute', `${consumer} ${side} label is positioned`);
+      assert(Math.abs(marker.alignmentDelta) <= 0.5,
+        `${consumer} ${side} label aligns to its marker axis`);
+      assert(Math.abs(marker.placementGap - 8) <= 0.5,
+        `${consumer} ${side} label keeps the shared 8px placement gap`);
+      assert.deepEqual([marker.width, marker.height, marker.display], ['26px', '26px', 'grid'],
+        `${consumer} ${side} label keeps shared dimensions and centering`);
+    }
     assert(contract.contextualSkin.length, `${consumer} owns a contextual hotspot hover and focus skin`);
   };
   const configuratorSceneCssContract = await inspectSceneCss('#viewer');
