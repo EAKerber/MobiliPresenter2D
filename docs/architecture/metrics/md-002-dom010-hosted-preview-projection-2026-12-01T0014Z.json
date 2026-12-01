@@ -1,0 +1,85 @@
+{
+  "schema": "M2DMd002HostedPreviewProjectionReceipt/1",
+  "capturedAt": "2026-12-01T00:14:42Z",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "objective": "MD-002",
+  "statusEffect": "evidence_only; MD-002 remains partial",
+  "sourceEquivalentGate": {
+    "workflow": ".github/workflows/development-viewer-nav005-semantic.yml",
+    "runId": 46502228029,
+    "runNumber": 175,
+    "result": "success",
+    "testedSha": "d9f5cbfb1495d4217eeba4c490a0defa4ae6ee98",
+    "currentDevelopmentSha": "9c6b8dda13b2d84aac083df70188615d180692df",
+    "compare": {
+      "aheadByCommits": 25,
+      "changedPathCount": 36,
+      "declaredInputPatternCount": 14,
+      "changedPathInputOverlap": []
+    },
+    "interpretation": "source-equivalent gate inputs only; no exact-current-head run"
+  },
+  "preview": {
+    "pullRequest": 634,
+    "branch": "codex/dom010-preview-v5-fixture-20261129",
+    "headSha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+    "deployId": "6b0cdf6fdb1c1999eb5bd562",
+    "siteId": "20c0dc08-2490-4418-8eec-b298c90cfcce",
+    "context": "deploy-preview",
+    "state": "ready",
+    "deployUrl": "https://deploy-preview-634--mobilipresenter2d.netlify.app",
+    "fixtureMarker": {
+      "status": "DOM010_DEPLOY_STORE_V5_VERIFIED",
+      "markerSchema": "M2DDom010PreviewFixture/1",
+      "sha256": "dfaf1318cd098e4f156ca24f09f6769ec2eacfecd8729c13f7e47a1089d89838",
+      "schema": "ConfiguratorAdministration2D 5.0",
+      "initialPricePublication": false,
+      "observation": "marker read before test publication changes"
+    }
+  },
+  "verification": {
+    "admin": {
+      "authenticated": true,
+      "initialVersion": 9,
+      "initialPricePublication": false
+    },
+    "pricePublicationOn": {
+      "version": 10,
+      "readback": "published and verified",
+      "pricePublication": true
+    },
+    "viewerPricedProjection": {
+      "sourceContract": "app/viewer/public-data.js sends X-Public-Modules-Version: 0.2 at preview head",
+      "visibleResult": {
+        "moduleId": "module-01",
+        "basePrice": "R$ 900,00"
+      }
+    },
+    "legacyProjection": {
+      "request": "GET /api/public-modules without X-Public-Modules-Version",
+      "responseSchema": "PublicModulePresentation2D 0.1",
+      "moduleCount": 7,
+      "anyBasePriceCentsPresent": false
+    },
+    "pricePublicationOff": {
+      "version": 11,
+      "readback": "published and verified",
+      "pricePublication": false
+    },
+    "viewerAfterRestore": {
+      "module01BasePriceVisible": false
+    }
+  },
+  "isolation": {
+    "storage": "Netlify deploy-scoped store configurator-settings/published",
+    "productionWrites": false,
+    "finalPreviewStateRestoredOff": true,
+    "mainUnchanged": true
+  },
+  "limitations": [
+    "The hosted proof is exact to PR #634 head d8695cfc, not current development head 9c6b8dda.",
+    "The Viewer NAV005 run passed at d9f5cbf; unchanged declared inputs at current development are source-equivalent evidence, not an exact-head run.",
+    "This bounded preview transaction does not close MD-002 or the full architecture chain."
+  ],
+  "nextAction": "Obtain an exact-head hosted preview for the current development commit and record the public projection boundary there; preserve MD-002 as partial until the remaining ARC-to-consumer criteria are reconciled."
+}
