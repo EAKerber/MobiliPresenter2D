@@ -1,6 +1,11 @@
 (function registerSceneComponent(global) {
   "use strict";
   const { boundsToPercent, resolveMarkerPlacement } = global.CasaSceneGeometry;
+  function missingMaskError(asset) {
+    const error = new Error(`Máscara incorporada ausente: ${asset}`);
+    error.name = "SceneAssetUnavailableError";
+    return error;
+  }
   function renderLayers(scene, base, layers, inlineMasks = null, assetPrefix = "", options = {}) {
     base.src = `${assetPrefix}${scene.baseAsset}`;
     base.width = scene.canvas.width; base.height = scene.canvas.height;
@@ -15,14 +20,14 @@
       image.width = scene.canvas.width; image.height = scene.canvas.height; group.append(image);
       if (inlineMasks && entity.maskAsset) {
         const maskSource = inlineMasks[entity.maskAsset];
-        if (!maskSource) throw new Error(`Máscara incorporada ausente: ${entity.maskAsset}`);
+        if (!maskSource) throw missingMaskError(entity.maskAsset);
         const finishLayer = document.createElement("div"); finishLayer.className = "finish-layer";
         finishLayer.style.setProperty("--mask-image", `url("${maskSource}")`); finishLayer.dataset.maskAsset = entity.maskAsset; group.append(finishLayer);
         const key = /^module-(\d{2})$/.exec(entity.id)?.[1];
         if (key) ["shadow", "highlight"].forEach((kind) => {
           const structureAsset = `assets/kitchen/masks/structure-${key}-${kind}.png`;
           const structureMask = inlineMasks[structureAsset];
-          if (!structureMask) throw new Error(`Máscara estrutural incorporada ausente: ${structureAsset}`);
+          if (!structureMask) throw missingMaskError(structureAsset);
           const structureLayer = document.createElement("div"); structureLayer.className = `structure-layer structure-layer--${kind}`;
           structureLayer.style.setProperty("--structure-mask-image", `url("${structureMask}")`); structureLayer.dataset.structureAsset = structureAsset; group.append(structureLayer);
         });
@@ -84,6 +89,7 @@
       if (!product?.commercial?.finishEligible) return;
       const maskAsset = finishApi.resolveMaskAsset(entity, resolved);
       const maskSource = inlineMasks?.[maskAsset];
+      if (maskAsset && !maskSource) throw missingMaskError(maskAsset);
       if (maskSource) { layer.style.setProperty("--mask-image", `url("${maskSource}")`); layer.dataset.maskAsset = maskAsset; }
       const texture = finish.textureAsset ? `${assetPrefix}${finish.textureAsset}` : finish.textureCss;
       applyFinishLayerStyle(layer, group, finish, finishApi, texture ? `url("${texture}")` : "none");
@@ -119,3 +125,4 @@
   }
   global.CasaModulesSceneComponent = Object.freeze({ renderLayers, renderHotspots, updateHotspots, renderSelectionFrame, applyFinishLayerStyle, applyFinishAppearance, bindKeyboard, createSelectionFrame, resolveMarkerPlacement });
 })(window);
+

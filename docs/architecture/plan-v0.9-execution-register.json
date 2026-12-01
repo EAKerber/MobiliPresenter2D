@@ -3006,9 +3006,14 @@
           "source": "Product PR #760 exact-head Stone browser and ARC-13; current consumer readback",
           "sha": "930cadf5dc0cdb79b449c77cbccafa894e4fb15a",
           "detail": "PR #760 head 345797ef88efcc9a344982850e626a940a1b4288 merged into development at this SHA; Stone browser run 46585714516 passed its browser test step and ARC-13 run 46585714498 succeeded. Current shared stylesheet blob af6c518a703f49e7125f7f0067eb55d5c776b57f contains structural geometry and 26x26 hotspot-label/marker-side placement; app/config/index.html blob 218b6e450314e3bb48297a87018c2ffd813a875b and app/viewer/index.html blob d2d1e30f94867a45732efa46d0b86ce45d985793 load it. Compiled Viewer source architecture/pages/viewer.page.html blob ee8f5440e99eaa37d0a17bf397e9e42240c51fda also loads it. Consumer skins remain separate. Full lifecycle/remount, residual states/fallbacks and complete DoD remain open; no main or publication promotion."
+        },
+        {
+          "source": "Product PR #762 exact head 6316503944da6e9d7e59d327d226f9f45d017cd5; ARC-13 run #46758833832; Viewer NAV-005 browser run #46758833977; 15 exact-head PR workflows",
+          "sha": "6316503944da6e9d7e59d327d226f9f45d017cd5",
+          "detail": "A variante de máscara resolvida ausente agora interrompe a aplicação do acabamento; o Viewer cobre a cena e expõe o alerta acessível existente. Fixture Chromium/WebKit com a máscara de module-04 quando module-06 está visível deliberadamente ausente confirmou fallback, hotspots e frame ocultos sem page errors; o gate Viewer passou 20/20. A unidade local scene-adapters passou 19/19. O inventário ARC-13 foi regenerado e validado no mesmo candidate; os 15 workflows do PR concluíram sucesso. CMP-014 continua parcial: lifecycle/ownership precisa ser reconciliado por consumidor; o Viewer possui listener global sem descarte e o Configurator usa eventos delegados de página longa. Não há prova de equivalência visual completa ou comportamento hospedado."
         }
       ],
-      "nextAction": "Complete the remaining CMP-014 DoD: reconcile lifecycle/remount and listener disposal/ownership in both real consumers (same-stage Viewer DOM-double coverage already exists), residual mask/asset fallback and contextual states against exact source and existing gates. Add focused coverage only for demonstrated gaps; preserve consumer skins and domain state. Reconcile main separately; do not infer full visual equivalence or hosted behavior."
+      "nextAction": "Reconciliar lifecycle e ownership por consumidor: decidir com evidência se o Viewer precisa de unmount/disposal além do ciclo de vida atual de página; documentar os eventos delegados de página longa do Configurator sem criar teardown artificial. Verificar os estados contextuais restantes da cena e os fallbacks de assets fora do pacote inline. Reconciliar main separadamente; manter CMP-014 parcial até o DoD completo."
     },
     {
       "order": 89,

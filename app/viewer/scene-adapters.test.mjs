@@ -493,3 +493,15 @@ test("scene asset errors cover the stage only for the base or a visible layer", 
     else fixture.CASA_UI_THEME = previousTheme;
   }
 });
+
+test("resolved finish masks must exist in the inline bundle before a finish is applied", () => {
+  const entity = { id: "module-01", maskAsset: "assets/kitchen/masks/01.png" };
+  const group = { dataset: { entityId: entity.id }, style: { setProperty() {} } };
+  const layer = { closest(selector) { return selector === ".layer-group" ? group : null; } };
+  assert.throws(() => fixture.CasaModulesSceneComponent.applyFinishAppearance({
+    scene: { entities: [entity] }, layers: { querySelectorAll() { return [layer]; } },
+    products: [{ entityId: entity.id, commercial: { finishEligible: true } }],
+    inlineMasks: {}, resolved: {}, finish: { color: "#ffffff" },
+    finishApi: { resolveMaskAsset() { return "assets/kitchen/masks/missing-variant.png"; } }
+  }), (error) => error.name === "SceneAssetUnavailableError" && /missing-variant/.test(error.message));
+});
