@@ -133,6 +133,7 @@ def main() -> int:
     parser.add_argument("--artifact-id", required=True)
     parser.add_argument("--artifact-digest", required=True)
     parser.add_argument("--artifact-expires-at", required=True)
+    parser.add_argument("--output-only", action="store_true", help="Emit the captured readback as JSON without writing the register or GITHUB_OUTPUT.")
     args = parser.parse_args()
 
     try:
@@ -145,6 +146,14 @@ def main() -> int:
         pilot_control = register.get("pilotControl")
         require(isinstance(pilot_control, dict), "pilotControl block is missing")
         require(pilot_control.get("version") == "M2D-V5-125ID/1", "unsupported pilotControl version")
+
+        if args.output_only:
+            print(json.dumps({
+                "schema": "M2DOpsReadback/1",
+                "latestReadback": readback,
+                "registerReconciliation": reconciliation,
+            }, ensure_ascii=False, sort_keys=True))
+            return 0
 
         pilot_control["latestReadback"] = readback
         pilot_control["registerReconciliation"] = reconciliation
