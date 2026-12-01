@@ -291,6 +291,69 @@ jobs:
           name: ${{ steps.artifact-meta.outputs.name }}
           path: ${{ runner.temp }}/m2d-operations-artifact
 
+      - name: Project the validated artifact without writing
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          PRODUCT_MAIN_SHA: ${{ needs.validate-live-observation.outputs.product_main_sha }}
+          PRODUCT_DEVELOPMENT_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
+          DESIGN_SYSTEM_MAIN_SHA: ${{ needs.validate-live-observation.outputs.design_system_main_sha }}
+          ARTIFACT_ID: ${{ needs.validate-live-observation.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ steps.artifact-meta.outputs.digest }}
+          ARTIFACT_EXPIRES_AT: ${{ steps.artifact-meta.outputs.expires_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          register="$GITHUB_WORKSPACE/docs/architecture/plan-v0.9-execution-register.json"
+          projection="$RUNNER_TEMP/m2d-operations-readback-projection.json"
+          register_before="$(sha256sum "$register" | awk '{print $1}')"
+          output_before="$(sha256sum "$GITHUB_OUTPUT" | awk '{print $1}')"
+          RUN_STARTED_AT="$(cat "$RUNNER_TEMP/m2d-operations-artifact/m2d-operations-captured-at.txt")"
+          python tools/m2d_ops/sync_readback.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --artifact-dir "$RUNNER_TEMP/m2d-operations-artifact" \
+            --run-id "$RUN_ID" \
+            --run-number "$RUN_NUMBER" \
+            --run-started-at "$RUN_STARTED_AT" \
+            --product-main-sha "$PRODUCT_MAIN_SHA" \
+            --product-development-sha "$PRODUCT_DEVELOPMENT_SHA" \
+            --design-system-main-sha "$DESIGN_SYSTEM_MAIN_SHA" \
+            --artifact-id "$ARTIFACT_ID" \
+            --artifact-digest "$ARTIFACT_DIGEST" \
+            --artifact-expires-at "$ARTIFACT_EXPIRES_AT" \
+            --output-only > "$projection"
+          test "$(sha256sum "$register" | awk '{print $1}')" = "$register_before"
+          test "$(sha256sum "$GITHUB_OUTPUT" | awk '{print $1}')" = "$output_before"
+          python - "$projection" <<'PY'
+          import json
+          import os
+          import pathlib
+          import sys
+
+          payload = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          if payload.get("schema") != "M2DOpsReadback/1":
+              raise SystemExit("M2D_READBACK_PROJECTION_SCHEMA_FAILED")
+          readback = payload.get("latestReadback")
+          if not isinstance(readback, dict):
+              raise SystemExit("M2D_READBACK_PROJECTION_PAYLOAD_MISSING")
+          expected = {
+              "workflowRunId": int(os.environ["RUN_ID"]),
+              "runNumber": int(os.environ["RUN_NUMBER"]),
+              "productMainSha": os.environ["PRODUCT_MAIN_SHA"],
+              "productDevelopmentSha": os.environ["PRODUCT_DEVELOPMENT_SHA"],
+              "designSystemMainSha": os.environ["DESIGN_SYSTEM_MAIN_SHA"],
+              "artifactId": int(os.environ["ARTIFACT_ID"]),
+              "artifactDigest": os.environ["ARTIFACT_DIGEST"],
+          }
+          mismatches = {key: (readback.get(key), value) for key, value in expected.items() if readback.get(key) != value}
+          if mismatches:
+              raise SystemExit(f"M2D_READBACK_PROJECTION_IDENTITY_FAILED: {mismatches}")
+          if not isinstance(payload.get("registerReconciliation"), dict):
+              raise SystemExit("M2D_READBACK_PROJECTION_RECONCILIATION_MISSING")
+          print("M2D_READBACK_PROJECTION_REAL_ARTIFACT=PASS")
+          print(f"workflowRunId={readback['workflowRunId']} unitTestsPassed={readback['unitTestsPassed']}")
+          PY
+
       - name: Update only the current readback fields
         id: sync
         env:
@@ -318,6 +381,25 @@ jobs:
             --artifact-id "$ARTIFACT_ID" \
             --artifact-digest "$ARTIFACT_DIGEST" \
             --artifact-expires-at "$ARTIFACT_EXPIRES_AT"
+
+      - name: Compare shadow projection with legacy readback
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - "$RUNNER_TEMP/m2d-operations-readback-projection.json" "$GITHUB_WORKSPACE/docs/architecture/plan-v0.9-execution-register.json" <<'PY'
+          import json
+          import pathlib
+          import sys
+
+          projection = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
+          register = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
+          pilot = register.get("pilotControl", {})
+          if projection["latestReadback"] != pilot.get("latestReadback"):
+              raise SystemExit("M2D_READBACK_PROJECTION_LEGACY_FIELDS_DIFFER")
+          if projection["registerReconciliation"] != pilot.get("registerReconciliation"):
+              raise SystemExit("M2D_READBACK_PROJECTION_RECONCILIATION_DIFFERS")
+          print("M2D_READBACK_PROJECTION_EQUALS_LEGACY_SYNC=PASS")
+          PY
 
       - name: Commit the readback if source refs are still current
         if: steps.sync.outputs.changed == 'true'
