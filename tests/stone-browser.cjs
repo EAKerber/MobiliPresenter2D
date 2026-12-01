@@ -436,14 +436,15 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await configuratorKeyboardHotspot.focus();
   await page.keyboard.press('Enter');
   await waitState("state => state.selectedEntityId === 'module-03'");
+  await page.waitForFunction(() => document.activeElement?.matches('[data-close-module-detail]'));
   const configuratorKeyboardContract = await page.evaluate(() => ({
     selectedId: document.querySelector('#sceneHotspots [aria-pressed="true"]')?.dataset.selectSceneEntity || null,
-    focusedId: document.activeElement?.dataset?.selectSceneEntity || null
+    detailCloseFocused: document.activeElement?.matches('[data-close-module-detail]') || false
   }));
   assert.equal(configuratorKeyboardContract.selectedId, 'module-03',
     'Configurator native hotspot activation updates scene selection from the keyboard');
-  assert.equal(configuratorKeyboardContract.focusedId, 'module-03',
-    'Configurator keyboard activation keeps focus on the selected hotspot');
+  assert.equal(configuratorKeyboardContract.detailCloseFocused, true,
+    'Configurator keyboard activation moves focus to the opened module detail close control');
 
   let viewerSceneContract = null;
   let viewerSceneCssContract = null;
