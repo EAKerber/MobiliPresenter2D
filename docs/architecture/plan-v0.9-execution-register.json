@@ -4052,10 +4052,11 @@
     "targetStatus": "conditional_not_supported_yet",
     "latestReadback": {
       "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 53,
-      "workflowRunId": 46492163887,
-      "productMainSha": "7ed8afca55270793ba2e1efc1c29226c86624706",
-      "productDevelopmentSha": "8f90efcebcd13a8530f373be924de0ec545af7bd",
+      "runNumber": 75,
+      "workflowRunId": 46548402863,
+      "capturedAt": "2026-12-01T00:50:04Z",
+      "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "productDevelopmentSha": "2a6de9106100eb7217a2dc561d965a158bf01fc2",
       "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
       "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
       "registeredIds": 125,
@@ -4072,9 +4073,9 @@
         ],
         "humanDispositions": 0
       },
-      "artifactId": 15411209398,
-      "artifactDigest": "sha256:5c1f5979cf9d5e741b9ef0cf02788c76959c176ae2810293d99129d8a8621b5b",
-      "artifactExpiresAt": "2026-12-14T19:10:04Z",
+      "artifactId": 15440705214,
+      "artifactDigest": "sha256:31cfc3e45554eae0f54fd1366af631e797dfecfa094cccfa14aab196e2bac1dc",
+      "artifactExpiresAt": "2026-12-15T00:50:05Z",
       "conclusion": "success",
       "elapsedSecondsMeaning": "automation_only"
     },
@@ -4083,9 +4084,9 @@
       "done": 22,
       "partial": 34,
       "unreviewed": 69,
-      "meaning": "Direct counts from entries[].reconciliation in Product development at capture SHA 4a91df85626838b78ca296a7d585a64f02056207; status counts, not the unique obligation denominator or throughput.",
+      "meaning": "Direct counts from entries[].reconciliation at the exact Product development capture SHA; status counts, not the unique obligation denominator or throughput.",
       "sourceRef": "development",
-      "sourceSha": "4a91df85626838b78ca296a7d585a64f02056207"
+      "sourceSha": "2a6de9106100eb7217a2dc561d965a158bf01fc2"
     },
     "measurement": {
       "humanActiveMinutes": "not_measured",
