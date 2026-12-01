@@ -349,6 +349,142 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     visibilityCases.push({label, module02, module03, plinth});
   }
 
+  let viewerSceneContract = null;
+  let viewerSelectionContract = null;
+  let viewerKeyboardContract = null;
+  if (mode === 'local-http') {
+    const viewerProjection = await page.evaluate(() => {
+      const catalog = window.CASA_EM_MODULOS_CATALOG;
+      const modules = catalog.modules.map(product => ({
+        id: product.entityId,
+        referenceLabel: product.referenceLabel,
+        title: product.title,
+        category: product.category,
+        dimensionLabel: product.dimensions.display,
+        nominalDimensionsMm: product.dimensions.nominalMm,
+        benefits: product.benefits || [],
+        components: product.components || [],
+        requirements: product.requirements || []
+      }));
+      const availableFinishes = catalog.options.finishes
+        .filter(finish => finish.status === 'published')
+        .map(finish => ({
+          id: finish.id,
+          label: finish.publicLabel || finish.label || finish.id,
+          color: finish.color,
+          textureAsset: finish.textureAsset || '',
+          textureSize: finish.textureSize || '160px 160px'
+        }));
+      return {
+        schemaVersion: 'PublicModulePresentation2D 0.2',
+        modules,
+        publicState: {
+          viewerEntities: Object.fromEntries(modules.map(module => [module.id, true])),
+          finishId: availableFinishes[0]?.id,
+          availableFinishes
+        }
+      };
+    });
+    assert(viewerProjection.publicState.finishId, 'local viewer projection must include a published finish');
+    await page.route('**/api/public-modules', route => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify(viewerProjection)
+    }));
+    const viewerUrl = new URL('/viewer/', targetUrl).href;
+    const viewerResponse = await page.goto(viewerUrl, {waitUntil: 'domcontentloaded'});
+    assert.equal(viewerResponse?.status(), 200, 'Viewer page must load from the existing local V5 browser server');
+    await page.waitForFunction(() =>
+      document.querySelectorAll('#sceneStage .scene-hotspots [data-select-scene-entity]').length > 0
+      && Boolean(document.querySelector('#sceneStage .layer-group'))
+      && Boolean(document.querySelector('#sceneSelection')?.textContent.trim())
+    );
+
+    viewerSceneContract = await page.evaluate(() => {
+      const scene = window.CASA_EM_MODULOS_SCENE;
+      const publishedIds = new Set(window.CASA_EM_MODULOS_CATALOG.modules.map(module => module.entityId));
+      const layerGroups = [...document.querySelectorAll('#sceneStage > .layer-group, #sceneStage .layer-group')];
+      const hotspotButtons = [...document.querySelectorAll('#sceneStage .scene-hotspots [data-select-scene-entity]')];
+      const maskGroups = layerGroups.filter(group => group.querySelector('.finish-layer'));
+      const selected = hotspotButtons.find(button => button.getAttribute('aria-pressed') === 'true');
+      const frame = document.querySelector('#sceneStage .selection-frame');
+      const selectedRect = selected?.getBoundingClientRect();
+      const frameRect = frame?.getBoundingClientRect();
+      return {
+        expectedLayerIds: scene.entities.map(entity => entity.id).sort(),
+        layerIds: layerGroups.map(group => group.dataset.entityId).sort(),
+        expectedMaskGroupIds: scene.entities.filter(entity => entity.maskAsset).map(entity => entity.id).sort(),
+        maskGroupIds: maskGroups.map(group => group.dataset.entityId).sort(),
+        maskSourcesAreInline: maskGroups.every(group =>
+          group.querySelector('.finish-layer').style.getPropertyValue('--mask-image').includes('data:image/')),
+        expectedHotspotIds: scene.entities
+          .filter(entity => entity.controllable && entity.kind === 'module' && entity.alphaBounds && publishedIds.has(entity.id))
+          .map(entity => entity.id).sort(),
+        hotspotIds: hotspotButtons.map(button => button.dataset.selectSceneEntity).sort(),
+        hotspotsAccessible: hotspotButtons.every(button => button.tagName === 'BUTTON'
+          && Boolean(button.getAttribute('aria-label'))
+          && button.hasAttribute('aria-pressed')
+          && button.hasAttribute('aria-disabled')),
+        selectedId: selected?.dataset.selectSceneEntity || null,
+        frameHidden: frame?.hidden ?? true,
+        initialSelectionGeometry: selectedRect && frameRect
+          ? ['left', 'top', 'width', 'height'].map(key => Math.abs(selectedRect[key] - frameRect[key]))
+          : null
+      };
+    });
+    assert.deepEqual(viewerSceneContract.layerIds, viewerSceneContract.expectedLayerIds,
+      'Viewer renders every shared scene entity exactly once');
+    assert.deepEqual(viewerSceneContract.maskGroupIds, viewerSceneContract.expectedMaskGroupIds,
+      'Viewer applies inline finish masks to every shared scene entity that declares one');
+    assert.equal(viewerSceneContract.maskSourcesAreInline, true, 'Viewer mask layers use packaged inline sources');
+    assert.deepEqual(viewerSceneContract.hotspotIds, viewerSceneContract.expectedHotspotIds,
+      'Viewer hotspot inventory follows published scene modules');
+    assert.equal(viewerSceneContract.hotspotsAccessible, true,
+      'Viewer hotspots expose native button semantics and state attributes');
+    assert.equal(viewerSceneContract.selectedId, 'module-01', 'Viewer initially selects the first visible published module');
+    assert.equal(viewerSceneContract.frameHidden, false, 'Viewer shows the selection frame for its selected module');
+    assert(viewerSceneContract.initialSelectionGeometry?.every(delta => delta <= 3),
+      'Viewer selection frame follows the selected hotspot geometry');
+
+    await page.locator('#sceneStage .scene-hotspots [data-select-scene-entity="module-02"]').click();
+    await page.waitForFunction(() =>
+      document.querySelector('#sceneStage [data-select-scene-entity="module-02"]')?.getAttribute('aria-pressed') === 'true');
+    viewerSelectionContract = await page.evaluate(() => {
+      const selected = document.querySelector('#sceneStage [data-select-scene-entity="module-02"]');
+      const frame = document.querySelector('#sceneStage .selection-frame');
+      const selectedRect = selected.getBoundingClientRect();
+      const frameRect = frame.getBoundingClientRect();
+      return {
+        selectedId: selected.dataset.selectSceneEntity,
+        pressed: selected.getAttribute('aria-pressed'),
+        disabled: selected.getAttribute('aria-disabled'),
+        tabIndex: selected.tabIndex,
+        frameHidden: frame.hidden,
+        geometry: ['left', 'top', 'width', 'height'].map(key => Math.abs(selectedRect[key] - frameRect[key]))
+      };
+    });
+    assert.equal(viewerSelectionContract.selectedId, 'module-02');
+    assert.equal(viewerSelectionContract.pressed, 'true');
+    assert.equal(viewerSelectionContract.disabled, 'false');
+    assert.equal(viewerSelectionContract.tabIndex, 0);
+    assert.equal(viewerSelectionContract.frameHidden, false);
+    assert(viewerSelectionContract.geometry.every(delta => delta <= 3),
+      'Viewer selection frame follows a pointer-selected module');
+
+    await page.locator('#sceneStage').press('ArrowRight');
+    await page.waitForFunction(() =>
+      document.querySelector('#sceneStage [data-select-scene-entity="module-03"]')?.getAttribute('aria-pressed') === 'true');
+    viewerKeyboardContract = await page.evaluate(() => ({
+      selectedId: document.querySelector('#sceneStage [data-select-scene-entity][aria-pressed="true"]')?.dataset.selectSceneEntity || null,
+      focusedId: document.activeElement?.dataset?.selectSceneEntity || null
+    }));
+    assert.equal(viewerKeyboardContract.selectedId, 'module-03',
+      'Viewer arrow-key navigation advances selection to the next published module');
+    assert.equal(viewerKeyboardContract.focusedId, 'module-03',
+      'Viewer arrow-key navigation moves focus with selection');
+    await screenshot('03-viewer-shared-scene');
+  }
+
   assert.deepEqual(errors, [], 'browser console must remain clean');
   fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify({
     status: 'PASS',
@@ -357,6 +493,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     stack,
     sharedSceneContract,
     selectedSceneContract,
+    viewerSceneContract,
+    viewerSelectionContract,
+    viewerKeyboardContract,
     defaultContract,
     samplePoints: {leftPoint, rightPoint},
     matrix: {offBase, offAfterStone, offAfterMdf, onBase, onAfterMdf, onAfterStone},
