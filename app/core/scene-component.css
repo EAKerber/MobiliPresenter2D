@@ -12,6 +12,8 @@
   user-select: none;
 }
 
+.scene-layer[hidden], .layer-group[hidden], .scene-hotspots[hidden] { display: none !important; }
+
 .layer-group {
   pointer-events: none;
   opacity: 1;
@@ -43,6 +45,40 @@
 }
 
 .scene-hotspot.is-selected::after { border-color: transparent; }
+
+.scene-image-fallback {
+  position: absolute;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  padding: clamp(16px, 5vw, 36px);
+  border-radius: inherit;
+  text-align: center;
+}
+
+.scene-image-fallback[hidden] { display: none !important; }
+
+.scene-image-fallback__icon {
+  display: grid;
+  width: 2.5rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.scene-image-fallback__status { font-size: .82rem; font-weight: 750; }
+
+.scene-image-fallback__description {
+  max-width: 34ch;
+  font-size: clamp(.9rem, 1.5vw, 1rem);
+  line-height: 1.4;
+}
 
 
 /* Shared hotspot label geometry; consumers own the label skin. */
