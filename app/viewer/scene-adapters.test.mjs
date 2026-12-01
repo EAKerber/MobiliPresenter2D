@@ -208,6 +208,23 @@ test("finish changes use the same canonical adapter state and notify subscribers
   }), /Unknown public finish/);
 });
 
+test("viewer session changes never mutate the published DTO or expose persistence", () => {
+  const publicState = {
+    viewerEntities: { "module-01": true, "module-03": true },
+    finishId: "cocoa"
+  };
+  const publishedSnapshot = JSON.parse(JSON.stringify(publicState));
+  const adapter = factory.createRepositoryAdapter({ ...dependencies, publicState });
+
+  assert.equal(adapter.setGlobalFinish("steel"), true);
+  assert.equal(adapter.select("module-03"), true);
+  assert.deepEqual(publicState, publishedSnapshot,
+    "session-only selection and finish changes leave the published input unchanged");
+  assert.equal(typeof adapter.save, "undefined");
+  assert.equal(typeof adapter.persist, "undefined");
+  assert.equal(typeof adapter.publish, "undefined");
+});
+
 test("standalone adapter honors approved projection instead of silently using catalog text", () => {
   const publicModules = [{ id: "module-07", title: "Publicado via API",
     benefits: ["Destaque específico"], components: [], requirements: [] }];
