@@ -25,7 +25,7 @@ No run #46356690609, o M2D conferiu 125 IDs registrados, executou seus 21 testes
 
 A causa operacional não é falta de ferramenta. As notas têm authority: agent_assertion_not_verified: o grafo é abastecido por relações declaradas, não descobertas automaticamente. O código valida forma, nós e ciclos; sua saída declara semantic_validation: not_performed. Assim, uma aresta estruturalmente válida ainda pode apontar para um run que não executou a asserção alegada, como ocorreu na aresta TST-022 revisada no histórico acima. O ledger dessa captura tinha duas decisões agent-readonly e nenhuma disposição humana. Além disso, os relatórios da execução expiram após 14 dias.
 
-Próximo passo do piloto: revisar cada relação e cada obrigação de forma humana, registrar aceitação/rejeição com fonte, etapa, SHA exato e motivo, resolver avisos sem removê-los por conveniência e gravar o recibo durável por recorte. Para TST-022, aceitar somente o run cujo job plan executou as asserções de mapa/caminhos; o run de push com plan=skipped continua evidência inválida para essa relação. Manter o workflow consultivo até os cinco recibos serem reproduzíveis; não torná-lo gate nem reduzir garantias críticas nesta fase.
+Próximo passo do piloto: revisar somente as relações relevantes a cada PR, registrar aceitação/rejeição/em aberto e motivo no próprio PR, e conservar avisos quando não houver prova. Para TST-022, aceitar somente o run cujo job plan executou as asserções de mapa/caminhos; o run de push com plan=skipped continua evidência inválida para essa relação. Após cinco PRs aplicáveis, verificar se a nota curta melhorou decisões e medição. O workflow permanece consultivo; nenhum novo gate ou recibo separado é necessário.
 
 A captura #46356690609 testou o head pai 8866f5e. A observação é histórica e não deve ser descrita como snapshot do head atual; veja a atualização de 30/11 abaixo.
 
@@ -56,7 +56,7 @@ Só abra um documento separado quando a evidência não couber no PR ou precisar
 
 ## Critérios de adoção e interrupção
 
-- **Adoção após cinco recibos:** exigir SHA e escopo reproduzíveis, obrigações sem duplicação, gates compartilhados contabilizados uma vez e esforço ativo separado da espera. Se faltar algo, corrigir o procedimento antes de ampliar a amostra.
+- **Revisão após cinco PRs aplicáveis:** conferir se o registro curto trouxe SHA, decisão de dependência, prova e esforço útil. Simplificar qualquer campo que não mude decisão ou estimativa; não exigir recibos separados nem criar um gate neste piloto.
 - **Recalcular ritmo:** reportar minutos ativos por obrigação concluída e classe de trabalho, faixa observada e limites da amostra. Incluir espera e dependências ao converter capacidade em calendário; não chamar o resultado de garantia.
 - **Alvo de até 10 dias úteis:** mantê-lo condicional. Só tratá-lo como plausível se a capacidade medida cobrir o denominador reconciliado com margem para gates, dependências e interrupções; caso contrário, declarar o gargalo e uma faixa mais honesta.
 - **Parar e preservar:** ref instável, evidência divergente, dependência inválida/cíclica, gate crítico falho, falta de autorização, mudança de escopo ou risco à estabilidade de `main` interrompem a etapa afetada. Não contornar removendo gates ou publicando/integrando sem autorização.
