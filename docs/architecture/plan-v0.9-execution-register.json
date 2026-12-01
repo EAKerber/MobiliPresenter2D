@@ -519,14 +519,20 @@
       "chapter": "I",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
       "development": "unknown",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product CMP-014 slice, codex/cmp014-shared-scene-css-20261201",
+          "sha": "900c44c",
+          "detail": "Baseada em development@be4f0e3497c622a4cf42e7fd3e65da632a61fd46: a geometria estrutural idêntica de scene/layer/hotspot foi extraída para app/core/scene-component.css e ligada pelos shells do Configurator e Viewer. Cores, hover, foco, acabamento, layout responsivo e z-index contextual permanecem nas folhas consumidoras. Stone browser gate agora mede as caixas das duas cenas, exige a folha comum, compara a skin hover e aciona um hotspot do Configurator com Enter; o Viewer já tem seleção por ponteiro e setas. Passaram localmente pages:check, test-runtime-contracts, scene-adapters (18/18), test-core e node --check do gate. Playwright não pôde ser instalado localmente porque o registry npm retornou ENOTFOUND. A run ARC-13 inicial #46572783221 confirmou os validadores de disposição, mas detectou que o relatório gerado de candidatos estava desatualizado; o relatório foi regenerado deterministicamente com 1035 candidatos e está sendo incluído no PR #755 para repetição do gate. O branch ainda não foi integrado; lifecycle/remount e o DoD integral CMP-014 seguem em aberto."
+        }
+      ],
+      "nextAction": "Exigir que o PR #755 passe Stone browser e ARC-13 reprodutibilidade no SHA exato. Após integração em development, confirmar os dois shells no readback e continuar a prova de lifecycle/remount e estados residuais do DoD; manter CMP-014 partial até concluir todos os critérios. Não promover para main."
     },
     {
       "order": 11,

@@ -53,6 +53,10 @@ No Configurator, `app/config/index.html` contém `<base href="/">`; portanto `hr
 
 O Viewer usa `/public-theme.css` (`b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40` nos dois destinos), `viewer/viewer.css` (`5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5` nos dois) e `/ui-theme.css` (pins acima). Os valores de query-string mudam entre shells; este inventário não certifica equivalência de estilo.
 
+### Proposta de extração estrutural — CMP-014, baseada em `development@be4f0e3497c622a4cf42e7fd3e65da632a61fd46`
+
+O recorte desta entrega move o posicionamento/preenchimento da cena, o ajuste das imagens, a camada de hotspots e a área-base dos botões para `app/core/scene-component.css`. `/config/` e `/viewer/` carregam a mesma folha. Hover, contorno de foco, cores, máscaras/acabamentos, empilhamento contextual e layout móvel permanecem nas folhas e shells consumidores. O gate Stone agora verifica a folha carregada, as caixas medidas contra cada palco e a diferença de hover entre os dois consumidores. O código está em revisão; só o gate exato do PR poderá confirmar essa proposta antes de integrá-la. A extração não fecha a matriz completa de lifecycle e permanece um recorte de CMP-014, não de CMP-001 inteiro.
+
 ### Testes e validação observada em 2026-12-01
 
 - `node --test app/viewer/scene-adapters.test.mjs`: 17/17 passaram. O teste carrega a fonte do componente, mas substitui métodos do renderer por stubs; cobre adapter/projeção/asset fallback, não montagem real do renderer nos dois consumidores.
