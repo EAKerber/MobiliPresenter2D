@@ -98,12 +98,12 @@
     "javascriptTextSourceRecordsActive": 215,
     "javascriptTextSourceRecordsPassedButUnused": 7,
     "javascriptTextSourceRecordsUnconsumed": 2,
-    "javascriptTextSourceRecordsNeedsFlowReview": 31,
-    "javascriptTextSourceRecordsDiagnostic": 38,
+    "javascriptTextSourceRecordsNeedsFlowReview": 30,
+    "javascriptTextSourceRecordsDiagnostic": 39,
     "javascriptTextSourceRecordsWithSinkLinks": 35,
     "javascriptTextSourceSinkLinks": 36,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 19,
-    "javascriptTextSourceFailureFallbackLinks": 20,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 20,
+    "javascriptTextSourceFailureFallbackLinks": 21,
     "javascriptTextSourceRoles": {
       "benefit-label": 4,
       "brand-name": 1,
@@ -392,7 +392,7 @@
     },
     {
       "source": "app/core/scene-component.js",
-      "line": 14,
+      "line": 19,
       "column": 52,
       "kind": "javascript-excluded-sink",
       "sink": "property:alt",
@@ -402,7 +402,7 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "2a64c4037fd9ee5664fdd05656e21bc883c38006945bdbf55b7de528699251ad"
+      "sourceSha256": "3cb9debba5d0a13d3404dbd69f04833b4471e100fbab8af8ec0c1bfccf65aae1"
     },
     {
       "source": "app/core/stone.js",
@@ -15517,7 +15517,7 @@
     },
     {
       "source": "app/core/scene-component.js",
-      "line": 49,
+      "line": 54,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -15538,12 +15538,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "2a64c4037fd9ee5664fdd05656e21bc883c38006945bdbf55b7de528699251ad",
-      "id": "db01b43120582541"
+      "sourceSha256": "3cb9debba5d0a13d3404dbd69f04833b4471e100fbab8af8ec0c1bfccf65aae1",
+      "id": "4d462305ab668a12"
     },
     {
       "source": "app/core/scene-component.js",
-      "line": 50,
+      "line": 55,
       "column": 55,
       "kind": "javascript-sink",
       "sink": "property:title",
@@ -15564,12 +15564,12 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "2a64c4037fd9ee5664fdd05656e21bc883c38006945bdbf55b7de528699251ad",
-      "id": "2e7ce5dde20274a5"
+      "sourceSha256": "3cb9debba5d0a13d3404dbd69f04833b4471e100fbab8af8ec0c1bfccf65aae1",
+      "id": "25138a8a3b6c0295"
     },
     {
       "source": "app/core/scene-component.js",
-      "line": 53,
+      "line": 58,
       "column": 132,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -15588,8 +15588,8 @@
         "/config/",
         "/viewer/"
       ],
-      "sourceSha256": "2a64c4037fd9ee5664fdd05656e21bc883c38006945bdbf55b7de528699251ad",
-      "id": "62a72c1d0e6cf260"
+      "sourceSha256": "3cb9debba5d0a13d3404dbd69f04833b4471e100fbab8af8ec0c1bfccf65aae1",
+      "id": "61d8bde27acf17a9"
     },
     {
       "source": "app/core/technical-drawings.js",
@@ -32937,7 +32937,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "398e7abba52c0f40"
     },
     {
@@ -32962,7 +32962,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "25987dea44044911"
     },
     {
@@ -32987,7 +32987,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "7d00d81fa34913b2"
     },
     {
@@ -33012,7 +33012,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "8f074e0d04a94b41"
     },
     {
@@ -33037,7 +33037,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "596e82476bc05de3"
     },
     {
@@ -33062,7 +33062,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "11cc576bf7957b2a"
     },
     {
@@ -33087,7 +33087,7 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
       "id": "068d0db8ecd0ecc4"
     },
     {
@@ -44165,8 +44165,8 @@
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 108,
-      "column": 40,
+      "line": 109,
+      "column": 42,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
       "sourceRole": "error-message-source",
@@ -44192,12 +44192,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "ef50e661d672f1f3"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "d8e5ac439601d2f3"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 181,
+      "line": 186,
       "column": 56,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44224,12 +44224,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "402552c719a2006b"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "098c6b73ce2edc2b"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 219,
+      "line": 224,
       "column": 23,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44256,12 +44256,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "b46ff1753cb545d2"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "4d0eb45b99049944"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 225,
+      "line": 230,
       "column": 23,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44288,12 +44288,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "096c3d28f50ff8dc"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "695299f39ab0f52d"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 228,
+      "line": 233,
       "column": 23,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44320,12 +44320,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "3f7d89e072bb9ba2"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "e43882f5c6429aed"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 238,
+      "line": 243,
       "column": 29,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44352,12 +44352,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "1082cd4a595db795"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "dce450af68c343a8"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 254,
+      "line": 259,
       "column": 27,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44384,12 +44384,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "49c1498ea60b9ae7"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "4a43d5f6dbde9780"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 256,
+      "line": 261,
       "column": 42,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44416,12 +44416,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "160f1a5f315f9522"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "686c5cc819e8562c"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 274,
+      "line": 279,
       "column": 33,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44433,14 +44433,14 @@
       "literalSegments": [
         "Invalid public module visibility: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The error is thrown while start() creates or mounts the public adapter; start() is the fulfillment callback of the Viewer load promise, whose .catch at viewer.js:183-191 renders this fixed alert."
       ],
       "sourceExpression": "\"Invalid public module visibility: \" + id",
       "selectionOperators": [],
@@ -44448,12 +44448,27 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "822b5bce206d6afd"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "d800011627af3c9d",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The error is thrown while start() creates or mounts the public adapter; start() is the fulfillment callback of the Viewer load promise, whose .catch at viewer.js:183-191 renders this fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 280,
+      "line": 285,
       "column": 83,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44480,12 +44495,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "f6c5641ee8c2fe98"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "d152254f810cd708"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 286,
+      "line": 291,
       "column": 31,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44512,12 +44527,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "d8c9622e933f6197"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "131ff218b555f56e"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 295,
+      "line": 300,
       "column": 27,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44544,12 +44559,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "7e9ea8d86468d1f8"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "c771c84ba58a5d2b"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 306,
+      "line": 311,
       "column": 31,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44576,12 +44591,12 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "0442244719e0abcb"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "3d3194b691233aad"
     },
     {
       "source": "app/viewer/scene-adapters.js",
-      "line": 317,
+      "line": 322,
       "column": 27,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -44608,8 +44623,8 @@
       "routeConsumers": [
         "/viewer/"
       ],
-      "sourceSha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677",
-      "id": "8cfb07801e1e9228"
+      "sourceSha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251",
+      "id": "f0c437522fac37b5"
     }
   ],
   "sourceFiles": [
@@ -44751,7 +44766,7 @@
     },
     {
       "path": "app/core/scene-component.js",
-      "sha256": "2a64c4037fd9ee5664fdd05656e21bc883c38006945bdbf55b7de528699251ad"
+      "sha256": "3cb9debba5d0a13d3404dbd69f04833b4471e100fbab8af8ec0c1bfccf65aae1"
     },
     {
       "path": "app/core/scene-geometry.js",
@@ -44871,7 +44886,7 @@
     },
     {
       "path": "app/viewer/scene-adapters.js",
-      "sha256": "f14cb1bc7158e6496aa007356028bb34253bb277d738f07c9f8774732834a677"
+      "sha256": "a26b7187f21e631bb38ca6dbfdf80b04957db69ba306b0beb143719158ab0251"
     },
     {
       "path": "app/viewer/technical-views.js",
