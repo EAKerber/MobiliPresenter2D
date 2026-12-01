@@ -237,6 +237,67 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
 
   await page.locator('[data-step="modules"]').click();
   await settle();
+
+  const sharedSceneContract = await page.evaluate(() => {
+    const scene = window.CASA_EM_MODULOS_SCENE;
+    const configuredIds = new Set([...document.querySelectorAll('#moduleList [data-module-toggle]')]
+      .map(input => input.dataset.moduleToggle));
+    const expectedHotspotIds = scene.entities
+      .filter(entity => entity.controllable && entity.kind === 'module' && entity.alphaBounds && configuredIds.has(entity.id))
+      .map(entity => entity.id).sort();
+    const layerGroups = [...document.querySelectorAll('#sceneLayers > .layer-group')];
+    const hotspotButtons = [...document.querySelectorAll('#sceneHotspots [data-select-scene-entity]')];
+    return {
+      expectedLayerIds: scene.entities.map(entity => entity.id).sort(),
+      layerIds: layerGroups.map(group => group.dataset.entityId).sort(),
+      expectedMaskGroupIds: scene.entities.filter(entity => entity.maskAsset).map(entity => entity.id).sort(),
+      maskGroupIds: layerGroups.filter(group => group.querySelector('.finish-layer')).map(group => group.dataset.entityId).sort(),
+      maskSourcesAreInline: layerGroups.filter(group => group.querySelector('.finish-layer'))
+        .every(group => group.querySelector('.finish-layer').style.getPropertyValue('--mask-image').includes('data:image/')),
+      expectedHotspotIds,
+      hotspotIds: hotspotButtons.map(button => button.dataset.selectSceneEntity).sort(),
+      hotspotsAccessible: hotspotButtons.every(button => button.tagName === 'BUTTON'
+        && Boolean(button.getAttribute('aria-label'))
+        && button.hasAttribute('aria-pressed')
+        && button.hasAttribute('aria-disabled'))
+    };
+  });
+  assert.deepEqual(sharedSceneContract.layerIds, sharedSceneContract.expectedLayerIds,
+    'Configurator renders every shared scene entity exactly once');
+  assert.deepEqual(sharedSceneContract.maskGroupIds, sharedSceneContract.expectedMaskGroupIds,
+    'Configurator applies an inline mask layer to every scene entity that declares one');
+  assert.equal(sharedSceneContract.maskSourcesAreInline, true, 'Configurator mask layers use the packaged inline mask sources');
+  assert.deepEqual(sharedSceneContract.hotspotIds, sharedSceneContract.expectedHotspotIds,
+    'Configurator hotspot inventory follows configured controllable scene modules');
+  assert.equal(sharedSceneContract.hotspotsAccessible, true,
+    'Configurator hotspots expose native button semantics and state attributes');
+
+  const selectedHotspotId = 'module-02';
+  const selectedHotspot = page.locator(`#sceneHotspots [data-select-scene-entity="${selectedHotspotId}"]`);
+  await page.locator(`[data-module-toggle="${selectedHotspotId}"]`).setChecked(true);
+  await waitState(`state => state.visibilityByEntity['${selectedHotspotId}'] === true`);
+  await selectedHotspot.click();
+  await waitState(`state => state.selectedEntityId === '${selectedHotspotId}'`);
+  const selectedSceneContract = await page.evaluate(entityId => {
+    const hotspot = document.querySelector(`#sceneHotspots [data-select-scene-entity="${entityId}"]`);
+    const frame = document.getElementById('selectionFrame');
+    const hotspotRect = hotspot.getBoundingClientRect();
+    const frameRect = frame.getBoundingClientRect();
+    return {
+      pressed: hotspot.getAttribute('aria-pressed'),
+      disabled: hotspot.getAttribute('aria-disabled'),
+      tabIndex: hotspot.tabIndex,
+      frameHidden: frame.hidden,
+      geometry: ['left', 'top', 'width', 'height'].map(key => Math.abs(hotspotRect[key] - frameRect[key]))
+    };
+  }, selectedHotspotId);
+  assert.equal(selectedSceneContract.pressed, 'true', 'selected Configurator hotspot exposes its pressed state');
+  assert.equal(selectedSceneContract.disabled, 'false', 'visible Configurator hotspot stays enabled');
+  assert.equal(selectedSceneContract.tabIndex, 0, 'visible Configurator hotspot remains in the keyboard order');
+  assert.equal(selectedSceneContract.frameHidden, false, 'selected visible module has a visible selection frame');
+  assert(selectedSceneContract.geometry.every(delta => delta <= 3),
+    'Configurator selection frame follows the selected hotspot geometry');
+
   const visibilityCases = [];
   for (const [module02, module03, label] of [
     [true, true, 'both-visible'],
@@ -247,6 +308,32 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     await page.locator('[data-module-toggle="module-02"]').setChecked(module02);
     await page.locator('[data-module-toggle="module-03"]').setChecked(module03);
     await waitState(`state => state.visibilityByEntity['module-02'] === ${module02} && state.visibilityByEntity['module-03'] === ${module03}`);
+    const hotspotVisibility = await page.evaluate(expected => {
+      return expected.map(({id, visible}) => {
+        const hotspot = document.querySelector(`#sceneHotspots [data-select-scene-entity="${id}"]`);
+        const layer = document.querySelector(`#sceneLayers [data-entity-id="${id}"]`);
+        return {
+          id,
+          visible,
+          hotspotHidden: hotspot.hidden,
+          hotspotDisabled: hotspot.disabled,
+          hotspotAriaDisabled: hotspot.getAttribute('aria-disabled'),
+          hotspotTabIndex: hotspot.tabIndex,
+          layerHidden: layer.classList.contains('is-hidden')
+        };
+      });
+    }, [{id: 'module-02', visible: module02}, {id: 'module-03', visible: module03}]);
+    for (const item of hotspotVisibility) {
+      assert.equal(item.hotspotHidden, !item.visible, `${item.id} hotspot hidden state follows module visibility`);
+      assert.equal(item.hotspotDisabled, !item.visible, `${item.id} hotspot disabled state follows module visibility`);
+      assert.equal(item.hotspotAriaDisabled, String(!item.visible), `${item.id} hotspot accessible disabled state follows visibility`);
+      assert.equal(item.hotspotTabIndex, item.visible ? 0 : -1, `${item.id} hotspot tab order follows visibility`);
+      assert.equal(item.layerHidden, !item.visible, `${item.id} scene layer visibility follows module visibility`);
+    }
+    if (!module02) {
+      assert.equal(await page.locator('#selectionFrame').isHidden(), true,
+        'hiding the selected module removes its selection frame');
+    }
     await waitCanvasAlpha('plinthCanvas', leftPoint[0], leftPoint[1], module02);
     await waitCanvasAlpha('plinthCanvas', rightPoint[0], rightPoint[1], module03);
     const plinth = await canvasStats('plinthCanvas');
@@ -268,6 +355,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     mode,
     targetUrl,
     stack,
+    sharedSceneContract,
+    selectedSceneContract,
     defaultContract,
     samplePoints: {leftPoint, rightPoint},
     matrix: {offBase, offAfterStone, offAfterMdf, onBase, onAfterMdf, onAfterStone},
@@ -280,3 +369,4 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   console.error(error);
   process.exit(1);
 });
+
