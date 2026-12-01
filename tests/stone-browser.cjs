@@ -713,6 +713,53 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   assert.deepEqual(fallbackPageErrors, [], 'missing scene art must not raise application exceptions');
   await fallbackPage.close();
 
+  const layerFallbackPage = await browser.newPage({
+    storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,
+    viewport: {width: 1366, height: 900}
+  });
+  const layerFallbackPageErrors = [];
+  layerFallbackPage.on('pageerror', error => layerFallbackPageErrors.push(error.message));
+  await layerFallbackPage.route('**/assets/kitchen/layers/01_modulo_lavanderia.png', route => route.fulfill({
+    status: 404,
+    contentType: 'text/plain',
+    body: 'Stone injected missing visible module image'
+  }));
+  const layerFallbackResponse = await layerFallbackPage.goto(targetUrl, {waitUntil: 'domcontentloaded', timeout: 15000});
+  assertConfiguratorResponse(layerFallbackPage.url(), layerFallbackResponse?.status());
+  await layerFallbackPage.locator('#sceneImageFallback[role="alert"]').waitFor({state: 'visible', timeout: 10000});
+  const configuratorVisibleLayerFallback = await layerFallbackPage.evaluate(() => {
+    const stage = document.querySelector('#viewer');
+    const fallback = document.querySelector('#sceneImageFallback');
+    const failedModule = document.querySelector('#sceneLayers [data-entity-id="module-01"] img');
+    return {
+      visible: Boolean(fallback && !fallback.hidden && getComputedStyle(fallback).display !== 'none'),
+      unavailable: stage?.dataset.sceneImageUnavailable === 'true',
+      accessibleName: stage?.getAttribute('aria-label'),
+      failedImage: Boolean(failedModule?.complete && failedModule.naturalWidth === 0),
+      baseHidden: document.querySelector('#sceneBase')?.hidden,
+      layersHidden: document.querySelector('#sceneLayers')?.hidden,
+      hotspotsHidden: document.querySelector('#sceneHotspots')?.hidden,
+      selectionFrameHidden: document.querySelector('#selectionFrame')?.hidden,
+      gridHidden: document.querySelector('#alignmentGrid')?.hidden
+    };
+  });
+  assert.equal(configuratorVisibleLayerFallback.failedImage, true,
+    'the injected 404 must target the visible module layer, not the base image');
+  assert.equal(configuratorVisibleLayerFallback.visible, true,
+    'Configurator exposes the accessible fallback for a missing visible layer image');
+  assert.equal(configuratorVisibleLayerFallback.unavailable, true);
+  assert.equal(configuratorVisibleLayerFallback.accessibleName,
+    'Cena da cozinha indisponível. A composição completa não pôde ser exibida.');
+  assert.deepEqual([
+    configuratorVisibleLayerFallback.baseHidden,
+    configuratorVisibleLayerFallback.layersHidden,
+    configuratorVisibleLayerFallback.hotspotsHidden,
+    configuratorVisibleLayerFallback.selectionFrameHidden,
+    configuratorVisibleLayerFallback.gridHidden
+  ], [true, true, true, true, true], 'a failed visible layer covers the complete Configurator scene');
+  assert.deepEqual(layerFallbackPageErrors, [], 'a missing visible layer must not raise application exceptions');
+  await layerFallbackPage.close();
+
   assert.deepEqual(errors, [], 'browser console must remain clean');
   fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify({
     status: 'PASS',
@@ -728,6 +775,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     viewerSceneCssContract,
     configuratorKeyboardContract,
     configuratorImageFallback,
+    configuratorVisibleLayerFallback,
     defaultContract,
     samplePoints: {leftPoint, rightPoint},
     matrix: {offBase, offAfterStone, offAfterMdf, onBase, onAfterMdf, onAfterStone},
