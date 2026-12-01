@@ -4,4 +4,4 @@
 - Escopo: ID(s) ou contrato × consumidor × critério:
 - Dependência: aceita / rejeitada / em aberto / não aplicável — motivo:
 - Evidência: SHA exato + gate/run, ou motivo da pendência:
-- Esforço aproximado (min): ativo / espera / retrabalho, ou não medido:
+- Esforço prospectivo (min, aproximado; arredonde a 5): trabalho direto __ | retrabalho __ | espera bloqueante __ | não medido:
