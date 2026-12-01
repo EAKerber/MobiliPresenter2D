@@ -46,6 +46,86 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
 
   const settle = () => page.waitForTimeout(350);
   const screenshot = name => page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'});
+  const inspectSceneCss = async (hotspotSelector, sceneSelector) => {
+    await page.locator(hotspotSelector).first().hover();
+    const result = await page.evaluate(sceneSelector => {
+      const style = selector => {
+        const element = document.querySelector(selector);
+        if (!element) return null;
+        const computed = getComputedStyle(element);
+        return {
+          position: computed.position,
+          top: computed.top,
+          right: computed.right,
+          bottom: computed.bottom,
+          left: computed.left,
+          width: computed.width,
+          height: computed.height,
+          display: computed.display,
+          objectFit: computed.objectFit,
+          userSelect: computed.userSelect,
+          pointerEvents: computed.pointerEvents,
+          minWidth: computed.minWidth,
+          minHeight: computed.minHeight,
+          zIndex: computed.zIndex,
+          isolation: computed.isolation
+        };
+      };
+      const sharedSheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
+        .find(link => new URL(link.href).pathname === '/core/scene-component.css');
+      const hotspot = document.querySelector('.scene-hotspot:hover');
+      const sceneRect = document.querySelector(sceneSelector)?.getBoundingClientRect();
+      const bounds = selector => {
+        const rect = document.querySelector(selector)?.getBoundingClientRect();
+        return rect && sceneRect ? {
+          left: Math.abs(rect.left - sceneRect.left),
+          top: Math.abs(rect.top - sceneRect.top),
+          width: Math.abs(rect.width - sceneRect.width),
+          height: Math.abs(rect.height - sceneRect.height)
+        } : null;
+      };
+      return {
+        sharedSheetLoaded: Boolean(sharedSheet?.sheet),
+        layer: style('.scene-layer'),
+        group: style('.layer-group'),
+        image: style('.layer-group img'),
+        finish: style('.finish-layer'),
+        hotspots: style('.scene-hotspots'),
+        hotspot: style('.scene-hotspot'),
+        sceneBounds: sceneRect ? {width: sceneRect.width, height: sceneRect.height} : null,
+        fullBounds: ['.scene-layer', '.layer-group', '.layer-group img', '.finish-layer', '.scene-hotspots']
+          .map(selector => bounds(selector)),
+        hotspotHoverBackground: hotspot ? getComputedStyle(hotspot, '::after').backgroundColor : null
+      };
+    }, sceneSelector);
+    await page.mouse.move(0, 0);
+    return result;
+  };
+  const assertSceneCssStructure = (contract, consumer) => {
+    assert.equal(contract.sharedSheetLoaded, true, `${consumer} loads the shared scene structure stylesheet`);
+    for (const key of ['layer', 'group', 'image', 'finish', 'hotspots']) {
+      assert(contract[key], `${consumer} renders the ${key} scene structure`);
+      assert.equal(contract[key].position, 'absolute', `${consumer} ${key} keeps shared absolute positioning`);
+      assert.deepEqual([contract[key].top, contract[key].right, contract[key].bottom, contract[key].left],
+        ['0px', '0px', '0px', '0px'], `${consumer} ${key} fills its scene bounds`);
+    }
+    assert(contract.sceneBounds?.width > 0 && contract.sceneBounds?.height > 0, `${consumer} scene has measurable bounds`);
+    assert(contract.fullBounds.every(bounds => bounds && Object.values(bounds).every(delta => delta <= 1)),
+      `${consumer} shared layers and hotspots fill the scene bounds`);
+    assert.equal(contract.image.display, 'block', `${consumer} scene images avoid inline-image gaps`);
+    assert.equal(contract.image.objectFit, 'contain', `${consumer} scene images preserve their authored canvas ratio`);
+    assert.equal(contract.image.userSelect, 'none', `${consumer} scene images are not text-selectable`);
+    assert.equal(contract.group.pointerEvents, 'none', `${consumer} layer groups do not intercept scene interaction`);
+    assert.equal(contract.group.isolation, 'isolate', `${consumer} layer groups preserve blend isolation`);
+    assert.equal(contract.hotspots.pointerEvents, 'none', `${consumer} hotspot container lets buttons own pointer events`);
+    assert.equal(contract.hotspot.position, 'absolute', `${consumer} hotspot keeps positioned hit geometry`);
+    assert.equal(contract.hotspot.minWidth, '28px', `${consumer} hotspot keeps the shared minimum hit width`);
+    assert.equal(contract.hotspot.minHeight, '28px', `${consumer} hotspot keeps the shared minimum hit height`);
+    assert.equal(contract.hotspot.pointerEvents, 'auto', `${consumer} hotspot remains interactive`);
+    assert(contract.hotspotHoverBackground, `${consumer} retains a visible contextual hover skin`);
+  };
+  const configuratorSceneCssContract = await inspectSceneCss('#sceneHotspots .scene-hotspot:not([hidden])', '#viewer');
+  assertSceneCssStructure(configuratorSceneCssContract, 'Configurator');
   const state = () => page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
   const waitState = predicateSource => page.waitForFunction(source => {
     const current = window.CASA_EM_MODULOS_DEBUG.getState();
@@ -349,7 +429,24 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     visibilityCases.push({label, module02, module03, plinth});
   }
 
+  await page.locator('[data-module-toggle="module-02"]').setChecked(true);
+  await page.locator('[data-module-toggle="module-03"]').setChecked(true);
+  await waitState("state => state.visibilityByEntity['module-02'] === true && state.visibilityByEntity['module-03'] === true");
+  const configuratorKeyboardHotspot = page.locator('#sceneHotspots [data-select-scene-entity="module-03"]');
+  await configuratorKeyboardHotspot.focus();
+  await page.keyboard.press('Enter');
+  await waitState("state => state.selectedEntityId === 'module-03'");
+  const configuratorKeyboardContract = await page.evaluate(() => ({
+    selectedId: document.querySelector('#sceneHotspots [aria-pressed="true"]')?.dataset.selectSceneEntity || null,
+    focusedId: document.activeElement?.dataset?.selectSceneEntity || null
+  }));
+  assert.equal(configuratorKeyboardContract.selectedId, 'module-03',
+    'Configurator native hotspot activation updates scene selection from the keyboard');
+  assert.equal(configuratorKeyboardContract.focusedId, 'module-03',
+    'Configurator keyboard activation keeps focus on the selected hotspot');
+
   let viewerSceneContract = null;
+  let viewerSceneCssContract = null;
   let viewerSelectionContract = null;
   let viewerKeyboardContract = null;
   if (mode === 'local-http') {
@@ -399,6 +496,11 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
       && Boolean(document.querySelector('#sceneStage .layer-group'))
       && Boolean(document.querySelector('#sceneSelection')?.textContent.trim())
     );
+
+    viewerSceneCssContract = await inspectSceneCss('#sceneStage .scene-hotspots .scene-hotspot:not([hidden])', '#sceneStage');
+    assertSceneCssStructure(viewerSceneCssContract, 'Viewer');
+    assert.notEqual(configuratorSceneCssContract.hotspotHoverBackground, viewerSceneCssContract.hotspotHoverBackground,
+      'Configurator and Viewer keep distinct contextual hotspot hover skins');
 
     viewerSceneContract = await page.evaluate(() => {
       const scene = window.CASA_EM_MODULOS_SCENE;
@@ -504,6 +606,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     viewerSceneContract,
     viewerSelectionContract,
     viewerKeyboardContract,
+    configuratorSceneCssContract,
+    viewerSceneCssContract,
+    configuratorKeyboardContract,
     defaultContract,
     samplePoints: {leftPoint, rightPoint},
     matrix: {offBase, offAfterStone, offAfterMdf, onBase, onAfterMdf, onAfterStone},
