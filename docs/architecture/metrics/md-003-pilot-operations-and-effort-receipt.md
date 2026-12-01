@@ -6,7 +6,7 @@
 
 O repositório já contém a ferramenta M2D Operations V5, o grafo de dependências e a semântica de recortes em `docs/architecture/m2d-operations/` (PRs #670 e #672). O snapshot #46353908255 havia contado 11 relações; a captura posterior #46356690609, no `development@8866f5e`, contou 10 arestas, zero inválidas e zero ciclos. Naquele readback, as notas, o código e o workflow tinham os mesmos blobs em `development@2cc0596`; esse SHA é histórico, não o atual. A execução #38 em `development@46cb96f` é o snapshot posterior registrado abaixo. Não há evidência de que falte instalar outra ferramenta.
 
-O que faltou foi transformar a saída consultiva em rotina de revisão e recibo. Use este roteiro e preencha um recibo por recorte. O grafo informa dependências; a pessoa revisora decide aplicabilidade, escopo e autorização. Não apague avisos para fazer um recorte parecer pronto.
+O que falta é trazer a revisão consultiva para o próprio PR. O grafo informa dependências; a pessoa revisora decide aplicabilidade, escopo e autorização. Registre a decisão e a prova no template curto do PR, sem criar recibo separado para cada recorte. Não apague avisos para fazer um recorte parecer pronto.
 
 ## Diagnóstico do uso atual
 
@@ -30,15 +30,12 @@ Próximo passo do piloto: revisar cada relação e cada obrigação de forma hum
 A captura #46356690609 testou o head pai 8866f5e. A observação é histórica e não deve ser descrita como snapshot do head atual; veja a atualização de 30/11 abaixo.
 
 **Limite de extração dos critérios:** o parse reproduzido do plano pinado encontrou 125/125 âncoras de ID únicas; 115 são headings Markdown e 10 objetivos em negrito. A regra de extração do M2D encontrou um marcador explícito de critério em 110 IDs e nenhum em 15: `OPS-NET-001`, `MD-007`, `MD-009`, `RM-01`…`RM-05`, `TOK-03`, `FND-02`, `FND-03`, `OPS-NET-002`, `DOC-001`…`DOC-003`. A inspeção desses 15 separa três casos: **quatro falsos negativos claros de formato** — OPS-NET-001 usa `#### 7.7 DoD`; DOC-001…003 usam listas de aceitação sob `Critérios:` em texto corrido. **TOK-03** tem `#### Critério de retirada`, que define uma condição de retirada, não necessariamente o fechamento do objetivo. Os **dez restantes** (MD-007, MD-009, RM-01…RM-05, FND-02, FND-03 e OPS-NET-002) não expõem um marcador de conclusão reconhecido; contêm saídas, listas de atributos ou procedimentos, mas sua suficiência como critério de fechamento exige decisão humana. Portanto, 110/125 mede reconhecimento sintático; não autoriza inferir que os outros 15 não têm critérios. Próximo passo: decidir se o extrator deve aceitar variantes de formato sem alterar o plano e revisar manualmente a suficiência de TOK-03 e dos dez casos restantes. Não atribuir estado de conclusão, ausência ou bloqueio por inferência.
-## Passos por rodada
+## Uso leve por PR
 
-1. **Fixar a observação:** anotar ID da observação, SHA do commit, refs e blob do Plano v0.9. Confirmar que as refs ficaram estáveis durante a coleta. Se mudaram, atualizar a observação antes de interpretar.
-2. **Executar e inspecionar o grafo:** registrar relações `requires` e `consumes`, origem e justificativa de cada relação aceita ou rejeitada, dependências ausentes, ciclos e arestas inválidas. Ciclo, aresta inválida, pin divergente, ref instável ou dependência sem resolução interrompem a interpretação daquele recorte; preserve o estado desconhecido e investigue.
-3. **Definir obrigações únicas:** decompor cada ID em linhas de **contrato × consumidor real × critério de aceitação**. Anexar provas e gates relevantes à linha. Se o mesmo teste/gate cobre várias linhas, registrar sua execução uma vez e referenciar o resultado; não multiplicar o trabalho pelo número de consumidores.
-4. **Revisar o limite do recorte:** para `scope_kind: slice`, escrever o que está dentro e fora e manter `objective_completion_claim: false`. Registrar avisos de dependência do objetivo completo. `slice_review_candidate` significa apenas candidato a revisão, nunca pronto para executar ou aprovado.
-5. **Mapear prova e gate:** para cada obrigação, registrar consumidor observado, critério, teste/gate, SHA exato testado, resultado e link. Diferenciar checks automáticos, revisão humana, Preview, publicação e produção. Preview ou fixture local não prova produção.
-6. **Medir esforço separado do tempo decorrido:** registrar minutos ativos por etapa (reconciliação, implementação, documentação/evidência, validação e retrabalho). Registrar espera separada, causa e dependência aguardada. PR aberto→merge, linhas alteradas e quantidade de checks não são horas de trabalho.
-7. **Atualizar o registro só com prova:** manter `unknown` ou `partial` quando faltar critério, consumidor, gate ou aprovação. Não fechar um ID inteiro com evidência de uma fatia. Outra pessoa deve conseguir reproduzir a leitura pelos SHAs e links.
+Use `.github/PULL_REQUEST_TEMPLATE.md` somente quando a mudança tocar o Plano v0.9. Registre no próprio PR: IDs/obrigação relevante; decisão curta sobre a dependência (ou “não aplicável”); SHA e gate/run, ou motivo da prova pendente; esforço aproximado ativo/espera/retrabalho quando disponível. Não crie um arquivo de recibo por ID ou por recorte.
+
+Consulte o contexto M2D apenas para os IDs/famílias tocados. A relação do grafo continua consultiva: aceite, rejeite ou mantenha desconhecida com uma justificativa curta. Se o PR não tocar o plano, marque “não aplicável” e siga o fluxo normal. Preserve os gates críticos existentes.
+
 
 ## Amostra inicial e interpretação
 
@@ -46,30 +43,16 @@ Revisar os cinco recortes do piloto (#672): TST-001 (snapshot), TST-002 (Admin�
 
 A amostra ARC-03/ARC-10 mapeia seis slots contrato×consumidor e 18 caminhos de fonte/prova; ainda não fecha o denominador nem registra um gate por critério de cada slot. Completar isso antes de usar tempos para projetar prazo.
 
-## Recibo copiável (um por recorte)
+## Registro mínimo
+
+O PR é o recibo. Uma linha por fatia relevante basta:
 
 ```text
-Observação / execução V5:
-Commit SHA / refs estáveis? / blob do plano:
-Recorte e escopo (inclui / exclui):
-ID(s) relacionados; fechamento do objetivo alegado? (slice deve ser não):
-Grafo: arestas requires/consumes aceitas e justificativa:
-Avisos / bloqueios externos / ciclos / arestas inválidas:
-Obrigações únicas:
-  - contrato | consumidor | critério | evidência | SHA | gate/teste | run/link | resultado
-Gates compartilhados (registrar cada execução uma vez e referenciar):
-Tempo ativo (minutos por etapa):
-  - reconciliação:
-  - implementação:
-  - documentação/evidência:
-  - validação:
-  - retrabalho:
-Espera (minutos, causa, dependência, pessoa/sistema aguardado):
-Retrabalho (minutos, causa, prevenção possível):
-Aprovação/autorização exigida e estado:
-Estado do registro antes→depois / próxima ação:
-Revisor e data:
+M2D: IDs/obrigação | dependência: aceita/rejeitada/aberta + motivo | SHA/gate/run ou pendência | esforço ativo/espera/retrabalho (min ou não medido)
 ```
+
+Só abra um documento separado quando a evidência não couber no PR ou precisar de atualização independente. O snapshot M2D e seus artefatos servem como apoio; não precisam ser copiados para outro ledger.
+
 
 ## Critérios de adoção e interrupção
 
