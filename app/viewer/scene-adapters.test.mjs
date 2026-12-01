@@ -282,9 +282,11 @@ class SceneFallbackTestElement {
     this.attributes = new Map();
     this.listeners = new Map();
     this.hidden = false;
+    this.disabled = false;
     this.complete = false;
     this.naturalWidth = 0;
     this.src = "";
+    this.tabIndex = -1;
   }
   get classList() {
     const node = this;
@@ -327,6 +329,7 @@ class SceneFallbackTestElement {
     let current = this;
     while (current) {
       if (selector === ".layer-group" && current.classList.contains("layer-group")) return current;
+      if (selector === "[data-select-scene-entity]" && current.dataset.selectSceneEntity) return current;
       current = current.parentElement;
     }
     return null;
@@ -337,6 +340,9 @@ class SceneFallbackTestElement {
       for (const child of node.children) {
         if ((selector === "img" && child.tagName === "IMG")
           || (selector === ".layer-group" && child.classList.contains("layer-group"))
+          || (selector === ".scene-hotspots" && child.classList.contains("scene-hotspots"))
+          || (selector === ".selection-frame" && child.classList.contains("selection-frame"))
+          || (selector === "[data-select-scene-entity]" && child.dataset.selectSceneEntity)
           || (selector === ".scene-image-fallback" && child.classList.contains("scene-image-fallback"))) found.push(child);
         visit(child);
       }
@@ -345,7 +351,60 @@ class SceneFallbackTestElement {
     return found;
   }
   querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
+  focus() { fixture.document.activeElement = this; }
 }
+
+test("viewer mounts the real shared scene renderer and keeps selection accessible across remount", () => {
+  const previousDocument = fixture.document;
+  const document = {
+    listeners: new Map(), activeElement: null,
+    body: new SceneFallbackTestElement("body"),
+    documentElement: new SceneFallbackTestElement("html"),
+    createElement: (tag) => new SceneFallbackTestElement(tag),
+    addEventListener(type, listener) {
+      const items = this.listeners.get(type) || [];
+      items.push(listener);
+      this.listeners.set(type, items);
+    }
+  };
+  fixture.document = document;
+  try {
+    const adapter = factory.createRepositoryAdapter({ ...dependencies, inlineMasks: null });
+    const stage = new SceneFallbackTestElement("section");
+    adapter.mount(stage);
+
+    const hotspots = stage.querySelector(".scene-hotspots");
+    const frame = stage.querySelector(".selection-frame");
+    const buttons = hotspots.querySelectorAll("[data-select-scene-entity]");
+    assert.equal(stage.children[1].querySelectorAll(".layer-group").length, scene.entities.length);
+    assert.equal(buttons.length, 7);
+    assert.match(stage.getAttribute("aria-label"), /Use as setas/);
+    assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
+    assert.equal(buttons[0].hidden, false);
+    assert.equal(frame.hidden, false);
+
+    const second = buttons.find((button) => button.dataset.entityId === "module-02");
+    hotspots.listeners.get("click")[0].listener({ target: second });
+    assert.equal(adapter.getState().selectedEntityId, "module-02");
+    assert.equal(second.getAttribute("aria-pressed"), "true");
+    assert.equal(frame.style.left, second.style.left);
+
+    adapter.mount(stage);
+    assert.equal(document.listeners.get("keydown").length, 1);
+    let prevented = false;
+    document.activeElement = stage;
+    document.listeners.get("keydown")[0]({ key: "ArrowRight", target: stage, preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.equal(adapter.getState().selectedEntityId, "module-03");
+    const third = stage.querySelector(".scene-hotspots").querySelectorAll("[data-select-scene-entity]")
+      .find((button) => button.dataset.entityId === "module-03");
+    assert.equal(third.getAttribute("aria-pressed"), "true");
+    assert.equal(document.activeElement, third);
+  } finally {
+    if (previousDocument === undefined) delete fixture.document;
+    else fixture.document = previousDocument;
+  }
+});
 
 test("scene asset errors cover the stage only for the base or a visible layer", () => {
   const previousDocument = fixture.document;
