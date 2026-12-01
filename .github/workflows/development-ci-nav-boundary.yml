@@ -1,12 +1,44 @@
 name: Development V5 responsive boundary regression (localhost only)
 
 on:
+  pull_request:
+    branches:
+      - development
+    paths:
+      - 'tests/ci/nav-flow-responsive-crossbrowser.cjs'
+      - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
+      - '.github/workflows/development-ci-nav-boundary.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/app.js'
+      - 'app/config/**'
+      - 'app/core/**'
+      - 'app/data/**'
+      - 'app/assets/**'
+      - 'app/styles.css'
+      - 'app/ui-theme.css'
   push:
     branches:
       - development
     paths:
       - 'tests/ci/nav-flow-responsive-crossbrowser.cjs'
+      - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
       - '.github/workflows/development-ci-nav-boundary.yml'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'app/app.js'
+      - 'app/config/**'
+      - 'app/core/**'
+      - 'app/data/**'
+      - 'app/assets/**'
+      - 'app/styles.css'
+      - 'app/ui-theme.css'
   workflow_dispatch:
 
 permissions:
