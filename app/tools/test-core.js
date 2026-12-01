@@ -970,6 +970,9 @@ const configuratorTagSkin = styles.match(/\.scene-hotspot__tag\s*\{([^}]*)\}/)?.
 const viewerTagSkin = viewerStyles.match(/\.scene-hotspot__tag\s*\{([^}]*)\}/)?.[1] || "";
 assert.equal(sharedTagRule.includes("position: absolute;"), true, "shared scene CSS owns hotspot label positioning");
 assert.equal(sharedTagRule.includes("width: 26px;") && sharedTagRule.includes("height: 26px;"), true, "shared scene CSS owns hotspot label dimensions");
+for (const trigger of [".scene-hotspot:hover .scene-hotspot__tag", ".scene-hotspot:focus-visible .scene-hotspot__tag", ".scene-hotspot.is-selected .scene-hotspot__tag"]) {
+  assert.equal(sceneComponentCss.includes(trigger), true, `shared scene CSS owns label reveal for ${trigger}`);
+}
 for (const side of ["bottom", "right", "left"]) {
   assert.equal(sceneComponentCss.includes(`.scene-hotspot[data-marker-side="${side}"] .scene-hotspot__tag`), true,
     `shared scene CSS owns the ${side} marker placement`);
