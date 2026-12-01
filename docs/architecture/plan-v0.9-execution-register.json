@@ -2770,6 +2770,11 @@
           "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin and Viewer ON/OFF readback, 2026-12-01",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Admin autenticado leu a versão V5 11 com `viewerPricePublication.enabled=false`. Foi feita uma gravação ON e confirmada a versão 12; o Viewer exibiu “Valor base do módulo — R$ 900,00” para o módulo 01. Em seguida, uma gravação OFF foi confirmada na versão 13; após recarregar, o Viewer não mostrou o preço. GET sem cabeçalho de versão no endpoint público retornou `PublicModulePresentation2D 0.1`, 7 módulos e nenhum `basePriceCents`. Estado final do preview: OFF. A observação não altera produção; continua sem provar aprovação/publicação de produção, e o corpo bruto da resposta 0.2 não foi capturado."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin and Viewer second ON/OFF readback, 2026-12-01",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), a sessão autenticada leu a versão V5 13 com viewerPricePublication.enabled=false. ON gravou e releu a versão 14; o Viewer exibiu “Valor base do módulo — R$ 900,00” para Módulo 01. OFF gravou e releu a versão 15 e, após recarga, o Viewer omitiu o preço. Uma segunda gravação ON chegou à versão 16; GET público sem cabeçalho de versão retornou PublicModulePresentation2D 0.1 com 7 módulos e sem basePriceCents. O estado foi restaurado para OFF e confirmado por releitura na versão 17; Viewer recarregado sem preço. Isso é evidência não produtiva do Preview; o corpo bruto 0.2 não foi capturado e aprovação/publicação em produção continuam desconhecidas."
         }
       ],
       "nextAction": "Reconcile the full DOM-010 DoD, including explicit production approval/publication disposition and exact PR #634 integration path. Keep the preview flag OFF and do not infer production readiness from the hosted preview; raw 0.2 body remains uncaptured."
@@ -3011,9 +3016,14 @@
           "source": "Product PR #762 exact head 6316503944da6e9d7e59d327d226f9f45d017cd5; ARC-13 run #46758833832; Viewer NAV-005 browser run #46758833977; 15 exact-head PR workflows",
           "sha": "6316503944da6e9d7e59d327d226f9f45d017cd5",
           "detail": "A variante de máscara resolvida ausente agora interrompe a aplicação do acabamento; o Viewer cobre a cena e expõe o alerta acessível existente. Fixture Chromium/WebKit com a máscara de module-04 quando module-06 está visível deliberadamente ausente confirmou fallback, hotspots e frame ocultos sem page errors; o gate Viewer passou 20/20. A unidade local scene-adapters passou 19/19. O inventário ARC-13 foi regenerado e validado no mesmo candidate; os 15 workflows do PR concluíram sucesso. CMP-014 continua parcial: lifecycle/ownership precisa ser reconciliado por consumidor; o Viewer possui listener global sem descarte e o Configurator usa eventos delegados de página longa. Não há prova de equivalência visual completa ou comportamento hospedado."
+        },
+        {
+          "source": "Product CMP-014 Configurator external scene-image fallback implementation",
+          "sha": "5211e16f97e8b31e223e2c3082478c3d6f79e556",
+          "detail": "O Configurator agora cobre a cena com alerta acessível se a imagem base ou uma camada visível falhar; o frame, hotspots, grid, camadas e canvases são ocultados, e um scan após a sincronização captura falhas que ocorreram antes do listener. O HTML do consumidor inclui o estado, a geometria estrutural foi movida para o CSS compartilhado e os skins seguem por consumidor. Cache da página atualizado e ARC-13 regenerado (1041 ocorrências candidatas ainda não revisadas). Passaram localmente: Stone adapter 20/20, test-core, runtime contracts, ARC-03C/pages, tema, descrições técnicas, UI-copy contract e normalização de linhas. O Stone browser Chromium com imagem 404 injetada está implementado mas aguarda o gate CI; Playwright não está instalado localmente. O build parou após compilação das páginas porque o executável esbuild não está instalado. A validação de overlays ARC-13 no Windows falhou por comparação byte a byte LF/CRLF nos recibos já existentes. CMP-014 continua parcial; a reconciliação de lifecycle/ownership, estados contextuais e demais fallbacks ainda falta."
         }
       ],
-      "nextAction": "Reconciliar lifecycle e ownership por consumidor: decidir com evidência se o Viewer precisa de unmount/disposal além do ciclo de vida atual de página; documentar os eventos delegados de página longa do Configurator sem criar teardown artificial. Verificar os estados contextuais restantes da cena e os fallbacks de assets fora do pacote inline. Reconciliar main separadamente; manter CMP-014 parcial até o DoD completo."
+      "nextAction": "Executar o Stone browser com 404 injetado no head exato e revisar o preview do Configurator; depois continuar estados contextuais e fallbacks restantes, reconciliar lifecycle/ownership sem teardown artificial e comparar main separadamente. Manter CMP-014 parcial até fechar o DoD."
     },
     {
       "order": 89,
