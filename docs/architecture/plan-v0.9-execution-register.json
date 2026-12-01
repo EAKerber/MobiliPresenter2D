@@ -1689,7 +1689,7 @@
           "detail": "Agent-only source-based review maps the three candidate Admin→Buyer chains provisionally to ARC-12 (domain/application owns save, projection, authorization; UI presents states). ARC-11 is not assigned without a demonstrated shared Viewer consumer; ARC-16 remains package-closure criteria. Current development source pins reviewed: admin.js daf18af, Admin browser fa12096, Buyer projection 079f0d9, Buyer browser 6584842, Buyer endpoint aaace7b and workflows flow-layout 3e01673/admin hierarchy 1e580d8/Buyer boundary ed4917c. PR #661 browser runs are historical exact-head local fixtures; private hosted grant remains UNKNOWN. No state or canonical denominator changed."
         }
       ],
-      "nextAction": "Consolidar as três linhas em manifesto contrato × consumidor × critério usando ARC-12 como candidato provisório; manter ARC-11 sem atribuição sem consumidor Viewer compartilhado demonstrado. Revalidar gates no head que integrar o manifesto e preservar a concessão Buyer como UNKNOWN até prova autorizada de sessão/endpoint."
+      "nextAction": "Exact-head candidate in codex/dom001-mask-asset-roundtrip-20261201 covers the scene maskAsset draft → V5 save/readback → fresh reload cycle; retain partial until its exact-head browser gate passes. Then continue the remaining form, compatibility/default and route/consumer obligations."
     },
     {
       "order": 36,
@@ -1697,15 +1697,21 @@
       "title": "Distinguir autoria, projeção e estado transitório",
       "chapter": "V",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #758 exact-head implementation and development readback",
+          "sha": "f94c492792563a32e95e2342a140e7bc7b1a29e8",
+          "detail": "PR #758 was squash-integrated into development at f94c492792563a32e95e2342a140e7bc7b1a29e8. It adds a bounded DOM-002 ownership matrix for authorship, projection and Viewer session, plus a regression test proving Viewer selection/finish changes do not rewrite the public DTO and the adapter has no save/persist/publish methods. Applicable checks and post-merge Viewer-price/ARC-13 readbacks passed; two unrelated checks were skipped. DOM-002 remains partial: this is a Viewer boundary slice, not complete runtime/consumer closure or hosted provider proof."
+        }
+      ],
+      "nextAction": "Continue DOM-002 by reconciling the remaining runtime consumers and exact-head evidence against the ownership matrix; keep hosted provider behavior unknown until directly proven."
     },
     {
       "order": 37,
