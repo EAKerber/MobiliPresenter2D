@@ -16,7 +16,14 @@ permissions:
 
 jobs:
   validate-live-observation:
+    if: ${{ !contains(github.event.head_commit.message, '[m2d-readback-sync]') }}
     name: Unit tests and exact cross-repository snapshot
+    outputs:
+      product_main_sha: ${{ steps.pin-refs.outputs.product_main_sha }}
+      product_development_sha: ${{ steps.pin-refs.outputs.product_development_sha }}
+      design_system_main_sha: ${{ steps.pin-refs.outputs.design_system_main_sha }}
+      artifact_id: ${{ steps.upload-evidence.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload-evidence.outputs.artifact-digest }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out Product source
@@ -40,6 +47,7 @@ jobs:
           python-version: '3.12'
 
       - name: Pin live refs and record stable read window
+        id: pin-refs
         shell: bash
         run: |
           set -euo pipefail
@@ -72,14 +80,35 @@ jobs:
             echo "$design_system_live_before"
             echo "EOF"
           } >> "$GITHUB_ENV"
+          {
+            echo "product_main_sha=$product_main"
+            echo "product_development_sha=$product_development"
+            echo "design_system_main_sha=$design_system_main"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Run M2D Operations unit tests
-        run: python -m unittest discover -s tools/m2d_ops/tests -v
+        shell: bash
+        run: |
+          set -euo pipefail
+          unit_log="$RUNNER_TEMP/m2d-operations-unit-tests.log"
+          python -m unittest discover -s tools/m2d_ops/tests -v 2>&1 | tee "$unit_log"
+          python - "$unit_log" "$RUNNER_TEMP/m2d-operations-unit-test-count.txt" <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          log = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace")
+          match = re.search(r"^Ran (\d+) tests? in ", log, flags=re.MULTILINE)
+          if not match or not re.search(r"^OK$", log, flags=re.MULTILINE):
+              raise SystemExit("M2D_UNIT_TEST_SUMMARY_MISSING")
+          pathlib.Path(sys.argv[2]).write_text(match.group(1) + "\n", encoding="utf-8")
+          PY
 
       - name: Capture and validate real repository snapshot
         shell: bash
         run: |
           set -euo pipefail
+          date -u +'%Y-%m-%dT%H:%M:%SZ' > "$RUNNER_TEMP/m2d-operations-captured-at.txt"
           python tools/m2d_ops/ops.py snapshot \
             --repo "$GITHUB_WORKSPACE" \
             --main "$PRODUCT_MAIN_SHA" \
@@ -167,9 +196,10 @@ jobs:
           test "$DESIGN_SYSTEM_LIVE_BEFORE" = "$design_system_live_after"
 
       - name: Upload M2D Operations shadow-pilot evidence
+        id: upload-evidence
         uses: actions/upload-artifact@v4
         with:
-          name: m2d-ops-shadow-pilot-${{ github.run_id }}-${{ github.sha }}
+          name: m2d-ops-shadow-pilot-${{ github.run_id }}-${{ steps.pin-refs.outputs.product_development_sha }}
           path: |
             ${{ runner.temp }}/m2d-operations-observation.json
             ${{ runner.temp }}/m2d-operations-validation.json
@@ -178,5 +208,109 @@ jobs:
             ${{ runner.temp }}/m2d-operations-pilot-candidates.json
             ${{ runner.temp }}/m2d-operations-pilot-context-TST-002.json
             ${{ runner.temp }}/m2d-operations-pilot-notes.json
+            ${{ runner.temp }}/m2d-operations-unit-test-count.txt
+            ${{ runner.temp }}/m2d-operations-captured-at.txt
           if-no-files-found: error
           retention-days: 14
+
+
+  sync-readback-register:
+    name: Sync validated readback into execution register
+    needs: validate-live-observation
+    if: needs.validate-live-observation.result == 'success'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: m2d-readback-sync-development
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out the exact captured development source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.validate-live-observation.outputs.product_development_sha }}
+          fetch-depth: 0
+
+      - name: Read artifact expiration metadata
+        id: artifact-meta
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_ID: ${{ needs.validate-live-observation.outputs.artifact_id }}
+          SOURCE_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
+          RUN_ID: ${{ github.run_id }}
+        with:
+          script: |
+            const response = await github.rest.actions.getArtifact({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              artifact_id: Number(process.env.ARTIFACT_ID)
+            });
+            const artifact = response.data;
+            const expectedName = "m2d-ops-shadow-pilot-" + process.env.RUN_ID + "-" + process.env.SOURCE_SHA;
+            if (artifact.name !== expectedName || artifact.expired || !artifact.digest) {
+              throw new Error("snapshot artifact identity, digest, or retention check failed");
+            }
+            core.setOutput("name", artifact.name);
+            core.setOutput("digest", artifact.digest);
+            core.setOutput("expires_at", artifact.expires_at);
+
+      - name: Download validated snapshot files
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: ${{ github.run_id }}
+          name: ${{ steps.artifact-meta.outputs.name }}
+          path: ${{ runner.temp }}/m2d-operations-artifact
+
+      - name: Update only the current readback fields
+        id: sync
+        env:
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          PRODUCT_MAIN_SHA: ${{ needs.validate-live-observation.outputs.product_main_sha }}
+          PRODUCT_DEVELOPMENT_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
+          DESIGN_SYSTEM_MAIN_SHA: ${{ needs.validate-live-observation.outputs.design_system_main_sha }}
+          ARTIFACT_ID: ${{ needs.validate-live-observation.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.validate-live-observation.outputs.artifact_digest }}
+          ARTIFACT_EXPIRES_AT: ${{ steps.artifact-meta.outputs.expires_at }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          RUN_STARTED_AT="$(cat "$RUNNER_TEMP/m2d-operations-artifact/m2d-operations-captured-at.txt")"
+          python tools/m2d_ops/sync_readback.py \
+            --repo "$GITHUB_WORKSPACE" \
+            --artifact-dir "$RUNNER_TEMP/m2d-operations-artifact" \
+            --run-id "$RUN_ID" \
+            --run-number "$RUN_NUMBER" \
+            --run-started-at "$RUN_STARTED_AT" \
+            --product-main-sha "$PRODUCT_MAIN_SHA" \
+            --product-development-sha "$PRODUCT_DEVELOPMENT_SHA" \
+            --design-system-main-sha "$DESIGN_SYSTEM_MAIN_SHA" \
+            --artifact-id "$ARTIFACT_ID" \
+            --artifact-digest "$ARTIFACT_DIGEST" \
+            --artifact-expires-at "$ARTIFACT_EXPIRES_AT"
+
+      - name: Commit the readback if source refs are still current
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          PRODUCT_MAIN_SHA: ${{ needs.validate-live-observation.outputs.product_main_sha }}
+          PRODUCT_DEVELOPMENT_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
+          DESIGN_SYSTEM_MAIN_SHA: ${{ needs.validate-live-observation.outputs.design_system_main_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          product_live="$(git ls-remote origin refs/heads/main refs/heads/development | LC_ALL=C sort)"
+          product_expected="$(printf '%s\trefs/heads/development\n%s\trefs/heads/main\n' "$PRODUCT_DEVELOPMENT_SHA" "$PRODUCT_MAIN_SHA" | LC_ALL=C sort)"
+          design_system_live="$(git ls-remote https://github.com/EAKerber/MobiliPresenter2D_DesignSystem.git refs/heads/main | LC_ALL=C sort)"
+          design_system_expected="$(printf '%s\trefs/heads/main\n' "$DESIGN_SYSTEM_MAIN_SHA" | LC_ALL=C sort)"
+          test "$product_live" = "$product_expected"
+          test "$design_system_live" = "$design_system_expected"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- docs/architecture/plan-v0.9-execution-register.json
+          git diff --cached --check
+          git commit -m "ci(m2d): sync readback [m2d-readback-sync]"
+          git push origin HEAD:refs/heads/development
