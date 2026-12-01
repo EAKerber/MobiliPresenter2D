@@ -1,6 +1,11 @@
 name: Development M2D Operations live snapshot
 
 on:
+  pull_request:
+    branches: [development]
+    paths:
+      - '.github/workflows/development-m2d-ops-live-snapshot.yml'
+      - 'tools/m2d_ops/**'
   push:
     branches: [development]
     paths:
@@ -15,8 +20,28 @@ permissions:
   contents: read
 
 jobs:
+  validate-pull-request-unit-tests:
+    if: ${{ github.event_name == 'pull_request' }}
+    name: M2D Operations unit tests (PR merge ref)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the pull request merge ref
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run the complete M2D Operations unit suite
+        shell: bash
+        run: python -m unittest discover -s tools/m2d_ops/tests -v
+
   validate-live-observation:
-    if: ${{ !contains(github.event.head_commit.message, '[m2d-readback-sync]') }}
+    if: ${{ github.event_name != 'pull_request' && !contains(github.event.head_commit.message, '[m2d-readback-sync]') }}
     name: Unit tests and exact cross-repository snapshot
     outputs:
       product_main_sha: ${{ steps.pin-refs.outputs.product_main_sha }}
