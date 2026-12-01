@@ -471,14 +471,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/ci/md-004-v5-helper-crosswalk-2026-12-01.md",
+          "sha": "fb56434281a75433c1a2984cc76ea1457bb4a038",
+          "detail": "Partial crosswalk of the two V5 helpers across six workflow consumers. Exact current TST-001 inventory was generated in PR #757 run 46578735534, artifact 15453164374 (sha256:b385e95f6ab8caed22e1793061a9cd54a863152c970ab063bfa13311686e1e56): main@7ed8afc, development@6da20dd and candidate@5cd1140, candidate workflow changes 0. Inventory observed 29 main and 66 development workflow paths, 27 shared, 88 definitions and 401 declared command invocations; these are not redundancy counts or the historical ARC-15 baseline. Helper/workflow source blob SHAs and the six consumer crosswalk are in the report. The inventory generator and plan gate passed; the V5 helpers themselves were not claimed executed by this audit. ARC-15's authoritative 21+21 list and full assertion/fixture/contract mapping remain open."
+        }
+      ],
+      "nextAction": "Localizar a fonte autoritativa dos 21 comandos e 21 workflows do baseline ARC-15. Completar workflow→comando→fixture→assertion→contrato para os workflows restantes, incluindo testes sem consumidor e diferenças de trigger/path. Comparar setup repetido, duração, falhas/intermitência e cobertura antes de propor consolidação; manter os gates atuais. MD-004 permanece parcial até que cada workflow tenha propósito, trigger e garantia explícitos e as comparações pedidas pelo plano tenham evidência."
     },
     {
       "order": 8,
