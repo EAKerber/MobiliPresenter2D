@@ -6,12 +6,34 @@ on:
     paths:
       - 'tests/ci/nav-label500-invariant.cjs'
       - '.github/workflows/development-ci-label500.yml'
+      - 'app/config/**'
+      - 'app/app.js'
+      - 'app/core/**'
+      - 'app/data/**'
+      - 'app/styles.css'
+      - 'app/ui-theme.css'
+      - 'package.json'
+      - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
+      - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/stop-local-v5-browser.sh'
   push:
     branches:
       - development
     paths:
       - 'tests/ci/nav-label500-invariant.cjs'
       - '.github/workflows/development-ci-label500.yml'
+      - 'app/config/**'
+      - 'app/app.js'
+      - 'app/core/**'
+      - 'app/data/**'
+      - 'app/styles.css'
+      - 'app/ui-theme.css'
+      - 'package.json'
+      - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
+      - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/stop-local-v5-browser.sh'
   workflow_dispatch:
 
 permissions:
