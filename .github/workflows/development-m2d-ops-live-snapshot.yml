@@ -7,6 +7,8 @@ on:
       - '.github/workflows/development-m2d-ops-live-snapshot.yml'
       - 'tools/m2d_ops/**'
       - 'docs/architecture/plan-v0.9-execution-register.json'
+      - 'docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md'
+      - '.github/PULL_REQUEST_TEMPLATE.md'
       - 'design-system/**'
 
 permissions:
