@@ -6,7 +6,7 @@
 
 ## Ref identity
 
-Source code was reviewed on Product `main@463327ce25687f29859a152a41f0915af51e9264` and `development@6e6bf126870af9ce1489ea4dafad3b9b3b4fcb5c`. Subsequent live readbacks were Product `main@ef9f073542c54ec44bf3c8808ab13d880222d329` and `development@ab518623bbfe59ef37a36a8bbc347ff9e03882c0`; intervening changes do not touch the Admin form, V5 schema, defaults, or tests. Main and development Admin shells/controllers differ (`app/admin.html`, `app/admin/admin.js`); the V5 schema and core contracts listed below are shared.
+Source code was reviewed on Product `main@7ed8afca55270793ba2e1efc1e29226c86624706` and `development@f94c492792563a32e95e2342a140e7bc7b1a29e8`. The map and field paths below were re-read on the exact development source; `app/admin/admin.js` is blob `daf18af367d98bd435a9d882d848311cf2866efb` and the native save browser fixture is `fa1209673ddcd4817f3d6b426054d5fe039a0573`. Main and development Admin shells/controllers differ; this map describes the development form.
 
 ## Editable controls and persisted paths
 
@@ -54,7 +54,7 @@ Selected tab, paging, selected object, previews, and the unsaved local draft are
 - `app/tools/test-v5-normal-save.js`: conditional write/readback failure modes, revision conflicts, and mocked concurrent-edit race.
 - `tests/admin-v5-save-browser.cjs`: browser save flow, structural edits, pricing, conflict, and readback mismatch with stubbed auth/API. Its fixture differs between main and development.
 
-The browser harness does not exercise every form control. A focused round-trip now covers finish scope and module association (see the exact-head follow-up below); remaining focused gaps include object copy/assets, material creation/removal, the finish enabled toggle and all availability guards, initial-state controls, dependencies, events, and assertions that every immutable V5 field survives unrelated edits. The fake-store race does not establish real Netlify Blob concurrency.
+The browser harness does not exercise every form control. A focused round-trip now covers finish scope and module association (see the exact-head follow-up below); remaining focused gaps include other object asset choices beyond the tested detail-image and mask pair, material creation/removal, the finish enabled toggle and all availability guards, initial-state controls, dependencies, events, and assertions that every immutable V5 field survives unrelated edits. The fake-store race does not establish real Netlify Blob concurrency.
 
 ## Remaining work
 
@@ -72,12 +72,12 @@ The focused extension of `tests/admin-v5-save-browser.cjs` covers the following 
 
 | Assertion group | Contract / risk | Consumer and state |
 |---|---|---|
-| OBJ-DRAFT | Editing title, description, benefits, components, requirements and detail-image selection is local until explicit Save; no fixture PUT or mutation. | Admin object form, existing validated V5 |
-| OBJ-SAVE | Native V5 PUT carries the five authored fields and selected detail image; normalized readback equals the previous entire document with only the expected object, detail-image and revision changes. | Admin Save and in-memory V5 endpoint; catches unrelated field loss and schema downgrade |
-| OBJ-RELOAD | Fresh GET/reload restores the five fields and chosen detail image without additional write. | Admin initialization from persisted fixture |
+| OBJ-DRAFT | Editing title, description, benefits, components, requirements, detail-image and scene-mask selections is local until explicit Save; no fixture PUT or mutation. | Admin object form, existing validated V5 |
+| OBJ-SAVE | Native V5 PUT carries the five authored fields and selected detail image and mask; normalized readback equals the previous entire document with only the expected object, those two asset paths and revision changes. | Admin Save and in-memory V5 endpoint; catches unrelated field loss and schema downgrade |
+| OBJ-RELOAD | Fresh GET/reload restores the five fields and chosen detail image and scene mask without additional write. | Admin initialization from persisted fixture |
 | OBJ-NONSCENE | All three asset controls remain disabled and have a policy description for a non-scene catalog item. | Admin asset form, catalog/scene boundary |
 
-The test uses a real existing catalog/scene asset option and a synthetic copy fixture only. It does not modify actual data, prove hosted Identity/Blob or exercise all image/mask choices. No workflow is added: `.github/workflows/admin-hierarchy-browser.yml` runs the fixture on matching PR paths.
+The test uses existing catalog/scene asset options and synthetic object-copy values. It does not modify actual data, prove hosted Identity/Blob, or exercise every possible image/mask choice. No workflow is added: `.github/workflows/admin-hierarchy-browser.yml` runs the fixture on matching PR paths.
 
 ### Exact-head readback for object authoring
 
@@ -139,3 +139,8 @@ Initial reproduction PR #618 head `4b1d7efd483e9f09e5c4073130e57169e9d8d9be` use
 | FIN-DRAFT / SAVE / RELOAD | No draft PUT; native V5 full-document equality after disabling initial finish and reconciling its default; fresh readback does not write. |
 
 The previous candidate head `6995107bc066f1ca1d01a274cc96395c985a6f68` had a separate ARC-13 inventory failure: `admin.loadState.bootstrapFailures.network` lacked a proven consumer sink (run `46227736565`, job `141236465478`). The #622 classifier change does not establish this sink. This candidate has since been combined with current development; exact-head gates must be rerun, and the ARC-13 failure must be resolved or shown stale before merging #618.
+
+
+### Scene mask asset round-trip — candidate
+
+This PR extends the existing object-authoring scenario to choose a different valid scene `maskAsset` while retaining the detail-image change. It asserts draft-only behavior, the exact native V5 PUT/readback delta, and restoration after a fresh Admin reload. The same real Admin hierarchy browser workflow owns the assertion. Treat this as candidate coverage until the exact-head Actions result passes; DOM-001 remains partial for the broader form, compatibility/defaults, route closure, and hosted Identity/Blob proof.
