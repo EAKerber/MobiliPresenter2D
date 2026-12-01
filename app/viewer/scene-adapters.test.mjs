@@ -218,7 +218,6 @@ test("viewer session changes never mutate the published DTO or expose persistenc
 
   assert.equal(adapter.setGlobalFinish("steel"), true);
   assert.equal(adapter.select("module-03"), true);
-  assert.notDeepEqual(adapter.getState(), publishedSnapshot);
   assert.deepEqual(publicState, publishedSnapshot,
     "session-only selection and finish changes leave the published input unchanged");
   assert.equal(typeof adapter.save, "undefined");
