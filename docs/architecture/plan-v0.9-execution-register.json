@@ -2748,6 +2748,11 @@
           "source": "Product PR #634 authenticated Admin readback after initial page state and refresh (read-only), Deploy Preview 6b0cdf6fdb1c1999eb5bd562",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "Read-only reread on 2026-11-30 at exact Preview #634 / deploy 6b0cdf6fdb1c1999eb5bd562, source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. The first post-auth accessibility read showed Version — and no stage entries; with no save or publish, a page refresh then showed V5 version 9, the full hierarchy, and 'Configuração v5 carregada'. The Prices tab showed 'Mostrar preços base no Viewer' unchecked (OFF). This agrees with the previously recorded final state; it does not establish why the first read was incomplete and is not production evidence. No data was changed."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin and Viewer ON/OFF readback, 2026-12-01",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Admin autenticado leu a versão V5 11 com `viewerPricePublication.enabled=false`. Foi feita uma gravação ON e confirmada a versão 12; o Viewer exibiu “Valor base do módulo — R$ 900,00” para o módulo 01. Em seguida, uma gravação OFF foi confirmada na versão 13; após recarregar, o Viewer não mostrou o preço. GET sem cabeçalho de versão no endpoint público retornou `PublicModulePresentation2D 0.1`, 7 módulos e nenhum `basePriceCents`. Estado final do preview: OFF. A observação não altera produção; continua sem provar aprovação/publicação de produção, e o corpo bruto da resposta 0.2 não foi capturado."
         }
       ],
       "nextAction": "Reconcile the full DOM-010 DoD, including explicit production approval/publication disposition and exact PR #634 integration path. Keep the preview flag OFF and do not infer production readiness from the hosted preview; raw 0.2 body remains uncaptured."
@@ -2871,6 +2876,11 @@
           "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin V5 save/readback and hosted Viewer ON/OFF",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Admin autenticado iniciou na versão V5 5 com publicação OFF. Dois ciclos ON→Save/readback→OFF→Save/readback foram executados somente no deploy preview; ao final, o Admin leu a versão V5 9 com viewerPricePublication.enabled=false. Durante ON, o Viewer renderizou “Valor base do módulo — R$ 900,00” para Módulo 01; a leitura GET sem cabeçalho de versão retornou PublicModulePresentation2D 0.1, 7 módulos e nenhum basePriceCents. Após o último OFF e recarga, o Viewer não mostrou preço. Foram quatro gravações de teste, somente alternando esse controle, com valores restantes inalterados. O código exato de configuration.mjs usa getDeployStore fora de produção e getStore em produção; public-modules.mjs mantém a mesma separação. Os workflows #46341149917, #46341149936, #46341149898 e #46341149900 passaram no head do PR. Isso prova persistência e comportamento ON/OFF de um preview não produtivo; o corpo bruto da resposta 0.2 não foi capturado e aprovação/publicação de produção continuam desconhecidas."
+        },
+        {
+          "source": "Product PR #634 exact Deploy Preview #634; authenticated Admin and Viewer ON/OFF readback, 2026-12-01",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No Preview #634 exato (deploy 6b0cdf6fdb1c1999eb5bd562; source d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452), o Viewer implantado foi observado enquanto a publicação de preço no Admin estava ON e exibiu R$ 900,00 para o módulo 01; após salvar OFF e recarregar, o preço desapareceu. GET público sem cabeçalho de versão retornou `PublicModulePresentation2D 0.1` com 7 módulos e sem `basePriceCents`. Isso acrescenta comportamento hospedado do consumidor em um preview não produtivo; não captura o corpo bruto 0.2, não prova produção nem fecha o DoD completo do Viewer."
         }
       ],
       "nextAction": "Use the exact preview readback as one hosted pricing-consumer slice; complete the remaining Viewer consumer inventory and the full DOM-012 DoD. Reconcile main separately and do not infer production behavior from the preview."
