@@ -1,6 +1,6 @@
-# M2D Operations — draft local 0.1
+# M2D Operations — piloto
 
-Protótipo executável, exclusivamente de leitura. Uma CLI, Python 3.10+ e Git, sem dependências instaláveis, servidor, banco de dados, workers ou novos workflows. Experimental e opt-in: não é uma ferramenta de produção nem uma nova autoridade operacional. Esta proposta de integração não ativa workflows ou substitui os mecanismos vigentes.
+A CLI continua somente de leitura: Python 3.10+ e Git, sem dependências instaláveis, servidor ou banco. O workflow de snapshot em `development` executa a captura e, após validação, um segundo job sincroniza apenas o readback mais recente e as contagens derivadas no registro. O grafo e as propostas de slices continuam consultivos; não são autoridade para mudar estado, aprovar entrega ou publicar.
 
 ## Uso
 
@@ -70,4 +70,10 @@ Para disposições de divergência, a reutilização entre observações exige f
 
 ## Segurança e adoção
 
-Sem instalação de dependências, ativação de CI, serviços ou mudanças no objetivo do Codex. Revisar em modo sombra antes de adotar. Veja [DESIGN.md](DESIGN.md) para a estratégia de concorrência e de integração eventual. `SOURCE-READBACK.md` separa as fontes remotas consultadas das provas sintéticas. Não publique os snapshots integrais sem revisão: podem conter metadados operacionais ou caminhos internos.
+### Sincronização automática do readback
+
+`.github/workflows/development-m2d-ops-live-snapshot.yml` mantém a captura somente de leitura e só habilita o job de escrita após o snapshot passar. O sincronizador verifica os SHAs exatos de Product main/development e Design System main, integridade e pin do plano, IDs e arestas, contagens e identidade/validade do artefato. Ele altera apenas `pilotControl.latestReadback`, `pilotControl.registerReconciliation` e `updatedAt` no registro. Não promove estados individuais nem registra disposições humanas.
+
+Antes do commit, o job confirma novamente que as três refs ainda são as capturadas. Se uma delas mudou, falha sem publicar dados desatualizados. O commit usa push normal para `development`, sem força ou bypass; se a proteção da branch impedir push direto, o job falha fechado. O marcador `[m2d-readback-sync]` evita recursão. A captura registra o SHA de desenvolvimento anterior ao commit de metadados, que é o código efetivamente observado.
+
+A automação não instala dependências nem altera gates de produto. `SOURCE-READBACK.md` separa as fontes remotas consultadas das provas sintéticas. Não publique os snapshots integrais sem revisão: podem conter metadados operacionais ou caminhos internos.
