@@ -22,6 +22,8 @@ jobs:
       product_main_sha: ${{ steps.pin-refs.outputs.product_main_sha }}
       product_development_sha: ${{ steps.pin-refs.outputs.product_development_sha }}
       design_system_main_sha: ${{ steps.pin-refs.outputs.design_system_main_sha }}
+      artifact_id: ${{ steps.upload-evidence.outputs.artifact-id }}
+      artifact_digest: ${{ steps.upload-evidence.outputs.artifact-digest }}
     runs-on: ubuntu-latest
     steps:
       - name: Check out Product source
@@ -106,6 +108,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          date -u +'%Y-%m-%dT%H:%M:%SZ' > "$RUNNER_TEMP/m2d-operations-captured-at.txt"
           python tools/m2d_ops/ops.py snapshot \
             --repo "$GITHUB_WORKSPACE" \
             --main "$PRODUCT_MAIN_SHA" \
@@ -193,6 +196,7 @@ jobs:
           test "$DESIGN_SYSTEM_LIVE_BEFORE" = "$design_system_live_after"
 
       - name: Upload M2D Operations shadow-pilot evidence
+        id: upload-evidence
         uses: actions/upload-artifact@v4
         with:
           name: m2d-ops-shadow-pilot-${{ github.run_id }}-${{ github.sha }}
@@ -205,8 +209,10 @@ jobs:
             ${{ runner.temp }}/m2d-operations-pilot-context-TST-002.json
             ${{ runner.temp }}/m2d-operations-pilot-notes.json
             ${{ runner.temp }}/m2d-operations-unit-test-count.txt
+            ${{ runner.temp }}/m2d-operations-captured-at.txt
           if-no-files-found: error
           retention-days: 14
+
 
   sync-readback-register:
     name: Sync validated readback into execution register
@@ -226,28 +232,26 @@ jobs:
           ref: ${{ needs.validate-live-observation.outputs.product_development_sha }}
           fetch-depth: 0
 
-      - name: Find the exact snapshot artifact
+      - name: Read artifact expiration metadata
         id: artifact-meta
         uses: actions/github-script@v7
         env:
+          ARTIFACT_ID: ${{ needs.validate-live-observation.outputs.artifact_id }}
           SOURCE_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
+          RUN_ID: ${{ github.run_id }}
         with:
           script: |
-            const run = context.payload.workflow_run;
-            const expectedName = "m2d-ops-shadow-pilot-" + run.id + "-" + process.env.SOURCE_SHA;
-            const response = await github.rest.actions.listWorkflowRunArtifacts({
+            const response = await github.rest.actions.getArtifact({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              run_id: run.id
+              artifact_id: Number(process.env.ARTIFACT_ID)
             });
-            const artifact = response.data.artifacts.find((item) =>
-              item.name === expectedName && !item.expired
-            );
-            if (!artifact || !artifact.digest) {
-              throw new Error("missing current unexpired snapshot artifact: " + expectedName);
+            const artifact = response.data;
+            const expectedName = "m2d-ops-shadow-pilot-" + process.env.RUN_ID + "-" + process.env.SOURCE_SHA;
+            if (artifact.name !== expectedName || artifact.expired || !artifact.digest) {
+              throw new Error("snapshot artifact identity, digest, or retention check failed");
             }
             core.setOutput("name", artifact.name);
-            core.setOutput("id", String(artifact.id));
             core.setOutput("digest", artifact.digest);
             core.setOutput("expires_at", artifact.expires_at);
 
@@ -256,23 +260,25 @@ jobs:
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           repository: ${{ github.repository }}
-          run-id: ${{ github.event.workflow_run.id }}
+          run-id: ${{ github.run_id }}
           name: ${{ steps.artifact-meta.outputs.name }}
           path: ${{ runner.temp }}/m2d-operations-artifact
 
       - name: Update only the current readback fields
         id: sync
         env:
-          RUN_ID: ${{ github.event.workflow_run.id }}
-          RUN_NUMBER: ${{ github.event.workflow_run.run_number }}
-          RUN_STARTED_AT: ${{ github.event.workflow_run.run_started_at }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
           PRODUCT_MAIN_SHA: ${{ needs.validate-live-observation.outputs.product_main_sha }}
           PRODUCT_DEVELOPMENT_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
           DESIGN_SYSTEM_MAIN_SHA: ${{ needs.validate-live-observation.outputs.design_system_main_sha }}
-          ARTIFACT_ID: ${{ steps.artifact-meta.outputs.id }}
-          ARTIFACT_DIGEST: ${{ steps.artifact-meta.outputs.digest }}
+          ARTIFACT_ID: ${{ needs.validate-live-observation.outputs.artifact_id }}
+          ARTIFACT_DIGEST: ${{ needs.validate-live-observation.outputs.artifact_digest }}
           ARTIFACT_EXPIRES_AT: ${{ steps.artifact-meta.outputs.expires_at }}
+        shell: bash
         run: |
+          set -euo pipefail
+          RUN_STARTED_AT="$(cat "$RUNNER_TEMP/m2d-operations-artifact/m2d-operations-captured-at.txt")"
           python tools/m2d_ops/sync_readback.py \
             --repo "$GITHUB_WORKSPACE" \
             --artifact-dir "$RUNNER_TEMP/m2d-operations-artifact" \
@@ -282,7 +288,6 @@ jobs:
             --product-main-sha "$PRODUCT_MAIN_SHA" \
             --product-development-sha "$PRODUCT_DEVELOPMENT_SHA" \
             --design-system-main-sha "$DESIGN_SYSTEM_MAIN_SHA" \
-            --design-system-plan-sha "59bb530b14172eb9772b9f89bb62272173f4381c" \
             --artifact-id "$ARTIFACT_ID" \
             --artifact-digest "$ARTIFACT_DIGEST" \
             --artifact-expires-at "$ARTIFACT_EXPIRES_AT"
