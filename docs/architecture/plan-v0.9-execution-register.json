@@ -4103,6 +4103,6 @@
       "No merge or production authorization is implied by candidates"
     ],
     "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
-    "nextAction": "Validar manualmente aplicabilidade e condições das arestas/candidatos M2D sem promover estados por inferência; ampliar o denominador contrato × consumidor × critério e iniciar recibos prospectivos de minutos humanos ativos, espera e retrabalho nos recortes. A captura automática e o tamanho do PR não são esforço."
+    "nextAction": "Nos próximos cinco PRs aplicáveis, registrar no próprio PR uma medição prospectiva aproximada em blocos de 5 minutos: trabalho direto, retrabalho e espera realmente bloqueante. Usar “não medido” sem observação confiável; não reconstruir histórico nem alterar estados por inferência. Após cinco amostras, avaliar se a captura ajudou e recalibrar a faixa de esforço e prazo."
   }
 }
