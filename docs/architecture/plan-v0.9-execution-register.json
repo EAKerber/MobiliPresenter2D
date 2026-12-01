@@ -526,19 +526,19 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "partial",
-      "development": "unknown",
+      "local": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "partial",
+      "technicalValidation": "unknown",
       "approvalPublication": "unknown",
       "evidence": [
         {
-          "source": "Product CMP-014 slice, codex/cmp014-shared-scene-css-20261201",
-          "sha": "900c44c",
-          "detail": "Baseada em development@be4f0e3497c622a4cf42e7fd3e65da632a61fd46: a geometria estrutural idêntica de scene/layer/hotspot foi extraída para app/core/scene-component.css e ligada pelos shells do Configurator e Viewer. Cores, hover, foco, acabamento, layout responsivo e z-index contextual permanecem nas folhas consumidoras. Stone browser gate agora mede as caixas das duas cenas, exige a folha comum, compara a skin hover e aciona um hotspot do Configurator com Enter; o Viewer já tem seleção por ponteiro e setas. Passaram localmente pages:check, test-runtime-contracts, scene-adapters (18/18), test-core e node --check do gate. Playwright não pôde ser instalado localmente porque o registry npm retornou ENOTFOUND. A run ARC-13 inicial #46572783221 confirmou os validadores de disposição, mas detectou que o relatório gerado de candidatos estava desatualizado; o relatório foi regenerado deterministicamente com 1035 candidatos e está sendo incluído no PR #755 para repetição do gate. O branch ainda não foi integrado; lifecycle/remount e o DoD integral CMP-014 seguem em aberto."
+          "source": "Product open PR inventory, bounded snapshot before this correction PR (2026-12-01)",
+          "sha": "930cadf5dc0cdb79b449c77cbccafa894e4fb15a",
+          "detail": "At capture, the Product GitHub open-PR query returned only #634 (head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452, base main, non-draft). Classify as active non-production DOM-010/DOM-012 validation fixture; preserve open, price publication OFF at last recorded preview readback, no merge/publication authorization. #755 and #760 are already squash-integrated into development; they are not open inventory. The correction PR itself is created after this snapshot and is not part of it. This bounded Product inventory supports partial MD-007, not full cross-repository classification or historical backlog closure. The former evidence was a CMP-014 implementation checkpoint incorrectly attached here; preserved under CMP-014 with its original source and SHA."
         }
       ],
-      "nextAction": "Exigir que o PR #755 passe Stone browser e ARC-13 reprodutibilidade no SHA exato. Após integração em development, confirmar os dois shells no readback e continuar a prova de lifecycle/remount e estados residuais do DoD; manter CMP-014 partial até concluir todos os critérios. Não promover para main."
+      "nextAction": "Refresh open PR inventory on demand; reconcile actual disposition (keep/integrate/rework/supersede/close with evidence) against the authoritative MD-007 criteria, including Design System where applicable. Preserve #634 until exact preview obligations and authorized integration path are resolved. Do not merge into main. Do not treat the dated inventory as current after refs change."
     },
     {
       "order": 11,
@@ -1565,9 +1565,14 @@
           "source": "CMP-001 scene/hotspot subinventory in docs/architecture/cmp-001-scene-subinventory-2026-11-26.md",
           "sha": "e31b56d2cd8ad270b6f4cd962cf2919a2961e856",
           "detail": "Read-only inventory anchored to Product development@89c258dfe058c72a359f95f39e5589458a9c3cff, main@5c6e652693bd30218e6915bf8cb160bde03ac719, and Design System main@026c6c4f4d9a6d29102a241862afdb50c35de147. Confirms shared-existing scene-component and geometry primitives, two concrete consumers (Configurator and Viewer), their distinct state/data policies, selected dynamic DOM/classes/datasets, keyboard/click behavior, exact consumer CSS blobs (`/config/` has a missing relative stylesheet), public V5 projection dependency, and related tests. Runtime source blobs for scene primitives/tests are shared across main/dev. Gaps remain: full inventory of all prioritized components/routes and every consumer, human owner, complete text/event/auth source map, repo-wide consumer closure, semantic CSS/state coverage, and focal real-renderer tests in both consumers. CMP-001 remains partial; CMP-014 remains open."
+        },
+        {
+          "source": "Product #749 source-pinned scene subinventory and #755/#760 integrated shared scene CSS",
+          "sha": "930cadf5dc0cdb79b449c77cbccafa894e4fb15a",
+          "detail": "The updated scene subinventory records two runtime consumers and distinguishes the compiled Viewer source shell. The earlier missing config/styles.css interpretation ignored <base href=\"/\"> and is superseded. At this capture both consumer shells load the shared stylesheet; PR #755 and #760 exact-head Stone and ARC-13 workflows passed. The historical inventory remains valid as a dated observation, not a current missing-stylesheet or missing-dual-consumer-test claim. Other prioritized components, human owner, complete text/event/auth and route mapping remain open."
         }
       ],
-      "nextAction": "Complete the component inventory for all prioritized candidates across all route shells: name technical/human owner, consumer, state/data authority, variants, CSS context, dynamic DOM, events/listeners, text source, auth/public-projection dependence, risk and related tests. Reconcile the contradictory Viewer integration guide and perform a repo-wide consumer closure. Then design CMP-014's focal real-renderer test for both consumers without merging domain state/policy or changing main."
+      "nextAction": "Complete inventory of remaining prioritized components and route shells, including human owner, text/event/auth and test/variant maps. For the scene family preserve the #749 repo-wide consumer search as historical scoped evidence and the #755/#760 integration readback; revisit only on relevant change. Remaining lifecycle/consumer contract gaps belong to CMP-014; do not repeat the already delivered dual-consumer focal tests."
     },
     {
       "order": 35,
@@ -2980,14 +2985,30 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product CMP-014 slice, codex/cmp014-shared-scene-css-20261201",
+          "sha": "900c44c",
+          "detail": "Historical pre-integration checkpoint (originally misattributed to MD-007; moved without deleting its substantive provenance). This describes a candidate before merge, not current status. Baseada em development@be4f0e3497c622a4cf42e7fd3e65da632a61fd46: a geometria estrutural idêntica de scene/layer/hotspot foi extraída para app/core/scene-component.css e ligada pelos shells do Configurator e Viewer. Cores, hover, foco, acabamento, layout responsivo e z-index contextual permanecem nas folhas consumidoras. Stone browser gate agora mede as caixas das duas cenas, exige a folha comum, compara a skin hover e aciona um hotspot do Configurator com Enter; o Viewer já tem seleção por ponteiro e setas. Passaram localmente pages:check, test-runtime-contracts, scene-adapters (18/18), test-core e node --check do gate. Playwright não pôde ser instalado localmente porque o registry npm retornou ENOTFOUND. A run ARC-13 inicial #46572783221 confirmou os validadores de disposição, mas detectou que o relatório gerado de candidatos estava desatualizado; o relatório foi regenerado deterministicamente com 1035 candidatos e está sendo incluído no PR #755 para repetição do gate. O branch ainda não foi integrado; lifecycle/remount e o DoD integral CMP-014 seguem em aberto."
+        },
+        {
+          "source": "Product PRs #752–#755; exact-head #755 Stone browser and ARC-13; integration into development",
+          "sha": "b24c9dc3b03125e625da8fe8071a01b314081449",
+          "detail": "PR #755 head 90f7ab28e99f00e945f0dd1b159d23e5eb310f4b was merged into development at this SHA. Stone browser run 46575136698 and ARC-13 run 46575136486 succeeded; the latter executed the inventory regeneration, reviewed-disposition and reproducibility steps. #752 exercised shared renderer with a DOM test double (including same-stage remount); #753/#754 added real Configurator/Viewer browser contracts. Shared structural CSS and both consumer shells are integrated. Scope is local fixtures and bounded consumer assertions, not hosted or complete lifecycle/pixel equivalence."
+        },
+        {
+          "source": "Product PR #760 exact-head Stone browser and ARC-13; current consumer readback",
+          "sha": "930cadf5dc0cdb79b449c77cbccafa894e4fb15a",
+          "detail": "PR #760 head 345797ef88efcc9a344982850e626a940a1b4288 merged into development at this SHA; Stone browser run 46585714516 passed its browser test step and ARC-13 run 46585714498 succeeded. Current shared stylesheet blob af6c518a703f49e7125f7f0067eb55d5c776b57f contains structural geometry and 26x26 hotspot-label/marker-side placement; app/config/index.html blob 218b6e450314e3bb48297a87018c2ffd813a875b and app/viewer/index.html blob d2d1e30f94867a45732efa46d0b86ce45d985793 load it. Compiled Viewer source architecture/pages/viewer.page.html blob ee8f5440e99eaa37d0a17bf397e9e42240c51fda also loads it. Consumer skins remain separate. Full lifecycle/remount, residual states/fallbacks and complete DoD remain open; no main or publication promotion."
+        }
+      ],
+      "nextAction": "Complete the remaining CMP-014 DoD: reconcile lifecycle/remount and listener disposal/ownership in both real consumers (same-stage Viewer DOM-double coverage already exists), residual mask/asset fallback and contextual states against exact source and existing gates. Add focused coverage only for demonstrated gaps; preserve consumer skins and domain state. Reconcile main separately; do not infer full visual equivalence or hosted behavior."
     },
     {
       "order": 89,
