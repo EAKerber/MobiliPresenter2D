@@ -60,6 +60,7 @@ jobs:
           node --test tests/public-module-projection.test.cjs
           node app/tools/test-public-modules-endpoint.js
           node --test app/viewer/scene-adapters.test.mjs
+          node --test app/viewer/scene-rendering.integration.test.mjs
 
   browser:
     # The live Netlify cutover smoke gates production-bound PRs; development uses local browser and contract gates.
@@ -163,3 +164,4 @@ jobs:
           name: public-cutover-${{ github.run_id }}
           path: /tmp/public-cutover-screens
           if-no-files-found: ignore
+
