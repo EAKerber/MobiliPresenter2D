@@ -3021,9 +3021,14 @@
           "source": "Product CMP-014 Configurator external scene-image fallback implementation",
           "sha": "5211e16f97e8b31e223e2c3082478c3d6f79e556",
           "detail": "O Configurator agora cobre a cena com alerta acessível se a imagem base ou uma camada visível falhar; o frame, hotspots, grid, camadas e canvases são ocultados, e um scan após a sincronização captura falhas que ocorreram antes do listener. O HTML do consumidor inclui o estado, a geometria estrutural foi movida para o CSS compartilhado e os skins seguem por consumidor. Cache da página atualizado e ARC-13 regenerado (1041 ocorrências candidatas ainda não revisadas). Passaram localmente: Stone adapter 20/20, test-core, runtime contracts, ARC-03C/pages, tema, descrições técnicas, UI-copy contract e normalização de linhas. O Stone browser Chromium com imagem 404 injetada está implementado mas aguarda o gate CI; Playwright não está instalado localmente. O build parou após compilação das páginas porque o executável esbuild não está instalado. A validação de overlays ARC-13 no Windows falhou por comparação byte a byte LF/CRLF nos recibos já existentes. CMP-014 continua parcial; a reconciliação de lifecycle/ownership, estados contextuais e demais fallbacks ainda falta."
+        },
+        {
+          "source": "Product PR #763 exact-head CI: Stone browser and ARC-13, 2026-12-01",
+          "sha": "065c551c648f7819c1576dd6c257ee14c471db8b",
+          "detail": "Head exato do PR #763. Stone browser com um 404 injetado na imagem base passou: alerta acessível visível, cena completa, hotspots, seleção e grade ocultos, sem exceções da aplicação. ARC-13 regenerou e reproduziu o inventário (1041 candidatos, todos ainda não revisados); seus nove overlays bounded também validaram no runner Linux. Todos os 19 workflows associados ao PR terminaram sem falhas; 2 gates condicionais foram skipped. Este resultado verifica o contrato de navegador local V5 com asset externo em falta, não o Deploy Preview hospedado. CMP-014 continua parcial."
         }
       ],
-      "nextAction": "Executar o Stone browser com 404 injetado no head exato e revisar o preview do Configurator; depois continuar estados contextuais e fallbacks restantes, reconciliar lifecycle/ownership sem teardown artificial e comparar main separadamente. Manter CMP-014 parcial até fechar o DoD."
+      "nextAction": "Revisar um Deploy Preview se ele estiver disponível; continuar estados contextuais e fallbacks externos restantes, reconciliar lifecycle/ownership sem teardown artificial e comparar main separadamente. Manter CMP-014 parcial até fechar o DoD."
     },
     {
       "order": 89,
