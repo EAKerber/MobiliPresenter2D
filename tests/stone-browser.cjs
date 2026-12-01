@@ -449,6 +449,14 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     await page.locator('#sceneStage .scene-hotspots [data-select-scene-entity="module-02"]').click();
     await page.waitForFunction(() =>
       document.querySelector('#sceneStage [data-select-scene-entity="module-02"]')?.getAttribute('aria-pressed') === 'true');
+    await page.waitForFunction(() => {
+      const selected = document.querySelector('#sceneStage [data-select-scene-entity="module-02"]');
+      const frame = document.querySelector('#sceneStage .selection-frame');
+      if (!selected || !frame || frame.hidden) return false;
+      const selectedRect = selected.getBoundingClientRect();
+      const frameRect = frame.getBoundingClientRect();
+      return ['left', 'top', 'width', 'height'].every(key => Math.abs(selectedRect[key] - frameRect[key]) <= 3);
+    }, null, {timeout: 3000});
     viewerSelectionContract = await page.evaluate(() => {
       const selected = document.querySelector('#sceneStage [data-select-scene-entity="module-02"]');
       const frame = document.querySelector('#sceneStage .selection-frame');
