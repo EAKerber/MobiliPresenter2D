@@ -76,6 +76,8 @@ Para disposições de divergência, a reutilização entre observações exige f
 
 A saída é uma projeção do artefato capturado: não autentica sua origem, não captura refs atuais, não representa aprovação, integração ou publicação. O modo legado de sincronização permanece inalterado; a automação de snapshot continua sendo o único caminho que grava o readback no registro enquanto consumidores, persistência e equivalência operacional não forem auditados.
 
+A execução de snapshot em `development` agora gera essa projeção a partir do mesmo artefato validado, verifica que o registro e `GITHUB_OUTPUT` não mudaram e compara os campos projetados com os gravados pelo sincronizador legado antes do commit. Isso valida equivalência para uma captura real no runner; não substitui a auditoria de consumidores, persistência durável ou escopos futuros.
+
 ### Sincronização automática do readback
 
 `.github/workflows/development-m2d-ops-live-snapshot.yml` mantém a captura somente de leitura e só habilita o job de escrita após o snapshot passar. O sincronizador verifica os SHAs exatos de Product main/development e Design System main, integridade e pin do plano, IDs e arestas, contagens e identidade/validade do artefato. Ele altera apenas `pilotControl.latestReadback`, `pilotControl.registerReconciliation` e `updatedAt` no registro. Não promove estados individuais nem registra disposições humanas.
