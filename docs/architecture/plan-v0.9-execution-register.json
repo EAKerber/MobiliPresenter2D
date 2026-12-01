@@ -4068,11 +4068,11 @@
     "targetStatus": "conditional_not_supported_yet",
     "latestReadback": {
       "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 84,
-      "workflowRunId": 46575596992,
-      "capturedAt": "2026-12-01T04:25:27Z",
+      "runNumber": 85,
+      "workflowRunId": 46576642229,
+      "capturedAt": "2026-12-01T04:34:15Z",
       "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
-      "productDevelopmentSha": "b24c9dc3b03125e625da8fe8071a01b314081449",
+      "productDevelopmentSha": "8aae9f4da1344c8762a6e6724a074f6c5144d24e",
       "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
       "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
       "registeredIds": 125,
@@ -4089,9 +4089,9 @@
         ],
         "humanDispositions": 0
       },
-      "artifactId": 15452114291,
-      "artifactDigest": "sha256:d2332685a2ca1aa57e08e630452f0fc17fab978941d6abc567a021ae053f5a0b",
-      "artifactExpiresAt": "2026-12-15T04:25:28Z",
+      "artifactId": 15452583981,
+      "artifactDigest": "sha256:5b9a330f5ef3b4b68134259c08edf032a41943392d49af20609421dcfda5a322",
+      "artifactExpiresAt": "2026-12-15T04:34:17Z",
       "conclusion": "success",
       "elapsedSecondsMeaning": "automation_only"
     },
@@ -4102,7 +4102,7 @@
       "unreviewed": 68,
       "meaning": "Direct counts from entries[].reconciliation at the exact Product development capture SHA; status counts, not the unique obligation denominator or throughput.",
       "sourceRef": "development",
-      "sourceSha": "b24c9dc3b03125e625da8fe8071a01b314081449"
+      "sourceSha": "8aae9f4da1344c8762a6e6724a074f6c5144d24e"
     },
     "measurement": {
       "humanActiveMinutes": "not_measured",
