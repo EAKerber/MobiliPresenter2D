@@ -82,6 +82,8 @@
 
   const sceneBase = document.getElementById("sceneBase");
   const sceneLayers = document.getElementById("sceneLayers");
+  const sceneViewer = document.getElementById("viewer");
+  const sceneImageFallback = document.getElementById("sceneImageFallback");
   const sceneHotspots = document.getElementById("sceneHotspots");
   const moduleList = document.getElementById("moduleList");
   const finishSwatches = document.getElementById("finishSwatches");
@@ -97,6 +99,39 @@
   const frontFinishPanel = document.getElementById("frontFinishPanel");
   const stonePanel = document.getElementById("stonePanel");
   const servicesPanel = document.getElementById("servicesPanel");
+
+  if (sceneImageFallback) {
+    const status = sceneImageFallback.querySelector(".scene-image-fallback__status");
+    const description = sceneImageFallback.querySelector(".scene-image-fallback__description");
+    if (status) status.textContent = uiCopy("viewer.scene.fallbackStatus", "Imagem indisponível");
+    if (description) description.textContent = uiCopy("viewer.scene.fallbackDescription", "A composição completa da cozinha não pôde ser exibida.");
+  }
+
+  function coverSceneForUnavailableImage() {
+    if (!sceneViewer || !sceneImageFallback || !sceneImageFallback.hidden) return;
+    sceneViewer.querySelectorAll(".scene-layer, #sceneLayers, #sceneHotspots, #alignmentGrid, #selectionFrame")
+      .forEach((element) => { element.hidden = true; });
+    sceneImageFallback.hidden = false;
+    sceneViewer.dataset.sceneImageUnavailable = "true";
+    sceneViewer.setAttribute("aria-label", uiCopy(
+      "viewer.scene.fallbackAccessibleLabel",
+      "Cena da cozinha indisponível. A composição completa não pôde ser exibida."
+    ));
+  }
+
+  function handleSceneImageError(event) {
+    const image = event.target;
+    if (!image || image.tagName !== "IMG") return;
+    if (image === sceneBase) {
+      coverSceneForUnavailableImage();
+      return;
+    }
+    const layerGroup = image.closest(".layer-group");
+    if (!layerGroup || layerGroup.hidden || layerGroup.classList.contains("is-hidden")) return;
+    coverSceneForUnavailableImage();
+  }
+
+  sceneViewer?.addEventListener("error", handleSceneImageError, true);
   const summaryPanel = document.getElementById("summaryPanel");
   const lightingToggle = document.getElementById("lightingToggle");
   const configurationAnnouncement = document.getElementById("configurationAnnouncement");
@@ -2267,6 +2302,13 @@
     renderCurrentValue(resolved);
     syncStep(resolved);
     syncPinnedSceneUi();
+    const visibleImages = [
+      sceneBase,
+      ...Array.from(sceneLayers.querySelectorAll(".layer-group:not(.is-hidden):not([hidden]) img"))
+    ].filter(Boolean);
+    if (visibleImages.some((image) => (image.currentSrc || image.src) && image.complete && image.naturalWidth === 0)) {
+      coverSceneForUnavailableImage();
+    }
   }
 
   function setEntityVisibility(entityId, isVisible) {

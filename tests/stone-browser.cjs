@@ -665,6 +665,54 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     await screenshot('03-viewer-shared-scene');
   }
 
+  const fallbackPage = await browser.newPage({
+    storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,
+    viewport: {width: 1366, height: 900}
+  });
+  const fallbackPageErrors = [];
+  fallbackPage.on('pageerror', error => fallbackPageErrors.push(error.message));
+  await fallbackPage.route('**/assets/kitchen/base.png', route => route.fulfill({
+    status: 404,
+    contentType: 'text/plain',
+    body: 'Stone injected missing base image'
+  }));
+  const fallbackResponse = await fallbackPage.goto(targetUrl, {waitUntil: 'domcontentloaded', timeout: 15000});
+  assertConfiguratorResponse(fallbackPage.url(), fallbackResponse?.status());
+  await fallbackPage.locator('#sceneImageFallback[role="alert"]').waitFor({state: 'visible', timeout: 10000});
+  const configuratorImageFallback = await fallbackPage.evaluate(() => {
+    const stage = document.querySelector('#viewer');
+    const fallback = document.querySelector('#sceneImageFallback');
+    return {
+      visible: Boolean(fallback && !fallback.hidden && getComputedStyle(fallback).display !== 'none'),
+      unavailable: stage?.dataset.sceneImageUnavailable === 'true',
+      accessibleName: stage?.getAttribute('aria-label'),
+      baseHidden: document.querySelector('#sceneBase')?.hidden,
+      baseDisplay: getComputedStyle(document.querySelector('#sceneBase')).display,
+      layersHidden: document.querySelector('#sceneLayers')?.hidden,
+      hotspotsHidden: document.querySelector('#sceneHotspots')?.hidden,
+      hotspotsDisplay: getComputedStyle(document.querySelector('#sceneHotspots')).display,
+      selectionFrameHidden: document.querySelector('#selectionFrame')?.hidden,
+      selectionFrameDisplay: getComputedStyle(document.querySelector('#selectionFrame')).display,
+      gridHidden: document.querySelector('#alignmentGrid')?.hidden,
+      gridDisplay: getComputedStyle(document.querySelector('#alignmentGrid')).display
+    };
+  });
+  assert.equal(configuratorImageFallback.visible, true, 'Configurator exposes the accessible fallback for a missing base image');
+  assert.equal(configuratorImageFallback.unavailable, true);
+  assert.equal(configuratorImageFallback.accessibleName,
+    'Cena da cozinha indisponível. A composição completa não pôde ser exibida.');
+  assert.equal(configuratorImageFallback.baseHidden, true);
+  assert.equal(configuratorImageFallback.baseDisplay, 'none');
+  assert.equal(configuratorImageFallback.layersHidden, true);
+  assert.equal(configuratorImageFallback.hotspotsHidden, true);
+  assert.equal(configuratorImageFallback.hotspotsDisplay, 'none');
+  assert.equal(configuratorImageFallback.selectionFrameHidden, true);
+  assert.equal(configuratorImageFallback.selectionFrameDisplay, 'none');
+  assert.equal(configuratorImageFallback.gridHidden, true);
+  assert.equal(configuratorImageFallback.gridDisplay, 'none');
+  assert.deepEqual(fallbackPageErrors, [], 'missing scene art must not raise application exceptions');
+  await fallbackPage.close();
+
   assert.deepEqual(errors, [], 'browser console must remain clean');
   fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify({
     status: 'PASS',
@@ -679,6 +727,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     configuratorSceneCssContract,
     viewerSceneCssContract,
     configuratorKeyboardContract,
+    configuratorImageFallback,
     defaultContract,
     samplePoints: {leftPoint, rightPoint},
     matrix: {offBase, offAfterStone, offAfterMdf, onBase, onAfterMdf, onAfterStone},

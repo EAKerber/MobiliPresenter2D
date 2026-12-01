@@ -27,8 +27,8 @@
       document.documentElement.dataset.layoutProfile =
         window.CasaModulesLayoutProfiles.profileForWidth(window.innerWidth);
     </script>
-    <link rel="stylesheet" href="/core/scene-component.css?v=cmp014-scene-structure-v1" />
-    <link rel="stylesheet" href="styles.css?v=runtime-v43" />
+    <link rel="stylesheet" href="/core/scene-component.css?v=cmp014-scene-structure-v2" />
+    <link rel="stylesheet" href="styles.css?v=runtime-v44" />
     <style>
       html:is([data-layout-profile="stacked"], [data-layout-profile="compact"]) body.is-mobile-scene-pinned.is-mobile-scene-transparent .viewer-card {
         background: transparent;
@@ -93,6 +93,11 @@
           <div id="sceneHotspots" class="scene-hotspots" aria-label="Módulos selecionáveis na cena"></div>
           <div class="alignment-grid" id="alignmentGrid" aria-hidden="true"></div>
           <div class="selection-frame" id="selectionFrame" aria-hidden="true"></div>
+          <div id="sceneImageFallback" class="scene-image-fallback" role="alert" hidden>
+            <span class="scene-image-fallback__icon" aria-hidden="true">▧</span>
+            <span class="scene-image-fallback__status">Imagem indisponível</span>
+            <span class="scene-image-fallback__description">A composição completa da cozinha não pôde ser exibida.</span>
+          </div>
         </div>
 
         <footer class="viewer-card__footer">
@@ -217,36 +222,36 @@
       </aside>
     </main>
 
-    <script src="data/scene-data.js?v=runtime-v43"></script>
-    <script src="data/catalog-data.js?v=runtime-v43"></script>
+    <script src="data/scene-data.js?v=runtime-v44"></script>
+    <script src="data/catalog-data.js?v=runtime-v44"></script>
     <script src="data/configurator-settings.js?v=admin-config-v2"></script>
     <script src="data/hierarchy-defaults.js?v=hierarchy-defaults-v2"></script>
-    <script src="data/mock-price-book.js?v=runtime-v43"></script>
-    <script src="data/mask-data.js?v=runtime-v43"></script>
-    <script src="core/state.js?v=runtime-v43"></script>
-    <script src="core/visibility.js?v=runtime-v43"></script>
-    <script src="core/validation.js?v=runtime-v43"></script>
-    <script src="core/fingerprint.js?v=runtime-v43"></script>
-    <script src="core/finishes.js?v=runtime-v43"></script>
-    <script src="core/scene-geometry.js?v=runtime-v43"></script>
-    <script src="core/technical-drawings.js?v=runtime-v43"></script>
-    <script src="core/scene-component.js?v=runtime-v43"></script>
-    <script src="core/pricing-contract.js?v=runtime-v43"></script>
-    <script src="core/pricing.js?v=runtime-v43"></script>
+    <script src="data/mock-price-book.js?v=runtime-v44"></script>
+    <script src="data/mask-data.js?v=runtime-v44"></script>
+    <script src="core/state.js?v=runtime-v44"></script>
+    <script src="core/visibility.js?v=runtime-v44"></script>
+    <script src="core/validation.js?v=runtime-v44"></script>
+    <script src="core/fingerprint.js?v=runtime-v44"></script>
+    <script src="core/finishes.js?v=runtime-v44"></script>
+    <script src="core/scene-geometry.js?v=runtime-v44"></script>
+    <script src="core/technical-drawings.js?v=runtime-v44"></script>
+    <script src="core/scene-component.js?v=runtime-v44"></script>
+    <script src="core/pricing-contract.js?v=runtime-v44"></script>
+    <script src="core/pricing.js?v=runtime-v44"></script>
     <script src="core/item-capabilities.js?v=cp-sd-01a-v1"></script>
     <script src="core/configuration.js?v=admin-config-v9"></script>
-    <script src="core/flow-model.js?v=runtime-v43"></script>
+    <script src="core/flow-model.js?v=runtime-v44"></script>
     <script src="core/presentation-contract.js?v=cp-sd-01c1-v1"></script>
     <script src="data/presentation-policy-defaults.js?v=cp-sd-01c1-v1"></script>
   <script src="core/hierarchy-administration.js?v=cp-sd-06a2a1b-v1"></script>
   <script src="core/administration-v5.js?v=cp-sd-06a2a1b-v1"></script>
   <script src="core/published-buyer-projection.js?v=buyer-module-dimensions-v1"></script>
-    <script src="core/flow-layout.js?v=runtime-v43"></script>
+    <script src="core/flow-layout.js?v=runtime-v44"></script>
     <script src="core/runtime-contracts.js?v=runtime-contracts-v2"></script>
     <script src="core/keyboard-shortcuts.js?v=keyboard-v4"></script>
-    <script src="data/stone-data.js?v=runtime-v43"></script>
-    <script src="core/stone.js?v=runtime-v43"></script>
-    <script src="app.js?v=runtime-v43"></script>
+    <script src="data/stone-data.js?v=runtime-v44"></script>
+    <script src="core/stone.js?v=runtime-v44"></script>
+    <script src="app.js?v=runtime-v44"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-logout-confirm-v1"></script>
     <script>
       (() => {
