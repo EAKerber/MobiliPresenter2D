@@ -760,6 +760,59 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   assert.deepEqual(layerFallbackPageErrors, [], 'a missing visible layer must not raise application exceptions');
   await layerFallbackPage.close();
 
+  const configuredImageAsset = await page.evaluate(() => {
+    const image = window.CASA_EM_MODULOS_SCENE?.entities.find(entity => entity.id === 'module-02')?.asset;
+    if (!image) throw new Error('scene fixture needs an existing alternative module image');
+    return image;
+  });
+  const imageAssetConsumerPage = await browser.newPage({
+    storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,
+    viewport: {width: 1366, height: 900}
+  });
+  const imageAssetConsumerPageErrors = [];
+  imageAssetConsumerPage.on('pageerror', error => imageAssetConsumerPageErrors.push(error.message));
+  let overriddenImageAssetPayload = null;
+  await imageAssetConsumerPage.route('**/api/buyer-configuration', async route => {
+    const response = await route.fetch();
+    const payload = await response.json();
+    assert.equal(payload.schemaVersion, 'BuyerConfiguratorPayload 1.0',
+      'Configurator image-consumption probe starts from the existing validated Buyer DTO');
+    const priorAssets = payload.displaySettings?.objectAssets?.['module-01'];
+    assert(priorAssets, 'validated Buyer DTO carries module-01 object assets');
+    payload.displaySettings.objectAssets['module-01'] = {
+      ...priorAssets,
+      imageAsset: configuredImageAsset
+    };
+    overriddenImageAssetPayload = {
+      moduleId: 'module-01',
+      imageAsset: configuredImageAsset,
+      schemaVersion: payload.schemaVersion
+    };
+    await route.fulfill({response, body: JSON.stringify(payload)});
+  });
+  const imageAssetConsumerResponse = await imageAssetConsumerPage.goto(targetUrl, {
+    waitUntil: 'domcontentloaded', timeout: 15000
+  });
+  assertConfiguratorResponse(imageAssetConsumerPage.url(), imageAssetConsumerResponse?.status());
+  await imageAssetConsumerPage.waitForFunction(expectedAsset => {
+    const image = document.querySelector('#sceneLayers .layer-group[data-entity-id="module-01"] img');
+    return Boolean(image && image.complete && image.naturalWidth > 0
+      && new URL(image.currentSrc || image.src, location.href).pathname.endsWith('/' + expectedAsset));
+  }, configuredImageAsset, {timeout: 15000});
+  const renderedConfiguredImageAsset = await imageAssetConsumerPage.evaluate(() => {
+    const image = document.querySelector('#sceneLayers .layer-group[data-entity-id="module-01"] img');
+    return image ? {
+      source: new URL(image.currentSrc || image.src, location.href).pathname,
+      loaded: image.complete && image.naturalWidth > 0
+    } : null;
+  });
+  assert(overriddenImageAssetPayload, 'Configurator requested the validated DTO whose asset was overridden read-only');
+  assert.equal(renderedConfiguredImageAsset?.loaded, true);
+  assert(renderedConfiguredImageAsset.source.endsWith('/' + configuredImageAsset),
+    'Configurator renders the DTO-selected imageAsset for the matching scene entity');
+  assert.deepEqual(imageAssetConsumerPageErrors, [], 'configured image consumption must not raise application exceptions');
+  await imageAssetConsumerPage.close();
+
   assert.deepEqual(errors, [], 'browser console must remain clean');
   fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify({
     status: 'PASS',
