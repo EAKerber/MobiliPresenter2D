@@ -338,21 +338,28 @@ async function main() {
     }
     await page.locator('[data-object-tab="assets"]').click();
     const assetCard = page.locator(`[data-asset-object-id="${objectId}"]`);
+    const sceneImage = assetCard.locator('[data-object-asset="imageAsset"]');
     const detailImage = assetCard.locator('[data-object-asset="detailImageAsset"]');
     const maskImage = assetCard.locator('[data-object-asset="maskAsset"]');
+    assert.equal(await sceneImage.isDisabled(), false, "scene object permits a scene-image selection");
     assert.equal(await detailImage.isDisabled(), false, "scene object permits a detail-asset selection");
     assert.equal(await maskImage.isDisabled(), false, "scene object permits a mask selection");
+    const sceneImageChoice = await sceneImage.locator("option").evaluateAll((options, previous) =>
+      options.map((option) => option.value).find((value) => value && value !== previous),
+      beforeObjectEdit.objectAssets[objectId].imageAsset);
     const detailChoice = await detailImage.locator("option").evaluateAll((options, previous) =>
       options.map((option) => option.value).find((value) => value && value !== previous),
       beforeObjectEdit.objectAssets[objectId].detailImageAsset);
     const maskChoice = await maskImage.locator("option").evaluateAll((options, previous) =>
       options.map((option) => option.value).find((value) => value && value !== previous),
       beforeObjectEdit.objectAssets[objectId].maskAsset);
+    assert.ok(sceneImageChoice, "fixture exposes an alternative existing scene image");
     assert.ok(detailChoice, "fixture exposes an alternative existing scene detail asset");
     assert.ok(maskChoice, "fixture exposes an alternative existing scene mask");
+    await sceneImage.selectOption(sceneImageChoice);
     await detailImage.selectOption(detailChoice);
     await maskImage.selectOption(maskChoice);
-    assert.equal(putCount, 6, "object text and asset edits remain a draft before Save");
+    assert.equal(putCount, 6, "object text and all three asset edits remain a draft before Save");
     assert.deepEqual(current, beforeObjectEdit, "draft edits do not change persisted fixture data");
 
     const expectedObjectSave = administrationV5.normalize({
@@ -363,6 +370,7 @@ async function main() {
         ...beforeObjectEdit.objectAssets,
         [objectId]: {
           ...beforeObjectEdit.objectAssets[objectId],
+          imageAsset: sceneImageChoice,
           detailImageAsset: detailChoice,
           maskAsset: maskChoice
         }
@@ -373,10 +381,11 @@ async function main() {
     assert.equal(putCount, 7);
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA);
     assert.deepEqual(lastPut.objects[objectId], objectCopy, "PUT carries all five authored object fields");
+    assert.equal(lastPut.objectAssets[objectId].imageAsset, sceneImageChoice);
     assert.equal(lastPut.objectAssets[objectId].detailImageAsset, detailChoice);
     assert.equal(lastPut.objectAssets[objectId].maskAsset, maskChoice);
     assert.deepEqual(current, expectedObjectSave,
-      "normalized V5 write/readback changes only the selected object, detail image, mask and revision");
+      "normalized V5 write/readback changes only the selected object, three asset paths and revision");
 
     await page.reload({ waitUntil: "networkidle" });
     await page.locator('[data-admin-tab="objects"]').click();
@@ -387,6 +396,7 @@ async function main() {
         "fresh Admin reload preserves " + field);
     }
     await page.locator('[data-object-tab="assets"]').click();
+    assert.equal(await sceneImage.inputValue(), sceneImageChoice, "fresh reload preserves selected scene image");
     assert.equal(await detailImage.inputValue(), detailChoice, "fresh reload preserves selected detail asset");
     assert.equal(await maskImage.inputValue(), maskChoice, "fresh reload preserves selected scene mask");
     assert.equal(putCount, 7, "reload never issues an extra write");

@@ -54,7 +54,7 @@ Selected tab, paging, selected object, previews, and the unsaved local draft are
 - `app/tools/test-v5-normal-save.js`: conditional write/readback failure modes, revision conflicts, and mocked concurrent-edit race.
 - `tests/admin-v5-save-browser.cjs`: browser save flow, structural edits, pricing, conflict, and readback mismatch with stubbed auth/API. Its fixture differs between main and development.
 
-The browser harness does not exercise every form control. A focused round-trip now covers finish scope and module association (see the exact-head follow-up below); remaining focused gaps include other object asset choices beyond the tested detail-image and mask pair, material creation/removal, the finish enabled toggle and all availability guards, initial-state controls, dependencies, events, and assertions that every immutable V5 field survives unrelated edits. The fake-store race does not establish real Netlify Blob concurrency.
+The browser harness does not exercise every form control. A focused round-trip now covers finish scope and module association (see the exact-head follow-up below); remaining focused gaps include other valid asset choices beyond one tested scene image/detail-image/mask triplet, material creation/removal, the finish enabled toggle and all availability guards, initial-state controls, dependencies, events, and assertions that every immutable V5 field survives unrelated edits. The fake-store race does not establish real Netlify Blob concurrency.
 
 ## Remaining work
 
@@ -72,16 +72,16 @@ The focused extension of `tests/admin-v5-save-browser.cjs` covers the following 
 
 | Assertion group | Contract / risk | Consumer and state |
 |---|---|---|
-| OBJ-DRAFT | Editing title, description, benefits, components, requirements, detail-image and scene-mask selections is local until explicit Save; no fixture PUT or mutation. | Admin object form, existing validated V5 |
-| OBJ-SAVE | Native V5 PUT carries the five authored fields and selected detail image and mask; normalized readback equals the previous entire document with only the expected object, those two asset paths and revision changes. | Admin Save and in-memory V5 endpoint; catches unrelated field loss and schema downgrade |
-| OBJ-RELOAD | Fresh GET/reload restores the five fields and chosen detail image and scene mask without additional write. | Admin initialization from persisted fixture |
+| OBJ-DRAFT | Editing title, description, benefits, components, requirements, scene-image, detail-image and scene-mask selections is local until explicit Save; no fixture PUT or mutation. | Admin object form, existing validated V5 |
+| OBJ-SAVE | Native V5 PUT carries the five authored fields and all three selected asset paths; normalized readback equals the previous entire document with only the expected object, those three asset paths and revision changes. | Admin Save and in-memory V5 endpoint; catches unrelated field loss and schema downgrade |
+| OBJ-RELOAD | Fresh GET/reload restores the five fields and chosen scene image, detail image and scene mask without additional write. | Admin initialization from persisted fixture |
 | OBJ-NONSCENE | All three asset controls remain disabled and have a policy description for a non-scene catalog item. | Admin asset form, catalog/scene boundary |
 
-The test uses existing catalog/scene asset options and synthetic object-copy values. It does not modify actual data, prove hosted Identity/Blob, or exercise every possible image/mask choice. No workflow is added: `.github/workflows/admin-hierarchy-browser.yml` runs the fixture on matching PR paths.
+The focused object-asset round-trip selects one alternate existing catalog/scene path for each exposed field: `imageAsset`, `detailImageAsset` and `maskAsset`. The test uses synthetic object-copy values and an in-memory V5 fixture. It does not modify actual data, prove hosted Identity/Blob, or exercise every possible asset choice. No workflow is added: `.github/workflows/admin-hierarchy-browser.yml` runs the fixture on matching PR paths.
 
 ### Exact-head readback for object authoring
 
-PR #611 head `678dc485e2875f8bab5badbc31a45fbf87054150` passed Admin hierarchy browser `46223308188` and development impact `46223308403`; squash integrated in development at `98e782858da04ede0ef5bcb094d6fb0ee1e03df8`. OBJ-DRAFT/SAVE/RELOAD/NONSCENE are proven for the tested fixture. Other image/mask options and live provider behavior remain separate.
+PR #611 head `678dc485e2875f8bab5badbc31a45fbf87054150` passed Admin hierarchy browser `46223308188` and development impact `46223308403`; squash integrated in development at `98e782858da04ede0ef5bcb094d6fb0ee1e03df8`. OBJ-DRAFT/SAVE/RELOAD/NONSCENE are proven for the tested fixture's five authored fields and detail image. PR #759 later added the scene-mask field; live provider behavior remains separate.
 
 ## Initial-state and nominal-dimension contract — DOM-001 / TST-002
 
@@ -141,6 +141,10 @@ Initial reproduction PR #618 head `4b1d7efd483e9f09e5c4073130e57169e9d8d9be` use
 The previous candidate head `6995107bc066f1ca1d01a274cc96395c985a6f68` had a separate ARC-13 inventory failure: `admin.loadState.bootstrapFailures.network` lacked a proven consumer sink (run `46227736565`, job `141236465478`). The #622 classifier change does not establish this sink. This candidate has since been combined with current development; exact-head gates must be rerun, and the ARC-13 failure must be resolved or shown stale before merging #618.
 
 
-### Scene mask asset round-trip — candidate
+### Scene mask asset round-trip — verified
 
-This PR extends the existing object-authoring scenario to choose a different valid scene `maskAsset` while retaining the detail-image change. It asserts draft-only behavior, the exact native V5 PUT/readback delta, and restoration after a fresh Admin reload. The same real Admin hierarchy browser workflow owns the assertion. Treat this as candidate coverage until the exact-head Actions result passes; DOM-001 remains partial for the broader form, compatibility/defaults, route closure, and hosted Identity/Blob proof.
+PR #759 head `e2027c76c6ea7ca86e0bce5c1e937ba888111415` passed Admin hierarchy browser run `46583408227` (including “Verify native v5 admin Save and exact readback”) and development impact run `46583408312`, then squash-integrated into development at `3df57d88e2713030d7fd8aa5c50fedaab8b82515`. The test verifies draft-only behavior, the exact native V5 PUT/readback delta, and restoration after fresh Admin reload for `detailImageAsset` and `maskAsset`. It does not prove hosted Identity/Blob behavior.
+
+### Scene image asset round-trip — current candidate
+
+The current PR adds `imageAsset` to the same bounded triplet, so all three exposed object-asset selectors are checked in one draft → V5 save/readback → fresh reload transaction. The exact-head Admin hierarchy browser result is pending; DOM-001 remains partial for the broader form, compatibility/defaults, route closure, hosted Identity/Blob proof, and actual Configurator rendering of the selected image.
