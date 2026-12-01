@@ -46,9 +46,19 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
 
   const settle = () => page.waitForTimeout(350);
   const screenshot = name => page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'});
-  const inspectSceneCss = async (hotspotSelector, sceneSelector) => {
-    await page.locator(hotspotSelector).first().hover();
+  const inspectSceneCss = async sceneSelector => {
     const result = await page.evaluate(sceneSelector => {
+      const contextualSkinRules = [];
+      const collectRules = rules => Array.from(rules || []).forEach(rule => {
+        if (rule.selectorText?.includes('.scene-hotspot:hover::after')
+          && rule.selectorText.includes('.scene-hotspot:focus-visible::after')) {
+          contextualSkinRules.push(rule.style);
+        }
+        if (rule.cssRules) collectRules(rule.cssRules);
+      });
+      [...document.styleSheets].forEach(sheet => {
+        try { collectRules(sheet.cssRules); } catch {}
+      });
       const style = selector => {
         const element = document.querySelector(selector);
         if (!element) return null;
@@ -73,7 +83,6 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
       };
       const sharedSheet = [...document.querySelectorAll('link[rel="stylesheet"]')]
         .find(link => new URL(link.href).pathname === '/core/scene-component.css');
-      const hotspot = document.querySelector('.scene-hotspot:hover');
       const sceneRect = document.querySelector(sceneSelector)?.getBoundingClientRect();
       const bounds = selector => {
         const rect = document.querySelector(selector)?.getBoundingClientRect();
@@ -95,10 +104,12 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
         sceneBounds: sceneRect ? {width: sceneRect.width, height: sceneRect.height} : null,
         fullBounds: ['.scene-layer', '.layer-group', '.layer-group img', '.finish-layer', '.scene-hotspots']
           .map(selector => bounds(selector)),
-        hotspotHoverBackground: hotspot ? getComputedStyle(hotspot, '::after').backgroundColor : null
+        contextualSkin: contextualSkinRules.map(rule => ({
+          borderColor: rule.getPropertyValue('border-color'),
+          background: rule.getPropertyValue('background')
+        }))
       };
     }, sceneSelector);
-    await page.mouse.move(0, 0);
     return result;
   };
   const assertSceneCssStructure = (contract, consumer) => {
@@ -122,9 +133,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     assert.equal(contract.hotspot.minWidth, '28px', `${consumer} hotspot keeps the shared minimum hit width`);
     assert.equal(contract.hotspot.minHeight, '28px', `${consumer} hotspot keeps the shared minimum hit height`);
     assert.equal(contract.hotspot.pointerEvents, 'auto', `${consumer} hotspot remains interactive`);
-    assert(contract.hotspotHoverBackground, `${consumer} retains a visible contextual hover skin`);
+    assert(contract.contextualSkin.length, `${consumer} owns a contextual hotspot hover and focus skin`);
   };
-  const configuratorSceneCssContract = await inspectSceneCss('#sceneHotspots .scene-hotspot:not([hidden])', '#viewer');
+  const configuratorSceneCssContract = await inspectSceneCss('#viewer');
   assertSceneCssStructure(configuratorSceneCssContract, 'Configurator');
   const state = () => page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
   const waitState = predicateSource => page.waitForFunction(source => {
@@ -498,10 +509,10 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
       && Boolean(document.querySelector('#sceneSelection')?.textContent.trim())
     );
 
-    viewerSceneCssContract = await inspectSceneCss('#sceneStage .scene-hotspots .scene-hotspot:not([hidden])', '#sceneStage');
+    viewerSceneCssContract = await inspectSceneCss('#sceneStage');
     assertSceneCssStructure(viewerSceneCssContract, 'Viewer');
-    assert.notEqual(configuratorSceneCssContract.hotspotHoverBackground, viewerSceneCssContract.hotspotHoverBackground,
-      'Configurator and Viewer keep distinct contextual hotspot hover skins');
+    assert.notDeepEqual(configuratorSceneCssContract.contextualSkin, viewerSceneCssContract.contextualSkin,
+      'Configurator and Viewer keep distinct contextual hotspot hover and focus declarations');
 
     viewerSceneContract = await page.evaluate(() => {
       const scene = window.CASA_EM_MODULOS_SCENE;
