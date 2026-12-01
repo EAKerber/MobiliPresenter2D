@@ -4,6 +4,9 @@
 from __future__ import annotations
 
 import argparse
+from collections import Counter
+import hashlib
+import re
 from datetime import datetime, timezone
 import json
 import os
@@ -109,6 +112,25 @@ def make_readback(artifact_dir: Path, args: argparse.Namespace) -> tuple[dict, d
     require(expected_states.issubset(reconciliation.keys()), "snapshot lacks register reconciliation counts")
     counts = {state: int(reconciliation[state]) for state in sorted(expected_states)}
     require(sum(counts.values()) == status["total"], "register reconciliation counts do not sum to 125")
+
+    if getattr(args, "output_only", False):
+        # A projection is still derived from a trusted, prevalidated artifact.
+        # Reject inconsistent inputs without expanding the legacy write path.
+        require(re.fullmatch(r"sha256:[0-9a-f]{64}", args.artifact_digest) is not None, "invalid artifact digest format")
+        captured = datetime.fromisoformat(args.run_started_at.replace("Z", "+00:00"))
+        expires = datetime.fromisoformat(args.artifact_expires_at.replace("Z", "+00:00"))
+        require(captured.tzinfo is not None and expires > captured, "artifact expiry must follow capture")
+        for report in (validation, pilot):
+            require(report.get("invalid_edges") == [] and report.get("dependency_cycles") == [], "missing or inconsistent graph validation")
+        require(all(type(reconciliation[state]) is int and reconciliation[state] >= 0 for state in expected_states), "invalid reconciliation count")
+        raw_observation = {key: value for key, value in observation.items() if key != "observationId"}
+        sealed = hashlib.sha256(json.dumps(raw_observation, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        require(observation.get("observationId") == sealed, "observation seal mismatch")
+        entries = observation.get("entries")
+        require(isinstance(entries, list) and len(entries) == status["total"], "observation entry count mismatch")
+        ids = [entry.get("id") for entry in entries]
+        require(all(isinstance(i, str) and i for i in ids) and len(set(ids)) == len(ids), "invalid or duplicate observation IDs")
+        require(dict(Counter(entry.get("reconciliation") for entry in entries)) == counts, "reconciliation differs from observation entries")
 
     register_summary = {
         "registeredIds": status["total"],
