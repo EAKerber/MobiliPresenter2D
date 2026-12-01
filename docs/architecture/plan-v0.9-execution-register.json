@@ -471,14 +471,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/ci/md-004-v5-helper-crosswalk-2026-12-01.md",
+          "sha": "3092faa2e22a956542456692d3464122bf6f9188",
+          "detail": "Bounded MD-004 audit of the two shared V5 helpers across six current workflow consumers. TST-001 Actions run #699 (46576511807), artifact 15452459470 (sha256:190c75df230816d9fb00f5c967f526258c007face020b812a3c7309d870dc919), pins main@7ed8afc and development base@4cd53ca; candidate PR #756 changed only the register and current development@6da20dd differs from its post-merge ref 8aae9f4 only by a register update. Therefore the workflow definitions in the inventory match the current refs. Current helper and workflow source blob SHAs are recorded in the report. The inventory exposes declared commands/triggers but does not prove assertion reachability or redundancy; ARC-15's authoritative list of 21+21 items remains unfound. No gates were changed or claimed executed by this audit."
+        }
+      ],
+      "nextAction": "Localizar a lista autoritativa dos 21 comandos e 21 workflows do baseline ARC-15. Completar workflow→comando→fixture→assertion→contrato para o inventário atual, incluindo arquivos de teste não invocados e diferenças de trigger/path. Comparar setup repetido, duração, falhas/intermitência e cobertura antes de propor consolidação; manter os gates atuais. MD-004 continua parcial até que cada workflow tenha propósito, trigger e garantia explícitos."
     },
     {
       "order": 8,
