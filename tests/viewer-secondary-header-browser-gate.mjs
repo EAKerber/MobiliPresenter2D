@@ -276,6 +276,23 @@ for(const engine of [chromium,webkit]){
    assert.equal(lifecycle.after.mask,lifecycle.before.mask,"finish change preserves mask data");
    assert.notEqual(lifecycle.after.color,lifecycle.before.color,"allowed finish changes the real layer color");
    assert.ok(lifecycle.after.image.includes(lifecycle.texture),"allowed finish changes the real layer texture");
+   const missingMask=await page.evaluate(({modules,publicState,sourceScene})=>{
+     const brokenScene=structuredClone(sourceScene);
+     brokenScene.entities.find(entity=>entity.id==="module-04").finishMaskVariants[0].maskAsset="assets/kitchen/masks/missing-04-06.png";
+     const adapter=window.CASA_PUBLIC_SCENE_ADAPTERS.create({scene:brokenScene,catalog:window.CASA_EM_MODULOS_CATALOG,
+       core:window.CasaModulesCore,visibility:window.CasaModulesVisibility,validation:window.CasaModulesValidation,
+       publicModules:modules,publicState});
+     const target=document.createElement("section");target.id="sceneMissingMaskProbe";document.body.append(target);
+     adapter.mount(target);
+     return {fallbackVisible:!target.querySelector(".scene-image-fallback").hidden,
+       hotspotsHidden:target.querySelector(".scene-hotspots").hidden,
+       frameHidden:target.querySelector(".selection-frame").hidden,
+       unavailable:target.dataset.sceneImageUnavailable,
+       label:target.getAttribute("aria-label")};
+   },{modules:hiddenFixture.modules,publicState:hiddenFixture.publicState,sourceScene:scene});
+   assert.deepEqual(missingMask,{fallbackVisible:true,hotspotsHidden:true,frameHidden:true,unavailable:"true",
+     label:"Cena da cozinha indisponível. A composição completa não pôde ser exibida."},
+     "a missing resolved finish mask fails closed instead of applying a finish through a stale mask");
    assert.deepEqual(errors,[]);
   }finally{await sceneContext.close();}
   const missingAssetContext=await browser.newContext({viewport:{width:390,height:844}});
@@ -297,3 +314,4 @@ for(const engine of [chromium,webkit]){
 }
 await writeFile(artifact+"/report.json",JSON.stringify({schema:"ViewerSecondaryHeaderGate0.1",results},null,2));
 console.log("VIEWER_NAV005_RESULT PASS "+results.length+"/20");
+
