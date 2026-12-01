@@ -1,5 +1,14 @@
 # Viewer público: fronteira e migração
 
+## 2026-12-01 — estado atual do renderer compartilhado
+
+Na árvore atual, `app/core/scene-component.js` é consumido pelo Configurator e pelo Viewer. O Configurator o chama de `app/app.js`; o Viewer o recebe pelo adapter de `app/viewer/scene-adapters.js`. `scene-geometry.js` é consumido diretamente pelo componente comum. O shell-fonte `architecture/pages/viewer.page.html` é compilado para `app/viewer/index.html`, não uma terceira rota em runtime.
+
+Compartilhar essas primitivas não torna as páginas equivalentes: filtros, z-index, seleção, acabamento e estado comercial continuam no Configurator; o Viewer mantém adapter, estado e projeção pública próprios. O componente não autoriza acesso nem seleciona dados publicados. A leitura de source pins, carregadores, estilos, testes e limites está em [CMP-001 — subinventário da cena compartilhada](../../docs/architecture/cmp-001-scene-subinventory-2026-11-26.md), atualizado com as referências de Product `main@7ed8afc`, `development@9e871cdc` e Design System `main@9613116`.
+
+As anotações datadas abaixo preservam o estado observado em cada época. Em especial, as linhas de 2026-10-08 que descrevem o componente como exclusivo do Viewer são históricas; a topologia atual é a registrada nesta seção e no subinventário. Esta atualização é documental: não altera runtime nem declara paridade visual ou lifecycle validado.
+
+
 ## 2026-10-11 — dados publicados no Deploy Preview
 
 O Deploy Preview isolado pode não ter a publicação v5 no próprio Netlify Blobs. Em `deploy-preview`, quando o Blob do deploy está ausente, `/api/public-modules` consulta a URL principal do site e lê somente o endpoint público `/api/public-modules`, que já entrega `PublicModulePresentation2D 0.1` por allowlist. O preview valida o schema recebido, não lê o Blob de produção, não chama `/api/configuration` e não usa fixtures. Se a publicação pública não estiver disponível ou válida, responde 503. Uma publicação própria válida do preview continua tendo precedência.

@@ -2,6 +2,66 @@
 
 **Estado:** parcial — este documento cobre a família de cena e hotspots, não todo o inventário operacional de componentes.
 
+
+## Leitura atual — 2026-12-01 — recorte da cena compartilhada
+
+Este checkpoint atualiza o estado das fontes e fecha a busca de carregadores/chamadores apenas para `scene-component.js` e `scene-geometry.js`. **CMP-001 continua partial**: os demais componentes e rotas do DoD, o owner humano e as relações completas de texto/eventos/autorização ainda não foram fechados.
+
+### Referências e proveniência
+
+- Product `main@7ed8afca55270793ba2e1efc1c29226c86624706`, tree `7049a004ec119c089741e5aae05685009ff49738`.
+- Product `development@9e871cdc33f551231f07d863991044ba6713053b`, tree `71e50e9845d1af8689a5287a3d7f7639e37e12a2`. O snapshot M2D run #79 capturou o pai `189772c89687129dca55b7d18496e4e33c078a72`; o único commit seguinte alterou `docs/architecture/plan-v0.9-execution-register.json` para sincronizar readback, sem alterar o código desta cena.
+- Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c`; plano v0.9 blob `59bb530b14172eb9772b9f89bb62272173f4381c`.
+- Os caminhos abaixo foram verificados nas árvores exatas de main e development. Blobs iguais são apresentados uma vez; os diferentes indicam variante de destino.
+
+| Papel | Arquivo | development | main |
+|---|---|---|---|
+| Primitiva compartilhada | `app/core/scene-component.js` | `6fa00bb31d2ecd3eeccb1d0e5eabcf410acdcab6` | igual |
+| Geometria usada pela primitiva | `app/core/scene-geometry.js` | `91f5d37d72c4183d1bb38695fbf74c67a110c8b0` | igual |
+| Consumidor Configurator | `app/app.js` | `ab562033175a6b7aa7cd9868e610655297ad5447` | igual |
+| Shell Configurator | `app/config/index.html` | `0d36afc17a5c16ba500989a2358c6ca04371d893` | `981b1be97ce6086ce97f63642b8e3c1f07bfcf19` |
+| Adapter Viewer | `app/viewer/scene-adapters.js` | `2bc8f6af0c174708bdad469ae78d5288462aadb8` | `a9c981b3b9cf5a9dfd0c7cd190ae41431d4faa61` |
+| Shell Viewer | `app/viewer/index.html` | `ae6e8652d7d4429e7ab4e872850b3b9434bd3008` | `14a0a7724dfdd6d484446b84b600a2233a8e97fb` |
+| Entrada pública de dados | `app/viewer/public-data.js` | `fde86e84745daa16e803d769af22f1e6c3857919` | igual |
+| Controlador Viewer | `app/viewer/viewer.js` | `5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c` | `01e295c1be5778daa3f746d73e3bea88c835ffa7` |
+| Guia do Viewer | `app/viewer/INTEGRATION.md` | `3ab4c72949ea1322ac84d5126714877fc88ce376` | igual |
+
+### Carregadores e consumidores confirmados
+
+A busca por `CasaModulesSceneComponent`, `CasaSceneGeometry`, `scene-component.js` e `scene-geometry.js` percorreu os 194 arquivos ativos JS/MJS/CJS/HTML da árvore; também foram distinguidos testes, workflows, artefatos gerados e arquivo histórico. Os carregadores de runtime são:
+
+1. Configurator: `app/config/index.html` carrega geometry antes do componente e do controlador. `app/app.js` liga o global do componente na linha 16 e verifica sua disponibilidade na linha 51; usa layers, hotspots, frame, atualização de hotspots e acabamento (linhas 643, 709, 1396, 1564 e 2203).
+2. Viewer: `app/viewer/index.html` carrega geometry antes do componente, adapter e controlador. `scene-adapters.js` obtém e verifica o componente (48, 221–224), e chama frame/layers/acabamentos/hotspots/visibilidade/teclado (83, 105, 109, 113, 119–120, 164–165 e 185). `viewer.js` cria o adapter público; `public-data.js` continua responsável pela leitura pública allowlisted.
+3. `architecture/pages/viewer.page.html` é a fonte do shell compilado pelo `scripts/compile-primary-pages.mjs` (`59a0d33848e37af3e215383665ddd063c8889249`) para `app/viewer/index.html`; não é um terceiro consumidor em runtime.
+4. O componente importa diretamente apenas `CasaSceneGeometry.boundsToPercent` e `resolveMarkerPlacement`. Nenhum outro chamador ativo direto da geometria foi encontrado. `app/tools/test-core.js`, `app/viewer/scene-adapters.test.mjs` e `tests/ci/viewer-base-price-trigger-contract.test.cjs` são suporte/gates, não consumidores de produto. O duplicado sob `docs/reconciliation/main-authority/public-legacy/public-prototype/` é arquivo histórico fora do runtime.
+
+A busca fecha a lista observada de carregadores e consumidores ativos deste par de arquivos neste snapshot; não é um recibo de exaustividade para os demais componentes priorizados de CMP-001.
+
+### Contrato, variações e limites
+
+- O módulo compartilhado recebe dados e elementos do consumidor e compõe DOM de camadas/máscaras, hotspots acessíveis, frame de seleção e aparência visual de acabamentos. Não é autoridade de catálogo, estado comercial, seleção persistida ou autorização.
+- O Configurator mantém filtro/rótulos, preparação de entidade, asset/máscara e z-index inline; suas regras de material, stone/plinth/oclusão e controles permanecem da rota.
+- O Viewer usa sua seleção/visibilidade e adapter próprios. A entrada pública permanece no limite de `/api/public-modules`; o componente em si não verifica sessão nem decide o que pode ser publicado.
+- `renderHotspots` deriva rótulo de `referenceLabel`, `number` ou alias e título de `product.title` ou `entity.label`. A autoridade editorial de todos os fallbacks continua aberta. Os controles gerados incluem `aria-label`, `aria-pressed`, `aria-disabled`, `hidden`, `disabled` e `tabIndex`.
+- Classes estruturais produzidas incluem `.layer-group`, `.finish-layer`, `.structure-layer--shadow`, `.structure-layer--highlight`, `.scene-hotspot`, `.scene-hotspot--aerial`, `.scene-hotspot__tag` e `.selection-frame`. O mapa completo selector→folha→rota→estado continua no CSS-00 e não foi refeito aqui.
+- `bindKeyboard` registra listener `keydown` no documento; o adapter Viewer usa guard local `keyboardBound`. O módulo não expõe `dispose`. Acúmulo após remount continua hipótese não reproduzida. O Configurator preserva seu fluxo de atalhos próprio.
+- O owner técnico é o módulo compartilhado; owner humano permanece desconhecido. Autorização de rota, comportamento hospedado e equivalência visual completa não foram validados neste recorte.
+
+### CSS e correção de uma leitura anterior
+
+No Configurator, `app/config/index.html` contém `<base href="/">`; portanto `href="styles.css"` resolve para `/styles.css` (`app/styles.css`), e não `/config/styles.css`. A afirmação no checkpoint histórico de 26/11 de que `config/styles.css` estava ausente foi uma leitura incorreta que ignorou o elemento `base`; não deve ser reutilizada. `app/styles.css` tem blob `02c82a1a925c5b672a2e625b861b4a79f2630f43` em ambos os destinos. O tema carregado por `/ui-theme.css` varia: development `4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15`, main `2a4f7029637b76f97b2df24ff747ecdaa499a838`.
+
+O Viewer usa `/public-theme.css` (`b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40` nos dois destinos), `viewer/viewer.css` (`5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5` nos dois) e `/ui-theme.css` (pins acima). Os valores de query-string mudam entre shells; este inventário não certifica equivalência de estilo.
+
+### Testes e validação observada em 2026-12-01
+
+- `node --test app/viewer/scene-adapters.test.mjs`: 17/17 passaram. O teste carrega a fonte do componente, mas substitui métodos do renderer por stubs; cobre adapter/projeção/asset fallback, não montagem real do renderer nos dois consumidores.
+- `node app/tools/test-core.js`: passou; fingerprint `scene2d-b28863e8`, 17 entidades, 8 controláveis. Verifica contratos estáticos/reachability, não ciclo de vida ou comportamento completo.
+- `tests/stone-browser.cjs` e `tests/mobile-pip-main-browser.cjs` não foram executados neste recorte documental; seus limites permanecem como no mapeamento histórico.
+- CMP-014 continua aberto: ainda requer teste focal com componente real nos dois consumidores, estados de máscara/fallback, teclado/foco e lifecycle. CMP-001 continua **partial**, limitado aqui à família compartilhada de cena.
+
+## Evidência histórica — 2026-11-26
+
 ## Referências fixadas
 
 - Plano: `MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md` em `EAKerber/MobiliPresenter2D_DesignSystem@026c6c4f4d9a6d29102a241862afdb50c35de147`; blob do plano `59bb530b14172eb9772b9f89bb62272173f4381c`.
