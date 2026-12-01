@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,9 +23,14 @@ class ReadbackProjectionTests(unittest.TestCase):
             "observation": {"refs": self.refs, "observationId": "fixture", "planPinMatches": True, "sourceBlobs": {"plan": self.plan}},
             "validation": {"observation_integrity": "PASS", "planPinMatches": True, "planCheck": {"complete": True}, "invalid_edges": [], "dependency_cycles": []},
             "status": {"observationId": "fixture", "refs": self.refs, "total": 125, "registered_claims_not_independent_validation": {"reconciliation": {"done": 22, "partial": 34, "unreviewed": 69}}},
-            "pilot-candidates": {"candidates": [{"id": "TST-002", "state": "asserted_dependency_pending"}], "edges": [], "bites": []},
+            "pilot-candidates": {"invalid_edges": [], "dependency_cycles": [], "candidates": [{"id": "TST-002", "state": "asserted_dependency_pending"}], "edges": [], "bites": []},
             "pilot-notes": {"reviewLedger": [{"reviewerType": "agent"}]},
         }
+        self.files["observation"]["entries"] = [
+            {"id": f"FIX-{i:03}", "reconciliation": state}
+            for i, state in enumerate(["done"] * 22 + ["partial"] * 34 + ["unreviewed"] * 69)
+        ]
+        self.reseal()
         self.register = self.root / "docs/architecture/plan-v0.9-execution-register.json"
         self.register.parent.mkdir(parents=True)
         self.register.write_text(json.dumps({"schema": "PlanV09OperationalRegister/1", "planSource": {"blobSha": self.plan}, "entries": [{"id": "TST-002", "reconciliation": "partial"}], "pilotControl": {"version": "M2D-V5-125ID/1", "nextAction": "keep"}}), encoding="utf-8")
@@ -32,6 +38,12 @@ class ReadbackProjectionTests(unittest.TestCase):
         self.output = self.root / "github-output"
         self.output.write_text("existing=true\n", encoding="utf-8")
         self.args = ["--artifact-dir", str(self.art), "--repo", str(self.root), "--run-id", "123", "--run-number", "4", "--run-started-at", "2026-11-30T00:00:00Z", "--product-main-sha", self.refs["main"], "--product-development-sha", self.refs["development"], "--design-system-main-sha", self.refs["designSystem"], "--artifact-id", "456", "--artifact-digest", "sha256:" + "e" * 64, "--artifact-expires-at", "2026-12-14T00:00:00Z"]
+
+    def reseal(self):
+        observation = self.files["observation"]
+        raw = {key: value for key, value in observation.items() if key != "observationId"}
+        observation["observationId"] = hashlib.sha256(json.dumps(raw, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+        self.files["status"]["observationId"] = observation["observationId"]
 
     def run_cli(self, *extra, missing=None, units="22"):
         for key, value in self.files.items():
@@ -92,6 +104,38 @@ class ReadbackProjectionTests(unittest.TestCase):
                     self.unchanged()
                 finally:
                     self.files[file][key] = old
+
+    def test_adversarial_projection_inputs(self):
+        cases = [
+            ("status", "registered_claims_not_independent_validation", {"reconciliation": {"done": -1, "partial": 57, "unreviewed": 69}}),
+            ("status", "registered_claims_not_independent_validation", {"reconciliation": {"done": 21, "partial": 35, "unreviewed": 69}}),
+            ("validation", "invalid_edges", None),
+            ("pilot-candidates", "invalid_edges", ["bad"]),
+            ("observation", "entries", []),
+        ]
+        for file, key, value in cases:
+            with self.subTest(file=file, key=key):
+                old = self.files[file][key]
+                self.files[file][key] = value
+                try:
+                    result = self.run_cli("--output-only")
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.unchanged()
+                finally:
+                    self.files[file][key] = old
+        for arg, value in [("--artifact-digest", "sha256:fake"), ("--artifact-expires-at", "2026-11-29T00:00:00Z")]:
+            with self.subTest(arg=arg):
+                index = self.args.index(arg) + 1
+                old = self.args[index]
+                self.args[index] = value
+                try:
+                    result = self.run_cli("--output-only")
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertEqual(result.stdout, "")
+                    self.unchanged()
+                finally:
+                    self.args[index] = old
 
     def test_missing_artifact_and_missing_units(self):
         for kwargs in ({"missing": "pilot-notes"}, {"units": "0"}):
