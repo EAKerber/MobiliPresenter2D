@@ -102,23 +102,28 @@
         stage.dataset.sceneImageUnavailable = "true";
         stage.setAttribute("aria-label", sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
       }
-      sceneComponent.renderLayers(renderScene, base, layers, options.inlineMasks || null, options.assetPrefix || "");
-      const selectedFinishId = core.globalFinishId(sceneState);
-      const baseFinish = finishes.find((finish) => finish.id === selectedFinishId);
-      if (!baseFinish) throw new Error("Acabamento inicial ausente do catálogo: " + selectedFinishId);
-      if (baseFinish && options.inlineMasks && finishApi) sceneComponent.applyFinishAppearance({
-        scene: renderScene, layers, products: sceneProducts, inlineMasks: options.inlineMasks,
-        resolved: resolvedVisibility, finish: baseFinish, finishApi, assetPrefix: options.assetPrefix || ""
-      });
-      sceneComponent.renderHotspots(renderScene, sceneProducts, hotspots, options.assetPrefix || "");
-      layers.querySelectorAll(".layer-group").forEach((layer) => {
-        const result = resolvedVisibility[layer.dataset.entityId];
-        const visible = Boolean(result?.visible);
-        layer.classList.toggle("is-hidden", !visible); layer.setAttribute("aria-hidden", String(!visible));
-      });
-      sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
-      if (selectedId) sceneComponent.renderSelectionFrame(frame, renderScene.entities.find((entity) => entity.id === selectedId), renderScene);
-      else frame.hidden = true;
+      try {
+        sceneComponent.renderLayers(renderScene, base, layers, options.inlineMasks || null, options.assetPrefix || "");
+        const selectedFinishId = core.globalFinishId(sceneState);
+        const baseFinish = finishes.find((finish) => finish.id === selectedFinishId);
+        if (!baseFinish) throw new Error("Acabamento inicial ausente do catálogo: " + selectedFinishId);
+        if (baseFinish && options.inlineMasks && finishApi) sceneComponent.applyFinishAppearance({
+          scene: renderScene, layers, products: sceneProducts, inlineMasks: options.inlineMasks,
+          resolved: resolvedVisibility, finish: baseFinish, finishApi, assetPrefix: options.assetPrefix || ""
+        });
+        sceneComponent.renderHotspots(renderScene, sceneProducts, hotspots, options.assetPrefix || "");
+        layers.querySelectorAll(".layer-group").forEach((layer) => {
+          const result = resolvedVisibility[layer.dataset.entityId];
+          const visible = Boolean(result?.visible);
+          layer.classList.toggle("is-hidden", !visible); layer.setAttribute("aria-hidden", String(!visible));
+        });
+        sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
+        if (selectedId) sceneComponent.renderSelectionFrame(frame, renderScene.entities.find((entity) => entity.id === selectedId), renderScene);
+        else frame.hidden = true;
+      } catch (error) {
+        if (error?.name !== "SceneAssetUnavailableError") throw error;
+        coverScene();
+      }
       if (sceneImageErrorHandler) stage.removeEventListener("error", sceneImageErrorHandler, true);
       sceneImageErrorHandler = (event) => {
         const image = event.target;
@@ -334,3 +339,4 @@
     }
   });
 })(window);
+
