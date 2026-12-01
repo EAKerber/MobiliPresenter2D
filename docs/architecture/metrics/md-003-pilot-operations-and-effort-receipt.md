@@ -51,6 +51,17 @@ O PR é o recibo. Uma linha por fatia relevante basta:
 M2D: IDs/obrigação | dependência: aceita/rejeitada/aberta + motivo | SHA/gate/run ou pendência | esforço ativo/espera/retrabalho (min ou não medido)
 ```
 
+
+### Medição leve e comparável
+
+Para os PRs que compõem a amostra do piloto, registre uma única linha ao pausar ou concluir a fatia; não use cronômetro contínuo nem abra recibo separado. Arredonde estimativas observadas para blocos de 5 minutos.
+
+- **Trabalho direto:** minutos de investigação, implementação, documentação, revisão ou validação que avançaram a entrega.
+- **Retrabalho:** minutos ativos gastos corrigindo ou repetindo trabalho após falha ou premissa incorreta. Registre separado do trabalho direto para não contar o mesmo minuto duas vezes.
+- **Espera bloqueante:** minutos de calendário em que a fatia ficou realmente parada aguardando CI, preview, resposta ou decisão externa. Exclua períodos em que era possível avançar em outra atividade.
+
+Use **não medido** quando não houver observação confiável; isso não significa zero. Não reconstruir esforço passado a partir de timestamps de PR, commits, duração de workflow, checks ou linhas alteradas. O esforço humano observado é trabalho direto + retrabalho; espera informa o calendário separadamente. Se não foi possível separar as categorias, deixe-as como não medidas em vez de repartir por palpite.
+
 Só abra um documento separado quando a evidência não couber no PR ou precisar de atualização independente. O snapshot M2D e seus artefatos servem como apoio; não precisam ser copiados para outro ledger.
 
 
