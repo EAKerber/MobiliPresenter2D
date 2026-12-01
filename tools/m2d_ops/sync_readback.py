@@ -34,7 +34,7 @@ def require(condition: bool, message: str) -> None:
         raise ValueError(message)
 
 
-def make_readback(artifact_dir: Path, args: argparse.Namespace) -> tuple[dict, dict]:
+def make_readback(artifact_dir: Path, args: argparse.Namespace) -> tuple[dict, dict, str]:
     files = {key: artifact_dir / name for key, name in FILES.items()}
     require(all(path.is_file() for path in files.values()), "snapshot artifact is incomplete")
 
@@ -51,6 +51,7 @@ def make_readback(artifact_dir: Path, args: argparse.Namespace) -> tuple[dict, d
     require(observation.get("sourceBlobs", {}).get("plan") == args.design_system_plan_sha, "snapshot plan blob mismatch")
     require(observation.get("planPinMatches") is True, "snapshot plan pin does not match")
     require(status.get("observationId") == observation.get("observationId"), "status belongs to another observation")
+    require(status.get("refs") == refs, "status refs differ from the captured observation")
     require(validation.get("observation_integrity") == "PASS", "observation integrity did not pass")
     require(validation.get("planPinMatches") is True, "validation plan pin did not pass")
     require(validation.get("planCheck", {}).get("complete") is True, "plan/register ID check did not pass")
@@ -130,7 +131,6 @@ def main() -> int:
     parser.add_argument("--product-main-sha", required=True)
     parser.add_argument("--product-development-sha", required=True)
     parser.add_argument("--design-system-main-sha", required=True)
-    parser.add_argument("--design-system-plan-sha", required=True)
     parser.add_argument("--artifact-id", required=True)
     parser.add_argument("--artifact-digest", required=True)
     parser.add_argument("--artifact-expires-at", required=True)
@@ -141,6 +141,7 @@ def main() -> int:
         register_path = args.repo / REGISTER
         register = read_json(register_path)
         require(register.get("schema") == "PlanV09OperationalRegister/1", "unsupported execution register schema")
+        require(register.get("planSource", {}).get("blobSha") == readback["designSystemPlanSha"], "execution register plan pin differs from snapshot")
         require(isinstance(register.get("entries"), list), "execution register entries are missing")
         pilot_control = register.get("pilotControl")
         require(isinstance(pilot_control, dict), "pilotControl block is missing")
