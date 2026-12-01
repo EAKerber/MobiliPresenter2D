@@ -480,11 +480,11 @@
       "evidence": [
         {
           "source": "docs/architecture/ci/md-004-v5-helper-crosswalk-2026-12-01.md",
-          "sha": "3092faa2e22a956542456692d3464122bf6f9188",
-          "detail": "Bounded MD-004 audit of the two shared V5 helpers across six current workflow consumers. TST-001 Actions run #699 (46576511807), artifact 15452459470 (sha256:190c75df230816d9fb00f5c967f526258c007face020b812a3c7309d870dc919), pins main@7ed8afc and development base@4cd53ca; candidate PR #756 changed only the register and current development@6da20dd differs from its post-merge ref 8aae9f4 only by a register update. Therefore the workflow definitions in the inventory match the current refs. Current helper and workflow source blob SHAs are recorded in the report. The inventory exposes declared commands/triggers but does not prove assertion reachability or redundancy; ARC-15's authoritative list of 21+21 items remains unfound. No gates were changed or claimed executed by this audit."
+          "sha": "fb56434281a75433c1a2984cc76ea1457bb4a038",
+          "detail": "Partial crosswalk of the two V5 helpers across six workflow consumers. Exact current TST-001 inventory was generated in PR #757 run 46578735534, artifact 15453164374 (sha256:b385e95f6ab8caed22e1793061a9cd54a863152c970ab063bfa13311686e1e56): main@7ed8afc, development@6da20dd and candidate@5cd1140, candidate workflow changes 0. Inventory observed 29 main and 66 development workflow paths, 27 shared, 88 definitions and 401 declared command invocations; these are not redundancy counts or the historical ARC-15 baseline. Helper/workflow source blob SHAs and the six consumer crosswalk are in the report. The inventory generator and plan gate passed; the V5 helpers themselves were not claimed executed by this audit. ARC-15's authoritative 21+21 list and full assertion/fixture/contract mapping remain open."
         }
       ],
-      "nextAction": "Localizar a lista autoritativa dos 21 comandos e 21 workflows do baseline ARC-15. Completar workflow→comando→fixture→assertion→contrato para o inventário atual, incluindo arquivos de teste não invocados e diferenças de trigger/path. Comparar setup repetido, duração, falhas/intermitência e cobertura antes de propor consolidação; manter os gates atuais. MD-004 continua parcial até que cada workflow tenha propósito, trigger e garantia explícitos."
+      "nextAction": "Localizar a fonte autoritativa dos 21 comandos e 21 workflows do baseline ARC-15. Completar workflow→comando→fixture→assertion→contrato para os workflows restantes, incluindo testes sem consumidor e diferenças de trigger/path. Comparar setup repetido, duração, falhas/intermitência e cobertura antes de propor consolidação; manter os gates atuais. MD-004 permanece parcial até que cada workflow tenha propósito, trigger e garantia explícitos e as comparações pedidas pelo plano tenham evidência."
     },
     {
       "order": 8,
