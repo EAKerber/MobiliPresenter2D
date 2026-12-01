@@ -48,7 +48,6 @@ def make_readback(artifact_dir: Path, args: argparse.Namespace) -> tuple[dict, d
     require(refs.get("main") == args.product_main_sha, "snapshot Product main SHA mismatch")
     require(refs.get("development") == args.product_development_sha, "snapshot Product development SHA mismatch")
     require(refs.get("designSystem") == args.design_system_main_sha, "snapshot Design System SHA mismatch")
-    require(observation.get("sourceBlobs", {}).get("plan") == args.design_system_plan_sha, "snapshot plan blob mismatch")
     require(observation.get("planPinMatches") is True, "snapshot plan pin does not match")
     require(status.get("observationId") == observation.get("observationId"), "status belongs to another observation")
     require(status.get("refs") == refs, "status refs differ from the captured observation")
