@@ -145,6 +145,6 @@ The previous candidate head `6995107bc066f1ca1d01a274cc96395c985a6f68` had a sep
 
 PR #759 head `e2027c76c6ea7ca86e0bce5c1e937ba888111415` passed Admin hierarchy browser run `46583408227` (including “Verify native v5 admin Save and exact readback”) and development impact run `46583408312`, then squash-integrated into development at `3df57d88e2713030d7fd8aa5c50fedaab8b82515`. The test verifies draft-only behavior, the exact native V5 PUT/readback delta, and restoration after fresh Admin reload for `detailImageAsset` and `maskAsset`. It does not prove hosted Identity/Blob behavior.
 
-### Scene image asset round-trip — current candidate
+### Scene image asset round-trip — verified on candidate head
 
-The current PR adds `imageAsset` to the same bounded triplet, so all three exposed object-asset selectors are checked in one draft → V5 save/readback → fresh reload transaction. The exact-head Admin hierarchy browser result is pending; DOM-001 remains partial for the broader form, compatibility/defaults, route closure, hosted Identity/Blob proof, and actual Configurator rendering of the selected image.
+PR #765 code head `c429f93f74583307041d563657c283c80bec85ee` passed Admin hierarchy browser run `46771996889`, including “Verify native v5 admin Save and exact readback”, and development impact run `46771996719`. It verifies `imageAsset` alongside `detailImageAsset` and `maskAsset` in one draft → V5 save/readback → fresh reload transaction. The fixture uses Identity stub and in-memory storage; it does not prove hosted Identity/Blob, all asset options, or actual Configurator rendering of the selected image. Integration of PR #765 into development is pending; DOM-001 remains partial for the broader form, compatibility/defaults and route/consumer closure.

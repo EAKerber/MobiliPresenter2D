@@ -1697,9 +1697,14 @@
           "source": "Product PR #759 exact-head Admin hierarchy browser and development impact; integrated in development",
           "sha": "3df57d88e2713030d7fd8aa5c50fedaab8b82515",
           "detail": "PR #759 head e2027c76c6ea7ca86e0bce5c1e937ba888111415 passou no Admin hierarchy browser run #46583408227 (incluindo Verify native v5 admin Save and exact readback) e no Development test impact run #46583408312; integrada por squash em development neste SHA. O teste verifica rascunho, PUT/readback V5 normalizado e reload fresco para detailImageAsset e maskAsset com Identity stub e endpoint em memória. Não prova Identity/Blob hospedados, não fecha os demais controles/defaults/compatibilidade/consumidores e não altera main."
+        },
+        {
+          "source": "Product PR #765 exact-head Admin hierarchy browser and development impact plan; three object scene assets",
+          "sha": "c429f93f74583307041d563657c283c80bec85ee",
+          "detail": "No head exato da PR #765, o Admin hierarchy browser run #46771996889 passou incluindo o passo Verify native v5 admin Save and exact readback; o Development test impact run #46771996719 também passou. O round-trip cobre imageAsset, detailImageAsset e maskAsset em rascunho, PUT/readback V5 normalizado com igualdade do documento completo e reload sem escrita adicional. A fixture usa Identity stub e endpoint em memória: não prova Identity/Blob hospedados nem a renderização do Configurador. A integração via squash da PR #765 está pendente; Product main não muda."
         }
       ],
-      "nextAction": "PR #759 is integrated and its exact Admin gate passed for detailImageAsset and maskAsset. The current bounded slice extends the same transaction to imageAsset; retain DOM-001 partial until its exact browser gate passes, then continue remaining Admin controls, compatibility/default, route/consumer, and hosted Identity/Blob obligations."
+      "nextAction": "The three object-asset selectors now pass one exact-head Admin V5 draft/save/readback/reload transaction. Integrate PR #765 in development, then continue with actual Configurator consumption of imageAsset and the remaining Admin form, compatibility/default, route/consumer, and hosted Identity/Blob obligations; keep DOM-001 partial."
     },
     {
       "order": 36,
