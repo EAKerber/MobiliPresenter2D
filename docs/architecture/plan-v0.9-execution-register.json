@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -333,9 +333,14 @@
           "source": "docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json",
           "sha": "38ee3bcdd5809546e3cb35513ecdfb9188ea15c7",
           "detail": "A bounded many-to-many evidence crosswalk links the 21 public ARC-13 rows to LOC-001/LOC-002 (inventory/classification slice), LOC-004 (12 static generated-page rows), and LOC-005 (9 dynamic menu/theme rows). LOC-003 is not counted again; LOC-006, ARC-04, and GIT-014 are not inferred. No plan-ID status changes, denominator expansion, or effort closure."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-dom010-hosted-preview-projection-2026-12-01T0014Z.json",
+          "sha": "8d2e3aa08d61d99293123ef3c674b5332edb01c1",
+          "detail": "Bounded hosted proof on exact PR #634 Deploy Preview head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452/deploy 6b0cdf6fdb1c1999eb5bd562: the authenticated Admin published V5 price display ON (version 10, readback), the Viewer showed module-01 base price R$ 900,00 through its 0.2 request path, and a headerless /api/public-modules GET returned 0.1 with no basePriceCents. Price display was then published OFF and read back at version 11; the Viewer no longer showed a price. The fixture marker bound the preview branch, PR, site, deploy, source SHA and initial OFF state. Separately, Viewer NAV005 run #175 passed at d9f5cbf; comparison to current development@9c6b8dda found 25 commits/36 changed paths and no overlap with its 14 declared input patterns. This is source-equivalent gate evidence, not an exact-current-head run. Production untouched; MD-002 remains partial."
         }
       ],
-      "nextAction": "The 21-row crosswalk is recorded as bounded evidence for LOC-001/002/004/005, not a 1:1 mapping or full-ID closure. Run the existing Viewer lifecycle/navigation gate on the current development head; then collect one exact-head hosted Preview evidence batch for the public projection boundary. Keep DOM-010, DOM-012, and ARC-04 partial/separate."
+      "nextAction": "Obtain a hosted preview at the exact current development head and repeat the public projection boundary there without publishing to production. Keep this PR #634 transaction as exact evidence for its own preview head only. Then continue reconciling the remaining ARC-to-delivery-to-consumer criteria; MD-002 remains partial."
     },
     {
       "order": 6,
