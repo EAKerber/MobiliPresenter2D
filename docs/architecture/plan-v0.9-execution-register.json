@@ -2016,14 +2016,20 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+          "sha": "4fa997fe01726db88d634e62115f32a6f6660532",
+          "detail": "Comparative CSSOM of the exact current Product main@7ed8afca and development@a725e61c source: the default and selected hint pass in both themes (5.22:1 light, 4.88:1 dark), across four widths; pinned/transparent mobile states hide the footer; the proposed .42 foreground fails (1.00:1 light, 4.05:1 dark). Cascade and token contract are semantically equivalent; no CSS change is required. Full report digests are recorded in the artifact; fixture is local/synthetic."
+        }
+      ],
+      "nextAction": "CSS-04 concluído sem mudança de CSS: preservar --muted e não aplicar rgba(255,255,255,.42) como foreground do hint. Reabrir somente se mudar o contrato do footer, o token ou o estado visual do Configurador."
     },
     {
       "order": 47,
