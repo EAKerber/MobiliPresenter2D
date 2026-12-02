@@ -1960,9 +1960,14 @@
           "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
           "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
           "detail": "Captura CSSOM local fixada ao Product development@485e78c. Quatro larguras (320/390/768/1366) × dois temas no Configurador normal; sete módulos e quatro puxadores em cada estado, sem falha calculada. 16 ocorrências incertas por estado, exceto 17 a 768 px, todas com ancestral backdrop-filter. #viewerHint opaco mediu 5,22:1 claro e 4,88:1 escuro. Fixture não cobre mini-cena móvel, Identity, token nem hosted runtime."
+        },
+        {
+          "source": "Product PR #789 CSS-00 exact-head readback run #46825865000; artifact #15577683124; plan run #46825864996",
+          "sha": "1282923538ae9ba8d554fc8fabfaee1f9354ac80",
+          "detail": "Atualiza o baseline atual de main/development/Design System, hashes das dez folhas runtime, import indireto, ordem dos oito shells, cópia de CSS fora das rotas e owners pontuais; confere o hash canônico de ui-theme.js e documenta o snapshot de 26/11 como histórico. O readback exato passou 32 cenários CSSOM públicos em main e 32 no candidato; o recibo refs.json registra main@7ed8afca55270793ba2e1efc1e29226c86624706 e candidato@1282923538ae9ba8d554fc8fabfaee1f9354ac80. Plano de impacto passou. Mantém CSS-00 partial: atribuição visual/documental dos diffs por PR e mapa semântico completo além dos seletores focais ainda faltam; estados protegidos seguem UNKNOWN."
         }
       ],
-      "nextAction": "Acionar deterministicamente a mini-cena móvel transparente e completar o mapa seletor→DOM/estado/consumidor, incluindo estados protegidos somente com fixture autorizada. Manter CSS-00 partial até fechar essas lacunas; não promover CSS de development para main neste pacote."
+      "nextAction": "Atribuir as diferenças CSS atuais aos PRs de origem e classificar visual/documental/unknown; completar o mapa seletor→DOM/rota/estado/tema/consumidor sem duplicar CSS-01; preservar como UNKNOWN os estados protegidos sem fixture autorizada. Atualizar CSS-00 somente após essas lacunas."
     },
     {
       "order": 43,
