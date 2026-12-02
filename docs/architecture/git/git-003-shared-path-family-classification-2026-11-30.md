@@ -157,3 +157,24 @@ Readback exato após PR #811: Product `main@7ed8afca55270793ba2e1efc1e29226c8662
 | `tests/public-pages-smoke.cjs` | `bd30d27bc65dd15030e3347030fd499218fd679f` | `328f9d9769c6ae8cb94f238c3c8171b279465752` | Development acrescenta teste determinístico do texto canônico de loading do Viewer durante a espera da projeção. Diferença de cobertura; não demonstra diferença de runtime em `ui-copy.js`. |
 
 Os pins das páginas foram lidos nas duas refs atuais; a lista contém um exemplo de disposição semântica, não uma classificação completa do restante do cluster. Não usar a contagem histórica de clusters como inventário atual nem extrapolar esta equivalência para outros arquivos.
+
+## Inventário semântico vivo — readback de 2026-12-02
+
+As listas abaixo substituem a contagem anterior como ponto de partida operacional; a lista antiga permanece preservada como evidência histórica. Foi feita leitura das árvores completas, sem truncamento, em Product `main@7ed8afca55270793ba2e1efc1e29226c86624706` e `development@3a7fa74884a2b9af40beb8bba33c91fc992f4f58`:
+
+| Ref | Tree | Arquivos (blobs) |
+|---|---|---:|
+| `main` | `7049a004ec119c089741e5aae05685009ff49738` | 833 |
+| `development` | `97345f1a45ae67ea1a53b2ef5cb2f3791ceeb1dd` | 1.354 |
+
+Delta por caminho: 6 só em `main`, 527 só em `development`, 97 presentes em ambas com blobs diferentes. Total de disposições de caminho: 630. Esses números descrevem a árvore no SHA registrado; não recomendam merge da árvore nem substituem a classificação semântica por consumidor.
+
+### Buyer: projeção de eventos dimensionais
+
+| Elemento | `main` | `development` | Resultado observado |
+|---|---|---|---|
+| `app/core/published-buyer-projection.js` | `c1f8e099f2dce29bd003577e8c0a724d7b6475fa` | `079f0d9f575243364fb0369022d000c452a3e6ba` | Só a allowlist de eventos difere: development inclui `dimension`. Diferença real no DTO; não é equivalência. |
+| `netlify/functions/buyer-configuration.mjs` | `aaace7bc2187aca4b1c484962f239ae00b20de80` | mesmo blob | Mesmo consumidor Netlify, que importa a projeção. |
+| `app/tools/test-published-buyer-projection.js` | `0789d415f59274b4127a5d5ba11a0110111b4a5f` | `45cbd4250444b78f092d88b93dcec4abf7dc09f2` | Development cobre regras `set-dimension` em width/height/depth e round-trip do DTO; main não contém esse caso. |
+
+O teste específico está no `npm test` do app e o workflow App build purity dispara para `app/**` em PR e push. A leitura é de código e alocação de gate, não recibo de execução. Antes de portar, ainda precisamos resolver a autoridade/semântica do campo no consumidor downstream, os gates do pacote e o rollback. Nenhuma mudança de runtime foi proposta.
