@@ -4370,14 +4370,20 @@
       "chapter": "VII",
       "priority": "P0/P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "partial",
+      "evidence": [
+        {
+          "source": "Netlify project settings and exact deploy readback",
+          "sha": "20c5a3b5c2bfc3e9f0f3fd3ec1cbbee15d5773b6",
+          "detail": "Read-only observation on 2026-12-02. Netlify project mobilipresenter2d (site 20c0dc08-2490-4418-8eec-b298c90cfcce) is linked to EAKerber/MobiliPresenter2D. Settings show production branch main, branch deploy development, Deploy Previews for PRs against the production/branch-deploy branches, auto-publishing enabled for main, and untrusted fork previews require approval. Repository netlify.toml declares npm run build, publish=app, functions=netlify/functions and API/legacy redirects; Netlify UI shows base /, publish /app, functions netlify/functions, Node 24, build active (build command is supplied by netlify.toml). Main@7ed8afca55270793ba2e1efc1e29226c86624706 has READY production deploy 6b0cd8a98f86d73c50c5942a. Development@20c5a3b5c2bfc3e9f0f3fd3ec1cbbee15d5773b6 has READY branch deploy 6b104c82c473650da46468b4. Both deploy summaries report 13 redirects, 9 functions and 1 edge function; source scan reported no secret matches. Environment-variable keys and contexts were observed in the UI, but values were not read or copied. This confirms source/build target/environment/commit traceability and a distinction between production and development deployment. It does not yet prove a fresh exact-head local deterministic build, served route/CSS/JS/brand-asset comparison, endpoint smoke, nor full visual/functional acceptance; READY is not treated as complete acceptance."
+        }
+      ],
+      "nextAction": "Executar build local determinístico na árvore exata de development e registrar integridade dos assets, páginas, functions e diff de arquivos versionados. Depois, fazer smoke read-only de rotas, endpoint público e CSS/JS/assets servidos no deploy vinculado ao SHA; manter Production sem novas mudanças e GIT-023 parcial até provar esses critérios."
     },
     {
       "order": 120,
