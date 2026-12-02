@@ -9,6 +9,7 @@ on:
       - 'tests/ui-theme-contract.cjs'
       - '!app/tools/test-v5-normal-save.js'
       - '.github/workflows/app-build-purity.yml'
+      - 'scripts/ci/compare-clean-publish-builds.mjs'
   pull_request:
     paths:
       - 'app/**'
@@ -47,6 +48,18 @@ jobs:
             git diff -- app >&2 || true
             exit 1
           fi
+      - name: Compare clean publish builds on this exact SHA
+        run: node scripts/ci/compare-clean-publish-builds.mjs
+        env:
+          GITHUB_SHA: ${{ github.sha }}
+          GIT023_ARTIFACT_DIR: ${{ runner.temp }}/git023-build-artifacts
+      - name: Upload publish and function manifests
+        uses: actions/upload-artifact@v4
+        with:
+          name: git023-publish-build-${{ github.sha }}
+          path: ${{ runner.temp }}/git023-build-artifacts/
+          if-no-files-found: error
+          retention-days: 14
       - name: Test current app without historical rematerialization
         working-directory: app
         run: npm test
