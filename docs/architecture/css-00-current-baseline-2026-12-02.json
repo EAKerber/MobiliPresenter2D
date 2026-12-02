@@ -1,7 +1,7 @@
 {
   "schema": "MobiliPresenter2D.CSS00CurrentBaseline/2",
   "capturedDate": "2026-12-02",
-  "completion": "partial; exact-head-readback-pending-after-provenance-fix",
+  "completion": "partial; source baseline refreshed, semantic attribution remains open",
   "authority": {
     "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
     "planRef": "main",
@@ -361,5 +361,11 @@
   "remainingToClose": [
     "Map the required selector-to-sheet-to-route-to-theme/state-to-consumer relationships beyond the three scoped selectors, without duplicating CSS-01's classification of the 98 uncertain pairs.",
     "Attribute recent main/development changes to their exact PRs and distinguish visual changes from documentation-only changes."
+  ],
+  "historicalSnapshots": [
+    {
+      "path": "docs/architecture/css-00-current-baseline-2026-11-26.json",
+      "status": "historical; not current source authority"
+    }
   ]
 }
