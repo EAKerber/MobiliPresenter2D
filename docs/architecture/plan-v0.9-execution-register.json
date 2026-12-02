@@ -376,7 +376,7 @@
         },
         {
           "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
-          "sha": "635a39051bbbf0840d39a3427e14b90da8beb92c",
+          "sha": "19a20e1ea2b518005ac76b3b076e2392a3392aa2",
           "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
         }
       ],
@@ -1161,7 +1161,7 @@
         },
         {
           "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
-          "sha": "635a39051bbbf0840d39a3427e14b90da8beb92c",
+          "sha": "19a20e1ea2b518005ac76b3b076e2392a3392aa2",
           "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
         }
       ],
@@ -1283,7 +1283,7 @@
         },
         {
           "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
-          "sha": "39f9f41b985b67276042c7a0e6b3e3944cb7c1c5",
+          "sha": "19a20e1ea2b518005ac76b3b076e2392a3392aa2",
           "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
         },
         {
