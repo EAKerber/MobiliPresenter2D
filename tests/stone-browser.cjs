@@ -12,8 +12,16 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   const browser = await chromium.launch({headless: true});
   const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
   const errors = [];
+  const configurationMutationRequests = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  page.on('request', request => {
+    const requestUrl = new URL(request.url());
+    if (['/api/configuration', '/api/buyer-configuration'].includes(requestUrl.pathname)
+      && request.method() !== 'GET') {
+      configurationMutationRequests.push({method: request.method(), pathname: requestUrl.pathname});
+    }
+  });
 
   async function openCurrentRuntime() {
     let lastError;
@@ -200,6 +208,11 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     const current = window.CASA_EM_MODULOS_DEBUG.getState();
     return Function('state', `return (${source})(state)`)(current);
   }, predicateSource, {timeout: 10000});
+  if (mode === 'local-http') {
+    await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === 'validated',
+      null, {timeout: 30000});
+  }
+  const initialConfiguratorSessionState = await state();
   const canvasPixel = (id, x, y) => page.evaluate(([canvasId, px, py]) => {
     const canvas = document.getElementById(canvasId);
     return Array.from(canvas.getContext('2d').getImageData(px, py, 1, 1).data);
@@ -813,6 +826,45 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   assert.deepEqual(imageAssetConsumerPageErrors, [], 'configured image consumption must not raise application exceptions');
   await imageAssetConsumerPage.close();
 
+  assert.deepEqual(configurationMutationRequests, [],
+    'Configurator module, finish, and service choices never write administrative or Buyer configuration');
+  if (mode === 'local-http') {
+    const freshSessionPage = await browser.newPage({
+      storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,
+      viewport: {width: 1366, height: 900}
+    });
+    const freshSessionWrites = [];
+    freshSessionPage.on('request', request => {
+      const requestUrl = new URL(request.url());
+      if (['/api/configuration', '/api/buyer-configuration'].includes(requestUrl.pathname)
+        && request.method() !== 'GET') {
+        freshSessionWrites.push({method: request.method(), pathname: requestUrl.pathname});
+      }
+    });
+    const freshSessionResponse = await freshSessionPage.goto(targetUrl, {
+      waitUntil: 'domcontentloaded', timeout: 15000
+    });
+    assertConfiguratorResponse(freshSessionPage.url(), freshSessionResponse?.status());
+    await freshSessionPage.waitForFunction(() =>
+      document.documentElement.dataset.publishedConfigurationStatus === 'validated'
+      && Boolean(window.CASA_EM_MODULOS_DEBUG), null, {timeout: 30000});
+    const freshSessionState = await freshSessionPage.evaluate(() => {
+      const {visibilityByEntity, globalSelections, localSelections} = window.CASA_EM_MODULOS_DEBUG.getState();
+      return structuredClone({visibilityByEntity, globalSelections, localSelections});
+    });
+    assert.deepEqual(freshSessionState, {
+      visibilityByEntity: initialConfiguratorSessionState.visibilityByEntity,
+      globalSelections: initialConfiguratorSessionState.globalSelections,
+      localSelections: initialConfiguratorSessionState.localSelections
+    }, 'a fresh Configurator session returns to the validated V5 published defaults');
+    assert.deepEqual(freshSessionWrites, [], 'loading the fresh Configurator session remains read-only');
+    await freshSessionPage.close();
+  }
+  console.log('M2D_CONFIGURATOR_SESSION_STATE_IS_TRANSIENT ' + JSON.stringify({
+    mode, noConfigurationWrites: configurationMutationRequests.length === 0,
+    freshSessionDefaults: mode === 'local-http'
+  }));
+
   assert.deepEqual(errors, [], 'browser console must remain clean');
   fs.writeFileSync(path.join(output, 'result.json'), JSON.stringify({
     status: 'PASS',
@@ -833,6 +885,10 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     samplePoints: {leftPoint, rightPoint},
     matrix: {offBase, offAfterStone, offAfterMdf, onBase, onAfterMdf, onAfterStone},
     visibilityCases,
+    configuratorSessionState: {
+      noConfigurationWrites: configurationMutationRequests.length === 0,
+      freshSessionDefaults: mode === 'local-http'
+    },
     pageErrors: errors
   }, null, 2));
 
@@ -841,4 +897,5 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   console.error(error);
   process.exit(1);
 });
+
 

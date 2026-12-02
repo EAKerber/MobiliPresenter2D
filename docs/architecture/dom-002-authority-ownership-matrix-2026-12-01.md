@@ -1,6 +1,6 @@
 # DOM-002 — matriz de propriedade e fronteiras do Viewer
 
-**Base revisada:** Product `development@62500bc1bff215f2490bab3eeb32ef7e98809b4a`; Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c`; plano v0.9 blob `59bb530b14172eb9772b9f89bb62272173f4381c`.
+**Base de código herdada:** Product `development@55de5c76594723e5f904532ed8a968de6c258cc6`; Design System `main@9613116b85c6db560659bc3c396c3e6c0ac7a76c`; plano v0.9 blob `59bb530b14172eb9772b9f89bb62272173f4381c`. **Extensão candidata:** PR #767, head `6fb713843aa7e65b76cfa12aae1ab34d6bb27014`.
 
 Esta é uma reconciliação delimitada para DOM-002. O mapa do Admin citado adiante foi criado contra refs anteriores e continua útil para localizar controles, mas não é tratado aqui como prova atual de cada controle.
 
@@ -24,8 +24,12 @@ Esta é uma reconciliação delimitada para DOM-002. O mapa do Admin citado adia
 - O mapa anterior também separa rascunho, aba, paginação, objeto selecionado e previews dos campos V5 persistidos. Como seu pin é anterior, os detalhes do formulário ainda dependem do fechamento do DOM-001.
 - A duplicação interna entre o `selectedId` fechado no adaptador e `sceneState.selectedEntityId` é sincronizada no fluxo revisado; não foi encontrada como fonte paralela persistida. Não foi alterada nesta fatia.
 
+## Evidência adicional: sessão transitória do Configurador
+
+No head exato da PR #767 (`6fb713843aa7e65b76cfa12aae1ab34d6bb27014`), o Stone browser run #46775496301 passou em fixture V5 loopback validada e o Development test impact run #46775496215 passou nos jobs `inventory` e `plan`. O browser confirma que escolhas de módulo, acabamento e serviço não enviam mutações aos endpoints de configuração e que uma sessão nova retorna aos defaults V5 validados sem escrita. Artefato Stone #15554777217 (`sha256:076e97757948ecb082c193d396ffe07f669680af13965d8069dd172e07b968da`). Esta prova está no candidato à integração em `development`.
+
 ## Limites e próximo passo
 
-O DoD de DOM-002 pede que novas implementações de apresentação usem uma projeção adequada sem conhecer ou modificar o documento administrativo completo. O código revisado e o teste novo sustentam essa fronteira para o Viewer. Isso **não fecha DOM-002**: DOM-001 continua parcial, a matriz integral de todos os controles Admin e compatibilidades ainda precisa ser reconciliada contra a árvore atual, e este teste não prova persistência hospedada, Identity, Blob ou comportamento de produção.
+O DoD de DOM-002 pede que novas implementações de apresentação usem uma projeção adequada sem conhecer ou modificar o documento administrativo completo. O código revisado e o teste novo sustentam essa fronteira para o Viewer. Isso **não fecha DOM-002**: DOM-001 continua parcial, a matriz integral de todos os controles Admin e compatibilidades ainda precisa ser reconciliada contra a árvore atual, e as provas locais do Viewer e do Configurador não provam persistência hospedada, Identity, Blob, autorização real ou comportamento de produção.
 
-Próximo recorte: reconciliar a matriz de campos Admin e os consumidores legados remanescentes contra o DOM-001 atual; manter esta entrega Viewer como evidência de fronteira, sem ampliar o esquema V5.
+Próximo recorte: integrar o candidato #767 após os gates aprovados e confirmar o readback; depois reconciliar consumidores remanescentes e as fronteiras hospedadas. Manter DOM-001/DOM-002 parciais sem ampliar o esquema V5.
