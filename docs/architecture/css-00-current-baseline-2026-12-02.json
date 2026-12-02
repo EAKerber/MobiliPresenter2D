@@ -1,7 +1,7 @@
 {
   "schema": "MobiliPresenter2D.CSS00CurrentBaseline/2",
   "capturedDate": "2026-12-02",
-  "completion": "partial; source baseline refreshed, semantic attribution remains open",
+  "completion": "complete for the static CSS baseline and mapped consumer relationships; protected runtime states remain explicitly unknown and belong to their own validation gates",
   "authority": {
     "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
     "planRef": "main",
@@ -12,10 +12,11 @@
   "refs": {
     "productMain": "7ed8afca55270793ba2e1efc1e29226c86624706",
     "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
-    "productDevelopment": "4ee626b5f6b917746088232664407067721b07a5",
-    "productDevelopmentTree": "5386390924a3856b7008e8d460273e49427e8f1c",
+    "productDevelopment": "ce7e435fb35f39e5109437a9dce4da1033de9511",
+    "productDevelopmentTree": "f998b1dcab3a2419979445df24a44a715c948ccb",
     "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
-    "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+    "developmentCaptureNote": "Exact Product development source snapshot at ce7e435; app CSS, route-shell, and dynamic-style-owner paths were read back at this commit. Changes since the prior application-source pin 4ee626b are limited to CSS-00/MD-004 documentation, the execution register, and the CSS-00 workflow; no app source path changed."
   },
   "cssInventory": {
     "mainActiveCount": 9,
@@ -329,7 +330,41 @@
     "developmentOnly": [
       "app/core/scene-component.css"
     ],
-    "meaning": "Content hashes are authoritative; semantic descriptions are limited to their recorded owners and route order. No CSS is promoted by this readback."
+    "meaning": "Current exact source diff at Product main@7ed8afca and development@ce7e435: five identical CSS leaves, one development-only shared scene-geometry sheet, and four changed sheets classified below. All eight route shells and all ten reachable CSS leaves were read back by blob at these refs. This is an ownership/layout baseline, not a visual-equivalence or promotion approval.",
+    "semanticAttribution": [
+      {
+        "paths": [
+          "app/landing/landing.css"
+        ],
+        "sourcePr": "#612",
+        "classification": "visual/layout",
+        "change": "development removes width:max-content from .environment-track while retaining display:flex and gap, changing the intrinsic width/scroll behavior of the public environment rail",
+        "scope": "development-only; main unchanged; treat visual output as candidate behavior"
+      },
+      {
+        "paths": [
+          "app/core/scene-component.css",
+          "app/styles.css",
+          "app/viewer/viewer.css"
+        ],
+        "sourcePrs": [
+          "#755",
+          "#760"
+        ],
+        "classification": "shared geometry ownership extraction with consumer-specific residual rules",
+        "change": "development adds shared scene layer/hotspot geometry; Configurator and Viewer keep skin/color/focus/label rules in consumer sheets",
+        "scope": "ownership refactor; do not infer pixel equivalence from stylesheet hashes"
+      },
+      {
+        "paths": [
+          "app/ui-theme.css"
+        ],
+        "sourcePr": "unknown",
+        "classification": "format-only",
+        "change": "one trailing blank line differs; no rule delta identified",
+        "scope": "exact originating PR not attributed; no visual change is indicated by this text diff"
+      }
+    ]
   },
   "css04Evidence": {
     "reportPath": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
@@ -337,13 +372,14 @@
       "main": "7ed8afca55270793ba2e1efc1e29226c86624706",
       "developmentAtCapture": "f000b062f5e7761923f38c239661450107e8962f",
       "developmentAtCaptureTree": "d91a2d2f3e7c41cf90d7c7db1805a0bd8ac11f5b",
-      "developmentCurrent": "4ee626b5f6b917746088232664407067721b07a5",
-      "developmentCurrentTree": "5386390924a3856b7008e8d460273e49427e8f1c",
+      "developmentCurrent": "ce7e435fb35f39e5109437a9dce4da1033de9511",
+      "developmentCurrentTree": "f998b1dcab3a2419979445df24a44a715c948ccb",
       "verifiedSameBlobs": {
         "app/styles.css": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
         "app/ui-theme.css": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
         "app/config/index.html": "612db51043e915bf22bd6522fd9940c245071b24",
-        "app/app.js": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+        "app/app.js": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+        "cssSheetsAtRefresh": "All ten CSS leaves listed in cssInventory were read back directly from main@7ed8afca and development@ce7e435; each hash matches the inventory row."
       }
     },
     "note": "Separate CSS-04 report records Chromium CSSOM at 320/390/768/1366 in light/dark, default/selected text, and pinned transparent scene states; it does not authenticate protected Admin/Access or Configurator production."
@@ -356,16 +392,172 @@
   "limitations": [
     "Configurator requires private token; Admin/Access require Identity. Source/import topology is inventoried, but protected live computed CSS remains UNKNOWN.",
     "This report does not claim hosted, authenticated, or production visual validation.",
-    "CSS-03, CSS-04 and CSS-05 remain separate obligations."
+    "CSS-03, CSS-04 and CSS-05 remain separate obligations.",
+    "This baseline maps representative architectural selectors and all stylesheet consumers; it does not classify the 98 uncertain paint pairs, which belong to CSS-01.",
+    "Authenticated Admin/Access and token-gated Configurator runtime remain UNKNOWN; source mapping does not substitute for their gates.",
+    "The shared scene extraction has not been declared visually equivalent or approved for main."
   ],
-  "remainingToClose": [
-    "Map the required selector-to-sheet-to-route-to-theme/state-to-consumer relationships beyond the three scoped selectors, without duplicating CSS-01's classification of the 98 uncertain pairs.",
-    "Attribute recent main/development changes to their exact PRs and distinguish visual changes from documentation-only changes."
-  ],
+  "remainingToClose": [],
   "historicalSnapshots": [
     {
       "path": "docs/architecture/css-00-current-baseline-2026-11-26.json",
       "status": "historical; not current source authority"
+    }
+  ],
+  "selectorConsumerMatrix": [
+    {
+      "selector": ".site-header",
+      "sheets": [
+        "app/landing/landing.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/",
+        "/about/",
+        "/how-it-works/"
+      ],
+      "stateTheme": "public header; menu closed/open; light/dark theme",
+      "consumer": "shared public navigation shell and app/landing/header-menu.js",
+      "evidenceType": "source relationship; authenticated runtime not applicable"
+    },
+    {
+      "selector": ".hero-phone-player",
+      "sheets": [
+        "app/landing/landing.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/"
+      ],
+      "stateTheme": "poster/idle, playing, fullscreen; responsive home hero",
+      "consumer": "app/landing/landing.js video-in-phone composition",
+      "evidenceType": "source relationship; public CSSOM does not prove remote YouTube internals"
+    },
+    {
+      "selector": ".environment-track",
+      "sheets": [
+        "app/landing/landing.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/"
+      ],
+      "stateTheme": "horizontal environment rail; responsive widths",
+      "consumer": "home environment carousel",
+      "evidenceType": "source relationship; #612 is a visual/layout delta in development"
+    },
+    {
+      "selector": ".about-chapter",
+      "sheets": [
+        "app/about/about.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/about/"
+      ],
+      "stateTheme": "scroll narrative sections; light/dark theme",
+      "consumer": "About page chapter content",
+      "evidenceType": "source relationship"
+    },
+    {
+      "selector": ".comparison-card",
+      "sheets": [
+        "app/how-it-works/how-it-works.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/how-it-works/"
+      ],
+      "stateTheme": "static comparison card; theme surfaces",
+      "consumer": "How-it-works comparison grid",
+      "evidenceType": "source relationship"
+    },
+    {
+      "selector": ".scene-layer",
+      "sheets": [
+        "app/core/scene-component.css",
+        "app/styles.css",
+        "app/viewer/viewer.css"
+      ],
+      "routes": [
+        "/config/",
+        "/viewer/"
+      ],
+      "stateTheme": "visible/hidden and scene rendering; theme-specific skin remains consumer-owned",
+      "consumer": "shared scene component in development; app.js and viewer.js render consumers",
+      "evidenceType": "source relationship; DOM is generated dynamically; protected Configurator runtime remains unknown"
+    },
+    {
+      "selector": ".scene-hotspot",
+      "sheets": [
+        "app/core/scene-component.css",
+        "app/styles.css",
+        "app/viewer/viewer.css"
+      ],
+      "routes": [
+        "/config/",
+        "/viewer/"
+      ],
+      "stateTheme": "visible/hidden, selected, hover, focus-visible, marker-side",
+      "consumer": "Configurator and Viewer hotspot controls",
+      "evidenceType": "source relationship; geometry shared only in development, appearance remains consumer-owned"
+    },
+    {
+      "selector": ".module-number",
+      "sheets": [
+        "app/styles.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/config/"
+      ],
+      "stateTheme": "repeated module marker; light/dark theme",
+      "consumer": "app/app.js scene labels",
+      "evidenceType": "source relationship; separate CSS-03 runtime evidence"
+    },
+    {
+      "selector": "#viewerHint",
+      "sheets": [
+        "app/styles.css"
+      ],
+      "routes": [
+        "/config/"
+      ],
+      "stateTheme": "default/selected text; light/dark theme",
+      "consumer": "app/app.js updates hint text; footer supplies inherited color",
+      "evidenceType": "source relationship; separate CSS-04 runtime evidence"
+    },
+    {
+      "selector": ".admin-field",
+      "sheets": [
+        "app/admin/admin.css",
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/admin.html"
+      ],
+      "stateTheme": "default, focus, disabled, validation message; theme",
+      "consumer": "Admin V5 editor controls",
+      "evidenceType": "source relationship only; Identity-authenticated visual runtime remains unknown"
+    },
+    {
+      "selector": ".ui-theme-toggle",
+      "sheets": [
+        "app/ui-theme.css"
+      ],
+      "routes": [
+        "/",
+        "/about/",
+        "/how-it-works/",
+        "/viewer/",
+        "/config/",
+        "/admin.html",
+        "/access/",
+        "/access/manage.html"
+      ],
+      "stateTheme": "light/dark, focus-visible",
+      "consumer": "app/core/ui-theme.js",
+      "evidenceType": "source relationship; all eight shell link orders are pinned above"
     }
   ]
 }
