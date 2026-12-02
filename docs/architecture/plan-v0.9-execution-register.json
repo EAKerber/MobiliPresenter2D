@@ -1350,9 +1350,14 @@
           "source": "Corrected post-#808 Actions readback; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md",
           "sha": "2dca6a704b9ac3dae347ad30811984c2170e0a3d",
           "detail": "Live exact-head Actions readback finds PR #808 run #46938151911 with plan and inventory both successful. Its post-merge push run #46935409615 had inventory success and plan skipped by design. The #806/#807 PR event cause remains UNKNOWN. The previous report statement that #808 had no PR run and no post-merge plan/inventory run is corrected."
+        },
+        {
+          "source": "Product workflow/test readback at development@b838ce1cf60ba06542b8487876bd1f30430bf50d",
+          "sha": "b838ce1cf60ba06542b8487876bd1f30430bf50d",
+          "detail": "The existing app/viewer/scene-adapters.test.mjs is invoked by four workflows. Only public-routing-before-clerk.yml matches a PR changing app/viewer/** or app/core/scene-component.js; its static contract job runs for development PRs. The other three workflows use separate, narrow historical-only path filters and do not run for those source changes. stone-browser.yml does not invoke this test; no extra gate was added to avoid duplicate execution."
         }
       ],
-      "nextAction": "Keep partial. This PR proves one exact test path→workflow→job→command row. Resolve the unexplained #806/#807 event/check discrepancy (PR #808 is now confirmed successful) and complete the broader critical-contract/path/job/assertion matrix before changing filters."
+      "nextAction": "Keep partial. The Viewer adapter test path is now mapped: public-routing-before-clerk.yml reaches it on relevant PR paths; other direct invocations are separately filtered historical checks. Continue the broader critical-contract/path/job/assertion matrix and resolve remaining event/check questions before any gate consolidation or filter changes."
     },
     {
       "order": 22,
@@ -1735,9 +1740,14 @@
           "source": "docs/architecture/git/git-003-config-v5-buyer-readback-2026-12-02.md",
           "sha": "80aac70ca80b4ce5418974fbe5f16d6937e921b2",
           "detail": "Exact-source family review at main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@80aac70ca80b4ce5418974fbe5f16d6937e921b2. V5 normal-save source/tests are byte-identical across refs and cover ETag CAS, races, missing readback, mismatches and no retry. Both handlers reject PUT when only fallback defaults are available; development retains read-only Admin GET fallback for missing/invalid V3 and broader fail-closed fixtures. Native V5 `dimension` is part of the authored Admin/Buyer contract and is exercised across saved Admin fixture, DTO and Buyer browser; legacy V3 normalization still omits it. `flow-layout-browser` path filters omitted Admin source and, on PR, its Admin-save test; this PR adds both. Exact-head gate result is pending."
+        },
+        {
+          "source": "docs/architecture/git/git-003-viewer-mask-family-readback-2026-12-02.md",
+          "sha": "b838ce1cf60ba06542b8487876bd1f30430bf50d",
+          "detail": "Bounded exact-source Viewer/mask family review at main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@b838ce1cf60ba06542b8487876bd1f30430bf50d. Scene component/adapter have a development-only typed missing-mask error and Viewer fallback; mask data, scene data, and mask semantic test blobs are identical. The existing adapter assertion is reached by public-routing-before-clerk on PR changes to app/viewer/** or app/core/scene-component.js; three other direct invocations have unrelated historical path filters. This is an evolved robustness behavior, not a missing asset/data migration. No main port or duplicate gate is selected."
         }
       ],
-      "nextAction": "A família Config/V5 não tem gap para port de CAS/readback nem de fallback: essas proteções estão presentes em development. O campo `dimension` é autorizado no contrato Buyer nativo V5 e deve permanecer em development; a normalização legada V3 que omite o campo é uma ressalva separada. A PR atual corrige os gatilhos do ensaio Admin-save→Buyer. Após os gates do head exato, seguir para a próxima família de GIT-003 e manter `main` intacta."
+      "nextAction": "Config/V5/Buyer e Viewer/máscaras já têm disposições por família; não foi selecionado port para main nem duplicação de gate. Esta PR registra a evidência atual e o caminho de teste. Depois dos gates do head exato, seguir para Public pages/navigation e os grupos restantes; manter GIT-003 parcial e main estável."
     },
     {
       "order": 27,
