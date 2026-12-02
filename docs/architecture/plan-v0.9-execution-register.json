@@ -1717,6 +1717,11 @@
           "source": "Product PR #768 exact-head Admin/Buyer gates; integrated into development",
           "sha": "080b6c51a6a577f672c75a52b0339fdb6269e43e",
           "detail": "PR #768 exact head 91017c989cf514470ee35c51d3d155bcdc063fac passed Admin hierarchy browser run #46782181272 and Flow layout browser run #46782181303. The Admin browser exported the exact V5 fixture immediately after save and fresh readback. The Buyer browser then consumed that fixture through the real published-buyer projection and local mocked API route; it verified the two Admin-authored dependency requirements, a set-enabled event (including reversal), and the exact 420 mm width event in Buyer details. Squash-integrated into development at 080b6c51a6a577f672c75a52b0339fdb6269e43e. This is local Admin/Buyer consumer-chain evidence only: hosted Identity/Blob/grant and production behavior remain unknown; main is unchanged."
+        },
+        {
+          "source": "Product PR #778 exact-head CI and development integration readback",
+          "sha": "e35b7ca0e58876cca4940536acfbba90b4cc3757",
+          "detail": "Exact PR head e35b7ca0e58876cca4940536acfbba90b4cc3757 passed all 16 triggered workflows; the keyboard browser retry also passed. ARC-13 candidate inventory was regenerated so its source hash matches the changed published-configuration reader. Squash-integrated into development at 78eeccca3f7060aed38049f1d226952e6a32fd8f; Product main remained 7ed8afca55270793ba2e1efc1e29226c86624706. Sparse V3 records omitting the entire objectAssets map now recover scene-owned defaults on published reads, Admin fallback and retained legacy V3 saves. Tests use local/mocked stores and do not prove hosted Identity/Blob behavior. The slice remains partial and did not test partially populated per-object asset records."
         }
       ],
       "nextAction": "Continuar controles Admin remanescentes, compatibilidade/defaults, rotas/consumidores e prova hospedada de Identity/Blob; manter DOM-001 parcial."
@@ -1743,10 +1748,10 @@
         {
           "source": "Product PR #767 exact-head Stone browser and Development impact plan",
           "sha": "6fb713843aa7e65b76cfa12aae1ab34d6bb27014",
-          "detail": "No head exato, Stone browser run #46775496301 passou (fixture V5 loopback validada) e Development test impact run #46775496215 passou nos jobs inventory e plan. A asserção confirma que escolhas de módulo/acabamento/serviço não enviam mutações a /api/configuration ou /api/buyer-configuration; sessão nova retorna aos defaults V5 publicados sem escrita. Artefato #15554777217, sha256:076e97757948ecb082c193d396ffe07f669680af13965d8069dd172e07b968da. Escopo local V5; não prova Identity/Blob hospedados, autorização real ou produção. PR para development ainda aguarda integração."
+          "detail": "No head exato, Stone browser run #46775496301 passou (fixture V5 loopback validada) e Development test impact run #46775496215 passou nos jobs inventory e plan. A asserção confirma que escolhas de módulo/acabamento/serviço não enviam mutações a /api/configuration ou /api/buyer-configuration; sessão nova retorna aos defaults V5 publicados sem escrita. Artefato #15554777217, sha256:076e97757948ecb082c193d396ffe07f669680af13965d8069dd172e07b968da. Escopo local V5; não prova Identity/Blob hospedados, autorização real ou produção. PR #767 foi squash-integrada em development no commit e4b9b1d07e6d3d3aa1f8ffe1c5948f8b366c1bbc."
         }
       ],
-      "nextAction": "Após integrar #767 em development e confirmar o readback, continuar a reconciliação dos consumidores runtime e das fronteiras hospedadas. DOM-002 permanece parcial: há evidência local de sessão transitória e da fronteira Viewer, sem fechamento completo nem prova de produção."
+      "nextAction": "Continuar a reconciliação dos consumidores runtime e das fronteiras hospedadas, preservando a distinção entre estado local, autorização hospedada e produção. DOM-002 permanece parcial: há evidência local de sessão transitória e da fronteira Viewer, sem fechamento completo nem prova de produção."
     },
     {
       "order": 37,
