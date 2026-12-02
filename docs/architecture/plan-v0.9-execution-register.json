@@ -671,14 +671,20 @@
       "chapter": "I",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
+          "sha": "616eb0cb91884534204d923e7dac1652ef180933",
+          "detail": "Bounded current Configurator CSS uncertainty slice at development@5c34c2ad51056ae3c7f59cc6143613aadf42c186: live source confirms two compositing surfaces (.flow-nav and conditional .flow-actions dock); saved CSSOM summary covers 8 local states with 16/17 uncertain candidates per state, all flagged backdrop-filter and zero computed failures. The artifact does not assign candidates to individual surfaces or prove painted contrast; main surfaces were source-read only. Keep MD-009 partial and HOLD visual changes depending on these composed areas until pixel evidence exists."
+        }
+      ],
+      "nextAction": "Extract stable selector, text, bounds and composing ancestors for each uncertain CSSOM candidate; record dock policy/slots; obtain pixel measurements in the actual consumer states. Allow unrelated families to advance; do not infer a contrast failure from the current summary."
     },
     {
       "order": 13,
