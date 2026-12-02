@@ -697,6 +697,88 @@ async function main() {
       originalFinishId, fallbackFinishId, draftOnly: true, fullDocumentEqual: true, reload: true
     }));
 
+    // CMP-017: persist public handle availability independently from
+    // material associations and the selected initial handle.
+    const beforeHandleAvailability = structuredClone(current);
+    const handlesGroupBefore = beforeHandleAvailability.materialGroups.find(group => group.id === "handles-all");
+    assert.ok(handlesGroupBefore, "fixture has the public handle eligibility group");
+    const handleToToggle = beforeHandleAvailability.handleProducts.find(product =>
+      handlesGroupBefore.materialIds.includes(product.id)
+      && product.priceEntryId !== beforeHandleAvailability.initialState.handleId);
+    assert.ok(handleToToggle, "fixture has an available non-initial handle to toggle");
+    const handleAvailabilityToggle = page.locator(`[data-handle-availability="${handleToToggle.id}"]`);
+    const handleTargetPager = page.locator("#materialTargetPager");
+    const findHandleAvailabilityToggle = async () => {
+      const previous = handleTargetPager.locator("button").first();
+      const next = handleTargetPager.locator("button").last();
+      while (await previous.isEnabled()) await previous.click();
+      while (!(await handleAvailabilityToggle.count()) && await next.isEnabled()) await next.click();
+      assert.equal(await handleAvailabilityToggle.count(), 1, "selected handle has an availability control");
+    };
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await findHandleAvailabilityToggle();
+    assert.equal(await handleAvailabilityToggle.isChecked(), true);
+    const handleAvailabilityWriteCount = putCount;
+    await handleAvailabilityToggle.uncheck();
+    assert.equal(await handleAvailabilityToggle.isChecked(), false);
+    assert.equal(putCount, handleAvailabilityWriteCount, "handle availability edit remains draft-only");
+    assert.deepEqual(current, beforeHandleAvailability, "handle availability draft does not mutate stored V5");
+    const handlesAfterDisable = handlesGroupBefore.materialIds.filter(id => id !== handleToToggle.id);
+    const expectedHandleDisabled = administrationV5.normalize({
+      ...beforeHandleAvailability,
+      revision: beforeHandleAvailability.revision + 1,
+      materialGroups: beforeHandleAvailability.materialGroups.map(group => group.id === "handles-all"
+        ? { ...group, materialIds: handlesAfterDisable } : group)
+    });
+    assert.equal(expectedHandleDisabled.initialState.handleId, beforeHandleAvailability.initialState.handleId);
+    assert.deepEqual(expectedHandleDisabled.handleProducts, beforeHandleAvailability.handleProducts,
+      "public availability does not change the handle's material associations");
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, handleAvailabilityWriteCount + 1);
+    assert.deepEqual(current, expectedHandleDisabled,
+      "native V5 save changes only handle eligibility and revision");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await findHandleAvailabilityToggle();
+    assert.equal(await handleAvailabilityToggle.isChecked(), false, "fresh readback preserves disabled handle availability");
+    assert.equal(await page.locator("[data-initial-handle]").inputValue(), beforeHandleAvailability.initialState.handleId,
+      "disabling another handle preserves the initial handle selection");
+    assert.deepEqual(current, expectedHandleDisabled);
+    assert.deepEqual(current.handleProducts, beforeHandleAvailability.handleProducts);
+    assert.equal(putCount, handleAvailabilityWriteCount + 1, "handle availability reload is read-only");
+
+    const handleAvailabilityOnWriteCount = putCount;
+    await handleAvailabilityToggle.check();
+    assert.equal(await handleAvailabilityToggle.isChecked(), true);
+    assert.equal(putCount, handleAvailabilityOnWriteCount, "reenabling handle availability remains draft-only");
+    assert.deepEqual(current, expectedHandleDisabled);
+    const expectedHandleEnabled = administrationV5.normalize({
+      ...expectedHandleDisabled,
+      revision: expectedHandleDisabled.revision + 1,
+      materialGroups: expectedHandleDisabled.materialGroups.map(group => group.id === "handles-all"
+        ? { ...group, materialIds: [...group.materialIds, handleToToggle.id] } : group)
+    });
+    assert.deepEqual(expectedHandleEnabled.handleProducts, beforeHandleAvailability.handleProducts);
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, handleAvailabilityOnWriteCount + 1);
+    assert.deepEqual(current, expectedHandleEnabled,
+      "reenabling handle changes only public eligibility and revision");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="finishes"]').click();
+    await findHandleAvailabilityToggle();
+    assert.equal(await handleAvailabilityToggle.isChecked(), true, "fresh readback preserves reenabled handle availability");
+    assert.equal(await page.locator("[data-initial-handle]").inputValue(), beforeHandleAvailability.initialState.handleId);
+    assert.deepEqual(current, expectedHandleEnabled);
+    assert.deepEqual(current.handleProducts, beforeHandleAvailability.handleProducts);
+    assert.equal(putCount, handleAvailabilityOnWriteCount + 1, "handle availability reenable reload is read-only");
+    console.log("M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP " + JSON.stringify({
+      handleId: handleToToggle.id, transitions: [true, false, true],
+      draftOnly: true, explicitSave: true, fullDocumentEqual: true,
+      associationsUnchanged: true, initialHandleUnchanged: true, reload: true
+    }));
+
     // DOM-001 / TST-002: real dependency/event editor and native V5
     // persistence. All rules and values belong only to the local fixture.
     const beforeRules = structuredClone(current);
@@ -854,7 +936,7 @@ async function main() {
     forceConflict = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
-    assert.equal(putCount, 14);
+    assert.equal(putCount, 16);
     assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
     forceConflict = false;
 
@@ -864,7 +946,7 @@ async function main() {
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("releitura v5 não corresponde"));
-    assert.equal(putCount, 15);
+    assert.equal(putCount, 17);
     assert.notEqual((await page.locator("#saveMessage").getAttribute("data-kind")), "success",
       "readback mismatch may not be reported as success");
 

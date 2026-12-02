@@ -36,7 +36,7 @@ O inventário descreve contratos de desenvolvimento. Não autoriza promoção a 
 
 ## Pendência localizada
 
-`data-handle-availability` já comunica a política, impede desativar o último puxador disponível e tem cobertura de alteração em rascunho. Ainda não foi provado salvar e reler essa disponibilidade específica. CMP-017 permanece parcial até validar esse round-trip ou justificar sua exclusão com evidência.
+`data-handle-availability` agora tem round-trip comprovado na PR #775: um puxador disponível, diferente da seleção inicial, é desativado e reativado como rascunho, salvo explicitamente e relido após recarga. O documento V5 completo confirma que mudam apenas a elegibilidade pública e a revisão; `handleProducts[].materialIds` e `initialState.handleId` permanecem independentes. Isso fecha esta lacuna localizada, mas CMP-017 continua parcial até a auditoria do restante do procedimento.
 
 A suíte compara alguns estados e cores em DOM/CSS; não foi feita uma comparação visual de screenshot para cada primitive. Nenhuma alteração visual foi proposta neste recorte, pois as classes atuais correspondem às famílias acima. Acessibilidade hospedada, comportamento de produção e estado de `main` permanecem fora desta evidência.
 
@@ -45,4 +45,9 @@ A suíte compara alguns estados e cores em DOM/CSS; não foi feita uma comparaç
 - Teste Admin V5 atualizado: `tests/admin-v5-save-browser.cjs` blob `03aa214d3b50dfc575a3e95566ef646a6437aff3`.
 - Head exato `e291ab7c96c2fc877c467648b52932d0330991e6`: o gate Admin browser `46792738119` passou e emitiu `M2D_ADMIN_INITIAL_STATE_KEYBOARD` com `Space` para Configurador, Viewer e serviço.
 - O mesmo gate também passou no round-trip V5 do estado inicial, mantendo os três campos independentes. Plan e inventory passaram no run `46792738140` no mesmo head.
-- A lacuna `data-handle-availability` permanece aberta: os limites e o rascunho têm cobertura, mas ainda falta provar salvar e reler essa disponibilidade.
+## Atualização validada na PR #775
+
+- Teste atualizado: `tests/admin-v5-save-browser.cjs` blob `a57b08f255eac1e5c9eec887cd64f046b2494606`.
+- No head exato `9c2b1b2aa729764402698c3dff9b317e16b65c57`, o gate Admin browser run `46795213884` passou e emitiu `M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP` com transições `[true,false,true]`, Save explícito, documento V5 completo, reload, associação de materiais preservada e seleção inicial inalterada.
+- Plan e inventory passaram no run `46795213870` no mesmo head.
+- O teste cobre esta persistência específica. CMP-017 permanece parcial enquanto os demais controles, exceções do procedimento e critérios de encerramento não forem reconciliados.
