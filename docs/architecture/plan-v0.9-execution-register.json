@@ -934,9 +934,14 @@
           "source": "Product Actions #829 exact TST-001 inventory; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md",
           "sha": "64df67df163eaba02b3d1c4d2ffcc0fd69aad618",
           "detail": "Successful push inventory run #829 (Actions 46933777840, inventory job 143649664861) pins main@7ed8afca55270793ba2e1efc1c29226c86624706/tree 7049a004ec119c089741e5aae05685009ff49738 and development@64df67df163eaba02b3d1c4d2ffcc0fd69aad618/tree a60d76e58315372751f1f7d239115c614a286edf. Artifact 15636075977, 57.5 KB, digest sha256:464a73a801632332999524d87903fd8d15b650baa99d5ab0d972060d3bbabbc5. Inventory: 29 main, 67 development, 27 shared, two main-only, 40 development-only, zero parser warnings; development event counts PR34/push60/dispatch53/PR-target1/schedule1. PR #634 is open against main and changes a workflow, but this push artifact has no candidate SHA. The generator caveat and remaining assertion/contract/result crosswalk remain; TST-001 is partial."
+        },
+        {
+          "source": "Product PR #634 candidate workflow and post-#807 TST-001 inventory readback",
+          "sha": "f488898923390ff52e00afe13f2b3cb449bcec47",
+          "detail": "Exact candidate-layer evidence: #634 targets main@7ed8afca and head d8695cfc (19 ahead, 0 behind); its nine-file diff adds dom010-preview-v5-fixture.yml. Actions run #46341149936 was pull_request:synchronize on that exact head; fixture-contract passed, applicable browser/static checks passed and Deploy Preview status was success. This resolves candidate workflow readback for #634 only, not the command/assertion/contract/result crosswalk. The refreshed post-#807 push inventory run #46934693604 passed on development@f488898; inventory job 143652991806 uploaded artifact 15636611840 (58,912 bytes, sha256:753a7803d875b77b8e934f018b82104164691719912b60ac8b35b8750ad4b111). The PR-only plan job was skipped on push by design."
         }
       ],
-      "nextAction": "Use this exact inventory as the current baseline. Reconcile the open #634 workflow candidate against main, then continue the unfinished command/assertion/contract/result crosswalk; do not infer candidateWorkflowChangeCount=0 from a push snapshot."
+      "nextAction": "Continue the unfinished command/assertion/contract/result crosswalk from the exact workflow inventory; keep candidate-layer evidence for #634 scoped to that PR."
     },
     {
       "order": 20,
@@ -1188,9 +1193,14 @@
           "source": "Exact-source PR workflow map and #806 mismatch; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md",
           "sha": "64df67df163eaba02b3d1c4d2ffcc0fd69aad618",
           "detail": "Read-only audit against development@64df67df found 34 pre-merge pull_request workflows, all with paths filters: 6 target main+development, 14 development-only, 7 main-only and 7 any-target; the 35th PR-related workflow is merged-PR cleanup on pull_request_target:closed. The report records workflow names, job conditions and push/manual-only classes. PR #806 changed the register path included in the base workflow filter, yet its PR head emitted no Actions run for development-test-impact-plan.yml (only Supabase Preview: skipped); cause remains UNKNOWN. This is configured-source inventory, not proof of full critical-contract reachability or a passing check."
+        },
+        {
+          "source": "Exact PR check diagnostics for Product PRs #806 and #807",
+          "sha": "f488898923390ff52e00afe13f2b3cb449bcec47",
+          "detail": "PR #806 exact head 8405255d and PR #807 exact head 1ccd5bb each expose only Supabase Preview: skipped; neither has a development-test-impact-plan check or status. On #806's exact base, the workflow exists and its pull_request paths include the only changed register file. On #807's exact base 64df67d, both changed documentation paths match the workflow filter. Post-merge runs #829/#830 succeeded for inventory and skipped plan because the event was push. This confirms an unexplained event/check-publication discrepancy; no trigger cause is inferred."
         }
       ],
-      "nextAction": "Resolve the #806 missing-check observation against the exact PR event/ref and status publication, then continue contract-to-path-to-workflow-to-job-to-assertion mapping and synthetic diff/job selection for critical obligations. Keep partial."
+      "nextAction": "Reproduce and isolate why the matching development PR workflow emitted no check on #806/#807; then complete contract-to-path-to-workflow-to-job-to-assertion mapping and synthetic diff/job selection. Keep partial."
     },
     {
       "order": 22,
@@ -1220,9 +1230,14 @@
           "source": "PR #806 check publication mismatch, read 2026-12-02",
           "sha": "64df67df163eaba02b3d1c4d2ffcc0fd69aad618",
           "detail": "Authenticated check observation: PR #806 changed only docs/architecture/plan-v0.9-execution-register.json, a path in the base workflow's pull_request filter. The PR head showed no Actions check for development-test-impact-plan.yml (only Supabase Preview: skipped); the merged development push run emitted inventory success and skipped the PR-only plan job. This exact check-publication mismatch is UNKNOWN and unresolved; the absence of repository-level protections does not make the missing check a pass."
+        },
+        {
+          "source": "Authenticated exact-head PR check diagnostics for #806 and #807",
+          "sha": "f488898923390ff52e00afe13f2b3cb449bcec47",
+          "detail": "Both PR heads showed only Supabase Preview: skipped and no Actions status for the development test-impact workflow, despite the exact base filters matching the changed paths. The post-merge push emitted inventory success but skipped the PR-only plan job. This is a confirmed check-publication mismatch, not a passing gate or a proven cause. Repository settings still show no repository-level required checks; no policy change was made."
         }
       ],
-      "nextAction": "Repository-level required checks are absent per authenticated settings readback, but the #806 workflow-filter/check-run mismatch remains unresolved. Reconcile that exact PR event and status publication before proposing a stable required-check policy; do not alter branch protection by inference."
+      "nextAction": "Resolve why the exact matching workflow emitted no PR check for #806/#807 before proposing stable enforcement; preserve partial and make no protection change by inference."
     },
     {
       "order": 23,
