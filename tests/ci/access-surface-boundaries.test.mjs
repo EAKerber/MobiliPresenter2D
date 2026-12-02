@@ -193,6 +193,7 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   let sessionError = false;
   let revoked = [];
   let redeemInput = null;
+  let redemptionExpiryOffsetMs = 60_000;
   let activeLookupCalls = 0;
   let expectedSecret = "gate-secret-fixture";
   const redeem = await loadHandler("netlify/functions/access-redeem.mjs", [
@@ -202,7 +203,7 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
     hasSameOrigin,
     jsonResponse,
     readJson,
-    async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken: "session-cookie-fixture", expiresAt: new Date(Date.now() + 60_000).toISOString() }; },
+    async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken: "session-cookie-fixture", expiresAt: new Date(Date.now() + redemptionExpiryOffsetMs).toISOString() }; },
   });
   const status = await loadHandler("netlify/functions/access-session-status.mjs", [
     "cookieValue", "hasSameOrigin", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME",
@@ -258,6 +259,14 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
     assert.equal(redeemInput, null, "missing or non-string tokens never reach grant storage");
   }
 
+  redemptionExpiryOffsetMs = -60_000;
+  const expiredRedemption = await result(await redeem.default(request("/api/access/redeem", "POST", { body: { token: "expired-grant-token-fixture" } })));
+  assert.equal(expiredRedemption.status, 400);
+  assert.deepEqual(expiredRedemption.body, { error: "invalid_or_expired_link" });
+  assert.equal(expiredRedemption.headers.get("set-cookie"), null, "an already-expired grant never creates a session cookie");
+  assert.deepEqual(redeemInput, { grantToken: "expired-grant-token-fixture" });
+
+  redemptionExpiryOffsetMs = 60_000;
   const redemption = await result(await redeem.default(request("/api/access/redeem", "POST", { body: { token: "grant-token-fixture" } })));
   assert.equal(redemption.status, 200);
   assert.deepEqual(redeemInput, { grantToken: "grant-token-fixture" });
