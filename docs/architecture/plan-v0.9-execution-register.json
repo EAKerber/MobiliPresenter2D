@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1704,12 +1704,12 @@
           "detail": "No head exato da PR #765, o Admin hierarchy browser run #46771996889 passou incluindo o passo Verify native v5 admin Save and exact readback; o Development test impact run #46771996719 também passou. O round-trip cobre imageAsset, detailImageAsset e maskAsset em rascunho, PUT/readback V5 normalizado com igualdade do documento completo e reload sem escrita adicional. A fixture usa Identity stub e endpoint em memória: não prova Identity/Blob hospedados nem a renderização do Configurador. Integrada por squash em development no commit d3479a49773e71926a904f9134ec90ac738ce942; Product main não muda."
         },
         {
-          "source": "Product PR #766 exact-head Stone browser and development impact; Configurator imageAsset consumer",
-          "sha": "f2adc368b24bc5cd43ae2021472882ae0bae18a7",
-          "detail": "No head exato da PR #766, o Stone browser run #46773393818 e o Development test impact run #46773393856 passaram. O teste intercepta apenas o GET do Buyer DTO no browser de teste, troca imageAsset de module-01 em memória por um caminho válido de module-02 e confirma que a camada renderizada de module-01 carrega esse caminho, sem erro JS e sem escrita V5. É prova de consumidor local, não de Identity/Blob hospedados. A integração via squash da PR #766 está pendente; main não muda."
+          "source": "Product PR #766 exact-head gates and squash integration into development",
+          "sha": "f2239a14e34581a7fb3e181bdba64fc486060a6f",
+          "detail": "PR #766 head 028427268a8dc7633b5853fa31cdf57f15f33480 passou no Stone browser run #46773393818 e no Development test impact run #46773393856; foi squash-integrada em development neste SHA. O teste intercepta apenas o GET do Buyer DTO no browser de teste, altera imageAsset de module-01 em memória para um caminho válido de module-02 e confirma o carregamento na camada renderizada, sem erro JS nem escrita V5. A leitura automatizada avançou development para 55de5c76594723e5f904532ed8a968de6c258cc6. Evidência de consumidor local; não prova Identity/Blob hospedados. main não muda."
         }
       ],
-      "nextAction": "PR #766 now passes exact-head local Configurator consumption of imageAsset. Integrate it in development, then continue remaining Admin controls, compatibility/default, route/consumer, and hosted Identity/Blob obligations; keep DOM-001 partial."
+      "nextAction": "Continuar controles Admin remanescentes, compatibilidade/defaults, rotas/consumidores e prova hospedada de Identity/Blob; manter DOM-001 parcial."
     },
     {
       "order": 36,
@@ -1729,9 +1729,14 @@
           "source": "Product PR #758 exact-head implementation and development readback",
           "sha": "f94c492792563a32e95e2342a140e7bc7b1a29e8",
           "detail": "PR #758 was squash-integrated into development at f94c492792563a32e95e2342a140e7bc7b1a29e8. It adds a bounded DOM-002 ownership matrix for authorship, projection and Viewer session, plus a regression test proving Viewer selection/finish changes do not rewrite the public DTO and the adapter has no save/persist/publish methods. Applicable checks and post-merge Viewer-price/ARC-13 readbacks passed; two unrelated checks were skipped. DOM-002 remains partial: this is a Viewer boundary slice, not complete runtime/consumer closure or hosted provider proof."
+        },
+        {
+          "source": "Product PR #767 exact-head Stone browser and Development impact plan",
+          "sha": "6fb713843aa7e65b76cfa12aae1ab34d6bb27014",
+          "detail": "No head exato, Stone browser run #46775496301 passou (fixture V5 loopback validada) e Development test impact run #46775496215 passou nos jobs inventory e plan. A asserção confirma que escolhas de módulo/acabamento/serviço não enviam mutações a /api/configuration ou /api/buyer-configuration; sessão nova retorna aos defaults V5 publicados sem escrita. Artefato #15554777217, sha256:076e97757948ecb082c193d396ffe07f669680af13965d8069dd172e07b968da. Escopo local V5; não prova Identity/Blob hospedados, autorização real ou produção. PR para development ainda aguarda integração."
         }
       ],
-      "nextAction": "Continue DOM-002 by reconciling the remaining runtime consumers and exact-head evidence against the ownership matrix; keep hosted provider behavior unknown until directly proven."
+      "nextAction": "Após integrar #767 em development e confirmar o readback, continuar a reconciliação dos consumidores runtime e das fronteiras hospedadas. DOM-002 permanece parcial: há evidência local de sessão transitória e da fronteira Viewer, sem fechamento completo nem prova de produção."
     },
     {
       "order": 37,
