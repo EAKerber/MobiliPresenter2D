@@ -2745,9 +2745,14 @@
           "source": "Product PR #770, merged into development",
           "sha": "9e32237d78c7237b0ab8ef899eb684310eda41f7",
           "detail": "Exact-head Admin hierarchy browser run #46787935912 passed the native V5 save/readback suite and emitted M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP: enabling public base-price permission stayed draft-only until explicit Save; the persisted V5 document changed only the permission plus revision, preserved pricing and initial selections, and returned enabled after reload. Exact-head impact and inventory run #46787935904 passed. PR #770 was squash-merged into development at 229ddc59da266871eb91de8538cd595ff77774e; main was unchanged. This closes only the public price-publication permission round-trip slice; it does not prove the full CMP-017 control inventory, all DOM-009 authoring obligations, or hosted publication."
+        },
+        {
+          "source": "Product PR #772, exact tested head before register-only evidence commit",
+          "sha": "d41509347309021f062ea29dcbd9170305577a2c",
+          "detail": "Admin hierarchy browser run #46789668267 passed at this exact head and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP for stage `finishes`: editing stayed draft-only until explicit Save, the complete normalized V5 document changed only the stage availability and revision, reload restored the saved disabled state, and initial service selections remained unchanged. Impact and inventory run #46789668305 also passed at the exact same head. The following PR commit only records this evidence in the register; the Admin test and source blobs remain unchanged. This is one control round-trip only, so CMP-017 and DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue reconciling Admin authoring and persistence obligations beyond the public price-publication setting, including the remaining fields, validation, consumers and required hosted evidence; keep this ID partial until its complete DoD is proven."
+      "nextAction": "Continue reconciling Admin authoring and persistence obligations beyond the tested stage and price-publication controls, including the remaining fields, validation, consumers and required hosted evidence; keep this ID partial until its complete DoD is proven."
     },
     {
       "order": 80,
@@ -3122,9 +3127,14 @@
           "source": "Product PR #770, merged into development",
           "sha": "9e32237d78c7237b0ab8ef899eb684310eda41f7",
           "detail": "Exact-head Admin hierarchy browser run #46787935912 passed the native V5 save/readback suite and emitted M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP: enabling public base-price permission stayed draft-only until explicit Save; the persisted V5 document changed only the permission plus revision, preserved pricing and initial selections, and returned enabled after reload. Exact-head impact and inventory run #46787935904 passed. PR #770 was squash-merged into development at 229ddc59da266871eb91de8538cd595ff77774e; main was unchanged. This closes only the public price-publication permission round-trip slice; it does not prove the full CMP-017 control inventory, all DOM-009 authoring obligations, or hosted publication."
+        },
+        {
+          "source": "Product PR #772, exact tested head before register-only evidence commit",
+          "sha": "d41509347309021f062ea29dcbd9170305577a2c",
+          "detail": "Admin hierarchy browser run #46789668267 passed at this exact head and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP for stage `finishes`: editing stayed draft-only until explicit Save, the complete normalized V5 document changed only the stage availability and revision, reload restored the saved disabled state, and initial service selections remained unchanged. Impact and inventory run #46789668305 also passed at the exact same head. The following PR commit only records this evidence in the register; the Admin test and source blobs remain unchanged. This is one control round-trip only, so CMP-017 and DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue the control-by-control inventory review, preserving separate domain meaning for initial service selection, stage participation, finish availability and public price publication; close only after every required control and consumer has exact evidence."
+      "nextAction": "Continue the control-by-control inventory review, preserving distinct domain meanings for stage participation, initial service selection, finish availability and public price publication. The two saved round-trips cover only specific controls; close after every required control and consumer has exact evidence."
     },
     {
       "order": 92,
