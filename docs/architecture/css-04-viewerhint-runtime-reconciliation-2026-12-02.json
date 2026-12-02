@@ -1,0 +1,87 @@
+{
+  "schema": "CSS04.ViewerHint.RuntimeReconciliation/2",
+  "capturedAt": "2026-12-02",
+  "authority": {
+    "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "planCommit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "planBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "criterion": "CSS-04"
+  },
+  "product": {
+    "main": "7ed8afca55270793ba2e1efc1c29226c86624706",
+    "development": "f000b062f5e7761923f38c239661450107e8962f"
+  },
+  "sources": {
+    "main": {
+      "app/styles.css": "02c82a1a925c5b672a2e625b861b4a79f2630f43",
+      "app/ui-theme.css": "2a4f7029637b76f97b2df24ff747ecdaa499a838",
+      "app/config/index.html": "981b1be97ce6086ce97f63642b8e3c1f07bfcf19",
+      "app/app.js": "ab562033175a6b7aa7cd9868e610655297ad5447"
+    },
+    "development": {
+      "app/styles.css": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
+      "app/ui-theme.css": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
+      "app/config/index.html": "612db51043e915bf22bd6522fd9940c245071b24",
+      "app/app.js": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+    },
+    "captureNote": "Relevant source blobs were fetched at exact main@7ed8afca and development@f000b062. App files in the local development checkout match the pinned development blobs. Runtime reports hash raw CSS bytes without Git clean filters: main raw digest 34a27351ffab462afe7444fd2334f9deac9c570e normalizes to tree blob 2a4f7029637b76f97b2df24ff747ecdaa499a838; development raw digest d73a0f08ef8cb83b640a991b0c13bdaa6ec32c1a normalizes to tree blob 4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15."
+  },
+  "method": {
+    "route": "/config/",
+    "browser": "Chromium headless, local loopback",
+    "fixture": "Real Configurator HTML/CSS/JS initialized with synthetic projection from versioned local defaults; no remote database.",
+    "runnerSha256": "6d502638bade2eaa2d2421a5bedf34f5b4364fe9d5ecc5172e365bb6a9c701c6",
+    "fullReportSha256": {
+      "main": "0863afe8680fdd9ba87d6a81f30adf184675e12a275e9cb32830ce3c91a01ff0",
+      "development": "fbbce5072dd9ff67667912d685c831e36d9b2cc99d2eeb15702cfc5192db3948"
+    },
+    "matrix": "4 viewport widths (320/390/768/1366) × light/dark; default and selected hint copy; dynamic pinned/transparent mini-scene at 390 compact and 1050 stacked in both themes."
+  },
+  "contract": {
+    "normalRule": "Both branches declare .viewer-card__footer color:var(--muted). .layer-status overrides that inherited color with var(--text), leaving #viewerHint as the only footer text consumer of --muted. No direct #viewerHint selector override exists.",
+    "texts": "app/app.js has only default and selected #viewerHint copy; selected copy was exercised at 1366 in light and dark.",
+    "themeValues": "In both branches, --muted resolves to #706c66 in light and rgba(255,255,255,.48) in dark.",
+    "semanticDiff": "The relevant footer ownership, hint inheritance, and theme token values match across main and development despite unrelated CSS blob differences."
+  },
+  "result": {
+    "threshold": 4.5,
+    "currentToken": {
+      "normal": {
+        "light": 5.22,
+        "dark": 4.88
+      },
+      "selected": {
+        "light": 5.22,
+        "dark": 4.88
+      },
+      "uncertaintyFlags": []
+    },
+    "candidateAsHintForeground": {
+      "light": 1,
+      "dark": 4.05,
+      "decision": "fails; reject"
+    },
+    "mobileSceneTransparent": {
+      "widths": [
+        390,
+        1050
+      ],
+      "themes": [
+        "light",
+        "dark"
+      ],
+      "footerDisplay": "none",
+      "hintBox": [
+        0,
+        0
+      ],
+      "visualContrast": "not applicable while unrendered"
+    },
+    "noCssChangeRequired": true,
+    "conclusion": "CSS-04 is resolved in both current destinations without a visual change. The current token passes; the .42 foreground candidate fails. The .42 value appears in a separate component as a background and is not inherited by #viewerHint."
+  },
+  "limits": [
+    "Local synthetic fixture only; no hosted Identity/Blob, browser-profile or production claim.",
+    "The 16/17 backdrop-filter uncertainty records belong to other visible text candidates; #viewerHint itself has no uncertainty flag."
+  ]
+}
