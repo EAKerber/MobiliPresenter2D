@@ -2,7 +2,7 @@
 
 ## Escopo e fontes
 
-Revisão do procedimento CMP-017 do plano v0.9 (Design System blob `59bb530b14172eb9772b9f89bb62272173f4381c`, seção iniciada na linha 4330) contra Product `development@e2e8a11968b4787712d670ca09600efa1b5fd103`.
+Revisão do procedimento CMP-017 do plano v0.9 (Design System blob `59bb530b14172eb9772b9f89bb62272173f4381c`, seção iniciada na linha 4330) contra Product `development@07dbc61e6db9d31728801599f5a34626c6f6704d`.
 
 Fontes Product lidas nessa revisão:
 
@@ -43,11 +43,46 @@ A suíte compara alguns estados e cores em DOM/CSS; não foi feita uma comparaç
 ## Atualização validada na PR #774
 
 - Teste Admin V5 atualizado: `tests/admin-v5-save-browser.cjs` blob `03aa214d3b50dfc575a3e95566ef646a6437aff3`.
-- Head exato `e291ab7c96c2fc877c467648b52932d0330991e6`: o gate Admin browser `46792738119` passou e emitiu `M2D_ADMIN_INITIAL_STATE_KEYBOARD` com `Space` para Configurador, Viewer e serviço.
-- O mesmo gate também passou no round-trip V5 do estado inicial, mantendo os três campos independentes. Plan e inventory passaram no run `46792738140` no mesmo head.
+- Head exato `d775c28f250de1d23ecd2c56fb8730325b64996f`: o gate Admin browser `46793085539` passou e emitiu `M2D_ADMIN_INITIAL_STATE_KEYBOARD` com `Space` para Configurador, Viewer e serviço.
+- O mesmo gate também passou no round-trip V5 do estado inicial, mantendo os três campos independentes. Plan e inventory passaram no run `46793085386` no mesmo head.
 ## Atualização validada na PR #775
 
 - Teste atualizado: `tests/admin-v5-save-browser.cjs` blob `a57b08f255eac1e5c9eec887cd64f046b2494606`.
-- No head exato `9c2b1b2aa729764402698c3dff9b317e16b65c57`, o gate Admin browser run `46795213884` passou e emitiu `M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP` com transições `[true,false,true]`, Save explícito, documento V5 completo, reload, associação de materiais preservada e seleção inicial inalterada.
-- Plan e inventory passaram no run `46795213870` no mesmo head.
+- No head exato `3e9b0ce1560833fa1057e17da4051b57d8f55d76`, o gate Admin browser run `46795723932` passou e emitiu `M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP` com transições `[true,false,true]`, Save explícito, documento V5 completo, reload, associação de materiais preservada e seleção inicial inalterada.
+- Plan e inventory passaram no run `46795723868` no mesmo head.
 - O teste cobre esta persistência específica. CMP-017 permanece parcial enquanto os demais controles, exceções do procedimento e critérios de encerramento não forem reconciliados.
+
+## Inventário semântico integral de CMP-017
+
+Leitura do procedimento v0.9 contra Product development@07dbc61e6db9d31728801599f5a34626c6f6704d. O admin.js, CSS, contrato V5 e suítes mantêm os blobs pinados acima. O inventário separa os controles visíveis do Admin dos contratos que editam; atribuir outro ID é uma fronteira, não uma declaração de exclusão.
+
+| Área | Família de controles | Limite semântico e contrato relacionado |
+| --- | --- | --- |
+| Inicialização da configuração | Visibilidade no Configurador (data-initial-configurator-entity), visibilidade inicial no Viewer (data-initial-viewer-entity), serviços selecionados (data-initial-service) e seleções comerciais iniciais de acabamento, puxador e pedra (data-initial-finish, data-initial-handle, data-initial-stone) | CMP-017 diferencia as preferências; campos/defaults pertencem ao V5/DOM-001/002/009; preço decorrente, quando aplicável, a DOM-008. |
+| Fluxo e elegibilidade | Disponibilidade de etapa (data-stage-enabled); disponibilidade global/local e associação de acabamento (data-finish-enabled, data-finish-scope, data-finish-module); elegibilidade pública de puxador (data-handle-availability) | Disponibilidade, associação e visibilidade pública permanecem campos distintos; fluxo/autoria V5 se relacionam a DOM-006/009. |
+| Associação | Seleção de material por grupo/target (data-material-target, data-target-material) | Associação não equivale a disponibilidade, estado inicial ou publicação; contrato V5 em DOM-001/009. Cena/hotspots entram em CMP-014/ARC-11 quando houver esse consumidor. |
+| Autorização de preço | Publicação explícita do preço-base (data-viewer-base-price-publication) | Não é preferência nem regra monetária. DOM-010/TST-011 tratam o limite público; DOM-008/DOM-014 mantêm regra tipada e cálculo. |
+| Dados de objeto e assets | Título, descrição, benefícios, componentes, requisitos, dimensões e seleção de assets (data-object-*, data-module-dimension, data-dimension-axis, data-asset-object-id) | CMP-017 registra superfície e estado acessível; autoria/projeção V5 se relaciona a DOM-001/002/009; texto fixo a LOC-005/006; proveniência de assets a TST-018. |
+| Estrutura hierárquica | Rótulos e componentes de etapa/grupo/seção, posição, ordem, remoção, divisão e mescla (data-stage-*, data-group-*, data-section-*, data-place-*, data-move-*, data-remove-*, data-split-*, data-merge-*) | Affordance/label são superfície de Admin; estrutura/ordem ficam em DOM-006/009. Não compartilhar regra de domínio por semelhança visual. |
+| Materiais e regras | Definição de material/grupo (data-material-*), dependências/eventos (data-dependency-*, data-event-*) e regras de preço (data-price-*) | DOM-001/002/006/008/009/014 são contratos relacionados conforme o caminho. CMP-017 não absorve schema, validação, autoria, cálculo ou execução dessas regras. |
+| Shell, acesso e publicação | Abas/navegação (data-admin-tab, data-object-tab), recuperação/revelação de senha, salvar/publicar e feedback | Superfícies do Admin ficam registradas; auth/publicação/lifecycle/feedback continuam nos contratos próprios (DOM-004/009/TST-009, CMP-010 e IDs relacionados). CMP-017 não redefine permissões nem persistência. |
+
+### Disposição de equivalência visual
+
+No código atual, .switch já compartilha estilo de disponibilidade entre etapas e acabamentos; .initial-state-option representa estados iniciais; .pricing-publication-switch mantém a permissão pública explícita; seletores de associação continuam próprios. A semelhança entre elementos nativos não torna seus estados intercambiáveis. Não proponho uma primitiva genérica adicional: preservar as classes compartilhadas quando a apresentação corresponde e manter campos, validadores e persistência separados. O mesmo accent nos temas claro/escuro está comprovado apenas nos pares auditados; isso não é aprovação visual global.
+
+### Auditoria dos 22 passos do procedimento
+
+Resultado limitado às famílias e casos de teste pinados; “coberto” não fecha CMP-017 inteiro.
+
+| Passos | Estado | Limite remanescente |
+| --- | --- | --- |
+| 1, 3, 6, 7, 11, 12 | Coberto | Famílias inventariadas; domínios independentes; disposição de reutilização visual registrada. |
+| 5, 14–18, 20–21 | Coberto nas famílias testadas | Save explícito, V5, teclado/labels, ativação e readback têm recibos por família em #773–#775; não extrapolar a outros campos. |
+| 8, 19 | Coberto nos bloqueios testados | Motivos acessíveis existem para regras verificadas de etapa/acabamento; não é auditoria de todo estado desabilitado. |
+| 2, 4, 9, 10, 13, 22 | Parcial | Falta cruzar, por família e área, todos os nomes acessíveis, validadores, feedbacks de erro, estilos e exceções. CMP-017 permanece parcial até fechar esse mapa. |
+
+## Atualização de PR #773
+
+- Head exato 10a3d13f5691f7aaa36b1e1307dcec36444f6d84: Admin browser run 46791476427 passou com round-trip de disponibilidade de etapa nas duas direções e revogação explícita da permissão de preço no Viewer por Espaço; Plan e inventory run 46791476407 passaram no mesmo head.
+- Test source tests/admin-v5-save-browser.cjs blob 0bc79acad120e046fcb74c500be673337cca7d2b.
