@@ -60,3 +60,20 @@ Other definitions: 27 push-plus-manual, three manual-only and two branch-specifi
 - PR #634 candidate workflow run is now reconciled for TST-001; the assertion/contract/result crosswalk remains open.
 - The #806/#807 PR check mismatch remains unresolved for TST-004/TST-005. No stable trigger or permission cause is inferred.
 - No workflow, branch-protection setting, product runtime, `main`, or Production was changed.
+
+
+## Counterexample and post-#808 readback (2026-12-02)
+
+### PR check publication control
+
+PR #799 is a useful counterexample to a simple path/branch explanation: it targeted `development` from the same repository, changed `docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md` and the execution register, and its exact head `a07b11fae2bc1a98ee79d6a9fc8985bf4b13f318` published both `plan: success` and `inventory: success` (Actions run #46926107079). The #806, #807, and #808 heads each showed only `Supabase Preview: skipped`, despite matching base filters and job conditions. For #808, post-merge `development@c2debb88d62ac7433f2ba381d82b541c17902528` has no push run returned by the connected Actions readback; its Netlify branch deploy is independently READY. These records make a simple path, base-branch, draft, or quick-merge explanation inadequate, but do not identify the event-delivery cause. Token provenance and pending approval were not observable. Keep the cause UNKNOWN; do not alter triggers or infer that a skipped/absent gate passed.
+
+### GIT-023 deployed function readback
+
+Netlify branch deploy `6b105d20770bb95a54674f6e` is READY at exact `development@c2debb88d62ac7433f2ba381d82b541c17902528` (build time 16 seconds), with 9 functions. GitHub compare from `d614c31623a7b33f5801dd1d3a3fc2a9a70e2777` to `c2debb8` is 4 commits ahead, 0 behind, and contains only the two workflow-readback documents; no application paths changed. The nine Netlify function digests and IDs exactly match the preceding READY development deploy `6b105a0cc04644ec0b3e17ee` at `f488898`. This supports unchanged deployed function identity across the documentation-only commits; it does not establish two independent builds of the same SHA or complete static publish-directory identity. The first App build purity attempt passed on exact `d614c316`; its second attempt remains queued, with no runner job or artifact yet.
+
+## Updated disposition
+
+- #799 is a successful same-scope control; the absent #806/#807/#808 check remains unexplained and unpassed.
+- #808 exact development deploy is READY and function identities match the prior development deploy, but GIT-023 still requires two independent same-SHA builds and complete artifact readback.
+- `main` and Production remain unchanged.
