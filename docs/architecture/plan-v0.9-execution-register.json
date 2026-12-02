@@ -378,6 +378,11 @@
           "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
           "sha": "19a20e1ea2b518005ac76b3b076e2392a3392aa2",
           "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
+        },
+        {
+          "source": "Product PR #825 exact-head and post-merge storage-outage lifecycle evidence; docs/architecture/ci/tst-002-tst004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+          "sha": "e78a4091612e5139615d8d3bd69431e2357de0da",
+          "detail": "PR #825 exact head 46c3ec485676e77a8f1f894fa62a19bfc33d5763 passed configuration-boundaries run #46975429637 and advisory plan/inventory run #46975429926; squash-integrated into development at 2c5c10d15acdbe3342701f621d29b2f71721d49f. Post-merge configuration-boundaries run #46975579319 passed, including the composed lifecycle step. The current test exercises actual redemption/session-status/Buyer handlers with injected storage: redemption store outage returns 503 with no cookie; session-status outage returns 503; Buyer lookup outage returns 503 before a new deploy-store open or published read. Synthetic adapters only; no Postgres atomicity, live Identity/Blob, hosted positive Buyer session, or Production proof."
         }
       ],
       "nextAction": "Keep partial. A local synthetic handler chain now covers grant redemption, session resolution, and Buyer projection; a hosted positive Buyer journey backed by authorized non-production Identity/Postgres/Blob remains a separate unresolved criterion."
@@ -1163,9 +1168,14 @@
           "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
           "sha": "19a20e1ea2b518005ac76b3b076e2392a3392aa2",
           "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
+        },
+        {
+          "source": "Product PR #825 exact-head and post-merge storage-outage lifecycle evidence; docs/architecture/ci/tst-002-tst004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+          "sha": "e78a4091612e5139615d8d3bd69431e2357de0da",
+          "detail": "PR #825 exact head 46c3ec485676e77a8f1f894fa62a19bfc33d5763 passed configuration-boundaries run #46975429637 and advisory plan/inventory run #46975429926; squash-integrated into development at 2c5c10d15acdbe3342701f621d29b2f71721d49f. Post-merge configuration-boundaries run #46975579319 passed, including the composed lifecycle step. The current test exercises actual redemption/session-status/Buyer handlers with injected storage: redemption store outage returns 503 with no cookie; session-status outage returns 503; Buyer lookup outage returns 503 before a new deploy-store open or published read. Synthetic adapters only; no Postgres atomicity, live Identity/Blob, hosted positive Buyer session, or Production proof."
         }
       ],
-      "nextAction": "Continue the assertion→contract→risk inventory beyond this lifecycle slice; obtain separate hosted positive Buyer grant/session evidence where safely available. Keep public Viewer publication evidence and private Buyer authorization distinct."
+      "nextAction": "Continue the assertion→contract→risk inventory beyond the positive and failure-path lifecycle slices. Keep hosted positive Buyer grant/session evidence distinct and unknown until a safe non-production journey is available; keep public Viewer publication separate."
     },
     {
       "order": 21,
