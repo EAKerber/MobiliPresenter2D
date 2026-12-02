@@ -383,9 +383,19 @@
           "source": "Product PR #825 exact-head and post-merge storage-outage lifecycle evidence; docs/architecture/ci/tst-002-tst004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
           "sha": "e78a4091612e5139615d8d3bd69431e2357de0da",
           "detail": "PR #825 exact head 46c3ec485676e77a8f1f894fa62a19bfc33d5763 passed configuration-boundaries run #46975429637 and advisory plan/inventory run #46975429926; squash-integrated into development at 2c5c10d15acdbe3342701f621d29b2f71721d49f. Post-merge configuration-boundaries run #46975579319 passed, including the composed lifecycle step. The current test exercises actual redemption/session-status/Buyer handlers with injected storage: redemption store outage returns 503 with no cookie; session-status outage returns 503; Buyer lookup outage returns 503 before a new deploy-store open or published read. Synthetic adapters only; no Postgres atomicity, live Identity/Blob, hosted positive Buyer session, or Production proof."
+        },
+        {
+          "source": "Product PR #828, gates exatos e integração em development",
+          "sha": "1f765e4484c27c8fb389d7e7224f04c910486f7d",
+          "detail": "PR #828 head a69c2056061146560c6816b0bbc859dc6dacac2e: run #46976939664 (Configuration endpoint authorization boundaries) e run #46976939650 (Development test impact plan) concluíram com sucesso; Deploy Preview estava READY no head exato. A asserção sintética simula Identity indisponível e comprova resposta 503 antes de consultar sessão, abrir Blob ou ler configuração publicada. Squash merge em development no SHA 1f765e4484c27c8fb389d7e7224f04c910486f7d; pós-merge, run #46978048142 do gate de autorização passou. Não prova Identity/Blob positivo hospedado, main ou Production."
+        },
+        {
+          "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
         }
       ],
-      "nextAction": "Keep partial. A local synthetic handler chain now covers grant redemption, session resolution, and Buyer projection; a hosted positive Buyer journey backed by authorized non-production Identity/Postgres/Blob remains a separate unresolved criterion."
+      "nextAction": "Manter parcial. A cadeia sintética local cobre grant, sessão e projeção Buyer; a falha de Identity agora também para fail-closed antes de sessão/Blob. A prévia #634 prova somente readback persistente do toggle público de preços em armazenamento por deploy. Continua faltando o fluxo positivo Buyer hospedado com grant/sessão e Identity/Blob reais."
     },
     {
       "order": 6,
@@ -1178,9 +1188,19 @@
           "source": "Product PR #825 exact-head and post-merge storage-outage lifecycle evidence; docs/architecture/ci/tst-002-tst004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
           "sha": "e78a4091612e5139615d8d3bd69431e2357de0da",
           "detail": "PR #825 exact head 46c3ec485676e77a8f1f894fa62a19bfc33d5763 passed configuration-boundaries run #46975429637 and advisory plan/inventory run #46975429926; squash-integrated into development at 2c5c10d15acdbe3342701f621d29b2f71721d49f. Post-merge configuration-boundaries run #46975579319 passed, including the composed lifecycle step. The current test exercises actual redemption/session-status/Buyer handlers with injected storage: redemption store outage returns 503 with no cookie; session-status outage returns 503; Buyer lookup outage returns 503 before a new deploy-store open or published read. Synthetic adapters only; no Postgres atomicity, live Identity/Blob, hosted positive Buyer session, or Production proof."
+        },
+        {
+          "source": "Product PR #828, gates exatos e integração em development",
+          "sha": "1f765e4484c27c8fb389d7e7224f04c910486f7d",
+          "detail": "PR #828 head a69c2056061146560c6816b0bbc859dc6dacac2e: run #46976939664 (Configuration endpoint authorization boundaries) e run #46976939650 (Development test impact plan) concluíram com sucesso; Deploy Preview estava READY no head exato. A asserção sintética simula Identity indisponível e comprova resposta 503 antes de consultar sessão, abrir Blob ou ler configuração publicada. Squash merge em development no SHA 1f765e4484c27c8fb389d7e7224f04c910486f7d; pós-merge, run #46978048142 do gate de autorização passou. Não prova Identity/Blob positivo hospedado, main ou Production."
+        },
+        {
+          "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
         }
       ],
-      "nextAction": "Continue the assertion→contract→risk inventory beyond the positive and failure-path lifecycle slices. Keep hosted positive Buyer grant/session evidence distinct and unknown until a safe non-production journey is available; keep public Viewer publication separate."
+      "nextAction": "Continuar a matriz assertion→contrato→risco além dos recortes do ciclo de vida e da falha Identity da PR #828. O ciclo #634 comprova apenas o toggle público de preços na prévia; manter como fronteiras distintas. O fluxo positivo Buyer hospedado com grant/sessão permanece não provado."
     },
     {
       "order": 21,
@@ -2023,9 +2043,14 @@
           "source": "PR #779 exact-head source and current development readback",
           "sha": "dee4d7ba650ee09c3f67d3607f88302a9bade84f",
           "detail": "On 2026-12-02, current development blobs were read back for app/core/configuration.js (1094a161a533eed77bd1a6b8b75b1695111da8df), app/tools/test-published-configuration.js (a0be849ee2ad4f229193185719fa401b57fed5df), app/tools/test-v5-endpoint-safety.js (41200f67b2eac1df2b63e8ccbce9cf658e7917f1), and netlify/functions/configuration.mjs (db1ac92e24824b3ac1510e1fcd90bff21a240de6). Each blob is byte-identical to the corresponding file in PR #779's exact source checkout. Running node app/tools/test-published-configuration.js and node app/tools/test-v5-endpoint-safety.js against that content passed. The tests cover missing objectAssets map defaults on V3 published reads, partial per-object values with scene-owned omitted fields restored, and legacy V3 endpoint save preservation. This validates that bounded compatibility slice on current development; it does not prove hosted Netlify Identity/Blob behavior or close DOM-001."
+        },
+        {
+          "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
         }
       ],
-      "nextAction": "Não revisitar o recorte de defaults V3 para mapas ausentes/parciais coberto pela PR #779 e pelos hashes/gates registrados; a igualdade dos blobs foi confirmada no development atual em 2026-12-02. Continuar os controles Admin restantes, a compatibilidade de outros campos, rotas/consumidores ainda não provados e a evidência hospedada de Identity/Blob; manter DOM-001 partial."
+      "nextAction": "A prévia #634 agora comprova readback persistente ON/OFF do controle de preço após recarga, isolado no armazenamento daquele deploy. Continuar os controles Admin restantes, compatibilidade de outros campos, rotas/consumidores não provados e evidência hospedada Buyer de Identity/Blob; manter DOM-001 partial."
     },
     {
       "order": 36,
@@ -3248,9 +3273,14 @@
           "source": "Development exact-head viewer price gate #293 (same run as DOM-010), 2026-12-02",
           "sha": "e02ac2e13ca157b7a266823210d5df2ae284fd53",
           "detail": "Viewer base-price contract workflow run #46926127821 passed at exact development SHA e02ac2e13ca157b7a266823210d5df2ae284fd53. The existing suite covered publication/save-readback, public DTO/projection, endpoint safety, build and Playwright presentation; no Deploy Preview or Production write was involved. A Node 20 deprecation warning was non-blocking. This confirms a technical slice only: the complete TST-011 DoD remains open, and private Buyer pricing/grant coverage belongs to its separate Buyer IDs."
+        },
+        {
+          "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
         }
       ],
-      "nextAction": "Close the remaining end-to-end public Viewer price contract: persisted publication field, authorization, DTO, normalization, and negative assertions on exact main/development refs. Keep private Buyer pricing and grant validation under the separate Buyer IDs; do not treat it as public Viewer price authorization. The #798 preview and development run #293 add scoped evidence but do not close the full DoD."
+      "nextAction": "A prévia #634 prova persistência Admin do toggle público ON/OFF (versões 22/23), isolada por deploy, mas não a API pública nem o Viewer renderizado. Completar o contrato ponta a ponta do preço público: campo persistido, autorização, DTO, normalização e asserts negativos nos refs exatos main/development. Manter preços Buyer e validação de grants separados."
     },
     {
       "order": 82,

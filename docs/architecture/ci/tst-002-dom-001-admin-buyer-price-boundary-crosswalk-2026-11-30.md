@@ -92,3 +92,23 @@ O Admin salvou `itemBase[module-01] = 123456` centavos, confirmou a releitura no
 **Oportunidade de eficiência, sem reduzir garantia:** manter o teste Admin amplo no workflow Admin; considerar separar um cenário estreito de save + readback de `itemBase[module-01]` que gere a fixture do Buyer. O Flow executaria só esse cenário preparatório, seguido pelo teste Buyer já existente. Preservar a asserção de que o Buyer consome o mesmo registro exportado, todos os gates Admin/Buyer e a fronteira de autorização separada. Antes de adotar, verificar novamente os filtros PR/push/manual dos dois workflows e executar todos os gates aplicáveis no head exato. Esta é uma proposta para uma PR futura, não uma mudança aplicada.
 
 **Limite da amostra:** o endpoint Buyer é interceptado no teste e o store é em memória; a cadeia prova continuidade local do registro, não Identity/Blob hospedado. Minutos humanos ativos, espera e retrabalho continuam não medidos.
+
+## Atualização de evidência — PR #828 e ciclo de preço da prévia #634 (2026-12-02)
+
+### Falha fail-closed de Identity — evidência local sintética
+
+- PR #828, head exato `a69c2056061146560c6816b0bbc859dc6dacac2e`, foi integrada por squash em `development` no commit `1f765e4484c27c8fb389d7e7224f04c910486f7d`.
+- Run #46976939664, **Configuration endpoint authorization boundaries**, passou no head exato; run #46976939650, **Development test impact plan**, também passou. Após a integração, o gate de autorização passou novamente no run #46978048142.
+- A nova asserção injeta indisponibilidade sintética do Identity e verifica 503 antes de consultar sessão, abrir o armazenamento de preview ou ler a configuração publicada.
+- Isso amplia a prova fail-closed offline. Não prova a jornada positiva hospedada com Identity, sessão/grant e Blob reais.
+
+### Persistência do toggle público — Admin autenticado no Deploy Preview #634
+
+- URL observada: `https://deploy-preview-634--mobilipresenter2d.netlify.app/admin`; o painel foi mostrado autenticado. O controle **Mostrar preços base no Viewer** começou OFF na versão 21.
+- Ciclo observado: ON → Publicar configuração → recarregar → ON confirmado na versão 22; depois OFF → Publicar configuração → recarregar → OFF confirmado na versão 23.
+- A PR #634 está no head `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`; `netlify/functions/configuration.mjs` nesse head tem blob `2bd8ec2fe0adb6b861b819d40f5b4285450f1051`. O roteamento escolhe `getDeployStore` para contextos não-`production` e `getStore` somente para `production`. A documentação oficial de Netlify Blobs especifica que `getDeployStore` é escopado a um deploy. Assim, o ciclo gravou no armazenamento do deploy-preview #634 e não no store site-wide de Production.
+- O estado final relido na prévia está OFF. Não foi feita leitura do endpoint público nem inspeção do Viewer; o ciclo prova apenas persistência/releitura do controle no Admin da prévia. Ele não prova publicação pública consumida, projeção Buyer, nem comportamento em main/Production.
+
+### Disposição
+
+Manter MD-002, DOM-001 e TST-002 parciais. O ciclo da prévia é prova de persistência do toggle público, separada da fronteira Buyer. TST-011 também permanece parcial até validar API/DTO/normalização/renderização e negativos nos refs exatos.
