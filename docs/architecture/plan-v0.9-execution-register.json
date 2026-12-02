@@ -2642,6 +2642,11 @@
           "source": "Product #610 native endpoint safety reconciliation",
           "sha": "8da76ce61f1700d493590b4e151fdc037c8ca6eb",
           "detail": "12/12 PR workflows passed; exact endpoint authorization gate 46223073630 confirms native V5 and negative storage boundary with both attempted schemas. The new rejection-before-store change is integrated into development only. Main still has its previous test and runtime scope. Hosted Identity/Blob atomicity remain unknown."
+        },
+        {
+          "source": "Product PR #780 app-build-purity trigger correction and exact-head checks",
+          "sha": "aec16835de2a1526fac5c3380751e3b44a2ee29a",
+          "detail": "Restores the development trigger path for netlify/functions/configuration.mjs on push and pull_request, matching main, and adds an inventory assertion for both event filters. The source/test head passed Development test impact plan and inventory run 46811489306 plus app build purity run 46811489345. This is trigger reachability evidence only; it does not close TST-009 or establish hosted Identity/Blob behavior."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
