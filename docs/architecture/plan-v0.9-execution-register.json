@@ -2750,9 +2750,14 @@
           "source": "Product PR #772, exact tested head before register-only evidence commit",
           "sha": "d41509347309021f062ea29dcbd9170305577a2c",
           "detail": "Admin hierarchy browser run #46789668267 passed at this exact head and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP for stage `finishes`: editing stayed draft-only until explicit Save, the complete normalized V5 document changed only the stage availability and revision, reload restored the saved disabled state, and initial service selections remained unchanged. Impact and inventory run #46789668305 also passed at the exact same head. The following PR commit only records this evidence in the register; the Admin test and source blobs remain unchanged. This is one control round-trip only, so CMP-017 and DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #773, Admin control round-trip suite",
+          "sha": "5ddbb166466d0fb37356891b3994a732bb77eadd",
+          "detail": "At exact head 5ddbb166, Admin hierarchy browser run #46791211617 passed and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: both directions were draft-only until explicit Save, preserved the full normalized V5 document, preserved initial service selections, and survived reload. It also emitted M2D_ADMIN_PRICE_PUBLICATION_REVOCATION_ROUNDTRIP: Space revoked the Viewer price permission as a draft, explicit Save persisted OFF, and full-document readback after reload preserved price rules and initial state. Impact and inventory run #46791211536 passed at the same head. CMP-017/DOM-009 remain partial; other controls, hosted evidence and full DoD are open."
         }
       ],
-      "nextAction": "Continue reconciling Admin authoring and persistence beyond the price permission and stage availability controls, including remaining fields, validation, consumers and hosted evidence. The current follow-up adds the reverse saved activation path; keep DOM-009 partial."
+      "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
     },
     {
       "order": 80,
@@ -3132,9 +3137,14 @@
           "source": "Product PR #772, exact tested head before register-only evidence commit",
           "sha": "d41509347309021f062ea29dcbd9170305577a2c",
           "detail": "Admin hierarchy browser run #46789668267 passed at this exact head and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP for stage `finishes`: editing stayed draft-only until explicit Save, the complete normalized V5 document changed only the stage availability and revision, reload restored the saved disabled state, and initial service selections remained unchanged. Impact and inventory run #46789668305 also passed at the exact same head. The following PR commit only records this evidence in the register; the Admin test and source blobs remain unchanged. This is one control round-trip only, so CMP-017 and DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #773, Admin control round-trip suite",
+          "sha": "5ddbb166466d0fb37356891b3994a732bb77eadd",
+          "detail": "At exact head 5ddbb166, Admin hierarchy browser run #46791211617 passed and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: both directions were draft-only until explicit Save, preserved the full normalized V5 document, preserved initial service selections, and survived reload. It also emitted M2D_ADMIN_PRICE_PUBLICATION_REVOCATION_ROUNDTRIP: Space revoked the Viewer price permission as a draft, explicit Save persisted OFF, and full-document readback after reload preserved price rules and initial state. Impact and inventory run #46791211536 passed at the same head. CMP-017/DOM-009 remain partial; other controls, hosted evidence and full DoD are open."
         }
       ],
-      "nextAction": "The saved deactivation is verified; the active follow-up tests the reverse activation path on the same populated optional stage. Keep CMP-017 partial until both directions and every other required control/consumer are covered."
+      "nextAction": "Complete the remaining control-by-control review, including keyboard coverage for initial-state controls and any remaining association or error states; review visual equivalence only where domain behavior matches. Keep each policy's validation/persistence distinct and CMP-017 partial until the full procedure and DoD are supported."
     },
     {
       "order": 92,
