@@ -239,6 +239,25 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   });
   assert.equal((await result(await redeem.default(hostile))).status, 403);
   assert.equal(redeemInput, null, "cross-origin redemption never reaches grant storage");
+
+  const invalidJson = await result(await redeem.default(new Request("https://site.test/api/access/redeem", {
+    method: "POST",
+    headers: { origin: "https://site.test", "content-type": "application/json" },
+    body: "{",
+  })));
+  assert.equal(invalidJson.status, 400);
+  assert.deepEqual(invalidJson.body, { error: "invalid_json" });
+  assert.equal(invalidJson.headers.get("set-cookie"), null);
+  assert.equal(redeemInput, null, "invalid JSON never reaches grant storage");
+
+  for (const body of [{}, { token: 42 }]) {
+    const malformed = await result(await redeem.default(request("/api/access/redeem", "POST", { body })));
+    assert.equal(malformed.status, 400);
+    assert.deepEqual(malformed.body, { error: "invalid_or_expired_link" });
+    assert.equal(malformed.headers.get("set-cookie"), null);
+    assert.equal(redeemInput, null, "missing or non-string tokens never reach grant storage");
+  }
+
   const redemption = await result(await redeem.default(request("/api/access/redeem", "POST", { body: { token: "grant-token-fixture" } })));
   assert.equal(redemption.status, 200);
   assert.deepEqual(redeemInput, { grantToken: "grant-token-fixture" });
