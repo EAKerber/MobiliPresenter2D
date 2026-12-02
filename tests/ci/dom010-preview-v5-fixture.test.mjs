@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFile } from "node:fs/promises";
 import {
   APPROVED_TARGETS, KEY, STORE, prepareFixture, previewTarget,
   validateTargetEnvironment, writeDeployFixture
@@ -46,6 +47,14 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   assert.deepEqual(previewTarget(env(), APPROVED_TARGETS), {
     branch, reviewId, siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
   });
+});
+
+test("Netlify fixture plugin is scoped only to Deploy Preview", async () => {
+  const config = await readFile(new URL("../../netlify.toml", import.meta.url), "utf8");
+  const previewPlugin = config.match(/\[\[context\.deploy-preview\.plugins\]\]\s*package\s*=\s*"([^"]+)"/);
+  assert.equal(previewPlugin?.[1], "./netlify/plugins/dom010-preview-v5-fixture");
+  assert.doesNotMatch(config, /\[\[plugins\]\][\s\S]*?package\s*=\s*"\.\/netlify\/plugins\/dom010-preview-v5-fixture"/);
+  assert.doesNotMatch(config, /\[\[context\.production\.plugins\]\][\s\S]*?package\s*=\s*"\.\/netlify\/plugins\/dom010-preview-v5-fixture"/);
 });
 
 test("target environment binds the seed to Netlify, deploy, site and full source SHA", () => {
