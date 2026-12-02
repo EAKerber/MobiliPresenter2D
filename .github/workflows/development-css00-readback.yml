@@ -7,6 +7,8 @@ on:
     paths:
       - 'tests/design-system-computed-style-readonly-audit.mjs'
       - 'docs/architecture/css-00-current-baseline-2026-11-26.json'
+      - 'docs/architecture/css-00-current-baseline-2026-12-02.json'
+      - 'docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json'
       - '.github/workflows/development-css00-readback.yml'
       - 'app/index.html'
       - 'app/about/index.html'
@@ -27,6 +29,8 @@ on:
       - 'app/viewer/viewer.css'
       - 'app/core/ui-theme.js'
       - 'app/core/stone.js'
+      - 'app/core/scene-component.css'
+      - 'app/scripts/build-static.sh'
       - 'app/core/scene-component.js'
       - 'app/app.js'
       - 'app/admin/admin.js'
@@ -38,6 +42,8 @@ on:
     paths:
       - 'tests/design-system-computed-style-readonly-audit.mjs'
       - 'docs/architecture/css-00-current-baseline-2026-11-26.json'
+      - 'docs/architecture/css-00-current-baseline-2026-12-02.json'
+      - 'docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json'
       - '.github/workflows/development-css00-readback.yml'
       - 'app/index.html'
       - 'app/about/index.html'
@@ -58,6 +64,8 @@ on:
       - 'app/viewer/viewer.css'
       - 'app/core/ui-theme.js'
       - 'app/core/stone.js'
+      - 'app/core/scene-component.css'
+      - 'app/scripts/build-static.sh'
       - 'app/core/scene-component.js'
       - 'app/app.js'
       - 'app/admin/admin.js'
@@ -99,7 +107,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts/css-00
-          printf '{"main":"%s","candidate":"%s"}\n' "$(git -C snapshots/main rev-parse HEAD)" "$(git rev-parse HEAD)" > artifacts/css-00/refs.json
+          printf '{"main":"%s","candidate":"%s"}\n' "${{ steps.main-source.outputs.commit }}" "${{ github.event.pull_request.head.sha || github.sha }}" > artifacts/css-00/refs.json
           python3 -m http.server 8123 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/snapshots/main/app" >/tmp/m2d-css00-main.log 2>&1 &
           python3 -m http.server 8124 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/app" >/tmp/m2d-css00-candidate.log 2>&1 &
           for i in $(seq 1 30); do
@@ -136,3 +144,4 @@ jobs:
           path: artifacts/css-00/
           retention-days: 30
           if-no-files-found: warn
+
