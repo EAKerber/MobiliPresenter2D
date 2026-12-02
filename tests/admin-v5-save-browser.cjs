@@ -890,11 +890,11 @@ async function main() {
     // explicitly saved policy; it does not alter price rules or initial choices.
     wrongReadback = false;
     const beforePricePublication = structuredClone(current);
-    const publicationToggle = page.locator("[data-viewer-base-price-publication]");
+    const pricePublicationToggle = page.locator("[data-viewer-base-price-publication]");
     await page.locator('[data-admin-tab="pricing"]').click();
-    assert.equal(await publicationToggle.isChecked(), beforePricePublication.viewerPricePublication?.enabled === true);
+    assert.equal(await pricePublicationToggle.isChecked(), beforePricePublication.viewerPricePublication?.enabled === true);
     const publicationWriteCount = putCount;
-    await publicationToggle.check();
+    await pricePublicationToggle.check();
     assert.equal(putCount, publicationWriteCount, "enabling public prices stays a draft until explicit Save");
     assert.deepEqual(current, beforePricePublication, "draft permission never writes the published V5 document");
     const expectedPublicationCandidate = administrationV5.normalize({
@@ -915,7 +915,7 @@ async function main() {
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
     await page.locator('[data-admin-tab="pricing"]').click();
-    assert.equal(await publicationToggle.isChecked(), true, "fresh V5 readback restores the explicit price-publication permission");
+    assert.equal(await pricePublicationToggle.isChecked(), true, "fresh V5 readback restores the explicit price-publication permission");
     assert.equal(putCount, publicationWriteCount + 1, "fresh permission readback performs no write");
     assert.deepEqual(current, expectedPublishedPermission);
     console.log("M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP " + JSON.stringify({
