@@ -229,7 +229,7 @@ test('configuration endpoint changes reach the app build purity gate on push and
   for (const eventName of ['push', 'pull_request']) {
     const event = workflow.events.find(({ name }) => name === eventName);
     assert(event, `${workflowPath} must declare ${eventName}`);
-    assert(event.paths.includes('netlify/functions/configuration.mjs'),
+    assert(pathFilterIncludesFile(event.paths, 'netlify/functions/configuration.mjs'),
       `${workflowPath} must run when netlify/functions/configuration.mjs changes on ${eventName}`);
   }
 });
