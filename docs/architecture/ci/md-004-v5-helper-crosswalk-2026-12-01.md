@@ -55,3 +55,30 @@ Nenhum workflow, comando, trigger ou gate foi alterado. Repetição textual de c
 - [Actions run #757 — inventário exato TST-001](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46578735534).
 - [Artefato #15453164374](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46578735534/artifacts/15453164374).
 - [Development no SHA do inventário](https://github.com/EAKerber/MobiliPresenter2D/commit/6da20dd58827148b2cbbb794386e38328e97f67c).
+
+## Releitura de refs e helpers — 2026-12-02
+
+A captura de 01/12 acima é histórica. Esta atualização reconcilia o recorte dos dois helpers com o estado atual, sem alegar que o baseline ARC-15 de 21 comandos e 21 workflows foi localizado.
+
+### Refs e inventário corrente
+
+- Product main: 7ed8afca55270793ba2e1efc1e29226c86624706, árvore 7049a004ec119c089741e5aae05685009ff49738.
+- Product development: f9a535c125f882717d6b173e71eead85fc0a93aa, árvore c2f5c4015cd275136c666d9f8ea6f55ee0a64caf.
+- PR #789 foi integrada em development por squash; seu head 586d812b8b8d361f2c428a990e2698e3f08ee497 tem a mesma árvore c2f5c401... da integração.
+- TST-001 run #46826211994 / artifact #15577542380 (SHA-256 0b289a62ebe84f6111994f7f57450137bfb79d1e1fd011cb044c9d00b4cb2cce) capturou a base development@4ee626b5 e a camada candidata #789. A camada candidata alterou somente a definição já existente .github/workflows/development-css00-readback.yml; não adicionou uma workflow. Como sua árvore virou a árvore atual de development, o inventário corrente continua com 29 definições em main, 66 em development e 27 compartilhadas (68 únicas), sem tratar esses números como baseline histórico ARC-15.
+- O snapshot operacional pós-merge run #46826469925 verificou refs estáveis em development@f9a535c1 e passou a captura/readback; artifact #15577567518, SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63.
+
+### Mudança relevante no helper e consumidores
+
+| Fonte | main | development atual | Leitura |
+| --- | --- | --- | --- |
+| app/tools/test-v5-normal-save.js | 1e0377916e9d38b441c609bd3a55e28beb824bbe | 1e0377916e9d38b441c609bd3a55e28beb824bbe | Igual entre os destinos. |
+| app/tools/test-v5-endpoint-safety.js | fe16a7d94c254f1f8b7d860ef897816d6a04e399 | 41200f67b2eac1df2b63e8ccbce9cf658e7917f1 | Mudou em #779 para passar a cena aos defaults de V3 e afirmar que os assets preservados do Admin correspondem à projeção V3. |
+
+Os seis consumidores da tabela original mantêm os mesmos blobs de workflow que a captura anterior: Buyer boundary main c209320c7c686f75d86f8dba5de4b6300fd3ffdb / development ed4917c6054c97ac705899f4ef5b503b698d73e7; Access DTO main ef1d190d59fee3ba9aebbeb7678ae9f7ea8d12e1 / development cff0671b7b50083ecd9be8d24c763dc8ede83d59; Viewer price main 8d24d325900ce8bd3c0677c9909d5e9762821bda / development ff6c34bea5777f4f2946da287d3380ef9f591124; DTO público development 9ccea2891007ffbc3be5653a79e31d3b1cc958f9; CP-UX main V5 development ed418bdd921f4371da0735bf63a426114429ecf1; Flow V5 fixture development 50852f2c90a35a974bd15aeeb0c64cbbc870e938. Os três últimos não existem em main.
+
+A PR #779 também adicionou scene ao caminho do helper para hidratar defaults V3 parciais e atualizar os testes de leitura, gravação legada e migração. A validação registrada na PR passou em test-core, test-published-configuration e test-v5-endpoint-safety; isso continua sendo teste local com stores/Identity injetados, não prova Netlify hospedado.
+
+### Decisão
+
+O helper endpoint-safety continua exercitando autorização e isolamento de stores; sua mudança de asset fallback é uma extensão explícita e testada, não motivo suficiente para remover ou fundir um dos seis consumidores. Nenhuma workflow, trigger ou gate foi alterado. MD-004 permanece parcial: a fonte autoritativa do conjunto ARC-15 de 21+21 não foi localizada, e ainda faltam os workflows restantes, reachability de assertions e medições comparativas para qualquer proposta de consolidação.
