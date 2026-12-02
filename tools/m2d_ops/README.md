@@ -1,6 +1,6 @@
 # M2D Operations — piloto
 
-A CLI continua somente de leitura: Python 3.10+ e Git, sem dependências instaláveis, servidor ou banco. O workflow de snapshot em `development` executa a captura e, após validação, um segundo job sincroniza apenas o readback mais recente e as contagens derivadas no registro. O grafo e as propostas de slices continuam consultivos; não são autoridade para mudar estado, aprovar entrega ou publicar.
+A CLI continua somente de leitura: Python 3.10+ e Git, sem dependências instaláveis, servidor ou banco. Desde a PR #777, o workflow de snapshot em `development` executa a captura e projeta o readback validado somente em leitura; não sincroniza contagens no registro nem cria commits derivados. O grafo e as propostas de slices continuam consultivos; não são autoridade para mudar estado, aprovar entrega ou publicar.
 
 ## Uso
 
@@ -59,6 +59,8 @@ python tools/m2d_ops/ops.py context /tmp/m2d-demo/observation.json DOM-010
 A análise de impacto é sugestiva: `fnmatch` não replica integralmente a semântica de filtros do GitHub Actions. A ausência de correspondência **não** autoriza pular gates. O mapa de impacto continua pertencendo à ferramenta existente.
 
 ## Documentação
+
+A unidade mínima de integração é um recorte tecnicamente coeso, com contrato/consumidores e validação aplicáveis, que possa entregar valor sem importar alterações independentes. Use as regras D01–D04 já aprovadas em `docs/work/D01_D04_APPROVED_INTEGRATION_POLICY_2026-10-26.md`, o template existente e a autoridade de `CURRENT_STATE.md`: preserve `main`, use `development` como buffer, extraia seletivamente com origem e destino verificáveis e não confunda revisão de fonte, gate local, prova hospedada, merge ou publicação. As dependências e fronteiras ainda não comprovadas permanecem no registro único; não crie outro recibo ou etapa mecânica para cada PR.
 
 Preserve o plano, decisões, contratos e recibos históricos. Não crie uma segunda tabela dos 125 IDs. O snapshot contém as afirmações do registro por conveniência de leitura, derivadas a cada consulta, sem se tornar autoridade paralela. A diferença entre implementação existente e encerramento formal é preservada.
 
