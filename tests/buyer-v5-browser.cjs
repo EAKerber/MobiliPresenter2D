@@ -93,25 +93,117 @@ async function main() {
     assert.deepEqual(current.errors, [], "v5 runtime binds all sections without fallback");
     assert.deepEqual(current.policy, v5.presentationPolicy, "authored v5 policy must control buyer presentation");
 
-    // Use the same real publication projection at the HTTP boundary. The
-    // UI must apply the authored dimension rather than silently skip it.
-    const rules = structuredClone(v5);
-    rules.initialState.entities["module-04"] = true;
-    rules.initialState.entities["module-03"] = true;
-    rules.events.push({ id:"buyer-width-fixture", triggerId:"module-04", when:"enabled", action:"set-dimension",
-      targetId:"module-03", dimension:"width", valueMm:1100 });
-    await openFixture("authoredDimension", rules, async page => {
-      const inspect = page.locator('#moduleList [data-select-entity="module-03"]');
-      await inspect.click();
-      const dimensions = page.locator(".module-detail__dimensions");
-      await dimensions.waitFor({state:"visible"});
-      assert.match(await dimensions.textContent(), /Largura ajustada para 1\.100 mm pela regra de configuração/i,
-        "the real Buyer detail renderer applies the published dimensional event");
-      const facts = await page.locator(".module-detail__technical dl").textContent();
-      assert.match(facts, /1\.100 mm/, "adjusted nominal width appears in the technical facts");
-      console.log("M2D_BUYER_DIMENSION_CONSUMER PASS");
-      return {authoredWidthMm:1100,configurationNote:true,technicalFacts:true};
-    });
+    const adminAuthoredRulesPath = process.env.ADMIN_AUTHORED_V5_RULES_FIXTURE;
+    if (adminAuthoredRulesPath) {
+      const authoredRules = JSON.parse(fs.readFileSync(adminAuthoredRulesPath, "utf8"));
+      assert.equal(authoredRules.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredRules, configuration, catalog, priceBook, scene), []);
+      const authoredDependency = authoredRules.dependencies.find(rule =>
+        rule.dependentId === "module-03"
+        && rule.requires.includes("module-01")
+        && rule.requires.includes("module-02")
+      );
+      const authoredDimension = authoredRules.events.find(rule =>
+        rule.action === "set-dimension" && rule.triggerId === "module-01"
+        && rule.when === "enabled" && rule.targetId === "module-03"
+        && rule.dimension === "width" && rule.valueMm === 420
+      );
+      const authoredState = authoredRules.events.find(rule =>
+        rule.action === "set-enabled" && rule.triggerId === "move-stone"
+        && rule.when === "enabled" && rule.targetId === "module-02" && rule.enabled === true
+      );
+      assert.ok(authoredDependency, "Admin-authored dependency fixture reaches Buyer unchanged");
+      assert.ok(authoredDimension, "Admin-authored dimension event fixture reaches Buyer unchanged");
+      assert.ok(authoredState, "Admin-authored enabled-state event fixture reaches Buyer unchanged");
+
+      // The Admin-save fixture crosses the same projection boundary as a
+      // published configuration and drives the real Buyer UI.
+      const dependencyDriven = structuredClone(authoredRules);
+      dependencyDriven.initialState.entities["module-01"] = true;
+      dependencyDriven.initialState.entities["module-02"] = false;
+      dependencyDriven.initialState.entities["module-03"] = false;
+      dependencyDriven.initialState.globalSelections = {
+        ...dependencyDriven.initialState.globalSelections,
+        serviceIds: (dependencyDriven.initialState.globalSelections?.serviceIds || []).filter(id => id !== "move-stone")
+      };
+      await openFixture("adminAuthoredDependency", dependencyDriven, async page => {
+        const toggle = id => page.locator('[data-module-toggle="' + id + '"]');
+        assert.equal(await toggle("module-01").isChecked(), true);
+        assert.equal(await toggle("module-02").isChecked(), false);
+        await toggle("module-03").check();
+        assert.equal(await toggle("module-01").isChecked(), true,
+          "the Buyer enables the first Admin-authored requirement with its dependent");
+        assert.equal(await toggle("module-02").isChecked(), true,
+          "the Buyer enables the second Admin-authored requirement with its dependent");
+        console.log("M2D_BUYER_ADMIN_AUTHORED_DEPENDENCY PASS");
+        return {dependent:"module-03",required:["module-01","module-02"],requirementsEnabled:true};
+      });
+
+      const stateDriven = structuredClone(authoredRules);
+      stateDriven.initialState.entities["module-01"] = true;
+      stateDriven.initialState.entities["module-02"] = false;
+      stateDriven.initialState.entities["module-03"] = false;
+      stateDriven.initialState.globalSelections = {
+        ...stateDriven.initialState.globalSelections,
+        serviceIds: (stateDriven.initialState.globalSelections?.serviceIds || []).filter(id => id !== "move-stone")
+      };
+      await openFixture("adminAuthoredStateEvent", stateDriven, async page => {
+        const target = page.locator('[data-module-toggle="module-02"]');
+        const trigger = page.locator('[data-global-service-id="move-stone"]');
+        const navigation = page.locator(".flow-nav [data-step]");
+        for (let index = 0; index < await navigation.count() && !await trigger.isVisible(); index += 1) {
+          await navigation.nth(index).click();
+        }
+        assert.equal(await trigger.isVisible(), true, "Buyer navigation exposes the configured service control");
+        assert.equal(await target.isChecked(), false);
+        assert.equal(await target.isDisabled(), false);
+        await trigger.check();
+        assert.equal(await target.isChecked(), true,
+          "the Admin-authored event turns on its configured Buyer target");
+        assert.equal(await target.isDisabled(), true,
+          "the Buyer prevents direct edits while the Admin-authored event controls the target");
+        await trigger.uncheck();
+        assert.equal(await target.isChecked(), false,
+          "the inverse event state restores the configured target state");
+        assert.equal(await target.isDisabled(), false);
+        console.log("M2D_BUYER_ADMIN_AUTHORED_STATE_EVENT PASS");
+        return {trigger:"move-stone",target:"module-02",enabledAndReversed:true};
+      });
+
+      const dimensionDriven = structuredClone(authoredRules);
+      dimensionDriven.initialState.entities["module-01"] = true;
+      dimensionDriven.initialState.entities["module-03"] = true;
+      await openFixture("adminAuthoredDimension", dimensionDriven, async page => {
+        await page.locator('#moduleList [data-select-entity="module-03"]').click();
+        const dimensions = page.locator(".module-detail__dimensions");
+        await dimensions.waitFor({state:"visible"});
+        assert.match(await dimensions.textContent(), /Largura ajustada para 420 mm pela regra de configuração/i,
+          "the Buyer detail renderer applies the exact Admin-authored width");
+        const facts = await page.locator(".module-detail__technical dl").textContent();
+        assert.match(facts, /420 mm/, "the Admin-authored width appears in Buyer technical facts");
+        console.log("M2D_BUYER_ADMIN_AUTHORED_DIMENSION PASS");
+        return {target:"module-03",authoredWidthMm:420,configurationNote:true,technicalFacts:true};
+      });
+    } else {
+      // Preserve the direct fixture fallback for manually invoked local runs.
+      const rules = structuredClone(v5);
+      rules.initialState.entities["module-04"] = true;
+      rules.initialState.entities["module-03"] = true;
+      rules.events.push({ id:"buyer-width-fixture", triggerId:"module-04", when:"enabled", action:"set-dimension",
+        targetId:"module-03", dimension:"width", valueMm:1100 });
+      await openFixture("authoredDimension", rules, async page => {
+        const inspect = page.locator('#moduleList [data-select-entity="module-03"]');
+        await inspect.click();
+        const dimensions = page.locator(".module-detail__dimensions");
+        await dimensions.waitFor({state:"visible"});
+        assert.match(await dimensions.textContent(), /Largura ajustada para 1\.100 mm pela regra de configuração/i,
+          "the real Buyer detail renderer applies the published dimensional event");
+        const facts = await page.locator(".module-detail__technical dl").textContent();
+        assert.match(facts, /1\.100 mm/, "adjusted nominal width appears in the technical facts");
+        console.log("M2D_BUYER_DIMENSION_CONSUMER PASS");
+        return {authoredWidthMm:1100,configurationNote:true,technicalFacts:true};
+      });
+    }
 
     // Published finish policy must survive V5 -> Buyer DTO -> rendered controls.
     const finishAvailability = structuredClone(v5);

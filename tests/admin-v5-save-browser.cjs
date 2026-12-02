@@ -806,6 +806,16 @@ async function main() {
     assert.equal(putCount, rulesPutCount + 1, "rule reload does not write");
     assert.deepEqual(current, expectedRules);
 
+    const rulesFixtureOutput = process.env.ADMIN_V5_RULES_FIXTURE_OUTPUT;
+    if (rulesFixtureOutput) {
+      assert.equal(current.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(current, expectedRules, "rules fixture is the exact Admin save and readback");
+      assert.deepEqual(administrationV5.validate(current, configuration, catalog, priceBook, scene), []);
+      fs.mkdirSync(path.dirname(rulesFixtureOutput), { recursive: true });
+      fs.writeFileSync(rulesFixtureOutput, JSON.stringify(current, null, 2));
+      console.log("M2D_ADMIN_V5_RULES_FIXTURE_READY " + rulesFixtureOutput);
+    }
+
     await dependency.locator("[data-remove-dependency]").click();
     await dimensionEvent.locator("[data-remove-event]").click();
     await stateEvent.locator("[data-remove-event]").click();
