@@ -3688,7 +3688,7 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
       "development": "partial",
       "main": "unknown",
@@ -3724,9 +3724,14 @@
           "source": "CMP-017 procedure and Admin control-family audit at Product development 07dbc61",
           "sha": "07dbc61e6db9d31728801599f5a34626c6f6704d",
           "detail": "Read-only audit mapped every interactive data-* family in app/admin/admin.js to the CMP-017 Admin surface and adjacent v0.9 contracts. The matrix now records initial visibility/service/commercial defaults, stage/finish/handle availability, associations, Viewer price authorization, object/assets/dimensions, hierarchy, materials, dependency/events, typed pricing, and shell/auth/publication boundaries. Reuse decision: keep the existing .switch for stage/finish, .initial-state-option for initial states, separate explicit price-publication control and association pickers; no generic primitive justified. Of the 22 procedural steps, 16 have bounded evidence and 6 remain partial (names, full validation/error/style crosswalk, exception closure); CMP-017 remains partial."
+        },
+        {
+          "source": "docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md",
+          "sha": "df58a9b84633bec7708d18376ff185ed7f15073d",
+          "detail": "Residual procedure crosswalk now maps criteria 2, 4, 9, 10, 13 and 22 across initial-state controls, stage/finish/handle availability, associations, price publication, object/module/dimension/assets, hierarchy and shell/auth/save. The matrix separates assertions from code-only and missing proof, preserves domain-specific validators and error ownership, and records existing style reuse without declaring the controls visually equivalent. Existing Preview #634 ON/save/reload/OFF/save/reload receipt remains limited to deploy-scoped persistence and does not prove Viewer/API consumption. Documentary reconciliation is complete; CMP-017 implementation and technical validation remain partial."
         }
       ],
-      "nextAction": "Complete the residual CMP-017 procedure criteria 2, 4, 9, 10, 13 and 22 with a family-by-family map of accessible names, validators, error feedback, style reuse, preserved rules and exceptions. Route domain ownership to the linked v0.9 IDs without treating candidate boundaries as excluded or done; keep CMP-017 partial until those criteria have evidence."
+      "nextAction": "Use the existing Admin hierarchy browser gate to add one bounded family-level proof for the highest-risk remaining gap identified in the matrix: accessible name + invalid transition/error feedback + explicit Save/readback, without changing unrelated families. Keep visual review and DOM-009 separate; leave CMP-017 partial until its remaining family behavior and DoD are proven."
     },
     {
       "order": 92,
