@@ -1,0 +1,225 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as accessHttp from "../netlify/access/http.mjs";
+import * as accessTokens from "../netlify/access/tokens.mjs";
+import * as identityPolicy from "../netlify/access/identity-policy.mjs";
+
+const require = createRequire(import.meta.url);
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const configCore = require("../app/core/configuration.js");
+const administrationV5 = require("../app/core/administration-v5.js");
+const publishedReader = require("../app/core/published-configuration.js");
+const buyerProjection = require("../app/core/published-buyer-projection.js");
+const flowCore = require("../app/core/flow-model.js");
+const hierarchyDefaults = require("../app/data/hierarchy-defaults.js");
+const catalog = require("../app/data/catalog-data.js");
+const priceBook = require("../app/data/mock-price-book.js");
+const scene = require("../app/data/scene-data.js");
+const pricingContract = require("../app/core/pricing-contract.js");
+const presentationPolicy = require("../app/data/presentation-policy-defaults.js");
+const defaults = require("../app/data/configurator-settings.js");
+
+const v3 = configCore.normalizeConfiguratorSettings(
+  configCore.createDefaultAdministration(defaults, catalog, priceBook, scene),
+  catalog,
+  priceBook,
+  scene,
+);
+const v5 = administrationV5.upgrade(
+  v3,
+  configCore,
+  flowCore,
+  catalog,
+  priceBook,
+  scene,
+  hierarchyDefaults,
+);
+
+async function loadHandler(path, dependencies) {
+  const source = await readFile(join(ROOT, path), "utf8");
+  const withoutImports = source.replace(/^import\s+.*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
+  assert.doesNotMatch(withoutImports, /^\s*import\s/m, "the fixture replaces every handler import");
+  const name = "__accessBuyerLifecycleDependencies";
+  globalThis[name] = dependencies;
+  const prefix = "const {" + Object.keys(dependencies).join(",") + "}=globalThis." + name + ";\n";
+  return import("data:text/javascript;base64," + Buffer.from(prefix + withoutImports).toString("base64"));
+}
+
+test("temporary Buyer grant redemption reaches a protected published configuration read", async () => {
+  const rawGrantToken = accessTokens.createOpaqueToken();
+  let actor = null;
+  const fixture = {
+    grant: {
+      tokenHash: accessTokens.hashOpaqueToken(rawGrantToken),
+      recipientEmail: "buyer@example.test",
+      expiresAt: new Date(Date.now() + 60 * 60 * 1000),
+      revoked: false,
+      redeemed: false,
+    },
+    sessions: new Map(),
+    counts: { sessionLookups: 0, previewOpens: 0, siteOpens: 0, publishedReads: 0 },
+    async redeemGrant({ grantToken }) {
+      const digest = accessTokens.hashOpaqueToken(grantToken);
+      const grant = this.grant;
+      if (!digest || digest !== grant.tokenHash || grant.revoked || grant.redeemed || grant.expiresAt.getTime() <= Date.now()) {
+        return { ok: false, code: "invalid_or_expired_link" };
+      }
+      grant.redeemed = true;
+      const sessionToken = accessTokens.createOpaqueToken();
+      const expiresAt = new Date(Math.min(grant.expiresAt.getTime(), Date.now() + 60 * 60 * 1000));
+      this.sessions.set(sessionToken, {
+        id: "temporary-session-1",
+        grant_id: "synthetic-admin-grant-1",
+        recipient_email: grant.recipientEmail,
+        expires_at: expiresAt.toISOString(),
+        revoked: false,
+      });
+      return { ok: true, sessionToken, expiresAt };
+    },
+    async findActiveSession(token) {
+      this.counts.sessionLookups++;
+      const session = this.sessions.get(token);
+      if (!session || session.revoked || Date.parse(session.expires_at) <= Date.now()) return null;
+      return session;
+    },
+  };
+
+  const redeemModule = await loadHandler("netlify/functions/access-redeem.mjs", {
+    cookieForSession: accessTokens.cookieForSession,
+    hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse,
+    readJson: accessHttp.readJson,
+    redeemGrant: fixture.redeemGrant.bind(fixture),
+  });
+  const statusModule = await loadHandler("netlify/functions/access-session-status.mjs", {
+    cookieValue: accessHttp.cookieValue,
+    hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse,
+    findActiveSession: fixture.findActiveSession.bind(fixture),
+    ACCESS_COOKIE_NAME: accessTokens.ACCESS_COOKIE_NAME,
+  });
+
+  const publishedEntry = { data: JSON.stringify(v5), etag: '"fixture-v5"', metadata: {} };
+  const store = {
+    async getWithMetadata(key, options) {
+      fixture.counts.publishedReads++;
+      assert.equal(key, "published");
+      assert.deepEqual(options, { type: "text", consistency: "strong" });
+      return publishedEntry;
+    },
+  };
+  const buyerModule = await loadHandler("netlify/functions/buyer-configuration.mjs", {
+    getStore(options) {
+      fixture.counts.siteOpens++;
+      assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
+      return store;
+    },
+    getDeployStore(options) {
+      fixture.counts.previewOpens++;
+      assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
+      return store;
+    },
+    getUser: async () => actor,
+    configCore,
+    administrationV5,
+    publishedReader,
+    buyerProjection,
+    flowCore,
+    hierarchyDefaults,
+    catalog,
+    priceBook,
+    scene,
+    pricingContract,
+    presentationPolicy,
+    canUseConfigurator: identityPolicy.canUseConfigurator,
+    canUseInternalPages: identityPolicy.canUseInternalPages,
+    cookieValue: accessHttp.cookieValue,
+    jsonResponse: accessHttp.jsonResponse,
+    findActiveSession: fixture.findActiveSession.bind(fixture),
+    ACCESS_COOKIE_NAME: accessTokens.ACCESS_COOKIE_NAME,
+  });
+
+  const buyerUrl = "https://unit-test.invalid/api/buyer-configuration";
+  const origin = { origin: "https://unit-test.invalid" };
+  const anonymous = await buyerModule.default(new Request(buyerUrl), { deploy: { context: "deploy-preview" } });
+  assert.equal(anonymous.status, 401, "a Buyer without a session is denied");
+  assert.equal(fixture.counts.previewOpens, 0, "anonymous denial happens before opening preview Blob storage");
+  assert.equal(fixture.counts.publishedReads, 0);
+
+  const redemption = await redeemModule.default(new Request("https://unit-test.invalid/api/access/redeem", {
+    method: "POST",
+    headers: { ...origin, "content-type": "application/json" },
+    body: JSON.stringify({ token: rawGrantToken }),
+  }));
+  assert.equal(redemption.status, 200);
+  const cookie = redemption.headers.get("set-cookie");
+  assert.ok(cookie);
+  assert.match(cookie, /HttpOnly/);
+  assert.match(cookie, /Secure/);
+  assert.match(cookie, /SameSite=Lax/);
+  const cookieHeader = cookie.split(";")[0];
+
+  const replay = await redeemModule.default(new Request("https://unit-test.invalid/api/access/redeem", {
+    method: "POST",
+    headers: { ...origin, "content-type": "application/json" },
+    body: JSON.stringify({ token: rawGrantToken }),
+  }));
+  assert.equal(replay.status, 400, "a redeemed grant cannot be used again");
+
+  const sessionStatus = await statusModule.default(new Request("https://unit-test.invalid/api/access/session", {
+    method: "POST",
+    headers: { ...origin, cookie: cookieHeader },
+  }));
+  assert.equal(sessionStatus.status, 200);
+  assert.deepEqual(await sessionStatus.json(), {
+    authenticated: true,
+    email: "buyer@example.test",
+    accessType: "temporary",
+  });
+
+  actor = { id: "buyer-fixture-user", roles: [] };
+  const buyerResponse = await buyerModule.default(new Request(buyerUrl, {
+    headers: { cookie: cookieHeader },
+  }), { deploy: { context: "deploy-preview" } });
+  assert.equal(buyerResponse.status, 200, "the redeemed session authorizes the Buyer read");
+  const buyerPayload = await buyerResponse.json();
+  assert.equal(buyerPayload.schemaVersion, buyerProjection.BUYER_SCHEMA);
+  assert.deepEqual(Object.keys(buyerPayload).sort(), [
+    "displaySettings",
+    "flow",
+    "presentationPolicy",
+    "pricingRules",
+    "schemaVersion",
+  ]);
+  assert.equal(Object.hasOwn(buyerPayload, "source"), false);
+  assert.equal(buyerResponse.headers.get("cache-control"), "no-store, max-age=0");
+  assert.equal(fixture.counts.previewOpens, 1);
+  assert.equal(fixture.counts.siteOpens, 0, "preview reads never open the production site store");
+  assert.equal(fixture.counts.publishedReads, 1);
+
+  const sessionToken = cookieHeader.slice(cookieHeader.indexOf("=") + 1);
+  const session = fixture.sessions.get(sessionToken);
+  session.expires_at = new Date(Date.now() - 1000).toISOString();
+  const expiredStatus = await statusModule.default(new Request("https://unit-test.invalid/api/access/session", {
+    method: "POST",
+    headers: { ...origin, cookie: cookieHeader },
+  }));
+  assert.deepEqual(await expiredStatus.json(), { authenticated: false });
+  const expiredBuyer = await buyerModule.default(new Request(buyerUrl, {
+    headers: { cookie: cookieHeader },
+  }), { deploy: { context: "deploy-preview" } });
+  assert.equal(expiredBuyer.status, 403);
+  assert.equal(fixture.counts.publishedReads, 1, "expired sessions are denied before published data is read");
+
+  session.expires_at = new Date(Date.now() + 60 * 60 * 1000).toISOString();
+  session.revoked = true;
+  const revokedBuyer = await buyerModule.default(new Request(buyerUrl, {
+    headers: { cookie: cookieHeader },
+  }), { deploy: { context: "deploy-preview" } });
+  assert.equal(revokedBuyer.status, 403);
+  assert.equal(fixture.counts.publishedReads, 1, "revoked sessions are denied before published data is read");
+});

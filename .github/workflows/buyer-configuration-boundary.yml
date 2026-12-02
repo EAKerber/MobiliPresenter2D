@@ -14,8 +14,11 @@ on:
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/access-redeem.mjs'
+      - 'netlify/functions/access-session-status.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'tests/access-buyer-grant-lifecycle.test.mjs'
       - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
       - 'tests/ci/local-buyer-config-server-contract.test.mjs'
@@ -37,8 +40,11 @@ on:
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/access-redeem.mjs'
+      - 'netlify/functions/access-session-status.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'tests/access-buyer-grant-lifecycle.test.mjs'
       - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
       - 'tests/ci/local-buyer-config-server-contract.test.mjs'
@@ -75,6 +81,8 @@ jobs:
         run: node app/tools/test-published-buyer-projection.js
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
+      - name: Verify composed temporary Buyer grant lifecycle
+        run: node --test tests/access-buyer-grant-lifecycle.test.mjs
       - name: Verify local Buyer V5 fixture readiness and shutdown
         run: node --test tests/ci/local-buyer-config-server-contract.test.mjs
       - name: Verify Configurator browser target diagnostics
