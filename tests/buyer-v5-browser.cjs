@@ -93,6 +93,47 @@ async function main() {
     assert.deepEqual(current.errors, [], "v5 runtime binds all sections without fallback");
     assert.deepEqual(current.policy, v5.presentationPolicy, "authored v5 policy must control buyer presentation");
 
+    const adminAuthoredV5Path = process.env.ADMIN_AUTHORED_V5_FIXTURE;
+    if (adminAuthoredV5Path) {
+      const authoredV5 = JSON.parse(fs.readFileSync(adminAuthoredV5Path, "utf8"));
+      assert.equal(authoredV5.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredV5, configuration, catalog, priceBook, scene), []);
+      const authoredAssetRecords = Object.entries(authoredV5.objectAssets || {}).filter(([entityId, assets]) => {
+        const defaults = v5.objectAssets?.[entityId] || {};
+        return ["imageAsset", "detailImageAsset", "maskAsset"].every(field =>
+          typeof assets[field] === "string" && assets[field] !== defaults[field]
+        );
+      });
+      assert.equal(authoredAssetRecords.length, 1, "Admin save fixture changes all three assets for one object");
+      const [entityId, assetPaths] = authoredAssetRecords[0];
+      assert.ok(entityId.startsWith("module-"), "Admin asset fixture targets a scene module");
+      const projectedAssets = toPublishedBuyerPayload(authoredV5).displaySettings.objectAssets?.[entityId];
+      for (const field of ["imageAsset", "detailImageAsset", "maskAsset"]) {
+        assert.equal(projectedAssets?.[field], assetPaths[field], "Buyer projection preserves Admin-authored " + field);
+      }
+
+      await openFixture("adminAuthoredObjectAssets", authoredV5, async page => {
+        const layerSelector = '#sceneLayers .layer-group[data-entity-id="' + entityId + '"]';
+        const sceneImage = page.locator(layerSelector + " > img");
+        assert.equal(await sceneImage.getAttribute("src"), assetPaths.imageAsset,
+          "the scene layer renders the exact Admin-authored imageAsset");
+
+        const maskLayer = page.locator(layerSelector + " .finish-layer");
+        assert.equal(await maskLayer.getAttribute("data-mask-asset"), assetPaths.maskAsset,
+          "the scene finish layer resolves the exact Admin-authored maskAsset");
+        assert.match(await maskLayer.evaluate(element => element.style.getPropertyValue("--mask-image")),
+          /^url\(["\']?data:image\//, "the authored mask resolves to the bundled inline mask image");
+
+        await page.locator('#moduleList [data-select-entity="' + entityId + '"]').click();
+        const detailImage = page.locator("#moduleDetail img.module-detail__focus-image");
+        await detailImage.waitFor({ state: "attached" });
+        assert.equal(await detailImage.getAttribute("src"), assetPaths.detailImageAsset,
+          "the focused module detail renders the exact Admin-authored detailImageAsset");
+        console.log("M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS");
+        return { entityId, imageAsset: assetPaths.imageAsset, detailImageAsset: assetPaths.detailImageAsset, maskAsset: assetPaths.maskAsset };
+      });
+    }
+
     const adminAuthoredRulesPath = process.env.ADMIN_AUTHORED_V5_RULES_FIXTURE;
     if (adminAuthoredRulesPath) {
       const authoredRules = JSON.parse(fs.readFileSync(adminAuthoredRulesPath, "utf8"));
