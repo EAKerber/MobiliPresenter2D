@@ -2755,6 +2755,11 @@
           "source": "Product PR #773, Admin control round-trip suite",
           "sha": "5ddbb166466d0fb37356891b3994a732bb77eadd",
           "detail": "At exact head 5ddbb166, Admin hierarchy browser run #46791211617 passed and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: both directions were draft-only until explicit Save, preserved the full normalized V5 document, preserved initial service selections, and survived reload. It also emitted M2D_ADMIN_PRICE_PUBLICATION_REVOCATION_ROUNDTRIP: Space revoked the Viewer price permission as a draft, explicit Save persisted OFF, and full-document readback after reload preserved price rules and initial state. Impact and inventory run #46791211536 passed at the same head. CMP-017/DOM-009 remain partial; other controls, hosted evidence and full DoD are open."
+        },
+        {
+          "source": "Product PR #774, initial-state keyboard and V5 save/readback",
+          "sha": "e291ab7c96c2fc877c467648b52932d0330991e6",
+          "detail": "At this exact head, Admin hierarchy browser run #46792738119 passed and emitted M2D_ADMIN_INITIAL_STATE_KEYBOARD with Space for Configurator visibility, Viewer visibility and initial service selection. The V5 initial-state round-trip retained the three independent fields, saved explicitly and read back after reload. Plan and inventory run #46792738140 passed at the same head. The source-pinned matrix is docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md. data-handle-availability still lacks a save/readback proof; CMP-017 and DOM-009 remain partial."
         }
       ],
       "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
@@ -3142,9 +3147,14 @@
           "source": "Product PR #773, Admin control round-trip suite",
           "sha": "5ddbb166466d0fb37356891b3994a732bb77eadd",
           "detail": "At exact head 5ddbb166, Admin hierarchy browser run #46791211617 passed and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: both directions were draft-only until explicit Save, preserved the full normalized V5 document, preserved initial service selections, and survived reload. It also emitted M2D_ADMIN_PRICE_PUBLICATION_REVOCATION_ROUNDTRIP: Space revoked the Viewer price permission as a draft, explicit Save persisted OFF, and full-document readback after reload preserved price rules and initial state. Impact and inventory run #46791211536 passed at the same head. CMP-017/DOM-009 remain partial; other controls, hosted evidence and full DoD are open."
+        },
+        {
+          "source": "Product PR #774, initial-state keyboard and V5 save/readback",
+          "sha": "e291ab7c96c2fc877c467648b52932d0330991e6",
+          "detail": "At this exact head, Admin hierarchy browser run #46792738119 passed and emitted M2D_ADMIN_INITIAL_STATE_KEYBOARD with Space for Configurator visibility, Viewer visibility and initial service selection. The V5 initial-state round-trip retained the three independent fields, saved explicitly and read back after reload. Plan and inventory run #46792738140 passed at the same head. The source-pinned matrix is docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md. data-handle-availability still lacks a save/readback proof; CMP-017 and DOM-009 remain partial."
         }
       ],
-      "nextAction": "After exact-head verification of the new Space-key path for Configurator, Viewer and service initial-state controls, add a saved round-trip for data-handle-availability or explicitly justify its exclusion. Keep CMP-017 partial until the control inventory and DoD are closed."
+      "nextAction": "Prove save/readback for data-handle-availability or explicitly justify its exclusion with evidence, then audit all remaining procedure exceptions. Keep CMP-017 partial until the full control inventory and DoD are closed."
     },
     {
       "order": 92,
