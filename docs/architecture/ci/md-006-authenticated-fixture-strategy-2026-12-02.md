@@ -43,18 +43,26 @@ On that preview, authenticated Admin loaded the synthetic V5 fixture at version 
 
 This is hosted Identity/Blob and Admin→public Viewer proof for the exact PR candidate based on current `development`, not an integrated `development` ref. It does not cover role grants, temporary-session/logout/expiry, private Buyer journeys, every DOM-010 negative/cache/responsive criterion, a raw hosted 0.2 response body, main, or Production. The final preview state was restored OFF.
 
+## Post-merge exact-tree readback — 2026-12-02
+
+GitHub now reports Product `development` at `fbb5a4b4845dd736feffac26ab3885e1b71bdbfa`, tree `70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc`. This is exactly the tree deployed by PR #798 candidate source `9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece`, whose Netlify Deploy Preview `6b10415469f04a6e463ce286` is READY.
+
+The final-head preview was exercised with authenticated Admin and public HTTP reads. Admin started at V5 version 1 with price publication OFF, saved ON and read version 2. With ON, a raw request carrying `X-Public-Modules-Version: 0.2` returned `PublicModulePresentation2D 0.2`, seven modules, and `basePriceCents: 90000` for module 01; the headerless control returned `PublicModulePresentation2D 0.1` without `basePriceCents`. After saving OFF, Admin read version 3, the Viewer reload showed no price, and both the 0.2-request and headerless endpoints returned 0.1 without prices. The response included `Cache-Control: no-store, max-age=0`. Unsupported version, unsupported query and POST returned 406, 400 and 405 respectively.
+
+The exact current development Branch Deploy `6b1041eb832c761240ac3774` is a distinct context and store. Its public endpoint returned 503 `public_modules_unavailable` because no publication is seeded there; this is consistent with the fail-closed implementation and the fixture plugin being limited to Deploy Preview. It is not evidence that the exact-tree preview contract failed, and the Branch Deploy was not seeded. `main` and Production were not changed or written.
+
 ## Strategy and remaining boundary
 
 1. Keep domain, role, denial, redirect, token-handling and navigation regression tests offline with synthetic Identity/session/Blob fixtures. Keep anonymous 401/403 and same-origin behavior explicit.
 2. Reserve real-provider checks for an authorized non-production Deploy Preview with an exact PR/source/deploy marker, synthetic data and a dedicated test account. Read back the state after each allowed write and restore safe defaults.
 3. Never put credentials in CI, use Production as a test fixture, seed production data, or relax product authorization to make a test pass.
 4. Treat auth/bootstrap failures as precondition failures and product assertions separately. Do not interpret a local fixture pass as hosted proof.
-5. The exact-base candidate preview proof is recorded above; it does not make the still-open PR head an integrated development ref. The PR #634 evidence remains historical exact-preview evidence and is not relabeled as current.
+5. The PR #798 candidate tree is now integrated into development. Its hosted writes and responses remain evidence from the exact Deploy Preview context; the separate development Branch Deploy is unseeded and returns the documented fail-closed 503. PR #634 remains historical exact-preview evidence and is not relabeled as current.
 
 ## MD-006 disposition
 
 - **Reconciled:** journey classes, local-vs-hosted boundary, denied/allowed path coverage, and the non-production safety constraints are mapped.
-- **Partial:** the PR #798 candidate based on current development now supplies the hosted Admin/Identity/Blob and public Viewer ON/OFF slice. Remaining protected consumers and journeys still require reconciliation; the candidate has not been integrated.
+- **Partial:** PR #798 is integrated into development, and its same-tree Deploy Preview supplies hosted Admin/Identity/Blob, public Viewer ON/OFF, raw 0.2, headerless 0.1, cache and rejection evidence. Remaining protected consumers and journeys still require reconciliation.
 - **Not claimed:** complete TST-002 assertion inventory, all protected hosted journeys, Production behavior, or publication approval.
 
-MD-006 stays **partial** until the candidate proof is integrated where applicable and the remaining protected journeys are reconciled against their actual consumers. No application permissions or runtime behavior are changed by this strategy record.
+MD-006 stays **partial** until the remaining protected journeys are reconciled against their actual consumers. The same-tree PR #798 change is integrated in development; hosted writes remain limited to its Deploy Preview. No application permissions or runtime behavior are changed by this strategy record.
