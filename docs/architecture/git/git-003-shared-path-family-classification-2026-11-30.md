@@ -143,3 +143,17 @@ O recorte Admin/V5/Buyer tem um seam validado localmente pela PR #661: Admin sal
 - GIT-003 permanece parcial: a classificação semântica completa dos 83, a seleção e integração de pacotes, e seu readback ainda faltam.
 
 Nenhum arquivo de produto foi alterado por esta triagem.
+
+## Follow-up semântico — recorte de cópia pública (2026-12-02)
+
+Readback exato após PR #811: Product `main@7ed8afca55270793ba2e1efc1e29226c86624706` e `development@3fc3b129cbcba3480c927398e1e11e04a56ab6a7`. Esta nota classifica somente o comportamento de `app/core/ui-copy.js` e seus três consumidores públicos, não a família inteira de 19 caminhos listada acima.
+
+| Elemento | `main` | `development` | Disposição
+|---|---|---|---|
+| `app/core/ui-copy.js` | blob `d7a780552f0e2fd3929560e45f7b0087bee1f21d` | blob `3f653a3c08e56cff966b976117b403cd6c936141` | Conteúdo igual após normalizar CRLF/LF; diferença apenas de fim de linha. Sem delta de runtime neste módulo. |
+| `app/index.html` | `6dabf1e094ec71fd93ff19186066c06e5d9b36f9` | `a31beed14383005a2fc88514c002c95c931f316d` | Ambos importam o módulo; sem port inferido. |
+| `app/about/index.html` | `32bd8e0632834b20192f6aac9bdeace0291bea87` | `78f644b7a6c4e2d6d6507fbbfe602e6217ae9085` | Ambos importam o módulo; sem port inferido. |
+| `app/how-it-works/index.html` | `f55a4263f1ab7ea1e732c63c69676f1f8620cecb` | `b4eb9711c5369f41c87ea96b64e2677aa7fe544e` | Ambos importam o módulo; sem port inferido. |
+| `tests/public-pages-smoke.cjs` | `bd30d27bc65dd15030e3347030fd499218fd679f` | `328f9d9769c6ae8cb94f238c3c8171b279465752` | Development acrescenta teste determinístico do texto canônico de loading do Viewer durante a espera da projeção. Diferença de cobertura; não demonstra diferença de runtime em `ui-copy.js`. |
+
+Os pins das páginas foram lidos nas duas refs atuais; a lista contém um exemplo de disposição semântica, não uma classificação completa do restante do cluster. Não usar a contagem histórica de clusters como inventário atual nem extrapolar esta equivalência para outros arquivos.

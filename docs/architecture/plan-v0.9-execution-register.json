@@ -1568,9 +1568,14 @@
           "source": "docs/architecture/git/git-003-shared-path-family-classification-2026-11-30.md",
           "sha": "1d2f3fe488cfc152780b280f6108207ef5cedf9c",
           "detail": "Path-family triage at exact main@19f6/tree 5cf154 and development@5e7/tree d8eefe, merge base 221b54b. Recursive trees complete: 6 main-only, 449 development-only, 83 shared different blobs. The 83 paths are listed under seven consumer families. This first pass is path/contract-family grouping, not per-file proof of runtime equivalence or missing behavior; GIT-003 remains partial and main is unchanged."
+        },
+        {
+          "source": "Semantic recheck of the public UI-copy runtime slice at current main/development refs",
+          "sha": "3fc3b129cbcba3480c927398e1e11e04a56ab6a7",
+          "detail": "Bounded GIT-003 follow-up on 2026-12-02. Product main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@3fc3b129cbcba3480c927398e1e11e04a56ab6a7 both contain app/core/ui-copy.js; blobs d7a780552f0e2fd3929560e45f7b0087bee1f21d (main) and 3f653a3c08e56cff966b976117b403cd6c936141 (development) differ only by CRLF/LF: decoded contents are equal after newline normalization. The three app consumers app/index.html, app/about/index.html, and app/how-it-works/index.html import this module in both refs; their exact blobs were read at both refs. tests/public-pages-smoke.cjs differs (main bd30d27; development 328f9d9): development adds deterministic coverage for the canonical Viewer loading text while the public projection request is pending. This is test-coverage divergence, not a demonstrated runtime delta in ui-copy. No code port or behavior equivalence outside this bounded slice is implied; the existing 19-path family and broader current branch map remain partial."
         }
       ],
-      "nextAction": "Review the 83 path-family clusters semantically, distinguish equivalent behavior from true consumer/runtime deltas, and select only small packages with exact source pins and applicable gates. No whole-tree merge."
+      "nextAction": "Continuar a revisão semântica por fatias dos caminhos divergentes nas refs atuais, registrando contrato, consumidores, diferenças e gates apenas onde foram conferidos. Este recorte não fecha a família inteira nem reutiliza a contagem congelada de 83 clusters."
     },
     {
       "order": 27,
@@ -4362,7 +4367,7 @@
           "detail": "PR #810 added the exact-SHA clean-build comparator for publish/, Functions, Edge Functions, deploy config and plugins, and aligned relevant path/push triggers. Candidate head c1e2b2886ae259537493dac5274f1cabdd74d6d1; squash integrated into development at ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6. Exact PR-head build run #1097 and exact integrated-SHA run #1098 (46944200209) passed; the latter uploaded artifact 15640403671 and confirmed equality of two clean builds. The exact development deploy 6b1067bb20a342441325a4c5 was READY. This is a third sample distinct from documentation-only #801 and runtime/fixture #798; effort was not measured, no Production change, and the five-PR usefulness review remains incomplete."
         }
       ],
-      "nextAction": "Aplicar o recibo a mais três PRs aplicáveis, com tipos de trabalho distintos, medir esforço prospectivamente quando observado e rever utilidade sem duplicar logs. Há dois exemplos (documentação e runtime/teste); não inferir adoção ampla nem fechamento do DoD."
+      "nextAction": "Aplicar o recibo a mais duas PRs aplicáveis, com tipos de trabalho distintos, medir esforço prospectivamente quando observado e rever utilidade sem duplicar logs. Há três exemplos (documentação, runtime/teste e CI/build); não inferir adoção ampla nem fechamento do DoD."
     },
     {
       "order": 117,
@@ -4456,9 +4461,14 @@
           "source": "Exact Product development build and Netlify branch deploy readback after PR #810",
           "sha": "ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6",
           "detail": "On 2026-12-02, App build purity run #1098 (46944200209), job 143687500482, passed on the exact integrated development SHA. The comparator confirmed two clean builds identical across app publish/, Netlify Functions, Edge Functions, deploy config and plugins. Artifact 15640403671 (31,627 bytes; ZIP digest sha256:04504fa3b124dc35296d520487c752ab1022d58ccaf5a7a05ecc9bc55409174c) contains the build manifests. Netlify branch deploy 6b1067bb20a342441325a4c5 is READY on the same SHA, with 13 redirects, 9 Functions and 1 Edge Function. Read-only browser checks loaded /, /how-it-works/ and /viewer/; GET /api/public-modules returned {\"error\":\"public_modules_unavailable\"} on this unseeded branch deploy. Therefore same-SHA build repeatability and deploy traceability are proven, while served asset hash comparison and a seeded exact-preview API readback remain open. No main or Production change."
+        },
+        {
+          "source": "Product PR #811 exact Deploy Preview readback and development integration",
+          "sha": "3fc3b129cbcba3480c927398e1e11e04a56ab6a7",
+          "detail": "PR #811 candidate head 62cd9296cc96ab05dc34b99fbe0b6cfb0c09b010 produced READY Deploy Preview 6b1069f2c375d79b438d13c6. On that exact preview, the home route loaded, GET /api/public-modules returned PublicModulePresentation2D 0.1 with seven modules, and /viewer/ loaded the Módulo 01 sheet, interactive scene, four technical views and components. The register-only PR squash-integrated into development at 3fc3b129cbcba3480c927398e1e11e04a56ab6a7. This complements the exact-SHA reproducible build and current branch deploy evidence; it is non-production preview evidence. Served asset-to-build hash comparison remains open."
         }
       ],
-      "nextAction": "Duas compilações limpas no mesmo SHA coincidem para app, funções, edge function, configuração e plugins; o branch deploy exato está READY e as rotas públicas carregam. Ainda faltam comparar hashes dos arquivos servidos com o artefato e ler o endpoint em Preview exato com fixture publicada; o branch deploy sem dados retorna public_modules_unavailable. Manter parcial."
+      "nextAction": "Duas compilações limpas no mesmo SHA coincidem para app, funções, edge function, configuração e plugins; o branch deploy exato está READY, e o Deploy Preview exato confirmou home, API com sete módulos e Viewer carregado. Ainda falta comparar hashes dos arquivos servidos com o artefato de build. Manter parcial."
     },
     {
       "order": 120,
