@@ -441,13 +441,19 @@ async function main() {
     assert.equal(await configControl(moduleId).isChecked(), beforeInitialEdit.initialState.entities[moduleId]);
     assert.equal(await viewerControl(viewerModuleId).isChecked(), beforeInitialEdit.initialState.viewerEntities[viewerModuleId]);
     assert.equal(await serviceControl.isChecked(), !nextService);
-    await configControl(moduleId).setChecked(nextConfig);
+    await configControl(moduleId).press("Space");
+    assert.equal(await configControl(moduleId).isChecked(), nextConfig,
+      "Space toggles the initial Configurator visibility checkbox");
     assert.equal(await viewerControl(moduleId).isChecked(), beforeInitialEdit.initialState.viewerEntities[moduleId],
       "Configurator visibility cannot overwrite the independent Viewer control");
-    await viewerControl(viewerModuleId).setChecked(nextViewer);
+    await viewerControl(viewerModuleId).press("Space");
+    assert.equal(await viewerControl(viewerModuleId).isChecked(), nextViewer,
+      "Space toggles the independent initial Viewer visibility checkbox");
     assert.equal(await configControl(viewerModuleId).isChecked(), beforeInitialEdit.initialState.entities[viewerModuleId],
       "Viewer visibility cannot overwrite the independent Configurator control");
-    await serviceControl.setChecked(nextService);
+    await serviceControl.press("Space");
+    assert.equal(await serviceControl.isChecked(), nextService,
+      "Space toggles the separate initial service selection checkbox");
     assert.equal(await configControl(serviceId).count(), 0, "a service is not an entity visibility control");
     assert.equal(await viewerControl(serviceId).count(), 0, "a service is not a Viewer module");
     assert.equal(await page.locator(`[data-module-dimension="${serviceId}"]`).count(), 0,
@@ -515,6 +521,9 @@ async function main() {
       moduleId, viewerModuleId, serviceId, axes: Object.keys(expectedDimensions),
       rejected: ["below-min", "above-max", "fractional-step"],
       draftOnly: true, nativeV5: true, fullDocumentEqual: true, reload: true
+    }));
+    console.log("M2D_ADMIN_INITIAL_STATE_KEYBOARD " + JSON.stringify({
+      key: "Space", controls: ["configurator", "viewer", "service"]
     }));
 
     // DOM-001 / TST-002: create and remove a synthetic material with real
