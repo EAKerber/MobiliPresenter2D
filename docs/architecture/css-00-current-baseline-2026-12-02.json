@@ -10,7 +10,7 @@
     "planId": "CSS-00"
   },
   "refs": {
-    "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+    "productMain": "7ed8afca55270793ba2e1efc1e29226c86624706",
     "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
     "productDevelopment": "4ee626b5f6b917746088232664407067721b07a5",
     "productDevelopmentTree": "5386390924a3856b7008e8d460273e49427e8f1c",
@@ -238,7 +238,19 @@
       }
     ],
     "generatedCss": false,
-    "note": "The checked-in build compiles primary-page HTML and JavaScript bundles; no generated CSS output is linked by a route."
+    "note": "No route imports a CSS file from app/dist/. The static build copies app/styles.css to app/dist/styles.css; this is a copy, not a generated stylesheet transformation.",
+    "routeLinkedGeneratedCss": false,
+    "staticCssCopies": [
+      {
+        "source": "app/styles.css",
+        "destination": "app/dist/styles.css",
+        "routeLoaded": false,
+        "method": "copy",
+        "sourceBlob": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
+        "buildScript": "app/scripts/build-static.sh",
+        "buildScriptBlob": "d84525dab066e5bb66af8448456e7d8d8da7c215"
+      }
+    ]
   },
   "owners": {
     "moduleNumber": {
@@ -322,8 +334,17 @@
   "css04Evidence": {
     "reportPath": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
     "exactSourcePins": {
-      "main": "7ed8afca55270793ba2e1efc1c29226c86624706",
-      "developmentSourceTreeContainsSameCssBlobs": "true"
+      "main": "7ed8afca55270793ba2e1efc1e29226c86624706",
+      "developmentAtCapture": "f000b062f5e7761923f38c239661450107e8962f",
+      "developmentAtCaptureTree": "not-recorded-in-css04-receipt",
+      "developmentCurrent": "4ee626b5f6b917746088232664407067721b07a5",
+      "developmentCurrentTree": "5386390924a3856b7008e8d460273e49427e8f1c",
+      "verifiedSameBlobs": {
+        "app/styles.css": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
+        "app/ui-theme.css": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
+        "app/config/index.html": "612db51043e915bf22bd6522fd9940c245071b24",
+        "app/app.js": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+      }
     },
     "note": "Separate CSS-04 report records Chromium CSSOM at 320/390/768/1366 in light/dark, default/selected text, and pinned transparent scene states; it does not authenticate protected Admin/Access or Configurator production."
   },
