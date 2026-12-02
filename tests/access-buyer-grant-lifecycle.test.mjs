@@ -52,6 +52,7 @@ async function loadHandler(path, dependencies) {
 test("temporary Buyer grant redemption reaches a protected published configuration read", async () => {
   const rawGrantToken = accessTokens.createOpaqueToken();
   let actor = null;
+  let identityUnavailable = false;
   const fixture = {
     grant: {
       tokenHash: accessTokens.hashOpaqueToken(rawGrantToken),
@@ -127,7 +128,10 @@ test("temporary Buyer grant redemption reaches a protected published configurati
       assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
       return store;
     },
-    getUser: async () => actor,
+    getUser: async () => {
+      if (identityUnavailable) throw new Error("synthetic identity unavailable");
+      return actor;
+    },
     configCore,
     administrationV5,
     publishedReader,
@@ -196,6 +200,19 @@ test("temporary Buyer grant redemption reaches a protected published configurati
   });
 
   actor = { id: "buyer-fixture-user", roles: [] };
+  identityUnavailable = true;
+  const lookupsBeforeIdentityFailure = fixture.counts.sessionLookups;
+  const opensBeforeIdentityFailure = fixture.counts.previewOpens;
+  const readsBeforeIdentityFailure = fixture.counts.publishedReads;
+  const unavailableIdentityBuyer = await buyerModule.default(new Request(buyerUrl, {
+    headers: { cookie: cookieHeader },
+  }), { deploy: { context: "deploy-preview" } });
+  assert.equal(unavailableIdentityBuyer.status, 503, "Identity failure is fail-closed");
+  assert.equal(fixture.counts.sessionLookups, lookupsBeforeIdentityFailure, "Identity failure stops before session lookup");
+  assert.equal(fixture.counts.previewOpens, opensBeforeIdentityFailure, "Identity failure stops before opening preview Blob storage");
+  assert.equal(fixture.counts.publishedReads, readsBeforeIdentityFailure);
+  identityUnavailable = false;
+
   fixture.sessionStoreUnavailable = true;
   const unavailableSessionStatus = await statusModule.default(new Request("https://unit-test.invalid/api/access/session", {
     method: "POST",
