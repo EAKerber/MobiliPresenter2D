@@ -26,6 +26,9 @@ assert.equal((sharedCss.match(visuallyHiddenRule) || []).length, 1,
   "ui-theme.css owns the single shared visually-hidden definition");
 assert.equal((adminCss.match(visuallyHiddenRule) || []).length, 0,
   "Admin CSS does not duplicate the shared visually-hidden definition");
+const configCss = fs.readFileSync(path.join(__dirname, "../app/styles.css"), "utf8");
+assert.equal((configCss.match(visuallyHiddenRule) || []).length, 0,
+  "Configurator CSS does not duplicate the shared visually-hidden definition");
 
 const targetUrl = new URL(process.env.MOBILE_INTERACTIONS_URL || "http://127.0.0.1:8123/config/");
 assert(["127.0.0.1", "localhost"].includes(targetUrl.hostname),
