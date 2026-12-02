@@ -122,8 +122,10 @@ async function main() {
       dependencyDriven.initialState.entities["module-01"] = true;
       dependencyDriven.initialState.entities["module-02"] = false;
       dependencyDriven.initialState.entities["module-03"] = false;
-      dependencyDriven.initialState.globalSelections.serviceIds =
-        dependencyDriven.initialState.globalSelections.serviceIds.filter(id => id !== "move-stone");
+      dependencyDriven.initialState.globalSelections = {
+        ...dependencyDriven.initialState.globalSelections,
+        serviceIds: (dependencyDriven.initialState.globalSelections?.serviceIds || []).filter(id => id !== "move-stone")
+      };
       await openFixture("adminAuthoredDependency", dependencyDriven, async page => {
         const toggle = id => page.locator('[data-module-toggle="' + id + '"]');
         assert.equal(await toggle("module-01").isChecked(), true);
@@ -141,8 +143,10 @@ async function main() {
       stateDriven.initialState.entities["module-01"] = true;
       stateDriven.initialState.entities["module-02"] = false;
       stateDriven.initialState.entities["module-03"] = false;
-      stateDriven.initialState.globalSelections.serviceIds =
-        stateDriven.initialState.globalSelections.serviceIds.filter(id => id !== "move-stone");
+      stateDriven.initialState.globalSelections = {
+        ...stateDriven.initialState.globalSelections,
+        serviceIds: (stateDriven.initialState.globalSelections?.serviceIds || []).filter(id => id !== "move-stone")
+      };
       await openFixture("adminAuthoredStateEvent", stateDriven, async page => {
         const target = page.locator('[data-module-toggle="module-02"]');
         const trigger = page.locator('[data-global-service-id="move-stone"]');
