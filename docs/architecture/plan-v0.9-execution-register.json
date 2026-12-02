@@ -4207,44 +4207,6 @@
     "currentObjective": "Recalibrar o Plano Diretor v0.9 por obrigações únicas (contrato × consumidor × critério), medir esforço humano e estimar o restante dos 125 IDs.",
     "targetBusinessDays": 10,
     "targetStatus": "conditional_not_supported_yet",
-    "latestReadback": {
-      "workflow": "Development M2D Operations live snapshot",
-      "runNumber": 101,
-      "workflowRunId": 46798892826,
-      "capturedAt": "2026-12-02T02:57:12Z",
-      "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
-      "productDevelopmentSha": "8f8df51bb5e1af8a1c404ed3a6e86c11dcc8c09f",
-      "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
-      "designSystemPlanSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-      "registeredIds": 125,
-      "unitTestsPassed": 27,
-      "graphPilot": {
-        "declaredEdges": 10,
-        "invalidEdges": 0,
-        "cycles": 0,
-        "reviewableSlices": 5,
-        "assertedDependencyWarnings": [
-          "TST-002",
-          "TST-004",
-          "TST-022"
-        ],
-        "humanDispositions": 0
-      },
-      "artifactId": 15564693037,
-      "artifactDigest": "sha256:430ab344691d1686ea9834ba7151f6608ec3927d9118a1c1e3c0a291c530950c",
-      "artifactExpiresAt": "2026-12-16T02:57:14Z",
-      "conclusion": "success",
-      "elapsedSecondsMeaning": "automation_only"
-    },
-    "registerReconciliation": {
-      "registeredIds": 125,
-      "done": 22,
-      "partial": 41,
-      "unreviewed": 62,
-      "meaning": "Direct counts from entries[].reconciliation at the exact Product development capture SHA; status counts, not the unique obligation denominator or throughput.",
-      "sourceRef": "development",
-      "sourceSha": "8f8df51bb5e1af8a1c404ed3a6e86c11dcc8c09f"
-    },
     "measurement": {
       "humanActiveMinutes": "not_measured",
       "waitingMinutes": "not_measured",
