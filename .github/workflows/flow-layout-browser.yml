@@ -60,6 +60,7 @@ on:
       - 'tests/flow-layout-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
+      - 'tests/admin-v5-save-browser.cjs'
       - 'tests/ci/nav-flow-responsive-crossbrowser.cjs'
       - '.github/workflows/flow-layout-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
