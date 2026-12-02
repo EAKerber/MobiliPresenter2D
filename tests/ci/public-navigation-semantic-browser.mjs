@@ -423,7 +423,7 @@ for(const [engineName,engine] of ENGINES){
                 const items=[...grid.querySelectorAll("[data-economy]")];
                 const panel=document.querySelector("#economyDetail");
                 const active=items.findIndex(item=>item.getAttribute("aria-expanded")==="true");
-                const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length;
+                const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
                 const rowEnd=items[Math.min(items.length-1,Math.ceil((active+1)/columns)*columns-1)];
                 return {active,columns,count:document.querySelectorAll("#economyDetail").length,
                   hidden:panel.hidden,afterRowEnd:panel.parentElement===grid&&panel.previousElementSibling===rowEnd};
