@@ -1,7 +1,7 @@
 {
   "schema": "MobiliPresenter2D.CSS00CurrentBaseline/2",
   "capturedDate": "2026-12-02",
-  "completion": "candidate-pending-exact-head-readback",
+  "completion": "partial; exact-head-readback-pending-after-provenance-fix",
   "authority": {
     "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
     "planRef": "main",
@@ -295,7 +295,7 @@
       {
         "path": "app/core/ui-theme.js",
         "surface": "theme/color-scheme state; theme links",
-        "mainBlob": "afe45eca6fda4f3303c25e15c358a40019eb5e90",
+        "mainBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
         "developmentBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d"
       },
       {
@@ -357,5 +357,9 @@
     "Configurator requires private token; Admin/Access require Identity. Source/import topology is inventoried, but protected live computed CSS remains UNKNOWN.",
     "This report does not claim hosted, authenticated, or production visual validation.",
     "CSS-03, CSS-04 and CSS-05 remain separate obligations."
+  ],
+  "remainingToClose": [
+    "Map the required selector-to-sheet-to-route-to-theme/state-to-consumer relationships beyond the three scoped selectors, without duplicating CSS-01's classification of the 98 uncertain pairs.",
+    "Attribute recent main/development changes to their exact PRs and distinguish visual changes from documentation-only changes."
   ]
 }
