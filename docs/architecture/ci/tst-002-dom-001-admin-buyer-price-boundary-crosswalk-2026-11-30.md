@@ -125,3 +125,14 @@ A PR #830 fecha uma lacuna de entrada do handler de resgate, distinta das falhas
 - Integração por squash em development: `cdbc52ca7b35f2c57e563db43a6d41eeb867d8cb`.
 
 **Limite:** fixture local sintética; não prova uma concessão real, nem comportamento positivo hospedado de Identity, sessão/grant ou Blob. TST-002 permanece parcial.
+
+
+## Expired grant response guard — PR #832 (2026-12-02)
+
+The handler can receive a successful grant lookup whose `expiresAt` is already in the past, for example when a grant expires between redemption and cookie issuance. PR #832 covers that branch:
+
+- The exact PR head `e8b5b7e375c18665cbfead719422aba8f327ce96` returned 400 `invalid_or_expired_link` and emitted no `Set-Cookie` when the fixture supplied a past expiration.
+- Access and temporary-session boundary workflow run #46981567316 passed the `authorization-contract` and `access-session-browser` jobs on the PR head. Advisory impact plan #46981567277 passed; the Deploy Preview was READY.
+- PR #832 was squash-integrated into development at `76383bcd7d6a8f4ce099ce1b13541e07b7bd6811`. Post-merge run #46981781074 first exposed an unrelated, existing intermittent private-menu browser assertion on `/admin.html`; rerunning that job passed, and the workflow completed successfully.
+
+**Limit:** this is an offline synthetic handler fixture. It does not establish a real hosted grant/session, Identity, or Blob positive path, and it changes no runtime code.

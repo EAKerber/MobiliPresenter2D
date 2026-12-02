@@ -680,9 +680,14 @@
           "source": "Compare ao vivo Product main ↔ development em 2026-11-26",
           "sha": "daede4b89525ffe4e2caafd89da9a1cda7684665",
           "detail": "Política confirmada no estado atual: Product main@5c6e652693bd30218e6915bf8cb160bde03ac719 permanece estável, development@daede4b89525ffe4e2caafd89da9a1cda7684665 continua como buffer; merge base 221b54b2, 35 commits só em main, 604 só em development e 92 caminhos no sentido development→main. Design System não tem branch development; seu main está em 9261c5782c5987bc91d70f87dde3f8a4779c004d. Promoção permanece seletiva por família."
+        },
+        {
+          "source": "Live Product main↔development comparison after PR #832, 2026-12-02",
+          "sha": "76383bcd7d6a8f4ce099ce1b13541e07b7bd6811",
+          "detail": "Read live refs Product main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@76383bcd7d6a8f4ce099ce1b13541e07b7bd6811. GitHub compare reports status diverged, merge base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95, development 950 commits ahead of main and main 67 commits ahead of development. This confirms the existing selective-integration policy; no refs were moved and no main/development tree merge was performed. Compare result is a directional snapshot, not a classification of each main-only commit or path; MD-008 remains partial."
         }
       ],
-      "nextAction": "Registrar o retrato atual e checkpoints por família nos dois repositórios, incluindo que o Design System não tem development; revalidar refs imediatamente antes de cada integração."
+      "nextAction": "Classify the 67 main-only commits into coherent families and evaluate each against current development contracts and gates. Preserve main as the stable release ref, avoid whole-tree integration, and re-read both refs immediately before any family integration. This snapshot alone does not authorize or perform a merge."
     },
     {
       "order": 12,
@@ -1203,9 +1208,14 @@
           "source": "Product PR #830: malformed grant redemption request boundary; exact gates and development merge",
           "sha": "cdbc52ca7b35f2c57e563db43a6d41eeb867d8cb",
           "detail": "PR #830 head d8e308103462658e78f1f568c32cb10785fd6753 added handler-level assertions for invalid JSON, missing token and non-string token: each returns 400, does not call redeemGrant, and emits no session cookie. Access and temporary-session boundaries run #46979592892 passed on the exact PR head (authorization-contract and access-session-browser jobs); advisory impact plan #46979592819 passed. Squash merged to development at cdbc52ca7b35f2c57e563db43a6d41eeb867d8cb. Offline synthetic request evidence only; hosted grant/Identity/Blob positive path remains separate."
+        },
+        {
+          "source": "Product PR #832: redemption expiry guard; exact gates and post-merge readback, 2026-12-02",
+          "sha": "76383bcd7d6a8f4ce099ce1b13541e07b7bd6811",
+          "detail": "PR #832 head e8b5b7e375c18665cbfead719422aba8f327ce96 adds a handler-level case where redeemGrant succeeds but returns an already-expired expiresAt. The handler must return 400 invalid_or_expired_link and emit no Set-Cookie. Existing Access and temporary-session boundary workflow run #46981567316 passed authorization-contract and access-session-browser on the exact PR head; advisory impact plan #46981567277 passed and the Deploy Preview was READY. Squash merged to development at 76383bcd7d6a8f4ce099ce1b13541e07b7bd6811. Post-merge run #46981781074 initially failed in an existing private-menu browser assertion (/admin.html expected /config/); rerunning only access-session-browser succeeded, and the workflow completed successfully. Synthetic handler evidence only; no runtime change and no hosted Identity/Blob positive-path proof."
         }
       ],
-      "nextAction": "Continuar a matriz assertion→contrato→risco além das fatias já cobertas: ciclo local grant/session/Buyer, falhas Identity/store, entradas malformadas no resgate e preço Admin da prévia. Essas provas permanecem separadas; o fluxo positivo Buyer hospedado com grant/sessão e Identity/Blob reais ainda não foi demonstrado. Manter TST-002 partial."
+      "nextAction": "Continue TST-002's assertion-to-contract matrix by prioritizing material uncovered contract boundaries. The offline grant/session/Buyer fixtures, Identity/store failures, malformed redemption inputs, expired grant response, and Admin preview toggle are distinct evidence. A hosted positive Buyer grant/session journey remains unproven; do not infer it from these fixtures."
     },
     {
       "order": 21,
