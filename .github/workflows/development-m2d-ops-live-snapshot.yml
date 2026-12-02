@@ -239,17 +239,14 @@ jobs:
           retention-days: 14
 
 
-  sync-readback-register:
-    name: Sync validated readback into execution register
+  project-validated-readback:
+    name: Project validated readback (read-only)
     needs: validate-live-observation
     if: needs.validate-live-observation.result == 'success'
     runs-on: ubuntu-latest
-    concurrency:
-      group: m2d-readback-sync-development
-      cancel-in-progress: false
     permissions:
       actions: read
-      contents: write
+      contents: read
     steps:
       - name: Check out the exact captured development source
         uses: actions/checkout@v4
@@ -291,7 +288,7 @@ jobs:
           name: ${{ steps.artifact-meta.outputs.name }}
           path: ${{ runner.temp }}/m2d-operations-artifact
 
-      - name: Project the validated artifact without writing
+      - name: Emit read-only operational projection
         env:
           RUN_ID: ${{ github.run_id }}
           RUN_NUMBER: ${{ github.run_number }}
@@ -324,7 +321,7 @@ jobs:
             --output-only > "$projection"
           test "$(sha256sum "$register" | awk '{print $1}')" = "$register_before"
           test "$(sha256sum "$GITHUB_OUTPUT" | awk '{print $1}')" = "$output_before"
-          python - "$projection" <<'PY'
+          python - "$projection" "$GITHUB_STEP_SUMMARY" <<'PY'
           import json
           import os
           import pathlib
@@ -334,7 +331,8 @@ jobs:
           if payload.get("schema") != "M2DOpsReadback/1":
               raise SystemExit("M2D_READBACK_PROJECTION_SCHEMA_FAILED")
           readback = payload.get("latestReadback")
-          if not isinstance(readback, dict):
+          counts = payload.get("registerReconciliation")
+          if not isinstance(readback, dict) or not isinstance(counts, dict):
               raise SystemExit("M2D_READBACK_PROJECTION_PAYLOAD_MISSING")
           expected = {
               "workflowRunId": int(os.environ["RUN_ID"]),
@@ -348,78 +346,31 @@ jobs:
           mismatches = {key: (readback.get(key), value) for key, value in expected.items() if readback.get(key) != value}
           if mismatches:
               raise SystemExit(f"M2D_READBACK_PROJECTION_IDENTITY_FAILED: {mismatches}")
-          if not isinstance(payload.get("registerReconciliation"), dict):
-              raise SystemExit("M2D_READBACK_PROJECTION_RECONCILIATION_MISSING")
-          print("M2D_READBACK_PROJECTION_REAL_ARTIFACT=PASS")
-          print(f"workflowRunId={readback['workflowRunId']} unitTestsPassed={readback['unitTestsPassed']}")
+          if readback.get("conclusion") != "success" or readback.get("elapsedSecondsMeaning") != "automation_only":
+              raise SystemExit("M2D_READBACK_PROJECTION_SEMANTICS_FAILED")
+          states = ("done", "partial", "unreviewed")
+          if type(counts.get("registeredIds")) is not int or counts["registeredIds"] != 125:
+              raise SystemExit("M2D_READBACK_REGISTER_COUNT_FAILED")
+          if any(type(counts.get(state)) is not int or counts[state] < 0 for state in states):
+              raise SystemExit("M2D_READBACK_RECONCILIATION_COUNTS_FAILED")
+          if sum(counts[state] for state in states) != counts["registeredIds"]:
+              raise SystemExit("M2D_READBACK_RECONCILIATION_TOTAL_FAILED")
+
+          lines = [
+              "## M2D Operations readback projection: PASS (read-only)",
+              "",
+              f"- Workflow run: [{readback['workflowRunId']}](https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{readback['workflowRunId']})",
+              f"- Product main: `{readback['productMainSha']}`",
+              f"- Product development captured: `{readback['productDevelopmentSha']}`",
+              f"- Design System main: `{readback['designSystemMainSha']}`",
+              f"- Plan pin: `{readback['designSystemPlanSha']}`",
+              f"- Readback artifact: `{readback['artifactId']}` ({readback['artifactDigest']}), expires `{readback['artifactExpiresAt']}`",
+              f"- Registered IDs: {counts['registeredIds']}; recorded states: {counts['done']} done, {counts['partial']} partial, {counts['unreviewed']} unreviewed.",
+              f"- M2D Operations unit tests passed: {readback['unitTestsPassed']}.",
+              "- The readback is derived from this validated capture. The job does not write the execution register, emit a changed flag, or create a commit.",
+              "- The attached observation is retained for 14 days to support review; durable decisions and evidence needed beyond that window belong in the relevant PR or versioned receipt.",
+              ""
+          ]
+          pathlib.Path(sys.argv[2]).write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines))
           PY
-
-      - name: Update only the current readback fields
-        id: sync
-        env:
-          RUN_ID: ${{ github.run_id }}
-          RUN_NUMBER: ${{ github.run_number }}
-          PRODUCT_MAIN_SHA: ${{ needs.validate-live-observation.outputs.product_main_sha }}
-          PRODUCT_DEVELOPMENT_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
-          DESIGN_SYSTEM_MAIN_SHA: ${{ needs.validate-live-observation.outputs.design_system_main_sha }}
-          ARTIFACT_ID: ${{ needs.validate-live-observation.outputs.artifact_id }}
-          ARTIFACT_DIGEST: ${{ steps.artifact-meta.outputs.digest }}
-          ARTIFACT_EXPIRES_AT: ${{ steps.artifact-meta.outputs.expires_at }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          RUN_STARTED_AT="$(cat "$RUNNER_TEMP/m2d-operations-artifact/m2d-operations-captured-at.txt")"
-          python tools/m2d_ops/sync_readback.py \
-            --repo "$GITHUB_WORKSPACE" \
-            --artifact-dir "$RUNNER_TEMP/m2d-operations-artifact" \
-            --run-id "$RUN_ID" \
-            --run-number "$RUN_NUMBER" \
-            --run-started-at "$RUN_STARTED_AT" \
-            --product-main-sha "$PRODUCT_MAIN_SHA" \
-            --product-development-sha "$PRODUCT_DEVELOPMENT_SHA" \
-            --design-system-main-sha "$DESIGN_SYSTEM_MAIN_SHA" \
-            --artifact-id "$ARTIFACT_ID" \
-            --artifact-digest "$ARTIFACT_DIGEST" \
-            --artifact-expires-at "$ARTIFACT_EXPIRES_AT"
-
-      - name: Compare shadow projection with legacy readback
-        shell: bash
-        run: |
-          set -euo pipefail
-          python - "$RUNNER_TEMP/m2d-operations-readback-projection.json" "$GITHUB_WORKSPACE/docs/architecture/plan-v0.9-execution-register.json" <<'PY'
-          import json
-          import pathlib
-          import sys
-
-          projection = json.loads(pathlib.Path(sys.argv[1]).read_text(encoding="utf-8"))
-          register = json.loads(pathlib.Path(sys.argv[2]).read_text(encoding="utf-8"))
-          pilot = register.get("pilotControl", {})
-          if projection["latestReadback"] != pilot.get("latestReadback"):
-              raise SystemExit("M2D_READBACK_PROJECTION_LEGACY_FIELDS_DIFFER")
-          if projection["registerReconciliation"] != pilot.get("registerReconciliation"):
-              raise SystemExit("M2D_READBACK_PROJECTION_RECONCILIATION_DIFFERS")
-          print("M2D_READBACK_PROJECTION_EQUALS_LEGACY_SYNC=PASS")
-          PY
-
-      - name: Commit the readback if source refs are still current
-        if: steps.sync.outputs.changed == 'true'
-        env:
-          PRODUCT_MAIN_SHA: ${{ needs.validate-live-observation.outputs.product_main_sha }}
-          PRODUCT_DEVELOPMENT_SHA: ${{ needs.validate-live-observation.outputs.product_development_sha }}
-          DESIGN_SYSTEM_MAIN_SHA: ${{ needs.validate-live-observation.outputs.design_system_main_sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          product_live="$(git ls-remote origin refs/heads/main refs/heads/development | LC_ALL=C sort)"
-          product_expected="$(printf '%s\trefs/heads/development\n%s\trefs/heads/main\n' "$PRODUCT_DEVELOPMENT_SHA" "$PRODUCT_MAIN_SHA" | LC_ALL=C sort)"
-          design_system_live="$(git ls-remote https://github.com/EAKerber/MobiliPresenter2D_DesignSystem.git refs/heads/main | LC_ALL=C sort)"
-          design_system_expected="$(printf '%s\trefs/heads/main\n' "$DESIGN_SYSTEM_MAIN_SHA" | LC_ALL=C sort)"
-          test "$product_live" = "$product_expected"
-          test "$design_system_live" = "$design_system_expected"
-
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- docs/architecture/plan-v0.9-execution-register.json
-          git diff --cached --check
-          git commit -m "ci(m2d): sync readback [m2d-readback-sync]"
-          git push origin HEAD:refs/heads/development

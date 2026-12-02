@@ -70,18 +70,16 @@ Para disposições de divergência, a reutilização entre observações exige f
 
 ## Segurança e adoção
 
-### Projeção de readback sem escrita
+### Projeção operacional de readback
 
-`tools/m2d_ops/sync_readback.py --output-only` emite JSON no schema `M2DOpsReadback/1` a partir do artefato de snapshot previamente validado. O modo verifica a consistência do pacote, do selo da observação, das contagens, dos IDs e dos relatórios de dependência; escreve apenas em stdout, sem alterar o registro ou `GITHUB_OUTPUT`.
+`tools/m2d_ops/sync_readback.py --output-only` emite JSON no schema `M2DOpsReadback/1` a partir do artefato de snapshot validado. O modo verifica a consistência do pacote, o selo da observação, as contagens, os IDs e os relatórios de dependência; escreve apenas em stdout, sem alterar o registro ou `GITHUB_OUTPUT`.
 
-A saída é uma projeção do artefato capturado: não autentica sua origem, não captura refs atuais, não representa aprovação, integração ou publicação. O modo legado de sincronização permanece inalterado; a automação de snapshot continua sendo o único caminho que grava o readback no registro enquanto consumidores, persistência e equivalência operacional não forem auditados.
+O workflow em `development` usa somente essa projeção. Confirma a identidade e a validade do artefato, mantém registro e `GITHUB_OUTPUT` inalterados e publica o resumo corrente no resumo do próprio run. O artefato auxiliar expira após 14 dias. A projeção não autentica a origem, não captura refs atuais por si só, não representa aprovação, integração ou publicação.
 
-A execução de snapshot em `development` agora gera essa projeção a partir do mesmo artefato validado, verifica que o registro e `GITHUB_OUTPUT` não mudaram e compara os campos projetados com os gravados pelo sincronizador legado antes do commit. Isso valida equivalência para uma captura real no runner; não substitui a auditoria de consumidores, persistência durável ou escopos futuros.
+O estado corrente e as métricas derivadas são calculados a cada captura; não são gravados no registro nem geram commits automáticos. Decisões e evidências que precisem permanecer disponíveis são preservadas na PR ou no recibo versionado da unidade correspondente. O artefato temporário serve para revisão e reprodução dentro da janela de retenção, não como única prova durável.
 
-### Sincronização automática do readback
+### Compatibilidade legada e rollback
 
-`.github/workflows/development-m2d-ops-live-snapshot.yml` mantém a captura somente de leitura e só habilita o job de escrita após o snapshot passar. O sincronizador verifica os SHAs exatos de Product main/development e Design System main, integridade e pin do plano, IDs e arestas, contagens e identidade/validade do artefato. Ele altera apenas `pilotControl.latestReadback`, `pilotControl.registerReconciliation` e `updatedAt` no registro. Não promove estados individuais nem registra disposições humanas.
+O modo padrão de `sync_readback.py` permanece disponível e testado para recuperação manual controlada. Ele pode gravar `pilotControl.latestReadback` e `pilotControl.registerReconciliation`, mas não é chamado pelo workflow normal. Reverter a alteração do workflow restaura o caminho legado e o teste existente continua cobrindo sua equivalência e idempotência.
 
-Antes do commit, o job confirma novamente que as três refs ainda são as capturadas. Se uma delas mudou, falha sem publicar dados desatualizados. O commit usa push normal para `development`, sem força ou bypass; se a proteção da branch impedir push direto, o job falha fechado. O marcador `[m2d-readback-sync]` evita recursão. A captura registra o SHA de desenvolvimento anterior ao commit de metadados, que é o código efetivamente observado.
-
-A automação não instala dependências nem altera gates de produto. `SOURCE-READBACK.md` separa as fontes remotas consultadas das provas sintéticas. Não publique os snapshots integrais sem revisão: podem conter metadados operacionais ou caminhos internos.
+A projeção sem escrita foi executada em três capturas reais consecutivas (#99–#101) e comparada ao resultado legado. As três tiveram sucesso e igualdade dos campos projetados. Essa amostra confirma a equivalência no recorte validado; não transforma o modo legado em consumidor externo nem prova equivalência para outros escopos.
