@@ -33,7 +33,7 @@
   status = 200
   force = true
 
-# CP-PUBLIC-04a: public schema-driven read projection; no preview seeds.
+# CP-PUBLIC-04a: public projection; only the exact DOM-010 Deploy Preview seeds the OFF fixture.
 [[redirects]]
   from = "/api/public-modules"
   to = "/.netlify/functions/public-modules"
@@ -78,3 +78,7 @@
   from = "/landing/quem-somos/"
   to = "/about/"
   status = 301
+
+# One exact development PR uses a deploy-scoped synthetic V5 fixture for DOM-010.
+[[context.deploy-preview.plugins]]
+  package = "./netlify/plugins/dom010-preview-v5-fixture"

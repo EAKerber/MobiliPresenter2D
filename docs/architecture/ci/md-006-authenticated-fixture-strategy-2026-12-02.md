@@ -33,7 +33,15 @@ At the exact Product development ref above, the following current source blobs w
 
 The offline access workflow runs syntax checks, authorization/role-policy contracts, Buyer publication projection, and the synthetic token-free browser test. No credentials or network identity are needed. The Configurator preflight has distinct errors for missing/invalid target, 401/403, route mismatch, HTTP failure, access-confirmation redirect and unverified bootstrap; those are preconditions, not product assertions.
 
-The recorded hosted path is PR #634's non-production Deploy Preview only: source head `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`, deploy `6b0cdf6fdb1c1999eb5bd562`. The prior evidence records authenticated Admin V5 readback, Viewer ON/OFF behavior and a headerless 0.1 projection without prices. The preview fixture was deploy-scoped and synthetic; its final price-publication flag was restored OFF. This evidence applies only to that exact preview and source head. It is not evidence for current development, main, Production, or a raw hosted 0.2 response body.
+The recorded hosted path initially consisted of PR #634's non-production Deploy Preview only: source head `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`, deploy `6b0cdf6fdb1c1999eb5bd562`. Its evidence remains scoped to that preview and source head.
+
+## Fresh candidate-preview evidence — 2026-12-02
+
+Product PR #798 targets the exact `development` base `30cedd477b4dedbc4a2839c54ca275ccff9367ec`; its candidate head is `1f6633bc2cdecccf65b005ff3417f7103d7a4d7b`. The READY Deploy Preview is `6b103d8faa4969b197f9c7da`. Its public marker was read directly and matches the branch `codex/dom010-development-preview-fixture-20261202`, review 798, site `20c0dc08-2490-4418-8eec-b298c90cfcce`, that exact deploy and source SHA; marker digest is `dfaf1318cd098e4f156ca24f09f6769ec2eacfecd8729c13f7e47a1089d89838`, V5, initial price publication OFF.
+
+On that preview, authenticated Admin loaded the synthetic V5 fixture at version 1/OFF, saved ON and read back version 2; the Viewer rendered “Valor base do módulo — R$ 900,00” for module 01. Admin then saved OFF and read back version 3; after Viewer reload the price label/value were absent. A direct headerless GET to `/api/public-modules` returned `PublicModulePresentation2D 0.1`, seven modules and no `basePriceCents`. Both configuration and public-module handlers select `getDeployStore` outside Production and `getStore` only for Production; the fixture plugin itself seeds only the approved Deploy Preview and refuses an existing record. Production was not written or tested.
+
+This is hosted Identity/Blob and Admin→public Viewer proof for the exact PR candidate based on current `development`, not an integrated `development` ref. It does not cover role grants, temporary-session/logout/expiry, private Buyer journeys, every DOM-010 negative/cache/responsive criterion, a raw hosted 0.2 response body, main, or Production. The final preview state was restored OFF.
 
 ## Strategy and remaining boundary
 
@@ -41,12 +49,12 @@ The recorded hosted path is PR #634's non-production Deploy Preview only: source
 2. Reserve real-provider checks for an authorized non-production Deploy Preview with an exact PR/source/deploy marker, synthetic data and a dedicated test account. Read back the state after each allowed write and restore safe defaults.
 3. Never put credentials in CI, use Production as a test fixture, seed production data, or relax product authorization to make a test pass.
 4. Treat auth/bootstrap failures as precondition failures and product assertions separately. Do not interpret a local fixture pass as hosted proof.
-5. A current-development hosted verification remains outstanding. The PR #634 evidence is retained as historical exact-preview evidence; it must not be relabeled as current.
+5. The exact-base candidate preview proof is recorded above; it does not make the still-open PR head an integrated development ref. The PR #634 evidence remains historical exact-preview evidence and is not relabeled as current.
 
 ## MD-006 disposition
 
 - **Reconciled:** journey classes, local-vs-hosted boundary, denied/allowed path coverage, and the non-production safety constraints are mapped.
-- **Partial:** current development has a reproducible offline path, but no exact-current-development hosted preview proof is attached. The prior hosted proof remains exact to PR #634.
-- **Not claimed:** complete TST-002 assertion inventory, current hosted Identity/Blob validation, Production behavior, or publication approval.
+- **Partial:** the PR #798 candidate based on current development now supplies the hosted Admin/Identity/Blob and public Viewer ON/OFF slice. Remaining protected consumers and journeys still require reconciliation; the candidate has not been integrated.
+- **Not claimed:** complete TST-002 assertion inventory, all protected hosted journeys, Production behavior, or publication approval.
 
-MD-006 stays **partial** until the authorized hosted path is exercised on an exact current-development preview and the remaining protected journeys are reconciled against their actual consumers. No application permissions or runtime behavior are changed by this strategy record.
+MD-006 stays **partial** until the candidate proof is integrated where applicable and the remaining protected journeys are reconciled against their actual consumers. No application permissions or runtime behavior are changed by this strategy record.
