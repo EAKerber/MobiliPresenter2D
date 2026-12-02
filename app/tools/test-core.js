@@ -676,6 +676,23 @@ const syntheticPercentageEstimate = pricing.calculatePublicEstimate(
 assert.equal(syntheticPercentageEstimate.breakdown.finishesCents, 4, "percentage rounding occurs per eligible module before summation");
 assert.equal(syntheticPercentageEstimate.totalCents, 24, "per-module rounding differs from subtotal percentage rounding");
 
+const syntheticMissingBaseRules = structuredClone(syntheticPercentageRules);
+delete syntheticMissingBaseRules.roles.itemBase["synthetic-b"];
+const syntheticMissingBaseEstimate = pricing.calculatePublicEstimate(
+  syntheticScene,
+  syntheticState,
+  syntheticCatalog,
+  syntheticVisibility,
+  syntheticMissingBaseRules
+);
+assert.equal(syntheticMissingBaseEstimate.status, "unavailable", "visible modules without a base price make the estimate unavailable");
+assert.equal(syntheticMissingBaseEstimate.totalCents, null, "an unavailable estimate never exposes a partial total");
+assert.deepEqual(
+  Array.from(syntheticMissingBaseEstimate.missingPriceIds),
+  ["synthetic-b"],
+  "the unavailable result identifies each visible module missing a base price"
+);
+
 const syntheticAmountRules = structuredClone(syntheticPercentageRules);
 syntheticAmountRules.roles.frontFinishAdjustment.cocoa = { type: "amount", cents: 7 };
 assert.deepEqual(pricingContract.validate(syntheticAmountRules), []);
