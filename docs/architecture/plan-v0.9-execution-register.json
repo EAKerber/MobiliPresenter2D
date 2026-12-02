@@ -929,9 +929,14 @@
           "source": "Product M2D live snapshot run #46459640468 after PR #692",
           "sha": "0f9e1756e28d75a9cfa8ba789c060352c07e73d9",
           "detail": "Exact readback pinned main@7ed8afca55270793ba2e1efc1e29226c86624706, development@0f9e1756e28d75a9cfa8ba789c060352c07e73d9, Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c and plan@59bb530b14172eb9772b9f89bb62272173f4381c. 125 IDs; 22 M2D tests passed; 10 declared graph edges, 0 invalid/cycles; five candidate slices and three asserted dependency warnings. Artifact #15398665921 digest sha256:625ab94aab627605e8896acaef8c0af54b3cfba37077e1996a046059883b2af3 expires 2026-12-14. Structural evidence only; TST-001 stays partial."
+        },
+        {
+          "source": "Product Actions #829 exact TST-001 inventory; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md",
+          "sha": "64df67df163eaba02b3d1c4d2ffcc0fd69aad618",
+          "detail": "Successful push inventory run #829 (Actions 46933777840, inventory job 143649664861) pins main@7ed8afca55270793ba2e1efc1c29226c86624706/tree 7049a004ec119c089741e5aae05685009ff49738 and development@64df67df163eaba02b3d1c4d2ffcc0fd69aad618/tree a60d76e58315372751f1f7d239115c614a286edf. Artifact 15636075977, 57.5 KB, digest sha256:464a73a801632332999524d87903fd8d15b650baa99d5ab0d972060d3bbabbc5. Inventory: 29 main, 67 development, 27 shared, two main-only, 40 development-only, zero parser warnings; development event counts PR34/push60/dispatch53/PR-target1/schedule1. PR #634 is open against main and changes a workflow, but this push artifact has no candidate SHA. The generator caveat and remaining assertion/contract/result crosswalk remain; TST-001 is partial."
         }
       ],
-      "nextAction": "Continuar o cruzamento das demais 21 famílias de comandos com asserções, contratos, resultados e workflows. Para as repetições exatas registradas, confirmar a política de required checks e o fechamento completo dos caminhos de disparo antes de consolidar invocações; manter os gates atuais e o seletor consultivo até essa prova."
+      "nextAction": "Use this exact inventory as the current baseline. Reconcile the open #634 workflow candidate against main, then continue the unfinished command/assertion/contract/result crosswalk; do not infer candidateWorkflowChangeCount=0 from a push snapshot."
     },
     {
       "order": 20,
@@ -1178,9 +1183,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-admin-v5-migration-crosswalk-2026-11-30.md",
           "sha": "b1a1f14913e585336bb6d0b2ea75e97f56d0c49c",
           "detail": "Bounded crosswalk for non-duplicated V4/V3↔V5 migration, lossy downgrade refusal and preflight repair/ownership guards. Existing normalization, invalid-input, and valid-save assertions overlap earlier slices and are not double-counted. This does not close the complete command or TST-004; no exact run output was read."
+        },
+        {
+          "source": "Exact-source PR workflow map and #806 mismatch; docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md",
+          "sha": "64df67df163eaba02b3d1c4d2ffcc0fd69aad618",
+          "detail": "Read-only audit against development@64df67df found 34 pre-merge pull_request workflows, all with paths filters: 6 target main+development, 14 development-only, 7 main-only and 7 any-target; the 35th PR-related workflow is merged-PR cleanup on pull_request_target:closed. The report records workflow names, job conditions and push/manual-only classes. PR #806 changed the register path included in the base workflow filter, yet its PR head emitted no Actions run for development-test-impact-plan.yml (only Supabase Preview: skipped); cause remains UNKNOWN. This is configured-source inventory, not proof of full critical-contract reachability or a passing check."
         }
       ],
-      "nextAction": "Complete assertion-to-contract-to-consumer mapping for repeated V5 commands and exact trigger intersections. Preserve the full candidate-assets/mask assertions, and do not mark TST-004 done from the bounded inventory or two partial crosswalks."
+      "nextAction": "Resolve the #806 missing-check observation against the exact PR event/ref and status publication, then continue contract-to-path-to-workflow-to-job-to-assertion mapping and synthetic diff/job selection for critical obligations. Keep partial."
     },
     {
       "order": 22,
@@ -1205,9 +1215,14 @@
           "source": "Authenticated GitHub repository settings readback: Branch protections and rulesets",
           "sha": "2e6b05a2a1735a6574e7b8d647d8e4c67c87133d",
           "detail": "Read-only authenticated inspection on 2026-12-02 of Settings > Branches and Settings > Rulesets for EAKerber/MobiliPresenter2D. The Branch protection rules page listed no classic rules; the Rulesets page explicitly showed that no rulesets have been created. Therefore, at this readback, the repository has no repository-level branch-protection/status-check requirements for main or development. No protections were changed. This identifies enforced required checks as none at repo level, but does not establish the quality or reachability of the workflows that run: TST-001/004 still must map names, path filters, conditional jobs, skipped/pending states and jobs that cover relevant PRs. Keep TST-005 partial until that workflow/check matrix and a stable policy are reconciled."
+        },
+        {
+          "source": "PR #806 check publication mismatch, read 2026-12-02",
+          "sha": "64df67df163eaba02b3d1c4d2ffcc0fd69aad618",
+          "detail": "Authenticated check observation: PR #806 changed only docs/architecture/plan-v0.9-execution-register.json, a path in the base workflow's pull_request filter. The PR head showed no Actions check for development-test-impact-plan.yml (only Supabase Preview: skipped); the merged development push run emitted inventory success and skipped the PR-only plan job. This exact check-publication mismatch is UNKNOWN and unresolved; the absence of repository-level protections does not make the missing check a pass."
         }
       ],
-      "nextAction": "The authenticated readback confirms no classic branch rules and no rulesets, so no repository-level required checks are enforced on main/development as of 2026-12-02. Finish the TST-001/004 crosswalk of workflow names, job conditions, path coverage and pending/skipped behavior; propose a stable policy only after those paths are verified. Do not change branch protection without separate authorization; keep TST-005 partial."
+      "nextAction": "Repository-level required checks are absent per authenticated settings readback, but the #806 workflow-filter/check-run mismatch remains unresolved. Reconcile that exact PR event and status publication before proposing a stable required-check policy; do not alter branch protection by inference."
     },
     {
       "order": 23,
