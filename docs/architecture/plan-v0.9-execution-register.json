@@ -692,9 +692,14 @@
           "source": "docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
           "sha": "616eb0cb91884534204d923e7dac1652ef180933",
           "detail": "Bounded current Configurator CSS uncertainty slice at development@5c34c2ad51056ae3c7f59cc6143613aadf42c186: live source confirms two compositing surfaces (.flow-nav and conditional .flow-actions dock); saved CSSOM summary covers 8 local states with 16/17 uncertain candidates per state, all flagged backdrop-filter and zero computed failures. The artifact does not assign candidates to individual surfaces or prove painted contrast; main surfaces were source-read only. Keep MD-009 partial and HOLD visual changes depending on these composed areas until pixel evidence exists."
+        },
+        {
+          "source": "MD-009 runtime CSSOM runner provenance correction; docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
+          "sha": "02e026f6f50cbdfc4e4a141932a856da885e187d",
+          "detail": "Corrected the earlier nextAction: the saved CSSOM summary records runnerSha256 4b51df1ee62cf0977e7c8265db9bcc8d1bd6c297ab0f62e86b9f6e784ddfe327 and only eight state summaries; it has no candidate rows. The checked-in DS04 v2 runner is a separate static HTML/fixture method that does not execute app JS, so it cannot replace the original runtime capture for the conditional dock. The source pin d73a0f08ef8cb83b640a991b0c13bdaa6ec32c1a returned 404 from the Git blob endpoint; this does not exclude other artifact/session copies. Exact current app source blobs remain unchanged. No visual or painted-contrast result is claimed."
         }
       ],
-      "nextAction": "Extract stable selector, text, bounds and composing ancestors for each uncertain CSSOM candidate; record dock policy/slots; obtain pixel measurements in the actual consumer states. Allow unrelated families to advance; do not infer a contrast failure from the current summary."
+      "nextAction": "Recover the runtime CSSOM runner identified by the saved digest or recreate an equivalent exact-head runtime capture; retain per-candidate path, text, bounds, full composing ancestors and dock/slot/scroll state. Keep the result as a candidate map until separate pixel evidence; do not substitute the static DS04 fixture runner."
     },
     {
       "order": 13,
