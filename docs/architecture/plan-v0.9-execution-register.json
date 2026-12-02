@@ -512,9 +512,14 @@
           "source": "Current Product development ARC-15 baseline and command-chain reconciliation",
           "sha": "cdf2da7a7aa96b9247b63e7385254edc71cc7f63",
           "detail": "Read-only exact-head MD-004 reconciliation on 2026-12-02. Authority located in Design System main docs/architecture/ARC15_VERIFICATION_INVENTORY_2026-11-15.md, blob 072dc17fd182c16d128b616fa2b1ac7f2ba96609; it pins 21 historical workflow/command pairs to Product main@46a52e76 and explicitly does not represent current inventory or required checks. Product main@7ed8afca55270793ba2e1efc1e29226c86624706; development@cdf2da7a7aa96b9247b63e7385254edc71cc7f63. Complete recursive development tree was not truncated: 67 workflow YAML files, all 21 historical filenames still present. Current app/package.json blob 0bf6f1621052156d69221f4a0f991941b473fb6c has 22 `npm test` commands; 21 match historical rows, plus `node ../tests/ui-theme-contract.cjs`. Four current workflows call that script: app-build-purity, candidate-assets, module02-fidelity, variant-fidelity. Existing V5 helper crosswalk covers six consumers; one overlaps the historical baseline, giving 26 workflows with some mapping evidence across these sources, not 26 complete mappings. The other 41 are only not mapped by those two sources, not globally unmapped. No tests/workflows were changed or run and no consolidation is proposed. Detailed dated reconciliation is in docs/architecture/ci/md-004-v5-helper-crosswalk-2026-12-01.md."
+        },
+        {
+          "source": "Product PR #816 MD-004 TST-001 crosswalk correction and repeated-test review",
+          "sha": "fa5e6d6da4e28b4835a1790f7df47464d510106d",
+          "detail": "TST-001 run #46953551295 / artifact #15645552307 (SHA-256 6360d74e22842b6b1f077d5ebd0b57a5904ca140d1c02013904f31fb02f8b7bd) pins inventory input development@cdf2da7; PR #815 was documentation/register-only, and 67 workflow YAML blobs were independently compared with current development@48f0bfe with zero drift. Inventory: 29 main workflows, 67 development, 27 shared, 2 main-only, 40 development-only, 69 union paths, 89 definitions, 289 declared run invocations in development, 250 distinct command hashes, 14 repeated hashes, zero parse warnings. Corrected the prior four npm test callers to two literal callers (app-build-purity and module02-fidelity). Repeated test files were classified by triggers, fixtures, scenarios and adjacent contracts; no gate was shown safely removable. MD-004 remains partial: no full 67-workflow assertion/contract matrix, reachability audit, or comparative duration/flakiness evidence."
         }
       ],
-      "nextAction": "A fonte ARC-15 foi localizada e a baseline histórica foi separada do estado atual. Completar o cruzamento exato dos 67 workflows, adicionando o comando 22 e identificando triggers, consumidores, fixtures, assertions, contrato/risco, invocações repetidas e sem consumidor. Medir duração, falhas, estabilidade e cobertura antes de propor bundles; manter os gates atuais e MD-004 parcial."
+      "nextAction": "Completar o mapa dos 67 workflows atuais para trigger→comando→fixture→assertion→contrato/risco e verificar reachability das assertions. Obter runs comparáveis para duração/falhas/intermitência antes de qualquer proposta de consolidação. Preservar os gates atuais; MD-004 permanece parcial."
     },
     {
       "order": 8,
@@ -588,9 +593,14 @@
           "source": "Product open PR inventory, bounded snapshot before this correction PR (2026-12-01)",
           "sha": "930cadf5dc0cdb79b449c77cbccafa894e4fb15a",
           "detail": "At capture, the Product GitHub open-PR query returned only #634 (head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452, base main, non-draft). Classify as active non-production DOM-010/DOM-012 validation fixture; preserve open, price publication OFF at last recorded preview readback, no merge/publication authorization. #755 and #760 are already squash-integrated into development; they are not open inventory. The correction PR itself is created after this snapshot and is not part of it. This bounded Product inventory supports partial MD-007, not full cross-repository classification or historical backlog closure. The former evidence was a CMP-014 implementation checkpoint incorrectly attached here; preserved under CMP-014 with its original source and SHA."
+        },
+        {
+          "source": "Product PR #634 exact-preview proof and live open-PR disposition, 2026-12-02",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "detail": "Live open-PR readback finds #634 as the sole open Product PR; it remains a non-draft candidate against main@7ed8afc with head d8695cfc. Its exact candidate Preview is READY; authenticated Admin save/readback and Viewer price ON/OFF/public projection proof are recorded for this exact head. #798 is merged into development and its hosted proof applies to development only; it does not replace the main-target candidate. Disposition: KEEP, bounded to validation/fixture scope. No merge/publication authorization; main and Production unchanged. DOM-010/MD-007 remain partial."
         }
       ],
-      "nextAction": "Refresh open PR inventory on demand; reconcile actual disposition (keep/integrate/rework/supersede/close with evidence) against the authoritative MD-007 criteria, including Design System where applicable. Preserve #634 until exact preview obligations and authorized integration path are resolved. Do not merge into main. Do not treat the dated inventory as current after refs change."
+      "nextAction": "Manter #634 aberta como candidata delimitada à main. A prova está concluída apenas para seu head exato d8695cfc; #798 cobre development e não a substitui. Qualquer integração na main depende de decisão explícita separada; não misturar a fixture com a integração atual em development."
     },
     {
       "order": 11,
