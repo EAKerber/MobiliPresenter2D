@@ -498,14 +498,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "docs/architecture/ci/md-005-browser-infrastructure-crosswalk-2026-12-02.md",
+          "sha": "3c87c824e85cb0300e99eabef3cd9f85b1058860",
+          "detail": "Crosswalk pins Product main@7ed8afca, development@3c87c824 and PR #280 integration. It verifies all five Configurator browser suites require explicit /config/ target, preflight response/readiness and a validated V5 state; their 17 workflow/test/helper blobs in current development match the exact PR #779 source head dee4d7ba, where Flow #46808042230, Keyboard #46808042185, Summary pricing #46808042231, Stone #46808042277 and Mobile #46808042289 all passed. PR #280's reconciled head 1ffeaa0 also passed all five suites and the glass replay now uses loopback /config/, explicit readiness, diagnostics and guaranteed teardown. Current main and development share the preflight contract; no hosted Identity/Blob or production proof is claimed. Test-infrastructure-only; approval/publication is not applicable."
+        }
+      ],
+      "nextAction": "MD-005 concluído para o contrato do alvo, readiness, fixture, diagnóstico e teardown dos cinco suites de Configurador. Reabrir se algum suite mudar de alvo, perder preflight/readiness ou alterar ciclo de vida; comportamento hospedado permanece sob MD-006."
     },
     {
       "order": 9,
