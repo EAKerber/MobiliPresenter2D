@@ -1,7 +1,7 @@
 name: DOM-010 exact preview V5 fixture
 on:
   pull_request:
-    branches: [main]
+    branches: [development]
     paths:
       - ".github/workflows/dom010-preview-v5-fixture.yml"
       - "netlify.toml"

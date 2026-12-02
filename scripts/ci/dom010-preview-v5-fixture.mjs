@@ -17,8 +17,7 @@ export const KEY = "published";
 export const MARKER_SCHEMA = "M2DDom010PreviewFixture/1";
 export const APPROVED_TARGETS = Object.freeze({
   "codex/dom010-development-preview-fixture-20261202": Object.freeze({
-    // Replaced with the exact draft PR number before the fixture is enabled.
-    reviewId: "999999999",
+    reviewId: "798",
     siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
   })
 });
