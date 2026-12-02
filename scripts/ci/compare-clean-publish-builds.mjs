@@ -47,6 +47,7 @@ function collectManifest(root) {
   const scopes = [
     { name: 'publish', path: 'app', directory: true },
     { name: 'functions', path: 'netlify/functions', directory: true },
+    { name: 'edge-functions', path: 'netlify/edge-functions', directory: true },
     { name: 'deploy-config', path: 'netlify.toml', directory: false },
     { name: 'deploy-plugins', path: 'netlify/plugins', directory: true },
   ];
@@ -111,7 +112,7 @@ try {
     independent,
   };
   fs.writeFileSync(path.join(outputDirectory, 'publish-build-comparison.json'), JSON.stringify(report, null, 2) + '\n');
-  console.log('Two clean builds are identical for publish/, functions, deploy config, and plugins.');
+  console.log('Two clean builds are identical for publish/, functions, edge functions, deploy config, and plugins.');
   for (const [name, value] of Object.entries(baseline)) {
     console.log(name + ': ' + value.count + ' files; sha256=' + value.sha256);
   }
