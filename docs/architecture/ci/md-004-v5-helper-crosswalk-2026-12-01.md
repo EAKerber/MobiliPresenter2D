@@ -82,3 +82,20 @@ A PR #779 também adicionou scene ao caminho do helper para hidratar defaults V3
 ### Decisão
 
 O helper endpoint-safety continua exercitando autorização e isolamento de stores; sua mudança de asset fallback é uma extensão explícita e testada, não motivo suficiente para remover ou fundir um dos seis consumidores. Nenhuma workflow, trigger ou gate foi alterado. MD-004 permanece parcial: a fonte autoritativa do conjunto ARC-15 de 21+21 não foi localizada, e ainda faltam os workflows restantes, reachability de assertions e medições comparativas para qualquer proposta de consolidação.
+
+
+## Reconciliação da baseline ARC-15 com development atual — 2026-12-02
+
+A fonte autoritativa foi localizada em `EAKerber/MobiliPresenter2D_DesignSystem` `main`: [ARC15_VERIFICATION_INVENTORY_2026-11-15.md](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/blob/main/docs/architecture/ARC15_VERIFICATION_INVENTORY_2026-11-15.md), blob `072dc17fd182c16d128b616fa2b1ac7f2ba96609`. Ela define os 21 workflows e 21 comandos como baseline histórica e os fixa no Product `main@46a52e76a0eeae4bed4b567b12da5311ed90b475`; a própria fonte diz que a lista não é o inventário atual nem required checks. Seu crosswalk de assertions para rota/estado ainda não estava fechado.
+
+### Leitura da árvore atual
+
+- Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`; `development@cdf2da7a7aa96b9247b63e7385254edc71cc7f63`.
+- A árvore recursiva exata de development retornou 1.701 itens sem truncamento e 67 arquivos YAML em `.github/workflows/`. Os 21 nomes da baseline ARC-15 continuam presentes, mas sua associação histórica não prova os triggers nem os resultados atuais.
+- `app/package.json` blob `0bf6f1621052156d69221f4a0f991941b473fb6c` encadeia 22 comandos em `npm test`. Vinte e um coincidem com as linhas de comando históricas; `node ../tests/ui-theme-contract.cjs` é o 22º, acrescentado depois da baseline. Quatro workflows chamam esse `npm test`: `app-build-purity.yml`, `candidate-assets.yml`, `module02-fidelity.yml` e `variant-fidelity.yml`.
+- O crosswalk parcial dos helpers V5 cobre seis consumidores; um coincide com a baseline histórica. Portanto, essas duas fontes dão algum registro para 26 dos 67 workflows; isso não é um crosswalk atual completo, nem prova que os 41 restantes não tenham mapeamento em outras fontes.
+- Não foram alterados nem executados workflows, comandos ou testes. Nenhuma sobreposição textual foi classificada como redundância.
+
+### Próximo recorte
+
+Atualizar a matriz de linha a linha contra os 67 nomes e a cadeia atual `workflow → trigger → comando → fixture → assertion → contrato/risco`, começando pelo comando 22 e por workflows sem consumidor demonstrado. Medir duração, falhas, estabilidade e cobertura antes de propor qualquer bundle. MD-004 permanece parcial e os gates atuais ficam intactos.
