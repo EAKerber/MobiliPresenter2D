@@ -1,0 +1,49 @@
+# Current workflow readback — 2026-12-02
+
+## Exact snapshot
+
+- Repository: EAKerber/MobiliPresenter2D.
+- Successful Development test impact plan (advisory) push run #829, Actions run 46933777840.
+- Source pins: main@7ed8afca55270793ba2e1efc1c29226c86624706, tree 7049a004ec119c089741e5aae05685009ff49738; development@64df67df163eaba02b3d1c4d2ffcc0fd69aad618, tree a60d76e58315372751f1f7d239115c614a286edf.
+- Inventory job 143649664861 succeeded. Plan job 143649666272 was skipped on push by design.
+- Artifact tst-001-workflow-inventory-push-46933777840-64df67df163eaba02b3d1c4d2ffcc0fd69aad618, ID 15636075977, size 57.5 KB, ZIP digest sha256:464a73a801632332999524d87903fd8d15b650baa99d5ab0d972060d3bbabbc5.
+
+## Inventory
+
+The generated inventory found 29 workflow paths on main, 67 on development, 27 shared, two main-only and 40 development-only. It parsed 69 paths and 89 distinct branch-version definitions with zero parser warnings. Development event declarations: 34 pull_request, 60 push, 53 workflow_dispatch, one pull_request_target and one schedule; three workflows are dispatch-only. Five definitions were flagged for write-signal review; this is a review flag, not a security finding.
+
+One open PR was present: #634, targeting main at head d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452. It changes .github/workflows/dom010-preview-v5-fixture.yml. This push artifact has no candidate head, so candidateWorkflowChangeCount=0 is not evidence that #634 has no workflow delta.
+
+The generator is not a general YAML validator. Declared command hashes do not prove every assertion is reachable or that commands passed.
+
+## Pull-request reachability
+
+34 pre-merge workflows declare pull_request; all 34 have paths filters. Target distribution:
+
+| PR target | Count | Workflow files |
+|---|---:|---|
+| main and development | 6 | about-skip-link-focus.yml; arc13-inventory-integrity.yml; buyer-configuration-boundary.yml; development-access-dto-boundary.yml; viewer-base-price-contract-gate.yml; vis002c-v03-product-pin.yml |
+| development only | 14 | development-a11y-semantic-fallback.yml; development-arc03-prototype-semantic.yml; development-asset-provenance.yml; development-ci-label500.yml; development-ci-nav-boundary.yml; development-css00-readback.yml; development-m2d-ops-live-snapshot.yml; development-pr-roster-transition.yml; development-public-menu-legacy-semantic.yml; development-public-navigation-semantic.yml; development-test-impact-plan.yml; development-viewer-nav005-semantic.yml; development-viewer-price-gate.yml; dom010-preview-v5-fixture.yml |
+| main only | 7 | branch-hygiene-bounded.yml; branch-hygiene.yml; candidate-assets.yml; nav005-public-header-browser.yml; public-production-readonly.yml; public-routing-before-clerk.yml; variant-fidelity.yml |
+| any target | 7 | admin-hierarchy-browser.yml; app-build-purity.yml; flow-layout-browser.yml; keyboard-browser.yml; mobile-browser.yml; stone-browser.yml; summary-pricing-browser.yml |
+
+The 35th PR-related workflow, branch-hygiene-merged-pr-cleanup.yml, runs on pull_request_target:closed. It is post-merge housekeeping, only proceeds for merged same-repository PRs and excludes main, development and archive/*.
+
+Other definitions: 27 push-plus-manual, three manual-only and two branch-specific push-only. Their presence alone does not emit PR checks.
+
+## Conditions and unresolved mismatch
+
+- development-m2d-ops-live-snapshot.yml: PR runs only its unit-test job; snapshot is push-only and readback follows only successful snapshot.
+- development-test-impact-plan.yml: plan is PR-only; inventory is PR-or-push.
+- public-routing-before-clerk.yml: browser job requires a non-draft PR targeting main.
+- branch-hygiene-bounded.yml: PR job is audit-only; apply is limited to main pushes.
+- PR #806 changed exactly docs/architecture/plan-v0.9-execution-register.json, which is in the base workflow's pull_request paths filter. Yet its head had no Actions check from development-test-impact-plan.yml; the visible result was only Supabase Preview: skipped. On merged development@64df67d, run #829 succeeded for inventory and skipped plan on push as configured. The missing PR check remains UNKNOWN; static configuration and merge-push evidence do not explain it. Do not count it as a pass.
+
+## Disposition
+
+- No branch settings or workflow files were changed.
+- TST-001, TST-004 and TST-005 remain partial.
+- TST-001 still needs the assertion/contract/result crosswalk and candidate-layer readback for #634.
+- TST-004 still needs critical-contract path-to-command closure and synthetic diff/job-selection validation.
+- TST-005 has no repository-level required checks in the authenticated 2026-12-02 settings readback. Do not propose enforcement until the absent PR status is reconciled.
+- main and Production were not changed.
