@@ -11,6 +11,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 
 function pathFilterIncludesFile(filters, target) {
   let included = false;
+  const regexSpecial = new Set(['\\', '.', '^', '$', '|', '?', '+', '(', ')', '[', ']', '{', '}']);
   for (const filter of filters || []) {
     const excluded = filter.startsWith('!');
     const pattern = excluded ? filter.slice(1) : filter;
@@ -30,15 +31,14 @@ function pathFilterIncludesFile(filters, target) {
       } else if (character === '?') {
         expression += '[^/]';
       } else {
-        expression += '\\' + character;
+        expression += regexSpecial.has(character) ? '\\' + character : character;
       }
     }
     expression += '$';
     if (new RegExp(expression).test(target)) included = !excluded;
   }
   return included;
-}
-test('inventory preserves exact run commands and derives operational signals from them', () => {
+}test('inventory preserves exact run commands and derives operational signals from them', () => {
   const source = `name: Bounded branch operation
 on:
   workflow_dispatch:
