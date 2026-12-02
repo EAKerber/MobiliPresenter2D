@@ -2805,14 +2805,22 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "Identidade de tema e ativos de marca confirmada em main/development; leitura cobre usos públicos, Viewer e fonte de Admin/Access/Config. Dimensões intrínsecas, falhas, favicon e runtime privado seguem sem prova."
+          ]
+        }
+      ],
+      "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
     },
     {
       "order": 62,
@@ -2821,14 +2829,22 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "Famílias públicas/Admin/Viewer/Config/auxiliares/cena têm contratos e medidas distintos. Sem mapa completo de consumidor, ação, estado e gate, não fundir."
+          ]
+        }
+      ],
+      "nextAction": "Mapear consumidor → ação → estado/variante → gate antes de qualquer extração compartilhada."
     },
     {
       "order": 63,
@@ -2837,14 +2853,22 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "A leitura confirmou feedbacks de sucesso/erro, bloqueio e fallback com donos/finalidades distintas; não houve runtime de todos os estados."
+          ]
+        }
+      ],
+      "nextAction": "Mapear propósito, urgência, anúncio assistivo e recuperação por família antes de compartilhar estilos."
     },
     {
       "order": 64,
@@ -2853,14 +2877,22 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "Benefícios do hero (3) e faixa de benefícios (4) são composições/conteúdos distintos; renderer compartilhado não justifica framework universal."
+          ]
+        }
+      ],
+      "nextAction": "Manter as composições separadas; reabrir se surgir duplicação operacional concreta ou requisito de composição declarativa ainda não atendido."
     },
     {
       "order": 65,
@@ -2869,14 +2901,22 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "Token de versão protege seleção contra carga antiga; gate atual não cobre corrida de seleção, falha/decode fora de ordem ou CTA indisponível."
+          ]
+        }
+      ],
+      "nextAction": "Adicionar ao gate atual uma prova representativa para seleção rápida e falha/decode fora de ordem, preservando o token de versão."
     },
     {
       "order": 66,
@@ -2885,14 +2925,22 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "PR #839 adicionou estados, conteúdo, fechamento, teclado/foco e reposicionamento ao gate existente; Chromium/WebKit passaram no SHA exato e squash 2a8aa7b integrou em development. Cobertura focada em 768px/tema claro mais resize para 390px; faltam outros contextos e estabilidade visual."
+          ]
+        }
+      ],
+      "nextAction": "Completar o DoD com os demais contextos de viewport/tema necessários e estabilidade visual, sem criar outro workflow."
     },
     {
       "order": 67,
@@ -2917,14 +2965,22 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "Geometria e prova visual continuam distintas; gate de screenshot de outra lista não prova a interação do painel de economia."
+          ]
+        }
+      ],
+      "nextAction": "Selecionar um estado visual ainda sem prova e associar screenshot ao alvo/viewport/estado de uma interação já coberta."
     },
     {
       "order": 69,
@@ -2955,14 +3011,22 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "Referência visual requer alvo, viewport e estado explícitos; captura isolada não prova comportamento nem aprovação global."
+          ]
+        }
+      ],
+      "nextAction": "Definir um contrato enxuto de captura por contexto, sem tratar screenshots como prova de interação."
     },
     {
       "order": 71,
@@ -2971,14 +3035,22 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "sha": "8746a750aba39e0e802179a1603610c651f9f022",
+          "detail": [
+            "O painel de economia agora tem cobertura focada de estado e teclado. Outras interações previstas continuam sem evidência nesta fatia."
+          ]
+        }
+      ],
+      "nextAction": "Escolher a próxima interação prioritária ainda descoberta e estender o gate proprietário existente."
     },
     {
       "order": 72,
