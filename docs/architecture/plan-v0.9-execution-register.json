@@ -2380,7 +2380,7 @@
         },
         {
           "source": "Product PR #797 exact-head browser gate and development integration",
-          "sha": "30cedd477b4dedbc2a945b6794e5a09c67e0cdc7",
+          "sha": "30cedd477b4dedbc4a2839c54ca275ccff9367ec",
           "detail": "PR #797 head 35394d1b4726e7b579eb9dd48b64b08107b98d96 restored the Configurator shared-utility ownership assertion without changing runtime CSS. Its exact Mobile browser run #46886397504 passed, including Verify theme controls across all shells; exact impact plan #46886397255 passed. The tested tests/ui-theme-browser.cjs blob 88c30c62222a85eecf5cc5329e913f2d4bd99385 and mobile-browser workflow blob c228a92f067457ed8400c78716228051394fba83 match current development. This fulfills the prior candidate's final-gate and integration condition; it is not a fresh run on current full tree or a before/after raster comparison."
         }
       ],
