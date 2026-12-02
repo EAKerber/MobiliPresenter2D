@@ -373,9 +373,14 @@
           "source": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
           "sha": "6dc919ec7eff3ecab9508c8cf57d27108806a750",
           "detail": "On READY exact PR #817 Deploy Preview 6b107b4a60fc91be1046440f, isolated credential-free GETs returned /api/access/grants 401, /api/configuration 401, and /api/access/session plus /api/access/session/logout 405 Allow: POST. All four runtime responses included Cache-Control no-store,max-age=0. Six route/function/helper blobs match integrated development@85a63f4. No write. This advances only anonymous read/method boundaries; grant issuance, redemption, persistence and valid temporary session remain unproven."
+        },
+        {
+          "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+          "sha": "635a39051bbbf0840d39a3427e14b90da8beb92c",
+          "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
         }
       ],
-      "nextAction": "Use this denial-surface proof as one bounded row; next reconcile the positive Admin→Buyer grant chain to a safe non-production persistence fixture or keep its hosted criterion unknown. Preserve partial status."
+      "nextAction": "Keep partial. A local synthetic handler chain now covers grant redemption, session resolution, and Buyer projection; a hosted positive Buyer journey backed by authorized non-production Identity/Postgres/Blob remains a separate unresolved criterion."
     },
     {
       "order": 6,
@@ -1153,9 +1158,14 @@
           "source": "docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json",
           "sha": "a2255cab302e88bf811f6532e6dee0f0e13a102a",
           "detail": "Candidate assertion-to-contract review of the Admin V5 → Buyer path and private access boundaries at development@5bf7063cd795565cbc8d2995930bc8e9879d93d7. Keeps local fixtures, Preview #798 Admin-positive evidence, and Preview #817 anonymous-negative evidence distinct. Grant persistence/redeem/session expiry and hosted Buyer positive remain open; no rows accepted into a denominator and no status change."
+        },
+        {
+          "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+          "sha": "635a39051bbbf0840d39a3427e14b90da8beb92c",
+          "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
         }
       ],
-      "nextAction": "Continue extending the assertion→contract→risk matrix at exact heads, beginning with the isolated persisted grant/session lifecycle and keeping the public Viewer publication boundary separate."
+      "nextAction": "Continue the assertion→contract→risk inventory beyond this lifecycle slice; obtain separate hosted positive Buyer grant/session evidence where safely available. Keep public Viewer publication evidence and private Buyer authorization distinct."
     },
     {
       "order": 21,
@@ -1270,9 +1280,14 @@
           "source": "Product PR #799 successful workflow control versus PRs #806-#808",
           "sha": "c2debb88d62ac7433f2ba381d82b541c17902528",
           "detail": "Counterexample control: PR #799 targeted development from the same repository, changed docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md plus the execution register, and published plan:success and inventory:success on exact head a07b11fa (run #46926107079). PRs #806/#807/#808 match the development workflow's paths and job conditions but exposed no Actions checks (only Supabase Preview:skipped). #808 post-merge development@c2debb88 has an exact READY Netlify deploy but no push workflow run returned by the connected Actions readback. The successful control rules out simple path/base/draft explanations; cause remains UNKNOWN, including token provenance, approval state or delivery failure."
+        },
+        {
+          "source": "Product PR #823 exact-head and post-merge lifecycle evidence; docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+          "sha": "635a39051bbbf0840d39a3427e14b90da8beb92c",
+          "detail": "Product PR #823 exact head cd21b076b4d2a590873c94fd77e8d7b9bf29e302 passed configuration-boundaries run #46972780864 and advisory plan/inventory run #46972780563; squash-integrated into development at 6f49170d8e3d762a2df3503f62083f50c62d4a72. Post-merge configuration-boundaries run #46972962823 and plan/inventory run #46972962870 passed. The new local synthetic test composes actual access-redeem, access-session-status, and buyer-configuration handler source with one in-memory grant/session fixture; it asserts one-time redemption, HttpOnly/Secure cookie, same-session status and Buyer projected read, plus anonymous/expired/revoked denial before Blob reads. Preview #823 was READY on the exact PR head but no hosted Buyer grant was issued or read. Postgres atomicity, real Identity/Blob, hosted positive session, and Production remain unproven; this is one bounded TST-002/TST-004 slice only."
         }
       ],
-      "nextAction": "Keep partial. Investigate event provenance or an Actions approval/delivery record for #806-#808 versus successful control #799; do not change triggers until cause is established. Then complete the critical-contract/path/job/assertion matrix."
+      "nextAction": "Keep partial. This PR proves one exact test path→workflow→job→command row. Resolve the #806–#808 versus #799 event/check discrepancy and complete the broader critical-contract/path/job/assertion matrix before changing filters."
     },
     {
       "order": 22,
