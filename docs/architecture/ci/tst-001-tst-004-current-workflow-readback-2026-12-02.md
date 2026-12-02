@@ -47,3 +47,16 @@ Other definitions: 27 push-plus-manual, three manual-only and two branch-specifi
 - TST-004 still needs critical-contract path-to-command closure and synthetic diff/job-selection validation.
 - TST-005 has no repository-level required checks in the authenticated 2026-12-02 settings readback. Do not propose enforcement until the absent PR status is reconciled.
 - main and Production were not changed.
+
+
+## Exact candidate and PR check readback (2026-12-02)
+
+- TST-001 candidate layer: PR #634 targets `main@7ed8afca55270793ba2e1efc1e29226c86624706` from exact head `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452` (19 ahead, 0 behind). Its nine-file diff adds `.github/workflows/dom010-preview-v5-fixture.yml`. Actions run #13 / run ID `46341149936` was triggered by `pull_request:synchronize` on that exact head; the fixture-contract job passed. The PR check readback also shows the other applicable browser/static jobs successful and Deploy Preview success. This resolves the candidate-workflow layer for #634 only; it does not complete the 21-command assertion/contract/result crosswalk.
+- TST-001 latest inventory refresh: post-#807 development `f488898923390ff52e00afe13f2b3cb449bcec47` produced successful push run #830 / `46934693604`; inventory job `143652991806` succeeded and uploaded artifact `15636611840` (58,912 bytes; SHA-256 `753a7803d875b77b8e934f018b82104164691719912b60ac8b35b8750ad4b111`). The PR-only plan job was skipped as configured for a push. This refresh is an exact push receipt, not a PR plan pass.
+- TST-004/TST-005 event discrepancy: exact diagnostics for PR #806 head `8405255d2c00585e5372482aaccbad79209328f9` and PR #807 head `1ccd5bb963c7e400d93f13d5f7b1e94185180024` each show only `Supabase Preview: skipped`, with no `development-test-impact-plan` check or status. PR #806 changed only the register path; that path is present in its exact base workflow. PR #807 changed the register plus this readback document; both paths are included in the exact workflow filter from its base. The post-merge push runs (#829 on #806's integration and #830 on #807's integration) ran inventory successfully and skipped the plan job because the event was push. This confirms the mismatch but does not establish its cause; the path filter alone does not explain the absent PR check. Keep UNKNOWN and do not treat post-merge inventory as a substitute.
+
+## Updated disposition
+
+- PR #634 candidate workflow run is now reconciled for TST-001; the assertion/contract/result crosswalk remains open.
+- The #806/#807 PR check mismatch remains unresolved for TST-004/TST-005. No stable trigger or permission cause is inferred.
+- No workflow, branch-protection setting, product runtime, `main`, or Production was changed.
