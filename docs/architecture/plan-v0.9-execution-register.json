@@ -994,6 +994,11 @@
           "source": "Product PR #768 exact-head Admin/Buyer gates; integrated into development",
           "sha": "080b6c51a6a577f672c75a52b0339fdb6269e43e",
           "detail": "Assertion-to-contract-to-risk evidence from PR #768: exact Admin save/readback fixture → published Buyer projection → rendered runtime behavior for dependency, enabled-state reversal, and 420 mm width. Exact-head Admin hierarchy run #46782181272 and Flow layout browser run #46782181303 passed; squash-integrated into development at 080b6c51a6a577f672c75a52b0339fdb6269e43e. Fixture uses a local in-memory endpoint and intercepted Buyer API route; hosted Identity/Blob/grant and production behavior remain unknown. main is unchanged."
+        },
+        {
+          "source": "Product PR #786; Admin-authored V5 asset fixture to Buyer consumers; exact-head browser run 46821824334",
+          "sha": "e4cec309c8dc5f5f45403f3df45bbd10b16072cb",
+          "detail": "On exact PR head 76abcc4d49af0ec67058dbd3bd01457ad3b477b8, the Flow layout browser job generated an Admin V5 save/readback fixture, projected its three authored object-asset paths through the Buyer DTO, and asserted the scene image, focused module detail image, and resolved mask. Run 46821824334 passed and logged M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS; impact/inventory run 46821824338 passed. PR was integrated into development at e4cec309c8dc5f5f45403f3df45bbd10b16072cb. The route uses local fixtures and does not establish hosted grant, Identity, Blob, or production behavior; TST-002 remains partial."
         }
       ],
       "nextAction": "Extend the assertion-to-contract-to-risk matrix across remaining public Viewer and authorization consumers, and collect hosted boundary evidence where applicable. Keep fixtures, exact gates and human/production evidence distinct; TST-002 remains partial."
