@@ -3144,7 +3144,7 @@
           "detail": "At exact head 5ddbb166, Admin hierarchy browser run #46791211617 passed and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: both directions were draft-only until explicit Save, preserved the full normalized V5 document, preserved initial service selections, and survived reload. It also emitted M2D_ADMIN_PRICE_PUBLICATION_REVOCATION_ROUNDTRIP: Space revoked the Viewer price permission as a draft, explicit Save persisted OFF, and full-document readback after reload preserved price rules and initial state. Impact and inventory run #46791211536 passed at the same head. CMP-017/DOM-009 remain partial; other controls, hosted evidence and full DoD are open."
         }
       ],
-      "nextAction": "Complete the remaining control-by-control review, including keyboard coverage for initial-state controls and any remaining association or error states; review visual equivalence only where domain behavior matches. Keep each policy's validation/persistence distinct and CMP-017 partial until the full procedure and DoD are supported."
+      "nextAction": "After exact-head verification of the new Space-key path for Configurator, Viewer and service initial-state controls, add a saved round-trip for data-handle-availability or explicitly justify its exclusion. Keep CMP-017 partial until the control inventory and DoD are closed."
     },
     {
       "order": 92,
