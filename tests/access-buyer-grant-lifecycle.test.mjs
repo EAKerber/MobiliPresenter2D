@@ -51,6 +51,7 @@ async function loadHandler(path, dependencies) {
 
 test("temporary Buyer grant redemption reaches a protected published configuration read", async () => {
   const rawGrantToken = accessTokens.createOpaqueToken();
+  let actor = null;
   const fixture = {
     grant: {
       tokenHash: accessTokens.hashOpaqueToken(rawGrantToken),
@@ -122,7 +123,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
       assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
       return store;
     },
-    getUser: async () => null,
+    getUser: async () => actor,
     configCore,
     administrationV5,
     publishedReader,
@@ -180,6 +181,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
     accessType: "temporary",
   });
 
+  actor = { id: "buyer-fixture-user", roles: [] };
   const buyerResponse = await buyerModule.default(new Request(buyerUrl, {
     headers: { cookie: cookieHeader },
   }), { deploy: { context: "deploy-preview" } });
