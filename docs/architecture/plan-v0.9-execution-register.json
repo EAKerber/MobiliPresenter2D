@@ -2015,14 +2015,20 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
       "development": "unknown",
       "main": "unknown",
       "technicalValidation": "unknown",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
+          "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
+          "detail": "Captura local do Configurador real em development@485e78c: sete selos .module-number mediram 13,02:1 no tema claro e 8,10:1 no escuro nas larguras 320/390/768/1366, sem falha ou incerteza nos próprios selos. Escopo de fixture sintética; não prova todos os consumidores visuais nem produção. O ajuste de texto escuro/fundo cinza segue aprovado apenas como candidato neste componente."
+        }
+      ],
+      "nextAction": "Concluir a revisão do componente em todos os contextos consumidores e verificar se a implementação final continua dentro do escopo visual aprovado; manter CSS-03 partial até essa conferência e o gate integrado do lote."
     },
     {
       "order": 46,
