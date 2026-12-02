@@ -623,14 +623,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "execution register; M2D Operations README; pilot procedure; PR template",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. 125-ID authority and on-demand candidate/context/impact projections support cohesive delivery, but the graph remains bounded/advisory and not a complete executable package dependency/rollback map. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Reconcile remaining criteria against the authoritative RM-01 section and real package delivery; reuse existing register and PRs, no parallel roadmap."
     },
     {
       "order": 15,
@@ -639,14 +645,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Product #777 and read-only workflow run 46826469925; CURRENT_STATE",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. #777 removed automatic derived-register commits after three live equivalence captures, separates versioned decisions/evidence from derived snapshots, and preserves historical authority. Repeated narrative PRs still occurred #787–#792, so repo-wide consolidation is not established. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Keep current read-only projections, use existing durable evidence, and consolidate only demonstrably redundant narrative as normal work. No new reporting obligation."
     },
     {
       "order": 16,
@@ -655,14 +667,20 @@
       "chapter": "I",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "tools/ci/test-impact-bundles.json; development test impact plan; artifact 15577567518",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. Nine catalogued domain bundles with paths, contract, consumers, workflows and assertions; impact plan advisory, existing gates preserved. Catalog is not a complete mapping of every plan-domain bundle or equivalent gate selector. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Extend only where concrete coverage gaps arise; reconcile plan bundle coverage with TST-001/002/004/MD-004, no gate reduction or duplicate engine."
     },
     {
       "order": 17,
@@ -671,14 +689,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "D02 approved policy; MD-006 authenticated fixture strategy; PR #634 and #768",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. D02 explicitly distinguishes isolated first integration from hosted identity/authorization and release proof. MD-006 maps offline vs hosted paths; #768 local Admin→Buyer fixture and #634 exact non-production preview are separately scoped. Full level-by-package acceptance criteria have not been audited against full RM prose; no hosted proof for current development inferred. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Preserve explicit proof boundaries; verify full RM-04 section and missing protected-consumer scope when needed. Do not make hosted smoke mandatory for unrelated local work."
     },
     {
       "order": 18,
@@ -687,14 +711,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "D01–D04 policy; ADR 0002; CURRENT_STATE; #291/#512",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. Integration is planned through bounded changes, live refs, gates, explicit destination and readback; actual selective promotions #291/#512 prove practice. Complete package-level integration/rollback/release obligations are not shown; related GIT-005/010/011/024 remain open. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Keep integration in the existing delivery unit; verify residual criteria alongside related Git IDs, no extra checklist."
     },
     {
       "order": 19,
@@ -1469,14 +1499,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "tools/m2d_ops/ops.py; pilot-v5-notes.json; MD-003 procedure; snapshot 46826469925",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Graph implementation validates declared edges/cycles and proposes bounded slices; pilot covers five objectives, ten declared edges and no global hard-dependency inference. Semantic review and full critical path are not proven. GIT-003/004 remain partial. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Use existing graph on relevant real dependencies; complete the critical-path and independent-package dispositions from GIT-003/004. No new graph engine or mechanical per-PR bookkeeping."
     },
     {
       "order": 28,
@@ -1485,14 +1521,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "D01–D04 policy; existing PR template and PRs #755/#760",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. D01 requires incremental gated integration; #755/#760 independently deliver shared scene structure and label geometry with tests and explicit consumer skins. The README records the existing minimum cohesive-unit rule; full package boundaries and DAG coverage still depend on GIT-005. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Use current coherent delivery units; close remaining package boundary/dependency coverage through GIT-005 without creating a new package register."
     },
     {
       "order": 29,
@@ -1501,14 +1543,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "docs/work/D01_D04_APPROVED_INTEGRATION_POLICY_2026-10-26.md; CP_PUBLIC_D03_EXTRACTION_LEDGER; PR #512 and #291",
+          "sha": "0db1d021f6917cd7a030debd0ab92c04ca28e39e",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9542–9547: identified origin, preserved contract, no unnecessary historical dependencies. D03/D04 explicitly prescribe selective provenance; the D03 ledger pins exact copied blobs and preserves historical context. #512 ports exactly eight hygiene files from tested development #510 (integration 6fc4e507) into main, with original 636-commit delta excluded; exact #512 head 444b63041354fa3d1c1fbfbbda203d01730800a7 passed branch-hygiene/audit/bounded checks 45872222776, 45872222797, 45872222798. #291 independently demonstrates selective ARC-13 transfer preserving main public HTML. Close the formal extraction mechanism, not all outstanding differences or authorization markers (GIT-003/021). This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Reopen on a change to the selective provenance contract or demonstrated loss of origin/contract. Keep outstanding family dispositions under GIT-003."
     },
     {
       "order": 30,
@@ -1517,14 +1565,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "CURRENT_STATE.md; approved D01–D04 policy; Product PR #291 and #512",
+          "sha": "2b1c70c049cdcb5e2a75fb2a970d1fd3d112cc98",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9587–9592: candidate incorporates main authority without absorbing incidental development. CURRENT_STATE explicitly names main stable and development buffer, live refs and selective family classification. D01–D04 policy blob bd132c02bf68b293bfc9a551bd9981eb4a9a8a07 exists on both branches. #291 based on main@5b299341, took only ARC-13 from development, preserved compiled main HTML and approved hero/video, corrected CRLF determinism and passed exact-head ARC-13 run 44934895913; merge is ancestor of current main (behind=0). #512 is a second independent bounded selective transfer. Policy is proven; this does not resolve GIT-003's entire material divergence or authorize new main merges. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Maintain main authority and development buffer; re-read both refs before each dependent integration, classify actual semantic deltas under GIT-003, and require applicable gates/approval. Reopen policy only if violated or changed."
     },
     {
       "order": 31,
@@ -1533,14 +1587,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md blob 6936505b8e2c460935c124b9267a1d17b432778a; #760, #768, #777",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Template records objective/contract scope, dependency disposition, exact gate/head or pending evidence. Actual PRs combine scope and test/limit evidence. Not all integration PRs demonstrate directly verifiable complete acceptance/rollback; no mandatory new fields. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Reuse PR body as evidence; check complete contract/condition and rollback where relevant in normal integration review, not a separate administrative receipt."
     },
     {
       "order": 32,
@@ -1549,14 +1609,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "ADR 0002 repository operations; D01–D04; exact-head #779 gate set",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. ADR requires exact head, bounded scope, re-observation before apply and independent readback. #779 exact head passed 16 returned workflows; #512 demonstrates base-relative scope and gates. Effective required-check/protection access and all integration preflights remain unproven. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Confirm effective required checks/protection when authorized; keep exact-ref, scope, applicable gate and authorization checks. Do not treat green advisory runs as full preflight."
     },
     {
       "order": 33,
@@ -1565,14 +1631,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "ADR 0002; #512 main readback; #280 main readback; #777 read-only workflow",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Actual target ancestry/readback exists for #280/#291/#512; M2D read-only snapshot job 46826469925 passed and no longer commits derived metrics. Snapshot itself is not a substitute for product/semantic/deploy proof of each merge. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Use destination-specific source and consumer checks already applicable; reconcile exceptions only in normal delivery. Keep release/deploy evidence distinct."
     },
     {
       "order": 34,
@@ -3338,14 +3410,20 @@
       "chapter": "VII",
       "priority": "P0/P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Product PR #271; #297 selective development port; CSS-03/04 current evidence",
+          "sha": "9452184f7d46751f2d07604b1fba0c77f3b44bb3",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. #271 merged into main, merge ancestor of current main; ten exact-head workflows passed at badbc062cd0771939c0aceda33b0a49578175ba0. #297 ports CSS to development, as recorded in #274. Existing CSS-03/04 evidence distinguishes normal and contextual contrast. Complete real-consumer/G2 visual dispositions are not demonstrated by these checks. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Reconcile remaining real consumer and G2 visual dispositions against the exact #271 scope, using CSS-01/03/04 evidence; do not repeat verified CI or infer hosted approval."
     },
     {
       "order": 98,
@@ -3354,14 +3432,20 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Product PR #279; current development workflow",
+          "sha": "29e824e2f6c44af9c8f04fd9966ec3190f3637b8",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. #279 merged into main and remains ancestor; development workflow blob 0ddd8c01e2cbcee6d2c4309bfbb89d67a71d095b contains workflow_dispatch, explicit local V5 readiness and geometry/keyboard assertions. #279 records historical 41344513485 success but no exact-current UX04 dispatch proof. Complete validation DoD not claimed. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Locate pertinent exact-head UX04 run or dispatch only if authorized/needed; do not run historical diagnostics just for a count."
     },
     {
       "order": 99,
@@ -3370,14 +3454,20 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Product PR #280 exact head and current test/workflow readback; MD-005 crosswalk",
+          "sha": "48f2326a07556679484c8205cfe1fb367221e0d3",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9963–9968: executable integrated occlusion test, correct fixture, teardown and pertinent head result. #280 exact head 1ffeaa0c606bc8e9f3c6d94543526d345a798ed4 passed all five browser workflows including Mobile 44817266725; merge ancestor of current main (behind=0). tests/exposed-sides-glass.cjs blob 36ec3ee44a20bec96c6b847df36dd742557f4e3e equals exact head, current main and development. Source explicitly requires /config/ loopback, V5 readiness, diagnostics and finally teardown. Current main helper equals #280; current development Mobile workflow c228a92f067457ed8400c78716228051394fba83 and helper 9c37286eb9eafccf0c57e1dd055f5d09df146245 equal #779 exact tested source, Mobile run 46808042289 passed. Test-infrastructure scope, no hosted or product publication claim. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Closed for glass replay contract. Reopen only if fixture, route, teardown or occlusion assertion changes; hosted identity remains outside this ID."
     },
     {
       "order": 100,
@@ -3485,14 +3575,20 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Product #274 terminal disposition; superseding #289/#291; ARC-13 workflow on both branches",
+          "sha": "2b1c70c049cdcb5e2a75fb2a970d1fd3d112cc98",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9847–9852: reliable integrated ARC-13 inventory, distinct from catalog implementation. #274 head 82cca3b5b5b9cdc91c84f7dc50167c965bd231a7 is closed unmerged, not falsely described as merged. Its inventory came from another snapshot and was superseded selectively by #289 in development and #291 in main; #291 exact head 1f34543974ae64abd7d133baffab64f3a238953b passed ARC-13 run 44934895913 and source/provenance checks, and its merge is ancestor of current main. Both current branches contain arc13-inventory-integrity.yml (main 6f14415d6a53ebaa4e2ff9e42d7168752307a964; dev 1d26666f0aaa887a8c241efbe089cfad817652cc); exact development #779 ARC-13 run 46808042146 passed. Inventory candidates are not editorial approval or catalog implementation. #274's additional historical documents/reviews remain preserved for GIT-003 triage; no assertion that all 35 docs were integrated or disposed, and no branch deletion authorization. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Inventory/provenance delivery is closed via replacement; continue semantic dispositions and catalog/localization under their own IDs. Preserve #274 history; classify remaining material document deltas through GIT-003."
     },
     {
       "order": 103,
@@ -4149,14 +4245,20 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "ADR 0003; branch-hygiene-merged-pr-cleanup.yml; durable #669/#671 receipts",
+          "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
+          "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Accepted policy separates candidate discovery (no authorization) from leased deletion; protects controls/open PRs, preserves uncertainty, requires archive proof when divergent and readback. Current workflow checks same-repo merged head on trusted main, excludes control/archive refs. #669 exact-tree deletion PASS and #671 overlap preserved prove bounded application. Complete cross-repository policy and residual ruleset/tag protections not independently established. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        }
+      ],
+      "nextAction": "Retain existing policy and exact receipts; verify outstanding protection/archive cases with GIT-020/021 and applicable Design System evidence, without deleting refs just to meet cap."
     },
     {
       "order": 119,
