@@ -1,0 +1,185 @@
+{
+  "schema": "PlanV09CurrentReferenceReadback/1",
+  "capturedAt": "2026-12-02T20:06:18Z",
+  "purpose": "Refresh live Product and Design System refs, tree divergence, issue/PR roster, and current 125-ID register counts. Snapshot only; not a whole-tree merge recommendation.",
+  "repositories": {
+    "product": {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "refs": [
+        {
+          "name": "main",
+          "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+          "treeSha": "7049a004ec119c089741e5aae05685009ff49738",
+          "treeEntries": 953,
+          "blobEntries": 833
+        },
+        {
+          "name": "development",
+          "sha": "99bab6f2f534e0d050594d2adcf165feec5d28a0",
+          "treeSha": "e78c69d96043b686e63a94678899878b77b4e391",
+          "treeEntries": 1701,
+          "blobEntries": 1354
+        }
+      ],
+      "otherRefs": [
+        {
+          "name": "codex/css04-viewerhint-complete-20261202",
+          "sha": "04565c8123c1e10382be738a6e1cdc273352ad04",
+          "disposition": "keep; unique evidence file not integrated"
+        },
+        {
+          "name": "codex/css04-viewerhint-final-20261202",
+          "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+          "disposition": "keep; closed unmerged PR #784, unique evidence"
+        },
+        {
+          "name": "codex/dom010-preview-v5-fixture-20261129",
+          "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "disposition": "keep; PR #634 open against main"
+        },
+        {
+          "name": "codex/git023-netlify-readback-20261202",
+          "sha": "fb883b98d731dc539bb97eb8f2bcf346cb778287",
+          "disposition": "retirement candidate; tree equals merged PR #804; protection API unavailable"
+        },
+        {
+          "name": "codex/md001-md002-current-readback-20261202",
+          "sha": "99bab6f2f534e0d050594d2adcf165feec5d28a0",
+          "disposition": "active authoring branch; SHA is the captured pre-change head"
+        },
+        {
+          "name": "codex/md002-admin-buyer-obligation-audit-20261130",
+          "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb",
+          "disposition": "keep; substantive candidate ledger not integrated"
+        },
+        {
+          "name": "codex/tst001-exact-ref-inventory-20261126",
+          "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+          "disposition": "keep; head advanced after merged #516, unique inventory not reconciled"
+        }
+      ],
+      "refCount": 9,
+      "openIssueIds": [
+        192,
+        205,
+        206,
+        207,
+        208,
+        212,
+        213,
+        215,
+        216,
+        218,
+        222,
+        225,
+        227,
+        228,
+        229,
+        232
+      ],
+      "openPullRequests": [
+        {
+          "number": 634,
+          "state": "open",
+          "base": "main",
+          "head": "codex/dom010-preview-v5-fixture-20261129",
+          "headSha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+          "disposition": "KEEP; exact-head validation fixture, not authorized to merge"
+        }
+      ],
+      "divergence": {
+        "status": "diverged",
+        "developmentAheadCommits": 935,
+        "mainAheadCommits": 67,
+        "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "completeTreePathCounts": {
+          "mainOnly": 6,
+          "developmentOnly": 527,
+          "samePathDifferentBlob": 97,
+          "sameBlob": 730
+        },
+        "interpretation": "Difference inventory only; not a whole-tree integration recommendation."
+      }
+    },
+    "designSystem": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "refs": [
+        {
+          "name": "main",
+          "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+          "treeSha": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+          "treeEntries": 614,
+          "blobEntries": 572
+        },
+        {
+          "name": "proposal/ds-hygiene-vnext-batch-20261128",
+          "sha": "d4a2b205d00bb850da55c1369f3e1092c8d4a8a8",
+          "disposition": "retirement candidate; tree equals merged PR #146 and commit is ancestor of main; branch protection API unavailable"
+        }
+      ],
+      "refCount": 2,
+      "openPullRequests": []
+    }
+  },
+  "canonicalPlan": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+    "ref": "main",
+    "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "canonicalIdCount": 125
+  },
+  "currentRegisterCounts": {
+    "reconciliation": {
+      "done": 32,
+      "partial": 56,
+      "unreviewed": 37
+    },
+    "development": {
+      "done": 31,
+      "partial": 51,
+      "unknown": 42,
+      "not_applicable": 1
+    },
+    "main": {
+      "done": 21,
+      "partial": 36,
+      "unknown": 62,
+      "not_present": 6
+    },
+    "technicalValidation": {
+      "done": 30,
+      "partial": 49,
+      "unknown": 43,
+      "not_applicable": 3
+    },
+    "approvalPublication": {
+      "done": 4,
+      "partial": 3,
+      "unknown": 83,
+      "not_applicable": 35
+    }
+  },
+  "exactDevelopmentReadback": {
+    "liveSnapshotWorkflowRun": 46956935107,
+    "workflowRunNumber": 139,
+    "artifactId": 15647485240,
+    "artifactSha256": "46bc875cd808a839feba6518143cf9e3cc742513c744ec62c15c4374e3e40a2e",
+    "artifactExpiresAt": "2026-12-16T19:52:47Z",
+    "scope": "Exact development head readback, inventory validation and read-only projection; not code acceptance."
+  },
+  "evidenceSources": {
+    "productBranches": "GitHub branch search, live read at capture",
+    "productIssues": "GitHub open issue search, live read at capture",
+    "productPullRequests": "GitHub open PR search, live read at capture",
+    "productCompare": "GitHub compare main...development at exact SHAs above",
+    "productTreeCounts": "Complete recursive trees independently read for these exact SHAs; 1701/953 entries",
+    "designSystemRefs": "GitHub live branch search and exact main tree read",
+    "executionRegister": "docs/architecture/plan-v0.9-execution-register.json at development@99bab6f2f534e0d050594d2adcf165feec5d28a0"
+  },
+  "limitations": [
+    "Branch-protection endpoint returned 403; ruleset query was empty for Product and showed only a tag ruleset for Design System, but protection status is not asserted from that alone.",
+    "The exact live branch list returns names; non-main/development head SHAs and protection state come from a separate read-only audit and must be reread before any deletion.",
+    "This snapshot does not reconcile all 16 issue source/consumer mappings, all historical PRs, runtime consumers, or the remaining 125-ID DoD.",
+    "No source code, gate, main ref, Production data or publication setting was changed."
+  ]
+}

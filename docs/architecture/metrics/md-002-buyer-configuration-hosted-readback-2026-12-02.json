@@ -1,0 +1,73 @@
+{
+  "schema": "PlanV09HostedBuyerEndpointReadback/1",
+  "capturedAt": "2026-12-02",
+  "purpose": "Record the bounded protected Buyer endpoint slice relevant to MD-002 and MD-006; retain its remaining gaps.",
+  "preview": {
+    "pullRequest": 798,
+    "sourceBranch": "codex/dom010-development-preview-fixture-20261202",
+    "sourceSha": "9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece",
+    "deployId": "6b10415469f04a6e463ce286",
+    "deployState": "ready",
+    "deployUrl": "https://deploy-preview-798--mobilipresenter2d.netlify.app/",
+    "result": "Authenticated GET /api/buyer-configuration returned BuyerConfiguratorPayload 1.0 JSON; a separate anonymous browser context returned HTTP 401.",
+    "dataMutation": "none; GET only"
+  },
+  "sourceParity": {
+    "currentDevelopmentSha": "99bab6f2f534e0d050594d2adcf165feec5d28a0",
+    "sameBlobAsPreviewFor": [
+      {
+        "path": "netlify/functions/buyer-configuration.mjs",
+        "blob": "aaace7bc2187aca4b1c484962f239ae00b20de80"
+      },
+      {
+        "path": "netlify/functions/configuration.mjs",
+        "blob": "db1ac92e24824b3ac1510e1fcd90bff21a240de6"
+      },
+      {
+        "path": "app/core/published-buyer-projection.js",
+        "blob": "079f0d9f575243364fb0369022d000c452a3e6ba"
+      },
+      {
+        "path": "netlify/access/identity-policy.mjs",
+        "blob": "fc529362c8b611b9f4e1b566a3b4b52f00bd7ca5"
+      },
+      {
+        "path": "tests/buyer-configuration-endpoint.test.mjs",
+        "blob": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+      },
+      {
+        "path": "netlify/access/http.mjs",
+        "blob": "46ab3eafb8735392b4a5df03e45a3fcda346b561"
+      }
+    ],
+    "parityBasis": "Read-only exact blob comparison between current development and PR #798 preview source; all six paths match."
+  },
+  "cachePolicy": {
+    "source": "Shared jsonResponse() helper declares Cache-Control: no-store, max-age=0.",
+    "runtimeHeader": "not captured for the authenticated 200 response; network-request inspection was rejected by the review layer because it could expose session material."
+  },
+  "localCoverage": {
+    "coveredWithMocks": [
+      "method/query denial",
+      "anonymous 401",
+      "buyer without grant 403",
+      "temporary-session denial",
+      "Identity/Blob unavailable fail-closed",
+      "admin/staff/temporary-session allow paths",
+      "DTO allowlist",
+      "deploy-store versus production-store routing"
+    ],
+    "limitation": "These tests use injected actors/stores; they are not real hosted Identity, grant, session or persistence journeys."
+  },
+  "remaining": {
+    "status": "partial",
+    "unproven": [
+      "real buyer grant issue/redeem/revoke and expiry",
+      "temporary-session persistence and private /config/ journey",
+      "real hosted Identity/Blob failure paths",
+      "full ARC-01 through ARC-16 consumer-to-obligation mapping",
+      "runtime no-store header on authenticated 200"
+    ]
+  },
+  "safety": "No write, configuration change, seed, production access or production data operation."
+}
