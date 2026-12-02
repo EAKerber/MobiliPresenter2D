@@ -192,6 +192,20 @@ test('glass browser test changes reach both push and pull request gates', () => 
 });
 
 
+test('configuration endpoint changes reach the app build purity gate on push and pull request', () => {
+  const workflowPath = '.github/workflows/app-build-purity.yml';
+  const workflow = definition(
+    readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'blob-sha'
+  );
+  for (const eventName of ['push', 'pull_request']) {
+    const event = workflow.events.find(({ name }) => name === eventName);
+    assert(event, `${workflowPath} must declare ${eventName}`);
+    assert(event.paths.includes('netlify/functions/configuration.mjs'),
+      `${workflowPath} must run when netlify/functions/configuration.mjs changes on ${eventName}`);
+  }
+});
+
+
 test('read-only output, comments, and identifiers do not become mutation signals', () => {
   const source = [
     'name: Read-only receipt',
