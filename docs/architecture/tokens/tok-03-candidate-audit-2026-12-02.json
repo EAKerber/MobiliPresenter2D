@@ -1,0 +1,78 @@
+{
+  "schema": "TOK03CandidateAudit/1",
+  "capturedAt": "2026-12-02T22:31:07Z",
+  "product": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "ref": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
+    "scope": "Eight active runtime CSS files; bounded variable/selector scan, not the complete CSS-01 literal/consumer matrix."
+  },
+  "designSystem": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "ref": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "paletteManifest": "dist/approved-palette-reference.manifest.json",
+    "paletteManifestBlob": "c1f8a474f7ed69e4f1498c397e1940d859b3a72f"
+  },
+  "cssFiles": [
+    {
+      "path": "app/public-theme.css",
+      "blob": "b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40"
+    },
+    {
+      "path": "app/ui-theme.css",
+      "blob": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15"
+    },
+    {
+      "path": "app/styles.css",
+      "blob": "95c0f6e0b4819244fc588ba69c22f80199cfd293"
+    },
+    {
+      "path": "app/landing/landing.css",
+      "blob": "d2ce868ccf8f97021f839fc1824a66078b1332b8"
+    },
+    {
+      "path": "app/about/about.css",
+      "blob": "c1d0b0c01bc2de069f6cf4b8271c2734363aacc8"
+    },
+    {
+      "path": "app/how-it-works/how-it-works.css",
+      "blob": "938fb6986bb0a210689b20320cda99aac8eeee80"
+    },
+    {
+      "path": "app/viewer/viewer.css",
+      "blob": "d7e9c48bd1616c4ea96df4c69709498b33e7e137"
+    },
+    {
+      "path": "app/admin/admin.css",
+      "blob": "a0649f7c42071200f83617592251e4698951245a"
+    }
+  ],
+  "candidates": [
+    {
+      "name": "--public-text / --public-accent / --public-surface",
+      "finding": "Existing shared public variables already appear across multiple active sheets. They are not new-token candidates."
+    },
+    {
+      "name": "--ui-theme-focus / --ui-theme-control-bg / --ui-theme-control-border",
+      "finding": "Existing technical theme aliases used by UI/theme consumers; belongs to TOK-02, not a new token."
+    },
+    {
+      "name": "VIS-002 reference palette",
+      "finding": "Manifest says reference-only, product integration HOLD, implementationAuthorized=false, no semantic aliases/global state colors. Must not infer a new token from these values."
+    },
+    {
+      "name": "VIS-002C approved support-text context",
+      "finding": "Already a narrow contextual export for three approved selectors; not a new shared token or authority for other consumers."
+    },
+    {
+      "name": ".module-number",
+      "finding": "Selector appears in ui-theme.css and styles.css, but remains component-scoped. CSS-01 and CSS-03 have not established consumer/theme/background ownership for extraction."
+    }
+  ],
+  "decision": "No safe new shared token is selected or implemented from this bounded audit.",
+  "dependencies": {
+    "TOK00": "done in current register",
+    "CSS01": "partial; current register still requires classification and composition checks",
+    "AR2_03": "no current completion receipt located; keep unknown"
+  },
+  "nextAction": "Complete CSS-01 consumer/literal classification and verify AR2-03. Then repeat candidate selection across all relevant active sheets and states; require two real consumers of one semantic role, an approved/equivalent decision, predictable cascade, measurable maintenance benefit, and a small rollback before implementing."
+}

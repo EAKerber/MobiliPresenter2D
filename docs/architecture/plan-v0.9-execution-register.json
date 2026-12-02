@@ -664,12 +664,12 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "not_applicable",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Compare atual de Product main e development",
@@ -690,9 +690,14 @@
           "source": "docs/architecture/git/git-008-main-development-tree-diff-2026-12-02.json",
           "sha": "4f3492be0e11b17ac17e36887627d78890dea0b2",
           "detail": "A complete recursive Git tree read (not the merge-base compare file list) was captured from exact Product refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@4f3492be0e11b17ac17e36887627d78890dea0b2 at 2026-12-02T22:17:43Z. It compares 833 main blobs with 1363 development blobs: 640 paths differ (6 only on main, 536 only on development, 98 with different content). The six main-only paths are branch-hygiene workflows/records and a dated ARC-13 inventory document. App has 27 different-content paths and one development-only path; netlify has three development-only paths, one differing function, and netlify.toml differs. The exact per-path statuses and blob SHAs are in the receipt. This is not a semantic/code review; no tree integration was performed."
+        },
+        {
+          "source": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
+          "sha": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
+          "detail": "The exact current code refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@ea793e613dee23007e545ef4a4a88a2c9a81760e were reviewed by behavior family. The map assigns destination (development), precedence, and existing integrated-state gates for public pages, Admin/V5/Buyer, Viewer/scene, Netlify context, workflows/tests, and docs/ops. It records development's scene-aware objectAsset normalization, dimension allowlist and authorization-before-store behavior, plus Viewer fallback handling; no runtime file exists only on main and no direct cherry-pick candidate is proven. This satisfies MD-008's policy DoD, not GIT-003's individual commit classification or any code integration."
         }
       ],
-      "nextAction": "Review the 27 different-content app paths and the Netlify configuration/function differences by behavior and existing gates; compare against the 67 main-only commits to identify functional slices still absent or already represented differently in development. Treat the six main-only operations/historical paths as a separate operational decision. Do not merge the tree wholesale; revalidate refs before any selected family integration."
+      "nextAction": "MD-008 policy is established. Continue with GIT-003 to classify the exact main-only commit set and decide which behaviors are absent from development; select a family only when its exact consumer and integrated-state gate are identified. Keep main stable and development as the buffer."
     },
     {
       "order": 12,
@@ -2229,14 +2234,20 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json",
+          "sha": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
+          "detail": "Bounded scan of eight active Product CSS files at development@ea793e613dee23007e545ef4a4a88a2c9a81760e: --public-text/--public-accent/--public-surface and ui-theme focus/control aliases already exist; VIS-002's DS manifest remains reference-only with implementationAuthorized=false; VIS-002C is a narrow existing contextual export; .module-number remains component-scoped. No new token is selected. This is not the complete literal/consumer/state audit: CSS-01 remains partial and no current AR2-03 completion receipt was located."
+        }
+      ],
+      "nextAction": "Complete CSS-01's active literal/consumer/theme-state classification and verify AR2-03. Repeat the candidate scan across all relevant loaded sheets and states; implement only if at least two real consumers share one approved semantic role, the cascade is predictable, maintenance gain exceeds distribution overhead, and rollback is small. Keep .module-number within CSS-03 until its component ownership is resolved."
     },
     {
       "order": 42,
