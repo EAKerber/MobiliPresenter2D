@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-02T00:54:40Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -989,6 +989,11 @@
           "source": "Product PR #698 exact-head public Viewer deep-link allowlist gate and development integration",
           "sha": "714c5e509621cf89fe56566fb5221824ed9728e5",
           "detail": "PR #698 exact head 02c96f9ef572644dae3d8d13159f457191dc959f passed Viewer contract run #46470535404 and impact-plan run #46470535382; squash-integrated into Product development at 714c5e509621cf89fe56566fb5221824ed9728e5. Generalized the cross-browser negative deep-link test to distinguish a hidden module that remains in the DTO (hotspot exists but is hidden, disabled, and unselected) from module-01 omitted from the publication allowlist (no hotspot is rendered). In both cases, Chromium and WebKit fall back to visible module-02 and keep the scene caption aligned. The route is intercepted and the DTO is produced locally; hosted public API, Identity/Blob, production readback and full ID closure remain unproven."
+        },
+        {
+          "source": "Product PR #768 exact-head Admin/Buyer gates; integrated into development",
+          "sha": "080b6c51a6a577f672c75a52b0339fdb6269e43e",
+          "detail": "Assertion-to-contract-to-risk evidence from PR #768: exact Admin save/readback fixture → published Buyer projection → rendered runtime behavior for dependency, enabled-state reversal, and 420 mm width. Exact-head Admin hierarchy run #46782181272 and Flow layout browser run #46782181303 passed; squash-integrated into development at 080b6c51a6a577f672c75a52b0339fdb6269e43e. Fixture uses a local in-memory endpoint and intercepted Buyer API route; hosted Identity/Blob/grant and production behavior remain unknown. main is unchanged."
         }
       ],
       "nextAction": "Extend the assertion-to-contract-to-risk matrix across remaining public Viewer and authorization consumers, and collect hosted boundary evidence where applicable. Keep fixtures, exact gates and human/production evidence distinct; TST-002 remains partial."
@@ -1707,6 +1712,11 @@
           "source": "Product PR #766 exact-head gates and squash integration into development",
           "sha": "f2239a14e34581a7fb3e181bdba64fc486060a6f",
           "detail": "PR #766 head 028427268a8dc7633b5853fa31cdf57f15f33480 passou no Stone browser run #46773393818 e no Development test impact run #46773393856; foi squash-integrada em development neste SHA. O teste intercepta apenas o GET do Buyer DTO no browser de teste, altera imageAsset de module-01 em memória para um caminho válido de module-02 e confirma o carregamento na camada renderizada, sem erro JS nem escrita V5. A leitura automatizada avançou development para 55de5c76594723e5f904532ed8a968de6c258cc6. Evidência de consumidor local; não prova Identity/Blob hospedados. main não muda."
+        },
+        {
+          "source": "Product PR #768 exact-head Admin/Buyer gates; integrated into development",
+          "sha": "080b6c51a6a577f672c75a52b0339fdb6269e43e",
+          "detail": "PR #768 exact head 91017c989cf514470ee35c51d3d155bcdc063fac passed Admin hierarchy browser run #46782181272 and Flow layout browser run #46782181303. The Admin browser exported the exact V5 fixture immediately after save and fresh readback. The Buyer browser then consumed that fixture through the real published-buyer projection and local mocked API route; it verified the two Admin-authored dependency requirements, a set-enabled event (including reversal), and the exact 420 mm width event in Buyer details. Squash-integrated into development at 080b6c51a6a577f672c75a52b0339fdb6269e43e. This is local Admin/Buyer consumer-chain evidence only: hosted Identity/Blob/grant and production behavior remain unknown; main is unchanged."
         }
       ],
       "nextAction": "Continuar controles Admin remanescentes, compatibilidade/defaults, rotas/consumidores e prova hospedada de Identity/Blob; manter DOM-001 parcial."
