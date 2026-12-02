@@ -12,9 +12,9 @@ Exact integrated Product ref: `development@6f49170d8e3d762a2df3503f62083f50c62d4
 |---|---|---|
 | Composed lifecycle test | `tests/access-buyer-grant-lifecycle.test.mjs` | `762d314a91f40438f2823286b59f8a32aa986273` |
 | Workflow and path filters | `.github/workflows/buyer-configuration-boundary.yml` | `861b7b106450f25d0df49e92ae2ab93711d86a71` |
-| Redemption handler | `netlify/functions/access-redeem.mjs` | `5154209a` (source unchanged by this PR) |
-| Session status handler | `netlify/functions/access-session-status.mjs` | `d272bcf0` (source unchanged by this PR) |
-| Protected Buyer handler | `netlify/functions/buyer-configuration.mjs` | `aaace7bc` (source unchanged by this PR) |
+| Redemption handler | `netlify/functions/access-redeem.mjs` | `5154209a07d30c6daecf71ef286ae3a102c5c0c4` (source unchanged by this PR) |
+| Session status handler | `netlify/functions/access-session-status.mjs` | `d272bcf01648362e39e5564240e991220d9e9ac9` (source unchanged by this PR) |
+| Protected Buyer handler | `netlify/functions/buyer-configuration.mjs` | `aaace7bc2187aca4b1c484962f239ae00b20de80` (source unchanged by this PR) |
 
 The workflow explicitly watches the new test and both access handlers for `pull_request` and `push` to `main` and `development`. The command is `node --test tests/access-buyer-grant-lifecycle.test.mjs`, in the `configuration-boundaries` job under “Verify composed temporary Buyer grant lifecycle”. Changing the workflow itself also matches its declared path filter.
 
