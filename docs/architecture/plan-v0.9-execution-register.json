@@ -4272,15 +4272,20 @@
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "approvalPublication": "partial",
       "evidence": [
         {
           "source": "Product PR #800; representative documentation-only integration cycle, 2026-12-02",
           "sha": "cf329aa1b5494317a011255485bede7475020dc7",
           "detail": "Target: development. PR #800 base was e02ac2e13ca157b7a266823210d5df2ae284fd53; candidate head was 48bc399720963adeaa151808fd6ecba235bf9d06; PR merged by squash as cf329aa1b5494317a011255485bede7475020dc7. The exact-head viewer price gate #293 passed on the base e02ac2e before this documentation-only PR; it was not rerun on the PR head because application code was unchanged. Local JSON parsing, the 125-unique-ID invariant and git diff --check passed on the PR candidate. GitHub exposed no workflow runs or commit statuses for the docs-only PR. No synthetic merge verification, deploy, published artifact, route smoke or asset/CSS/JS readback was performed; those checks were not applicable to this documentation-only package. This is one scoped method example, not closure of TST-025: runtime-bearing integration and publication paths remain to be reconciled, and main/Production were not touched."
+        },
+        {
+          "source": "Product PR #798; runtime integration and Deploy Preview as TST-025 sample, 2026-12-02",
+          "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
+          "detail": "Target development; PR base 30cedd477b4dedbc4a2839c54ca275ccff9367ec; final PR head/Deploy Preview source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece; integrated squash fbb5a4b4845dd736feffac26ab3885e1b71bdbfa. GitHub confirms candidate and integration have the same tree 70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc. Five exact-head PR workflows passed on 9cf0f1e: DOM-010 fixture #46921939043, offline access boundary #46921939213, advisory impact plan #46921939267, public routing #46921939224 and #46922117360. Netlify Deploy Preview status was success and deploy 6b10415469f04a6e463ce286 was READY. Authenticated Admin and Viewer ON/OFF, raw 0.2/0.1, cache and negative-response readbacks are recorded in the existing DOM-010/TST-011 PR #798 evidence rows; no need to duplicate their full logs here. The separate unseeded Branch Deploy source fbb5a4b returned 503 in its own deploy scope; it is not treated as the Preview result. Squash integration reported fbb5a4b as the integration SHA; no separate synthetic merge SHA was applicable. Preview publication is proven, Production was untouched and remains unproven."
         }
       ],
-      "nextAction": "Reconciliar um pacote com alteração de runtime por toda a cadeia candidato → checks exatos (incluindo falhas/skips) → integração → readback de publicação quando aplicável. A amostra #800 era documental e deixou deploy/smoke corretamente fora de escopo; não fecha o DoD nem prova o caminho completo."
+      "nextAction": "A cadeia runtime de PR #798 comprova um pacote em development e seu Deploy Preview, mas não toda a política dos 24 critérios nem Production. Prosseguir reconciliando outras classes/rotas, confirmar checks omitidos e distinguir preview, integração, branch deploy e publicação; manter main e Production separados até autorização e evidência próprias."
     },
     {
       "order": 116,
