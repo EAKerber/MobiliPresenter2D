@@ -30,7 +30,7 @@ The workflow explicitly watches the new test and both access handlers for `pull_
 
 ## Execution evidence
 
-- PR #823 exact head `cd21b076b4d2a590873c94fd77e8d7b9bf29e302): configuration authorization workflow run #46972780864 passed, including the composed lifecycle test; advisory plan and inventory run #46972780563 passed.
+- PR #823 exact head `cd21b076b4d2a590873c94fd77e8d7b9bf29e302`): configuration authorization workflow run #46972780864 passed, including the composed lifecycle test; advisory plan and inventory run #46972780563 passed.
 - Post-merge `development@6f49170d8e3d762a2df3503f62083f50c62d4a72`: configuration authorization run #46972962823 passed, including the composed lifecycle test; advisory plan and inventory run #46972962870 passed.
 - PR Deploy Preview #823 was READY on exact PR head `cd21b076b4d2a590873c94fd77e8d7b9bf29e302`. It was not used to perform an authenticated grant or Buyer read.
 
