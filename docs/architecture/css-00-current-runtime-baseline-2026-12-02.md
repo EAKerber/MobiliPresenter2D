@@ -7,10 +7,10 @@ Leitura estática da árvore Git e dos arquivos-fonte. Este relatório substitui
 | Origem | Commit | Árvore / blob |
 |---|---|---|
 | Product `main` | `7ed8afca55270793ba2e1efc1e29226c86624706` | árvore `7049a004ec119c089741e5aae05685009ff49738` |
-| Product `development` | `485e78c38eaff6a316b1f0c0cdb478c4ab3ef59f` | árvore `e34565be13cbe364b30041b2c2804fbf51cfbaef` |
+| Product `development` | `ce7e435fb35f39e5109437a9dce4da1033de9511` | árvore `f998b1dcab3a2419979445df24a44a715c948ccb` |
 | Design System `main` | `9613116b85c6db560659bc3c396c3e6c0ac7a76c` | árvore `f7939a9e5fcc19f813060a45e9e6e7a2276ff83c` |
 | Plano Diretor v0.9 | Design System `main` | blob `59bb530b14172eb9772b9f89bb62272173f4381c` |
-| Registro do plano | Product `development` | blob `a85e94123714eb0584e589d9b6d378813dd02bbe` |
+| Registro do plano | Product `development` | blob `21955882c9461c238ff861d80cdcb47e4ff6d75c` |
 
 O inventário foi calculado pelas árvores recursivas exatas; o CSS indicado abaixo é fonte runtime alcançada por `<link>`/ `@import`. Arquivos de fixture, snapshots, histórico e referências fora do grafo das páginas não entram na lista ativa.
 
@@ -50,8 +50,33 @@ O inventário foi calculado pelas árvores recursivas exatas; o CSS indicado aba
 - `landing.css` difere: development remove `width: max-content` de `.environment-track`, mantendo `display:flex` e `gap`; essa alteração está associada à correção de faixa/scroll da PR #612, integrada apenas a development. Main ainda conserva a largura intrínseca.
 - `scene-component.css` existe apenas em development. As PRs #755 e #760 moveram para ela a geometria compartilhada de camadas e marcadores do Configurador/Viewer. Cor, borda, foco e pele visual permanecem nos estilos consumidores; portanto, a mudança de development ainda não foi promovida a main.
 - `styles.css` e `viewer.css` diferem após essa separação. Além da geometria compartilhada, os estilos de fallback e de etiquetas continuam específicos dos consumidores.
-- `ui-theme.css` tem hashes diferentes, mas o texto de regras é o mesmo: development contém apenas uma linha em branco final adicional. Isso é diferença de formatação, sem delta de regra identificado.
-- O relatório usa os SHAs das árvores por arquivo; as estatísticas de comparação de commits não são usadas para contrariar um blob idêntico.
+- `ui-theme.css` tem hashes diferentes, mas o texto de regras é o mesmo: development contém apenas uma linha em branco final adicional. Isso é diferença de formatação, sem delta de regra identificado; a PR de origem específica permanece UNKNOWN.
+- Classificação semântica: #612 altera a largura intrínseca da faixa de ambientes (delta visual/layout em development); #755/#760 extraem geometria compartilhada de cena para `scene-component.css`, deixando pele, foco e cores nos consumidores (mudança de ownership, sem alegação de equivalência visual); as diferenças residuais de `styles.css`/`viewer.css` pertencem a essa extração; `ui-theme.css` é apenas whitespace.
+- O relatório usa hashes dos arquivos-fonte lidos em refs exatas; estatísticas de commits não substituem comparação dos blobs.
+
+## Matriz de consumidores por seletor
+
+A tabela abaixo cobre os pontos de entrada de CSS e os componentes arquiteturais usados pelos próximos pacotes. Ela mapeia ownership, rota, estado e tema; não repete os 98 pares de pintura incerta, que pertencem a CSS-01.
+
+| Seletor | Folha(s) | Rota | Estado/tema | Consumidor e limite |
+|---|---|---|---|---|
+| `.site-header` | `landing.css`, `ui-theme.css` | Início, Sobre, Como funciona | menu fechado/aberto; claro/escuro | shell público e `header-menu.js` |
+| `.hero-phone-player` | `landing.css`, `ui-theme.css` | Início | poster, reprodução, tela cheia, responsivo | composição do vídeo no celular por `landing.js`; não prova controles internos do YouTube |
+| `.environment-track` | `landing.css`, `ui-theme.css` | Início | faixa horizontal, larguras responsivas | carrossel; delta visual/layout da PR #612 |
+| `.about-chapter` | `about.css`, `ui-theme.css` | Sobre | capítulos roláveis; temas | narrativa da página Sobre |
+| `.comparison-card` | `how-it-works.css`, `ui-theme.css` | Como funciona | card comparativo; temas | grade comparativa |
+| `.scene-layer` | `scene-component.css`, `styles.css`, `viewer.css` | Configurador, Viewer | visível/oculto; pele por consumidor | componente compartilhado em development; DOM dinâmico |
+| `.scene-hotspot` | `scene-component.css`, `styles.css`, `viewer.css` | Configurador, Viewer | visível/oculto, selecionado, hover, foco, lado do marcador | geometria compartilhada; aparência continua por consumidor |
+| `.module-number` | `styles.css`, `ui-theme.css` | Configurador | repetido por módulo; claro/escuro | rótulos de cena em `app.js`; CSS-03 mantém prova própria |
+| `#viewerHint` | `styles.css` | Configurador | padrão/selecionado; claro/escuro | texto em `app.js`, cor herdada do rodapé; CSS-04 mantém prova própria |
+| `.admin-field` | `admin.css`, `ui-theme.css` | Admin | foco, bloqueado, validação; tema | campos V5; relação de fonte apenas, runtime Identity segue desconhecido |
+| `.ui-theme-toggle` | `ui-theme.css` | os oito shells | claro/escuro; foco | `ui-theme.js`; ordem de carga já fixada acima |
+
+## Atualização exata de fontes — 2026-12-02
+
+O readback pós-#791 confirma Product `main@7ed8afca` e `development@ce7e435` (árvore `f998b1dc`), Design System `main@9613116` e Plano v0.9 blob `59bb530b`. As dez folhas CSS e os oito shells foram lidos diretamente nos refs atuais. As folhas têm os mesmos hashes registrados; o diff entre o pin CSS anterior (`4ee626b`) e `ce7e435` contém documentação/registros e o próprio workflow CSS-00, sem mudança em `app/`. Portanto o baseline usa refs atuais e hashes de fonte exatos, sem depender de capturas antigas.
+
+
 
 ## Mapeamento de seletores para os candidatos CSS-03/CSS-04
 
@@ -81,4 +106,4 @@ BT-00 aplicado aqui: leitura das árvores recursivas, classificação dos CSS al
 - No estado normal, `#viewerHint` fica sobre fundo opaco: 5,22:1 no claro (`rgb(112, 108, 102)` sobre branco) e 4,88:1 no escuro. O valor não cobre a mini-cena móvel transparente. Os sete `.module-number` mediram 13,02:1 no claro e 8,10:1 no escuro em todas as larguras testadas.
 - A evidência inclui limites: fixture local não representa ambiente hospedado; Config com token e Admin/Access autenticados seguem **UNKNOWN**; o scanner pode repetir pai/filhos e não equivale a quantidade de IDs históricos.
 
-**Estado:** CSS-00 permanece **partial**. A captura comprova estados normais do Configurador e reduz a lacuna CSSOM inicial, mas não fecha a matriz semântica, estados dinâmicos/protegidos ou composição sob `backdrop-filter`. Próxima ação: acionar a mini-cena transparente de forma determinística e concluir a correspondência de consumidores/estados.
+**Estado:** CSS-00 **done** para o baseline estático e mapeamento de consumidores. Foram fixados os refs atuais, todas as folhas co-carregadas, a ordem por shell, imports, CSS dinâmico, fontes copiadas pelo build, diffs por blob, atribuições semânticas, matriz de seletores e limites de acesso. A mini-cena transparente, Admin/Access autenticados, Config com token e os 98 pares de pintura são obrigações distintas de CSS-01/CSS-03/CSS-04/CSS-05 e permanecem nos respectivos gates; não são apresentados como prova deste baseline. O resultado não aprova mudança visual para `main`.
