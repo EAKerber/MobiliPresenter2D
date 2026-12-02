@@ -402,10 +402,14 @@ for(const [engineName,engine] of ENGINES){
           }
           if(path==="/how-it-works/"){
             const cards=page.locator("[data-economy]");
+            const detail=page.locator("#economyDetail");
             assert.equal(await cards.count(),6,id+" six economy subjects");
+            assert.equal(await page.locator("#economyDetail").count(),1,id+" one shared details panel");
+            assert.equal(await detail.isVisible(),false,id+" details start closed");
             await cards.first().click();
-            assert.equal(await page.locator("#economyDetail").isVisible(),true,
-              id+" one details panel opens");
+            assert.equal(await detail.isVisible(),true,id+" one details panel opens");
+            assert.equal(await detail.locator("h3").innerText(),"Compra em escala",
+              id+" detail content follows the selected card");
             assert.deepEqual(await cards.evaluateAll(items=>items.slice(0,2).map(
               e=>e.getAttribute("aria-expanded"))),["true","false"],
               id+" only selected card is expanded");
@@ -413,6 +417,51 @@ for(const [engineName,engine] of ENGINES){
             assert.deepEqual(await cards.evaluateAll(items=>items.slice(0,2).map(
               e=>e.getAttribute("aria-expanded"))),["false","true"],
               id+" selecting another card collapses previous");
+            if(width===768&&theme==="light"){
+              const detailGeometry=()=>page.evaluate(()=> {
+                const grid=document.querySelector(".economy-grid");
+                const items=[...grid.querySelectorAll("[data-economy]")];
+                const panel=document.querySelector("#economyDetail");
+                const active=items.findIndex(item=>item.getAttribute("aria-expanded")==="true");
+                const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\\s+/).length;
+                const rowEnd=items[Math.min(items.length-1,Math.ceil((active+1)/columns)*columns-1)];
+                return {active,columns,count:document.querySelectorAll("#economyDetail").length,
+                  hidden:panel.hidden,afterRowEnd:panel.parentElement===grid&&panel.previousElementSibling===rowEnd};
+              });
+              const assertPanelAfterActiveRow=async activeIndex=>{
+                const geometry=await detailGeometry();
+                assert.equal(geometry.count,1,id+" one shared panel remains");
+                assert.equal(geometry.hidden,false,id+" selected detail remains visible");
+                assert.equal(geometry.active,activeIndex,id+" selected card matches panel content");
+                assert.equal(geometry.afterRowEnd,true,id+" panel follows the active card row");
+                return geometry;
+              };
+              const initialRow=await assertPanelAfterActiveRow(1);
+              assert.ok(initialRow.columns>=2,id+" representative viewport has more than one card column");
+              const nextRowIndex=initialRow.columns;
+              await cards.nth(nextRowIndex).click();
+              await assertPanelAfterActiveRow(nextRowIndex);
+              await cards.nth(nextRowIndex).click();
+              assert.equal(await detail.isVisible(),false,id+" clicking the active card closes the panel");
+              assert.deepEqual(await cards.evaluateAll(items=>items.map(
+                e=>e.getAttribute("aria-expanded"))),Array(6).fill("false"),
+                id+" closing the panel clears every expanded state");
+              await cards.first().focus();
+              await page.keyboard.press("Space");
+              assert.equal(await cards.first().getAttribute("aria-expanded"),"true",
+                id+" keyboard activation opens the selected detail");
+              assert.equal(await cards.first().evaluate(element=>document.activeElement===element),true,
+                id+" keyboard activation retains focus on the control");
+              await assertPanelAfterActiveRow(0);
+              await page.setViewportSize({width:390,height:844});
+              await page.waitForFunction(()=> {
+                const grid=document.querySelector(".economy-grid");
+                const panel=document.querySelector("#economyDetail");
+                const active=grid.querySelector('[aria-expanded="true"]');
+                return active&&panel.parentElement===grid&&panel.previousElementSibling===active;
+              },null,{timeout:4000});
+              await assertPanelAfterActiveRow(0);
+            }
           }
           assert.deepEqual(errors,[],id+" no uncaught public script errors");
           passed++;
