@@ -973,9 +973,44 @@ async function main() {
     ), serviceStatesBeforeStageEdit, "stage availability readback leaves initial service choices unchanged");
     assert.equal(putCount, stageAvailabilityWriteCount + 1, "stage readback performs no write");
     assert.deepEqual(current, expectedStageReadback);
+    const beforeStageReactivation = structuredClone(current);
+    assert.equal(await stageAvailabilityToggle.isChecked(), nextStageEnabled);
+    const stageReactivationWriteCount = putCount;
+    await stageAvailabilityToggle.setChecked(editableStage.enabled);
+    assert.equal(putCount, stageReactivationWriteCount, "reactivating a stage also remains draft-only until explicit Save");
+    assert.deepEqual(current, beforeStageReactivation, "stage reactivation draft does not mutate published V5");
+    const expectedStageReactivationCandidate = administrationV5.normalize({
+      ...beforeStageReactivation,
+      stages: beforeStageReactivation.stages.map((stage) =>
+        stage.id === stageId ? { ...stage, enabled: editableStage.enabled } : stage
+      )
+    });
+    assert.deepEqual(administrationV5.validate(expectedStageReactivationCandidate, configuration, catalog, priceBook, scene), []);
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, stageReactivationWriteCount + 1, "explicit Save persists reactivated stage once");
+    assert.deepEqual(lastPut, expectedStageReactivationCandidate, "reactivation payload changes only the selected stage availability");
+    const expectedStageReactivationReadback = administrationV5.normalize({
+      ...expectedStageReactivationCandidate,
+      revision: beforeStageReactivation.revision + 1
+    });
+    assert.deepEqual(current, expectedStageReactivationReadback, "reactivation preserves the complete V5 document");
+    assert.deepEqual(current.initialState, beforeStageReactivation.initialState,
+      "reactivating a stage does not change initial service or entity selections");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector(`[data-hierarchy-stage="${stageId}"]`);
+    await page.locator('[data-admin-tab="stages"]').click();
+    assert.equal(await stageAvailabilityToggle.isChecked(), editableStage.enabled,
+      "fresh Admin readback restores the reactivated stage");
+    assert.deepEqual(await page.locator("[data-initial-service]").evaluateAll((inputs) =>
+      inputs.map((input) => [input.dataset.initialService, input.checked])
+    ), serviceStatesBeforeStageEdit, "stage reactivation readback leaves initial service choices unchanged");
+    assert.equal(putCount, stageReactivationWriteCount + 1, "reactivation readback performs no write");
+    assert.deepEqual(current, expectedStageReactivationReadback);
     console.log("M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP " + JSON.stringify({
-      stageId, nextStageEnabled, draftOnly: true, explicitSave: true,
-      fullDocumentEqual: true, initialServiceStatesUnchanged: true, reload: true
+      stageId, transitions: [editableStage.enabled, nextStageEnabled, editableStage.enabled],
+      draftOnly: true, explicitSave: true, fullDocumentEqual: true,
+      initialServiceStatesUnchanged: true, reload: true
     }));
 
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
