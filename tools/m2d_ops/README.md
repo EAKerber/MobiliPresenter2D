@@ -83,10 +83,3 @@ O estado corrente e as métricas derivadas são calculados a cada captura; não 
 O modo padrão de `sync_readback.py` permanece disponível e testado para recuperação manual controlada. Ele pode gravar `pilotControl.latestReadback` e `pilotControl.registerReconciliation`, mas não é chamado pelo workflow normal. Reverter a alteração do workflow restaura o caminho legado e o teste existente continua cobrindo sua equivalência e idempotência.
 
 A projeção sem escrita foi executada em três capturas reais consecutivas (#99–#101) e comparada ao resultado legado. As três tiveram sucesso e igualdade dos campos projetados. Essa amostra confirma a equivalência no recorte validado; não transforma o modo legado em consumidor externo nem prova equivalência para outros escopos.
-
-
-`.github/workflows/development-m2d-ops-live-snapshot.yml` mantém a captura somente de leitura e só habilita o job de escrita após o snapshot passar. O sincronizador verifica os SHAs exatos de Product main/development e Design System main, integridade e pin do plano, IDs e arestas, contagens e identidade/validade do artefato. Ele altera apenas `pilotControl.latestReadback`, `pilotControl.registerReconciliation` e `updatedAt` no registro. Não promove estados individuais nem registra disposições humanas.
-
-Antes do commit, o job confirma novamente que as três refs ainda são as capturadas. Se uma delas mudou, falha sem publicar dados desatualizados. O commit usa push normal para `development`, sem força ou bypass; se a proteção da branch impedir push direto, o job falha fechado. O marcador `[m2d-readback-sync]` evita recursão. A captura registra o SHA de desenvolvimento anterior ao commit de metadados, que é o código efetivamente observado.
-
-A automação não instala dependências nem altera gates de produto. `SOURCE-READBACK.md` separa as fontes remotas consultadas das provas sintéticas. Não publique os snapshots integrais sem revisão: podem conter metadados operacionais ou caminhos internos.
