@@ -1013,6 +1013,42 @@ async function main() {
       initialServiceStatesUnchanged: true, reload: true
     }));
 
+    // CMP-017: revoke the public price permission with keyboard, explicit
+    // Save and fresh readback. This is separate from stage availability.
+    await page.locator('[data-admin-tab="pricing"]').click();
+    const beforePriceRevocation = structuredClone(current);
+    assert.equal(await pricePublicationToggle.isChecked(), true, "revocation fixture starts with public prices enabled");
+    const priceRevocationWriteCount = putCount;
+    await pricePublicationToggle.press("Space");
+    assert.equal(await pricePublicationToggle.isChecked(), false, "Space reverses the focused publication permission");
+    assert.equal(putCount, priceRevocationWriteCount, "keyboard revocation remains draft-only");
+    assert.deepEqual(current, beforePriceRevocation, "draft revocation does not mutate published V5");
+    const expectedPriceRevocationCandidate = administrationV5.normalize({
+      ...beforePriceRevocation,
+      viewerPricePublication: { enabled: false }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, priceRevocationWriteCount + 1, "explicit Save persists the revocation once");
+    assert.deepEqual(lastPut, expectedPriceRevocationCandidate, "revocation payload changes only the publication permission");
+    const expectedPriceRevocationReadback = administrationV5.normalize({
+      ...expectedPriceRevocationCandidate,
+      revision: beforePriceRevocation.revision + 1
+    });
+    assert.deepEqual(current, expectedPriceRevocationReadback, "revocation preserves the complete V5 document");
+    assert.deepEqual(current.pricing, beforePriceRevocation.pricing, "revoking publication does not alter price rules");
+    assert.deepEqual(current.initialState, beforePriceRevocation.initialState, "revoking publication does not alter initial choices");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
+    await page.locator('[data-admin-tab="pricing"]').click();
+    assert.equal(await pricePublicationToggle.isChecked(), false, "fresh Admin readback restores public prices as disabled");
+    assert.equal(putCount, priceRevocationWriteCount + 1, "price revocation readback performs no write");
+    assert.deepEqual(current, expectedPriceRevocationReadback);
+    console.log("M2D_ADMIN_PRICE_PUBLICATION_REVOCATION_ROUNDTRIP " + JSON.stringify({
+      keyboard: "Space", draftOnly: true, explicitSave: true,
+      fullDocumentEqual: true, pricingUnchanged: true, initialStateUnchanged: true, reload: true
+    }));
+
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
