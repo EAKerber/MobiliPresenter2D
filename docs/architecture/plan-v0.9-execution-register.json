@@ -246,9 +246,14 @@
           "source": "Product PR #798 merged into development; post-merge Deploy Preview V5/0.2 readback, 2026-12-02",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "GitHub readback confirms development=fbb5a4b4845dd736feffac26ab3885e1b71bdbfa, tree 70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc, exactly the same tree as PR #798 preview source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. Netlify Deploy Preview 6b10415469f04a6e463ce286 (source 9cf0f1e, READY, fixture marker exact) was tested with authenticated Admin: initial version 1/OFF, ON saved/read back as version 2; raw GET /api/public-modules with X-Public-Modules-Version: 0.2 returned PublicModulePresentation2D 0.2, 7 modules, module-01 basePriceCents=90000, Cache-Control no-store,max-age=0. Headerless GET returned 0.1 with 7 modules and no basePriceCents. After OFF was saved/read back as version 3, the Viewer showed no price and both 0.2-request and headerless GETs returned 0.1 without basePriceCents. Negative checks on the same preview returned 406 for unsupported version, 400 for unsupported query, and 405 for POST. The separate development Branch Deploy observed at that time 6b1041eb832c761240ac3774 (source fbb5a4b, READY) has a separate deploy-scoped store with no published fixture; its public endpoint returned 503 public_modules_unavailable, consistent with fail-closed behavior and the fixture plugin being limited to Deploy Preview. This distinction does not invalidate the same-tree preview contract proof. Production and main were untouched; full ID criteria remain open."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-current-refresh-2026-12-02T2006Z.json",
+          "sha": "a7ade594d035f72f71575584ed44fe7d7d33e42a",
+          "detail": "Exact live refresh on 2026-12-02: Product main@7ed8afc and development@99bab6f; complete trees 953/1701 entries; 16 open issues and sole open PR #634 against main. Product refs=9 including this active authoring ref; Design System refs=2. Full tree comparison is 6 main-only, 527 development-only, 97 same-path/different-blob and 730 same-blob; commits diverged +935/-67 from 221b54b2. #634 remains KEEP for its exact-head validation scope. Register now shows 32 reconciliation done, 56 partial, 37 unreviewed. Snapshot and its limits are explicit; this is not a whole-tree integration recommendation."
         }
       ],
-      "nextAction": "Continue exact ARC/consumer/destination reconciliation on unresolved issue rows, preserving unknowns. PR #798 is now integrated in development at fbb5a4b; the exact Deploy Preview tested the same tree. Keep #227 human visual acceptance pending, keep #212/#213 separate, and do not infer main or Production state."
+      "nextAction": "Continue the current source/consumer crosswalk for the 16 live issues and remaining obligations. Preserve #634 as a separate main-target validation candidate; do not infer broad integration from the tree delta."
     },
     {
       "order": 5,
@@ -358,9 +363,14 @@
           "source": "Product PR #798 merged into development; post-merge Deploy Preview V5/0.2 readback, 2026-12-02",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "GitHub readback confirms development=fbb5a4b4845dd736feffac26ab3885e1b71bdbfa, tree 70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc, exactly the same tree as PR #798 preview source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. Netlify Deploy Preview 6b10415469f04a6e463ce286 (source 9cf0f1e, READY, fixture marker exact) was tested with authenticated Admin: initial version 1/OFF, ON saved/read back as version 2; raw GET /api/public-modules with X-Public-Modules-Version: 0.2 returned PublicModulePresentation2D 0.2, 7 modules, module-01 basePriceCents=90000, Cache-Control no-store,max-age=0. Headerless GET returned 0.1 with 7 modules and no basePriceCents. After OFF was saved/read back as version 3, the Viewer showed no price and both 0.2-request and headerless GETs returned 0.1 without basePriceCents. Negative checks on the same preview returned 406 for unsupported version, 400 for unsupported query, and 405 for POST. The separate development Branch Deploy observed at that time 6b1041eb832c761240ac3774 (source fbb5a4b, READY) has a separate deploy-scoped store with no published fixture; its public endpoint returned 503 public_modules_unavailable, consistent with fail-closed behavior and the fixture plugin being limited to Deploy Preview. This distinction does not invalidate the same-tree preview contract proof. Production and main were untouched; full ID criteria remain open."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-buyer-configuration-hosted-readback-2026-12-02.json",
+          "sha": "ff0da0f564302d745ee6efe9034eb5853cf19823",
+          "detail": "Bounded read-only hosted Buyer endpoint proof on READY exact PR #798 preview/deploy 6b10415469f04a6e463ce286 at source 9cf0f1e: authenticated GET returned BuyerConfiguratorPayload 1.0 JSON; separate anonymous context returned 401. Six relevant runtime/test/helper blobs were compared against current development@99bab6f and match exactly. Shared response helper declares no-store; runtime 200 header was not captured. No writes. Does not prove buyer grant/session persistence/private /config/ journey or full ARC-01–16 mapping; keep partial."
         }
       ],
-      "nextAction": "Continue reconciling remaining ARC→delivery→consumer criteria, including protected Buyer/session/grant families and untested destinations. The PR #798 same-tree preview now includes raw 0.2 and 0.1/OFF readback; keep MD-002 partial until its remaining criteria are closed."
+      "nextAction": "Continue reconciling remaining ARC-to-delivery-to-consumer obligations, especially real grant, temporary session, private route, and Buyer journeys. Keep partial until those are proven."
     },
     {
       "order": 6,
@@ -571,9 +581,14 @@
           "source": "Product PR #798 merged into development; post-merge Deploy Preview V5/0.2 readback, 2026-12-02",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "GitHub readback confirms development=fbb5a4b4845dd736feffac26ab3885e1b71bdbfa, tree 70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc, exactly the same tree as PR #798 preview source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. Netlify Deploy Preview 6b10415469f04a6e463ce286 (source 9cf0f1e, READY, fixture marker exact) was tested with authenticated Admin: initial version 1/OFF, ON saved/read back as version 2; raw GET /api/public-modules with X-Public-Modules-Version: 0.2 returned PublicModulePresentation2D 0.2, 7 modules, module-01 basePriceCents=90000, Cache-Control no-store,max-age=0. Headerless GET returned 0.1 with 7 modules and no basePriceCents. After OFF was saved/read back as version 3, the Viewer showed no price and both 0.2-request and headerless GETs returned 0.1 without basePriceCents. Negative checks on the same preview returned 406 for unsupported version, 400 for unsupported query, and 405 for POST. The separate development Branch Deploy observed at that time 6b1041eb832c761240ac3774 (source fbb5a4b, READY) has a separate deploy-scoped store with no published fixture; its public endpoint returned 503 public_modules_unavailable, consistent with fail-closed behavior and the fixture plugin being limited to Deploy Preview. This distinction does not invalidate the same-tree preview contract proof. Production and main were untouched; full ID criteria remain open."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-buyer-configuration-hosted-readback-2026-12-02.json",
+          "sha": "ff0da0f564302d745ee6efe9034eb5853cf19823",
+          "detail": "Bounded read-only hosted Buyer endpoint proof on READY exact PR #798 preview/deploy 6b10415469f04a6e463ce286 at source 9cf0f1e: authenticated GET returned BuyerConfiguratorPayload 1.0 JSON; separate anonymous context returned 401. Six relevant runtime/test/helper blobs were compared against current development@99bab6f and match exactly. Shared response helper declares no-store; runtime 200 header was not captured. No writes. Does not prove buyer grant/session persistence/private /config/ journey or full ARC-01–16 mapping; keep partial."
         }
       ],
-      "nextAction": "The PR #798 tree is integrated into development and its exact-tree Deploy Preview now proves hosted Admin/Blob ON/OFF, raw 0.2, headerless 0.1, cache policy and endpoint denial behavior. The development Branch Deploy remains unseeded and returns fail-closed 503. Reconcile remaining role/grant, temporary-session, private-route and Buyer journeys; keep MD-006 partial."
+      "nextAction": "Continue exact-head hosted validation for protected consumer journeys; this preview confirms only a bounded authenticated Buyer projection and anonymous denial. Keep partial."
     },
     {
       "order": 10,
