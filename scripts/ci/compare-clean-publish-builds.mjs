@@ -4,8 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-function git(args, cwd, encoding = 'utf8') {
-  return execFileSync('git', args, { cwd, encoding, stdio: encoding ? 'pipe' : 'inherit' }).trim();
+function git(args, cwd) {
+  return execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] }).trim();
 }
 
 function runBuild(worktreeRoot) {
@@ -21,7 +21,7 @@ function runBuild(worktreeRoot) {
 }
 
 function walkFiles(directory, output = []) {
-  for (const entry of fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : a.name > b.name ? 1 : 0)) {
     const full = path.join(directory, entry.name);
     if (entry.isDirectory()) {
       walkFiles(full, output);
@@ -59,7 +59,7 @@ function collectManifest(root) {
     const files = scope.directory
       ? walkFiles(absolute).map(file => fileEntry(root, file, path.relative(root, file)))
       : [fileEntry(root, absolute, scope.path)];
-    files.sort((a, b) => a.path.localeCompare(b.path));
+    files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0);
     const canonical = JSON.stringify(files);
     result[scope.name] = {
       files,
@@ -117,7 +117,7 @@ try {
   }
 } finally {
   if (worktreeAdded) {
-    git(['worktree', 'remove', '--force', cleanWorktree], repositoryRoot, null);
+    git(['worktree', 'remove', '--force', cleanWorktree], repositoryRoot);
   }
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
