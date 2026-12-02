@@ -2037,20 +2037,25 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
           "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
           "detail": "CSSOM do Configurador real após inicialização em fixture local, fixado a development@485e78c: no estado normal, #viewerHint está visível no footer opaco, com foreground rgb(112, 108, 102) e contraste 5,22:1 no claro; no escuro, foreground rgba(255,255,255,.48) e 4,88:1. Sem flags de composição para o próprio hint. A captura não acionou is-mobile-scene-transparent, portanto esse estado e o caminho hospedado continuam abertos."
+        },
+        {
+          "source": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+          "sha": "3371b9796c9d2ab7afd77252d5827106fe682784",
+          "detail": "Comparative CSSOM of exact Product main@7ed8afca and development@f000b062 source: default/selected hint pass in both themes (5.22:1 light, 4.88:1 dark) across four widths; pinned/transparent mobile states hide the footer; proposed .42 foreground fails (1.00:1 light, 4.05:1 dark). Cascade/token contract is semantically equivalent; no CSS change is required. Full-report digests and source pins are in the artifact; fixture is local/synthetic."
         }
       ],
-      "nextAction": "Acionar o estado dinâmico is-mobile-scene-transparent na fixture e medir #viewerHint sobre a composição real da mini-cena; então mapear os outros estados textuais sem assumir equivalência com o rodapé opaco."
+      "nextAction": "CSS-04 concluído sem mudança de CSS: preservar --muted e não aplicar rgba(255,255,255,.42) como foreground do hint. Reabrir somente se mudar o contrato do footer, o token ou o estado visual do Configurador."
     },
     {
       "order": 47,
