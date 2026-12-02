@@ -522,6 +522,9 @@ async function main() {
       rejected: ["below-min", "above-max", "fractional-step"],
       draftOnly: true, nativeV5: true, fullDocumentEqual: true, reload: true
     }));
+    console.log("M2D_ADMIN_INITIAL_STATE_KEYBOARD " + JSON.stringify({
+      key: "Space", controls: ["configurator", "viewer", "service"]
+    }));
 
     // DOM-001 / TST-002: create and remove a synthetic material with real
     // cross-references to front/stone groups, a handle and typed pricing.
