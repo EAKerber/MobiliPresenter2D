@@ -345,12 +345,20 @@ invalidAbsenceHandle.handleProducts[0].priceEntryId = "none";
 assert.equal(settingsCore.validateConfiguratorSettings(invalidAbsenceHandle, catalog, priceBook, scene).some((error) => error.includes("invalid handle product data")), true, "a generalized absence option cannot be registered as a colored handle");
 const legacyHandleSettings = structuredClone(defaultSettings);
 legacyHandleSettings.schemaVersion = "ConfiguratorAdministration2D 2.0";
+legacyHandleSettings.objectAssets = { "module-01": { imageAsset: "assets/legacy-partial-module-01.png" } };
 legacyHandleSettings.materials = legacyHandleSettings.materials.filter((item) => item.id !== "handle-chrome");
 legacyHandleSettings.handleProducts = legacyHandleSettings.handleProducts.map((item) => ({ id: item.id, label: item.label, description: item.description, priceEntryId: item.priceEntryId, colors: item.priceEntryId === "tango-chrome" ? [{ id: "chrome", label: "Cromado", color: "#b7b0a7" }] : [] }));
 legacyHandleSettings.materials.push({ id: "handle-brass", label: "Latão escovado", kind: "color", color: "#9b754c", textureAsset: "", textureSize: "cover", groupIds: ["handles-all"], locked: false });
 legacyHandleSettings.materialGroups.find((group) => group.id === "handles-all").materialIds = ["tango-iris", "ponto", "alca-colors"];
 legacyHandleSettings.pricing.handleEntries["handle-brass"] = 15000;
 const migratedHandles = settingsCore.normalizeConfiguratorSettings(legacyHandleSettings, catalog, priceBook, scene);
+assert.deepEqual(migratedHandles.objectAssets["module-01"], {
+  imageAsset: "assets/legacy-partial-module-01.png",
+  detailImageAsset: defaultSettings.objectAssets["module-01"].detailImageAsset,
+  maskAsset: defaultSettings.objectAssets["module-01"].maskAsset
+}, "previous-schema migrations preserve authored assets and restore omitted scene defaults");
+assert.deepEqual(migratedHandles.objectAssets["module-02"], defaultSettings.objectAssets["module-02"],
+  "previous-schema migrations retain defaults for omitted object asset records");
 assert.equal(migratedHandles.materials.some((item) => item.id === "handle-brass"), false, "old handle colors are removed from the material library");
 assert.equal(migratedHandles.materials.some((item) => item.id === "handle-tango-iris-chrome"), true, "old handle colors migrate into shared library materials");
 assert.equal(migratedHandles.handleProducts[0].materialIds.includes("handle-tango-iris-chrome"), true, "migrated handle materials stay scoped to their model");

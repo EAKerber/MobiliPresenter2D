@@ -46,6 +46,20 @@ async function run() {
   assert.deepEqual(inspectedSparseV3.value.objectAssets, v3.objectAssets,
     "sparse V3 records recover scene-owned asset defaults during published reads");
 
+  const partialV3Value = structuredClone(v3);
+  partialV3Value.objectAssets = { "module-01": { imageAsset: "assets/partial-module-01.png" } };
+  const inspectedPartialV3 = reader.inspectPublishedRaw(
+    await reader.readRawPublished(store(JSON.stringify(partialV3Value))), dependencies
+  );
+  assert.equal(inspectedPartialV3.kind, "valid");
+  assert.deepEqual(inspectedPartialV3.value.objectAssets["module-01"], {
+    imageAsset: "assets/partial-module-01.png",
+    detailImageAsset: v3.objectAssets["module-01"].detailImageAsset,
+    maskAsset: v3.objectAssets["module-01"].maskAsset
+  }, "partial per-object assets retain explicit values and fill omitted fields from the scene");
+  assert.deepEqual(inspectedPartialV3.value.objectAssets["module-02"], v3.objectAssets["module-02"],
+    "omitted per-object assets retain scene-derived defaults");
+
   const rawV5 = await reader.readRawPublished(store(JSON.stringify(v5)));
   const inspectedV5 = reader.inspectPublishedRaw(rawV5, dependencies);
   assert.equal(inspectedV5.kind, "valid", "a stored v5 must be recognized by its own validator");

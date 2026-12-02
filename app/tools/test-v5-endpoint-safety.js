@@ -217,7 +217,7 @@ async function main() {
 
     const legacyWriteStore = makeStore(v3);
     const sparseLegacyPayload = structuredClone(v3);
-    delete sparseLegacyPayload.objectAssets;
+    sparseLegacyPayload.objectAssets = { "module-01": { imageAsset: "assets/partial-module-01.png" } };
     globalThis.__v5ReadinessHarness = {
       ...globalThis.__v5ReadinessHarness,
       getDeployStore: () => legacyWriteStore
@@ -234,10 +234,12 @@ async function main() {
     const module01SceneEntity = scene.entities.find((entity) => entity.id === "module-01");
     assert.equal(legacyWriteResponse.status, 200, JSON.stringify(legacyWriteBody));
     assert.deepEqual(legacyWriteBody.objectAssets["module-01"], {
-      imageAsset: module01SceneEntity.asset,
+      imageAsset: "assets/partial-module-01.png",
       detailImageAsset: module01SceneEntity.asset,
       maskAsset: module01SceneEntity.maskAsset
     }, "legacy V3 saves restore omitted scene-owned object assets");
+    assert.deepEqual(legacyWriteBody.objectAssets["module-02"], v3.objectAssets["module-02"],
+      "legacy V3 saves retain scene defaults for omitted object records");
     assert.equal(legacyWriteStore.writes, 1);
     globalThis.__v5ReadinessHarness = {
       ...globalThis.__v5ReadinessHarness,
