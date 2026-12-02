@@ -886,6 +886,43 @@ async function main() {
       fs.writeFileSync(fixtureOutput, JSON.stringify(current, null, 2));
       console.log("M2D_ADMIN_V5_BUYER_FIXTURE_READY " + fixtureOutput);
     }
+    // CMP-017 / DOM-009: public base-price permission is a separate,
+    // explicitly saved policy; it does not alter price rules or initial choices.
+    wrongReadback = false;
+    const beforePricePublication = structuredClone(current);
+    const publicationToggle = page.locator("[data-viewer-base-price-publication]");
+    await page.locator('[data-admin-tab="pricing"]').click();
+    assert.equal(await publicationToggle.isChecked(), beforePricePublication.viewerPricePublication?.enabled === true);
+    const publicationWriteCount = putCount;
+    await publicationToggle.check();
+    assert.equal(putCount, publicationWriteCount, "enabling public prices stays a draft until explicit Save");
+    assert.deepEqual(current, beforePricePublication, "draft permission never writes the published V5 document");
+    const expectedPublicationCandidate = administrationV5.normalize({
+      ...beforePricePublication,
+      viewerPricePublication: { enabled: true }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, publicationWriteCount + 1, "explicit Save persists the permission once");
+    assert.deepEqual(lastPut, expectedPublicationCandidate, "the save changes only the publication permission in the authored V5 document");
+    const expectedPublishedPermission = administrationV5.normalize({
+      ...expectedPublicationCandidate,
+      revision: beforePricePublication.revision + 1
+    });
+    assert.deepEqual(current, expectedPublishedPermission, "the published document preserves every unrelated field");
+    assert.deepEqual(current.pricing, beforePricePublication.pricing, "publication permission does not change pricing rules");
+    assert.deepEqual(current.initialState, beforePricePublication.initialState, "publication permission does not change initial choices");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
+    await page.locator('[data-admin-tab="pricing"]').click();
+    assert.equal(await publicationToggle.isChecked(), true, "fresh V5 readback restores the explicit price-publication permission");
+    assert.equal(putCount, publicationWriteCount + 1, "fresh permission readback performs no write");
+    assert.deepEqual(current, expectedPublishedPermission);
+    console.log("M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP " + JSON.stringify({
+      draftOnly: true, explicitSave: true, fullDocumentEqual: true,
+      pricingUnchanged: true, initialStateUnchanged: true, reload: true
+    }));
+
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
