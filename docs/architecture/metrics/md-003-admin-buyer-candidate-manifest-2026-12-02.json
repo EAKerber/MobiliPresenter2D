@@ -1,0 +1,166 @@
+{
+  "schema": "PlanV09AdminBuyerCandidateManifest/1",
+  "capturedAt": "2026-12-02",
+  "source": {
+    "productRepository": "EAKerber/MobiliPresenter2D",
+    "productDevelopmentSha": "5bf7063cd795565cbc8d2995930bc8e9879d93d7",
+    "productDevelopmentTree": "88b464c6fc2f2c326d9290eab2d073ed201635a8",
+    "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "planPath": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+    "planMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "planBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "priorAdminBuyerReviewBlob": "e0e7c3a5221629e33cca252470cfa95174eb81f8"
+  },
+  "method": {
+    "reviews": 2,
+    "independence": "Two read-only reviewers examined the same five candidate rows and current Product source pins; one additional semantic adjudication preserves differences in acceptance granularity.",
+    "scope": "Admin V5 save/readback, Admin-authored fixture to Buyer rendering, grant management, grant redemption/session/expiry, Buyer endpoint authorization-before-read.",
+    "limitation": "Source review and previously executed previews are not an exact-current-head functional gate or a canonical human-approved obligation denominator."
+  },
+  "denominatorDisposition": {
+    "canonicalObligationsAccepted": 0,
+    "candidateRows": 5,
+    "rowsCountedAsEffortUnits": 0,
+    "statusesChanged": false,
+    "rationale": "The criteria and ARC links remain provisional, and several families lack a frozen atomic acceptance boundary. No effort minutes are measured."
+  },
+  "candidates": [
+    {
+      "key": "admin-v5-save-reopen",
+      "contract": "DOM-001 / Admin V5 persistence",
+      "consumer": "Admin configuration editor",
+      "candidateCriterion": "Save an authored V5 price value and reopen it without another write, restoring the same typed value.",
+      "granularity": "single round-trip criterion; write and reload are separate assertions of one restoration obligation",
+      "status": "candidate_not_accepted",
+      "canonicalDenominator": false,
+      "arc": "ARC-12 candidate",
+      "evidence": {
+        "sourceBlobs": {
+          "app/admin/admin.js": "daf18af367d98bd435a9d882d848311cf2866efb",
+          "tests/admin-v5-save-browser.cjs": "a57b08f255eac1e5c9eec887cd64f046b2494606",
+          ".github/workflows/admin-hierarchy-browser.yml": "1e580d88c70d3423731a8eac4684b79603a1f166"
+        },
+        "historicalRun": "PR #661 Admin browser run #46335973409 on exact historical head; local in-memory endpoint and stub Identity."
+      },
+      "gaps": [
+        "No hosted Identity/Blob persistence proof on exact current development."
+      ],
+      "nextEvidence": "Run the applicable Admin browser gate on a current exact head; separately obtain safe non-production hosted persistence evidence if required by full criterion."
+    },
+    {
+      "key": "admin-v5-to-buyer-rendered-price",
+      "contract": "DOM-001 / published Buyer price projection",
+      "consumer": "Buyer configurator price display",
+      "candidateCriterion": "An Admin-authored V5 base price reaches the Buyer price display through the published projection and is rendered with the expected currency value.",
+      "granularity": "one end-to-end consumer criterion for this sample; split only if a canonical standalone DTO-shape obligation and independent assertion are established.",
+      "status": "candidate_not_accepted",
+      "canonicalDenominator": false,
+      "arc": "ARC-12 candidate; ARC-11 unresolved",
+      "evidence": {
+        "sourceBlobs": {
+          "app/core/published-buyer-projection.js": "079f0d9f575243364fb0369022d000c452a3e6ba",
+          "tests/buyer-v5-browser.cjs": "215e31b5b98cae728daab2390e175cae43bf55f8",
+          ".github/workflows/flow-layout-browser.yml": "8115e275b7e9891c5e3a2bb0ce11ee42e14d1d0f"
+        },
+        "historicalRun": "PR #661 Flow layout browser run #46335973443 consumed the Admin-authored fixture and rendered R$ 1.234,56; route response was intercepted."
+      },
+      "gaps": [
+        "No independent wire DTO shape assertion in the cited run.",
+        "No end-to-end hosted Admin save to Buyer request on a real provider-backed path.",
+        "Exact-current-head functional run not established."
+      ],
+      "nextEvidence": "Preserve one end-to-end criterion unless the v0.9 obligation mapping requires a separately asserted DTO contract; run the existing Buyer browser gate at exact current head."
+    },
+    {
+      "key": "admin-grant-management",
+      "contract": "TST-002 / access-grants lifecycle",
+      "consumer": "Admin or Staff grant-management UI and /api/access/grants",
+      "candidateCriterion": "Authorized grant issue, list, and revoke operations obey the declared actor-role policy and persist the resulting grant state.",
+      "granularity": "uncounted candidate family; do not count each HTTP method or role/action pair as a separate obligation until the canonical acceptance boundary is frozen.",
+      "status": "candidate_family_not_accepted",
+      "canonicalDenominator": false,
+      "arc": "ARC-12 candidate",
+      "evidence": {
+        "sourceBlobs": {
+          "netlify/functions/access-grants.mjs": "06c910428b9da0801681f36d395b6f730811e0d8",
+          "netlify/access/identity-policy.mjs": "fc529362c8b611b9f4e1b566a3b4b52f00bd7ca5",
+          "tests/buyer-configuration-endpoint.test.mjs": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+        },
+        "localAssertions": "Read-only review found local role/denial coverage but no complete operation-by-role matrix; in particular revoke and Staff issuance are not established.",
+        "hostedNegative": "Preview #817 anonymous GET /api/access/grants returned 401 no-store. This is denial evidence only."
+      },
+      "gaps": [
+        "No hosted positive issue/list/revoke path.",
+        "Local tests use injected Identity/store and do not prove provider persistence.",
+        "Acceptance boundary across operation and role dimensions remains unfrozen."
+      ],
+      "nextEvidence": "Freeze the actor/action acceptance boundary, then prove one safe exact-preview persisted lifecycle without touching Production."
+    },
+    {
+      "key": "buyer-grant-redemption-session-expiry",
+      "contract": "TST-002 / Buyer temporary access",
+      "consumer": "Buyer grant redemption, session validation, and protected consumer",
+      "candidateCriterion": "A valid Buyer grant creates a persisted temporary session accepted by the protected consumer until expiry/revocation; invalid, expired, or revoked access fails closed.",
+      "granularity": "uncounted candidate family distinct from grant issue/list/revoke; separate route assertions remain one family until the lifecycle boundary is fixed.",
+      "status": "candidate_family_not_accepted",
+      "canonicalDenominator": false,
+      "arc": "ARC-12 candidate",
+      "evidence": {
+        "sourceBlobs": {
+          "netlify/functions/access-redeem.mjs": "5154209a07d30c6daecf71ef286ae3a102c5c0c4",
+          "netlify/functions/access-session-status.mjs": "d272bcf01648362e39e5564240e991220d9e9ac9",
+          "netlify/access/identity-policy.mjs": "fc529362c8b611b9f4e1b566a3b4b52f00bd7ca5"
+        },
+        "localAssertions": "Redemption and session lookups are stubbed separately; integrated persisted lifecycle, expiry, and revocation are not proven.",
+        "hostedNegative": "Preview #817 GET /api/access/session and /api/access/session/logout returned 405 Allow: POST, no-store, without credentials; no mutation attempted."
+      },
+      "gaps": [
+        "No real grant redemption to persisted session to protected-read lifecycle.",
+        "No hosted positive session or expiry/revocation proof.",
+        "Current source pin set is not a substitute for exact-head gates."
+      ],
+      "nextEvidence": "Use an isolated non-production grant fixture and prove the full positive lifecycle plus expiry/denial, preserving the production boundary."
+    },
+    {
+      "key": "buyer-configuration-authorization-before-read",
+      "contract": "TST-002 / Buyer private configuration endpoint",
+      "consumer": "Buyer /api/buyer-configuration",
+      "candidateCriterion": "Only an authorized Buyer session can read the private Buyer configuration, and authorization is checked before configuration storage is opened.",
+      "granularity": "candidate atomic criterion; retain denial ordering and positive authorization as assertions within the same boundary.",
+      "status": "candidate_not_accepted",
+      "canonicalDenominator": false,
+      "arc": "ARC-12 candidate",
+      "evidence": {
+        "sourceBlobs": {
+          "netlify/functions/buyer-configuration.mjs": "aaace7bc2187aca4b1c484962f239ae00b20de80",
+          "netlify/access/http.mjs": "46ab3eafb8735392b4a5df03e45a3fcda346b561",
+          "tests/buyer-configuration-endpoint.test.mjs": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+        },
+        "localAssertions": "Role/session negative and allow cases plus denial-before-storage assertions use injected stores and actors.",
+        "hostedReadbacks": [
+          "Preview #798 authenticated Admin GET returned BuyerConfiguratorPayload 1.0; this is Admin-context evidence and is not a valid Buyer-grant session.",
+          "Preview #817 anonymous GET /api/buyer-configuration returned 401 no-store in an isolated credential-free context."
+        ],
+        "previewScope": "The #798 positive Admin and #817 anonymous negative results are from distinct exact previews and are not one lifecycle."
+      },
+      "gaps": [
+        "No hosted positive Buyer-grant/session response.",
+        "No exact current development head lifecycle proving authorization-before-read.",
+        "/config/ remains a separate out-of-sample unresolved consumer."
+      ]
+    }
+  ],
+  "outOfSample": {
+    "consumer": "/config/",
+    "disposition": "Not included in the five-row sample; it remains in MD-003 scope.",
+    "evidence": "Local synthetic edge-gate coverage exists; no hosted positive readback is established.",
+    "nextEvidence": "Reconcile its exact contract, role/session expectations, source pins and hosted preview boundary independently."
+  },
+  "effort": {
+    "directMinutes": null,
+    "blockingWaitMinutes": null,
+    "reworkMinutes": null,
+    "interpretation": "not_measured; no inference from PR elapsed time or automated workflow duration."
+  },
+  "nextAction": "Keep all five as candidates, canonical accepted count zero, and MD-003/TST-002 partial; continue by freezing atomic lifecycle boundaries and executing applicable exact-head gates."
+}

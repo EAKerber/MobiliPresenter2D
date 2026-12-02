@@ -500,9 +500,14 @@
           "source": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
           "sha": "6dc919ec7eff3ecab9508c8cf57d27108806a750",
           "detail": "On READY exact PR #817 Deploy Preview 6b107b4a60fc91be1046440f, isolated credential-free GETs returned /api/access/grants 401, /api/configuration 401, and /api/access/session plus /api/access/session/logout 405 Allow: POST. All four runtime responses included Cache-Control no-store,max-age=0. Six route/function/helper blobs match integrated development@85a63f4. No write. This advances only anonymous read/method boundaries; grant issuance, redemption, persistence and valid temporary session remain unproven."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json",
+          "sha": "a2255cab302e88bf811f6532e6dee0f0e13a102a",
+          "detail": "Five-row Admin→Buyer candidate manifest at Product development@5bf7063cd795565cbc8d2995930bc8e9879d93d7: two independent read-only reviews plus atomicity adjudication. Three candidate criteria are provisional; grant management and grant redemption/session/expiry remain uncounted families. ARC-12 is candidate; ARC-11 unresolved for the Buyer price path. No canonical denominator acceptance or status change; /config/ remains a separate in-scope consumer. Hosted positive Admin and anonymous negative evidence came from distinct previews; no exact-current-head functional gate or effort measurement is claimed."
         }
       ],
-      "nextAction": "Fold this exact route/status evidence into the existing three-chain Admin→Buyer candidate review; keep unique obligations provisional until contract, consumer and atomic criterion are all fixed. Continue prospective effort capture only."
+      "nextAction": "Keep MD-003 partial. Freeze the remaining atomic boundaries and collect applicable exact-head and isolated hosted lifecycle evidence; keep /config/ as a separate consumer and effort not measured."
     },
     {
       "order": 7,
@@ -1131,9 +1136,14 @@
           "source": "Product PR #786; Admin-authored V5 asset fixture to Buyer consumers; exact-head browser run 46821824334",
           "sha": "e4cec309c8dc5f5f45403f3df45bbd10b16072cb",
           "detail": "On exact PR head 76abcc4d49af0ec67058dbd3bd01457ad3b477b8, the Flow layout browser job generated an Admin V5 save/readback fixture, projected its three authored object-asset paths through the Buyer DTO, and asserted the scene image, focused module detail image, and resolved mask. Run 46821824334 passed and logged M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS; impact/inventory run 46821824338 passed. PR was integrated into development at e4cec309c8dc5f5f45403f3df45bbd10b16072cb. The route uses local fixtures and does not establish hosted grant, Identity, Blob, or production behavior; TST-002 remains partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json",
+          "sha": "a2255cab302e88bf811f6532e6dee0f0e13a102a",
+          "detail": "Candidate assertion-to-contract review of the Admin V5 → Buyer path and private access boundaries at development@5bf7063cd795565cbc8d2995930bc8e9879d93d7. Keeps local fixtures, Preview #798 Admin-positive evidence, and Preview #817 anonymous-negative evidence distinct. Grant persistence/redeem/session expiry and hosted Buyer positive remain open; no rows accepted into a denominator and no status change."
         }
       ],
-      "nextAction": "Extend the assertion-to-contract-to-risk matrix across remaining public Viewer and authorization consumers, and collect hosted boundary evidence where applicable. Keep fixtures, exact gates and human/production evidence distinct; TST-002 remains partial."
+      "nextAction": "Continue extending the assertion→contract→risk matrix at exact heads, beginning with the isolated persisted grant/session lifecycle and keeping the public Viewer publication boundary separate."
     },
     {
       "order": 21,
