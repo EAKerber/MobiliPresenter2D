@@ -7,6 +7,7 @@ on:
     paths:
       - 'tests/design-system-computed-style-readonly-audit.mjs'
       - 'docs/architecture/css-00-current-baseline-2026-11-26.json'
+      - 'docs/architecture/css-00-current-baseline-2026-12-02.json'
       - '.github/workflows/development-css00-readback.yml'
       - 'app/index.html'
       - 'app/about/index.html'
@@ -27,6 +28,7 @@ on:
       - 'app/viewer/viewer.css'
       - 'app/core/ui-theme.js'
       - 'app/core/stone.js'
+      - 'app/core/scene-component.css'
       - 'app/core/scene-component.js'
       - 'app/app.js'
       - 'app/admin/admin.js'
@@ -38,6 +40,7 @@ on:
     paths:
       - 'tests/design-system-computed-style-readonly-audit.mjs'
       - 'docs/architecture/css-00-current-baseline-2026-11-26.json'
+      - 'docs/architecture/css-00-current-baseline-2026-12-02.json'
       - '.github/workflows/development-css00-readback.yml'
       - 'app/index.html'
       - 'app/about/index.html'
@@ -58,6 +61,7 @@ on:
       - 'app/viewer/viewer.css'
       - 'app/core/ui-theme.js'
       - 'app/core/stone.js'
+      - 'app/core/scene-component.css'
       - 'app/core/scene-component.js'
       - 'app/app.js'
       - 'app/admin/admin.js'
