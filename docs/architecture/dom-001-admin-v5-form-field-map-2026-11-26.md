@@ -1,6 +1,7 @@
 # DOM-001 — Admin V5 form-to-schema field map
 
-**Captured:** 2026-11-26  
+**Original capture:** 2026-11-26  
+**Current readback:** 2026-12-02 (see the final section)  
 **Repository:** `EAKerber/MobiliPresenter2D`  
 **Scope:** Admin's editable form and the saved V5 configuration paths. This is a separate, bounded subinventory; it does not close the complete DOM-001 contract or CMP-001 route inventory.
 
@@ -152,3 +153,17 @@ PR #765 code head `c429f93f74583307041d563657c283c80bec85ee` passed Admin hierar
 ### Configurator consumption of imageAsset — verified on candidate head
 
 PR #766 code head `f2adc368b24bc5cd43ae2021472882ae0bae18a7` passed Stone browser run `46773393818` and development impact run `46773393856`. The test intercepts only the test page's Buyer DTO GET, changes `module-01.imageAsset` in memory to another valid scene path, and confirms that the Configurator loads that path into the matching rendered layer. No V5 write occurs. This local consumer proof does not establish hosted Identity/Blob or close the other DOM-001 obligations; PR #766 integration is pending.
+
+
+## Current readback — 2026-12-02
+
+Product main remains `7ed8afca55270793ba2e1efc1c29226c86624706`; Product development is `f998274e77edff5b0b1c15acf882a4b93c06c136`. The following evidence is integrated in development:
+
+- PR #765 integrated at `d3479a49773e71926a904f9134ec90ac738ce942`: native V5 Admin edits `imageAsset`, `detailImageAsset`, and `maskAsset`, saves, reads back, and reloads the authored values.
+- PR #766 integrated at `f2239a14e34581a7fb3e181bdba64fc486060a6f`: the Configurator consumes an authored `imageAsset` from its Buyer DTO and renders that selected scene image.
+- PR #786 head `76abcc4d49af0ec67058dbd3bd01457ad3b477b8), merged at `e4cec309c8dc5f5f45403f3df45bbd10b16072cb): Flow browser run [46821824334](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46821824334) passed. In one job, Admin Save/readback generated the V5 fixture, and Buyer consumed its projection and rendered the exact `imageAsset`, `detailImageAsset`, and `maskAsset`; the log emitted `M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS`. The impact-plan and inventory run [46821824338](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46821824338) also passed.
+- PR #787 integrated this evidence register at `f998274e77edff5b0b1c15acf882a4b93c06c136).
+
+The native V5 Admin browser suite also exercises persisted finish availability, including the enabled toggle, global-to-local scope, module associations, reconciliation of an invalid initial finish, explicit Save, normalized readback, and fresh reload. It separately covers material create/remove and reference cleanup, initial-state and dimension editing, dependency/event authoring, and stage availability. These cases were already present in the integrated source; the earlier “remaining gaps” list below predates them and should be read as historical.
+
+This evidence uses a stubbed Identity and an in-memory endpoint. The latest Buyer test consumes the fixture directly; it does not prove a hosted grant/Identity/Netlify Blobs path. DOM-001 remains partial for the full prioritized route/consumer and compatibility inventory, untested alternatives, and authorized hosted boundary evidence. Product main was not changed.
