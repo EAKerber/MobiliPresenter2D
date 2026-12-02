@@ -4289,14 +4289,20 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #801; first follow-on receipt after TST-025 sample, 2026-12-02",
+          "sha": "7cf3b53418df99f62436ec7132b2fb13a83dc9cc",
+          "detail": "The PR body gives scope, remaining DoD and validation limits; the durable register receipt records candidate head 6c32eaaf97cf11a5c3495501622c290818313d0e, development base cf329aa1b5494317a011255485bede7475020dc7, integrated squash 7cf3b53418df99f62436ec7132b2fb13a83dc9cc, `git diff --check`, JSON/125-ID invariants, and the absence of applicable CI, deployment or publication for a docs-only change. This is a compact resumable receipt across PR and register, with no copied CI logs or duplicate per-slice artifact. It is one example only; the five-applicable-PR pilot and usefulness review are still pending. No main/Production claims."
+        }
+      ],
+      "nextAction": "Aplicar este recibo conciso a cinco PRs aplicáveis do piloto, incluindo tipos distintos de trabalho; medir esforço prospectivamente e revisar se o formato ajuda sem repetir logs ou criar artefatos. O primeiro caso documental está registrado em #801; não inferir adoção ampla nem fechamento do DoD."
     },
     {
       "order": 117,
