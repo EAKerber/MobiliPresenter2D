@@ -519,15 +519,21 @@
       "title": "Resolver a estratégia de fixture autenticada",
       "chapter": "I",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md",
+          "sha": "1c54a6c28c9cef365a3115fd361903a8ffb97f64",
+          "detail": "Current source/strategy crosswalk pins Product development@e03ea4c, main@7ed8afc, access contract tests blob d8782ba, invitation browser test 8a21266, offline access workflow cff0671 and Configurator preflight 4434d10. It maps synthetic local paths for role/session/route/token and distinguishes them from hosted provider validation. Prior PR #634 Preview proof is retained only for its exact head d8695cf/deploy 6b0cdf6; no current-development or Production proof is claimed. MD-006 remains partial pending hosted validation on an exact current-development preview and remaining protected-consumer reconciliation. Test-strategy-only record; publication is not applicable."
+        }
+      ],
+      "nextAction": "Use the exact-current-development Deploy Preview path for hosted Identity/Blob composition, with the synthetic deploy-scoped fixture and authorized test account; keep the fixture OFF/default restored. Reconcile remaining protected journeys with actual consumers. Preserve the existing offline suite and keep MD-006 partial until that proof exists."
     },
     {
       "order": 10,
