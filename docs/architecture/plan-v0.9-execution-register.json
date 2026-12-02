@@ -2734,14 +2734,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #770, merged into development",
+          "sha": "9e32237d78c7237b0ab8ef899eb684310eda41f7",
+          "detail": "Exact-head Admin hierarchy browser run #46787935912 passed the native V5 save/readback suite and emitted M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP: enabling public base-price permission stayed draft-only until explicit Save; the persisted V5 document changed only the permission plus revision, preserved pricing and initial selections, and returned enabled after reload. Exact-head impact and inventory run #46787935904 passed. PR #770 was squash-merged into development at 229ddc59da266871eb91de8538cd595ff77774e; main was unchanged. This closes only the public price-publication permission round-trip slice; it does not prove the full CMP-017 control inventory, all DOM-009 authoring obligations, or hosted publication."
+        }
+      ],
+      "nextAction": "Continue reconciling Admin authoring and persistence obligations beyond the public price-publication setting, including the remaining fields, validation, consumers and required hosted evidence; keep this ID partial until its complete DoD is proven."
     },
     {
       "order": 80,
@@ -3105,14 +3111,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #770, merged into development",
+          "sha": "9e32237d78c7237b0ab8ef899eb684310eda41f7",
+          "detail": "Exact-head Admin hierarchy browser run #46787935912 passed the native V5 save/readback suite and emitted M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP: enabling public base-price permission stayed draft-only until explicit Save; the persisted V5 document changed only the permission plus revision, preserved pricing and initial selections, and returned enabled after reload. Exact-head impact and inventory run #46787935904 passed. PR #770 was squash-merged into development at 229ddc59da266871eb91de8538cd595ff77774e; main was unchanged. This closes only the public price-publication permission round-trip slice; it does not prove the full CMP-017 control inventory, all DOM-009 authoring obligations, or hosted publication."
+        }
+      ],
+      "nextAction": "Continue the control-by-control inventory review, preserving separate domain meaning for initial service selection, stage participation, finish availability and public price publication; close only after every required control and consumer has exact evidence."
     },
     {
       "order": 92,
