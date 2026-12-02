@@ -38,7 +38,7 @@ async function readPublished(store) {
     return {
       kind: "fallback", schema: configCore.SCHEMA,
       code: inspected.kind === "missing" ? "published_configuration_missing" : inspected.code,
-      value: configCore.createDefaultAdministration(defaults, catalog, priceBook)
+      value: configCore.createDefaultAdministration(defaults, catalog, priceBook, scene)
     };
   }
   return { kind: "invalid", code: inspected.code };
@@ -152,7 +152,7 @@ export default async (request, context) => {
   }
 
   try {
-    const normalized = configCore.normalizeConfiguratorSettings(payload, catalog, priceBook);
+    const normalized = configCore.normalizeConfiguratorSettings(payload, catalog, priceBook, scene);
     normalized.revision = current.revision + 1;
     await store.setJSON("published", normalized);
     return respond(normalized);

@@ -19,11 +19,12 @@ const catalog = require("../data/catalog-data.js");
 const priceBook = require("../data/mock-price-book.js");
 const scene = require("../data/scene-data.js");
 
-const legacyAdminFallback = configuration.createDefaultAdministration(defaults, catalog, priceBook);
+const legacyAdminFallback = configuration.createDefaultAdministration(defaults, catalog, priceBook, scene);
 const v3 = configuration.normalizeConfiguratorSettings(
   configuration.createDefaultAdministration(defaults, catalog, priceBook, scene),
   catalog, priceBook, scene
 );
+assert.deepEqual(legacyAdminFallback.objectAssets["module-01"], v3.objectAssets["module-01"]);
 const v5 = administrationV5.upgrade(v3, configuration, flow, catalog, priceBook, scene, hierarchyDefaults);
 
 function makeStore(initial) {
@@ -213,6 +214,35 @@ async function main() {
     const prematureV5 = await invoke("PUT", "/api/configuration", v5);
     assert.notEqual(prematureV5.status, 200, "ordinary PUT cannot create v5 while stored v3");
     assert.equal(previewStore.writes, 0);
+
+    const legacyWriteStore = makeStore(v3);
+    const sparseLegacyPayload = structuredClone(v3);
+    delete sparseLegacyPayload.objectAssets;
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness,
+      getDeployStore: () => legacyWriteStore
+    };
+    const legacyWriteEndpoint = await import("data:text/javascript;base64," +
+      Buffer.from(moduleSource + "\n// sparse-v3-write").toString("base64"));
+    const legacyWriteResponse = await legacyWriteEndpoint.default(
+      new Request("https://unit-test.invalid/api/configuration", {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sparseLegacyPayload)
+      }), previewContext
+    );
+    const legacyWriteBody = await legacyWriteResponse.json();
+    const module01SceneEntity = scene.entities.find((entity) => entity.id === "module-01");
+    assert.equal(legacyWriteResponse.status, 200, JSON.stringify(legacyWriteBody));
+    assert.deepEqual(legacyWriteBody.objectAssets["module-01"], {
+      imageAsset: module01SceneEntity.asset,
+      detailImageAsset: module01SceneEntity.asset,
+      maskAsset: module01SceneEntity.maskAsset
+    }, "legacy V3 saves restore omitted scene-owned object assets");
+    assert.equal(legacyWriteStore.writes, 1);
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness,
+      getDeployStore: () => previewStore
+    };
 
     const currentAdmin = await invoke("GET", "/api/configuration", undefined, productionContext);
     assert.equal(currentAdmin.status, 200);
