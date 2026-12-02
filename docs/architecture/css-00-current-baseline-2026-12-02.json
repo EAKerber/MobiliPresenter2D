@@ -1,0 +1,340 @@
+{
+  "schema": "MobiliPresenter2D.CSS00CurrentBaseline/2",
+  "capturedDate": "2026-12-02",
+  "completion": "candidate-pending-exact-head-readback",
+  "authority": {
+    "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "planRef": "main",
+    "planCommit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "planBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "planId": "CSS-00"
+  },
+  "refs": {
+    "productMain": "7ed8afca55270793ba2e1efc1c29226c86624706",
+    "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
+    "productDevelopment": "4ee626b5f6b917746088232664407067721b07a5",
+    "productDevelopmentTree": "5386390924a3856b7008e8d460273e49427e8f1c",
+    "designSystemMain": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+  },
+  "cssInventory": {
+    "mainActiveCount": 9,
+    "developmentActiveCount": 10,
+    "files": [
+      {
+        "path": "app/about/about.css",
+        "main": "c1d0b0c01bc2de069f6cf4b8271c2734363aacc8",
+        "development": "c1d0b0c01bc2de069f6cf4b8271c2734363aacc8",
+        "class": "active"
+      },
+      {
+        "path": "app/admin/admin.css",
+        "main": "a0649f7c42071200f83617592251e4698951245a",
+        "development": "a0649f7c42071200f83617592251e4698951245a",
+        "class": "active"
+      },
+      {
+        "path": "app/core/scene-component.css",
+        "main": null,
+        "development": "7bbc0b8014346a981b9135e73dba884cc720f7e9",
+        "class": "active-development-only"
+      },
+      {
+        "path": "app/design-system/vis002c-long-copy-light-v0.3.0.css",
+        "main": "9e7f243039a717d02f897d7320a4c383856f8fa0",
+        "development": "9e7f243039a717d02f897d7320a4c383856f8fa0",
+        "class": "active-imported"
+      },
+      {
+        "path": "app/how-it-works/how-it-works.css",
+        "main": "938fb6986bb0a210689b20320cda99aac8eeee80",
+        "development": "938fb6986bb0a210689b20320cda99aac8eeee80",
+        "class": "active"
+      },
+      {
+        "path": "app/landing/landing.css",
+        "main": "ba7986155558b09b335f506da9cc125ed84f8ac7",
+        "development": "d2ce868ccf8f97021f839fc1824a66078b1332b8",
+        "class": "active"
+      },
+      {
+        "path": "app/public-theme.css",
+        "main": "b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40",
+        "development": "b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40",
+        "class": "active"
+      },
+      {
+        "path": "app/styles.css",
+        "main": "02c82a1a925c5b672a2e625b861b4a79f2630f43",
+        "development": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
+        "class": "active"
+      },
+      {
+        "path": "app/ui-theme.css",
+        "main": "2a4f7029637b76f97b2df24ff747ecdaa499a838",
+        "development": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
+        "class": "active"
+      },
+      {
+        "path": "app/viewer/viewer.css",
+        "main": "5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5",
+        "development": "d7e9c48bd1616c4ea96df4c69709498b33e7e137",
+        "class": "active"
+      }
+    ],
+    "classification": "The lists cover CSS files in app/ only; documentation fixtures, historical snapshots, and reference palettes are not route-loaded runtime styles."
+  },
+  "routeLoadOrder": [
+    {
+      "route": "/",
+      "shell": "app/index.html",
+      "mainShellBlob": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+      "developmentShellBlob": "a31beed14383005a2fc88514c002c95c931f316d",
+      "main": [
+        "/public-theme.css",
+        "/landing/landing.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "/public-theme.css",
+        "/landing/landing.css",
+        "/ui-theme.css"
+      ],
+      "access": "public"
+    },
+    {
+      "route": "/about/",
+      "shell": "app/about/index.html",
+      "mainShellBlob": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+      "developmentShellBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
+      "main": [
+        "../public-theme.css",
+        "/landing/landing.css",
+        "/about/about.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "../public-theme.css",
+        "/landing/landing.css",
+        "/about/about.css",
+        "/ui-theme.css"
+      ],
+      "access": "public"
+    },
+    {
+      "route": "/how-it-works/",
+      "shell": "app/how-it-works/index.html",
+      "mainShellBlob": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+      "developmentShellBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e",
+      "main": [
+        "../public-theme.css",
+        "../landing/landing.css",
+        "how-it-works.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "../public-theme.css",
+        "../landing/landing.css",
+        "how-it-works.css",
+        "/ui-theme.css"
+      ],
+      "access": "public"
+    },
+    {
+      "route": "/viewer/",
+      "shell": "app/viewer/index.html",
+      "mainShellBlob": "14a0a7724dfdd6d484446b84b600a2233a8e97fb",
+      "developmentShellBlob": "93724dd32812913a4313da00afd31271576b6779",
+      "main": [
+        "../public-theme.css",
+        "viewer.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "../public-theme.css",
+        "/core/scene-component.css",
+        "viewer.css",
+        "/ui-theme.css"
+      ],
+      "access": "public"
+    },
+    {
+      "route": "/config/",
+      "shell": "app/config/index.html",
+      "mainShellBlob": "981b1be97ce6086ce97f63642b8e3c1f07bfcf19",
+      "developmentShellBlob": "612db51043e915bf22bd6522fd9940c245071b24",
+      "main": [
+        "styles.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "/core/scene-component.css",
+        "styles.css",
+        "/ui-theme.css"
+      ],
+      "access": "private-token-gated"
+    },
+    {
+      "route": "/admin.html",
+      "shell": "app/admin.html",
+      "mainShellBlob": "d42aa5b25c3bd07bd942654fa20b6aa08f6fd1bb",
+      "developmentShellBlob": "0d3b32daf6099643c82e739380a3eee6f14464bb",
+      "main": [
+        "admin/admin.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "admin/admin.css",
+        "/ui-theme.css"
+      ],
+      "access": "Identity-authenticated"
+    },
+    {
+      "route": "/access/",
+      "shell": "app/access/index.html",
+      "mainShellBlob": "03e7e6876db233bf22b9993d37358c5f29f98a47",
+      "developmentShellBlob": "e57b435817ef39a6894b1a00e7cb6e69359547a9",
+      "main": [
+        "/public-theme.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "/public-theme.css",
+        "/ui-theme.css"
+      ],
+      "access": "Identity-authenticated"
+    },
+    {
+      "route": "/access/manage.html",
+      "shell": "app/access/manage.html",
+      "mainShellBlob": "89963e06650c76c34668581f0619fc4d96b63c72",
+      "developmentShellBlob": "642c005512f39eedf1e15d04174b46ea99e8cd95",
+      "main": [
+        "/public-theme.css",
+        "/ui-theme.css"
+      ],
+      "development": [
+        "/public-theme.css",
+        "/ui-theme.css"
+      ],
+      "access": "Identity-authenticated"
+    }
+  ],
+  "importsAndBuild": {
+    "importedCss": [
+      {
+        "from": "app/landing/landing.css",
+        "fromMainBlob": "ba7986155558b09b335f506da9cc125ed84f8ac7",
+        "fromDevelopmentBlob": "d2ce868ccf8f97021f839fc1824a66078b1332b8",
+        "to": "/design-system/vis002c-long-copy-light-v0.3.0.css",
+        "productBlob": "9e7f243039a717d02f897d7320a4c383856f8fa0",
+        "designSystemPath": "dist/vis002c-long-copy-light-v0.3.0.css",
+        "designSystemBlob": "9e7f243039a717d02f897d7320a4c383856f8fa0",
+        "runtimeRoutes": [
+          "/",
+          "/about/",
+          "/how-it-works/"
+        ]
+      }
+    ],
+    "generatedCss": false,
+    "note": "The checked-in build compiles primary-page HTML and JavaScript bundles; no generated CSS output is linked by a route."
+  },
+  "owners": {
+    "moduleNumber": {
+      "element": "Configurator scene label .module-number",
+      "createdBy": "app/app.js",
+      "mainBlob": "ab562033175a6b7aa7cd9868e610655297ad5447",
+      "developmentBlob": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+      "baseSheet": "app/styles.css",
+      "themeOverride": "app/ui-theme.css: html[data-theme=\"light\"] .module-number",
+      "runtimeEvidence": "CSS-03 remains separate; computed appearance/accessibility by context not asserted by this baseline."
+    },
+    "viewerHint": {
+      "element": "app/config/index.html #viewerHint",
+      "mainShellBlob": "981b1be97ce6086ce97f63642b8e3c1f07bfcf19",
+      "developmentShellBlob": "612db51043e915bf22bd6522fd9940c245071b24",
+      "textOwner": "app/app.js",
+      "mainBlob": "ab562033175a6b7aa7cd9868e610655297ad5447",
+      "developmentBlob": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+      "styleOwner": "app/styles.css .viewer-card__footer color:var(--muted); no direct #viewerHint override",
+      "runtimeStates": "default/selected and mobile pinned hide behavior were measured separately in CSS-04 report; authenticated/token-gated routes remain outside this public audit."
+    },
+    "sceneComponent": {
+      "path": "app/core/scene-component.css",
+      "developmentBlob": "7bbc0b8014346a981b9135e73dba884cc720f7e9",
+      "main": "absent",
+      "consumers": [
+        "/viewer/",
+        "/config/"
+      ],
+      "responsibility": "shared scene geometry and responsive hotspot ownership; consumer stylesheets own theme-specific color/focus treatment.",
+      "dynamicStates": [
+        "visible",
+        "hidden",
+        "selected",
+        "hover",
+        "focus-visible",
+        "marker-side"
+      ],
+      "runtimeEvidence": "Viewer is included in read-only public CSSOM; Configurator is token-gated and not represented as authenticated runtime evidence."
+    },
+    "dynamicStyleOwners": [
+      {
+        "path": "app/core/ui-theme.js",
+        "surface": "theme/color-scheme state; theme links",
+        "mainBlob": "afe45eca6fda4f3303c25e15c358a40019eb5e90",
+        "developmentBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d"
+      },
+      {
+        "path": "app/core/stone.js",
+        "surface": "Configurator selector-specific scene rules injected as style element",
+        "mainBlob": "bbe9531e2d5371f4c9cdfc7631a75a86391e26c5",
+        "developmentBlob": "bbe9531e2d5371f4c9cdfc7631a75a86391e26c5"
+      },
+      {
+        "path": "app/core/scene-component.js",
+        "surface": "builds scene DOM and assigns runtime inline mask/background styles",
+        "mainBlob": "6fa00bb31d2ecd3eeccb1d0e5eabcf410acdcab6",
+        "developmentBlob": "94130bd00d471cc64af196dde78870aac2788263"
+      }
+    ]
+  },
+  "cssDiff": {
+    "identical": [
+      "app/about/about.css",
+      "app/admin/admin.css",
+      "app/design-system/vis002c-long-copy-light-v0.3.0.css",
+      "app/how-it-works/how-it-works.css",
+      "app/public-theme.css"
+    ],
+    "changed": [
+      "app/landing/landing.css",
+      "app/styles.css",
+      "app/ui-theme.css",
+      "app/viewer/viewer.css"
+    ],
+    "developmentOnly": [
+      "app/core/scene-component.css"
+    ],
+    "meaning": "Content hashes are authoritative; semantic descriptions are limited to their recorded owners and route order. No CSS is promoted by this readback."
+  },
+  "css04Evidence": {
+    "reportPath": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+    "exactSourcePins": {
+      "main": "7ed8afca55270793ba2e1efc1c29226c86624706",
+      "developmentSourceTreeContainsSameCssBlobs": "true"
+    },
+    "note": "Separate CSS-04 report records Chromium CSSOM at 320/390/768/1366 in light/dark, default/selected text, and pinned transparent scene states; it does not authenticate protected Admin/Access or Configurator production."
+  },
+  "plannedGate": {
+    "workflow": ".github/workflows/development-css00-readback.yml",
+    "runner": "tests/design-system-computed-style-readonly-audit.mjs",
+    "expected": "32 public CSSOM scenarios per exact main and PR candidate source; read-only; no Preview."
+  },
+  "limitations": [
+    "Configurator requires private token; Admin/Access require Identity. Source/import topology is inventoried, but protected live computed CSS remains UNKNOWN.",
+    "This report does not claim hosted, authenticated, or production visual validation.",
+    "CSS-03, CSS-04 and CSS-05 remain separate obligations."
+  ]
+}
