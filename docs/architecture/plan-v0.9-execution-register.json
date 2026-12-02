@@ -3153,8 +3153,13 @@
           "sha": "e291ab7c96c2fc877c467648b52932d0330991e6",
           "detail": "At this exact head, Admin hierarchy browser run #46792738119 passed and emitted M2D_ADMIN_INITIAL_STATE_KEYBOARD with Space for Configurator visibility, Viewer visibility and initial service selection. The V5 initial-state round-trip retained the three independent fields, saved explicitly and read back after reload. Plan and inventory run #46792738140 passed at the same head. The source-pinned matrix is docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md. data-handle-availability still lacks a save/readback proof; CMP-017 and DOM-009 remain partial."
         }
+        {
+          "source": "Product PR #775, handle availability explicit-save and readback",
+          "sha": "9c2b1b2aa729764402698c3dff9b317e16b65c57",
+          "detail": "At this exact head, Admin browser run #46795213884 passed and emitted M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: public handle eligibility changed as a draft, each direction required explicit Save, the normalized full V5 document matched, and both states survived reload. handleProducts[].materialIds and initialState.handleId remained unchanged. Plan and inventory run #46795213870 passed at the same head. Test source blob a57b08f255eac1e5c9eec887cd64f046b2494606. This closes only the localized availability persistence gap; CMP-017 and DOM-009 remain partial pending remaining procedure obligations, hosted evidence and DoD."
+        },
       ],
-      "nextAction": "Prove save/readback for data-handle-availability or explicitly justify its exclusion with evidence, then audit all remaining procedure exceptions. Keep CMP-017 partial until the full control inventory and DoD are closed."
+      "nextAction": "Audit remaining CMP-017 procedure exceptions, consumer coverage and hosted evidence. Keep CMP-017 partial until the full control inventory and DoD are closed."
     },
     {
       "order": 92,
