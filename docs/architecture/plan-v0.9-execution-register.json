@@ -1722,6 +1722,11 @@
           "source": "Product PR #778 exact-head CI and development integration readback",
           "sha": "e35b7ca0e58876cca4940536acfbba90b4cc3757",
           "detail": "Exact PR head e35b7ca0e58876cca4940536acfbba90b4cc3757 passed all 16 triggered workflows; the keyboard browser retry also passed. ARC-13 candidate inventory was regenerated so its source hash matches the changed published-configuration reader. Squash-integrated into development at 78eeccca3f7060aed38049f1d226952e6a32fd8f; Product main remained 7ed8afca55270793ba2e1efc1e29226c86624706. Sparse V3 records omitting the entire objectAssets map now recover scene-owned defaults on published reads, Admin fallback and retained legacy V3 saves. Tests use local/mocked stores and do not prove hosted Identity/Blob behavior. The slice remains partial and did not test partially populated per-object asset records."
+        },
+        {
+          "source": "Product PR #786 exact head 76abcc4d49af0ec67058dbd3bd01457ad3b477b8; Flow layout browser run 46821824334",
+          "sha": "e4cec309c8dc5f5f45403f3df45bbd10b16072cb",
+          "detail": "O teste existente Admin V5 Save/readback gerou /tmp/admin-authored-v5.json; o mesmo job executou buyer-v5-browser.cjs com ADMIN_AUTHORED_V5_FIXTURE apontando para esse arquivo. No head exato, assertions passaram para a projeção Buyer e consumo em cena de imageAsset, maskAsset e detailImageAsset; log emitiu M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS. Run 46821824334/job 143257173068 concluído com sucesso; plano/inventário run 46821824338 também passou. Evidência local de fixture, sem provar Identity/Blob hospedado; DOM-001 permanece parcial."
         }
       ],
       "nextAction": "Continuar controles Admin remanescentes, compatibilidade/defaults, rotas/consumidores e prova hospedada de Identity/Blob; manter DOM-001 parcial."
