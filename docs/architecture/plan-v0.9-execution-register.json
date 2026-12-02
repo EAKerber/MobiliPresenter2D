@@ -4305,9 +4305,14 @@
           "source": "Product PR #801; first follow-on receipt after TST-025 sample, 2026-12-02",
           "sha": "7cf3b53418df99f62436ec7132b2fb13a83dc9cc",
           "detail": "The PR body gives scope, remaining DoD and validation limits; the durable register receipt records candidate head 6c32eaaf97cf11a5c3495501622c290818313d0e, development base cf329aa1b5494317a011255485bede7475020dc7, integrated squash 7cf3b53418df99f62436ec7132b2fb13a83dc9cc, `git diff --check`, JSON/125-ID invariants, and the absence of applicable CI, deployment or publication for a docs-only change. This is a compact resumable receipt across PR and register, with no copied CI logs or duplicate per-slice artifact. It is one example only; the five-applicable-PR pilot and usefulness review are still pending. No main/Production claims."
+        },
+        {
+          "source": "Runtime/test package sample for TST-026: Product PR #798",
+          "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
+          "detail": "Second receipt sample, distinct from documentation-only PR #801. PR #798 added an exact non-production V5 preview fixture and runtime/browser validation; base 30cedd477b4dedbc4a2839c54ca275ccff9367ec, candidate 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece, five applicable PR workflows passed, Deploy Preview 6b10415469f04a6e463ce286 was READY on that exact head, and squash integration into development was fbb5a4b4845dd736feffac26ab3885e1b71bdbfa. Production was not touched. This demonstrates a runtime/test receipt form; it is only sample 2 of 5, and no effort sample is inferred."
         }
       ],
-      "nextAction": "Aplicar este recibo conciso a cinco PRs aplicáveis do piloto, incluindo tipos distintos de trabalho; medir esforço prospectivamente e revisar se o formato ajuda sem repetir logs ou criar artefatos. O primeiro caso documental está registrado em #801; não inferir adoção ampla nem fechamento do DoD."
+      "nextAction": "Aplicar o recibo a mais três PRs aplicáveis, com tipos de trabalho distintos, medir esforço prospectivamente quando observado e rever utilidade sem duplicar logs. Há dois exemplos (documentação e runtime/teste); não inferir adoção ampla nem fechamento do DoD."
     },
     {
       "order": 117,
@@ -4371,7 +4376,7 @@
       "priority": "P0/P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
@@ -4381,9 +4386,14 @@
           "source": "Netlify project settings and exact deploy readback",
           "sha": "20c5a3b5c2bfc3e9f0f3fd3ec1cbbee15d5773b6",
           "detail": "Read-only observation on 2026-12-02. Netlify project mobilipresenter2d (site 20c0dc08-2490-4418-8eec-b298c90cfcce) is linked to EAKerber/MobiliPresenter2D. Settings show production branch main, branch deploy development, Deploy Previews for PRs against the production/branch-deploy branches, auto-publishing enabled for main, and untrusted fork previews require approval. Repository netlify.toml declares npm run build, publish=app, functions=netlify/functions and API/legacy redirects; Netlify UI shows base /, publish /app, functions netlify/functions, Node 24, build active (build command is supplied by netlify.toml). Main@7ed8afca55270793ba2e1efc1e29226c86624706 has READY production deploy 6b0cd8a98f86d73c50c5942a. Development@20c5a3b5c2bfc3e9f0f3fd3ec1cbbee15d5773b6 has READY branch deploy 6b104c82c473650da46468b4. Both deploy summaries report 13 redirects, 9 functions and 1 edge function; source scan reported no secret matches. Environment-variable keys and contexts were observed in the UI, but values were not read or copied. This confirms source/build target/environment/commit traceability and a distinction between production and development deployment. It does not yet prove a fresh exact-head local deterministic build, served route/CSS/JS/brand-asset comparison, endpoint smoke, nor full visual/functional acceptance; READY is not treated as complete acceptance."
+        },
+        {
+          "source": "Exact development build gate and branch-deploy read-only smoke",
+          "sha": "d614c31623a7b33f5801dd1d3a3fc2a9a70e2777",
+          "detail": "On 2026-12-02, GitHub Actions App build purity run #1095 (46931737363) passed on development@d614c31623a7b33f5801dd1d3a3fc2a9a70e2777: app build, tracked-source no-rewrite, current-app tests, no historical rematerialization, test no-rewrite and explicit historical replay all succeeded in 19 seconds. One non-blocking warning notes actions/checkout@v4 and setup-python@v5 are being forced from Node 20 to Node 24. Netlify branch deploy 6b104f0ccffbf06365ecfd25 was READY on the same SHA, with 13 redirects, 9 functions and 1 edge function. Read-only browser smoke loaded / and /how-it-works/. GET /api/public-modules returned {\"error\":\"public_modules_unavailable\"}. Source inspection shows non-production contexts use deploy-scoped storage and only Deploy Preview can fall back to the primary public projection; inference: this response is compatible with an absent/invalid branch-scoped snapshot, but the stored state was not inspected. This is not evidence of a Production outage. Main remains at 7ed8afca55270793ba2e1efc1e29226c86624706; no Production write occurred. Still unverified: repeatable deterministic build comparison, served CSS/JS/brand asset hashes, and endpoint readback in an appropriate Deploy Preview."
         }
       ],
-      "nextAction": "Executar build local determinístico na árvore exata de development e registrar integridade dos assets, páginas, functions e diff de arquivos versionados. Depois, fazer smoke read-only de rotas, endpoint público e CSS/JS/assets servidos no deploy vinculado ao SHA; manter Production sem novas mudanças e GIT-023 parcial até provar esses critérios."
+      "nextAction": "Validar resposta pública em um Deploy Preview adequado, registrar content-type/cache headers e verificar os assets CSS/JS e de marca realmente servidos. Fazer uma comparação reproduzível do build do mesmo SHA; manter GIT-023 parcial até fechar essas provas, sem alterar main ou Production."
     },
     {
       "order": 120,
