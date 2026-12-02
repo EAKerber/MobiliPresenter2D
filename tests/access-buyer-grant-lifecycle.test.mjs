@@ -196,7 +196,6 @@ test("temporary Buyer grant redemption reaches a protected published configurati
   });
 
   actor = { id: "buyer-fixture-user", roles: [] };
-  actor = { id: "buyer-fixture-user", roles: [] };
   fixture.sessionStoreUnavailable = true;
   const unavailableSessionStatus = await statusModule.default(new Request("https://unit-test.invalid/api/access/session", {
     method: "POST",
