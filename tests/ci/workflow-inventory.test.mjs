@@ -9,7 +9,36 @@ import { buildInventory, countDispatchOnlyWorkflows, definition } from '../../to
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-test('inventory preserves exact run commands and derives operational signals from them', () => {
+function pathFilterIncludesFile(filters, target) {
+  let included = false;
+  const regexSpecial = new Set(['\\', '.', '^', '$', '|', '?', '+', '(', ')', '[', ']', '{', '}']);
+  for (const filter of filters || []) {
+    const excluded = filter.startsWith('!');
+    const pattern = excluded ? filter.slice(1) : filter;
+    let expression = '^';
+    for (let index = 0; index < pattern.length; index += 1) {
+      const character = pattern[index];
+      if (character === '*' && pattern[index + 1] === '*') {
+        if (pattern[index + 2] === '/') {
+          expression += '(?:.*/)?';
+          index += 2;
+        } else {
+          expression += '.*';
+          index += 1;
+        }
+      } else if (character === '*') {
+        expression += '[^/]*';
+      } else if (character === '?') {
+        expression += '[^/]';
+      } else {
+        expression += regexSpecial.has(character) ? '\\' + character : character;
+      }
+    }
+    expression += '$';
+    if (new RegExp(expression).test(target)) included = !excluded;
+  }
+  return included;
+}test('inventory preserves exact run commands and derives operational signals from them', () => {
   const source = `name: Bounded branch operation
 on:
   workflow_dispatch:
@@ -200,7 +229,7 @@ test('configuration endpoint changes reach the app build purity gate on push and
   for (const eventName of ['push', 'pull_request']) {
     const event = workflow.events.find(({ name }) => name === eventName);
     assert(event, `${workflowPath} must declare ${eventName}`);
-    assert(event.paths.includes('netlify/functions/configuration.mjs'),
+    assert(pathFilterIncludesFile(event.paths, 'netlify/functions/configuration.mjs'),
       `${workflowPath} must run when netlify/functions/configuration.mjs changes on ${eventName}`);
   }
 });
