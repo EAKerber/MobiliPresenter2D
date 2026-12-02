@@ -4267,14 +4267,20 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #800; representative documentation-only integration cycle, 2026-12-02",
+          "sha": "cf329aa1b5494317a011255485bede7475020dc7",
+          "detail": "Target: development. PR #800 base was e02ac2e13ca157b7a266823210d5df2ae284fd53; candidate head was 48bc399720963adeaa151808fd6ecba235bf9d06; PR merged by squash as cf329aa1b5494317a011255485bede7475020dc7. The exact-head viewer price gate #293 passed on the base e02ac2e before this documentation-only PR; it was not rerun on the PR head because application code was unchanged. Local JSON parsing, the 125-unique-ID invariant and git diff --check passed on the PR candidate. GitHub exposed no workflow runs or commit statuses for the docs-only PR. No synthetic merge verification, deploy, published artifact, route smoke or asset/CSS/JS readback was performed; those checks were not applicable to this documentation-only package. This is one scoped method example, not closure of TST-025: runtime-bearing integration and publication paths remain to be reconciled, and main/Production were not touched."
+        }
+      ],
+      "nextAction": "Reconciliar um pacote com alteração de runtime por toda a cadeia candidato → checks exatos (incluindo falhas/skips) → integração → readback de publicação quando aplicável. A amostra #800 era documental e deixou deploy/smoke corretamente fora de escopo; não fecha o DoD nem prova o caminho completo."
     },
     {
       "order": 116,
