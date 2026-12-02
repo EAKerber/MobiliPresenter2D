@@ -2752,7 +2752,7 @@
           "detail": "Admin hierarchy browser run #46789668267 passed at this exact head and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP for stage `finishes`: editing stayed draft-only until explicit Save, the complete normalized V5 document changed only the stage availability and revision, reload restored the saved disabled state, and initial service selections remained unchanged. Impact and inventory run #46789668305 also passed at the exact same head. The following PR commit only records this evidence in the register; the Admin test and source blobs remain unchanged. This is one control round-trip only, so CMP-017 and DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue reconciling Admin authoring and persistence obligations beyond the tested stage and price-publication controls, including the remaining fields, validation, consumers and required hosted evidence; keep this ID partial until its complete DoD is proven."
+      "nextAction": "Continue reconciling Admin authoring and persistence beyond the price permission and stage availability controls, including remaining fields, validation, consumers and hosted evidence. The current follow-up adds the reverse saved activation path; keep DOM-009 partial."
     },
     {
       "order": 80,
@@ -3134,7 +3134,7 @@
           "detail": "Admin hierarchy browser run #46789668267 passed at this exact head and emitted M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP for stage `finishes`: editing stayed draft-only until explicit Save, the complete normalized V5 document changed only the stage availability and revision, reload restored the saved disabled state, and initial service selections remained unchanged. Impact and inventory run #46789668305 also passed at the exact same head. The following PR commit only records this evidence in the register; the Admin test and source blobs remain unchanged. This is one control round-trip only, so CMP-017 and DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue the control-by-control inventory review, preserving distinct domain meanings for stage participation, initial service selection, finish availability and public price publication. The two saved round-trips cover only specific controls; close after every required control and consumer has exact evidence."
+      "nextAction": "The saved deactivation is verified; the active follow-up tests the reverse activation path on the same populated optional stage. Keep CMP-017 partial until both directions and every other required control/consumer are covered."
     },
     {
       "order": 92,
