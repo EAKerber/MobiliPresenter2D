@@ -1940,9 +1940,14 @@
           "source": "CSS-00 exact post-merge readback run #46315139236; artifact #15331258723",
           "sha": "b059d00c0501600173c3e537f104da75ac47de19",
           "detail": "At main@19f6e2f6 and development@d7aee490, the exact CSS-00 post-merge run passed 32 public CSSOM scenarios per source and eight static shell inventories per source; the corrected base-href resolver reports no missing local CSS. Artifact SHA-256 60f0b4aed1fce272fca4ab25a1326cc97d5f672f718870bba981222c7b4f96ce. This remains local static-server evidence; authenticated/token-gated runtime states and complete semantic selector ownership remain open."
+        },
+        {
+          "source": "docs/architecture/css-00-current-runtime-baseline-2026-12-02.md",
+          "sha": "2c0f28693d9a990d0d0c9e438a15a152bc1f6783",
+          "detail": "Atualiza o inventário estático aos pins Product main@7ed8afca, development@a725e61c e Design System main@9613116b. Fixa as 9/10 folhas runtime, ordem dos oito shells, diferenças CSS atuais e owners de .module-number/#viewerHint; identifica #612, #755 e #760 como mudanças somente em development onde aplicável. Preserva snapshots antigos como histórico e CSS-00 como partial: CSSOM, DOM dinâmico e estados Identity/token permanecem UNKNOWN."
         }
       ],
-      "nextAction": "Refresh the semantic selector-to-element/state map from the current pinned source graph; resolve lexical candidates against generated DOM/data without inferring dead code; map dynamic style ownership and co-loaded consumers; observe authorized Admin/Access Identity and Config token runtime states or keep them UNKNOWN. Do not promote the development-only environment-track CSS change from this audit. Keep CSS-00 partial."
+      "nextAction": "Usar os pins desta baseline para classificar as ocorrências CSS históricas e completar o mapa seletor→DOM/estado/consumidor sem inferir candidatos lexicais como código morto. Capturar CSSOM apenas para estados cuja composição não possa ser resolvida estaticamente; manter Admin/Access Identity e Config token como UNKNOWN sem fixture/sessão autorizada. Não promover CSS de development para main neste pacote. CSS-00 permanece partial até fechar a matriz de consumidores co-carregados e proveniência de estados dinâmicos."
     },
     {
       "order": 43,
