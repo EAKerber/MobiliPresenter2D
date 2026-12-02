@@ -2200,12 +2200,12 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "FND-01 candidate and consumers audit at Product main@5c6e652 and development@ef943910",
@@ -2221,9 +2221,14 @@
           "source": "Product PR #504 exact-head merge and current main readback",
           "sha": "be7b279bbac904a987bf9638af2c4dfb3ea72bdd",
           "detail": "PR #504 head 74a0ec7175b76bb5eddf57900464107f6284eb71 was squash-integrated. All 10 PR-triggered workflow runs for the exact head passed. The shared .visually-hidden rule is in app/ui-theme.css with duplicate Admin/Config rules removed; browser proof covers single ownership, computed clipping geometry, accessible names/headings and focus/Tab on both consumers. The current Product main includes the squash. FND-01 remains partial because the broader CSS-00/ownership matrix is not closed; .sr-only remains a distinct Config-local utility."
+        },
+        {
+          "source": "CSS-00 baseline #792; PR #504/#779 current consumer/source readback; shared-utility regression candidate",
+          "sha": "0eecd7d459584f828136375d5b61aab0d9293740",
+          "detail": "Pinned plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, extracted DoD lines 2521–2526: one shared responsibility, consumers preserved, no semantic or focus regression. CSS-00 ownership is now complete under #792 (merge 3c87c824e85cb0300e99eabef3cd9f85b1058860). Baseline docs/architecture/css-00-current-runtime-baseline-2026-12-02.md maps ui-theme.css as final stylesheet in all eight shells; current development ui-theme.css blob 4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15 contains the single shared clipping utility; admin.css a0649f7c42071200f83617592251e4698951245a and styles.css 95c0f6e0b4819244fc588ba69c22f80199cfd293 do not duplicate it. Config h1 (shell 612db51043e915bf22bd6522fd9940c245071b24) and Admin brand text (shell 0d3b32daf6099643c82e739380a3eee6f14464bb) remain the two non-focusable consumers. Existing main proof #504 Mobile run 45843687292 passed; current development test blob 87710d4612837003e027fd07b05414cfe4a2f8ef matched exact #779 head, Mobile 46808042289 Verify theme controls across all shells PASS. Audit identified main's existing no-duplicate Configurator assertion missing on development; this candidate restores that assertion only (test blob 88c30c62222a85eecf5cc5329e913f2d4bd99385), preserves all prior browser assertions and distinct .sr-only utility. Closure conditional on exact final PR Mobile gate and integration into development; no new product/visual/publication change or hosted identity claim."
         }
       ],
-      "nextAction": "Concluir a matriz CSS-00/ownership e registrar o escopo do utilitário compartilhado. A prova de clip, geometria computada, semântica acessível e foco/Tab está validada em main; preservar .sr-only sem alteração."
+      "nextAction": "Preserve sole ownership in ui-theme.css, the separate Config-only .sr-only rule and non-focusable accessible consumers. Reopen only on a relevant shared utility, consumer or gate change."
     },
     {
       "order": 49,
@@ -3383,14 +3388,20 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "PR #280 integrated glass replay; MD-005 crosswalk; exact #779 Mobile workflow and job logs",
+          "sha": "dee4d7ba650ee09c3f67d3607f88302a9bade84f",
+          "detail": "Pinned v0.9 plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, DoD lines 7350–7355: test actually opens Configurator, executes assertions and provides reliable report in integrated commit. PR #280 exact head 1ffeaa0c606bc8e9f3c6d94543526d345a798ed4 passed Mobile 44817266725, squash merge 48f2326a07556679484c8205cfe1fb367221e0d3 is ancestor of current main. Current replay blob 36ec3ee44a20bec96c6b847df36dd742557f4e3e equals that head and both current branches. Development mobile workflow c228a92f067457ed8400c78716228051394fba83 and local server 9c37286eb9eafccf0c57e1dd055f5d09df146245 equal tested #779 head; Mobile run 46808042289 job 143210914144 step Test glass occlusion in the local Configurator PASS, decoded log reports passed=true, cases=256, errors=[], configUrl=http://127.0.0.1:36729/config/, captures=4. Test asserts expected names and module states, layer order, ARIA, no browser errors, and writes test.json in finally; existing workflow uploads review output. The MD-005 crosswalk documents fixture validation and lifecycle. No hosted or production claim; no new runtime change."
+        }
+      ],
+      "nextAction": "Maintain the real local Configurator target, four unique verified capture states, fixture readiness and teardown/reporting. Reopen if the replay contract or current consumer changes."
     },
     {
       "order": 96,
