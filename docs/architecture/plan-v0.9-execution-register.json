@@ -685,9 +685,14 @@
           "source": "Live Product main↔development comparison after PR #832, 2026-12-02",
           "sha": "76383bcd7d6a8f4ce099ce1b13541e07b7bd6811",
           "detail": "Read live refs Product main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@76383bcd7d6a8f4ce099ce1b13541e07b7bd6811. GitHub compare reports status diverged, merge base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95, development 950 commits ahead of main and main 67 commits ahead of development. This confirms the existing selective-integration policy; no refs were moved and no main/development tree merge was performed. Compare result is a directional snapshot, not a classification of each main-only commit or path; MD-008 remains partial."
+        },
+        {
+          "source": "docs/architecture/git/git-008-main-development-tree-diff-2026-12-02.json",
+          "sha": "4f3492be0e11b17ac17e36887627d78890dea0b2",
+          "detail": "A complete recursive Git tree read (not the merge-base compare file list) was captured from exact Product refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@4f3492be0e11b17ac17e36887627d78890dea0b2 at 2026-12-02T22:17:43Z. It compares 833 main blobs with 1363 development blobs: 640 paths differ (6 only on main, 536 only on development, 98 with different content). The six main-only paths are branch-hygiene workflows/records and a dated ARC-13 inventory document. App has 27 different-content paths and one development-only path; netlify has three development-only paths, one differing function, and netlify.toml differs. The exact per-path statuses and blob SHAs are in the receipt. This is not a semantic/code review; no tree integration was performed."
         }
       ],
-      "nextAction": "Classify the 67 main-only commits into coherent families and evaluate each against current development contracts and gates. Preserve main as the stable release ref, avoid whole-tree integration, and re-read both refs immediately before any family integration. This snapshot alone does not authorize or perform a merge."
+      "nextAction": "Review the 27 different-content app paths and the Netlify configuration/function differences by behavior and existing gates; compare against the 67 main-only commits to identify functional slices still absent or already represented differently in development. Treat the six main-only operations/historical paths as a separate operational decision. Do not merge the tree wholesale; revalidate refs before any selected family integration."
     },
     {
       "order": 12,
