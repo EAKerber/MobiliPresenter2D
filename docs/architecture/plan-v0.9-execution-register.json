@@ -3157,9 +3157,14 @@
           "source": "Product PR #775, handle availability explicit-save and readback",
           "sha": "9c2b1b2aa729764402698c3dff9b317e16b65c57",
           "detail": "At this exact head, Admin browser run #46795213884 passed and emitted M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP with transitions [true,false,true]: public handle eligibility changed as a draft, each direction required explicit Save, the normalized full V5 document matched, and both states survived reload. handleProducts[].materialIds and initialState.handleId remained unchanged. Plan and inventory run #46795213870 passed at the same head. Test source blob a57b08f255eac1e5c9eec887cd64f046b2494606. This closes only the localized availability persistence gap; CMP-017 and DOM-009 remain partial pending remaining procedure obligations, hosted evidence and DoD."
+        },
+        {
+          "source": "CMP-017 procedure and Admin control-family audit at Product development 07dbc61",
+          "sha": "07dbc61e6db9d31728801599f5a34626c6f6704d",
+          "detail": "Read-only audit mapped every interactive data-* family in app/admin/admin.js to the CMP-017 Admin surface and adjacent v0.9 contracts. The matrix now records initial visibility/service/commercial defaults, stage/finish/handle availability, associations, Viewer price authorization, object/assets/dimensions, hierarchy, materials, dependency/events, typed pricing, and shell/auth/publication boundaries. Reuse decision: keep the existing .switch for stage/finish, .initial-state-option for initial states, separate explicit price-publication control and association pickers; no generic primitive justified. Of the 22 procedural steps, 16 have bounded evidence and 6 remain partial (names, full validation/error/style crosswalk, exception closure); CMP-017 remains partial."
         }
       ],
-      "nextAction": "Audit remaining CMP-017 procedure exceptions, consumer coverage and hosted evidence. Keep CMP-017 partial until the full control inventory and DoD are closed."
+      "nextAction": "Complete the residual CMP-017 procedure criteria 2, 4, 9, 10, 13 and 22 with a family-by-family map of accessible names, validators, error feedback, style reuse, preserved rules and exceptions. Route domain ownership to the linked v0.9 IDs without treating candidate boundaries as excluded or done; keep CMP-017 partial until those criteria have evidence."
     },
     {
       "order": 92,
