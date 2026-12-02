@@ -112,3 +112,16 @@ O Admin salvou `itemBase[module-01] = 123456` centavos, confirmou a releitura no
 ### Disposição
 
 Manter MD-002, DOM-001 e TST-002 parciais. O ciclo da prévia é prova de persistência do toggle público, separada da fronteira Buyer. TST-011 também permanece parcial até validar API/DTO/normalização/renderização e negativos nos refs exatos.
+
+
+## Atualização de cobertura do resgate — PR #830 (2026-12-02)
+
+A PR #830 fecha uma lacuna de entrada do handler de resgate, distinta das falhas de Identity/sessão:
+
+- JSON inválido retorna 400 `invalid_json`.
+- Token ausente ou de tipo não textual retorna 400 `invalid_or_expired_link`.
+- Nos três casos, `redeemGrant` não é chamado e nenhum cookie de sessão é emitido.
+- Gate offline de fronteiras de acesso no head exato `d8e308103462658e78f1f568c32cb10785fd6753`: run #46979592892 passou nos jobs `authorization-contract` e `access-session-browser`; plano de impacto #46979592819 passou.
+- Integração por squash em development: `cdbc52ca7b35f2c57e563db43a6d41eeb867d8cb`.
+
+**Limite:** fixture local sintética; não prova uma concessão real, nem comportamento positivo hospedado de Identity, sessão/grant ou Blob. TST-002 permanece parcial.
