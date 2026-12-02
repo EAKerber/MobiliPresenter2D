@@ -107,7 +107,7 @@ jobs:
         shell: bash
         run: |
           mkdir -p artifacts/css-00
-          printf '{"main":"%s","candidate":"%s"}\n' "$(git -C snapshots/main rev-parse HEAD)" "$(git rev-parse HEAD)" > artifacts/css-00/refs.json
+          printf '{"main":"%s","candidate":"%s"}\n' "${{ steps.main-source.outputs.commit }}" "${{ github.event.pull_request.head.sha || github.sha }}" > artifacts/css-00/refs.json
           python3 -m http.server 8123 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/snapshots/main/app" >/tmp/m2d-css00-main.log 2>&1 &
           python3 -m http.server 8124 --bind 127.0.0.1 --directory "$GITHUB_WORKSPACE/app" >/tmp/m2d-css00-candidate.log 2>&1 &
           for i in $(seq 1 30); do
@@ -144,3 +144,4 @@ jobs:
           path: artifacts/css-00/
           retention-days: 30
           if-no-files-found: warn
+
