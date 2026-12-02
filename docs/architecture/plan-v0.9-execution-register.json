@@ -687,14 +687,20 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/metrics/md-010-first-shared-utility-review-2026-12-02.md",
+          "sha": "8b0154058052b327f93e1df6218d584965e7d85e",
+          "detail": "Bounded MD-010 review at Product main@7ed8afca and development@e599f009ff958517b2f959b27df9b6cefe6ed882: selected existing .visually-hidden utility with two known non-focusable consumers; CSS-00 and source pins confirm one shared owner and no duplicate. PR #504 main and PR #797 development browser evidence is exact-head for its own trees; PR #797 run #46886397504 re-ran the restored ownership assertion at test blob 88c30c6. Remaining: no verified prior operational-approval receipt or direct before/after equivalence artifact. Keep MD-010 partial; no CSS change made."
+        }
+      ],
+      "nextAction": "Preserve the selected package. To close MD-010, locate an existing approval record or document the applicable approval without rewriting history, then produce a direct before/after functional comparison for both consumers; keep the status partial until both are evidenced."
     },
     {
       "order": 14,
@@ -2371,6 +2377,11 @@
           "source": "CSS-00 baseline #792; PR #504/#779 current consumer/source readback; shared-utility regression candidate",
           "sha": "0eecd7d459584f828136375d5b61aab0d9293740",
           "detail": "Pinned plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, extracted DoD lines 2521–2526: one shared responsibility, consumers preserved, no semantic or focus regression. CSS-00 ownership is now complete under #792 (merge 3c87c824e85cb0300e99eabef3cd9f85b1058860). Baseline docs/architecture/css-00-current-runtime-baseline-2026-12-02.md maps ui-theme.css as final stylesheet in all eight shells; current development ui-theme.css blob 4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15 contains the single shared clipping utility; admin.css a0649f7c42071200f83617592251e4698951245a and styles.css 95c0f6e0b4819244fc588ba69c22f80199cfd293 do not duplicate it. Config h1 (shell 612db51043e915bf22bd6522fd9940c245071b24) and Admin brand text (shell 0d3b32daf6099643c82e739380a3eee6f14464bb) remain the two non-focusable consumers. Existing main proof #504 Mobile run 45843687292 passed; current development test blob 87710d4612837003e027fd07b05414cfe4a2f8ef matched exact #779 head, Mobile 46808042289 Verify theme controls across all shells PASS. Audit identified main's existing no-duplicate Configurator assertion missing on development; this candidate restores that assertion only (test blob 88c30c62222a85eecf5cc5329e913f2d4bd99385), preserves all prior browser assertions and distinct .sr-only utility. Closure conditional on exact final PR Mobile gate and integration into development; no new product/visual/publication change or hosted identity claim."
+        },
+        {
+          "source": "Product PR #797 exact-head browser gate and development integration",
+          "sha": "30cedd477b4dedbc4a2839c54ca275ccff9367ec",
+          "detail": "PR #797 head 35394d1b4726e7b579eb9dd48b64b08107b98d96 restored the Configurator shared-utility ownership assertion without changing runtime CSS. Its exact Mobile browser run #46886397504 passed, including Verify theme controls across all shells; exact impact plan #46886397255 passed. The tested tests/ui-theme-browser.cjs blob 88c30c62222a85eecf5cc5329e913f2d4bd99385 and mobile-browser workflow blob c228a92f067457ed8400c78716228051394fba83 match current development. This fulfills the prior candidate's final-gate and integration condition; it is not a fresh run on current full tree or a before/after raster comparison."
         }
       ],
       "nextAction": "Preserve sole ownership in ui-theme.css, the separate Config-only .sr-only rule and non-focusable accessible consumers. Reopen only on a relevant shared utility, consumer or gate change."
