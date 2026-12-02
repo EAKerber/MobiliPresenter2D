@@ -39,3 +39,10 @@ O inventário descreve contratos de desenvolvimento. Não autoriza promoção a 
 `data-handle-availability` já comunica a política, impede desativar o último puxador disponível e tem cobertura de alteração em rascunho. Ainda não foi provado salvar e reler essa disponibilidade específica. CMP-017 permanece parcial até validar esse round-trip ou justificar sua exclusão com evidência.
 
 A suíte compara alguns estados e cores em DOM/CSS; não foi feita uma comparação visual de screenshot para cada primitive. Nenhuma alteração visual foi proposta neste recorte, pois as classes atuais correspondem às famílias acima. Acessibilidade hospedada, comportamento de produção e estado de `main` permanecem fora desta evidência.
+
+## Atualização validada na PR #774
+
+- Teste Admin V5 atualizado: `tests/admin-v5-save-browser.cjs` blob `03aa214d3b50dfc575a3e95566ef646a6437aff3`.
+- Head exato `e291ab7c96c2fc877c467648b52932d0330991e6`: o gate Admin browser `46792738119` passou e emitiu `M2D_ADMIN_INITIAL_STATE_KEYBOARD` com `Space` para Configurador, Viewer e serviço.
+- O mesmo gate também passou no round-trip V5 do estado inicial, mantendo os três campos independentes. Plan e inventory passaram no run `46792738140` no mesmo head.
+- A lacuna `data-handle-availability` permanece aberta: os limites e o rascunho têm cobertura, mas ainda falta provar salvar e reler essa disponibilidade.
