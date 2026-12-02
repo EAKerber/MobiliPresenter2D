@@ -1737,9 +1737,14 @@
           "source": "Product PR #786 exact head 76abcc4d49af0ec67058dbd3bd01457ad3b477b8; Flow layout browser run 46821824334",
           "sha": "e4cec309c8dc5f5f45403f3df45bbd10b16072cb",
           "detail": "O teste existente Admin V5 Save/readback gerou /tmp/admin-authored-v5.json; o mesmo job executou buyer-v5-browser.cjs com ADMIN_AUTHORED_V5_FIXTURE apontando para esse arquivo. No head exato, assertions passaram para a projeção Buyer e consumo em cena de imageAsset, maskAsset e detailImageAsset; log emitiu M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS. Run 46821824334/job 143257173068 concluído com sucesso; plano/inventário run 46821824338 também passou. Evidência local de fixture, sem provar Identity/Blob hospedado; DOM-001 permanece parcial."
+        },
+        {
+          "source": "PR #779 exact-head source and current development readback",
+          "sha": "dee4d7ba650ee09c3f67d3607f88302a9bade84f",
+          "detail": "On 2026-12-02, current development blobs were read back for app/core/configuration.js (1094a161a533eed77bd1a6b8b75b1695111da8df), app/tools/test-published-configuration.js (a0be849ee2ad4f229193185719fa401b57fed5df), app/tools/test-v5-endpoint-safety.js (41200f67b2eac1df2b63e8ccbce9cf658e7917f1), and netlify/functions/configuration.mjs (db1ac92e24824b3ac1510e1fcd90bff21a240de6). Each blob is byte-identical to the corresponding file in PR #779's exact source checkout. Running node app/tools/test-published-configuration.js and node app/tools/test-v5-endpoint-safety.js against that content passed. The tests cover missing objectAssets map defaults on V3 published reads, partial per-object values with scene-owned omitted fields restored, and legacy V3 endpoint save preservation. This validates that bounded compatibility slice on current development; it does not prove hosted Netlify Identity/Blob behavior or close DOM-001."
         }
       ],
-      "nextAction": "Continuar controles Admin remanescentes, compatibilidade/defaults, rotas/consumidores e prova hospedada de Identity/Blob; manter DOM-001 parcial."
+      "nextAction": "Não revisitar o recorte de defaults V3 para mapas ausentes/parciais coberto pela PR #779 e pelos hashes/gates registrados; a igualdade dos blobs foi confirmada no development atual em 2026-12-02. Continuar os controles Admin restantes, a compatibilidade de outros campos, rotas/consumidores ainda não provados e a evidência hospedada de Identity/Blob; manter DOM-001 partial."
     },
     {
       "order": 36,
