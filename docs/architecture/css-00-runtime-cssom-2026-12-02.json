@@ -1,0 +1,656 @@
+{
+  "schema": "CSS00.RuntimeCSSOM.EvidenceSummary/1",
+  "createdAt": "2026-12-02T05:11:06.932Z",
+  "source": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "productDevelopmentCommit": "485e78c38eaff6a316b1f0c0cdb478c4ab3ef59f",
+    "route": "/config/",
+    "fixture": "synthetic buyer projection from versioned local defaults; no remote database",
+    "cssPath": "app/ui-theme.css",
+    "canonicalGitBlobSha1": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
+    "runnerSha256": "4b51df1ee62cf0977e7c8265db9bcc8d1bd6c297ab0f62e86b9f6e784ddfe327",
+    "originalFullReportSha256": "f79916ebf0ee592507e7b04597a6b5f83565b924b4165411d7bbc389fe94545e",
+    "workingTreeRawBlobSha1": "d73a0f08ef8cb83b640a991b0c13bdaa6ec32c1a"
+  },
+  "method": "Real app HTML and JavaScript served from loopback; Chromium CSSOM after actual initialization; transitions frozen for theme changes; thresholds use unrounded WCAG ratios.",
+  "limitations": [
+    "Local Chromium fixture only; no hosted or production behavior asserted.",
+    "Config token state and authenticated Admin/Access remain unmeasured.",
+    "Mobile mini-scene transparency was not activated; #viewerHint ratios apply only to normal footer.",
+    "Backdrop-filter ancestor marks records uncertain; computed color ratio alone does not establish painted contrast there."
+  ],
+  "states": [
+    {
+      "width": 320,
+      "theme": "light",
+      "layoutProfile": "compact",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 69,
+      "failures": 0,
+      "uncertainCount": 16,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgb(112, 108, 102)",
+        "background": [
+          255,
+          255,
+          255,
+          1
+        ],
+        "contrast": 5.22,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "layoutProfile": "compact",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 69,
+      "failures": 0,
+      "uncertainCount": 16,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgba(255, 255, 255, 0.48)",
+        "background": [
+          27,
+          28,
+          26,
+          1
+        ],
+        "contrast": 4.88,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "layoutProfile": "compact",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 70,
+      "failures": 0,
+      "uncertainCount": 16,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgb(112, 108, 102)",
+        "background": [
+          255,
+          255,
+          255,
+          1
+        ],
+        "contrast": 5.22,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "layoutProfile": "compact",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 70,
+      "failures": 0,
+      "uncertainCount": 16,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgba(255, 255, 255, 0.48)",
+        "background": [
+          27,
+          28,
+          26,
+          1
+        ],
+        "contrast": 4.88,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "layoutProfile": "stacked",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 74,
+      "failures": 0,
+      "uncertainCount": 17,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgb(112, 108, 102)",
+        "background": [
+          255,
+          255,
+          255,
+          1
+        ],
+        "contrast": 5.22,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "layoutProfile": "stacked",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 74,
+      "failures": 0,
+      "uncertainCount": 17,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgba(255, 255, 255, 0.48)",
+        "background": [
+          27,
+          28,
+          26,
+          1
+        ],
+        "contrast": 4.88,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "layoutProfile": "side-rail",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 73,
+      "failures": 0,
+      "uncertainCount": 16,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgb(112, 108, 102)",
+        "background": [
+          255,
+          255,
+          255,
+          1
+        ],
+        "contrast": 5.22,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "contrast": 13.02,
+          "status": "PASS"
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "layoutProfile": "side-rail",
+      "publishedStatus": "validated",
+      "renderedModules": 7,
+      "renderedHandles": 4,
+      "visibleTextCandidates": 73,
+      "failures": 0,
+      "uncertainCount": 16,
+      "uncertaintyFlags": [
+        "backdrop-filter"
+      ],
+      "hint": {
+        "text": "Selecione um módulo na cena para abrir sua ficha.",
+        "hidden": false,
+        "foreground": "rgba(255, 255, 255, 0.48)",
+        "background": [
+          27,
+          28,
+          26,
+          1
+        ],
+        "contrast": 4.88,
+        "threshold": 4.5,
+        "flags": []
+      },
+      "moduleContrasts": [
+        {
+          "text": "01",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "02",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "03",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "04",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "05",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "06",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        },
+        {
+          "text": "07",
+          "foreground": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "contrast": 8.1,
+          "status": "PASS"
+        }
+      ]
+    }
+  ]
+}
