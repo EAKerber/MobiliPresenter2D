@@ -66,7 +66,7 @@ Other definitions: 27 push-plus-manual, three manual-only and two branch-specifi
 
 ### PR check publication control
 
-PR #799 is a useful counterexample to a simple path/branch explanation: it targeted `development` from the same repository, changed `docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md` and the execution register, and its exact head `a07b11fae2bc1a98ee79d6a9fc8985bf4b13f318` published both `plan: success` and `inventory: success` (Actions run #46926107079). The #806, #807, and #808 heads each showed only `Supabase Preview: skipped`, despite matching base filters and job conditions. For #808, post-merge `development@c2debb88d62ac7433f2ba381d82b541c17902528` has no push run returned by the connected Actions readback; its Netlify branch deploy is independently READY. These records make a simple path, base-branch, draft, or quick-merge explanation inadequate, but do not identify the event-delivery cause. Token provenance and pending approval were not observable. Keep the cause UNKNOWN; do not alter triggers or infer that a skipped/absent gate passed.
+PR #799 is a useful counterexample to a simple path/branch explanation: it targeted `development` from the same repository, changed `docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md` and the execution register, and its exact head `a07b11fae2bc1a98ee79d6a9fc8985bf4b13f318` published both `plan: success` and `inventory: success` (Actions run #46926107079). Fresh exact-head readback corrects the earlier #808 claim: #808 head `85ac5b075d4d0174ba5c07c8bcbf892e41395a24` did publish `Development test impact plan (advisory)` run #46938151911, and both `plan` and `inventory` jobs passed. Its post-merge push run #46935409615 had inventory success and plan skipped by design. PR #806 head `8405255d2c00585e5372482aaccbad79209328f9` and #807 head `1ccd5bb963c7e400d93f13d5f7b1e94185180024` still have no Actions runs returned for `pull_request`, despite their matching base filters and job conditions. This narrows the unexplained discrepancy to #806/#807; its cause remains UNKNOWN. Token provenance and pending approval are not observable. Do not alter triggers or infer that an absent gate passed.
 
 ### GIT-023 deployed function readback
 
@@ -74,6 +74,6 @@ Netlify branch deploy `6b105d20770bb95a54674f6e` is READY at exact `development@
 
 ## Updated disposition
 
-- #799 is a successful same-scope control; the absent #806/#807/#808 check remains unexplained and unpassed.
+- #799 and #808 have successful PR workflow runs; #806/#807 remain without PR runs and their cause is UNKNOWN.
 - #808 exact development deploy is READY and function identities match the prior development deploy, but GIT-023 still requires two independent same-SHA builds and complete artifact readback.
 - `main` and Production remain unchanged.
