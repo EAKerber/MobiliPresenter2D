@@ -368,9 +368,14 @@
           "source": "docs/architecture/metrics/md-002-buyer-configuration-hosted-readback-2026-12-02.json",
           "sha": "ff0da0f564302d745ee6efe9034eb5853cf19823",
           "detail": "Bounded read-only hosted Buyer endpoint proof on READY exact PR #798 preview/deploy 6b10415469f04a6e463ce286 at source 9cf0f1e: authenticated GET returned BuyerConfiguratorPayload 1.0 JSON; separate anonymous context returned 401. Six relevant runtime/test/helper blobs were compared against current development@99bab6f and match exactly. Shared response helper declares no-store; runtime 200 header was not captured. No writes. Does not prove buyer grant/session persistence/private /config/ journey or full ARC-01–16 mapping; keep partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
+          "sha": "6dc919ec7eff3ecab9508c8cf57d27108806a750",
+          "detail": "On READY exact PR #817 Deploy Preview 6b107b4a60fc91be1046440f, isolated credential-free GETs returned /api/access/grants 401, /api/configuration 401, and /api/access/session plus /api/access/session/logout 405 Allow: POST. All four runtime responses included Cache-Control no-store,max-age=0. Six route/function/helper blobs match integrated development@85a63f4. No write. This advances only anonymous read/method boundaries; grant issuance, redemption, persistence and valid temporary session remain unproven."
         }
       ],
-      "nextAction": "Continue reconciling remaining ARC-to-delivery-to-consumer obligations, especially real grant, temporary session, private route, and Buyer journeys. Keep partial until those are proven."
+      "nextAction": "Use this denial-surface proof as one bounded row; next reconcile the positive Admin→Buyer grant chain to a safe non-production persistence fixture or keep its hosted criterion unknown. Preserve partial status."
     },
     {
       "order": 6,
@@ -490,9 +495,14 @@
           "source": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
           "sha": "0ccae57c0dd4427695fb719e75541a55cd24430f",
           "detail": "Durable post-#712 receipt records the exact Product development@f1cf2ce M2D snapshot #55, 125 IDs, 562 tree paths matching independent diff, 22 M2D tool tests, 10 declared edges with 0 invalid/cycles, candidate/warning state, and artifact digest. It also records the exact PR #712 impact plan run #602 and clearly separates it from push run #603 where plan was skipped. ARC-13 sample atomicity review now yields 21 bounded candidates and identifies an unasserted visible light-mode label. No human effort was measured; MD-003 remains partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
+          "sha": "6dc919ec7eff3ecab9508c8cf57d27108806a750",
+          "detail": "On READY exact PR #817 Deploy Preview 6b107b4a60fc91be1046440f, isolated credential-free GETs returned /api/access/grants 401, /api/configuration 401, and /api/access/session plus /api/access/session/logout 405 Allow: POST. All four runtime responses included Cache-Control no-store,max-age=0. Six route/function/helper blobs match integrated development@85a63f4. No write. This advances only anonymous read/method boundaries; grant issuance, redemption, persistence and valid temporary session remain unproven."
         }
       ],
-      "nextAction": "Usar a revisão das 37 referências como fila, validando consumidor, artefato e condição de bloqueio antes de propor edges; manter ambiguidades e intervalos amplos sem promoção. Em paralelo, expandir o denominador além das amostras, fechar ARC e o manifesto dos três caminhos Admin→Buyer, revisar consumidores/gates e iniciar recibos prospectivos de minutos ativos, espera e retrabalho nos cinco recortes do piloto. Não estimar pelo tempo de PR ou workflow."
+      "nextAction": "Fold this exact route/status evidence into the existing three-chain Admin→Buyer candidate review; keep unique obligations provisional until contract, consumer and atomic criterion are all fixed. Continue prospective effort capture only."
     },
     {
       "order": 7,
@@ -586,9 +596,14 @@
           "source": "docs/architecture/metrics/md-002-buyer-configuration-hosted-readback-2026-12-02.json",
           "sha": "ff0da0f564302d745ee6efe9034eb5853cf19823",
           "detail": "Bounded read-only hosted Buyer endpoint proof on READY exact PR #798 preview/deploy 6b10415469f04a6e463ce286 at source 9cf0f1e: authenticated GET returned BuyerConfiguratorPayload 1.0 JSON; separate anonymous context returned 401. Six relevant runtime/test/helper blobs were compared against current development@99bab6f and match exactly. Shared response helper declares no-store; runtime 200 header was not captured. No writes. Does not prove buyer grant/session persistence/private /config/ journey or full ARC-01–16 mapping; keep partial."
+        },
+        {
+          "source": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
+          "sha": "6dc919ec7eff3ecab9508c8cf57d27108806a750",
+          "detail": "On READY exact PR #817 Deploy Preview 6b107b4a60fc91be1046440f, isolated credential-free GETs returned /api/access/grants 401, /api/configuration 401, and /api/access/session plus /api/access/session/logout 405 Allow: POST. All four runtime responses included Cache-Control no-store,max-age=0. Six route/function/helper blobs match integrated development@85a63f4. No write. This advances only anonymous read/method boundaries; grant issuance, redemption, persistence and valid temporary session remain unproven."
         }
       ],
-      "nextAction": "Continue exact-head hosted validation for protected consumer journeys; this preview confirms only a bounded authenticated Buyer projection and anonymous denial. Keep partial."
+      "nextAction": "Anonymous grant/config denial and method boundaries now have exact-preview proof. Continue only with a safe non-production positive Identity/session/grant fixture; do not use Production or claim local mocks as hosted evidence."
     },
     {
       "order": 10,

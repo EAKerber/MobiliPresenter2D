@@ -1,0 +1,91 @@
+{
+  "schema": "PlanV09AnonymousProtectedSurfaceReadback/1",
+  "capturedAt": "2026-12-02T20:24:16Z",
+  "purpose": "Read-only hosted check of anonymous access boundaries on the exact development preview. Supports MD-002/MD-006 and one candidate MD-003 consumer row; it does not prove positive grant/session journeys.",
+  "target": {
+    "siteId": "20c0dc08-2490-4418-8eec-b298c90cfcce",
+    "pullRequest": 817,
+    "previewDeployId": "6b107b4a60fc91be1046440f",
+    "previewState": "ready",
+    "previewSourceSha": "b823a1f24640cf7e5ad412cbb797f2033833d425",
+    "integratedDevelopmentSha": "85a63f449cdaafab5818117ae9d67bfbaf9f71ab",
+    "previewUrl": "https://deploy-preview-817--mobilipresenter2d.netlify.app/",
+    "branchDeploy": "development",
+    "branchDeployState": "ready"
+  },
+  "method": {
+    "browserContext": "isolated anonymous browser context",
+    "fetchCredentials": "omit",
+    "fetchCache": "no-store",
+    "httpMethod": "GET",
+    "writesPerformed": false
+  },
+  "results": [
+    {
+      "path": "/api/access/grants",
+      "status": 401,
+      "error": "unauthorized",
+      "cacheControl": "no-store,max-age=0",
+      "meaning": "Anonymous request cannot list or manage grants."
+    },
+    {
+      "path": "/api/configuration",
+      "status": 401,
+      "error": "unauthorized",
+      "cacheControl": "no-store,max-age=0",
+      "meaning": "Anonymous request cannot read raw configuration."
+    },
+    {
+      "path": "/api/access/session",
+      "status": 405,
+      "error": "method_not_allowed",
+      "allow": "POST",
+      "cacheControl": "no-store,max-age=0",
+      "meaning": "Status endpoint rejects GET; no session token or cookie was supplied."
+    },
+    {
+      "path": "/api/access/session/logout",
+      "status": 405,
+      "error": "method_not_allowed",
+      "allow": "POST",
+      "cacheControl": "no-store,max-age=0",
+      "meaning": "Logout endpoint rejects GET; no logout mutation was attempted."
+    }
+  ],
+  "routeAndSourceParity": [
+    {
+      "path": "netlify.toml",
+      "blob": "5abdc741e877575c9c0bf524b928ee790ccf0ac0"
+    },
+    {
+      "path": "netlify/functions/access-grants.mjs",
+      "blob": "06c910428b9da0801681f36d395b6f730811e0d8"
+    },
+    {
+      "path": "netlify/functions/access-session-status.mjs",
+      "blob": "d272bcf01648362e39e5564240e991220d9e9ac9"
+    },
+    {
+      "path": "netlify/functions/access-session-logout.mjs",
+      "blob": "82f40a1c7fa6d158b315e473b3c05e384e91bd85"
+    },
+    {
+      "path": "netlify/functions/configuration.mjs",
+      "blob": "db1ac92e24824b3ac1510e1fcd90bff21a240de6"
+    },
+    {
+      "path": "netlify/access/http.mjs",
+      "blob": "46ab3eafb8735392b4a5df03e45a3fcda346b561"
+    }
+  ],
+  "parity": "All six blobs are identical between PR #817 preview source and integrated development@85a63f4.",
+  "securityBoundary": "The 401/405 responses were observed without credentials. The no-store response header was captured at runtime for these denial/method responses.",
+  "remainingUnknown": [
+    "Authenticated Admin grant issue/list/revoke behavior and persistence",
+    "Buyer grant redemption, email ownership proof and expiry",
+    "Valid temporary-session persistence and private /config/ journey",
+    "Hosted Identity/Postgres outage behavior",
+    "Cross-site/CSRF and positive-path responses"
+  ],
+  "disposition": "Keep MD-002, MD-003 and MD-006 partial. Do not infer a usable grant from an anonymous denial or from local mocked tests. No production data, grant, session, configuration or site setting was written."
+}
