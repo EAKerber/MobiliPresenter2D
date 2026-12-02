@@ -1295,12 +1295,12 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #400",
@@ -1371,9 +1371,14 @@
           "source": "docs/architecture/git/git-020-merged-pr-cleanup-receipts-2026-11-30.json",
           "sha": "f856f05847e2a5405e0bb7e9fef66faacd829adf",
           "detail": "Durable record of real post-merge branch-hygiene outcomes: PR #669 was deleted after exact PR-head and SQUASH_TREE_IDENTICAL proof with post-delete readback PASS (Actions run 46346446503, attempt 2, remaining refs 6). PR #671 was preserved because the same workflow returned SQUASH_TREE_MISMATCH:overlapping-delta (run 46348148798); no delete was applied. This is one deletion receipt plus one fail-closed preservation, not blanket retirement authority."
+        },
+        {
+          "source": "Product PR #796 exact-head safety regression and current main/development policy readback; GIT-020 DoD from validated v0.9 observation #46826469925",
+          "sha": "0c8c4c2183876053ca6fcfd3c2e292fe50b8dcbf",
+          "detail": "GIT-020 DoD: technical deletion and authorization have separate contracts without reducing existing protections. Current main and development share cleanup executor blob c2f920fcab03f7d4ed3f2bbe8ec05219c00d48e5, accepted ADR 0003 blob 4b620dc61ac2e03917cf40ea23f5d6d87c31330fa914a3 and trusted main pull_request_target workflow blob 789263e657d6d4c86eaed5d6d87c31330fa914a3. Existing durable receipts include actual exact-head Product deletion #669 and fail-closed overlapping delta #671, and DS #147 ancestor-of-control deletion as previously recorded. The new tests on source head 0c8c4c2183876053ca6fcfd3c2e292fe50b8dcbf (test blob c90bf6795375a7028d0526ebd0ece8e2b9ef9d20) simulate late protection/open PR head/base, late ruleset/proof changes, missing authorization flag and incorrect event. They assert no reservation/marker/deletion on late failure, or no API/deletion without authorization. Existing tests cover moved head, drift, recreation and positive preservation. Bounded hygiene run 46880784837 passed full safety regression step and read-only audit; apply and manifest-specific audit skipped as no new manifest. Branch hygiene 46880784806 and impact plan 46880784833 passed. This closes policy separation, not an exhaustive proof of all provider states, tag write protection (GIT-021), terminal ref disposition (GIT-022), or authority for any new deletion. DS was not queried directly; its prior durable receipt is retained. No executor, workflow, grant, manifest, product or main change."
         }
       ],
-      "nextAction": "Keep GIT-020 partial. The first exact deletion receipt and a fail-closed overlap receipt are now durable. Obtain causal receipts on later eligible merges and separately review protection, open-PR dependency, inventory-drift, and recovery scenarios before declaring the policy complete."
+      "nextAction": "GIT-020 policy closed: preserve distinct exact technical proof and authorization, fail closed when protection, PR relation, ruleset, inventory or preservation changes. Reopen on policy/executor changes or a contrary receipt. Keep actual tag-write protection and divergent-ref retirement cases under GIT-021/022; do not treat this disposition as permission to delete any ref."
     },
     {
       "order": 26,
