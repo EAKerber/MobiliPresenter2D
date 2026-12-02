@@ -696,7 +696,7 @@
       "evidence": [
         {
           "source": "docs/architecture/metrics/md-010-first-shared-utility-review-2026-12-02.md",
-          "sha": "8b0154058052b327f93e1df6218d584965e7d85e",
+          "sha": "751c5f406c23ddd1526c959ecbd871a5267fbb06",
           "detail": "Bounded MD-010 review at Product main@7ed8afca and development@e599f009ff958517b2f959b27df9b6cefe6ed882: selected existing .visually-hidden utility with two known non-focusable consumers; CSS-00 and source pins confirm one shared owner and no duplicate. PR #504 main and PR #797 development browser evidence is exact-head for its own trees; PR #797 run #46886397504 re-ran the restored ownership assertion at test blob 88c30c6. Remaining: no verified prior operational-approval receipt or direct before/after equivalence artifact. Keep MD-010 partial; no CSS change made."
         }
       ],
