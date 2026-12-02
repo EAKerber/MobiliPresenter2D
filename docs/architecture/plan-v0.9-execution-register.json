@@ -1198,9 +1198,14 @@
           "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
+        },
+        {
+          "source": "Product PR #830: malformed grant redemption request boundary; exact gates and development merge",
+          "sha": "cdbc52ca7b35f2c57e563db43a6d41eeb867d8cb",
+          "detail": "PR #830 head d8e308103462658e78f1f568c32cb10785fd6753 added handler-level assertions for invalid JSON, missing token and non-string token: each returns 400, does not call redeemGrant, and emits no session cookie. Access and temporary-session boundaries run #46979592892 passed on the exact PR head (authorization-contract and access-session-browser jobs); advisory impact plan #46979592819 passed. Squash merged to development at cdbc52ca7b35f2c57e563db43a6d41eeb867d8cb. Offline synthetic request evidence only; hosted grant/Identity/Blob positive path remains separate."
         }
       ],
-      "nextAction": "Continuar a matriz assertion→contrato→risco além dos recortes do ciclo de vida e da falha Identity da PR #828. O ciclo #634 comprova apenas o toggle público de preços na prévia; manter como fronteiras distintas. O fluxo positivo Buyer hospedado com grant/sessão permanece não provado."
+      "nextAction": "Continuar a matriz assertion→contrato→risco além das fatias já cobertas: ciclo local grant/session/Buyer, falhas Identity/store, entradas malformadas no resgate e preço Admin da prévia. Essas provas permanecem separadas; o fluxo positivo Buyer hospedado com grant/sessão e Identity/Blob reais ainda não foi demonstrado. Manter TST-002 partial."
     },
     {
       "order": 21,
