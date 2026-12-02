@@ -923,6 +923,61 @@ async function main() {
       pricingUnchanged: true, initialStateUnchanged: true, reload: true
     }));
 
+
+    // CMP-017: stage participation is a separate saved policy from initial
+    // service selection. Exercise a populated, optional stage only.
+    await page.locator('[data-admin-tab="stages"]').click();
+    const beforeStageAvailability = structuredClone(current);
+    const editableStage = beforeStageAvailability.stages.find((stage) =>
+      !["modules", "summary"].includes(stage.kind || stage.id)
+      && stage.groups.some((group) => group.sections.some((section) => section.itemIds.length > 0))
+    );
+    assert.ok(editableStage, "fixture contains a populated optional stage");
+    const stageId = editableStage.id;
+    const nextStageEnabled = !editableStage.enabled;
+    const stageAvailabilityToggle = page.locator(`[data-stage-enabled="${stageId}"]`);
+    assert.equal(await stageAvailabilityToggle.isDisabled(), false, "populated optional stage availability is editable");
+    assert.equal(await stageAvailabilityToggle.isChecked(), editableStage.enabled);
+    const serviceStatesBeforeStageEdit = await page.locator("[data-initial-service]").evaluateAll((inputs) =>
+      inputs.map((input) => [input.dataset.initialService, input.checked])
+    );
+    const stageAvailabilityWriteCount = putCount;
+    await stageAvailabilityToggle.setChecked(nextStageEnabled);
+    assert.equal(putCount, stageAvailabilityWriteCount, "stage availability remains draft-only until explicit Save");
+    assert.deepEqual(current, beforeStageAvailability, "stage availability draft does not mutate published V5");
+    const expectedStageCandidate = administrationV5.normalize({
+      ...beforeStageAvailability,
+      stages: beforeStageAvailability.stages.map((stage) =>
+        stage.id === stageId ? { ...stage, enabled: nextStageEnabled } : stage
+      )
+    });
+    assert.deepEqual(administrationV5.validate(expectedStageCandidate, configuration, catalog, priceBook, scene), []);
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, stageAvailabilityWriteCount + 1, "explicit Save persists stage availability once");
+    assert.deepEqual(lastPut, expectedStageCandidate, "V5 payload changes only the selected stage availability");
+    const expectedStageReadback = administrationV5.normalize({
+      ...expectedStageCandidate,
+      revision: beforeStageAvailability.revision + 1
+    });
+    assert.deepEqual(current, expectedStageReadback, "saved stage availability preserves the complete V5 document");
+    assert.deepEqual(current.initialState, beforeStageAvailability.initialState,
+      "stage availability does not change initial service or entity selections");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector(`[data-hierarchy-stage="${stageId}"]`);
+    await page.locator('[data-admin-tab="stages"]').click();
+    assert.equal(await page.locator(`[data-stage-enabled="${stageId}"]`).isChecked(), nextStageEnabled,
+      "fresh Admin readback restores saved stage availability");
+    assert.deepEqual(await page.locator("[data-initial-service]").evaluateAll((inputs) =>
+      inputs.map((input) => [input.dataset.initialService, input.checked])
+    ), serviceStatesBeforeStageEdit, "stage availability readback leaves initial service choices unchanged");
+    assert.equal(putCount, stageAvailabilityWriteCount + 1, "stage readback performs no write");
+    assert.deepEqual(current, expectedStageReadback);
+    console.log("M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP " + JSON.stringify({
+      stageId, nextStageEnabled, draftOnly: true, explicitSave: true,
+      fullDocumentEqual: true, initialServiceStatesUnchanged: true, reload: true
+    }));
+
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
