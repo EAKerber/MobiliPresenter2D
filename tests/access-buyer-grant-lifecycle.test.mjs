@@ -60,9 +60,12 @@ test("temporary Buyer grant redemption reaches a protected published configurati
       revoked: false,
       redeemed: false,
     },
+    redeemUnavailable: false,
+    sessionStoreUnavailable: false,
     sessions: new Map(),
     counts: { sessionLookups: 0, previewOpens: 0, siteOpens: 0, publishedReads: 0 },
     async redeemGrant({ grantToken }) {
+      if (this.redeemUnavailable) throw new Error("synthetic access store unavailable");
       const digest = accessTokens.hashOpaqueToken(grantToken);
       const grant = this.grant;
       if (!digest || digest !== grant.tokenHash || grant.revoked || grant.redeemed || grant.expiresAt.getTime() <= Date.now()) {
@@ -82,6 +85,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
     },
     async findActiveSession(token) {
       this.counts.sessionLookups++;
+      if (this.sessionStoreUnavailable) throw new Error("synthetic session store unavailable");
       const session = this.sessions.get(token);
       if (!session || session.revoked || Date.parse(session.expires_at) <= Date.now()) return null;
       return session;
@@ -150,6 +154,16 @@ test("temporary Buyer grant redemption reaches a protected published configurati
   assert.equal(fixture.counts.previewOpens, 0, "anonymous denial happens before opening preview Blob storage");
   assert.equal(fixture.counts.publishedReads, 0);
 
+  fixture.redeemUnavailable = true;
+  const unavailableRedemption = await redeemModule.default(new Request("https://unit-test.invalid/api/access/redeem", {
+    method: "POST",
+    headers: { ...origin, "content-type": "application/json" },
+    body: JSON.stringify({ token: rawGrantToken }),
+  }));
+  assert.equal(unavailableRedemption.status, 503, "redemption-store failure is fail-closed");
+  assert.equal(unavailableRedemption.headers.get("set-cookie"), null, "failed redemption never emits a session cookie");
+  fixture.redeemUnavailable = false;
+
   const redemption = await redeemModule.default(new Request("https://unit-test.invalid/api/access/redeem", {
     method: "POST",
     headers: { ...origin, "content-type": "application/json" },
@@ -182,6 +196,23 @@ test("temporary Buyer grant redemption reaches a protected published configurati
   });
 
   actor = { id: "buyer-fixture-user", roles: [] };
+  actor = { id: "buyer-fixture-user", roles: [] };
+  fixture.sessionStoreUnavailable = true;
+  const unavailableSessionStatus = await statusModule.default(new Request("https://unit-test.invalid/api/access/session", {
+    method: "POST",
+    headers: { ...origin, cookie: cookieHeader },
+  }));
+  assert.equal(unavailableSessionStatus.status, 503, "session-status store failure is fail-closed");
+  const opensBeforeSessionFailure = fixture.counts.previewOpens;
+  const readsBeforeSessionFailure = fixture.counts.publishedReads;
+  const unavailableBuyer = await buyerModule.default(new Request(buyerUrl, {
+    headers: { cookie: cookieHeader },
+  }), { deploy: { context: "deploy-preview" } });
+  assert.equal(unavailableBuyer.status, 503, "Buyer access fails closed when session lookup fails");
+  assert.equal(fixture.counts.previewOpens, opensBeforeSessionFailure, "session-store failure happens before opening preview Blob storage");
+  assert.equal(fixture.counts.publishedReads, readsBeforeSessionFailure, "session-store failure happens before reading published data");
+  fixture.sessionStoreUnavailable = false;
+
   const buyerResponse = await buyerModule.default(new Request(buyerUrl, {
     headers: { cookie: cookieHeader },
   }), { deploy: { context: "deploy-preview" } });
