@@ -92,10 +92,38 @@ A fonte autoritativa foi localizada em `EAKerber/MobiliPresenter2D_DesignSystem`
 
 - Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`; `development@cdf2da7a7aa96b9247b63e7385254edc71cc7f63`.
 - A árvore recursiva exata de development retornou 1.701 itens sem truncamento e 67 arquivos YAML em `.github/workflows/`. Os 21 nomes da baseline ARC-15 continuam presentes, mas sua associação histórica não prova os triggers nem os resultados atuais.
-- `app/package.json` blob `0bf6f1621052156d69221f4a0f991941b473fb6c` encadeia 22 comandos em `npm test`. Vinte e um coincidem com as linhas de comando históricas; `node ../tests/ui-theme-contract.cjs` é o 22º, acrescentado depois da baseline. Quatro workflows chamam esse `npm test`: `app-build-purity.yml`, `candidate-assets.yml`, `module02-fidelity.yml` e `variant-fidelity.yml`.
+- `app/package.json` blob `0bf6f1621052156d69221f4a0f991941b473fb6c` encadeia 22 comandos em `npm test`. Vinte e um coincidem com as linhas de comando históricas; `node ../tests/ui-theme-contract.cjs` é o 22º, acrescentado depois da baseline. **Correção:** a contagem anterior de quatro consumidores estava errada. Na árvore auditada, somente `app-build-purity.yml` e `module02-fidelity.yml` invocam literalmente `npm test`; `candidate-assets.yml` e `variant-fidelity.yml` executam verificações próprias, sem chamar esse script.
 - O crosswalk parcial dos helpers V5 cobre seis consumidores; um coincide com a baseline histórica. Portanto, essas duas fontes dão algum registro para 26 dos 67 workflows; isso não é um crosswalk atual completo, nem prova que os 41 restantes não tenham mapeamento em outras fontes.
 - Não foram alterados nem executados workflows, comandos ou testes. Nenhuma sobreposição textual foi classificada como redundância.
 
 ### Próximo recorte
 
 Atualizar a matriz de linha a linha contra os 67 nomes e a cadeia atual `workflow → trigger → comando → fixture → assertion → contrato/risco`, começando pelo comando 22 e por workflows sem consumidor demonstrado. Medir duração, falhas, estabilidade e cobertura antes de propor qualquer bundle. MD-004 permanece parcial e os gates atuais ficam intactos.
+
+
+## TST-001 e revisão de sobreposição — 2026-12-02
+
+### Inventário de workflows no estado corrente
+
+- Product `main@7ed8afca55270793ba2e1efc1e29226c86624706`; `development@48f0bfe35359e26842ddb4443a0b58f0d96de2d2`.
+- TST-001 run [#46953551295](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46953551295), artefato [#15645552307](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/46953551295/artifacts/15645552307), SHA-256 `6360d74e22842b6b1f077d5ebd0b57a5904ca140d1c02013904f31fb02f8b7bd`, capturou development@cdf2da7 (head da PR #815); essa PR alterou apenas documentação e register. Comparação exata de blobs confirma zero drift nos 67 arquivos YAML de workflow entre esse artefato e development@48f0bfe.
+- Inventário: 29 arquivos de workflow em main, 67 em development, 27 compartilhados, 2 exclusivos de main, 40 exclusivos de development, 69 paths na união, 89 definições e zero avisos de parsing. Em development, os eventos declarados são PR 34, push 60, workflow_dispatch 53, pull_request_target 1 e schedule 1; três workflows têm somente dispatch. Esses totais descrevem YAML, não os checks requeridos nem redundância.
+- O artefato registra 289 invocações de passos `run` em development e 250 hashes de comandos distintos; 14 hashes repetem-se entre workflows. A contagem de `npm test` foi corrigida acima: somente dois workflows a invocam literalmente. Nenhuma remoção de gate decorre desses dados.
+
+### Julgamento semântico dos comandos repetidos
+
+| Grupo repetido | Julgamento desta revisão |
+| --- | --- |
+| `public-image-fallback-browser.mjs` — semantic fallback e VIS-002C | Mesmo arquivo e assertions centrais; os conjuntos de rotas/temas/browser, pinagem e contratos adjacentes diferem. Complementares; não há base para remover um gate. |
+| `how-accordion-grid-browser-gate.mjs` — reconciliação de accordion e gate histórico de integração | Mesmo teste; o atual valida proveniência/histórico e snapshots antes/depois, o histórico tem outro trigger e bundle. Sobreposição de teste, propósito operacional distinto. |
+| `nav-flow-responsive-crossbrowser.cjs` — dois gates de navegação em development e flow-layout em main | Mesmo arquivo (32 cenários), com triggers e contratos adjacentes diferentes; um prepara fixture V5, outro cobre modelo/layout/página. A revisão da fonte encontrou essas diferenças; não recomenda remoção. |
+| `public-navigation-semantic-browser.mjs` — semântica NAV-005 e header público | Mesmo teste declarado (124 cenários); ambos validam rotas/temas/viewport. Um inclui Viewer secondary-header e o outro contratos de fonte/página/tema. Há sobreposição real do mesmo comando, mas os objetivos e bundles diferem; equivalência de assertions não foi provada em nível de caso, portanto redundância permanece UNKNOWN. |
+| `viewer-secondary-header-browser-gate.mjs` — viewer header, menu público e UX auth/viewer | Mesmo comando nos workflows apontados; conjunto de 20 casos e contratos de Viewer/catálogo/falha/teclado. Asserções semelhantes em workflows adjacentes não provam substituição. |
+| Endpoint, DTO e projeção de módulos públicos | Os comandos unitários/API e os testes de projeção/browser são superfícies diferentes. Mesmo quando a projeção aparece no bundle, não foi demonstrado que uma execução substitua a outra. |
+| `admin-v5-save-browser.cjs`, `app/tools/test-public-modules-endpoint.js` e testes de projeção | A invocação repetida em mais de um workflow preserva contextos de trigger e bundles adjacentes; não há comparação de duração/intermitência que justifique consolidação. |
+
+O mesmo SHA de um teste prova execução do mesmo arquivo, não que os gates acionem nos mesmos eventos nem que todos os contextos de integração sejam dispensáveis. Setup repetido (instalações/preparação e limpeza de browsers) foi separado de assertions; sua repetição também não basta para classificar redundância. Não houve alteração nem redução de gates.
+
+### Limites que mantêm MD-004 parcial
+
+A reconciliação corrige uma contagem factual e classifica um conjunto observado de sobreposições. Ainda falta mapear os 67 workflows atuais linha a linha para trigger, comando, fixture, assertion, contrato e risco; comprovar reachability das assertions de cada um; comparar duração/falhas/intermitência em runs; e fechar o crosswalk histórico ARC-15 para rotas/estados. Manter MD-004 parcial e todos os gates intactos.
