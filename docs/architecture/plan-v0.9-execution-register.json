@@ -4355,6 +4355,11 @@
           "source": "Runtime/test package sample for TST-026: Product PR #798",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "Second receipt sample, distinct from documentation-only PR #801. PR #798 added an exact non-production V5 preview fixture and runtime/browser validation; base 30cedd477b4dedbc4a2839c54ca275ccff9367ec, candidate 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece, five applicable PR workflows passed, Deploy Preview 6b10415469f04a6e463ce286 was READY on that exact head, and squash integration into development was fbb5a4b4845dd736feffac26ab3885e1b71bdbfa. Production was not touched. This demonstrates a runtime/test receipt form; it is only sample 2 of 5, and no effort sample is inferred."
+        },
+        {
+          "source": "Product PR #810; CI/build package receipt (third TST-026 sample), 2026-12-02",
+          "sha": "ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6",
+          "detail": "PR #810 added the exact-SHA clean-build comparator for publish/, Functions, Edge Functions, deploy config and plugins, and aligned relevant path/push triggers. Candidate head c1e2b2886ae259537493dac5274f1cabdd74d6d1; squash integrated into development at ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6. Exact PR-head build run #1097 and exact integrated-SHA run #1098 (46944200209) passed; the latter uploaded artifact 15640403671 and confirmed equality of two clean builds. The exact development deploy 6b1067bb20a342441325a4c5 was READY. This is a third sample distinct from documentation-only #801 and runtime/fixture #798; effort was not measured, no Production change, and the five-PR usefulness review remains incomplete."
         }
       ],
       "nextAction": "Aplicar o recibo a mais três PRs aplicáveis, com tipos de trabalho distintos, medir esforço prospectivamente quando observado e rever utilidade sem duplicar logs. Há dois exemplos (documentação e runtime/teste); não inferir adoção ampla nem fechamento do DoD."
@@ -4446,9 +4451,14 @@
           "source": "Netlify exact development@c2debb88 deploy and function digest comparison",
           "sha": "c2debb88d62ac7433f2ba381d82b541c17902528",
           "detail": "Netlify branch deploy 6b105d20770bb95a54674f6e is READY on this exact development SHA (16s) with 9 functions. GitHub compare from d614c31623a7b33f5801dd1d3a3fc2a9a70e2777 to c2debb88 is four commits ahead, zero behind, and changes only two documentation paths. The nine deployed Netlify function names, digests and function IDs exactly match READY development deploy 6b105a0cc04644ec0b3e17ee at f488898923390ff52e00afe13f2b3cb449bcec47. This supports unchanged function artifacts across docs-only changes, not two independent builds of one SHA or full publish-directory identity. App build purity's first exact-d614 attempt passed; rerun attempt #2 remains queued without a runner job."
+        },
+        {
+          "source": "Exact Product development build and Netlify branch deploy readback after PR #810",
+          "sha": "ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6",
+          "detail": "On 2026-12-02, App build purity run #1098 (46944200209), job 143687500482, passed on the exact integrated development SHA. The comparator confirmed two clean builds identical across app publish/, Netlify Functions, Edge Functions, deploy config and plugins. Artifact 15640403671 (31,627 bytes; ZIP digest sha256:04504fa3b124dc35296d520487c752ab1022d58ccaf5a7a05ecc9bc55409174c) contains the build manifests. Netlify branch deploy 6b1067bb20a342441325a4c5 is READY on the same SHA, with 13 redirects, 9 Functions and 1 Edge Function. Read-only browser checks loaded /, /how-it-works/ and /viewer/; GET /api/public-modules returned {\"error\":\"public_modules_unavailable\"} on this unseeded branch deploy. Therefore same-SHA build repeatability and deploy traceability are proven, while served asset hash comparison and a seeded exact-preview API readback remain open. No main or Production change."
         }
       ],
-      "nextAction": "Compare two clean independent builds of one exact development SHA and read back the complete publish artifacts. Keep partial: only function artifact identity is cross-deploy matched; the build rerun remains queued."
+      "nextAction": "Duas compilações limpas no mesmo SHA coincidem para app, funções, edge function, configuração e plugins; o branch deploy exato está READY e as rotas públicas carregam. Ainda faltam comparar hashes dos arquivos servidos com o artefato e ler o endpoint em Preview exato com fixture publicada; o branch deploy sem dados retorna public_modules_unavailable. Manter parcial."
     },
     {
       "order": 120,
