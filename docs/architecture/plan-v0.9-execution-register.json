@@ -2711,15 +2711,21 @@
       "title": "Consolidar o contrato de precificação tipada",
       "chapter": "V",
       "priority": "P0/P1",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #769 exact-head core pricing gate and development impact plan",
+          "sha": "c09e4d9bdc4f1090dc700dc6662bc1564e8a53be",
+          "detail": "PR #769 adds a direct visible-module missing-base test: the calculator returns status=unavailable, totalCents=null, and the missing module ID. Exact-head App build purity run #46785598774 passed its npm test chain including node tools/test-core.js; Development test impact plan run #46785598766 passed its plan and inventory jobs. Current variant, asset, Stone, Mobile and Summary/Pricing browser workflows also passed on the same head. This closes one fail-closed calculation assertion only; DOM-008 remains partial, DOM-001 remains partial, hosted Identity/Blob/publication is not proven, and Product main is unchanged."
+        }
+      ],
+      "nextAction": "Reconcile remaining DOM-008 obligations against the live price contract and consumers, including missing/invalid values, Viewer/public projection and main separately. Keep DOM-008 partial while DOM-001 compatibility/consumer closure and hosted DOM-004 publication/storage proofs remain open."
     },
     {
       "order": 79,
