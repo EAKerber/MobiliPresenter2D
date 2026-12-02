@@ -150,6 +150,11 @@ async function main() {
       await openFixture("adminAuthoredStateEvent", stateDriven, async page => {
         const target = page.locator('[data-module-toggle="module-02"]');
         const trigger = page.locator('[data-global-service-id="move-stone"]');
+        const navigation = page.locator(".flow-nav [data-step]");
+        for (let index = 0; index < await navigation.count() && !await trigger.isVisible(); index += 1) {
+          await navigation.nth(index).click();
+        }
+        assert.equal(await trigger.isVisible(), true, "Buyer navigation exposes the configured service control");
         assert.equal(await target.isChecked(), false);
         assert.equal(await target.isDisabled(), false);
         await trigger.check();
