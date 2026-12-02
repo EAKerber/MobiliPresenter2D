@@ -7,10 +7,10 @@ Leitura estática da árvore Git e dos arquivos-fonte. Este relatório substitui
 | Origem | Commit | Árvore / blob |
 |---|---|---|
 | Product `main` | `7ed8afca55270793ba2e1efc1e29226c86624706` | árvore `7049a004ec119c089741e5aae05685009ff49738` |
-| Product `development` | `a725e61c8e97b82737249c696d2687574b9a9978` | árvore `d0a6d11b5699de6064da8afbf068ef29df7cc2ab` |
+| Product `development` | `485e78c38eaff6a316b1f0c0cdb478c4ab3ef59f` | árvore `e34565be13cbe364b30041b2c2804fbf51cfbaef` |
 | Design System `main` | `9613116b85c6db560659bc3c396c3e6c0ac7a76c` | árvore `f7939a9e5fcc19f813060a45e9e6e7a2276ff83c` |
 | Plano Diretor v0.9 | Design System `main` | blob `59bb530b14172eb9772b9f89bb62272173f4381c` |
-| Registro do plano | Product `development` | blob `ac127c447f609d46f94f6de78c924a0639a70169` |
+| Registro do plano | Product `development` | blob `a85e94123714eb0584e589d9b6d378813dd02bbe` |
 
 O inventário foi calculado pelas árvores recursivas exatas; o CSS indicado abaixo é fonte runtime alcançada por `<link>`/ `@import`. Arquivos de fixture, snapshots, histórico e referências fora do grafo das páginas não entram na lista ativa.
 
@@ -66,12 +66,19 @@ O inventário foi calculado pelas árvores recursivas exatas; o CSS indicado aba
 - `app/core/stone.js` (blob `bbe9531e2d5371f4c9cdfc7631a75a86391e26c5`, idêntico nas duas branches) cria uma folha `<style>` em runtime para a camada de cena/máscara e sua pilha.
 - `app/app.js`, `app/core/scene-component.js` e `app/viewer/viewer.js` atribuem propriedades inline para amostras de acabamento, máscaras, geometria e contagem de vistas. Isso não constitui uma folha CSS carregada adicional.
 - Os HTML de Config, Access e Manage têm blocos `<style>` locais, registrados na ordem acima.
-- CSSOM atual, elementos gerados em cada estado, cascata de fundos compostos e valores computados ainda não foram capturados. Estados Admin/Access que exigem Identity e Config que exige token permanecem **UNKNOWN**; este relatório não usa sessão autenticada nem presume o comportamento hospedado.
+- A captura CSSOM local atual registra quatro larguras × dois temas no Configurador normal, com payload sintético válido derivado dos defaults locais. O detalhe está em `css-00-runtime-cssom-2026-12-02.json`. Ela não aciona a mini-cena móvel transparente; Admin/Access que exigem Identity e Config que exige token permanecem **UNKNOWN**. Nenhuma sessão autenticada ou comportamento hospedado foi presumido.
 
 ## Snapshots anteriores e validação
 
 Os snapshots CSS-00 de 2026-11-26 e 2026-11-29 continuam preservados como histórico, mas seus SHAs de Product/Design System não fundamentam decisões sobre os pins desta baseline. Não foram apagados.
 
-BT-00 aplicado aqui: leitura das árvores recursivas, classificação dos CSS alcançados pelos imports dos oito shells, conferência da ordem, comparação dos blobs e leitura dos pontos de injeção/seletores. O plano não exige Preview para essa auditoria.
+BT-00 aplicado aqui: leitura das árvores recursivas, classificação dos CSS alcançados pelos imports dos oito shells, conferência da ordem, comparação dos blobs e leitura dos pontos de injeção/seletores. A captura CSSOM local é um complemento de fixture, não um Preview. O plano não exige Preview para essa auditoria.
 
-**Estado:** CSS-00 permanece **partial**. Esta fotografia reduz a obsolescência da baseline e orienta CSS-01; não fecha a matriz semântica completa nem as lacunas CSSOM, DOM dinâmico e estados protegidos. A próxima ação é reclassificar as ocorrências históricas preservadas contra estes pins e escolher CSS-03/04 apenas após a prova runtime necessária.
+## Captura CSSOM local em development
+
+- Fonte fixada em Product `development@485e78c38eaff6a316b1f0c0cdb478c4ab3ef59f`; a árvore recursiva confirma os mesmos blobs de `app/ui-theme.css`, HTML, CSS e JavaScript do Configurador usados pela captura. O checkout aplica conversão de fim de linha: o hash dos bytes crus difere do blob canônico do Git, registrado separadamente no JSON de evidência.
+- Chromium headless local, rota `/config/`, fixture sintética dos defaults versionados. Foram capturados 320, 390, 768 e 1366 px em tema claro e escuro (8 estados). Cada estado carregou 7 módulos e 4 opções de puxador; o scanner encontrou zero falhas de contraste calculado e 16 ocorrências incertas por estado, exceto 17 a 768 px. Todas as incertezas foram sinalizadas por ancestral com `backdrop-filter`; isso impede concluir contraste pintado nessas regiões.
+- No estado normal, `#viewerHint` fica sobre fundo opaco: 5,22:1 no claro (`rgb(112, 108, 102)` sobre branco) e 4,88:1 no escuro. O valor não cobre a mini-cena móvel transparente. Os sete `.module-number` mediram 13,02:1 no claro e 8,10:1 no escuro em todas as larguras testadas.
+- A evidência inclui limites: fixture local não representa ambiente hospedado; Config com token e Admin/Access autenticados seguem **UNKNOWN**; o scanner pode repetir pai/filhos e não equivale a quantidade de IDs históricos.
+
+**Estado:** CSS-00 permanece **partial**. A captura comprova estados normais do Configurador e reduz a lacuna CSSOM inicial, mas não fecha a matriz semântica, estados dinâmicos/protegidos ou composição sob `backdrop-filter`. Próxima ação: acionar a mini-cena transparente de forma determinística e concluir a correspondência de consumidores/estados.

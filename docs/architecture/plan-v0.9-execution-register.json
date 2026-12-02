@@ -1945,9 +1945,14 @@
           "source": "docs/architecture/css-00-current-runtime-baseline-2026-12-02.md",
           "sha": "2c0f28693d9a990d0d0c9e438a15a152bc1f6783",
           "detail": "Atualiza o inventário estático aos pins Product main@7ed8afca, development@a725e61c e Design System main@9613116b. Fixa as 9/10 folhas runtime, ordem dos oito shells, diferenças CSS atuais e owners de .module-number/#viewerHint; identifica #612, #755 e #760 como mudanças somente em development onde aplicável. Preserva snapshots antigos como histórico e CSS-00 como partial: CSSOM, DOM dinâmico e estados Identity/token permanecem UNKNOWN."
+        },
+        {
+          "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
+          "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
+          "detail": "Captura CSSOM local fixada ao Product development@485e78c. Quatro larguras (320/390/768/1366) × dois temas no Configurador normal; sete módulos e quatro puxadores em cada estado, sem falha calculada. 16 ocorrências incertas por estado, exceto 17 a 768 px, todas com ancestral backdrop-filter. #viewerHint opaco mediu 5,22:1 claro e 4,88:1 escuro. Fixture não cobre mini-cena móvel, Identity, token nem hosted runtime."
         }
       ],
-      "nextAction": "Usar os pins desta baseline para classificar as ocorrências CSS históricas e completar o mapa seletor→DOM/estado/consumidor sem inferir candidatos lexicais como código morto. Capturar CSSOM apenas para estados cuja composição não possa ser resolvida estaticamente; manter Admin/Access Identity e Config token como UNKNOWN sem fixture/sessão autorizada. Não promover CSS de development para main neste pacote. CSS-00 permanece partial até fechar a matriz de consumidores co-carregados e proveniência de estados dinâmicos."
+      "nextAction": "Acionar deterministicamente a mini-cena móvel transparente e completar o mapa seletor→DOM/estado/consumidor, incluindo estados protegidos somente com fixture autorizada. Manter CSS-00 partial até fechar essas lacunas; não promover CSS de development para main neste pacote."
     },
     {
       "order": 43,
@@ -1972,6 +1977,11 @@
           "source": "Design System main@a405dff, evidence/ds05a-runtime-2026-11-09/runtime_cssom.json and README.md",
           "sha": "a405dff0b77ec3780cd8bcfb313dbad76e9be461",
           "detail": "A captura histórica preserva 98 ocorrências incertas: 49 por tema em 390, 1050 e 1366 px, todas sinalizadas por backdrop-filter; inclui registros de botões e filhos e não fornece 98 IDs originais distintos. O SHA-256 com quebras LF é aad1f18832d988d13ed635216a91db2eeeb3f5f1cb8fce9bb004131828bb1291. O recibo registra fixture sintética, Product development@1a69ff76 e uma regra candidata de module-number, sem aprovar o estado atual. Na árvore Product c5ad839a0c2ef28657ea8a1e69afcfc05ff75445, uma captura local na fixture sintética encontrou os mesmos 98 caminhos/textos e cores/camadas no estado inicial. Em 390 e 1366, os textos compactos visíveis são gerados por ::after a 9px enquanto o texto direto tem font-size:0; o scanner histórico lê textContent e não prova esses glifos. A evidência não cobre pintura completa, contraste em todos os estados, ambiente publicado ou dispositivos reais. CSS-01 permanece parcial."
+        },
+        {
+          "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
+          "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
+          "detail": "Recorte runtime atual no Configurador local: em 320/390/1366 foram 16 registros incertos por tema; em 768, 17. Todos foram sinalizados por backdrop-filter no ancestral; zero falhas de razão calculada no scanner. Esses totais incluem nós pai/filhos e usam larguras diferentes da captura histórica 390/1050/1366; não são uma classificação nem substituem os 98 registros históricos."
         }
       ],
       "nextAction": "Classificar as ocorrências históricas preservadas por rota, elemento visível, consumidor e cadeia de pintura; reconhecer sobreposição pai/filho sem descartar estados distintos. Medir pseudo-elementos compactos e regiões com backdrop-filter no código integrado e nos estados relevantes, separando fixture local de validação hospedada; avaliar cada pacote afetado e manter pendências explícitas."
@@ -2021,14 +2031,20 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
       "development": "unknown",
       "main": "unknown",
       "technicalValidation": "unknown",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
+          "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
+          "detail": "CSSOM do Configurador real após inicialização em fixture local, fixado a development@485e78c: no estado normal, #viewerHint está visível no footer opaco, com foreground rgb(112, 108, 102) e contraste 5,22:1 no claro; no escuro, foreground rgba(255,255,255,.48) e 4,88:1. Sem flags de composição para o próprio hint. A captura não acionou is-mobile-scene-transparent, portanto esse estado e o caminho hospedado continuam abertos."
+        }
+      ],
+      "nextAction": "Acionar o estado dinâmico is-mobile-scene-transparent na fixture e medir #viewerHint sobre a composição real da mini-cena; então mapear os outros estados textuais sem assumir equivalência com o rodapé opaco."
     },
     {
       "order": 47,
