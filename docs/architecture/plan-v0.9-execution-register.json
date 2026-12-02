@@ -1191,18 +1191,23 @@
       "planState": "not_started",
       "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "partial",
       "evidence": [
         {
           "source": "GitHub branch protection and ruleset read attempts",
           "sha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
           "detail": "The connected GitHub API returned 403 for branch protection reads on main and development; the repository rulesets query returned an empty list. Neither result proves that protection is absent or identifies required checks. Main/development policy remains UNKNOWN."
+        },
+        {
+          "source": "Authenticated GitHub repository settings readback: Branch protections and rulesets",
+          "sha": "2e6b05a2a1735a6574e7b8d647d8e4c67c87133d",
+          "detail": "Read-only authenticated inspection on 2026-12-02 of Settings > Branches and Settings > Rulesets for EAKerber/MobiliPresenter2D. The Branch protection rules page listed no classic rules; the Rulesets page explicitly showed that no rulesets have been created. Therefore, at this readback, the repository has no repository-level branch-protection/status-check requirements for main or development. No protections were changed. This identifies enforced required checks as none at repo level, but does not establish the quality or reachability of the workflows that run: TST-001/004 still must map names, path filters, conditional jobs, skipped/pending states and jobs that cover relevant PRs. Keep TST-005 partial until that workflow/check matrix and a stable policy are reconciled."
         }
       ],
-      "nextAction": "Obtain an authorized read of branch-protection and ruleset settings for main and development, then record the exact required check names and enforcement. Until that state is readable, keep required-check policy UNKNOWN and do not change gates by inference."
+      "nextAction": "The authenticated readback confirms no classic branch rules and no rulesets, so no repository-level required checks are enforced on main/development as of 2026-12-02. Finish the TST-001/004 crosswalk of workflow names, job conditions, path coverage and pending/skipped behavior; propose a stable policy only after those paths are verified. Do not change branch protection without separate authorization; keep TST-005 partial."
     },
     {
       "order": 23,
