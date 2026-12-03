@@ -3961,9 +3961,14 @@
           "source": "Product PR #873 exact-head Admin browser proof for material-association accessible name",
           "sha": "c9888fb5b93f520b7a67aa45064a45604837b918",
           "detail": "Admin browser run 47151063790 passed at this exact head. The material-association picker exposes one option by checkbox role and its visible label. The same gate preserved the last-association validation and existing material lifecycle roundtrip: draft-only edits, explicit V5 Save, full-document equality, reload readback and test-reference cleanup. PR #873 was squash-integrated into development at 8643e2d5726843ee56959793c4bb519977a835bf; main unchanged. This closes one accessible-name sample only; CMP-017/DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #875 exact-head Admin browser proof for authored object-content names",
+          "sha": "69210f189d49596d0f37f627ee0f8bb21754a117",
+          "detail": "Admin hierarchy browser run 47152635661 passed at this exact head. Public name, description, benefits, components and requirements were discoverable as textboxes by their catalog accessible names. The existing V5 scenario retained draft-only behavior, explicit Save, normalized full-document readback and reload; responsive layout run 47152635618 also passed. PR #875 was squash-integrated into development at 725f49539f765dc5fef7fef18069286bcd0211fb; main unchanged. No free-text validation is claimed; CMP-017/DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue with the next unverified Admin control family after material association: inventory object metadata and asset selection names/validation separately from dimension proof. Prefer one existing gate and one bounded end-to-end slice; keep visual review, hosted evidence and DOM-009 separate, and leave CMP-017 partial."
+      "nextAction": "Continue with the next unverified hierarchy or shell control family from the CMP-017 inventory. Select one meaningful accessible-name or validation gap not already covered, reuse the Admin browser gates, and keep runtime/domain ownership and DOM-009 separate; leave CMP-017 partial."
     },
     {
       "order": 92,
