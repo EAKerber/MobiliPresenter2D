@@ -2415,21 +2415,36 @@
       "title": "Reconciliar e concluir a PR #271",
       "chapter": "III",
       "priority": "P1",
-      "planState": "not_started",
+      "planState": "done",
       "reconciliation": "done",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product PR #271 metadados, head exato, Actions e leitura do destino",
           "sha": "9452184f7d46751f2d07604b1fba0c77f3b44bb3",
           "detail": "PR #271 (head badbc062cd0771939c0aceda33b0a49578175ba0) foi integrada por squash em main neste commit; os 10 workflows do head exato passaram. A entrega registra correções de contraste medido. Limites permanecem: CSS-02 conclui o registro desta PR, não CSS-03/04/05 nem o gate integral DS-05A; a medida de .module-number era fixture sintética e /config/ não tinha configuração publicada válida; issue #208 seguia aberto."
+        },
+        {
+          "source": "Product PR #271 exact-head gates, merge and user authorization",
+          "sha": "9452184f7d46751f2d07604b1fba0c77f3b44bb3",
+          "detail": "PR #271 final head badbc062cd0771939c0aceda33b0a49578175ba0 was squash-merged into main with explicit user approval. All 10 Actions workflows and its Deploy Preview succeeded on that exact head. Changed paths were app/access/manage.html, app/admin/admin.css, app/styles.css, app/ui-theme.css and app/viewer/viewer.css; no data, auth, pricing, or configuration writes. After this merge, the PR recorded a READY Production deploy at 5b29934150a8f939057fbd3ae14fd1c1511afd03, including #271 and #281."
+        },
+        {
+          "source": "CSS-02 visual/runtime subgates documented on PR #271 and Design System evidence",
+          "sha": "badbc062cd0771939c0aceda33b0a49578175ba0",
+          "detail": "Authenticated Admin review on the exact preview confirmed the controls and no edits. Access CTA was measured in dark mode at 9.23:1. Viewer inactive dots were checked in both themes; their 7×7 geometry is retained. Configurator CSSOM/Buyer V5 local evidence covers headings, hint and selected-finish ring; separate 40-capture ring matrix plus 8 module-local states covered no-hover, hover and focus. Hosted /config/ continued to reject its access token, so no published configuration was read or written. This limits hosted coverage, but the CSS-02 package tests and intended local fixture checks passed."
+        },
+        {
+          "source": "Current Product main/development readback of the five integrated CSS-02 scopes",
+          "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+          "detail": "Current main retains the dark Access CTA foreground, scoped light Admin label, Config text-token headings and layer status, two-tone swatch ring, and tokenized Viewer mobile dots. Current development also contains these rules. Development is not a descendant of the PR merge (12 main-only commits remain), so this is source-level scope readback, not a claim that the full branches are synchronized."
         }
       ],
-      "nextAction": "Registro da PR #271 reconciliado. Manter CSS-03, CSS-04, CSS-05 e DS-05A separados, com seus próprios critérios e provas."
+      "nextAction": "CSS-02 concluído: a PR #271 está integrada e publicada; os cinco escopos permanecem em main e development. Manter #208 aberto para as obrigações DS-04/CSS-01/CSS-03/CSS-05 ainda pendentes; não usar esta conclusão como aprovação global do G2/DS-05A."
     },
     {
       "order": 45,
