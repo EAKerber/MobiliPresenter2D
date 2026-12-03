@@ -2575,7 +2575,7 @@
           "detail": "Ambos os gates terminaram com sucesso em 2026-11-29. O audit VIS-002 cobre 24 contextos de rota/viewport/tema/engine; o audit semântico produziu o artifact public-contrast-semantic (ID 15294999813, SHA-256 db48ecf4d264d9a9cc6d49057da0730fa349f5da2da4868f4d1b8de9a69a85df). A comparação de 636c84e...8881173 encontrou alteração em app/styles.css, que pode mudar a cascata global. Portanto a execução antiga demonstra capacidade e resultado histórico, mas não prova a classificação da CSSOM no head atual; nenhum par incerto foi promovido a falha, e não há afirmação de regressão atual."
         }
       ],
-      "nextAction": "Executar ambos os workflows em development@8881173 (incluindo revisão do relatório de pares e estados) ou no próximo head que inclua uma alteração relevante. O botão Run workflow não foi exposto nesta sessão e o conector GitHub disponível é somente leitura; depois da execução, registrar pares mensuráveis/incertos, regressões/melhorias e conferir VIS/G2/G3."
+      "nextAction": "Após a integração desta correção em development, confirmar os dois disparos no SHA exato, revisar o relatório de pares/contextos e registrar mensuráveis/incertos, regressões/melhorias e crosswalk VIS/G2/G3; se algum disparo não ocorrer, resolver o runner/política antes de concluir."
     },
     {
       "order": 52,
