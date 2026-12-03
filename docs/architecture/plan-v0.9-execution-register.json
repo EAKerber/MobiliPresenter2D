@@ -1905,9 +1905,14 @@
           "source": "Current exact tree readback and PR #887 hosted WebKit check",
           "sha": "c46443b9fd1bb2128d1a9b55b70288a3ddfae71d",
           "detail": "At main@03245cd333ec74a261bdc234dc3af2113514a559/tree 205aa24569bb064eed8ef38d0fbe85ac350bc058 and development@c46443b9fd1bb2128d1a9b55b70288a3ddfae71d/tree 4dc7f4b6be35891a918bfa02f574f34549664e47 (complete, untruncated recursive trees), file-level delta is 6 main-only, 559 development-only, 99 shared-different, 728 shared-same; the six main-only paths are governance/operations plus one historical ARC-13 report, not product runtime. PR #887 head 5ebfd523bd0f925d0ab61fb3ad67b30391468ebc has the same tree as current development and exact READY Deploy Preview 6b11c4904c4980afee4841e7. Hosted WebKit check 144540692906 passed on the exact head; local public-nav-contract passed 124 scenarios across Chromium and WebKit. This closes only hosted WebKit execution proof; semantic disposition of remaining material deltas remains open."
+        },
+        {
+          "source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md",
+          "sha": "75c841e4876d3d75ed47d941b8e9a903b3f2861e",
+          "detail": "Current exact full-tree readback at main@03245cd and development@a252c7c: 953/1,738 paths, 6 main-only, 791 development-only, 135 shared-different and 812 shared-identical. No app path exists only on main; app has 36 shared-different paths and two development-only paths. Four exact residual files were dispositioned: published V3 reader/tests are a validated development evolution; Viewer integration note is dated documentation; Viewer styles were extracted to a shared sheet, with exact visual parity kept unknown. The development app tree is identical to the prior exact GIT-003 capture at c46443b, preserving applicable source/gate evidence. GIT-003 remains partial for remaining path families and tests/workflows/docs."
         }
       ],
-      "nextAction": "The exact hosted WebKit proof is complete for the public navigation gate: PR #887 head 5ebfd523 and its Deploy Preview passed; the merged development tree is identical. Continue classifying the remaining material changed paths by consumer and linked obligation; retain GIT-003 partial until this content-level disposition is complete."
+      "nextAction": "Continue the remaining exact shared-path and test/workflow/documentation dispositions by consumer and intention. Keep the no-main-only-runtime finding scoped to the current refs; preserve UNKNOWN for unmeasured Viewer/Configurator CSS equivalence and do not merge the trees."
     },
     {
       "order": 27,
