@@ -6,6 +6,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/public-navigation-browser-zoom.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -39,6 +40,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/public-navigation-browser-zoom.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -93,6 +95,7 @@ jobs:
           node --check app/landing/header-menu.js
           node --check app/how-it-works/how-it-works.js
           node --check tests/ci/public-navigation-semantic-browser.mjs
+          node --check tests/ci/public-navigation-browser-zoom.mjs
           node --test tests/arc03c-source-authority.test.mjs
           npm run pages:check
           node tests/public-cutover-contract.cjs
@@ -116,3 +119,7 @@ jobs:
         env:
           NODE_PATH: /tmp/m2d-public-nav/node_modules
         run: node tests/ci/public-navigation-semantic-browser.mjs
+      - name: Verify real Chromium 200% and 400% zoom on three public routes
+        env:
+          NODE_PATH: /tmp/m2d-public-nav/node_modules
+        run: node tests/ci/public-navigation-browser-zoom.mjs
