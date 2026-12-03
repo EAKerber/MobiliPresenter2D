@@ -3966,6 +3966,11 @@
           "source": "Product PR #875 exact-head Admin browser proof for authored object-content names",
           "sha": "69210f189d49596d0f37f627ee0f8bb21754a117",
           "detail": "Admin hierarchy browser run 47152635661 passed at this exact head. Public name, description, benefits, components and requirements were discoverable as textboxes by their catalog accessible names. The existing V5 scenario retained draft-only behavior, explicit Save, normalized full-document readback and reload; responsive layout run 47152635618 also passed. PR #875 was squash-integrated into development at 725f49539f765dc5fef7fef18069286bcd0211fb; main unchanged. No free-text validation is claimed; CMP-017/DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #877 exact-head Admin browser proof for stage-limit error feedback",
+          "sha": "51fd753a2a180ea32c5443ff3a32efacd96e1366",
+          "detail": "Admin browser run 47154117415 passed at this exact head: the 13th stage was rejected, 12 remained, the catalog message used data-kind=error, and no configuration write occurred. Plan/inventory run 47154117602 and V5 Save/readback gate passed. PR #877 was squash-integrated into development at 43a164c65da293548376df17aeecc6f899e63aed; main unchanged. CMP-017/DOM-009 remain partial."
         }
       ],
       "nextAction": "Continue with the next unverified hierarchy or shell control family from the CMP-017 inventory. Select one meaningful accessible-name or validation gap not already covered, reuse the Admin browser gates, and keep runtime/domain ownership and DOM-009 separate; leave CMP-017 partial."
