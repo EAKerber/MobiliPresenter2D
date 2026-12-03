@@ -40,21 +40,26 @@
       "title": "Avaliar desativação dos Deploy Previews automáticos",
       "chapter": "VIII",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "planState": "done",
+      "reconciliation": "done",
+      "local": "not_applicable",
+      "development": "not_applicable",
+      "main": "not_applicable",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Netlify UI: Developer settings > Branches and deploy contexts, with read-only deploy history",
           "sha": "02fe564cadf6f7b643b19b24d6cb50b37377305a",
           "detail": "Read-only observation on 2026-11-29: production branch is main; branch deploys are limited to the production branch; Deploy Previews are enabled for pull requests against main / branch-deploy branches. Netlify deploy history included READY previews for codex/git002-archive-stale-resume-pointers-20261129 (6b0c4be04448522ad26f0e9e) and codex/public-nav-contract-main-20261129 (6b0ba0c1a23155b5c763b973). This matches the user's prior decision to enable previews; no setting was changed. Current preview usage/cost was not measured, so the disablement evaluation remains partial."
+        },
+        {
+          "source": "Avaliação de custo e dependências de Deploy Previews, leitura somente, Netlify/GitHub e documentação oficial",
+          "sha": "e43281d052d0276a29da63fa38b8b23a89e4ee1c",
+          "detail": "Readback em 2026-12-03: Deploy Previews permanecem habilitados para PRs contra main e branch-deploy; produção continua ligada a main; branch deploys limitados a main; deploy previews de terceiros exigem aprovação; retenção automática de 30 dias. O plano Free Legacy mostra US$0 no momento e 52/300 build minutes e 0 KB/100 GB de banda (totais do team, não custo por preview). Consulta de observabilidade de 24h para codex/tst011-viewer-contract-main-20261203 retornou zero requests; o preview #845 READY no head exato levou 21 s. Não há atribuição histórica de consumo por preview, então custo marginal individual não foi demonstrado. As workflows public-routing-before-clerk e dom010-preview-v5-fixture dependem do Deploy Preview exato para smoke público/fixture autenticado; UX-04 e o gate de preço em development são locais/offline. GitHub não tem rulesets nem proteções/required checks em development no readback. Recomendação operacional: manter as prévias automáticas já aprovadas pelo usuário, reservar a validação exata para mudanças hospedadas e não desativar builds globalmente; nenhuma configuração foi alterada. Avaliação concluída sem executar OPS-NET-002."
         }
       ],
-      "nextAction": "Preservar Deploy Previews automáticos para PRs contra main, conforme à decisão atual do usuário. A política observada está registrada; só reabrir a avaliação de desativação se a necessidade mudar ou houver evidência concreta de custo/uso que justifique o trade-off."
+      "nextAction": "Manter Deploy Previews habilitados conforme a decisão explícita do usuário. Reabrir somente com nova evidência de custo/uso ou mudança nas dependências de gate; alterações de configuração pertencem ao OPS-NET-002."
     },
     {
       "order": 3,
@@ -3538,9 +3543,14 @@
           "source": "Product PR #843 exact-head verification and development integration",
           "sha": "f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf",
           "detail": "PR #843 added exact module/finish/public-state allowlists to the priced 0.2 projection and Viewer consumer contract, hostile administration/margin exclusion, and ON/OFF responsive checks at 320px. The Viewer base-price publication contract workflow run 47004194191 passed on this exact head, including Chromium/WebKit 320/390/1366px, themes and publication states; development integration is squash ab64ab762acaf5842ec2e31d0b4bfabc3f953958. Test-only change; no hosted database, email, or Production write."
+        },
+        {
+          "source": "Product PR #845 integrada em main; gate exato, pós-merge e produção",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+          "detail": "PR #845 foi squash-integrada em main no commit 03245cd em 2026-12-03. Alterou somente três arquivos de teste do contrato público de preço (allowlist do DTO/projeção e layout de 320 px), sem código runtime. O gate Viewer base-price publication contract passou no head exato 680626216e9cd20bd57095c007959960a7187f45; Deploy Preview 6b10ba7987df06d60616404c ficou READY no mesmo head. Pós-merge, Production Netlify 6b10e7c2c5ba5d73e261945f ficou READY no commit de merge, com runtime inalterado. No pós-merge, Supabase Preview falhou por timeout de conexão ao Postgres; nenhum arquivo Supabase mudou na PR, então isso não invalida o gate de preço, mas a falha é registrada e não foi reexecutada. Isso acrescenta cobertura e evidência de publicação em main, mas TST-011 continua parcial: os contratos de dados persistidos e fluxos protegidos Buyer/session/grant ainda exigem fechamento próprio; a prévia #845 não os cobre."
         }
       ],
-      "nextAction": "development agora tem prova exata da allowlist do DTO 0.2, exclusão de regras/margens/admin e layout ON/OFF em 320px (run 47004194191 no head f6b3a0e, integrado em ab64ab7). Reconciliar a implementação/testes contra main e preservar a evidência hosted de Buyer/grants como obrigação separada."
+      "nextAction": "Preservar cobertura de publicação/preço no main (PR #845) e manter TST-011 parcial até fechar as obrigações de leitura pública e downstream persistido; validar separadamente Buyer/session/grants e não atribuir a falha Supabase Preview a mudanças inexistentes na PR."
     },
     {
       "order": 82,
