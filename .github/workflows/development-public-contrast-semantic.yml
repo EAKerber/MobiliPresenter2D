@@ -1,15 +1,60 @@
 name: Development public contrast semantic audit (read-only)
 on:
+  pull_request:
+    branches:
+      - development
+    paths:
+      - 'tests/ci/public-text-contrast-semantic.mjs'
+      - 'tests/ci/vis002-context-pin.test.mjs'
+      - 'design-system/pins/vis-002/context-v0.3.0/**'
+      - 'app/design-system/vis002c-long-copy-light-v0.3.0.css'
+      - 'app/index.html'
+      - 'app/about/index.html'
+      - 'app/how-it-works/index.html'
+      - 'architecture/pages/root.page.html'
+      - 'architecture/pages/about.page.html'
+      - 'architecture/pages/how-it-works.page.html'
+      - 'app/public-theme.css'
+      - 'app/ui-theme.css'
+      - 'app/landing/landing.css'
+      - 'app/about/about.css'
+      - 'app/how-it-works/how-it-works.css'
+      - 'app/core/ui-theme.js'
+      - 'app/core/ui-copy.js'
+      - 'app/landing/landing.js'
+      - 'app/landing/data.js'
+      - 'app/about/about.js'
+      - 'app/how-it-works/how-it-works.js'
+      - 'scripts/compile-primary-pages.mjs'
+      - 'package.json'
+      - '.github/workflows/development-public-contrast-semantic.yml'
   push:
     branches:
       - development
     paths:
       - 'tests/ci/public-text-contrast-semantic.mjs'
+      - 'tests/ci/vis002-context-pin.test.mjs'
       - 'design-system/pins/vis-002/context-v0.3.0/**'
+      - 'app/design-system/vis002c-long-copy-light-v0.3.0.css'
+      - 'app/index.html'
+      - 'app/about/index.html'
+      - 'app/how-it-works/index.html'
+      - 'architecture/pages/root.page.html'
+      - 'architecture/pages/about.page.html'
+      - 'architecture/pages/how-it-works.page.html'
+      - 'app/public-theme.css'
+      - 'app/ui-theme.css'
       - 'app/landing/landing.css'
       - 'app/about/about.css'
       - 'app/how-it-works/how-it-works.css'
-      - 'app/styles.css'
+      - 'app/core/ui-theme.js'
+      - 'app/core/ui-copy.js'
+      - 'app/landing/landing.js'
+      - 'app/landing/data.js'
+      - 'app/about/about.js'
+      - 'app/how-it-works/how-it-works.js'
+      - 'scripts/compile-primary-pages.mjs'
+      - 'package.json'
       - '.github/workflows/development-public-contrast-semantic.yml'
   workflow_dispatch:
 permissions:
@@ -49,6 +94,7 @@ jobs:
         env:
           NODE_PATH: /tmp/m2d-public-contrast/node_modules
           PUBLIC_AUDIT_ORIGIN: http://127.0.0.1:8123
+          PUBLIC_AUDIT_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: node tests/ci/public-text-contrast-semantic.mjs
       - uses: actions/upload-artifact@v4
         if: always()
