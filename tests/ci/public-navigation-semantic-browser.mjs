@@ -1,4 +1,4 @@
-// Semantic, localhost-only public navigation test.
+// Semantic public navigation test: loopback by default, or one exact hosted preview in explicit WebKit mode.
 // Derived from P-COMP-01 behavioral goals without differential snapshots.
 // No production request, browser auth, grant, external script, or Netlify deploy.
 import assert from "node:assert/strict";
@@ -9,7 +9,18 @@ import path from "node:path";
 const require=createRequire(import.meta.url);
 const {chromium,webkit}=require("playwright");
 
-const BASE=process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123";
+const BASE_URL=new URL(process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123");
+const BASE=BASE_URL.origin;
+const HOSTED_WEBKIT=process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1";
+if(HOSTED_WEBKIT){
+  assert.equal(process.env.M2D_PUBLIC_ENGINES,"webkit","hosted preview mode is WebKit-only");
+  assert.equal(BASE_URL.protocol,"https:","hosted preview must use HTTPS");
+  assert.match(BASE_URL.hostname,/^[a-f0-9]{24}--mobilipresenter2d\.netlify\.app$/,"hosted preview must use one immutable Netlify deploy origin");
+  assert.equal(BASE_URL.username+BASE_URL.password+BASE_URL.search+BASE_URL.hash,"","hosted preview URL must not carry credentials or extra state");
+}else{
+  assert.equal(BASE_URL.protocol,"http:","local mode must use loopback HTTP");
+  assert.ok(["127.0.0.1","localhost","[::1]"].includes(BASE_URL.hostname),"local mode is restricted to loopback");
+}
 const ROUTES=[
   {path:"/",active:"/#ambientes",kind:"primary"},
   {path:"/about/",active:"/about/",kind:"primary"},
@@ -39,10 +50,10 @@ for(const [engineName,engine] of ENGINES){
         const firstClickCase=path==="/"&&width===390&&theme==="light";
         const context=await browser.newContext({viewport:{width,height:844},
           reducedMotion:firstClickCase?"no-preference":"reduce",locale:"pt-BR",serviceWorkers:"block"});
-        // Keep all network traffic on the localhost static fixture.
+        // Allow only the selected loopback fixture or the exact immutable preview origin.
         await context.route("**/*",async route=>{
           const url=new URL(route.request().url());
-          if(url.protocol==="data:" || (url.hostname==="127.0.0.1" && url.port==="8123"))
+          if(url.protocol==="data:" || url.origin===BASE_URL.origin)
             await route.continue();
           else await route.abort("blockedbyclient");
         });
