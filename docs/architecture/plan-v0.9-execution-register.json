@@ -443,9 +443,14 @@
           "source": "Product ARC-11 Admin V5→public Viewer price evidence crosswalk (PR candidate)",
           "sha": "dbf1fb0fcf9eab3de6a5173d573e91fa41217285",
           "detail": "Adds one end-to-end ARC-11 evidence row linking Admin V5 authoring, published projection, Buyer endpoint, public Viewer and distinct assertions. Historical PR #798 exact-preview ON/OFF readback is linked and bounded; it proves preview behavior at that head, not current-development execution, provider-backed grants or standalone DTO shape. No canonical ID count or status changed. The same matrix refresh aligns older ARC-12/ARC-15 pins for the shared Buyer endpoint to the exact current blob; no runtime source changed."
+        },
+        {
+          "source": "Product ARC-12 Admin V5 save/readback evidence slice (PR candidate)",
+          "sha": "6f591d25bb76dcb04043aa942d87210a66e9e018",
+          "detail": "Adds a bounded ARC-12 row linking current development V5 domain normalization, compare-and-set normal save/readback, the Admin consumer, and the existing exact browser/unit assertions. The browser fixture uses synthetic Identity/storage; this is not hosted provider persistence or Buyer grant/session proof. Candidate gates and integration are pending; ARC-12 remains partial and the canonical 125-ID denominator is unchanged. The first PR candidate run exposed a recursive self-pin in the matrix validator; it now identifies its own execution by the exact workflow checkout HEAD while all other evidence pins remain content-addressed."
         }
       ],
-      "nextAction": "Maintain the single ARC-11 end-to-end price criterion unless a canonical standalone DTO obligation is established. Continue ARC-12 Admin save/readback current-source proof and keep provider-backed Buyer Identity/grant/session as a separate UNKNOWN family."
+      "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."
     },
     {
       "order": 6,

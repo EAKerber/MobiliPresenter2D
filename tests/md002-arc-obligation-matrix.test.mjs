@@ -53,6 +53,19 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
     assert.ok(row.hostedEvidence.previewHead && row.hostedEvidence.limitations);
   }
 
+
+  const adminSaveSlices = matrix.entries.find(entry => entry.id === "ARC-12")?.obligationSlices || [];
+  assert.deepEqual(adminSaveSlices.map(row => row.id), ["ARC-12-admin-v5-save-readback"]);
+  for (const row of adminSaveSlices) {
+    assert.equal(row.canonicalDenominator, false);
+    assert.ok(row.acceptanceGranularity.includes("does not include a real hosted Identity/Blob provider"));
+    for (const item of [...row.steps, ...row.assertions]) {
+      assert.equal(pins.get(item.path), item.blobSha, `${row.id}: ${item.path} has an exact evidence pin`);
+    }
+    assert.ok(row.assertions.some(item => item.path === "app/tools/test-v5-normal-save.js"));
+    assert.ok(row.assertions.some(item => item.path === "tests/admin-v5-save-browser.cjs"));
+  }
+
   assert.ok(pins.size >= 80, "the ARC matrix covers at least 80 distinct evidence paths");
   assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 
@@ -60,10 +73,14 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
     const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${path}`], { encoding: "utf8" }).trim();
     assert.equal(actualBlob, expectedBlob, `${path} changed; refresh the MD-002 crosswalk before merging`);
   }
-  for (const item of [matrix.matrixValidation.test, matrix.matrixValidation.workflow]) {
-    assert.match(item.blobSha, /^[a-f0-9]{40}$/, `${item.path} has a full blob pin`);
-    const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${item.path}`], { encoding: "utf8" }).trim();
-    assert.equal(actualBlob, item.blobSha, `${item.path} changed; refresh the MD-002 validation pin`);
-  }
+  assert.equal(matrix.matrixValidation.test.path, "tests/md002-arc-obligation-matrix.test.mjs");
+  assert.equal(
+    matrix.matrixValidation.test.identity,
+    "executed from exact workflow checkout HEAD; content hash omitted because a file cannot pin its own blob hash"
+  );
+  const item = matrix.matrixValidation.workflow;
+  assert.match(item.blobSha, /^[a-f0-9]{40}$/, `${item.path} has a full blob pin`);
+  const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${item.path}`], { encoding: "utf8" }).trim();
+  assert.equal(actualBlob, item.blobSha, `${item.path} changed; refresh the MD-002 validation pin`);
 
 });
