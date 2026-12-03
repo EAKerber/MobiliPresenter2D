@@ -2368,12 +2368,12 @@
       "title": "Classificar os 98 pares incertos",
       "chapter": "III",
       "priority": "P1",
-      "planState": "not_started",
-      "reconciliation": "partial",
+      "planState": "in_progress",
+      "reconciliation": "done",
       "local": "partial",
       "development": "partial",
       "main": "partial",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2390,9 +2390,24 @@
           "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
           "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
           "detail": "Recorte runtime atual no Configurador local: em 320/390/1366 foram 16 registros incertos por tema; em 768, 17. Todos foram sinalizados por backdrop-filter no ancestral; zero falhas de razão calculada no scanner. Esses totais incluem nós pai/filhos e usam larguras diferentes da captura histórica 390/1050/1366; não são uma classificação nem substituem os 98 registros históricos."
+        },
+        {
+          "source": "CSS-01 per-observation classification artifact; historical DS-05A capture",
+          "sha": "a405dff0b77ec3780cd8bcfb313dbad76e9be461",
+          "detail": "Added docs/architecture/css-01-uncertain-cases-2026-12-02.json with 98 deterministic IDs preserving every historical DS-05A row across six viewport/theme states. Grouped as 72 flow-step text records, 18 #configurationValue descendants, 6 #nextStepButton records and 2 #mobileSceneRepin records; 21 exact DOM paths and 17 distinct text contents. The flow-step parent textContent overlaps its number/label descendants; retained all rows and marked the relationship. All 98 are U3 from backdrop-filter; historical computed ratios 4.94–16.09, zero computed failures. This is CSSOM in a synthetic historical fixture, not painted-pixel proof or current-runtime validation."
+        },
+        {
+          "source": "Exact current Product main/development selector readback for historical U3 families",
+          "sha": "e8f95e18dff63b2d7111d69d050b32a5ae5f0b0f",
+          "detail": "Both exact refs retain .flow-nav and .flow-actions[data-bottom-dock-enabled=true] with backdrop-filter: blur(10px); source file blobs are main 02c82a1a925c5b672a2e625b861b4a79f2630f43 and development 95c0f6e0b4819244fc588ba69c22f80199cfd293. This confirms selector persistence only; exact painted contrast remains pending."
+        },
+        {
+          "source": "CSS-00 current recut integrity review",
+          "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
+          "detail": "The 2026-12-02 local Config recut reports 16/17 uncertain observations per theme at 320/390/768/1366 and zero computed ratio failures, all flagged backdrop-filter. Its source commit is 485e78c38eaff6a316b1f0c0cdb478c4ab3ef59f; workingTreeRawBlobSha1 differs from canonicalGitBlobSha1, so the recut is retained as a diagnostic lead, not proof for the exact current head."
         }
       ],
-      "nextAction": "Classificar as ocorrências históricas preservadas por rota, elemento visível, consumidor e cadeia de pintura; reconhecer sobreposição pai/filho sem descartar estados distintos. Medir pseudo-elementos compactos e regiões com backdrop-filter no código integrado e nos estados relevantes, separando fixture local de validação hospedada; avaliar cada pacote afetado e manter pendências explícitas."
+      "nextAction": "A classificação documental dos 98 registros está completa: cada linha tem classe U3, estado, rota/componente, cadeia de fundo, estado de fonte, impacto explícito em pacotes e prova pendente. Para concluir CSS-01, obter repetição limpa em exact-head atual sem candidate patch e capturar pixels somente nas regiões flow-nav/dock com backdrop-filter; comparar CSSOM e pintura. Manter CSS-01 parcial até essa prova e revisar o impacto no mapa G2/G3/G4."
     },
     {
       "order": 44,
