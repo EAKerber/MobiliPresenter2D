@@ -3976,9 +3976,14 @@
           "source": "Product PR #879 exact-head Admin browser proof for polite save feedback",
           "sha": "cf1a210cdd8eb117e63a32e513b0b13325ca1739",
           "detail": "Admin browser run 47155107763 passed at this exact head. The existing stage-limit error scenario verifies the message text, data-kind=error and aria-live=polite on #saveMessage; this proves the DOM live-region attributes, not screen-reader behavior. Plan/inventory run 47155107615 and V5 Save/readback browser gate passed. PR #879 was squash-integrated into development at 4adf9a8aa9ec990a9856cb8c36484e3eb54702d6; main unchanged. CMP-017/DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #881 exact-head Admin browser proof for service load alert semantics",
+          "sha": "52244b3a4b6b945f0a5ba6f803cb4caf99f7532b",
+          "detail": "Admin browser run 47156650218 passed at this exact head. On the existing 503 path, one visible role=alert contains the catalog load-failure copy; the retry action and recovery remain covered. Plan/inventory run 47156650181 and V5 Save/readback browser passed. This proves browser DOM role/content, not screen-reader experience. PR #881 was squash-integrated into development at a06eb78cf2f35a629bb08bca7672c4175e43b460; main unchanged. CMP-017/DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue auditing the remaining Admin shell/access/publication controls for one meaningful untested semantic behavior. Reuse existing gates, do not infer screen-reader behavior from DOM attributes, and keep underlying auth, publication lifecycle and DOM-009 contracts separate; CMP-017 stays partial."
+      "nextAction": "Continue reviewing remaining controls in the CMP-017 inventory for distinct untested meaning, access, or validation. Reuse existing gates and avoid extending DOM assertions into claims about hosted auth, publication consumption or assistive-technology behavior; keep CMP-017 partial until its full DoD is proven."
     },
     {
       "order": 92,

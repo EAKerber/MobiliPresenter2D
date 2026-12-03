@@ -65,7 +65,7 @@ Leitura do procedimento v0.9 contra Product development@07dbc61e6db9d31728801599
 | Dados de objeto e assets | Título, descrição, benefícios, componentes, requisitos, dimensões e seleção de assets (data-object-*, data-module-dimension, data-dimension-axis, data-asset-object-id) | CMP-017 registra superfície e estado acessível; os cinco campos de conteúdo têm nomes consultados por papel e rótulo no gate #875, enquanto autoria/projeção V5 se relaciona a DOM-001/002/009; texto fixo a LOC-005/006; proveniência de assets a TST-018. |
 | Estrutura hierárquica | Rótulos e componentes de etapa/grupo/seção, posição, ordem, remoção, divisão e mescla (data-stage-*, data-group-*, data-section-*, data-place-*, data-move-*, data-remove-*, data-split-*, data-merge-*) | Além dos testes de estrutura, a fronteira de 12 etapas verifica rejeição da 13ª, quantidade preservada, mensagem `data-kind=error` e ausência de gravação; sem compartilhar regra de domínio por semelhança visual. Estrutura/ordem ficam em DOM-006/009. |
 | Materiais e regras | Definição de material/grupo (data-material-*), dependências/eventos (data-dependency-*, data-event-*) e regras de preço (data-price-*) | DOM-001/002/006/008/009/014 são contratos relacionados conforme o caminho. CMP-017 não absorve schema, validação, autoria, cálculo ou execução dessas regras. |
-| Shell, acesso e publicação | Abas/navegação (data-admin-tab, data-object-tab), recuperação/revelação de senha, salvar/publicar e feedback | O feedback global tem `aria-live=polite` protegido por teste no estado de erro, além de cópia e `data-kind`; auth/publicação/lifecycle continuam nos contratos próprios (DOM-004/009/TST-009, CMP-010 e IDs relacionados). CMP-017 não redefine permissões nem persistência. |
+| Shell, acesso e publicação | Abas/navegação (data-admin-tab, data-object-tab), recuperação/revelação de senha, salvar/publicar e feedback | O feedback global tem `aria-live=polite` protegido por teste; a falha 503 de carregamento é consultada por papel `alert` com mensagem e retry. Auth/publicação/lifecycle continuam nos contratos próprios (DOM-004/009/TST-009, CMP-010 e IDs relacionados). CMP-017 não redefine permissões nem persistência. |
 
 ### Disposição de equivalência visual
 
@@ -129,6 +129,12 @@ Leitura no Product `development@78a4b64f7652548c4f2cf077ee7cb5d50831d4e9`. Esta 
 - No head exato `cf1a210cdd8eb117e63a32e513b0b13325ca1739`, Admin browser run `47155107763` passou. No erro de limite de etapas, a suíte verifica mensagem, `data-kind=error` e `aria-live=polite` em `#saveMessage`.
 - Plan/inventory passaram no run `47155107615`; o browser V5 de Save/readback também passou. Isso prova o atributo e a atualização correspondente no DOM, não uma avaliação com leitor de tela.
 - PR #879 foi squash-integrada em `development` no commit `4adf9a8aa9ec990a9856cb8c36484e3eb54702d6`; `main` permaneceu intacta. CMP-017 e DOM-009 seguem parciais.
+
+### Atualização da PR #881 — papel acessível do alerta de carregamento
+
+- No head exato `52244b3a4b6b945f0a5ba6f803cb4caf99f7532b`, Admin browser run `47156650218` passou. No caminho 503, o erro de carregamento é visível por papel acessível `alert` e contém o texto catalogado; a ação de retry e a recuperação continuam cobertas.
+- Plan/inventory run `47156650181` e o browser V5 de Save/readback passaram. A asserção prova papel/DOM no navegador automatizado, não a experiência de leitor de tela.
+- PR #881 foi integrada por squash em `development` no commit `a06eb78cf2f35a629bb08bca7672c4175e43b460`; `main` permaneceu intacta. CMP-017/DOM-009 seguem parciais.
 
 ### Fecho desta reconciliação
 
