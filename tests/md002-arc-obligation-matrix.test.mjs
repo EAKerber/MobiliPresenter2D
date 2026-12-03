@@ -42,6 +42,17 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
     }
   }
   assert.equal(matrix.denominatorDisposition.canonicalPlanIdsChanged, false);
+  const priceSlices = matrix.entries.find(entry => entry.id === "ARC-11")?.obligationSlices || [];
+  assert.deepEqual(priceSlices.map(row => row.id), ["ARC-11-admin-v5-viewer-price"]);
+  for (const row of priceSlices) {
+    assert.equal(row.canonicalDenominator, false);
+    assert.ok(row.acceptanceGranularity.includes("One end-to-end consumer criterion"));
+    for (const item of [...row.steps, ...row.assertions]) {
+      assert.equal(pins.get(item.path), item.blobSha, `${row.id}: ${item.path} has an exact evidence pin`);
+    }
+    assert.ok(row.hostedEvidence.previewHead && row.hostedEvidence.limitations);
+  }
+
   assert.ok(pins.size >= 80, "the ARC matrix covers at least 80 distinct evidence paths");
   assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 
