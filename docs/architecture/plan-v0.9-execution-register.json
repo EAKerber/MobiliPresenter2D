@@ -592,9 +592,14 @@
           "source": "Product PR #843/#845 exact workflow reachability readback",
           "sha": "680626216e9cd20bd57095c007959960a7187f45",
           "detail": "Changed-path PRs for tests/viewer-base-price-publication.test.cjs, tests/ci/viewer-price-wire-contract.test.cjs and tests/viewer-base-price-browser-gate.mjs reached the existing Viewer price contract workflow on both destinations: development run 47004194191 passed at exact head f6b3a0e; main-target PR #845 run 47005203074 passed at exact head 6806262. Both ran the expected price-contract job and cross-engine browser step. This proves reachability for this Viewer slice only; it does not establish required-check policy or map the other workflows."
+        },
+        {
+          "source": "Product PR #862 exact plan/inventory reachability and current workflow inventory",
+          "sha": "575abfd306758343efee20bc055844022b9f6950",
+          "detail": "PR #862 against development@41547217 changed the execution register and current inventory only. On exact head 575abfd, the development-test-impact-plan workflow emitted `plan` and `inventory`, both success; the candidate-layer workflow inventory reports zero workflow-definition changes. This proves reachability for these inventory paths only. It does not explain the missing plan checks on #806/#807, whose cause remains UNKNOWN, and does not justify filter changes or gate consolidation."
         }
       ],
-      "nextAction": "A reachability do Viewer price-contract foi comprovada em PRs contra main e development. Completar o mapa restante dos 67 workflows por trigger→comando→fixture→assertion→contrato/risco e verificar reachability sem inferir redundância; obter runs comparáveis antes de propor consolidação."
+      "nextAction": "A reachability está observada para o slice Viewer price e para os paths do inventário em #862. Completar o mapa dos workflows restantes por trigger→comando→fixture→assertion→contrato/risco, preservar UNKNOWN para #806/#807 e obter runs comparáveis antes de propor qualquer consolidação."
     },
     {
       "order": 8,
@@ -1076,9 +1081,14 @@
           "source": "Product PR #634 candidate workflow and post-#807 TST-001 inventory readback",
           "sha": "f488898923390ff52e00afe13f2b3cb449bcec47",
           "detail": "Exact candidate-layer evidence: #634 targets main@7ed8afca and head d8695cfc (19 ahead, 0 behind); its nine-file diff adds dom010-preview-v5-fixture.yml. Actions run #46341149936 was pull_request:synchronize on that exact head; fixture-contract passed, applicable browser/static checks passed and Deploy Preview status was success. This resolves candidate workflow readback for #634 only, not the command/assertion/contract/result crosswalk. The refreshed post-#807 push inventory run #46934693604 passed on development@f488898; inventory job 143652991806 uploaded artifact 15636611840 (58,912 bytes, sha256:753a7803d875b77b8e934f018b82104164691719912b60ac8b35b8750ad4b111). The PR-only plan job was skipped on push by design."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
+          "sha": "34bad2a955e76ee014d4d0a277f0049055c6274d",
+          "detail": "The existing workflow inventory generator read exact Product main@03245cd/tree 205aa245 and development@41547217/tree 56077cad, plus PR #862 candidate@575abfd/tree e446db22 and the one open PR. It records 29 main workflows, 67 development workflows, 27 shared, 2 main-only, 40 development-only, 89 unique definitions, zero parser warnings and zero workflow changes in the candidate. Event declarations on development: pull_request 34, push 60, workflow_dispatch 53, pull_request_target 1, schedule 1. This is a current structural inventory; assertion-to-contract/result mapping remains unfinished."
         }
       ],
-      "nextAction": "Continue the unfinished command/assertion/contract/result crosswalk from the exact workflow inventory; keep candidate-layer evidence for #634 scoped to that PR."
+      "nextAction": "Continue the command→assertion→contract/risk/result crosswalk from the exact live inventory, beginning with critical Admin/V5/Buyer and theme/asset contracts. Keep generated reachability data distinct from assertion sufficiency and preserve #634 evidence within its successor/fixture scope."
     },
     {
       "order": 20,
