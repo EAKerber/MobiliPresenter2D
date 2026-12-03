@@ -2564,18 +2564,23 @@
       "planState": "in_progress",
       "reconciliation": "partial",
       "local": "unknown",
-      "development": "partial",
+      "development": "done",
       "main": "unknown",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "GitHub Actions: Development VIS-002 run #13 (47018755857) e Development public contrast semantic run #11 (46224966130), ambos no SHA development@636c84e",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "Ambos os gates terminaram com sucesso em 2026-11-29. O audit VIS-002 cobre 24 contextos de rota/viewport/tema/engine; o audit semântico produziu o artifact public-contrast-semantic (ID 15294999813, SHA-256 db48ecf4d264d9a9cc6d49057da0730fa349f5da2da4868f4d1b8de9a69a85df). A comparação de 636c84e...8881173 encontrou alteração em app/styles.css, que pode mudar a cascata global. Portanto a execução antiga demonstra capacidade e resultado histórico, mas não prova a classificação da CSSOM no head atual; nenhum par incerto foi promovido a falha, e não há afirmação de regressão atual."
+        },
+        {
+          "source": "GitHub Actions on the exact development head: VIS-002 run #14 (47020552836) and public semantic contrast run #12 (47020552722)",
+          "sha": "9495a15d464f6e21449ced13452893bd2fe5924f",
+          "detail": "Both audits completed successfully on development@9495a15 after adding app/styles.css to each workflow's path filter. VIS-002 logged PASS for all 24 route/viewport/theme/engine contexts (3 public routes × 2 widths × 2 themes × 2 engines) and completed with 10 scoped approved consumers. The semantic audit reported 36 scenarios, 48 approved checks, 424 pass, 0 candidate regressions, 32 unverified, and 0 missing; artifact public-contrast-semantic (ID 15677984189, SHA-256 df1a7e52c053ac00edfe2996a6a3b6db7e760b0a821309d8ca5f58354ba09622). The 32 unverified pairs remain explicit uncertainty, not confirmed failures; the gates do not claim full-site compliance. No product CSS was changed, so no candidate visual change was authorized or published."
         }
       ],
-      "nextAction": "Após a integração desta correção em development, confirmar os dois disparos no SHA exato, revisar o relatório de pares/contextos e registrar mensuráveis/incertos, regressões/melhorias e crosswalk VIS/G2/G3; se algum disparo não ocorrer, resolver o runner/política antes de concluir."
+      "nextAction": "Carry the scoped result into the G2/G3 crosswalk. Preserve the 32 unverified contexts as uncertainty; revisit them only if scope or an authorized CSS candidate changes. Keep main unknown until separately gated and authorized."
     },
     {
       "order": 52,
