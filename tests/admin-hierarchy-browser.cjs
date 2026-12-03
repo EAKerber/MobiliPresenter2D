@@ -974,6 +974,15 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await targetPager.locator("button").first().click();
   await targetPager.locator("button").first().click();
   const frontPicker = targetCard.locator(".multi-picker");
+  if (!await frontPicker.evaluate((details) => details.open)) await frontPicker.locator("summary").click();
+  const sampleMaterialOption = frontPicker.locator('input[type="checkbox"]').first();
+  const sampleMaterialName = await sampleMaterialOption.evaluate((input) => input.labels?.[0]?.textContent?.trim() || "");
+  assert.ok(sampleMaterialName, "material-association option has a visible label");
+  assert.equal(
+    await frontPicker.getByRole("checkbox", { name: sampleMaterialName, exact: true }).count(),
+    1,
+    "material-association option exposes its visible label as an accessible name"
+  );
   while (await frontPicker.locator('input[type="checkbox"]:checked').count() > 1) {
     if (!await frontPicker.evaluate((details) => details.open)) await frontPicker.locator("summary").click();
     const checkedMaterial = frontPicker.locator('input[type="checkbox"]:checked').first();
