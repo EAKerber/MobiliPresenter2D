@@ -441,9 +441,47 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1],
     "manual primary-tab activation moves the roving tab stop to the selected tab");
   assert.equal(await primaryAdminTabs.locator('[data-admin-tab="objects"]').getAttribute("aria-selected"), "true", "object tab behavior and selection remain intact");
-  await page.locator('[data-object-tab="assets"]').click();
-  await page.waitForSelector('[data-object-panel="assets"]:not([hidden])');
-  assert.equal(await objectTabs.locator('[data-object-tab="assets"]').getAttribute("aria-selected"), "true", "nested object tab behavior and selection remain intact");
+  const objectTabButtons = objectTabs.locator('[role="tab"]');
+  const contentObjectTab = objectTabs.locator('[data-object-tab="content"]');
+  const assetsObjectTab = objectTabs.locator('[data-object-tab="assets"]');
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1],
+    "nested object tablist uses one tab stop on its selected tab");
+  await contentObjectTab.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.objectTab), "assets",
+    "ArrowRight moves focus to the next object tab");
+  assert.equal(await assetsObjectTab.getAttribute("aria-selected"), "true", "ArrowRight activates the next object tab");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), true,
+    "ArrowRight shows the matching object panel");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), false,
+    "ArrowRight hides the previous object panel");
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0],
+    "roving tabindex follows the nested selection after ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.objectTab), "content",
+    "ArrowRight wraps from the last object tab to the first");
+  assert.equal(await contentObjectTab.getAttribute("aria-selected"), "true", "wrapped object navigation selects the first tab");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
+    "wrapped object navigation shows the first panel");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), false,
+    "wrapped object navigation hides the last panel");
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1],
+    "roving tabindex follows the nested selection after ArrowRight wrap");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.objectTab), "assets",
+    "ArrowLeft wraps from the first object tab to the last");
+  assert.equal(await assetsObjectTab.getAttribute("aria-selected"), "true", "wrapped object navigation selects the last tab");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), true,
+    "wrapped object navigation shows the last panel");
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0],
+    "roving tabindex follows the nested selection after ArrowLeft wrap");
+  await contentObjectTab.click();
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1],
+    "manual nested-tab activation moves the roving tab stop to the selected tab");
+  assert.equal(await contentObjectTab.getAttribute("aria-selected"), "true",
+    "nested object tab click behavior and selection remain intact");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
+    "manual nested-tab activation shows the matching panel");
   assert.equal(putCount, 0, "reviewing Admin shell copy performs no save");
 
   await page.locator('[data-admin-tab="rules"]').click();

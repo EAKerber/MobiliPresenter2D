@@ -142,3 +142,9 @@ A matriz cobre documentalmente as seis perguntas do procedimento por família e 
 
 O ciclo autenticado #634 já registrado em TST-002 foi ON → Save → reload → OFF → Save → reload no registro de permissão de preço; sua evidência não deve ser repetida nem estendida para afirmar consumo público. DOM-009 continua independente e parcial.
 
+
+### Atualização das PRs #883 e #884 — navegação por teclado nas abas
+
+- PR #883: no head exato `4f76dc60caf5f58a8e45e761ec8ffc4aa690361b`, o gate Admin hierarchy browser run `47162753809` passou. O tablist principal começa com um único tab stop, navega por setas com wrap, sincroniza foco, seleção e painel, e não grava configuração. ARC-13, build purity e demais gates aplicáveis passaram; Deploy Preview #883 ficou READY. A PR foi integrada em `development` no squash `1c316379a5e3cb944330263ce501a3bf662c3822`; `main` não mudou.
+- PR #884: no head exato `ec59259a66e7c306bb2f65eefcd8d4e77cfee3a0`, Admin hierarchy browser run `47164316381` passou. A navegação das abas aninhadas Conteúdo / Imagens e máscaras verifica tab stop inicial, setas, wrap nos dois sentidos, sincronização de foco/seleção/painel, sincronização por clique e ausência de gravação. ARC-13, build purity e demais gates aplicáveis passaram; Deploy Preview #884 ficou READY. Nesta atualização, a PR está aberta e ainda não integrada.
+- As duas provas são de DOM/browser automatizado; não equivalem a teste com tecnologia assistiva. Fecham apenas as duas famílias de tablist, não o DoD completo de CMP-017.

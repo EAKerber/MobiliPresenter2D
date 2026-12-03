@@ -1,7 +1,7 @@
-const tabList = document.querySelector(".admin-tabs[role='tablist']:not(.admin-tabs--nested)");
-
-if (tabList) {
-  const tabs = [...tabList.querySelectorAll('[role="tab"][data-admin-tab]')];
+function enableArrowTabs(tabList, tabSelector) {
+  if (!tabList) return;
+  const tabs = [...tabList.querySelectorAll(`[role="tab"]${tabSelector}`)];
+  if (!tabs.length) return;
 
   const syncTabStops = () => {
     const selected = tabs.find((tab) => tab.getAttribute("aria-selected") === "true") || tabs[0];
@@ -13,7 +13,7 @@ if (tabList) {
   syncTabStops();
   tabList.addEventListener("click", syncTabStops);
   tabList.addEventListener("keydown", (event) => {
-    const current = event.target.closest('[role="tab"][data-admin-tab]');
+    const current = event.target.closest(`[role="tab"]${tabSelector}`);
     if (!current || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
 
     event.preventDefault();
@@ -25,3 +25,12 @@ if (tabList) {
     next.focus();
   });
 }
+
+enableArrowTabs(
+  document.querySelector(".admin-tabs[role='tablist']:not(.admin-tabs--nested)"),
+  "[data-admin-tab]",
+);
+enableArrowTabs(
+  document.querySelector(".admin-tabs--nested[role='tablist']"),
+  "[data-object-tab]",
+);
