@@ -354,49 +354,7 @@
       },
       "observationIndex": 1,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-        "id": null,
-        "text": "1Módulos",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[0]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-002",
@@ -484,49 +442,7 @@
       },
       "observationIndex": 2,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span",
-        "id": null,
-        "text": "1",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[1]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-003",
@@ -614,49 +530,7 @@
       },
       "observationIndex": 3,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span.flow-step__label",
-        "id": null,
-        "text": "Módulos",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[2]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-004",
@@ -740,45 +614,7 @@
       },
       "observationIndex": 4,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "2Acabamentos",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[3]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-005",
@@ -862,45 +698,7 @@
       },
       "observationIndex": 5,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "2",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[4]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-006",
@@ -984,45 +782,7 @@
       },
       "observationIndex": 6,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Acabamentos",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[5]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-007",
@@ -1106,45 +866,7 @@
       },
       "observationIndex": 7,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "3Serviços",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[6]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-008",
@@ -1228,45 +950,7 @@
       },
       "observationIndex": 8,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "3",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[7]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-009",
@@ -1350,45 +1034,7 @@
       },
       "observationIndex": 9,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Serviços",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[8]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-010",
@@ -1472,45 +1118,7 @@
       },
       "observationIndex": 10,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "4Resumo",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[9]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-011",
@@ -1594,45 +1202,7 @@
       },
       "observationIndex": 11,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "4",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[10]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-012",
@@ -1716,45 +1286,7 @@
       },
       "observationIndex": 12,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Resumo",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[11]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-013",
@@ -1838,45 +1370,7 @@
       },
       "observationIndex": 13,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > span",
-        "id": null,
-        "text": "Estimativa da composição",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[12]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-014",
@@ -1960,45 +1454,7 @@
       },
       "observationIndex": 14,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > strong",
-        "id": null,
-        "text": "R$ 8.740,00",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 16.09,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[13]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-015",
@@ -2082,45 +1538,7 @@
       },
       "observationIndex": 15,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > small",
-        "id": null,
-        "text": "Estimativa",
-        "foreground": "rgb(110, 81, 46)",
-        "effectiveForeground": [
-          110,
-          81,
-          46,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 7.29,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[14]"
     },
     {
       "id": "CSS01-HIST-390-LIGHT-016",
@@ -2208,49 +1626,7 @@
       },
       "observationIndex": 16,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-        "id": "nextStepButton",
-        "text": "Continuar para acabamentos →",
-        "foreground": "rgb(255, 255, 255)",
-        "effectiveForeground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "effectiveBackground": [
-          139,
-          106,
-          64,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-            "color": "rgb(139, 106, 64)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.96,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[0].uncertain[15]"
     },
     {
       "id": "CSS01-HIST-390-DARK-001",
@@ -2338,49 +1714,7 @@
       },
       "observationIndex": 1,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-        "id": null,
-        "text": "1Módulos",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[0]"
     },
     {
       "id": "CSS01-HIST-390-DARK-002",
@@ -2468,49 +1802,7 @@
       },
       "observationIndex": 2,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span",
-        "id": null,
-        "text": "1",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[1]"
     },
     {
       "id": "CSS01-HIST-390-DARK-003",
@@ -2598,49 +1890,7 @@
       },
       "observationIndex": 3,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span.flow-step__label",
-        "id": null,
-        "text": "Módulos",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[2]"
     },
     {
       "id": "CSS01-HIST-390-DARK-004",
@@ -2724,45 +1974,7 @@
       },
       "observationIndex": 4,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "2Acabamentos",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[3]"
     },
     {
       "id": "CSS01-HIST-390-DARK-005",
@@ -2846,45 +2058,7 @@
       },
       "observationIndex": 5,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "2",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[4]"
     },
     {
       "id": "CSS01-HIST-390-DARK-006",
@@ -2968,45 +2142,7 @@
       },
       "observationIndex": 6,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Acabamentos",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[5]"
     },
     {
       "id": "CSS01-HIST-390-DARK-007",
@@ -3090,45 +2226,7 @@
       },
       "observationIndex": 7,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "3Serviços",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[6]"
     },
     {
       "id": "CSS01-HIST-390-DARK-008",
@@ -3212,45 +2310,7 @@
       },
       "observationIndex": 8,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "3",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[7]"
     },
     {
       "id": "CSS01-HIST-390-DARK-009",
@@ -3334,45 +2394,7 @@
       },
       "observationIndex": 9,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Serviços",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[8]"
     },
     {
       "id": "CSS01-HIST-390-DARK-010",
@@ -3456,45 +2478,7 @@
       },
       "observationIndex": 10,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "4Resumo",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[9]"
     },
     {
       "id": "CSS01-HIST-390-DARK-011",
@@ -3578,45 +2562,7 @@
       },
       "observationIndex": 11,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "4",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[10]"
     },
     {
       "id": "CSS01-HIST-390-DARK-012",
@@ -3700,45 +2646,7 @@
       },
       "observationIndex": 12,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Resumo",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[11]"
     },
     {
       "id": "CSS01-HIST-390-DARK-013",
@@ -3822,45 +2730,7 @@
       },
       "observationIndex": 13,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > span",
-        "id": null,
-        "text": "Estimativa da composição",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[12]"
     },
     {
       "id": "CSS01-HIST-390-DARK-014",
@@ -3944,45 +2814,7 @@
       },
       "observationIndex": 14,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > strong",
-        "id": null,
-        "text": "R$ 8.740,00",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 15.84,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[13]"
     },
     {
       "id": "CSS01-HIST-390-DARK-015",
@@ -4066,45 +2898,7 @@
       },
       "observationIndex": 15,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > small",
-        "id": null,
-        "text": "Estimativa",
-        "foreground": "rgb(216, 203, 187)",
-        "effectiveForeground": [
-          216,
-          203,
-          187,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 11.21,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[14]"
     },
     {
       "id": "CSS01-HIST-390-DARK-016",
@@ -4192,49 +2986,7 @@
       },
       "observationIndex": 16,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-        "id": "nextStepButton",
-        "text": "Continuar para acabamentos →",
-        "foreground": "rgb(36, 33, 29)",
-        "effectiveForeground": [
-          36,
-          33,
-          29,
-          1
-        ],
-        "effectiveBackground": [
-          216,
-          203,
-          187,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-            "color": "rgb(216, 203, 187)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 10.06,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[1].uncertain[15]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-001",
@@ -4322,49 +3074,7 @@
       },
       "observationIndex": 1,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-        "id": null,
-        "text": "1Módulos",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[0]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-002",
@@ -4452,49 +3162,7 @@
       },
       "observationIndex": 2,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span",
-        "id": null,
-        "text": "1",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[1]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-003",
@@ -4582,49 +3250,7 @@
       },
       "observationIndex": 3,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span.flow-step__label",
-        "id": null,
-        "text": "Módulos",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[2]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-004",
@@ -4708,45 +3334,7 @@
       },
       "observationIndex": 4,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "2Acabamentos",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[3]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-005",
@@ -4830,45 +3418,7 @@
       },
       "observationIndex": 5,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "2",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[4]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-006",
@@ -4952,45 +3502,7 @@
       },
       "observationIndex": 6,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Acabamentos",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[5]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-007",
@@ -5074,45 +3586,7 @@
       },
       "observationIndex": 7,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "3Serviços",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[6]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-008",
@@ -5196,45 +3670,7 @@
       },
       "observationIndex": 8,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "3",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[7]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-009",
@@ -5318,45 +3754,7 @@
       },
       "observationIndex": 9,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Serviços",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[8]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-010",
@@ -5440,45 +3838,7 @@
       },
       "observationIndex": 10,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "4Resumo",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[9]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-011",
@@ -5562,45 +3922,7 @@
       },
       "observationIndex": 11,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "4",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[10]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-012",
@@ -5684,45 +4006,7 @@
       },
       "observationIndex": 12,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Resumo",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[11]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-013",
@@ -5810,49 +4094,7 @@
       },
       "observationIndex": 13,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button#mobileSceneRepin",
-        "id": "mobileSceneRepin",
-        "text": "⌖ Fixar cena",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          240,
-          237,
-          232,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button#mobileSceneRepin",
-            "color": "rgb(240, 237, 232)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 13.78,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[12]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-014",
@@ -5936,45 +4178,7 @@
       },
       "observationIndex": 14,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > span",
-        "id": null,
-        "text": "Estimativa da composição",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[13]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-015",
@@ -6058,45 +4262,7 @@
       },
       "observationIndex": 15,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > strong",
-        "id": null,
-        "text": "R$ 8.740,00",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 16.09,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[14]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-016",
@@ -6180,45 +4346,7 @@
       },
       "observationIndex": 16,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > small",
-        "id": null,
-        "text": "Estimativa",
-        "foreground": "rgb(110, 81, 46)",
-        "effectiveForeground": [
-          110,
-          81,
-          46,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 7.29,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[15]"
     },
     {
       "id": "CSS01-HIST-1050-LIGHT-017",
@@ -6306,49 +4434,7 @@
       },
       "observationIndex": 17,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-        "id": "nextStepButton",
-        "text": "Continuar para acabamentos →",
-        "foreground": "rgb(255, 255, 255)",
-        "effectiveForeground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "effectiveBackground": [
-          139,
-          106,
-          64,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-            "color": "rgb(139, 106, 64)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.96,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[2].uncertain[16]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-001",
@@ -6436,49 +4522,7 @@
       },
       "observationIndex": 1,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-        "id": null,
-        "text": "1Módulos",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[0]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-002",
@@ -6566,49 +4610,7 @@
       },
       "observationIndex": 2,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span",
-        "id": null,
-        "text": "1",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[1]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-003",
@@ -6696,49 +4698,7 @@
       },
       "observationIndex": 3,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span.flow-step__label",
-        "id": null,
-        "text": "Módulos",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[2]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-004",
@@ -6822,45 +4782,7 @@
       },
       "observationIndex": 4,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "2Acabamentos",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[3]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-005",
@@ -6944,45 +4866,7 @@
       },
       "observationIndex": 5,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "2",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[4]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-006",
@@ -7066,45 +4950,7 @@
       },
       "observationIndex": 6,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Acabamentos",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[5]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-007",
@@ -7188,45 +5034,7 @@
       },
       "observationIndex": 7,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "3Serviços",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[6]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-008",
@@ -7310,45 +5118,7 @@
       },
       "observationIndex": 8,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "3",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[7]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-009",
@@ -7432,45 +5202,7 @@
       },
       "observationIndex": 9,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Serviços",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[8]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-010",
@@ -7554,45 +5286,7 @@
       },
       "observationIndex": 10,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "4Resumo",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[9]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-011",
@@ -7676,45 +5370,7 @@
       },
       "observationIndex": 11,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "4",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 11,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[10]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-012",
@@ -7798,45 +5454,7 @@
       },
       "observationIndex": 12,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Resumo",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[11]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-013",
@@ -7924,49 +5542,7 @@
       },
       "observationIndex": 13,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button#mobileSceneRepin",
-        "id": "mobileSceneRepin",
-        "text": "⌖ Fixar cena",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          32,
-          33,
-          31,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button#mobileSceneRepin",
-            "color": "rgb(32, 33, 31)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 14.34,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[12]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-014",
@@ -8050,45 +5626,7 @@
       },
       "observationIndex": 14,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > span",
-        "id": null,
-        "text": "Estimativa da composição",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[13]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-015",
@@ -8172,45 +5710,7 @@
       },
       "observationIndex": 15,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > strong",
-        "id": null,
-        "text": "R$ 8.740,00",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 15.84,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[14]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-016",
@@ -8294,45 +5794,7 @@
       },
       "observationIndex": 16,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > small",
-        "id": null,
-        "text": "Estimativa",
-        "foreground": "rgb(216, 203, 187)",
-        "effectiveForeground": [
-          216,
-          203,
-          187,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 11.21,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[15]"
     },
     {
       "id": "CSS01-HIST-1050-DARK-017",
@@ -8420,49 +5882,7 @@
       },
       "observationIndex": 17,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-        "id": "nextStepButton",
-        "text": "Continuar para acabamentos →",
-        "foreground": "rgb(36, 33, 29)",
-        "effectiveForeground": [
-          36,
-          33,
-          29,
-          1
-        ],
-        "effectiveBackground": [
-          216,
-          203,
-          187,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-mobile-scene-pin.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-            "color": "rgb(216, 203, 187)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 10.06,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[3].uncertain[16]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-001",
@@ -8550,49 +5970,7 @@
       },
       "observationIndex": 1,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-        "id": null,
-        "text": "1Módulos",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[0]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-002",
@@ -8680,49 +6058,7 @@
       },
       "observationIndex": 2,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span",
-        "id": null,
-        "text": "1",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[1]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-003",
@@ -8810,49 +6146,7 @@
       },
       "observationIndex": 3,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span.flow-step__label",
-        "id": null,
-        "text": "Módulos",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          243,
-          240,
-          236,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(139, 106, 64, 0.1)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 14.18,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[2]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-004",
@@ -8936,45 +6230,7 @@
       },
       "observationIndex": 4,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "2Acabamentos",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[3]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-005",
@@ -9058,45 +6314,7 @@
       },
       "observationIndex": 5,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "2",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[4]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-006",
@@ -9180,45 +6398,7 @@
       },
       "observationIndex": 6,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Acabamentos",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[5]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-007",
@@ -9302,45 +6482,7 @@
       },
       "observationIndex": 7,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "3Serviços",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[6]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-008",
@@ -9424,45 +6566,7 @@
       },
       "observationIndex": 8,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "3",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[7]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-009",
@@ -9546,45 +6650,7 @@
       },
       "observationIndex": 9,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Serviços",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[8]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-010",
@@ -9668,45 +6734,7 @@
       },
       "observationIndex": 10,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "4Resumo",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[9]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-011",
@@ -9790,45 +6818,7 @@
       },
       "observationIndex": 11,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "4",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[10]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-012",
@@ -9912,45 +6902,7 @@
       },
       "observationIndex": 12,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Resumo",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[11]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-013",
@@ -10034,45 +6986,7 @@
       },
       "observationIndex": 13,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > span",
-        "id": null,
-        "text": "Estimativa da composição",
-        "foreground": "rgb(112, 108, 102)",
-        "effectiveForeground": [
-          112,
-          108,
-          102,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 5.22,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[12]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-014",
@@ -10156,45 +7070,7 @@
       },
       "observationIndex": 14,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > strong",
-        "id": null,
-        "text": "R$ 8.740,00",
-        "foreground": "rgb(34, 33, 31)",
-        "effectiveForeground": [
-          34,
-          33,
-          31,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 16.09,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[13]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-015",
@@ -10278,45 +7154,7 @@
       },
       "observationIndex": 15,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > small",
-        "id": null,
-        "text": "Estimativa",
-        "foreground": "rgb(110, 81, 46)",
-        "effectiveForeground": [
-          110,
-          81,
-          46,
-          1
-        ],
-        "effectiveBackground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 7.29,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[14]"
     },
     {
       "id": "CSS01-HIST-1366-LIGHT-016",
@@ -10404,49 +7242,7 @@
       },
       "observationIndex": 16,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-        "id": "nextStepButton",
-        "text": "Continuar para acabamentos →",
-        "foreground": "rgb(255, 255, 255)",
-        "effectiveForeground": [
-          255,
-          255,
-          255,
-          1
-        ],
-        "effectiveBackground": [
-          139,
-          106,
-          64,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(247, 245, 242)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgb(255, 255, 255)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-            "color": "rgb(139, 106, 64)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.96,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[4].uncertain[15]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-001",
@@ -10534,49 +7330,7 @@
       },
       "observationIndex": 1,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-        "id": null,
-        "text": "1Módulos",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[0]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-002",
@@ -10664,49 +7418,7 @@
       },
       "observationIndex": 2,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span",
-        "id": null,
-        "text": "1",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[1]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-003",
@@ -10794,49 +7506,7 @@
       },
       "observationIndex": 3,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active > span.flow-step__label",
-        "id": null,
-        "text": "Módulos",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          48,
-          47,
-          43,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step.is-active",
-            "color": "rgba(203, 188, 170, 0.14)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 11.92,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[2]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-004",
@@ -10920,45 +7590,7 @@
       },
       "observationIndex": 4,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "2Acabamentos",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[3]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-005",
@@ -11042,45 +7674,7 @@
       },
       "observationIndex": 5,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "2",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[4]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-006",
@@ -11164,45 +7758,7 @@
       },
       "observationIndex": 6,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Acabamentos",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[5]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-007",
@@ -11286,45 +7842,7 @@
       },
       "observationIndex": 7,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "3Serviços",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[6]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-008",
@@ -11408,45 +7926,7 @@
       },
       "observationIndex": 8,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "3",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[7]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-009",
@@ -11530,45 +8010,7 @@
       },
       "observationIndex": 9,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Serviços",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[8]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-010",
@@ -11652,45 +8094,7 @@
       },
       "observationIndex": 10,
       "textRelation": "composite parent text duplicates descendant number and label records",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step",
-        "id": null,
-        "text": "4Resumo",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[9]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-011",
@@ -11774,45 +8178,7 @@
       },
       "observationIndex": 11,
       "textRelation": "visible step number",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span",
-        "id": null,
-        "text": "4",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[10]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-012",
@@ -11896,45 +8262,7 @@
       },
       "observationIndex": 12,
       "textRelation": "visible step label",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav > button.flow-step > span.flow-step__label",
-        "id": null,
-        "text": "Resumo",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > nav.flow-nav",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[11]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-013",
@@ -12018,45 +8346,7 @@
       },
       "observationIndex": 13,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > span",
-        "id": null,
-        "text": "Estimativa da composição",
-        "foreground": "rgba(255, 255, 255, 0.48)",
-        "effectiveForeground": [
-          134,
-          135,
-          134,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 12,
-        "threshold": 4.5,
-        "contrast": 4.94,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[12]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-014",
@@ -12140,45 +8430,7 @@
       },
       "observationIndex": 14,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > strong",
-        "id": null,
-        "text": "R$ 8.740,00",
-        "foreground": "rgb(244, 241, 235)",
-        "effectiveForeground": [
-          244,
-          241,
-          235,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 15.84,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[13]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-015",
@@ -12262,45 +8514,7 @@
       },
       "observationIndex": 15,
       "textRelation": "independent visible text node",
-      "sourceObservation": {
-        "path": "body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > p#configurationValue > small",
-        "id": null,
-        "text": "Estimativa",
-        "foreground": "rgb(216, 203, 187)",
-        "effectiveForeground": [
-          216,
-          203,
-          187,
-          1
-        ],
-        "effectiveBackground": [
-          23,
-          24,
-          22,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 10,
-        "threshold": 4.5,
-        "contrast": 11.21,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[14]"
     },
     {
       "id": "CSS01-HIST-1366-DARK-016",
@@ -12388,49 +8602,7 @@
       },
       "observationIndex": 16,
       "textRelation": "button label",
-      "sourceObservation": {
-        "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-        "id": "nextStepButton",
-        "text": "Continuar para acabamentos →",
-        "foreground": "rgb(36, 33, 29)",
-        "effectiveForeground": [
-          36,
-          33,
-          29,
-          1
-        ],
-        "effectiveBackground": [
-          216,
-          203,
-          187,
-          1
-        ],
-        "backgroundLayers": [
-          {
-            "path": "html > body.has-bottom-dock",
-            "color": "rgb(17, 18, 16)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions",
-            "color": "rgba(23, 24, 22, 0.96)"
-          },
-          {
-            "path": "html > body.has-bottom-dock > main.workspace > aside.controls > footer.flow-actions > button#nextStepButton",
-            "color": "rgb(216, 203, 187)"
-          }
-        ],
-        "opacity": "1",
-        "opacityStack": [],
-        "fontSize": 16,
-        "threshold": 4.5,
-        "contrast": 10.06,
-        "fail": false,
-        "uncertain": true,
-        "uncertaintyFlags": [
-          "backdrop-filter"
-        ],
-        "visible": true
-      }
+      "sourceRecordRef": "states[5].uncertain[15]"
     }
   ]
 }
