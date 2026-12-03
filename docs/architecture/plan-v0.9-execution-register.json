@@ -446,8 +446,8 @@
         },
         {
           "source": "Product ARC-12 Admin V5 save/readback evidence slice (PR candidate)",
-          "sha": "fb47e6f3fe4b045e56c87dd203e114a504ede88c",
-          "detail": "Adds a bounded ARC-12 row linking current development V5 domain normalization, compare-and-set normal save/readback, the Admin consumer, and the existing exact browser/unit assertions. The browser fixture uses synthetic Identity/storage; this is not hosted provider persistence or Buyer grant/session proof. Candidate gates and integration are pending; ARC-12 remains partial and the canonical 125-ID denominator is unchanged."
+          "sha": "6f591d25bb76dcb04043aa942d87210a66e9e018",
+          "detail": "Adds a bounded ARC-12 row linking current development V5 domain normalization, compare-and-set normal save/readback, the Admin consumer, and the existing exact browser/unit assertions. The browser fixture uses synthetic Identity/storage; this is not hosted provider persistence or Buyer grant/session proof. Candidate gates and integration are pending; ARC-12 remains partial and the canonical 125-ID denominator is unchanged. The first PR candidate run exposed a recursive self-pin in the matrix validator; it now identifies its own execution by the exact workflow checkout HEAD while all other evidence pins remain content-addressed."
         }
       ],
       "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."

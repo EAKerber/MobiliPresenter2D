@@ -73,10 +73,14 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
     const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${path}`], { encoding: "utf8" }).trim();
     assert.equal(actualBlob, expectedBlob, `${path} changed; refresh the MD-002 crosswalk before merging`);
   }
-  for (const item of [matrix.matrixValidation.test, matrix.matrixValidation.workflow]) {
-    assert.match(item.blobSha, /^[a-f0-9]{40}$/, `${item.path} has a full blob pin`);
-    const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${item.path}`], { encoding: "utf8" }).trim();
-    assert.equal(actualBlob, item.blobSha, `${item.path} changed; refresh the MD-002 validation pin`);
-  }
+  assert.equal(matrix.matrixValidation.test.path, "tests/md002-arc-obligation-matrix.test.mjs");
+  assert.equal(
+    matrix.matrixValidation.test.identity,
+    "executed from exact workflow checkout HEAD; content hash omitted because a file cannot pin its own blob hash"
+  );
+  const item = matrix.matrixValidation.workflow;
+  assert.match(item.blobSha, /^[a-f0-9]{40}$/, `${item.path} has a full blob pin`);
+  const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${item.path}`], { encoding: "utf8" }).trim();
+  assert.equal(actualBlob, item.blobSha, `${item.path} changed; refresh the MD-002 validation pin`);
 
 });
