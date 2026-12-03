@@ -85,3 +85,21 @@ O estado corrente e as métricas derivadas são calculados a cada captura; não 
 O modo padrão de `sync_readback.py` permanece disponível e testado para recuperação manual controlada. Ele pode gravar `pilotControl.latestReadback` e `pilotControl.registerReconciliation`, mas não é chamado pelo workflow normal. Reverter a alteração do workflow restaura o caminho legado e o teste existente continua cobrindo sua equivalência e idempotência.
 
 A projeção sem escrita foi executada em três capturas reais consecutivas (#99–#101) e comparada ao resultado legado. As três tiveram sucesso e igualdade dos campos projetados. Essa amostra confirma a equivalência no recorte validado; não transforma o modo legado em consumidor externo nem prova equivalência para outros escopos.
+
+## Execução orientada ao encerramento (v1)
+
+Autoridade normativa: [protocolo geral no DS, PR #150](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/150); aplicar como autoridade integrada somente após merge no DS. Plano v0.9 e seu pin permanecem intactos.
+
+`candidates` acrescenta a visão `execution` sem substituir as chaves legadas; `context` inclui eixos ainda abertos, critérios extraídos, recibos, afinidades e fontes relevantes. Objetivo reconciliado mas com eixo desconhecido/parcial continua visível na visão de encerramento. Eixos registrados são afirmações, não esforço estimado; não inferir conclusão automática.
+
+```sh
+python tools/m2d_ops/ops.py execution /tmp/m2d-observation.json --notes tools/m2d_ops/pilot-v5-notes.json
+python tools/m2d_ops/ops.py execution /tmp/m2d-observation.json --issues /tmp/issues.json
+python tools/m2d_ops/ops.py execution /tmp/m2d-observation.json --pr-history /tmp/pr-history.json
+```
+
+A primeira forma usa o adaptador do registro v0.9; a segunda usa um **export JSON fornecido** de GitHub Issues (array de objetos REST com number/html_url/title/body/state; PRs excluídas; URL é identidade; closed não é DoD), sem nova fonte canônica ou consulta remota. O núcleo de agrupamento não tem denominador fixo. A terceira aceita array de metadados de PR fornecido (number, title, opcional objectives e paths); IDs podem ser declarados ou extraídos do título, sem deduzir coesão pela proximidade temporal. A saída é consultiva; não inventar estimativa de tempo.
+
+As afinidades usam contratos, consumidores e bundles do mapa de impacto com ID textual exato, relações declaradas e referências de evidência compartilhadas; revisar significado, rollback, dependências, autoridade e risco. A matriz ARC existente é lida do blob commitado, sem duplicação, e sua identidade de pins é conferida contra development. Não substitui prova de execução. Recibos opcionais podem declarar `requiresExactRef: true` e `sourceRef` SHA integral: igualdade de conteúdo não substitui referência exata. Se não houver escopo ou referência suficiente, manter desconhecido. Nunca usar a saída para pular gates obrigatórios.
+
+A visão é gerada sob demanda e não altera os 125 IDs, estado, CI, publicação, ou higiene. A projeção histórica sync_readback continua específica do v0.9. O exemplo CMP-017 #871–882 é testado como diagnóstico de fragmentação, não como autorização para fundir ou remover asserções. O próximo agente deve usar a visão para compor um pacote real de conclusão, reunir provas e atualizar o registro no mesmo pacote, não abrir PRs adicionais para simples readback.
