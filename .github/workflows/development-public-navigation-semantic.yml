@@ -6,6 +6,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -39,6 +40,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -71,6 +73,7 @@ on:
 
 permissions:
   contents: read
+  checks: read
 
 concurrency:
   group: m2d-development-public-nav-${{ github.ref }}
@@ -115,4 +118,38 @@ jobs:
       - name: Verify 124 NAV-004 / NAV-005 behavioral scenarios across 2 engines
         env:
           NODE_PATH: /tmp/m2d-public-nav/node_modules
+        run: node tests/ci/public-navigation-semantic-browser.mjs
+
+  hosted-public-webkit:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --ipc=host
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Resolve the immutable Deploy Preview for this exact PR head
+        id: preview
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          M2D_PUBLIC_REPOSITORY: ${{ github.repository }}
+          M2D_PUBLIC_PR_NUMBER: ${{ github.event.pull_request.number }}
+          M2D_PUBLIC_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: node tests/ci/resolve-exact-netlify-preview.mjs
+      - name: Resolve Playwright against preinstalled WebKit
+        run: |
+          npm install --prefix /tmp/m2d-public-nav --no-audit --no-fund playwright@1.62.1
+          node -e 'const p=require("/tmp/m2d-public-nav/node_modules/playwright/package.json");if(p.version!=="1.62.1") process.exit(1)'
+      - name: Verify public navigation in WebKit on the exact hosted preview
+        env:
+          NODE_PATH: /tmp/m2d-public-nav/node_modules
+          M2D_PUBLIC_LOOPBACK_URL: ${{ steps.preview.outputs.base_url }}
+          M2D_PUBLIC_HOSTED_WEBKIT: '1'
+          M2D_PUBLIC_ENGINES: webkit
         run: node tests/ci/public-navigation-semantic-browser.mjs

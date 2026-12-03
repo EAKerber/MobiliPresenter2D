@@ -1,4 +1,4 @@
-// Semantic, localhost-only public navigation test.
+// Semantic public navigation test: loopback by default, or one exact hosted preview in explicit WebKit mode.
 // Derived from P-COMP-01 behavioral goals without differential snapshots.
 // No production request, browser auth, grant, external script, or Netlify deploy.
 import assert from "node:assert/strict";
@@ -9,7 +9,18 @@ import path from "node:path";
 const require=createRequire(import.meta.url);
 const {chromium,webkit}=require("playwright");
 
-const BASE=process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123";
+const BASE_URL=new URL(process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123");
+const BASE=BASE_URL.origin;
+const HOSTED_WEBKIT=process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1";
+if(HOSTED_WEBKIT){
+  assert.equal(process.env.M2D_PUBLIC_ENGINES,"webkit","hosted preview mode is WebKit-only");
+  assert.equal(BASE_URL.protocol,"https:","hosted preview must use HTTPS");
+  assert.match(BASE_URL.hostname,/^[a-f0-9]{24}--mobilipresenter2d\.netlify\.app$/,"hosted preview must use one immutable Netlify deploy origin");
+  assert.equal(BASE_URL.username+BASE_URL.password+BASE_URL.search+BASE_URL.hash,"","hosted preview URL must not carry credentials or extra state");
+}else{
+  assert.equal(BASE_URL.protocol,"http:","local mode must use loopback HTTP");
+  assert.ok(["127.0.0.1","localhost","[::1]"].includes(BASE_URL.hostname),"local mode is restricted to loopback");
+}
 const ROUTES=[
   {path:"/",active:"/#ambientes",kind:"primary"},
   {path:"/about/",active:"/about/",kind:"primary"},
@@ -39,10 +50,10 @@ for(const [engineName,engine] of ENGINES){
         const firstClickCase=path==="/"&&width===390&&theme==="light";
         const context=await browser.newContext({viewport:{width,height:844},
           reducedMotion:firstClickCase?"no-preference":"reduce",locale:"pt-BR",serviceWorkers:"block"});
-        // Keep all network traffic on the localhost static fixture.
+        // Allow only the selected loopback fixture or the exact immutable preview origin.
         await context.route("**/*",async route=>{
           const url=new URL(route.request().url());
-          if(url.protocol==="data:" || (url.hostname==="127.0.0.1" && url.port==="8123"))
+          if(url.protocol==="data:" || url.origin===BASE_URL.origin)
             await route.continue();
           else await route.abort("blockedbyclient");
         });
@@ -109,8 +120,11 @@ for(const [engineName,engine] of ENGINES){
           };
           await assertThemeAccessibleCopy(theme);
           const themeTarget=await themeButton.boundingBox();
+          const measuredThemeTarget=themeTarget
+            ? `${themeTarget.width.toFixed(2)}x${themeTarget.height.toFixed(2)} CSS px`
+            : "missing";
           assert.ok(themeTarget&&themeTarget.width>=43.5&&themeTarget.height>=43.5,
-            id+" shared theme touch target is at least 44 by 44 CSS pixels");
+            id+" shared theme touch target is at least 44 by 44 CSS pixels; measured "+measuredThemeTarget);
           if(width===390&&theme==="dark"){
             await page.emulateMedia({colorScheme:"light"});
             const themeState=()=>page.evaluate(()=>({
@@ -486,13 +500,19 @@ assert.equal(passed,expected);
 console.log("M2D_PUBLIC_NAV_SEMANTIC_COMPLETE "+JSON.stringify({
   passed,expected,engines:ENGINES.length,routes:ROUTES.length,baseWidths:WIDTHS,
   nav005HowWidths:NAV005_HOW_WIDTHS,nav005PublicNarrowWidths:NAV005_PUBLIC_NARROW_WIDTHS,themes:THEMES.length,
-  scope:"static localhost; generated public headers vs independently authored Viewer"
+  scope:process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1" ? "exact immutable Netlify Deploy Preview; WebKit" : "static localhost; generated public headers vs independently authored Viewer"
 }));
 
 
 // Direct browser-zoom receipt for the three public primary-header routes.
 // Chrome's tabs.setZoom API is used; viewport resizing, CSS zoom and DPR do not simulate this.
 async function runActualBrowserZoomReceipt(){
+  if(process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1"){
+    console.log("M2D_PUBLIC_BROWSER_ZOOM_SKIPPED "+JSON.stringify({
+      reason:"The tabs.setZoom extension receipt is a separate local Chromium check; this hosted job verifies the WebKit scenarios against the exact immutable preview."
+    }));
+    return;
+  }
   const zoomBase=process.env.M2D_PUBLIC_LOOPBACK_URL||"http://127.0.0.1:8123";
   const zoomRoutes=["/","/about/","/how-it-works/"];
   const zoomThemes=["light","dark"];

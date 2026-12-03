@@ -4,7 +4,7 @@
   "workItem": "TST-004",
   "status": "partial",
   "slice": "public-navigation",
-  "scopeLimit": "This slice maps the 124-scenario public navigation browser assertions and the separate 20-case Viewer depth-2 contract to their exact current workflow routes at the pinned main and development refs. It does not map every setup/static command in those workflows or complete TST-004. Development excludes only the generated primary-page manifest because ARC-13 validates that exact file; all other generated paths remain included.",
+  "scopeLimit": "This slice maps the 124-scenario public navigation browser assertions and the separate 20-case Viewer depth-2 contract to their exact current workflow routes at the pinned main and development refs. It does not map every setup/static command in those workflows or complete TST-004. The development workflow also has a separate 62-case WebKit run against the immutable Deploy Preview for the exact pull-request head. Development excludes only the generated primary-page manifest because ARC-13 validates that exact file; all other generated paths remain included.",
   "sourcePin": {
     "mainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
     "developmentSha": "71d3bd77fe10cb01ee97fc41ce49f20108a622b9",
@@ -73,7 +73,7 @@
       "/how-it-works/",
       "/viewer/"
     ],
-    "statement": "31 route/width combinations × 2 themes × 2 engines. The Viewer depth-2 20-case contract is separate and is not included in this count."
+    "statement": "31 route/width combinations × 2 themes × 2 engines. The Viewer depth-2 20-case contract is separate and is not included in this count. The exact-preview hosted WebKit job reruns the 62 WebKit route/width/theme cases for pull requests."
   },
   "triggerDecision": {
     "excludedPath": "architecture/generated/primary-pages.manifest.json",
@@ -101,6 +101,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/ci/resolve-exact-netlify-preview.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
             "architecture/fragments/**",
@@ -138,6 +139,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/ci/resolve-exact-netlify-preview.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
             "architecture/fragments/**",
@@ -226,6 +228,99 @@
           "sourceBlobSha": "e57e22a97d6821812c606a327e43e934ebf97bdc"
         }
       ]
+    },
+    {
+      "id": "development-public-navigation-hosted-webkit",
+      "workflow": ".github/workflows/development-public-navigation-semantic.yml",
+      "job": "hosted-public-webkit",
+      "step": "Verify public navigation in WebKit on the exact hosted preview",
+      "command": "node tests/ci/public-navigation-semantic-browser.mjs",
+      "jobCondition": "github.event_name == 'pull_request'",
+      "stepCondition": null,
+      "scope": "pull_request on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
+      "routes": {
+        "pull_request": {
+          "branches": [
+            "development"
+          ],
+          "types": null,
+          "pathIncludes": [
+            "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/ci/resolve-exact-netlify-preview.mjs",
+            ".github/workflows/development-public-navigation-semantic.yml",
+            ".github/workflows/nav005-public-header-browser.yml",
+            "architecture/fragments/**",
+            "architecture/pages/**",
+            "architecture/generated/**",
+            "!architecture/generated/primary-pages.manifest.json",
+            "scripts/compile-primary-pages.mjs",
+            "tests/arc03c-source-authority.test.mjs",
+            "tests/public-cutover-contract.cjs",
+            "tests/ui-theme-focus-token-contract.cjs",
+            "app/core/ui-theme.js",
+            "app/public-theme.css",
+            "package.json",
+            "app/landing/header-menu.js",
+            "app/core/ui-copy.js",
+            "app/landing/data.js",
+            "app/landing/landing.js",
+            "app/about/about.js",
+            "app/about/about.css",
+            "app/how-it-works/how-it-works.js",
+            "app/viewer/viewer.css",
+            "app/landing/landing.css",
+            "app/ui-theme.css",
+            "app/how-it-works/how-it-works.css",
+            "app/about/index.html",
+            "app/how-it-works/index.html",
+            "app/index.html",
+            "app/viewer/index.html"
+          ]
+        },
+        "push": {
+          "branches": [
+            "development"
+          ],
+          "types": null,
+          "pathIncludes": [
+            "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/ci/resolve-exact-netlify-preview.mjs",
+            ".github/workflows/development-public-navigation-semantic.yml",
+            ".github/workflows/nav005-public-header-browser.yml",
+            "architecture/fragments/**",
+            "architecture/pages/**",
+            "architecture/generated/**",
+            "!architecture/generated/primary-pages.manifest.json",
+            "scripts/compile-primary-pages.mjs",
+            "tests/arc03c-source-authority.test.mjs",
+            "tests/public-cutover-contract.cjs",
+            "tests/ui-theme-focus-token-contract.cjs",
+            "app/core/ui-theme.js",
+            "app/public-theme.css",
+            "package.json",
+            "app/landing/header-menu.js",
+            "app/core/ui-copy.js",
+            "app/landing/data.js",
+            "app/landing/landing.js",
+            "app/about/about.js",
+            "app/about/about.css",
+            "app/how-it-works/how-it-works.js",
+            "app/viewer/viewer.css",
+            "app/landing/landing.css",
+            "app/ui-theme.css",
+            "app/how-it-works/how-it-works.css",
+            "app/about/index.html",
+            "app/how-it-works/index.html",
+            "app/index.html",
+            "app/viewer/index.html"
+          ]
+        },
+        "workflow_dispatch": {
+          "branches": null,
+          "types": null,
+          "pathIncludes": null
+        }
+      }
     }
   ],
   "assertions": [
@@ -244,7 +339,8 @@
       },
       "executionIds": [
         "development-public-navigation",
-        "main-nav005-public-header"
+        "main-nav005-public-header",
+        "development-public-navigation-hosted-webkit"
       ],
       "contract": [
         "NAV-004 public route state",
@@ -276,7 +372,8 @@
       },
       "executionIds": [
         "development-public-navigation",
-        "main-nav005-public-header"
+        "main-nav005-public-header",
+        "development-public-navigation-hosted-webkit"
       ],
       "contract": [
         "NAV-005 compact header geometry",
@@ -307,7 +404,8 @@
       },
       "executionIds": [
         "development-public-navigation",
-        "main-nav005-public-header"
+        "main-nav005-public-header",
+        "development-public-navigation-hosted-webkit"
       ],
       "contract": [
         "NAV-004 keyboard interaction",
@@ -333,7 +431,8 @@
       },
       "executionIds": [
         "development-public-navigation",
-        "main-nav005-public-header"
+        "main-nav005-public-header",
+        "development-public-navigation-hosted-webkit"
       ],
       "contract": [
         "NAV-005 Viewer first-level header"
@@ -359,7 +458,8 @@
       },
       "executionIds": [
         "development-public-navigation",
-        "main-nav005-public-header"
+        "main-nav005-public-header",
+        "development-public-navigation-hosted-webkit"
       ],
       "contract": [
         "About skip-link target",
@@ -391,7 +491,8 @@
         ]
       },
       "executionIds": [
-        "development-public-navigation"
+        "development-public-navigation",
+        "development-public-navigation-hosted-webkit"
       ],
       "contract": [
         "CMP-003",

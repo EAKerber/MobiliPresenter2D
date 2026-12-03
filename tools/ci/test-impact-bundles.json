@@ -34,6 +34,7 @@
         "tests/arc03c-source-authority.test.mjs",
         "tests/public-cutover-contract.cjs",
         "tests/ci/public-navigation-semantic-browser.mjs",
+        "tests/ci/resolve-exact-netlify-preview.mjs",
         "tests/ui-theme-focus-token-contract.cjs",
         ".github/workflows/development-public-navigation-semantic.yml",
         ".github/workflows/nav005-public-header-browser.yml",
@@ -65,6 +66,15 @@
             "node tests/ci/public-navigation-semantic-browser.mjs"
           ],
           "assertion": "NAV-005 browser behavior on production-bound pull requests"
+        },
+        {
+          "workflow": ".github/workflows/development-public-navigation-semantic.yml",
+          "scope": "pull_request on development; immutable Netlify preview for the exact PR head",
+          "commands": [
+            "node tests/ci/resolve-exact-netlify-preview.mjs",
+            "node tests/ci/public-navigation-semantic-browser.mjs"
+          ],
+          "assertion": "62 NAV-004/NAV-005 WebKit behavior scenarios on the exact immutable Deploy Preview; the local Chromium zoom receipt remains in the local gate."
         }
       ]
     },
