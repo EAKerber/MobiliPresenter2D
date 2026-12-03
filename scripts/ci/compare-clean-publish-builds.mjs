@@ -71,12 +71,14 @@ function collectManifest(root) {
   return result;
 }
 
-const repositoryRoot = process.cwd();
-const targetSha = (process.env.GITHUB_SHA || git(['rev-parse', 'HEAD'], repositoryRoot)).toLowerCase();
-const checkoutSha = git(['rev-parse', 'HEAD'], repositoryRoot).toLowerCase();
+const workflowRoot = process.cwd();
+const sourceRoot = path.resolve(process.env.GIT023_SOURCE_ROOT || workflowRoot);
+const targetSha = (process.env.GIT023_SOURCE_SHA || process.env.GITHUB_SHA || git(['rev-parse', 'HEAD'], sourceRoot)).toLowerCase();
+const checkoutSha = git(['rev-parse', 'HEAD'], sourceRoot).toLowerCase();
 if (checkoutSha !== targetSha) {
-  throw new Error('Checkout SHA does not match the requested build SHA: ' + checkoutSha + ' != ' + targetSha);
+  throw new Error('Source checkout SHA does not match the requested build SHA: ' + checkoutSha + ' != ' + targetSha);
 }
+const workflowSha = (process.env.GIT023_WORKFLOW_SHA || git(['rev-parse', 'HEAD'], workflowRoot)).toLowerCase();
 const outputDirectory = process.env.GIT023_ARTIFACT_DIR;
 if (!outputDirectory) {
   throw new Error('GIT023_ARTIFACT_DIR is required for retaining the manifests.');
@@ -86,8 +88,8 @@ const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'm2d-git023-'));
 const cleanWorktree = path.join(tempRoot, 'independent-build');
 let worktreeAdded = false;
 try {
-  const baseline = collectManifest(repositoryRoot);
-  git(['worktree', 'add', '--detach', cleanWorktree, targetSha], repositoryRoot);
+  const baseline = collectManifest(sourceRoot);
+  git(['worktree', 'add', '--detach', cleanWorktree, targetSha], sourceRoot);
   worktreeAdded = true;
   runBuild(cleanWorktree);
   const independent = collectManifest(cleanWorktree);
@@ -104,7 +106,8 @@ try {
   const report = {
     schema: 'M2D-GIT-023-clean-build-comparison/1',
     sourceSha: targetSha,
-    sourceTree: git(['rev-parse', targetSha + '^{tree}'], repositoryRoot),
+    sourceTree: git(['rev-parse', targetSha + '^{tree}'], sourceRoot),
+    workflowSha,
     node: process.version,
     platform: process.platform,
     result: 'identical',
@@ -118,7 +121,7 @@ try {
   }
 } finally {
   if (worktreeAdded) {
-    git(['worktree', 'remove', '--force', cleanWorktree], repositoryRoot);
+    git(['worktree', 'remove', '--force', cleanWorktree], sourceRoot);
   }
   fs.rmSync(tempRoot, { recursive: true, force: true });
 }
