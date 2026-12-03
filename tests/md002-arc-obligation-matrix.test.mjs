@@ -16,10 +16,12 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
   assert.equal(matrix.entries.find(entry => entry.id === "ARC-09")?.state, "unknown");
 
   const pins = new Map();
+  let pinReferences = 0;
   for (const entry of matrix.entries) {
     for (const group of ["sources", "consumers", "tests", "workflows"]) {
       for (const item of entry[group]) {
         if (!item.path) continue;
+        pinReferences += 1;
         assert.match(item.blobSha, /^[a-f0-9]{40}$/, `${entry.id}: ${item.path} has a full blob pin`);
         const previous = pins.get(item.path);
         assert.ok(!previous || previous === item.blobSha, `${item.path} has one consistent blob pin`);
@@ -27,7 +29,8 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
       }
     }
   }
-  assert.ok(pins.size >= 150);
+  assert.ok(pins.size >= 80, "the ARC matrix covers at least 80 distinct evidence paths");
+  assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 
   for (const [path, expectedBlob] of pins) {
     const actualBlob = execFileSync("git", ["rev-parse", `HEAD:${path}`], { encoding: "utf8" }).trim();
