@@ -29,8 +29,18 @@ A Development-only path, `/core/scene-component.css`, was initially included by 
 
 `GET /api/public-modules` returned HTTP 200 with `application/json; charset=utf-8`, schema `PublicModulePresentation2D 0.1`, and seven modules. This was a read-only public projection request; no data was changed.
 
+## Exact-main reproducible build
+
+On 2026-12-03, GitHub Actions App build purity run [#1106](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/47056400319) built the exact Production source commit `03245cd333ec74a261bdc234dc3af2113514a559` (tree `205aa24569bb064eed8ef38d0fbe85ac350bc058`). The workflow ran from `development@3f9f49264dfa5180cfbc7eefa2d9481b511b3f93`, recording both source and workflow SHAs in the manifest.
+
+The clean baseline and independent build were identical: 326 publish entries, 9 Netlify Functions, 1 Edge Function, 1 deploy configuration and 2 deploy plugins. The publish-manifest SHA-256 is `54aefc97b8fb5f4aa2c78cc3534c4adb3951ce38e7c890614d4a158ce91ffd6f`; the other group digests are recorded in the artifact. The tracked-source no-rewrite check, source tests and explicit historical replay also passed.
+
+Artifact `15694798176` (`git023-publish-build-03245cd333ec74a261bdc234dc3af2113514a559-3f9f49264dfa5180cfbc7eefa2d9481b511b3f93`) is 31,235 bytes with ZIP SHA-256 `d5b2801401304d0dc1b686b52a914bc46e751a3fc40c5358410cc7cd20a66642`. GitHub currently reports expiry on 2026-12-17. The run and this checksum identify the retained artifact; the artifact is not a Deployment or a Production write.
+
+This links the exact main source, clean reproducible publish and function manifests, workflow version, retained artifact, and already-READY Production deploy. It proves build/source/deploy traceability and the distinction between integration and publication; it does not imply visual or functional acceptance of every page state.
+
 ## Boundary
 
-This confirms source/deploy identity and served bytes for the four public pages and 66 local assets referenced by those pages and their CSS, plus a successful public API response. It is not visual/functional acceptance of every route or state, nor a same-SHA reproducible-build manifest generated for `main`. The exact reproducible-build artifact currently available is for Development source `ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6`; it must not be reused as a Production artifact.
+This confirms source/deploy identity and served bytes for the four public pages and 66 local assets referenced by those pages and their CSS, plus a successful public API response. Visual/functional acceptance of every route and state remains outside this readback.
 
-GIT-023 remains partial until a reproducible build artifact is pinned to the exact Production commit and the remaining procedure checks are reconciled.
+The exact-main build artifact and Production readback now satisfy GIT-023's traceability DoD. Reopen the ID if the publish configuration, source/deploy mapping or required readback changes.
