@@ -1,6 +1,8 @@
-<!-- Para PR ligado ao Plano v0.9, preencha esta seção no próprio PR. Se não for relacionado, apague a seção. Não crie recibo separado. -->
+<!-- Para PR ligado a um pacote de trabalho (v0.9 ou backlog posterior), use a seção no próprio PR; remova somente se não aplicável. Não crie recibo separado. -->
 
-### Plano v0.9 / M2D (quando aplicável)
+### Unidade coesa / M2D (quando aplicável a qualquer backlog)
+- Resultado e obrigações que este pacote pretende encerrar; evidências reaproveitadas e lacunas ainda abertas:
+- Se fragmentado, motivo concreto (risco, rollback, dependência, autoridade, bloqueio ou concorrência):
 - Escopo: ID(s) ou contrato × consumidor × critério:
 - Dependência: aceita / rejeitada / em aberto / não aplicável — motivo:
 - Evidência: SHA exato + gate/run, ou motivo da pendência:

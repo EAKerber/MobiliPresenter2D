@@ -11,10 +11,12 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import execution
 
 REGISTER = 'docs/architecture/plan-v0.9-execution-register.json'
 PLAN = 'docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md'
 IMPACT = 'tools/ci/test-impact-bundles.json'
+ARC_MATRIX = 'docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json'
 FIELDS = ('reconciliation','local','development','main','technicalValidation','approvalPublication')
 HEX = re.compile(r'^(?:[0-9a-f]{40}|[0-9a-f]{64})$')
 ID = re.compile(r'\b[A-Z][A-Z0-9]*(?:-[A-Z]+)*-\d+\b')
@@ -139,6 +141,7 @@ def snapshot(repo, main_ref, dev_ref, ds_repo=None, ds_ref=None):
     bt=tree(repo,bases[0]) if len(bases)==1 else None
     register=json.loads(read_blob(repo,d,REGISTER,dt))
     raw_impact=read_blob(repo,d,IMPACT,dt,False)
+    raw_arc=read_blob(repo,d,ARC_MATRIX,dt,False)
     plan_text=None; ds=None; st=None
     if ds_repo is not None:
         if not ds_ref: raise ValueError('--ds-ref required with --ds-repo')
@@ -153,7 +156,8 @@ def snapshot(repo, main_ref, dev_ref, ds_repo=None, ds_ref=None):
             'refs':{'main':m,'development':d,'designSystem':ds},'requestedRefs':{'main':main_ref,'development':dev_ref,'designSystem':ds_ref},
             'sourceBlobs':{'register':dt[REGISTER][2],'plan':ds_blob,'registerPlanPin':source_pin,'impact':dt.get(IMPACT,[None,None,None])[2]},
             'planPinMatches': None if ds_blob is None or source_pin is None else ds_blob==source_pin,
-            'mergeBases':bases,'trees':{'main':mt,'development':dt,'base':bt},**inputs}
+            'mergeBases':bases,'trees':{'main':mt,'development':dt,'base':bt},
+            **({'arcMatrix':json.loads(raw_arc),'arcMatrixBlob':dt[ARC_MATRIX][2]} if raw_arc is not None else {}),**inputs}
 
 def observation_id(o):
     return digest({k:v for k,v in o.items() if k!='observationId'})
@@ -197,8 +201,17 @@ def check_receipts(o, notes):
         scope=r.get('scope') or {}; dest=r.get('destination'); expected=o['trees'].get(dest)
         if dest not in ('main','development') or not isinstance(scope,dict) or not scope or not isinstance(expected,dict):
             status='insufficient_scope'
-        elif any(v!=expected.get(p) for p,v in scope.items()): status='scope_changed'
+        elif any(not isinstance(p,str) or not p or not isinstance(v,list) or len(v)!=3
+                 or not isinstance(v[2],str) or not HEX.fullmatch(v[2]) for p,v in scope.items()):
+            status='insufficient_scope'
         elif not r.get('evidence') or not r.get('claim'): status='insufficient_evidence'
+        elif any(v!=expected.get(p) for p,v in scope.items()): status='scope_changed'
+        elif r.get('requiresExactRef') is True:
+            ref=r.get('sourceRef')
+            status=('insufficient_exact_ref' if not isinstance(ref,str) or not HEX.fullmatch(ref)
+                    else 'exact_ref_matches' if ref==o['refs'][dest] else 'exact_ref_changed')
+        elif 'requiresExactRef' in r and r['requiresExactRef'] is not False:
+            status='insufficient_exact_ref'
         else: status='declared_scope_unchanged'
         result.append({'id':r.get('id'),'status':status,'objectives':r.get('objectives',[]),
                        'note':'Scope preservation is not verification of test execution, completeness or semantic equivalence.'})
@@ -263,6 +276,16 @@ def reconciliation(o,notes):
             'unmatched_dispositions':[x for x in ds if x.get('fingerprint') not in live or not disposition_applies(o,live[x['fingerprint']],x)],
             'no_automatic_merge':True}
 
+def execution_report(o,notes,issues=None,history=None):
+    edges,_,_=resolve_notes(o,notes)
+    items=execution.register_items(o,edges) if issues is None else execution.issue_items(issues)
+    report=execution.execution_view(items,check_receipts(o,notes) if issues is None else [])
+    report['observationId']=o['observationId']
+    report['arcMappings']=execution.arc_view(o.get('arcMatrix'),o['trees']['development'])
+    if history is not None: report['fragmentation']=execution.fragmentation(history)
+    return report
+
+
 def candidates(o,notes):
     edges,invalid,cycles=resolve_notes(o,notes); entries={e['id']:e for e in o['entries']}
     requires=collections.defaultdict(list)
@@ -288,7 +311,8 @@ def candidates(o,notes):
     for c in out:
         for b in c.get('bundles',[]): groups[b].append(c['key'])
     return {'candidates':out,'possible_groups':[{'bundle':b,'members':keys,'reason':'overlapping test-impact paths; agent must establish coherence'} for b,keys in sorted(groups.items()) if len(keys)>1],
-            'nodes':notes.get('nodes',[]),'edges':edges,'invalid_edges':invalid,'dependency_cycles':cycles, 'bites':review_bites(out,notes)}
+            'nodes':notes.get('nodes',[]),'edges':edges,'invalid_edges':invalid,'dependency_cycles':cycles, 'bites':review_bites(out,notes),
+            'execution':execution_report(o,notes)}
 
 def hygiene_history(notes):
     out=[]
@@ -359,7 +383,10 @@ def context(o,notes,i):
     return {'observationId':o['observationId'],'refs':o['refs'],'register_claim':e,
             'plan_dependency_hints':o['plan_hints'].get(i,[]),'plan_source_sections':o.get('plan_sections',{}).get(i,[]),'asserted_edges':[x for x in c['edges'] if i in (x['from'],x['to'])], 'artifact_nodes':[n for n in c['nodes'] if any(i in (x['from'],x['to']) and n['id'] in (x['from'],x['to']) for x in c['edges'])],
             'candidate':next((x for x in c['candidates'] if x.get('id')==i),None),
-            'receipts':[r for r in check_receipts(o,notes) if i in r['objectives']]}
+            'receipts':[r for r in check_receipts(o,notes) if i in r['objectives']],
+            'execution':next(x for x in c['execution']['objectives'] if x['id']==i),
+            'shared_affinities':[g for g in c['execution']['affinityGroups'] if i in g['members']],
+            'arcMappings':c['execution']['arcMappings'] if i=='MD-002' else [a for a in c['execution']['arcMappings'] if a['id'] in execution._tokens(next(x for x in c['execution']['objectives'] if x['id']==i)['contracts'])]}
 
 def markdown(report):
     # Intentionally small; JSON remains the full machine contract.
@@ -385,18 +412,29 @@ def cli(argv=None):
             stream.reconfigure(encoding='utf-8', errors='backslashreplace')
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
     cap=sub.add_parser('snapshot'); cap.add_argument('--repo',required=True); cap.add_argument('--main',required=True); cap.add_argument('--development',required=True); cap.add_argument('--ds-repo'); cap.add_argument('--ds-ref')
-    for name in ('status','context','candidates','reconcile','handover','validate'):
-        a=sub.add_parser(name); a.add_argument('observation'); a.add_argument('--notes');
+    for name in ('status','context','candidates','reconcile','handover','validate','execution'):
+        a=sub.add_parser(name); a.add_argument('observation',nargs='?' if name=='execution' else None); a.add_argument('--notes');
         if name=='context': a.add_argument('id')
+        if name=='execution':
+            a.add_argument('--issues',help='optional supplied GitHub issue-list JSON export, not live data')
+            a.add_argument('--pr-history',help='optional supplied PR metadata JSON array for advisory diagnosis')
         if name=='candidates': a.add_argument('--objective',action='store_true',help='only objective candidates')
         if name=='reconcile': a.add_argument('--bundle',help='approximate impact bundle filter')
         if name=='handover': a.add_argument('--format',choices=('json','markdown'),default='markdown')
     a=p.parse_args(argv)
     if a.cmd=='snapshot': result=seal(snapshot(a.repo,a.main,a.development,a.ds_repo,a.ds_ref))
+    elif a.cmd=='execution' and not a.observation:
+        if not a.issues or a.notes:
+            raise ValueError('execution without observation requires --issues and no scoped notes')
+        result=execution.execution_view(execution.issue_items(load(a.issues)))
+        result['observationId']=None
+        result['arcMappings']=[]
+        if a.pr_history: result['fragmentation']=execution.fragmentation(load(a.pr_history))
     else:
         o=validate(load(a.observation)); n=load(a.notes) if a.notes else {'schema':'M2DOpsNotes/0.1','authority':'agent_assertion_not_verified'}
         edges,invalid,cycles=resolve_notes(o,n)
-        if a.cmd=='status': result=status(o,n)
+        if a.cmd=='execution': result=execution_report(o,n,load(a.issues) if a.issues else None,load(a.pr_history) if a.pr_history else None)
+        elif a.cmd=='status': result=status(o,n)
         elif a.cmd=='context': result=context(o,n,a.id)
         elif a.cmd=='candidates':
             result=candidates(o,n)
