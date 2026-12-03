@@ -1223,12 +1223,12 @@ async function main() {
     await page.locator('[data-admin-tab="finishes"]').click();
     const finishReadback = await selectMaterialControl("[data-initial-finish]");
     assert.equal(await finishReadback.inputValue(), nextInitialFinish, "fresh readback restores the initial finish");
+    assert.equal(await accessibleLabel(finishReadback), initialFinishLabel);
     const handleReadback = await selectMaterialControl("[data-initial-handle]");
     assert.equal(await handleReadback.inputValue(), nextInitialHandle, "fresh readback restores the initial handle");
+    assert.equal(await accessibleLabel(handleReadback), initialHandleLabel);
     const stoneReadback = await selectMaterialControl("[data-initial-stone]");
     assert.equal(await stoneReadback.inputValue(), nextInitialStone, "fresh readback restores the initial stone package");
-    assert.equal(await accessibleLabel(finishReadback), initialFinishLabel);
-    assert.equal(await accessibleLabel(handleReadback), initialHandleLabel);
     assert.equal(await accessibleLabel(stoneReadback), initialStoneLabel);
     assert.equal(putCount, commercialWriteCount + 1, "commercial default readback performs no write");
     assert.deepEqual(current, expectedCommercialReadback);
