@@ -407,6 +407,14 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "objects", "ArrowRight moves focus to the next primary tab");
   assert.equal(await objectsTab.getAttribute("aria-selected"), "true", "ArrowRight activates the next primary tab");
   assert.equal(await page.locator('[data-admin-panel="objects"]').isVisible(), true, "ArrowRight shows the matching panel");
+  assert.equal(await objectTabs.locator('[data-object-tab="content"]').getAttribute("aria-selected"), "true",
+    "primary navigation leaves nested object selection unchanged");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
+    "primary navigation leaves the nested object panel visible");
+  assert.equal(await objectTabs.locator('[data-object-tab="assets"]').getAttribute("aria-selected"), "false",
+    "primary navigation does not select a nested object tab");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), false,
+    "primary navigation does not expose the nested object panel");
   await pricingTab.focus();
   await page.keyboard.press("ArrowRight");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "stages", "ArrowRight wraps from the last primary tab to the first");
@@ -416,14 +424,6 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), false, "wrapped activation hides the last panel");
   assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
     "roving tabindex follows the selected tab after ArrowRight wrap");
-  assert.equal(await objectTabs.locator('[data-object-tab="content"]').getAttribute("aria-selected"), "true",
-    "primary navigation leaves nested object selection unchanged");
-  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
-    "primary navigation leaves the nested object panel visible");
-  assert.equal(await objectTabs.locator('[data-object-tab="assets"]').getAttribute("aria-selected"), "false",
-    "primary navigation does not select a nested object tab");
-  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), false,
-    "primary navigation does not expose the nested object panel");
   await page.keyboard.press("ArrowLeft");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "pricing", "ArrowLeft wraps from the first primary tab to the last");
   assert.equal(await pricingTab.getAttribute("aria-selected"), "true", "wrapped focus activates the last tab");
