@@ -4980,9 +4980,14 @@
           "source": "Product PR #811 exact Deploy Preview readback and development integration",
           "sha": "3fc3b129cbcba3480c927398e1e11e04a56ab6a7",
           "detail": "PR #811 candidate head 62cd9296cc96ab05dc34b99fbe0b6cfb0c09b010 produced READY Deploy Preview 6b1069f2c375d79b438d13c6. On that exact preview, the home route loaded, GET /api/public-modules returned PublicModulePresentation2D 0.1 with seven modules, and /viewer/ loaded the Módulo 01 sheet, interactive scene, four technical views and components. The register-only PR squash-integrated into development at 3fc3b129cbcba3480c927398e1e11e04a56ab6a7. This complements the exact-SHA reproducible build and current branch deploy evidence; it is non-production preview evidence. Served asset-to-build hash comparison remains open."
+        },
+        {
+          "source": "docs/architecture/git/git-023-served-hash-readback-2026-12-03.md",
+          "sha": "467bb6207100e42f64a3fcc99c57f59f854f584a",
+          "detail": "Read-only comparison on 2026-12-03 against READY Netlify Development deploy 6b110442037ff2161825c33d at the exact current SHA. The 327-entry manifest from the two-clean-build App purity run #1098 (source ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6; full Git compare shows no App/Netlify build input changes since then) yielded 255 direct 200/hash matches. Two route aliases also matched their canonical targets (/access/manage.html→/admin.html and /config/index.html→/access/). The other 70 entries were 67 ignored app/dist outputs, two non-public metadata files and app/data/mock-price-book.js (404, intended disposition unresolved). Production is a separate tree/deploy and is not inferred. GIT-023 remains partial."
         }
       ],
-      "nextAction": "Duas compilações limpas no mesmo SHA coincidem para app, funções, edge function, configuração e plugins; o branch deploy exato está READY, e o Deploy Preview exato confirmou home, API com sete módulos e Viewer carregado. Ainda falta comparar hashes dos arquivos servidos com o artefato de build. Manter parcial."
+      "nextAction": "Classify why app/data/mock-price-book.js is not present in the Development deploy and obtain/compare a build artifact and served-file readback pinned to the current Production commit. Preserve partial status until the remaining published/production criteria are proven."
     },
     {
       "order": 120,
