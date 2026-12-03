@@ -33,6 +33,22 @@ function fixture() {
   };
 }
 function serialized(value) { return JSON.stringify(project(value, catalog, scene)); }
+function assertPublicDtoAllowlist(result) {
+  assert.deepEqual(Object.keys(result).sort(), ["modules", "publicState", "schemaVersion"]);
+  assert.deepEqual(Object.keys(result.publicState).sort(), ["availableFinishes", "finishId", "viewerEntities"]);
+  const moduleKeys = new Set([
+    "id", "referenceLabel", "title", "description", "category", "dimensionLabel",
+    "nominalDimensionsMm", "benefits", "components", "requirements", "basePriceCents"
+  ]);
+  for (const module of result.modules) {
+    assert.ok(Object.keys(module).every((key) => moduleKeys.has(key));
+    assert.deepEqual(Object.keys(module.nominalDimensionsMm).sort(), ["depth", "height", "width"]);
+    if (Object.hasOwn(module, "basePriceCents"))
+      assert.ok(Number.isSafeInteger(module.basePriceCents) && module.basePriceCents > 0 && module.basePriceCents <= 100000000);
+  }
+  for (const finish of result.publicState.availableFinishes)
+    assert.deepEqual(Object.keys(finish).sort(), ["color", "id", "label", "textureAsset", "textureSize"]);
+}
 
 test("legacy absence and explicit OFF return 0.1, no price, no flag, no private data", () => {
   const f = fixture();
@@ -41,6 +57,7 @@ test("legacy absence and explicit OFF return 0.1, no price, no flag, no private 
     const result = project(f, catalog, scene);
     assert.equal(result.schemaVersion, SCHEMA);
     assert.equal(result.modules.length, catalog.modules.length);
+    assertPublicDtoAllowlist(result);
     const wire = JSON.stringify(result);
     for (const forbidden of ["basePriceCents", "pricing", "private-marker", "globalAdjustment", "viewerPricePublication", "secret"])
       assert.equal(wire.includes(forbidden), false, forbidden);
@@ -56,12 +73,28 @@ test("ON returns only positive amount cents for visible published modules in 0.2
   delete f.pricing.roles.itemBase["module-06"];
   const result = project(f, catalog, scene);
   assert.equal(result.schemaVersion, PRICED_SCHEMA);
+  assertPublicDtoAllowlist(result);
   assert.equal(result.modules[0].basePriceCents, 45200);
   for (const id of ["module-02", "module-03", "module-04", "module-05", "module-06"])
     assert.equal(Object.hasOwn(result.modules.find((m) => m.id === id), "basePriceCents"), false, id);
   assert.equal(result.modules.find((m) => m.id === "module-07").basePriceCents, 16000);
   assert.equal(serialized(f).includes("private-marker"), false);
 });
+test("priced projection allowlist excludes administration, rules, and margins", () => {
+  const f = fixture();
+  f.viewerPricePublication = { enabled: true };
+  f.pricing.roles.itemBase["module-01"] = {
+    type: "amount", cents: 45200, marginBps: 875, adminOnly: "private-marker-margin"
+  };
+  f.admin = { notes: "private-marker-admin", priceBook: { marginBps: 875 } };
+  const result = project(f, catalog, scene);
+  assert.equal(result.schemaVersion, PRICED_SCHEMA);
+  assertPublicDtoAllowlist(result);
+  const wire = JSON.stringify(result);
+  for (const forbidden of ["pricing", "marginBps", "adminOnly", "private-marker", "priceBook"])
+    assert.equal(wire.includes(forbidden), false, forbidden);
+});
+
 test("disabling and republishing revokes all projected prices", () => {
   const f = fixture(); f.viewerPricePublication = { enabled: true };
   assert.equal(project(f, catalog, scene).schemaVersion, PRICED_SCHEMA);
