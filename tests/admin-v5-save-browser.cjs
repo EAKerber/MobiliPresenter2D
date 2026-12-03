@@ -1001,6 +1001,11 @@ async function main() {
     await page.reload({ waitUntil: "domcontentloaded" });
     await page.waitForFunction((copy) => document.querySelector("#adminServiceError")?.textContent.includes(copy),
       loadStateCopy.configurationLoadFailure);
+    const serviceAlert = page.getByRole("alert");
+    assert.equal(await serviceAlert.count(), 1, "service load failure is exposed as one accessible alert");
+    assert.equal(await serviceAlert.isVisible(), true, "service load alert is visible");
+    assert.ok((await serviceAlert.textContent()).includes(loadStateCopy.configurationLoadFailure),
+      "accessible service alert contains the catalog error copy");
     const retryButton = page.locator("#adminServiceError button");
     assert.equal(await retryButton.textContent(), loadStateCopy.retryLoad,
       "retry control label comes from the shared Admin load-state catalog");
