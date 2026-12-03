@@ -24,7 +24,7 @@ O inventário descreve contratos de desenvolvimento. Não autoriza promoção a 
 | Disponibilidade de etapa | `stage.enabled` | Checkbox nativo apresentado como `.switch`; texto Ativa/Inativa e nome “Ativar etapa …” | Etapas obrigatórias e vazias ficam desabilitadas com motivo associado. `M2D_ADMIN_STAGE_AVAILABILITY_ROUNDTRIP` cobre ativar, desativar, salvar e reler sem alterar seleção inicial de serviços. |
 | Disponibilidade de acabamento | `finishes[].enabled`, com `scope` e `moduleIds` separados | `.switch`, com texto de disponibilidade | Protege a última escolha global e a última associação local, apresenta motivo e reconcilia a escolha inicial. O teste de V5 salva e relê alteração de escopo/associação; disponibilidade é verificada separadamente. |
 | Publicação do preço base no Viewer | `viewerPricePublication.enabled` | Controle próprio `.pricing-publication-switch`, explicação de política e nome acessível | Booleano opcional V5, ligado por padrão em OFF e salvo apenas por ação explícita. Os round-trips ON e OFF com Espaço preservam regras de preço e estados iniciais. |
-| Associações de materiais, puxadores e módulos | `materialGroups[].materialIds`, `handleProducts[].materialIds`, `finishes[].moduleIds` | Seletores de associação `.multi-picker`/lista de materiais | Restrições de associação não significam habilitação ou visibilidade; a suíte V5 salva e relê o ciclo do material e suas referências. |
+| Associações de materiais, puxadores e módulos | `materialGroups[].materialIds`, `handleProducts[].materialIds`, `finishes[].moduleIds` | Seletores de associação `.multi-picker`/lista de materiais; o nome acessível de uma opção de material é consultado por papel e rótulo visível no gate #873 | Restrições de associação não significam habilitação ou visibilidade. O bloqueio da última associação é exercitado no gate de hierarquia; o ciclo V5 de associação continua coberto pelo gate de Save/readback. A cobertura é amostral, não prova todos os seletores. |
 
 ## Julgamento de equivalência
 
@@ -105,6 +105,12 @@ Leitura no Product `development@78a4b64f7652548c4f2cf077ee7cb5d50831d4e9`. Esta 
 - No head exato `b013b9774ce59b2fff9cbef2157f6ec326385f63`, o gate Admin browser run #448 (47147312377) passou. A nova asserção confirma que largura, altura e profundidade são expostas como spinbuttons com nomes acessíveis.
 - No mesmo cenário, valores abaixo do mínimo, acima do máximo e incompatíveis com o passo decimal são rejeitados em cada eixo, restauram o último valor válido e anunciam a mensagem de erro catalogada. A edição fica em rascunho até Save explícito; o documento V5 normalizado é relido após recarga.
 - O recibo prova somente esta família e estes caminhos. Não cobre estilos por screenshot, todos os erros de outras áreas, nem fecha CMP-017/DOM-009.
+
+### Atualização da PR #873 — nome acessível na associação de materiais
+
+- No head exato `c9888fb5b93f520b7a67aa45064a45604837b918`, o gate Admin browser run `47151063790` passou. A suíte consulta uma opção do seletor por papel `checkbox` e pelo rótulo visível, provando o nome acessível dessa opção.
+- No mesmo run, a suíte de hierarquia manteve a proteção da última associação e a mensagem de validação; a suíte V5 emitiu `M2D_ADMIN_MATERIAL_LIFECYCLE`, comprovando edição em rascunho, Save explícito, igualdade do documento completo, leitura após recarga e remoção das referências de teste.
+- Esta amostra não cobre os demais seletores/opções nem fecha CMP-017/DOM-009. A PR #873 foi integrada em `development` no squash `8643e2d5726843ee56959793c4bb519977a835bf`; `main` permaneceu intacta.
 
 ### Fecho desta reconciliação
 

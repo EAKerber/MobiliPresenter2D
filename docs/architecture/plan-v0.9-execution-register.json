@@ -3956,9 +3956,14 @@
           "source": "Product PR #871 exact-head Admin browser proof for nominal dimensions",
           "sha": "b013b9774ce59b2fff9cbef2157f6ec326385f63",
           "detail": "Admin hierarchy browser run #448 (47147312377) passed at this exact head. Width, height and depth were discoverable as spinbuttons by their accessible names. For every axis the browser rejected below-minimum, above-maximum and invalid-step values, restored the last valid value and exposed the catalog error in #saveMessage[data-kind=error]. Draft edits made no write before explicit Save; the native V5 payload contained valid values for all axes, the normalized full document matched, and a fresh reload restored the saved values. This closes only the bounded nominal-dimensions name/validation/error/save/readback slice; screenshot style, other object/asset/hierarchy controls, and CMP-017/DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #873 exact-head Admin browser proof for material-association accessible name",
+          "sha": "c9888fb5b93f520b7a67aa45064a45604837b918",
+          "detail": "Admin browser run 47151063790 passed at this exact head. The material-association picker exposes one option by checkbox role and its visible label. The same gate preserved the last-association validation and existing material lifecycle roundtrip: draft-only edits, explicit V5 Save, full-document equality, reload readback and test-reference cleanup. PR #873 was squash-integrated into development at 8643e2d5726843ee56959793c4bb519977a835bf; main unchanged. This closes one accessible-name sample only; CMP-017/DOM-009 remain partial."
         }
       ],
-      "nextAction": "Continue with the material-association picker family: use the existing Admin browser gate to prove one accessible name, invalid minimum-selection feedback, draft-only behavior, explicit native-V5 Save and exact readback. Keep association separate from availability/initial selection, keep visual review and DOM-009 separate, and leave CMP-017 partial."
+      "nextAction": "Continue with the next unverified Admin control family after material association: inventory object metadata and asset selection names/validation separately from dimension proof. Prefer one existing gate and one bounded end-to-end slice; keep visual review, hosted evidence and DOM-009 separate, and leave CMP-017 partial."
     },
     {
       "order": 92,
