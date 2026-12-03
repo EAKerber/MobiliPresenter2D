@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2437,21 +2437,41 @@
       "title": "Resolver `.module-number`",
       "chapter": "III",
       "priority": "P1",
-      "planState": "not_started",
-      "reconciliation": "partial",
+      "planState": "in_progress",
+      "reconciliation": "done",
       "local": "partial",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
           "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
           "detail": "Captura local do Configurador real em development@485e78c: sete selos .module-number mediram 13,02:1 no tema claro e 8,10:1 no escuro nas larguras 320/390/768/1366, sem falha ou incerteza nos próprios selos. Escopo de fixture sintética; não prova todos os consumidores visuais nem produção. O ajuste de texto escuro/fundo cinza segue aprovado apenas como candidato neste componente."
+        },
+        {
+          "source": "CSS-03 exact current consumer and rule readback; Product main",
+          "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+          "detail": "Current main contains the approved light-only .module-number override in app/ui-theme.css (2a4f7029637b76f97b2df24ff747ecdaa499a838) and the unchanged 32×32 base rule in app/styles.css (02c82a1a). The full app source scan found one visual generator in app/app.js (blob ab562033175a6b7aa7cd9868e610655297ad5447); core/keyboard-shortcuts.js (blob c87577e9f577d6ae757248830d1cb4659fec12c3) only reads the displayed text for key navigation. No other app JS/HTML/CSS consumer of the class name was found."
+        },
+        {
+          "source": "CSS-03 exact current consumer and rule readback; Product development",
+          "sha": "8a2f6eed741d92dacdf90fe5a90fa3ac19635865",
+          "detail": "Current development has the same scoped light override and base geometry. app/app.js blob 0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d generates the seven module labels; core/keyboard-shortcuts.js blob c87577e9f577d6ae757248830d1cb4659fec12c3 reads the number without changing visual styling. This confirms the component scope on both refs."
+        },
+        {
+          "source": "CSS-00 current Configurator CSSOM report; seven module-number elements",
+          "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
+          "detail": "Local real-app synthetic fixture: seven .module-number elements at 320, 390, 768 and 1366 CSS px, in light and dark (56 element/state measurements). Ratios 13.02:1 light and 8.10:1 dark; all seven had 32×32 boxes, no computed failures and no uncertainty flags. Capture source commit 485e78c; GitHub compare to current development contains no app/ file changes, and the pinned ui-theme.css blob equals current development. The capture's raw working-tree digest differs from the canonical blob, so it is corroborating CSSOM evidence, not a clean exact-byte replay."
+        },
+        {
+          "source": "PR #271 integrated implementation; user-approved scope for this component",
+          "sha": "badbc062cd0771939c0aceda33b0a49578175ba0",
+          "detail": "The color/background-only candidate is already integrated in Product main and development; user approval was scoped to this component, not other badges. It changes neither the 32×32 box dimensions nor position rules. No new CSS patch is needed."
         }
       ],
-      "nextAction": "Concluir a revisão do componente em todos os contextos consumidores e verificar se a implementação final continua dentro do escopo visual aprovado; manter CSS-03 partial até essa conferência e o gate integrado do lote."
+      "nextAction": "Implementation and consumer mapping are complete on main and development; retain the scoped dark-text/gray-background rule only for .module-number. Before closing CSS-03, refresh the CSSOM/raster receipt from a clean exact-head source (including the 1050 side-rail width) and compare the visual/geometry state against the user-approved candidate. Do not create a duplicate CSS patch."
     },
     {
       "order": 46,
