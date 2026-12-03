@@ -436,12 +436,12 @@
         },
         {
           "source": "Product PR #891 integrated ARC-01 consumer crosswalk",
-          "sha": "9d69fde3140105d26389fe403329a2ce8281cf0d",
+          "sha": "dbf1fb0fcf9eab3de6a5173d573e91fa41217285",
           "detail": "Merged to development at bb940f6a433b38906a6d72f430b1edbfd2c3201d after PR #891 inventory gate pass and Deploy Preview success; post-merge impact-plan run #1028 and M2D Operations snapshot #195 passed. The matrix keeps Configurator and public Viewer consumer paths, owners, adapters, editable sources and separate assertion scopes. No hosted or complete visual equivalence is claimed; canonical 125-ID denominator unchanged."
         },
         {
           "source": "Product ARC-11 Admin V5→public Viewer price evidence crosswalk (PR candidate)",
-          "sha": "9d69fde3140105d26389fe403329a2ce8281cf0d",
+          "sha": "dbf1fb0fcf9eab3de6a5173d573e91fa41217285",
           "detail": "Adds one end-to-end ARC-11 evidence row linking Admin V5 authoring, published projection, Buyer endpoint, public Viewer and distinct assertions. Historical PR #798 exact-preview ON/OFF readback is linked and bounded; it proves preview behavior at that head, not current-development execution, provider-backed grants or standalone DTO shape. No canonical ID count or status changed. The same matrix refresh aligns older ARC-12/ARC-15 pins for the shared Buyer endpoint to the exact current blob; no runtime source changed."
         }
       ],
