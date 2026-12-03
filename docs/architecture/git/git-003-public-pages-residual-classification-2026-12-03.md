@@ -1,19 +1,19 @@
 # GIT-003 — Classificação residual de páginas públicas
 
-**Captura:** 2026-12-03  
-**Refs exatas:** Product `main@03245cd333ec74a261bdc234dc3af2113514a559`; `development@56174252bbafd81788f88cbd6092965145f6154f`; merge base `221b54b2a41ecc8c338d1bf2cf67280cf165ce95`.  
-**Árvores:** completas, `truncated=false`; main 833 arquivos, development 1.384. [Inventário completo](git-008-main-development-tree-diff-2026-12-03.json): 6 caminhos só em main, 557 só em development, 99 caminhos compartilhados com blobs diferentes (662 diferenças). O compare de commits é 68 main-only e 1.003 development-only; esses números são história, não funcionalidades.
+**Leitura atual:** 2026-12-03T19:56Z  
+**Refs exatas:** Product `main@03245cd333ec74a261bdc234dc3af2113514a559`; `development@c46443b9fd1bb2128d1a9b55b70288a3ddfae71d`; merge base `221b54b2a41ecc8c338d1bf2cf67280cf165ce95`.  
+**Árvores completas:** main `205aa24569bb064eed8ef38d0fbe85ac350bc058` (833 arquivos); development `4dc7f4b6be35891a918bfa02f574f34549664e47` (1386 arquivos). A comparação por arquivo encontra 6 exclusivo em main, 559 exclusivos em development, 99 caminhos compartilhados com conteúdo diferente e 728 iguais. [Inventário estrutural atual](git-008-main-development-tree-diff-2026-12-03.json). A comparação de commits é 68 commits exclusivos em main e 1005 em development; isso descreve ancestralidade, não funcionalidades.
 
-## Delta em relação à captura de 2026-12-02
+## Evidência hospedada concluída
 
-A árvore atual acrescenta 21 caminhos apenas em development e um novo caminho compartilhado com blobs diferentes; 19 pins de blobs previamente inventariados mudaram. O novo código `app/admin/admin-tabs-keyboard.js` é do Admin e está fora do recorte de páginas públicas (família CMP-017). O caminho compartilhado `tests/viewer-base-price-publication.test.cjs` tornou-se divergente após a captura anterior e pertence ao contrato de publicação/preço do Viewer (DOM-010/TST-011), não é uma mudança de runtime público. Os outros 20 dos caminhos adicionados são registros/evidências documentais; preservá-los como documentação não exige port de runtime. Os caminhos e blobs estão listados no JSON citado.
+PR #887, head `5ebfd523bd0f925d0ab61fb3ad67b30391468ebc`, foi integrada por squash em development como `c46443b9fd1bb2128d1a9b55b70288a3ddfae71d`. A árvore do head da PR é `4dc7f4b6be35891a918bfa02f574f34549664e47`; a árvore integrada atual é `4dc7f4b6be35891a918bfa02f574f34549664e47`. O Deploy Preview #887 está READY (`6b11c4904c4980afee4841e7`, commit_ref `5ebfd523bd0f925d0ab61fb3ad67b30391468ebc`). O check `hosted-public-webkit` passou no head exato; o gate local `public-nav-contract` também passou em 124 cenários nos dois engines. Isso fecha somente a lacuna de execução WebKit hospedada para o contrato público de navegação; não fecha a disposição semântica completa do delta.
 
-## Páginas públicas e assets
+## Caminhos exclusivos de main
 
-Os shells de páginas, tema/menu e ativos visuais já têm readbacks por família; esse inventário não transforma diferença de blob em diferença funcional. Para a regra móvel de `.environment-track`, consultar o [readback de navegação](git-003-public-pages-navigation-readback-2026-12-03.md). Em Chromium hospedado, os dois heads ficaram dentro da tolerância atual. WebKit passou no gate local para os mesmos blobs exatos, mas ainda não foi medido no deploy hospedado. Nenhum port CSS é indicado sem essa medida.
+Os seis arquivos exclusivos de main continuam os mesmos: dois workflows e três manifestos de governança de higiene para development, mais o relatório histórico do inventário ARC-13 sobre main. Nenhum deles altera o runtime do produto. Não há funcionalidade pública de main neste recorte que exija promoção; preservar a autoridade de main e não integrar a árvore inteira.
 
-Os outros recortes classificados continuam separados e vinculados a seus consumidores: [configuração/Buyer](git-003-config-v5-buyer-readback-2026-12-02.md), [Viewer/máscaras](git-003-viewer-mask-family-readback-2026-12-02.md), classificação do header público e inventário de caminhos main-only. Nenhum dos recortes equivale à disposição semântica dos 662 caminhos completos.
+## Classificação residual
 
-## Estado
+Os relatórios por consumidor seguem separados: [configuração/Buyer](git-003-config-v5-buyer-readback-2026-12-02.md), [Viewer/máscaras](git-003-viewer-mask-family-readback-2026-12-02.md), [navegação pública](git-003-public-pages-navigation-readback-2026-12-03.md) e os inventários ARC-13. A existência de diferenças de blob não prova diferença funcional. A classificação por consumidor/ID das diferenças materiais restantes continua incompleta, portanto GIT-003 permanece parcial.
 
-Não há base para integrar a árvore inteira. Os seis caminhos exclusivos de main já têm disposição no relatório específico; diferenças de conteúdo, implementação, documentação, testes e workflows continuam em famílias. GIT-003 segue parcial enquanto não houver prova WebKit hospedada para o carrossel e classificação completa das diferenças materiais restantes por consumidor/ID. A próxima ação é obter a medição WebKit no head/deploy exato e continuar a triagem por família, sem alterar main.
+**Próxima ação:** continuar a disposição semântica dos caminhos materiais restantes por consumidor e obrigação, reutilizando os readbacks existentes; manter separados os seis arquivos de governança/main-only e não propor integração ampla.

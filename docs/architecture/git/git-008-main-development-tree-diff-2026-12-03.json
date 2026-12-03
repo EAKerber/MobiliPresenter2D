@@ -1,6 +1,6 @@
 {
   "schema": "ProductMainDevelopmentTreeDiff/1",
-  "capturedAt": "2026-12-03T18:56:11Z",
+  "capturedAt": "2026-12-03T20:01:52Z",
   "repository": "EAKerber/MobiliPresenter2D",
   "refs": {
     "main": {
@@ -9,40 +9,29 @@
       "fileCount": 833
     },
     "development": {
-      "commit": "56174252bbafd81788f88cbd6092965145f6154f",
-      "tree": "0b44ddbdc517b44b9f2f2f935fabc8b720704c0d",
-      "fileCount": 1384
+      "commit": "c46443b9fd1bb2128d1a9b55b70288a3ddfae71d",
+      "tree": "4dc7f4b6be35891a918bfa02f574f34549664e47",
+      "fileCount": 1386
     }
   },
   "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
   "commitCompare": {
     "status": "diverged",
     "mainOnly": 68,
-    "developmentOnly": 1003
+    "developmentOnly": 1005
   },
   "result": {
-    "differingPaths": 662,
+    "differingPaths": 664,
     "mainOnlyFiles": 6,
-    "developmentOnlyFiles": 557,
+    "developmentOnlyFiles": 559,
     "contentDifferent": 99,
+    "sameFiles": 728,
     "byTopLevelFamily": {
       ".github": {
         "paths": 63,
         "onlyMain": 2,
         "onlyDevelopment": 41,
         "different": 20
-      },
-      "CURRENT_STATE.md": {
-        "paths": 1,
-        "onlyMain": 0,
-        "onlyDevelopment": 0,
-        "different": 1
-      },
-      "README.md": {
-        "paths": 1,
-        "onlyMain": 0,
-        "onlyDevelopment": 0,
-        "different": 1
       },
       "app": {
         "paths": 29,
@@ -56,6 +45,12 @@
         "onlyDevelopment": 12,
         "different": 7
       },
+      "CURRENT_STATE.md": {
+        "paths": 1,
+        "onlyMain": 0,
+        "onlyDevelopment": 0,
+        "different": 1
+      },
       "design-system": {
         "paths": 6,
         "onlyMain": 0,
@@ -63,9 +58,9 @@
         "different": 1
       },
       "docs": {
-        "paths": 403,
+        "paths": 404,
         "onlyMain": 1,
-        "onlyDevelopment": 397,
+        "onlyDevelopment": 398,
         "different": 5
       },
       "netlify.toml": {
@@ -86,6 +81,12 @@
         "onlyDevelopment": 8,
         "different": 2
       },
+      "README.md": {
+        "paths": 1,
+        "onlyMain": 0,
+        "onlyDevelopment": 0,
+        "different": 1
+      },
       "scripts": {
         "paths": 4,
         "onlyMain": 0,
@@ -93,9 +94,9 @@
         "different": 0
       },
       "tests": {
-        "paths": 81,
+        "paths": 82,
         "onlyMain": 0,
-        "onlyDevelopment": 52,
+        "onlyDevelopment": 53,
         "different": 29
       },
       "tools": {
@@ -137,20 +138,19 @@
       "app/tools/test-published-configuration.js",
       "app/tools/test-v5-endpoint-safety.js",
       "app/ui-theme.css",
-      "app/viewer/INTEGRATION.md",
       "app/viewer/index.html",
+      "app/viewer/INTEGRATION.md",
       "app/viewer/scene-adapters.js",
       "app/viewer/scene-adapters.test.mjs",
       "app/viewer/viewer.css",
       "app/viewer/viewer.js",
-      "netlify.toml",
       "netlify/functions/configuration.mjs",
       "netlify/plugins/dom010-preview-v5-fixture/index.js",
       "netlify/plugins/dom010-preview-v5-fixture/manifest.yml",
       "netlify/plugins/dom010-preview-v5-fixture/package.json"
     ]
   },
-  "interpretation": "Complete recursive GitHub trees at the exact refs above. This is a structural inventory, not a feature count or merge recommendation. Since the 2026-12-02 capture, development added 21 paths (20 evidence/documentation files and app/admin/admin-tabs-keyboard.js) and changed 21 existing blobs; main changed three Viewer price test blobs. One previously equal shared path, tests/viewer-base-price-publication.test.cjs, is now divergent. No whole-tree integration is authorized or implied.",
+  "interpretation": "Complete, untruncated recursive Git trees at the exact current refs. Counts cover blob files, not directory entries. This is a structural inventory, not a feature count or merge recommendation. The six main-only files are governance/operations and one historical ARC-13 inventory note; none is application runtime. No whole-tree integration is implied.",
   "paths": [
     {
       "path": ".github/PULL_REQUEST_TEMPLATE.md",
@@ -408,7 +408,7 @@
       "path": ".github/workflows/development-public-navigation-semantic.yml",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
+      "developmentBlob": "8c985be9a9bdef056742936d63d195894180520c"
     },
     {
       "path": ".github/workflows/development-test-impact-plan.yml",
@@ -529,18 +529,6 @@
       "status": "different",
       "mainBlob": "279bd63c1284e7724b7451f87986c0ffc8bbb526",
       "developmentBlob": "b0d440818e2993a0db29937d95f320202697e411"
-    },
-    {
-      "path": "CURRENT_STATE.md",
-      "status": "different",
-      "mainBlob": "2be4ec347f15a4f477a351fbf909b91d3678ca14",
-      "developmentBlob": "769c8d28c1566750f072a2f13b15e2485692ae3b"
-    },
-    {
-      "path": "README.md",
-      "status": "different",
-      "mainBlob": "f44aeae57869f69298e9463ccf9487fbd983b1e8",
-      "developmentBlob": "fdd942d15c5da2344ed3c1793cf2eb0c016b78b6"
     },
     {
       "path": "app/about/index.html",
@@ -681,16 +669,16 @@
       "developmentBlob": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15"
     },
     {
-      "path": "app/viewer/INTEGRATION.md",
-      "status": "different",
-      "mainBlob": "3ab4c72949ea1322ac84d5126714877fc88ce376",
-      "developmentBlob": "0b551c31892e52ec8495fb3cddb926cc0e00f269"
-    },
-    {
       "path": "app/viewer/index.html",
       "status": "different",
       "mainBlob": "14a0a7724dfdd6d484446b84b600a2233a8e97fb",
       "developmentBlob": "93724dd32812913a4313da00afd31271576b6779"
+    },
+    {
+      "path": "app/viewer/INTEGRATION.md",
+      "status": "different",
+      "mainBlob": "3ab4c72949ea1322ac84d5126714877fc88ce376",
+      "developmentBlob": "0b551c31892e52ec8495fb3cddb926cc0e00f269"
     },
     {
       "path": "app/viewer/scene-adapters.js",
@@ -831,10 +819,10 @@
       "developmentBlob": "da75db6136357673ddffdaadc59f5c8bccf87e04"
     },
     {
-      "path": "design-system/P_TOKEN_01B_PIN_AND_CONSUMER_AUDIT_2026-10-22.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "c6c39064fd1906ac69f9deb96563289ca458cfbe"
+      "path": "CURRENT_STATE.md",
+      "status": "different",
+      "mainBlob": "2be4ec347f15a4f477a351fbf909b91d3678ca14",
+      "developmentBlob": "769c8d28c1566750f072a2f13b15e2485692ae3b"
     },
     {
       "path": "design-system/audits/p-token-01b-current-css-literal-observations.json",
@@ -843,16 +831,16 @@
       "developmentBlob": "c01b7bc80508d1370e16ec8e40d8a1cb7f519083"
     },
     {
+      "path": "design-system/P_TOKEN_01B_PIN_AND_CONSUMER_AUDIT_2026-10-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c6c39064fd1906ac69f9deb96563289ca458cfbe"
+    },
+    {
       "path": "design-system/pins/vis-002/context-v0.3.0/PIN.json",
       "status": "different",
       "mainBlob": "f475c2929422071aa488714e673485078571be2c",
       "developmentBlob": "65594bbdf884bbc851ddcc497ffda4f57f056f74"
-    },
-    {
-      "path": "design-system/pins/vis-002/v0.1.0/PIN.json",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "94caba3a76a4c337aa2d573c7bc60210d783ba6d"
     },
     {
       "path": "design-system/pins/vis-002/v0.1.0/approved-palette-reference.css",
@@ -867,16 +855,10 @@
       "developmentBlob": "c1f8a474f7ed69e4f1498c397e1940d859b3a72f"
     },
     {
-      "path": "docs/architecture/arc13/LOC-004-public-header-brand-2026-11-23.md",
+      "path": "design-system/pins/vis-002/v0.1.0/PIN.json",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "84f2e3ffe397e34c857e6da538a427e3f1c4edfa"
-    },
-    {
-      "path": "docs/architecture/arc13/LOC-004-public-header-navigation-2026-11-22.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "b1ae392d0d6f71b31541457bfb35023cb2eb10c4"
+      "developmentBlob": "94caba3a76a4c337aa2d573c7bc60210d783ba6d"
     },
     {
       "path": "docs/architecture/arc13/inventory-refresh-development-2026-11-21.md",
@@ -927,10 +909,22 @@
       "developmentBlob": "526b92aa2bcb601123cbab93b58e765dfd8ca658"
     },
     {
+      "path": "docs/architecture/arc13/LOC-004-public-header-brand-2026-11-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "84f2e3ffe397e34c857e6da538a427e3f1c4edfa"
+    },
+    {
       "path": "docs/architecture/arc13/loc-004-public-header-contact-2026-11-23.json",
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "0de310d2138104d6853779789989001506838f94"
+    },
+    {
+      "path": "docs/architecture/arc13/LOC-004-public-header-navigation-2026-11-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b1ae392d0d6f71b31541457bfb35023cb2eb10c4"
     },
     {
       "path": "docs/architecture/arc13/loc-004-youtube-links-2026-11-23.json",
@@ -1668,13 +1662,13 @@
       "path": "docs/architecture/git/git-003-public-pages-navigation-readback-2026-12-03.md",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "11d3359c61f555d3a04f87fc103681309e670584"
+      "developmentBlob": "26fd2b8329f6579b051bf1198167ac58c2d7d4df"
     },
     {
       "path": "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "781560ee3d49867405ebcb3617368b3c1603364c"
+      "developmentBlob": "6a7fc6a4a95b420a4c636c80c9e994e1bc1f5def"
     },
     {
       "path": "docs/architecture/git/git-003-shared-path-family-classification-2026-11-30.md",
@@ -1693,6 +1687,12 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "3fc809b4cb40d7965ab95e33de81f5ccfda30be5"
+    },
+    {
+      "path": "docs/architecture/git/git-008-main-development-tree-diff-2026-12-03.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9406350691ff8eea769bbe570f3af0d58a0e0caf"
     },
     {
       "path": "docs/architecture/git/git-020-merged-pr-cleanup-receipts-2026-11-30.json",
@@ -1956,7 +1956,7 @@
       "path": "docs/architecture/plan-v0.9-execution-register.json",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "f4adcd0bb4b4495c3c58560fb375ee098e8fe1fa"
+      "developmentBlob": "4cb3ad32b10c33a17e69db27a05597c2457589ef"
     },
     {
       "path": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json",
@@ -1975,18 +1975,6 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "f0953616439ef4e889e50df42481c4f9443d6368"
-    },
-    {
-      "path": "docs/design-system/review-lab/PROVENANCE.json",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "4ca9c0690c0cb2c6563f6a510ee0d38e71e7bdb1"
-    },
-    {
-      "path": "docs/design-system/review-lab/README.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "f04738b1f9bf9569e46168ae2446517c9a898c41"
     },
     {
       "path": "docs/design-system/review-lab/audits/DS04-cssom-v2.md",
@@ -2035,6 +2023,18 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "ace305260977deeb02047c488530dd0fc6885a5e"
+    },
+    {
+      "path": "docs/design-system/review-lab/PROVENANCE.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4ca9c0690c0cb2c6563f6a510ee0d38e71e7bdb1"
+    },
+    {
+      "path": "docs/design-system/review-lab/README.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f04738b1f9bf9569e46168ae2446517c9a898c41"
     },
     {
       "path": "docs/design-system/review-lab/review-v0.3.html",
@@ -2097,28 +2097,28 @@
       "developmentBlob": "231b7598a88bc82739fdfc839a22fb6710280760"
     },
     {
-      "path": "docs/handoffs/ARCHITECTURE-CURRENT-2026-10-22.md",
-      "status": "different",
-      "mainBlob": "6398ff9922585f632c762d92d9ea483b022573d2",
-      "developmentBlob": "4f0f345a45db9543e9f03f3c188b5689923b4349"
-    },
-    {
       "path": "docs/handoffs/ARCHITECTURE_CHECKPOINT_2026-10-23_ARCHIVED.md",
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "bf08974b469cf62cba9b1357d86a18c2a896c1ea"
     },
     {
-      "path": "docs/handoffs/HANDOVER-CURRENT-2026-10-26.md",
+      "path": "docs/handoffs/ARCHITECTURE-CURRENT-2026-10-22.md",
       "status": "different",
-      "mainBlob": "78cc3662ce778862265b793fe44ab3df6956297f",
-      "developmentBlob": "7a4e07e40ed9fa5ba3a03f73c0edda968aae012d"
+      "mainBlob": "6398ff9922585f632c762d92d9ea483b022573d2",
+      "developmentBlob": "4f0f345a45db9543e9f03f3c188b5689923b4349"
     },
     {
       "path": "docs/handoffs/HANDOVER_DEVELOPMENT_2026-10-27.md",
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "a7efb562e5a5a4ceec0b904cc61f134c30acfd18"
+    },
+    {
+      "path": "docs/handoffs/HANDOVER-CURRENT-2026-10-26.md",
+      "status": "different",
+      "mainBlob": "78cc3662ce778862265b793fe44ab3df6956297f",
+      "developmentBlob": "7a4e07e40ed9fa5ba3a03f73c0edda968aae012d"
     },
     {
       "path": "docs/handoffs/MIGRATION_INSPECTOR_V0_2026-10-23.md",
@@ -2997,12 +2997,6 @@
       "developmentBlob": "1e81e0ecc8ea062efdb69fce8afc76abdb03aa45"
     },
     {
-      "path": "docs/work/DEVELOPMENT_CIBASELINE_CLUSTER_2026-10-28.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "b61ae18ea6d57d670ba53fe8727f7ca2c7e3159c"
-    },
-    {
       "path": "docs/work/DEVELOPMENT_CI_AUTH_LINEAGE_PR238_2026-10-28.md",
       "status": "only_development",
       "mainBlob": null,
@@ -3033,12 +3027,6 @@
       "developmentBlob": "fba99331d368eff44ad93568366438c7776234a9"
     },
     {
-      "path": "docs/work/DEVELOPMENT_CI_V5LOCAL_SEMANTIC_2026-10-28.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "9cf2968042846a18b04cac244cd7676572578f71"
-    },
-    {
       "path": "docs/work/DEVELOPMENT_CI_V5_LOCAL_DIAGNOSTICS_2026-10-28.md",
       "status": "only_development",
       "mainBlob": null,
@@ -3049,6 +3037,18 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "6c488ae539d0a10a02d2497de9877d48f8072dc9"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_V5LOCAL_SEMANTIC_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9cf2968042846a18b04cac244cd7676572578f71"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CIBASELINE_CLUSTER_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b61ae18ea6d57d670ba53fe8727f7ca2c7e3159c"
     },
     {
       "path": "docs/work/DEVELOPMENT_CLUSTER_INVENTORY_2026-10-27.json",
@@ -3069,18 +3069,6 @@
       "developmentBlob": "750b9ac6972cf55b0f984f3909ef4b027721675e"
     },
     {
-      "path": "docs/work/DEVELOPMENT_CPUX_CLUSTER_2026-10-28.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "ee808a191a83c82eea40a147a301bb9a12d29402"
-    },
-    {
-      "path": "docs/work/DEVELOPMENT_CPUX_MAIN_AUTHORITY_2026-10-28.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "e3de2ebb605c730fd4892396eeec56d0dbcebcc5"
-    },
-    {
       "path": "docs/work/DEVELOPMENT_CP_PUBLIC_DTO_FAMILY_2026-10-28.md",
       "status": "only_development",
       "mainBlob": null,
@@ -3093,12 +3081,6 @@
       "developmentBlob": "bac25a92f6eccb1b68a6ec520ad2cd2f7377680e"
     },
     {
-      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_PRS_175_180_2026-10-28.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "7d7982fd294ebf5b15d114316bef29acc9d4438b"
-    },
-    {
       "path": "docs/work/DEVELOPMENT_CP_PUBLIC_PR_CLOSURE_2026-10-28.md",
       "status": "only_development",
       "mainBlob": null,
@@ -3109,6 +3091,24 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "ef2483a6ec9cc98a9a7877a024a5f496dfcbdfc7"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_PRS_175_180_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7d7982fd294ebf5b15d114316bef29acc9d4438b"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CPUX_CLUSTER_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ee808a191a83c82eea40a147a301bb9a12d29402"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CPUX_MAIN_AUTHORITY_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e3de2ebb605c730fd4892396eeec56d0dbcebcc5"
     },
     {
       "path": "docs/work/DEVELOPMENT_DOCUMENTATION_HYGIENE_2026-10-27.md",
@@ -3213,12 +3213,6 @@
       "developmentBlob": "54cb6ac560b3bc7acfa81e6a51db15914323ef0a"
     },
     {
-      "path": "docs/work/DEVELOPMENT_VIS002C_ARC03C_TRIAD_2026-10-28.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "1aa9617d88ae4d99120d9ba4c5482e0de1a11b44"
-    },
-    {
       "path": "docs/work/DEVELOPMENT_VIS002_A11Y_CLUSTER_2026-10-27.md",
       "status": "only_development",
       "mainBlob": null,
@@ -3237,16 +3231,10 @@
       "developmentBlob": "e1225828651e679212569704d4a77f058b929ac2"
     },
     {
-      "path": "docs/work/UX04_FOCUS_RESTORE_BRANCH_ARCHIVE_2026-11-01.md",
+      "path": "docs/work/DEVELOPMENT_VIS002C_ARC03C_TRIAD_2026-10-28.md",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "bc84847d66751b819e0fd262397fe5615b2b375b"
-    },
-    {
-      "path": "docs/work/UX04_RETIREMENT_GUARD_BRANCH_ARCHIVE_2026-11-01.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "c8e4300b43eba47bad4df32c28e0a13cdb144e3b"
+      "developmentBlob": "1aa9617d88ae4d99120d9ba4c5482e0de1a11b44"
     },
     {
       "path": "docs/work/inventory-evidence-20261027/compare-01.json",
@@ -3283,6 +3271,18 @@
       "status": "different",
       "mainBlob": "ccf335f742b1c1539f5836fea138fc4a332ba71c",
       "developmentBlob": "93761ba67175b4e421f55b429b69be237e7ca7a0"
+    },
+    {
+      "path": "docs/work/UX04_FOCUS_RESTORE_BRANCH_ARCHIVE_2026-11-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bc84847d66751b819e0fd262397fe5615b2b375b"
+    },
+    {
+      "path": "docs/work/UX04_RETIREMENT_GUARD_BRANCH_ARCHIVE_2026-11-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c8e4300b43eba47bad4df32c28e0a13cdb144e3b"
     },
     {
       "path": "netlify.toml",
@@ -3391,6 +3391,12 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "4ccf4c4c82f60ec80eb6f87eaf97e4a617db4990"
+    },
+    {
+      "path": "README.md",
+      "status": "different",
+      "mainBlob": "f44aeae57869f69298e9463ccf9487fbd983b1e8",
+      "developmentBlob": "fdd942d15c5da2344ed3c1793cf2eb0c016b78b6"
     },
     {
       "path": "scripts/ci/compare-clean-publish-builds.mjs",
@@ -3570,13 +3576,19 @@
       "path": "tests/ci/public-navigation-semantic-browser.mjs",
       "status": "different",
       "mainBlob": "89df67df3b8abcf79d08219fe211328f56d451c4",
-      "developmentBlob": "00b185ae7651319b9a0e972c49df04652b1ff112"
+      "developmentBlob": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
     },
     {
       "path": "tests/ci/public-text-contrast-semantic.mjs",
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "af032a7a6b7ff993dee95c4c6283b6e2e31c0cca"
+    },
+    {
+      "path": "tests/ci/resolve-exact-netlify-preview.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "14b4ab84f19c4babdbb561951c2be900ffd86f97"
     },
     {
       "path": "tests/ci/stop-local-v5-browser.sh",
@@ -3588,7 +3600,7 @@
       "path": "tests/ci/test-impact-selector.test.mjs",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "2765284509d53fce29dba6d540eb713f2ec7424b"
+      "developmentBlob": "96a13d78629709e0baf5dae2c28b340c976e11ed"
     },
     {
       "path": "tests/ci/ux04-geometry-focus-v5.cjs",
@@ -3954,7 +3966,7 @@
       "path": "tools/ci/test-impact-bundles.json",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "45031905f6456dcb173b0bd48f3e04cd5ff44fef"
+      "developmentBlob": "b144ebd3491ca4a615a78271b19f739d492e0a87"
     },
     {
       "path": "tools/ci/tst-002-buyer-boundary-crosswalk.json",
@@ -3972,7 +3984,7 @@
       "path": "tools/ci/tst-004-public-navigation-crosswalk.json",
       "status": "only_development",
       "mainBlob": null,
-      "developmentBlob": "1eaf8d2d63a506cc25fbb509e4f3d980fc20c44a"
+      "developmentBlob": "4b416ea66775bf15147b802ace2e0b7797c3ceae"
     },
     {
       "path": "tools/development_a11y_fallback_semantic_audit.py",
@@ -3999,16 +4011,16 @@
       "developmentBlob": "f5a1cef7e04345688348e727caf96ad13848d572"
     },
     {
-      "path": "tools/development_nav005_semantic_audit.py",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "b986587af7b82fd4b65dbdf30999796548df676e"
-    },
-    {
       "path": "tools/development_nav_aux_retire.py",
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "db4769b77ad3360b42cbe1d09b29552af0e797a2"
+    },
+    {
+      "path": "tools/development_nav005_semantic_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b986587af7b82fd4b65dbdf30999796548df676e"
     },
     {
       "path": "tools/development_public_dto_aux_retire.py",
@@ -4053,28 +4065,16 @@
       "developmentBlob": "808ec6bed86a1364a9aa5183c748fa5e49ce7844"
     },
     {
-      "path": "tools/m2d_ops/DESIGN.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "9cd80c3b5d8e16adf74ceb61eb0cb3d70eb97b0a"
-    },
-    {
-      "path": "tools/m2d_ops/README.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "94f65b3c439c0ae65331f16a3780696b1b3437c5"
-    },
-    {
-      "path": "tools/m2d_ops/SOURCE-READBACK.md",
-      "status": "only_development",
-      "mainBlob": null,
-      "developmentBlob": "070787ccca49d4f4795da8bbc56810c5c68153b9"
-    },
-    {
       "path": "tools/m2d_ops/demo.py",
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "ebda15cb40fc7675d4fe6bf84d79c4c3009daa10"
+    },
+    {
+      "path": "tools/m2d_ops/DESIGN.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9cd80c3b5d8e16adf74ceb61eb0cb3d70eb97b0a"
     },
     {
       "path": "tools/m2d_ops/examples/demo-handover.md",
@@ -4099,6 +4099,18 @@
       "status": "only_development",
       "mainBlob": null,
       "developmentBlob": "d2ad52de062f1e554351a84888f26660f8fd44c9"
+    },
+    {
+      "path": "tools/m2d_ops/README.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "94f65b3c439c0ae65331f16a3780696b1b3437c5"
+    },
+    {
+      "path": "tools/m2d_ops/SOURCE-READBACK.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "070787ccca49d4f4795da8bbc56810c5c68153b9"
     },
     {
       "path": "tools/m2d_ops/sync_readback.py",
@@ -4126,77 +4138,223 @@
     }
   ],
   "previousCapture": {
-    "capturedAt": "2026-12-02T22:17:43Z",
+    "capturedAt": "2026-12-03T18:56:11Z",
     "refs": {
       "main": {
-        "commit": "7ed8afca55270793ba2e1efc1e29226c86624706",
-        "tree": "7049a004ec119c089741e5aae05685009ff49738",
+        "commit": "03245cd333ec74a261bdc234dc3af2113514a559",
+        "tree": "205aa24569bb064eed8ef38d0fbe85ac350bc058",
         "fileCount": 833
       },
       "development": {
-        "commit": "4f3492be0e11b17ac17e36887627d78890dea0b2",
-        "tree": "f35f16a202db756695c375246ace74d4d7918021",
-        "fileCount": 1363
+        "commit": "56174252bbafd81788f88cbd6092965145f6154f",
+        "tree": "0b44ddbdc517b44b9f2f2f935fabc8b720704c0d",
+        "fileCount": 1384
       }
     },
-    "changes": {
-      "developmentAddedPaths": [
-        "app/admin/admin-tabs-keyboard.js",
-        "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
-        "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
-        "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
-        "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
-        "docs/architecture/cmp-family-readback-2026-12-02.md",
-        "docs/architecture/css-01-uncertain-cases-2026-12-02.json",
-        "docs/architecture/git/cmp-004-nav005-current-readback-2026-12-02.md",
-        "docs/architecture/git/git-003-config-v5-buyer-readback-2026-12-02.md",
-        "docs/architecture/git/git-003-public-pages-navigation-readback-2026-12-03.md",
-        "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
-        "docs/architecture/git/git-003-viewer-mask-family-readback-2026-12-02.md",
-        "docs/architecture/git/git-008-main-development-tree-diff-2026-12-02.json",
-        "docs/architecture/git/git-023-production-readback-2026-12-03.md",
-        "docs/architecture/git/git-023-served-hash-readback-2026-12-03.md",
-        "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
-        "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json",
-        "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
-        "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0702Z.json",
-        "docs/architecture/inventories/md-001-post-884-readback-2026-12-03.json",
-        "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json"
+    "result": {
+      "differingPaths": 662,
+      "mainOnlyFiles": 6,
+      "developmentOnlyFiles": 557,
+      "contentDifferent": 99,
+      "byTopLevelFamily": {
+        ".github": {
+          "paths": 63,
+          "onlyMain": 2,
+          "onlyDevelopment": 41,
+          "different": 20
+        },
+        "CURRENT_STATE.md": {
+          "paths": 1,
+          "onlyMain": 0,
+          "onlyDevelopment": 0,
+          "different": 1
+        },
+        "README.md": {
+          "paths": 1,
+          "onlyMain": 0,
+          "onlyDevelopment": 0,
+          "different": 1
+        },
+        "app": {
+          "paths": 29,
+          "onlyMain": 0,
+          "onlyDevelopment": 2,
+          "different": 27
+        },
+        "architecture": {
+          "paths": 19,
+          "onlyMain": 0,
+          "onlyDevelopment": 12,
+          "different": 7
+        },
+        "design-system": {
+          "paths": 6,
+          "onlyMain": 0,
+          "onlyDevelopment": 5,
+          "different": 1
+        },
+        "docs": {
+          "paths": 403,
+          "onlyMain": 1,
+          "onlyDevelopment": 397,
+          "different": 5
+        },
+        "netlify.toml": {
+          "paths": 1,
+          "onlyMain": 0,
+          "onlyDevelopment": 0,
+          "different": 1
+        },
+        "netlify": {
+          "paths": 4,
+          "onlyMain": 0,
+          "onlyDevelopment": 3,
+          "different": 1
+        },
+        "ops": {
+          "paths": 13,
+          "onlyMain": 3,
+          "onlyDevelopment": 8,
+          "different": 2
+        },
+        "scripts": {
+          "paths": 4,
+          "onlyMain": 0,
+          "onlyDevelopment": 4,
+          "different": 0
+        },
+        "tests": {
+          "paths": 81,
+          "onlyMain": 0,
+          "onlyDevelopment": 52,
+          "different": 29
+        },
+        "tools": {
+          "paths": 37,
+          "onlyMain": 0,
+          "onlyDevelopment": 33,
+          "different": 4
+        }
+      },
+      "mainOnlyPaths": [
+        ".github/workflows/branch-hygiene-development-audit.yml",
+        ".github/workflows/branch-hygiene-development-retirement.yml",
+        "docs/architecture/arc13/inventory-refresh-main-2026-11-21.md",
+        "ops/branch-dispositions-development.json",
+        "ops/branch-hygiene-development-batch.json",
+        "ops/branch-hygiene-development-retirement.json"
       ],
-      "developmentModifiedPaths": [
-        ".github/PULL_REQUEST_TEMPLATE.md",
-        ".github/workflows/app-build-purity.yml",
-        ".github/workflows/development-public-contrast-semantic.yml",
-        ".github/workflows/development-vis002-context-audit.yml",
-        ".github/workflows/flow-layout-browser.yml",
+      "appAndNetlifyAreaDifferences": [
+        "app/about/index.html",
+        "app/access/index.html",
+        "app/access/manage.html",
         "app/admin.html",
-        "architecture/arc13/ui-text-candidates.json",
-        "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json",
-        "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json",
-        "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json",
-        "docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md",
-        "docs/architecture/plan-v0.9-execution-register.json",
-        "scripts/ci/compare-clean-publish-builds.mjs",
-        "tests/admin-hierarchy-browser.cjs",
-        "tests/admin-v5-save-browser.cjs",
-        "tests/ci/public-navigation-semantic-browser.mjs",
-        "tests/ci/public-text-contrast-semantic.mjs",
-        "tests/ci/viewer-price-wire-contract.test.cjs",
-        "tests/keyboard-browser.cjs",
-        "tests/viewer-base-price-browser-gate.mjs",
-        "tests/viewer-base-price-publication.test.cjs"
-      ],
-      "developmentRemovedPaths": [],
-      "mainModifiedPaths": [
-        "tests/ci/viewer-price-wire-contract.test.cjs",
-        "tests/viewer-base-price-browser-gate.mjs",
-        "tests/viewer-base-price-publication.test.cjs"
-      ],
-      "mainAddedPaths": [],
-      "mainRemovedPaths": [],
-      "newlyDivergentSharedPath": [
-        "tests/viewer-base-price-publication.test.cjs"
+        "app/admin/admin-tabs-keyboard.js",
+        "app/admin/admin.js",
+        "app/app.js",
+        "app/config/index.html",
+        "app/core/configuration.js",
+        "app/core/published-buyer-projection.js",
+        "app/core/published-configuration.js",
+        "app/core/scene-component.css",
+        "app/core/scene-component.js",
+        "app/core/ui-copy.js",
+        "app/how-it-works/index.html",
+        "app/index.html",
+        "app/landing/landing.css",
+        "app/styles.css",
+        "app/tools/test-core.js",
+        "app/tools/test-published-buyer-projection.js",
+        "app/tools/test-published-configuration.js",
+        "app/tools/test-v5-endpoint-safety.js",
+        "app/ui-theme.css",
+        "app/viewer/INTEGRATION.md",
+        "app/viewer/index.html",
+        "app/viewer/scene-adapters.js",
+        "app/viewer/scene-adapters.test.mjs",
+        "app/viewer/viewer.css",
+        "app/viewer/viewer.js",
+        "netlify.toml",
+        "netlify/functions/configuration.mjs",
+        "netlify/plugins/dom010-preview-v5-fixture/index.js",
+        "netlify/plugins/dom010-preview-v5-fixture/manifest.yml",
+        "netlify/plugins/dom010-preview-v5-fixture/package.json"
       ]
+    },
+    "artifactBlob": "9406350691ff8eea769bbe570f3af0d58a0e0caf",
+    "priorCapture": {
+      "capturedAt": "2026-12-02T22:17:43Z",
+      "refs": {
+        "main": {
+          "commit": "7ed8afca55270793ba2e1efc1e29226c86624706",
+          "tree": "7049a004ec119c089741e5aae05685009ff49738",
+          "fileCount": 833
+        },
+        "development": {
+          "commit": "4f3492be0e11b17ac17e36887627d78890dea0b2",
+          "tree": "f35f16a202db756695c375246ace74d4d7918021",
+          "fileCount": 1363
+        }
+      },
+      "changes": {
+        "developmentAddedPaths": [
+          "app/admin/admin-tabs-keyboard.js",
+          "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
+          "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
+          "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
+          "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
+          "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "docs/architecture/css-01-uncertain-cases-2026-12-02.json",
+          "docs/architecture/git/cmp-004-nav005-current-readback-2026-12-02.md",
+          "docs/architecture/git/git-003-config-v5-buyer-readback-2026-12-02.md",
+          "docs/architecture/git/git-003-public-pages-navigation-readback-2026-12-03.md",
+          "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
+          "docs/architecture/git/git-003-viewer-mask-family-readback-2026-12-02.md",
+          "docs/architecture/git/git-008-main-development-tree-diff-2026-12-02.json",
+          "docs/architecture/git/git-023-production-readback-2026-12-03.md",
+          "docs/architecture/git/git-023-served-hash-readback-2026-12-03.md",
+          "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
+          "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json",
+          "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+          "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0702Z.json",
+          "docs/architecture/inventories/md-001-post-884-readback-2026-12-03.json",
+          "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json"
+        ],
+        "developmentModifiedPaths": [
+          ".github/PULL_REQUEST_TEMPLATE.md",
+          ".github/workflows/app-build-purity.yml",
+          ".github/workflows/development-public-contrast-semantic.yml",
+          ".github/workflows/development-vis002-context-audit.yml",
+          ".github/workflows/flow-layout-browser.yml",
+          "app/admin.html",
+          "architecture/arc13/ui-text-candidates.json",
+          "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json",
+          "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json",
+          "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json",
+          "docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md",
+          "docs/architecture/plan-v0.9-execution-register.json",
+          "scripts/ci/compare-clean-publish-builds.mjs",
+          "tests/admin-hierarchy-browser.cjs",
+          "tests/admin-v5-save-browser.cjs",
+          "tests/ci/public-navigation-semantic-browser.mjs",
+          "tests/ci/public-text-contrast-semantic.mjs",
+          "tests/ci/viewer-price-wire-contract.test.cjs",
+          "tests/keyboard-browser.cjs",
+          "tests/viewer-base-price-browser-gate.mjs",
+          "tests/viewer-base-price-publication.test.cjs"
+        ],
+        "developmentRemovedPaths": [],
+        "mainModifiedPaths": [
+          "tests/ci/viewer-price-wire-contract.test.cjs",
+          "tests/viewer-base-price-browser-gate.mjs",
+          "tests/viewer-base-price-publication.test.cjs"
+        ],
+        "mainAddedPaths": [],
+        "mainRemovedPaths": [],
+        "newlyDivergentSharedPath": [
+          "tests/viewer-base-price-publication.test.cjs"
+        ]
+      }
     }
   }
 }
