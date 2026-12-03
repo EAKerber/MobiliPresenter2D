@@ -467,6 +467,10 @@ async function main() {
     const expectedDimensions = {};
     for (const axis of ["width", "height", "depth"]) {
       const input = axisControl(axis);
+      const accessibleName = await input.getAttribute("aria-label");
+      assert.ok(accessibleName?.trim(), axis + " dimension has an accessible name");
+      assert.equal(await page.getByRole("spinbutton", { name: accessibleName, exact: true }).count(), 1,
+        axis + " dimension is discoverable by its accessible name");
       assert.equal(Number(await input.inputValue()), originalDimensions[axis]);
       assert.equal(await input.getAttribute("min"), "1");
       assert.equal(await input.getAttribute("max"), "5000");
