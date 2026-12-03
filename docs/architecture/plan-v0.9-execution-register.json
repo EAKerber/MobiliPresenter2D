@@ -271,9 +271,14 @@
           "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
           "sha": "8af1881c667d4822b2af2df05ab097c68735a161",
           "detail": "Readback live at Product main@03245cd and development@41547217 (trees 205aa245/56077cad), Design System main@9613116 with open PR #149, 19 Product refs (17 codex), no Product open PRs and 16 open issues. Exact head crosswalk: 11 merged PR heads, 3 closed-unmerged heads (#634/#784/#521) and 3 refs without a PR; each non-merged ref was compared by ancestry, changed paths and current source. All six are preserved; no deletion or promotion was performed. Direct recursive trees: main 833 files, development 1,374; 6 main-only, 547 development-only, 99 shared paths with different blobs, 728 equal blobs. Of the prior 24 source/consumer pin expressions (23 paths), 16 remain exact and 8 development pins changed. Structural evidence only; the full issue/consumer map and runtime/visual DoDs remain open."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0702Z.json",
+          "sha": "d18cdaa800a808c50f5026811cef23d409c53895",
+          "detail": "Exact readback at 2026-12-03T07:02:39Z: Product main@03245cd/tree 205aa245 and development@d18cdaa/tree 2b79b56b; Design System main@9613116. Product has 7 refs, 0 open PRs and 16 open issues. Recursive trees: 833 main/1,381 development blobs (6 main-only, 554 development-only, 99 shared-different, 728 shared-same); ancestry is 68 main-only/985 development-only from 221b54b. The 24 explicit source-map pins were reconciled: all 24 main pins match, 16 original development pins still match and the other 8 updated hashes recorded in this receipt match exact development. Five non-base refs and their dispositions are preserved. This updates the prior stale 19-ref/415472 snapshot but does not complete the remaining issue-source-consumer/ARC or runtime/visual obligations."
         }
       ],
-      "nextAction": "A linhagem das seis refs não integradas, o delta completo e os 24 pares do mapa anterior já foram reconciliados no snapshot exato. Preservar todas as refs com prova incompleta. Continuar o mapa restante issue→fonte→consumidor/ARC e as provas runtime/visuais por contrato; atualizar o snapshot quando as refs mudarem."
+      "nextAction": "Continue the remaining issue→source→consumer/ARC links and contract-specific runtime/visual proofs. Preserve the five retained refs until exact content-level disposition; refresh again only when live refs or relevant source pins change."
     },
     {
       "order": 5,
@@ -4990,9 +4995,14 @@
           "source": "docs/architecture/git/git-023-production-readback-2026-12-03.md",
           "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
           "detail": "Read-only Production comparison on 2026-12-03. READY Netlify deploy 6b10e7c2c5ba5d73e261945f points to exact main@03245cd333ec74a261bdc234dc3af2113514a559. Four public page bodies and 66 distinct local CSS/JS/image/icon/font/data files referenced by them and their CSS were HTTP 200 and byte-identical to raw source at that exact commit. GET /api/public-modules returned 200 JSON, PublicModulePresentation2D 0.1, seven modules. No authenticated access, writes, or deployment. This does not supply a reproducible-build manifest for the exact main SHA; GIT-023 remains partial."
+        },
+        {
+          "source": "GitHub Actions App build purity run #1103 (https://github.com/EAKerber/MobiliPresenter2D/actions/runs/47053394369)",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+          "detail": "Manual workflow_dispatch executed on exact main@03245cd; run 47053394369 completed successfully. Build, app tests, no-rewrite checks, and explicit historical replay all passed. Actions API reports zero uploaded artifacts, so this proves the exact-main build/test path but not a retained build manifest or same-SHA reproducibility artifact. No deployment or Production mutation. Keep GIT-023 partial."
         }
       ],
-      "nextAction": "Generate or obtain a reproducible-build artifact pinned to exact main@03245cd and reconcile the remaining procedure checks against the current Production deploy. The current Development artifact and hash readback do not substitute for a Production build artifact; keep partial."
+      "nextAction": "Retain a build artifact/manifest for exact main@03245cd and compare it with the READY Production deploy; then reconcile the remaining publication procedure and readback checks."
     },
     {
       "order": 120,
