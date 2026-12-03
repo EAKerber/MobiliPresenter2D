@@ -6,6 +6,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -39,6 +40,7 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/ci/resolve-exact-netlify-preview.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
       - 'architecture/fragments/**'
@@ -133,6 +135,7 @@ jobs:
         with:
           node-version: '22'
       - name: Resolve the immutable Deploy Preview for this exact PR head
+        id: preview
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           M2D_PUBLIC_REPOSITORY: ${{ github.repository }}
@@ -146,7 +149,7 @@ jobs:
       - name: Verify public navigation in WebKit on the exact hosted preview
         env:
           NODE_PATH: /tmp/m2d-public-nav/node_modules
-          M2D_PUBLIC_LOOPBACK_URL: ${{ env.M2D_PUBLIC_PREVIEW_URL }}
+          M2D_PUBLIC_LOOPBACK_URL: ${{ steps.preview.outputs.base_url }}
           M2D_PUBLIC_HOSTED_WEBKIT: '1'
           M2D_PUBLIC_ENGINES: webkit
         run: node tests/ci/public-navigation-semantic-browser.mjs
