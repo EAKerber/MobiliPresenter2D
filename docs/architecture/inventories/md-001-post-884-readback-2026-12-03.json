@@ -1,0 +1,333 @@
+{
+  "schema": "M2D-125ID-MD001-post-884-readback/1",
+  "capturedAt": "2026-12-03T18:11:25Z",
+  "previousSnapshot": {
+    "path": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0702Z.json",
+    "sha": "bc57169c8b1cc7b23a6c3feff0c103729f296eb4",
+    "atDevelopmentSha": "d18cdaa800a808c50f5026811cef23d409c53895"
+  },
+  "product": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "main": {
+      "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+      "tree": "205aa24569bb064eed8ef38d0fbe85ac350bc058"
+    },
+    "development": {
+      "sha": "f432833f6e52c88a6121ef1e29f43cda24d1ae89",
+      "tree": "eaf80e45aacebc11611a4c15f18be2ef25fcf75f"
+    },
+    "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+    "ancestry": {
+      "developmentOnlyCommits": 1002,
+      "mainOnlyCommits": 68
+    },
+    "completeTreeComparison": {
+      "method": "Direct recursive Git tree blob comparison; both trees were non-truncated",
+      "mainFiles": 833,
+      "developmentFiles": 1383,
+      "mainOnlyPaths": 6,
+      "developmentOnlyPaths": 556,
+      "sharedDifferentBlobPaths": 99,
+      "sharedSameBlobPaths": 728
+    },
+    "remoteBranches": [
+      {
+        "name": "codex/cmp017-save-feedback-live-region-20261203",
+        "sha": "cf1a210cdd8eb117e63a32e513b0b13325ca1739"
+      },
+      {
+        "name": "codex/cmp017-service-error-alert-role-20261203",
+        "sha": "52244b3a4b6b945f0a5ba6f803cb4caf99f7532b"
+      },
+      {
+        "name": "codex/css04-viewerhint-complete-20261202",
+        "sha": "04565c8123c1e10382be738a6e1cdc273352ad04"
+      },
+      {
+        "name": "codex/css04-viewerhint-final-20261202",
+        "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b"
+      },
+      {
+        "name": "codex/dom010-preview-v5-fixture-20261129",
+        "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452"
+      },
+      {
+        "name": "codex/md002-admin-buyer-obligation-audit-20261130",
+        "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb"
+      },
+      {
+        "name": "codex/tst001-exact-ref-inventory-20261126",
+        "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7"
+      },
+      {
+        "name": "development",
+        "sha": "f432833f6e52c88a6121ef1e29f43cda24d1ae89"
+      },
+      {
+        "name": "main",
+        "sha": "03245cd333ec74a261bdc234dc3af2113514a559"
+      }
+    ],
+    "openPullRequests": [],
+    "openIssues": [
+      {
+        "number": 232,
+        "title": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main"
+      },
+      {
+        "number": 229,
+        "title": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona"
+      },
+      {
+        "number": 228,
+        "title": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão"
+      },
+      {
+        "number": 227,
+        "title": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo"
+      },
+      {
+        "number": 225,
+        "title": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)"
+      },
+      {
+        "number": 222,
+        "title": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção"
+      },
+      {
+        "number": 218,
+        "title": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado"
+      },
+      {
+        "number": 216,
+        "title": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos"
+      },
+      {
+        "number": 215,
+        "title": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página"
+      },
+      {
+        "number": 213,
+        "title": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login"
+      },
+      {
+        "number": 212,
+        "title": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login"
+      },
+      {
+        "number": 208,
+        "title": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS"
+      },
+      {
+        "number": 207,
+        "title": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer"
+      },
+      {
+        "number": 206,
+        "title": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras"
+      },
+      {
+        "number": 205,
+        "title": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode"
+      },
+      {
+        "number": 192,
+        "title": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário"
+      }
+    ],
+    "comparisonsToDevelopment": [
+      {
+        "branch": "codex/cmp017-save-feedback-live-region-20261203",
+        "head": "cf1a210cdd8eb117e63a32e513b0b13325ca1739",
+        "relation": "diverged",
+        "ahead": 1,
+        "behind": 7,
+        "mergeBase": "43a164c65da293548376df17aeecc6f899e63aed",
+        "changedPaths": [
+          "tests/admin-hierarchy-browser.cjs"
+        ],
+        "pr": 879,
+        "prState": "merged",
+        "mergeSha": "4adf9a8aa9ec990a9856cb8c36484e3eb54702d6"
+      },
+      {
+        "branch": "codex/cmp017-service-error-alert-role-20261203",
+        "head": "52244b3a4b6b945f0a5ba6f803cb4caf99f7532b",
+        "relation": "diverged",
+        "ahead": 1,
+        "behind": 5,
+        "mergeBase": "4adf9a8aa9ec990a9856cb8c36484e3eb54702d6",
+        "changedPaths": [
+          "tests/admin-v5-save-browser.cjs"
+        ],
+        "pr": 881,
+        "prState": "merged",
+        "mergeSha": "a06eb78cf2f35a629bb08bca7672c4175e43b460"
+      },
+      {
+        "branch": "codex/css04-viewerhint-complete-20261202",
+        "head": "04565c8123c1e10382be738a6e1cdc273352ad04",
+        "relation": "diverged",
+        "ahead": 1,
+        "behind": 99,
+        "mergeBase": "f000b062f5e7761923f38c239661450107e8962f",
+        "changedPaths": [
+          "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json"
+        ],
+        "disposition": "preserve pending content-level reconciliation"
+      },
+      {
+        "branch": "codex/css04-viewerhint-final-20261202",
+        "head": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+        "relation": "diverged",
+        "ahead": 2,
+        "behind": 102,
+        "mergeBase": "a725e61c8e97b82737249c696d2687574b9a9978",
+        "changedPaths": [
+          "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+          "docs/architecture/plan-v0.9-execution-register.json"
+        ],
+        "pr": 784,
+        "prState": "closed_unmerged",
+        "supersededBy": 785,
+        "disposition": "preserve pending content-level reconciliation"
+      },
+      {
+        "branch": "codex/dom010-preview-v5-fixture-20261129",
+        "head": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+        "relation": "diverged",
+        "ahead": 86,
+        "behind": 1002,
+        "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+        "changedPathCount": 161,
+        "pr": 634,
+        "prState": "closed_unmerged",
+        "supersededBy": 798,
+        "disposition": "preserve original fixture provenance; no whole-branch transplant"
+      },
+      {
+        "branch": "codex/md002-admin-buyer-obligation-audit-20261130",
+        "head": "98de8cb46b867078b0ec65b6ef32ea9a501405cb",
+        "relation": "diverged",
+        "ahead": 7,
+        "behind": 222,
+        "mergeBase": "6e03a488fa8fadbfb2a52c3d84f7ec3e2d013180",
+        "changedPaths": [
+          "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+          "docs/architecture/metrics/md-003-obligation-candidate-ledger-2026-11-30.json",
+          "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+          "docs/architecture/plan-v0.9-execution-register.json"
+        ],
+        "disposition": "preserve pending content-level reconciliation"
+      },
+      {
+        "branch": "codex/tst001-exact-ref-inventory-20261126",
+        "head": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+        "relation": "diverged",
+        "ahead": 9,
+        "behind": 361,
+        "mergeBase": "73a3d7f1ac541215cbc0a2c7ea70e40d68469341",
+        "changedPaths": [
+          ".github/workflows/development-test-impact-plan.yml",
+          "docs/architecture/ci/tst-001-workflow-inventory-2026-11-26.json",
+          "docs/architecture/plan-v0.9-execution-register.json",
+          "tests/ci/workflow-inventory.test.mjs",
+          "tools/ci/build-workflow-inventory.mjs"
+        ],
+        "pr": 521,
+        "prState": "closed_unmerged",
+        "disposition": "preserve pending content-level reconciliation"
+      }
+    ],
+    "branchCounts": {
+      "githubRemoteTotal": 9,
+      "remoteWorkBranches": 7,
+      "mainAndDevelopment": 2
+    }
+  },
+  "designSystem": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "main": {
+      "sha": "9613116b85c6db560659bc3c396e3c6c0ac7a76c",
+      "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+    },
+    "branches": [
+      {
+        "name": "codex/css01-config-uncertainty-20261203",
+        "sha": "b7db065e02a215cf8577f4c48aebeccc1dfd835c"
+      },
+      {
+        "name": "main",
+        "sha": "9613116b85c6db560659bc3c396e3c6c0ac7a76c"
+      },
+      {
+        "name": "proposal/ds-hygiene-vnext-batch-20261128",
+        "sha": "d4a2b205d00bb850da55c1369f3e1092c8d4a8a8"
+      }
+    ],
+    "openPullRequests": [
+      {
+        "number": 149,
+        "title": "docs(css-01): classify 98 historic config uncertainty rows",
+        "head": "codex/css01-config-uncertainty-20261203",
+        "headSha": "b7db065e02a215cf8577f4c48aebeccc1dfd835c",
+        "base": "main"
+      }
+    ]
+  },
+  "sourceConsumerPinDelta": {
+    "sourceMap": {
+      "path": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+      "sha": "3438548ce09a11dcf79046d861510d4234bef5ef",
+      "expressions": 24,
+      "uniquePaths": 23,
+      "mainPinsStillMatch": 24
+    },
+    "priorRefreshDevelopmentReplacements": 8,
+    "changedAfterPriorRefresh": [
+      {
+        "path": "tests/admin-hierarchy-browser.cjs",
+        "previousDevelopmentBlob": "c15a989d3283967e3d42db5a79edae3e5e5b3cb7",
+        "currentDevelopmentBlob": "41f13726acdecd4b92eebc4994e97d84b2d4c6c3",
+        "changeFrom": "PR #879; polite live-region assertion"
+      },
+      {
+        "path": "tests/admin-v5-save-browser.cjs",
+        "previousDevelopmentBlob": "215e31b5b98cae728daab2390e175cae43bf55f8",
+        "currentDevelopmentBlob": "4447b24a47e2634b279a27878dd8f9dde49a8be1",
+        "changeFrom": "PR #881; service-load alert role assertion"
+      }
+    ],
+    "otherSixPreviousDevelopmentReplacementPinsUnchanged": true
+  },
+  "developmentDeploy": {
+    "id": "6b11aaeb0c28874e42a8e26c",
+    "state": "ready",
+    "branch": "development",
+    "commit": "f432833f6e52c88a6121ef1e29f43cda24d1ae89",
+    "url": "https://6b11aaeb0c28874e42a8e26c--mobilipresenter2d.netlify.app/"
+  },
+  "localSharedCheckoutObservation": {
+    "worktree": "C:/Users/eduak/.codex/worktrees/cmp004-zoom-20261203/MobiliPresenter2D",
+    "head": "bc2c53b54b6c1bb1cfada0eb81dd22c32c8c6a20",
+    "branch": null,
+    "dirtyPaths": 0,
+    "localBranchHeads": 87,
+    "registeredWorktrees": 54,
+    "caveat": "Local refs/worktrees belong to this shared clone and are not GitHub branch counts; cached origin refs are not remote authority. No local branch/worktree was removed.",
+    "cachedOriginRefsIncludingHead": 19,
+    "cachedOriginBranchRefs": 18,
+    "originHeadSymref": true
+  },
+  "interpretation": [
+    "The Product GitHub remote readback returned 9 branches (main, development and seven work branches), not 25.",
+    "The Product development branch advanced from the prior 07:02Z snapshot at d18cdaa... to f432833...; the main branch remains 03245cd....",
+    "Main/development tree and commit deltas describe divergence only and do not recommend merging the entire tree.",
+    "This readback updates current pins and refs but does not complete MD-001's remaining issue-to-source-to-consumer/ARC classification or required runtime/visual proofs."
+  ],
+  "limits": [
+    "GitHub remote branches and local Git refs are different scopes; the local cache count is 18 origin branch refs plus origin/HEAD. This JSON does not claim all registered worktrees were checked for dirtiness.",
+    "No branch was deleted as part of this readback.",
+    "No main or Production write/deploy occurred."
+  ]
+}
