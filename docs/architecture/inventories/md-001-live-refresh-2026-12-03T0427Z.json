@@ -1,0 +1,415 @@
+{
+  "schema": "M2D-125ID-MD001-live-refresh/1",
+  "capturedAt": "2026-12-03T04:30:00Z",
+  "repositories": {
+    "product": {
+      "name": "EAKerber/MobiliPresenter2D",
+      "main": {
+        "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+        "tree": "205aa24569bb064eed8ef38d0fbe85ac350bc058"
+      },
+      "development": {
+        "sha": "dde489f2bba36cea8c37601181182d1ce014e6b2",
+        "tree": "ac00432bffac0d1d4a493886d83bb850885f295a"
+      }
+    },
+    "designSystem": {
+      "name": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "main": {
+        "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+        "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+      }
+    }
+  },
+  "productRefs": [
+    {
+      "name": "codex/cmp004-actual-browser-zoom-20261203",
+      "sha": "4ef1b73011497187be72bf8bb189c66d9483b671"
+    },
+    {
+      "name": "codex/css01-backdrop-observation-map-20261202",
+      "sha": "5b67a3d498c4fd406fb8ff54d18d65ffac5fdc57"
+    },
+    {
+      "name": "codex/css03-current-consumers-readback-20261203",
+      "sha": "c10af383b65fb44dd3fddd581591027f2a92c741"
+    },
+    {
+      "name": "codex/css04-viewerhint-complete-20261202",
+      "sha": "04565c8123c1e10382be738a6e1cdc273352ad04"
+    },
+    {
+      "name": "codex/css04-viewerhint-final-20261202",
+      "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b"
+    },
+    {
+      "name": "codex/css05-ds04-current-reconciliation-20261202",
+      "sha": "bd385f57a4ec24c0c701d044e94ff7aa0fee4a2b"
+    },
+    {
+      "name": "codex/dom009-handle-default-recovery-20261202",
+      "sha": "830a84885fa5dad910e3722752fa90f147eceb6b"
+    },
+    {
+      "name": "codex/dom010-preview-v5-fixture-20261129",
+      "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452"
+    },
+    {
+      "name": "codex/git003-public-assets-css-build-classification-20261203",
+      "sha": "0debb8e58fff6d8d844e1a4b691562f851e6e274"
+    },
+    {
+      "name": "codex/git003-public-pages-css-build-classification-20261203",
+      "sha": "d1e310d3e753d1a464973fff5639a177561e567c"
+    },
+    {
+      "name": "codex/git003-public-pages-navigation-readback-20261203",
+      "sha": "57e09aede2544030a6b0e82969fdf3ba8948c36c"
+    },
+    {
+      "name": "codex/git024-rollback-readback-template-20261203",
+      "sha": "9f185617c88578d15b6148e07b10f030f187c118"
+    },
+    {
+      "name": "codex/md002-admin-buyer-obligation-audit-20261130",
+      "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb"
+    },
+    {
+      "name": "codex/tst001-exact-ref-inventory-20261126",
+      "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7"
+    },
+    {
+      "name": "codex/tst011-viewer-contract-main-20261203",
+      "sha": "680626216e9cd20bd57095c007959960a7187f45"
+    },
+    {
+      "name": "codex/tst013-focus-failure-diagnostics-20261203",
+      "sha": "38d8fd97ce9e4d89d704c76d7005a41e0bd057bf"
+    },
+    {
+      "name": "codex/tst014-tst016-evidence-20261203",
+      "sha": "be4225867e7d55b9df8acf1325c6bb4b9fb42b4d"
+    },
+    {
+      "name": "codex/tst016-current-contrast-readback-20261203",
+      "sha": "ae6bd5383ba1112333221e9d7b78826e596e78e1"
+    },
+    {
+      "name": "development",
+      "sha": "dde489f2bba36cea8c37601181182d1ce014e6b2"
+    },
+    {
+      "name": "main",
+      "sha": "03245cd333ec74a261bdc234dc3af2113514a559"
+    }
+  ],
+  "openPullRequests": [],
+  "activeIssues": [
+    {
+      "number": 232,
+      "title": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/232"
+    },
+    {
+      "number": 229,
+      "title": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/229"
+    },
+    {
+      "number": 228,
+      "title": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/228"
+    },
+    {
+      "number": 227,
+      "title": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/227"
+    },
+    {
+      "number": 225,
+      "title": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/225"
+    },
+    {
+      "number": 222,
+      "title": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/222"
+    },
+    {
+      "number": 218,
+      "title": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/218"
+    },
+    {
+      "number": 216,
+      "title": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/216"
+    },
+    {
+      "number": 215,
+      "title": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/215"
+    },
+    {
+      "number": 213,
+      "title": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/213"
+    },
+    {
+      "number": 212,
+      "title": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/212"
+    },
+    {
+      "number": 208,
+      "title": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/208"
+    },
+    {
+      "number": 207,
+      "title": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/207"
+    },
+    {
+      "number": 206,
+      "title": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/206"
+    },
+    {
+      "number": 205,
+      "title": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/205"
+    },
+    {
+      "number": 192,
+      "title": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário",
+      "url": "https://github.com/EAKerber/MobiliPresenter2D/issues/192"
+    }
+  ],
+  "crosswalkCheck": {
+    "priorMapPath": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md",
+    "result": "18 codex/* branches now have exact current head SHAs and REST crosswalks: 13 current heads are PR heads for merged PRs (#516 is historical and not the current head); three heads map to closed unmerged PRs (#634, #521 draft, #784); three heads have no matching PR (#css04-viewerhint-complete, #git003-public-assets-css-build-classification, #md002-admin-buyer-obligation-audit). The PR queue is empty; 16 active issue records were read and their IDs match the prior map.",
+    "limitation": "For the three unattached branches and three closed-unmerged PR heads, intended disposition/tree equivalence still requires exact comparison. The prior 32 source/consumer blob pairs and the current main/development full tree delta were not recomputed. The current issue-to-source/consumer mapping is therefore still partial."
+  },
+  "decision": "Do not infer purpose, target, integration, or cleanup eligibility from branch names or counts. Preserve branches with unresolved lineage; only the PR head #859 authoring branch was retired after its own verified squash integration.",
+  "branchPullRequestCrosswalk": [
+    {
+      "branch": "codex/cmp004-actual-browser-zoom-20261203",
+      "currentSha": "4ef1b73011497187be72bf8bb189c66d9483b671",
+      "prs": [
+        {
+          "number": 850,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "4ef1b73011497187be72bf8bb189c66d9483b671"
+        }
+      ]
+    },
+    {
+      "branch": "codex/css01-backdrop-observation-map-20261202",
+      "currentSha": "5b67a3d498c4fd406fb8ff54d18d65ffac5fdc57",
+      "prs": [
+        {
+          "number": 855,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "5b67a3d498c4fd406fb8ff54d18d65ffac5fdc57"
+        }
+      ]
+    },
+    {
+      "branch": "codex/css03-current-consumers-readback-20261203",
+      "currentSha": "c10af383b65fb44dd3fddd581591027f2a92c741",
+      "prs": [
+        {
+          "number": 856,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "c10af383b65fb44dd3fddd581591027f2a92c741"
+        }
+      ]
+    },
+    {
+      "branch": "codex/css04-viewerhint-complete-20261202",
+      "currentSha": "04565c8123c1e10382be738a6e1cdc273352ad04",
+      "prs": []
+    },
+    {
+      "branch": "codex/css04-viewerhint-final-20261202",
+      "currentSha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+      "prs": [
+        {
+          "number": 784,
+          "state": "closed",
+          "merged": false,
+          "base": "development",
+          "headSha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b"
+        }
+      ]
+    },
+    {
+      "branch": "codex/css05-ds04-current-reconciliation-20261202",
+      "currentSha": "bd385f57a4ec24c0c701d044e94ff7aa0fee4a2b",
+      "prs": [
+        {
+          "number": 854,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "bd385f57a4ec24c0c701d044e94ff7aa0fee4a2b"
+        }
+      ]
+    },
+    {
+      "branch": "codex/dom009-handle-default-recovery-20261202",
+      "currentSha": "830a84885fa5dad910e3722752fa90f147eceb6b",
+      "prs": [
+        {
+          "number": 848,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "830a84885fa5dad910e3722752fa90f147eceb6b"
+        }
+      ]
+    },
+    {
+      "branch": "codex/dom010-preview-v5-fixture-20261129",
+      "currentSha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+      "prs": [
+        {
+          "number": 634,
+          "state": "closed",
+          "merged": false,
+          "base": "main",
+          "headSha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452"
+        }
+      ]
+    },
+    {
+      "branch": "codex/git003-public-assets-css-build-classification-20261203",
+      "currentSha": "0debb8e58fff6d8d844e1a4b691562f851e6e274",
+      "prs": []
+    },
+    {
+      "branch": "codex/git003-public-pages-css-build-classification-20261203",
+      "currentSha": "d1e310d3e753d1a464973fff5639a177561e567c",
+      "prs": [
+        {
+          "number": 858,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "d1e310d3e753d1a464973fff5639a177561e567c"
+        }
+      ]
+    },
+    {
+      "branch": "codex/git003-public-pages-navigation-readback-20261203",
+      "currentSha": "57e09aede2544030a6b0e82969fdf3ba8948c36c",
+      "prs": [
+        {
+          "number": 857,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "57e09aede2544030a6b0e82969fdf3ba8948c36c"
+        }
+      ]
+    },
+    {
+      "branch": "codex/git024-rollback-readback-template-20261203",
+      "currentSha": "9f185617c88578d15b6148e07b10f030f187c118",
+      "prs": [
+        {
+          "number": 849,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "9f185617c88578d15b6148e07b10f030f187c118"
+        }
+      ]
+    },
+    {
+      "branch": "codex/md002-admin-buyer-obligation-audit-20261130",
+      "currentSha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb",
+      "prs": []
+    },
+    {
+      "branch": "codex/tst001-exact-ref-inventory-20261126",
+      "currentSha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+      "prs": [
+        {
+          "number": 521,
+          "state": "closed",
+          "merged": false,
+          "draft": true,
+          "base": "development",
+          "headSha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7"
+        },
+        {
+          "number": 516,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "aad9f179a719a68d3b35575732bdfdeb0119e918"
+        }
+      ]
+    },
+    {
+      "branch": "codex/tst011-viewer-contract-main-20261203",
+      "currentSha": "680626216e9cd20bd57095c007959960a7187f45",
+      "prs": [
+        {
+          "number": 845,
+          "state": "closed",
+          "merged": true,
+          "base": "main",
+          "headSha": "680626216e9cd20bd57095c007959960a7187f45"
+        }
+      ]
+    },
+    {
+      "branch": "codex/tst013-focus-failure-diagnostics-20261203",
+      "currentSha": "38d8fd97ce9e4d89d704c76d7005a41e0bd057bf",
+      "prs": [
+        {
+          "number": 851,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "38d8fd97ce9e4d89d704c76d7005a41e0bd057bf"
+        }
+      ]
+    },
+    {
+      "branch": "codex/tst014-tst016-evidence-20261203",
+      "currentSha": "be4225867e7d55b9df8acf1325c6bb4b9fb42b4d",
+      "prs": [
+        {
+          "number": 852,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "be4225867e7d55b9df8acf1325c6bb4b9fb42b4d"
+        }
+      ]
+    },
+    {
+      "branch": "codex/tst016-current-contrast-readback-20261203",
+      "currentSha": "ae6bd5383ba1112333221e9d7b78826e596e78e1",
+      "prs": [
+        {
+          "number": 853,
+          "state": "closed",
+          "merged": true,
+          "base": "development",
+          "headSha": "ae6bd5383ba1112333221e9d7b78826e596e78e1"
+        }
+      ]
+    }
+  ]
+}
