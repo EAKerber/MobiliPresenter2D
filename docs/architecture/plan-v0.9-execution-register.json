@@ -3951,9 +3951,14 @@
           "source": "Product PR #842 exact-head Admin hierarchy browser run",
           "sha": "ed737afacae09400c6793736badb7f40a5753518",
           "detail": "The Admin hierarchy browser run 47003089704 passed on this exact PR head and emitted M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP. Finish, handle, and stone-package defaults expose distinct accessible names, remain draft-only until one explicit native-V5 save, preserve unrelated rules, and survive full readback plus reload. PR #842 was squash-integrated into development at fb5c846d6ccc6bc25b7b01bae22679bd504a2611. The proof is a single family slice; it does not close remaining authoring or invalid-transition/error-feedback criteria."
+        },
+        {
+          "source": "Product PR #871 exact-head Admin browser proof for nominal dimensions",
+          "sha": "b013b9774ce59b2fff9cbef2157f6ec326385f63",
+          "detail": "Admin hierarchy browser run #448 (47147312377) passed at this exact head. Width, height and depth were discoverable as spinbuttons by their accessible names. For every axis the browser rejected below-minimum, above-maximum and invalid-step values, restored the last valid value and exposed the catalog error in #saveMessage[data-kind=error]. Draft edits made no write before explicit Save; the native V5 payload contained valid values for all axes, the normalized full document matched, and a fresh reload restored the saved values. This closes only the bounded nominal-dimensions name/validation/error/save/readback slice; screenshot style, other object/asset/hierarchy controls, and CMP-017/DOM-009 remain partial."
         }
       ],
-      "nextAction": "Use the existing Admin hierarchy browser gate to add one bounded family-level proof for the highest-risk remaining gap identified in the matrix: accessible name + invalid transition/error feedback + explicit Save/readback, without changing unrelated families. Keep visual review and DOM-009 separate; leave CMP-017 partial until its remaining family behavior and DoD are proven."
+      "nextAction": "Continue with the material-association picker family: use the existing Admin browser gate to prove one accessible name, invalid minimum-selection feedback, draft-only behavior, explicit native-V5 Save and exact readback. Keep association separate from availability/initial selection, keep visual review and DOM-009 separate, and leave CMP-017 partial."
     },
     {
       "order": 92,
