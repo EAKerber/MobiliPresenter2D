@@ -41,7 +41,7 @@ function assertPublicDtoAllowlist(result) {
     "nominalDimensionsMm", "benefits", "components", "requirements", "basePriceCents"
   ]);
   for (const module of result.modules) {
-    assert.ok(Object.keys(module).every((key) => moduleKeys.has(key));
+    assert.ok(Object.keys(module).every((key) => moduleKeys.has(key)));
     assert.deepEqual(Object.keys(module.nominalDimensionsMm).sort(), ["depth", "height", "width"]);
     if (Object.hasOwn(module, "basePriceCents"))
       assert.ok(Number.isSafeInteger(module.basePriceCents) && module.basePriceCents > 0 && module.basePriceCents <= 100000000);
