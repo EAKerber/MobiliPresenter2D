@@ -396,6 +396,25 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const objectTabs = page.locator('.admin-tabs--nested[role="tablist"]');
   assert.equal(await objectTabs.getAttribute("aria-label"), shellCopy.objectTablistLabel, "object tablist has its catalog accessible name");
   assert.deepEqual(await objectTabs.locator('[role="tab"]').evaluateAll((nodes) => nodes.map((node) => node.textContent.trim())), Object.values(shellCopy.objectTabs), "object tab labels match the catalog");
+  const primaryTabButtons = primaryAdminTabs.locator('[role="tab"]');
+  const stagesTab = primaryAdminTabs.locator('[data-admin-tab="stages"]');
+  const objectsTab = primaryAdminTabs.locator('[data-admin-tab="objects"]');
+  const pricingTab = primaryAdminTabs.locator('[data-admin-tab="pricing"]');
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
+    "primary tablist uses one tab stop on the selected tab");
+  await stagesTab.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "objects", "ArrowRight moves focus to the next primary tab");
+  assert.equal(await objectsTab.getAttribute("aria-selected"), "true", "ArrowRight activates the next primary tab");
+  assert.equal(await page.locator('[data-admin-panel="objects"]').isVisible(), true, "ArrowRight shows the matching panel");
+  await pricingTab.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "stages", "ArrowRight wraps from the last primary tab to the first");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "pricing", "ArrowLeft wraps from the first primary tab to the last");
+  assert.equal(await primaryTabButtons.evaluateAll((nodes) => nodes.filter((node) => node.getAttribute("aria-selected") === "true").length), 1,
+    "primary tablist keeps exactly one selected tab");
+  assert.equal(putCount, 0, "keyboard navigation between Admin tabs does not save");
   assert.equal(await page.locator("#objectPrevious").textContent(), shellCopy.objectPager.previous, "object pager previous label is catalog-backed");
   assert.equal(await page.locator('[data-admin-shell-copy="objectPager.label"]').textContent(), shellCopy.objectPager.label, "object selector label is catalog-backed");
   assert.equal(await page.locator("#objectNext").textContent(), shellCopy.objectPager.next, "object pager next label is catalog-backed");
