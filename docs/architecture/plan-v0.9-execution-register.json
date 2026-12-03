@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4803,14 +4803,20 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "not_applicable",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md",
+          "sha": "d26c27970d997fb8b8b2e038dd1371d5a6fcd03d",
+          "detail": "PR template now asks v0.9 packages to identify affected layers, the rollback action for code/configuration/data/external effects, and post-rollback verification. This improves capture only; GIT-024 remains partial until representative integrated packages demonstrate viable class-specific rollback and readback, including persistent effects."
+        }
+      ],
+      "nextAction": "Apply and verify a concrete rollback/readback on an integrated package with persistent configuration or data effects; preserve forward-safe recovery where Git revert alone is insufficient."
     },
     {
       "order": 122,
