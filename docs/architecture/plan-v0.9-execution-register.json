@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3364,9 +3364,14 @@
           "source": "Development exact-head viewer price gate #293, workflow_dispatch, 2026-12-02",
           "sha": "e02ac2e13ca157b7a266823210d5df2ae284fd53",
           "detail": "The existing Viewer base-price contract workflow passed run #46926127821 at the exact development SHA e02ac2e13ca157b7a266823210d5df2ae284fd53 (1m14s). It exercised the existing publication/save-readback, public projection/wire, endpoint-safety, build and Playwright contract gate. No Deploy Preview, hosted fixture or Production write was created. GitHub reported one Node 20 deprecation warning for actions now forced to Node 24; the run succeeded. This adds exact-development technical evidence but does not close the remaining canonical eligibility/field-exclusion criteria or approval/publication."
+        },
+        {
+          "source": "Product PR #843 exact-head verification and development integration",
+          "sha": "f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf",
+          "detail": "PR #843 added exact module/finish/public-state allowlists to the priced 0.2 projection and Viewer consumer contract, hostile administration/margin exclusion, and ON/OFF responsive checks at 320px. The Viewer base-price publication contract workflow run 47004194191 passed on this exact head, including Chromium/WebKit 320/390/1366px, themes and publication states; development integration is squash ab64ab762acaf5842ec2e31d0b4bfabc3f953958. Test-only change; no hosted database, email, or Production write."
         }
       ],
-      "nextAction": "The same-tree integrated preview now proves raw 0.2 while publication is ON, 0.1 with no price when OFF or headerless, no-store, and 406/400/405 denials; Admin ends at version 3/OFF and Viewer shows no price. Finish remaining canonical eligibility/field-exclusion and responsive criteria. Keep the unseeded development Branch Deploy 503 separate from the preview proof; do not seed it unless a canonical criterion requires that context."
+      "nextAction": "A prova local exata para DTO 0.2 agora fixa a allowlist pública e cobre preço ON/OFF a 320px; a integração em development é ab64ab7. Reconciliar esse contrato com main e completar a decisão/validação do contexto de publicação; não promover nem escrever em Production sem autorização explícita."
     },
     {
       "order": 81,
@@ -3406,9 +3411,14 @@
           "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
+        },
+        {
+          "source": "Product PR #843 exact-head verification and development integration",
+          "sha": "f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf",
+          "detail": "PR #843 added exact module/finish/public-state allowlists to the priced 0.2 projection and Viewer consumer contract, hostile administration/margin exclusion, and ON/OFF responsive checks at 320px. The Viewer base-price publication contract workflow run 47004194191 passed on this exact head, including Chromium/WebKit 320/390/1366px, themes and publication states; development integration is squash ab64ab762acaf5842ec2e31d0b4bfabc3f953958. Test-only change; no hosted database, email, or Production write."
         }
       ],
-      "nextAction": "A prévia #634 prova persistência Admin do toggle público ON/OFF (versões 22/23), isolada por deploy, mas não a API pública nem o Viewer renderizado. Completar o contrato ponta a ponta do preço público: campo persistido, autorização, DTO, normalização e asserts negativos nos refs exatos main/development. Manter preços Buyer e validação de grants separados."
+      "nextAction": "development agora tem prova exata da allowlist do DTO 0.2, exclusão de regras/margens/admin e layout ON/OFF em 320px (run 47004194191 no head f6b3a0e, integrado em ab64ab7). Reconciliar a implementação/testes contra main e preservar a evidência hosted de Buyer/grants como obrigação separada."
     },
     {
       "order": 82,
