@@ -338,8 +338,18 @@ async function main() {
     await page.locator('[data-admin-tab="objects"]').click();
     await page.locator("#objectSelector").selectOption("0");
     await object.waitFor();
+    const objectFieldLabels = await page.evaluate(() => window.CASA_UI_COPY.admin.objectContentFields);
+    const objectFieldNames = {
+      title: objectFieldLabels.publicName,
+      description: objectFieldLabels.description,
+      benefits: objectFieldLabels.benefitsPerLine,
+      components: objectFieldLabels.componentsPerLine,
+      requirements: objectFieldLabels.requirementsPerLine
+    };
     for (const [field, selector] of Object.entries(fields)) {
-      await object.locator(`[data-object-${selector}]`).fill(inputValue(objectCopy[field]));
+      const textbox = object.getByRole("textbox", { name: objectFieldNames[field], exact: true });
+      assert.equal(await textbox.count(), 1, field + " is discoverable by its catalog accessible name");
+      await textbox.fill(inputValue(objectCopy[field]));
     }
     await page.locator('[data-object-tab="assets"]').click();
     const assetCard = page.locator(`[data-asset-object-id="${objectId}"]`);
