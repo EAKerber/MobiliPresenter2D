@@ -4282,7 +4282,7 @@
       "title": "Classificar textos por autoridade e função",
       "chapter": "V",
       "priority": "P0",
-      "planState": "not_started",
+      "planState": "in_progress",
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
@@ -4309,9 +4309,14 @@
           "source": "Product PR #421 and receipt docs/architecture/arc13/loc002-admin-object-content-fields-2026-11-25.json",
           "sha": "1292afe149e711dce01fce0e727fd0da033a38d4",
           "detail": "Cinco rótulos de campos editoriais integrados em development sob admin.objectContentFields, com conteúdo e modelo preservados; browser Admin e todos os gates disparados passaram. main permanece sem este pacote."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-config-scene-image-fallback-2026-12-03.json",
+          "sha": "5dd48841d8564887be71986e4b3834c5e5ba14c0",
+          "detail": "Bounded review of six exact development-only candidates at sourceRevision a7b959e: two visible fallback messages are feedback with distinct canonical catalog keys and HTML/runtime copies are resilience duplicates; one aria-label is accessibility text with its own key; the aria-hidden image glyph is decorative and has no key. Source and inventory blobs/hashes are pinned in the receipt. No runtime behavior or generated candidate classification was changed; LOC-002 remains partial."
         }
       ],
-      "nextAction": "Continuar a classificação ARC-13 por estado e consumidor, preservando hold quando semântica ou autoridade do texto não estiver comprovada."
+      "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
     },
     {
       "order": 102,
