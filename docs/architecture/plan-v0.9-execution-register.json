@@ -2561,15 +2561,21 @@
       "title": "Consolidar contraste e CSSOM por contexto",
       "chapter": "VI",
       "priority": "P0/P1",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "GitHub Actions: Development VIS-002 run #13 (47018755857) e Development public contrast semantic run #11 (46224966130), ambos no SHA development@636c84e",
+          "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
+          "detail": "Ambos os gates terminaram com sucesso em 2026-11-29. O audit VIS-002 cobre 24 contextos de rota/viewport/tema/engine; o audit semântico produziu o artifact public-contrast-semantic (ID 15294999813, SHA-256 db48ecf4d264d9a9cc6d49057da0730fa349f5da2da4868f4d1b8de9a69a85df). A comparação de 636c84e...8881173 encontrou alteração em app/styles.css, que pode mudar a cascata global. Portanto a execução antiga demonstra capacidade e resultado histórico, mas não prova a classificação da CSSOM no head atual; nenhum par incerto foi promovido a falha, e não há afirmação de regressão atual."
+        }
+      ],
+      "nextAction": "Executar ambos os workflows em development@8881173 (incluindo revisão do relatório de pares e estados) ou no próximo head que inclua uma alteração relevante. O botão Run workflow não foi exposto nesta sessão e o conector GitHub disponível é somente leitura; depois da execução, registrar pares mensuráveis/incertos, regressões/melhorias e conferir VIS/G2/G3."
     },
     {
       "order": 52,
@@ -3837,15 +3843,21 @@
       "title": "Consolidar os testes de layout responsivo e PiP",
       "chapter": "VI",
       "priority": "P1",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "planState": "in_progress",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "done",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "GitHub Actions: flow-layout-browser run #555 (47018321007), mobile-browser run #1133 (47018380630); exact development comparison after PR #851",
+          "sha": "78964f2e26dabde5066863891e728339049a9e96",
+          "detail": "Os dois gates terminaram com sucesso no mesmo SHA development@78964f2. Artifacts preservados: flow-layout-browser-47018321007 (SHA-256 26eca1647de26d445f7d315da0b3bccc060a752903246d78b7224d62da9161c3) e mobile-browser-47018380630 (SHA-256 a4ec0c5ce4fabecde917435b9fafcb25e2f629ba63ad11f9aef622a6c1b571da). A comparação exata 78964f2...8881173 mostrou que o único commit posterior à execução alterou tests/keyboard-browser.cjs e este registro; nenhum teste, workflow ou consumidor responsivo/PiP mudou. Isso sustenta a validação atual em development para o escopo coberto, não em main."
+        }
+      ],
+      "nextAction": "Manter a cobertura nos marcos de integração e repetir apenas quando um teste, breakpoint, perfil ou interação de risco do layout responsivo/PiP mudar; a evidência em main continua desconhecida e não autoriza promoção."
     },
     {
       "order": 95,
