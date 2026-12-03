@@ -63,7 +63,7 @@ Leitura do procedimento v0.9 contra Product development@07dbc61e6db9d31728801599
 | Associação | Seleção de material por grupo/target (data-material-target, data-target-material) | Associação não equivale a disponibilidade, estado inicial ou publicação; contrato V5 em DOM-001/009. Cena/hotspots entram em CMP-014/ARC-11 quando houver esse consumidor. |
 | Autorização de preço | Publicação explícita do preço-base (data-viewer-base-price-publication) | Não é preferência nem regra monetária. DOM-010/TST-011 tratam o limite público; DOM-008/DOM-014 mantêm regra tipada e cálculo. |
 | Dados de objeto e assets | Título, descrição, benefícios, componentes, requisitos, dimensões e seleção de assets (data-object-*, data-module-dimension, data-dimension-axis, data-asset-object-id) | CMP-017 registra superfície e estado acessível; os cinco campos de conteúdo têm nomes consultados por papel e rótulo no gate #875, enquanto autoria/projeção V5 se relaciona a DOM-001/002/009; texto fixo a LOC-005/006; proveniência de assets a TST-018. |
-| Estrutura hierárquica | Rótulos e componentes de etapa/grupo/seção, posição, ordem, remoção, divisão e mescla (data-stage-*, data-group-*, data-section-*, data-place-*, data-move-*, data-remove-*, data-split-*, data-merge-*) | Affordance/label são superfície de Admin; estrutura/ordem ficam em DOM-006/009. Não compartilhar regra de domínio por semelhança visual. |
+| Estrutura hierárquica | Rótulos e componentes de etapa/grupo/seção, posição, ordem, remoção, divisão e mescla (data-stage-*, data-group-*, data-section-*, data-place-*, data-move-*, data-remove-*, data-split-*, data-merge-*) | Além dos testes de estrutura, a fronteira de 12 etapas verifica rejeição da 13ª, quantidade preservada, mensagem `data-kind=error` e ausência de gravação; sem compartilhar regra de domínio por semelhança visual. Estrutura/ordem ficam em DOM-006/009. |
 | Materiais e regras | Definição de material/grupo (data-material-*), dependências/eventos (data-dependency-*, data-event-*) e regras de preço (data-price-*) | DOM-001/002/006/008/009/014 são contratos relacionados conforme o caminho. CMP-017 não absorve schema, validação, autoria, cálculo ou execução dessas regras. |
 | Shell, acesso e publicação | Abas/navegação (data-admin-tab, data-object-tab), recuperação/revelação de senha, salvar/publicar e feedback | Superfícies do Admin ficam registradas; auth/publicação/lifecycle/feedback continuam nos contratos próprios (DOM-004/009/TST-009, CMP-010 e IDs relacionados). CMP-017 não redefine permissões nem persistência. |
 
@@ -117,6 +117,12 @@ Leitura no Product `development@78a4b64f7652548c4f2cf077ee7cb5d50831d4e9`. Esta 
 - No head exato `69210f189d49596d0f37f627ee0f8bb21754a117`, o gate Admin browser run `47152635661` passou. O teste encontra título, descrição, benefícios, componentes e requisitos por papel `textbox` e pelo nome do catálogo.
 - O cenário existente manteve o ciclo de rascunho, Save nativo V5, igualdade do documento normalizado e leitura após recarga. A navegação responsiva também passou no run `47152635618`.
 - Esta prova cobre apenas os nomes desses cinco campos; não define nem testa validação de conteúdo livre. A PR #875 foi squash-integrada em `development` no commit `725f49539f765dc5fef7fef18069286bcd0211fb`; `main` permaneceu intacta.
+
+### Atualização da PR #877 — erro do limite de etapas
+
+- No head exato `51fd753a2a180ea32c5443ff3a32efacd96e1366`, Admin browser run `47154117415` passou. Após criar 12 etapas apenas no modelo local, a tentativa da 13ª manteve a contagem em 12, apresentou a mensagem catalogada com `data-kind=error` e não gravou configuração.
+- Plan e inventory passaram no run `47154117602`; a suíte V5 de Save/readback também terminou no job do gate Admin.
+- PR #877 foi squash-integrada em `development` no commit `43a164c65da293548376df17aeecc6f899e63aed`; `main` permaneceu intacta. A prova cobre apenas este limite e não conclui CMP-017/DOM-009.
 
 ### Fecho desta reconciliação
 
