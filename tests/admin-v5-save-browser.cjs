@@ -702,10 +702,12 @@ async function main() {
     const beforeHandleAvailability = structuredClone(current);
     const handlesGroupBefore = beforeHandleAvailability.materialGroups.find(group => group.id === "handles-all");
     assert.ok(handlesGroupBefore, "fixture has the public handle eligibility group");
+    const selectedInitialHandleId = beforeHandleAvailability.initialState.handleId;
+    assert.notEqual(selectedInitialHandleId, "none", "fixture has a selected initial handle");
     const handleToToggle = beforeHandleAvailability.handleProducts.find(product =>
       handlesGroupBefore.materialIds.includes(product.id)
-      && product.priceEntryId !== beforeHandleAvailability.initialState.handleId);
-    assert.ok(handleToToggle, "fixture has an available non-initial handle to toggle");
+      && product.priceEntryId === selectedInitialHandleId);
+    assert.ok(handleToToggle, "fixture has an available handle matching the initial selection");
     const handleAvailabilityToggle = page.locator(`[data-handle-availability="${handleToToggle.id}"]`);
     const handleTargetPager = page.locator("#materialTargetPager");
     const findHandleAvailabilityToggle = async () => {
@@ -715,12 +717,23 @@ async function main() {
       while (!(await handleAvailabilityToggle.count()) && await next.isEnabled()) await next.click();
       assert.equal(await handleAvailabilityToggle.count(), 1, "selected handle has an availability control");
     };
+    const initialHandleSelector = page.locator("[data-initial-handle]");
+    const findInitialHandleSelector = async () => {
+      const previous = handleTargetPager.locator("button").first();
+      const next = handleTargetPager.locator("button").last();
+      while (await previous.isEnabled()) await previous.click();
+      while (!(await initialHandleSelector.count()) && await next.isEnabled()) await next.click();
+      assert.equal(await initialHandleSelector.count(), 1, "initial handle selector is available on its material page");
+    };
     await page.locator('[data-admin-tab="finishes"]').click();
     await findHandleAvailabilityToggle();
     assert.equal(await handleAvailabilityToggle.isChecked(), true);
     const handleAvailabilityWriteCount = putCount;
     await handleAvailabilityToggle.uncheck();
     assert.equal(await handleAvailabilityToggle.isChecked(), false);
+    await findInitialHandleSelector();
+    assert.equal(await initialHandleSelector.inputValue(), "none", "unavailable initial handle reconciles to Definir depois");
+    assert.equal((await initialHandleSelector.locator('option[value="none"]').innerText()).trim(), "Definir depois");
     assert.equal(putCount, handleAvailabilityWriteCount, "handle availability edit remains draft-only");
     assert.deepEqual(current, beforeHandleAvailability, "handle availability draft does not mutate stored V5");
     const handlesAfterDisable = handlesGroupBefore.materialIds.filter(id => id !== handleToToggle.id);
@@ -728,9 +741,12 @@ async function main() {
       ...beforeHandleAvailability,
       revision: beforeHandleAvailability.revision + 1,
       materialGroups: beforeHandleAvailability.materialGroups.map(group => group.id === "handles-all"
-        ? { ...group, materialIds: handlesAfterDisable } : group)
+        ? { ...group, materialIds: handlesAfterDisable } : group),
+      initialState: { ...beforeHandleAvailability.initialState, handleId: "none" }
     });
-    assert.equal(expectedHandleDisabled.initialState.handleId, beforeHandleAvailability.initialState.handleId);
+    assert.equal(expectedHandleDisabled.initialState.handleId, "none");
+    assert.deepEqual(expectedHandleDisabled.pricing, beforeHandleAvailability.pricing,
+      "invalidating the initial handle does not change pricing");
     assert.deepEqual(expectedHandleDisabled.handleProducts, beforeHandleAvailability.handleProducts,
       "public availability does not change the handle's material associations");
     await page.locator("#saveButton").click();
@@ -742,10 +758,13 @@ async function main() {
     await page.locator('[data-admin-tab="finishes"]').click();
     await findHandleAvailabilityToggle();
     assert.equal(await handleAvailabilityToggle.isChecked(), false, "fresh readback preserves disabled handle availability");
-    assert.equal(await page.locator("[data-initial-handle]").inputValue(), beforeHandleAvailability.initialState.handleId,
-      "disabling another handle preserves the initial handle selection");
+    await findInitialHandleSelector();
+    assert.equal(await initialHandleSelector.inputValue(), "none",
+      "fresh readback retains the safe initial-handle fallback");
+    assert.equal((await initialHandleSelector.locator('option[value="none"]').innerText()).trim(), "Definir depois");
     assert.deepEqual(current, expectedHandleDisabled);
     assert.deepEqual(current.handleProducts, beforeHandleAvailability.handleProducts);
+    assert.deepEqual(current.pricing, beforeHandleAvailability.pricing);
     assert.equal(putCount, handleAvailabilityWriteCount + 1, "handle availability reload is read-only");
 
     const handleAvailabilityOnWriteCount = putCount;
@@ -760,6 +779,9 @@ async function main() {
         ? { ...group, materialIds: [...group.materialIds, handleToToggle.id] } : group)
     });
     assert.deepEqual(expectedHandleEnabled.handleProducts, beforeHandleAvailability.handleProducts);
+    assert.deepEqual(expectedHandleEnabled.pricing, beforeHandleAvailability.pricing);
+    assert.equal(expectedHandleEnabled.initialState.handleId, "none",
+      "reenabling availability does not silently restore the previous initial choice");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
     assert.equal(putCount, handleAvailabilityOnWriteCount + 1);
@@ -769,14 +791,16 @@ async function main() {
     await page.locator('[data-admin-tab="finishes"]').click();
     await findHandleAvailabilityToggle();
     assert.equal(await handleAvailabilityToggle.isChecked(), true, "fresh readback preserves reenabled handle availability");
-    assert.equal(await page.locator("[data-initial-handle]").inputValue(), beforeHandleAvailability.initialState.handleId);
+    await findInitialHandleSelector();
+    assert.equal(await initialHandleSelector.inputValue(), "none",
+      "fresh readback preserves the explicit Definir depois fallback");
     assert.deepEqual(current, expectedHandleEnabled);
     assert.deepEqual(current.handleProducts, beforeHandleAvailability.handleProducts);
     assert.equal(putCount, handleAvailabilityOnWriteCount + 1, "handle availability reenable reload is read-only");
     console.log("M2D_ADMIN_HANDLE_AVAILABILITY_ROUNDTRIP " + JSON.stringify({
       handleId: handleToToggle.id, transitions: [true, false, true],
       draftOnly: true, explicitSave: true, fullDocumentEqual: true,
-      associationsUnchanged: true, initialHandleUnchanged: true, reload: true
+      associationsUnchanged: true, initialHandleReconciledToNone: true, reload: true
     }));
 
     // DOM-001 / TST-002: real dependency/event editor and native V5
