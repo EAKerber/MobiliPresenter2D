@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-02",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2471,15 +2471,26 @@
       "title": "Fechar o restante do DS-04 por causa técnica",
       "chapter": "III",
       "priority": "P1",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "planState": "in_progress",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Product issue #208 current DS04-01…16 reconciliation; Product main source readback",
+          "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+          "detail": "Per-item audit recorded in issue comment 7365853047. Current main source dispositions: DS04-01…10 and DS04-12 corrected/tokenized in source; DS04-11 explicit technical canvas exception; DS04-13…16 editorial/content/material-fidelity exceptions. The additional historical P1 .layer-status white-on-white finding now resolves through color:var(--text). Relevant file fingerprints: access/index 03e7e687; access/manage 89963e06; admin/admin.css a0649f7c; admin/admin.js 592db79f; styles.css 02c82a1a; ui-theme.css 2a4f7029; public-theme.css b8122a6a; viewer.css 5dd315b4; landing.css ba798615; how-it-works.css 938fb698. This establishes source state, not a fresh runtime CSSOM proof."
+        },
+        {
+          "source": "Product issue #208 current DS04-01…16 reconciliation; Product development source readback",
+          "sha": "ec3da18bed2a5d21cde3c5d1ac8ff30022c9cb61",
+          "detail": "Exact development-head readback confirms relevant Admin and How-it-works sheets match main; access, Config, shared theme, Viewer and Landing have different blobs and were inspected separately. Current development file fingerprints: access/index e57b4358; access/manage 642c0055; admin/admin.css a0649f7c; admin/admin.js daf18af3; styles.css 95c0f6e0; ui-theme.css 4fe3fb02; viewer.css d7e9c48b; landing.css d2ce868c; how-it-works.css 938fb698. DS04 dispositions are recorded in the issue; no active candidate PR for CSS-05/DS-04 was found."
+        }
+      ],
+      "nextAction": "CSS-05 está reconciliado por subitem e por branch, mas a validação técnica continua parcial: executar/produzir prova CSSOM no DOM atual dos consumidores Admin e Configurador em light/dark, fundos compostos e estados dinâmicos. CSS-01 ainda é dependência parcial e classifica as incertezas de pintura mais amplas; preservar essa dependência, manter #208 aberto e não criar correção de CSS sem defeito runtime atual comprovado."
     },
     {
       "order": 48,
