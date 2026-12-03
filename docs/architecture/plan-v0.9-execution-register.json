@@ -1096,9 +1096,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
           "sha": "bb1f994f159efe71382a90e70f39202c32dd2f59",
           "detail": "O crosswalk fixou os inputs do audit VIS-002C nos três public routes e provou que o gate antigo era push/dispatch-only, com path filter incompleto (incluía app/styles.css sem vínculo com essas rotas e omitia páginas/estilos que o navegador realmente carregava). O PR adiciona pull_request para development, fecha o path closure dos inputs e troca source SHA/blob de relatório de valores históricos para leitura dinâmica exata. A execução pré-merge deste PR ainda deve ser lida no SHA final; sem ela, reachability/result = UNKNOWN."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
+          "sha": "690178860c8f926783c8db881104a9a01e018ee7",
+          "detail": "Crosswalk TST-001/TST-004 assets and variants at current main/development refs. candidate-assets and variant-fidelity workflow blobs are pinned separately. Development PR #562 head a8b1240 ran both current workflow blobs successfully (asset run 46085244975; variant run 46085245041) with retained artifacts/digests; main PR #638 and #507 exercised the current respective workflow blobs. Both workflows repeat only manifest generation and variant rendering; their domain assertions and review artifacts differ. Current dev HEAD did not touch the selected paths, so no current-head run is expected; no status was inferred beyond these exact workflow versions."
         }
       ],
-      "nextAction": "Após o audit pré-merge exact-head, continuar o crosswalk command→assertion→contrato/risco/resultado para candidate-assets, variant-fidelity e famílias críticas ainda não mapeadas."
+      "nextAction": "Continue the command→assertion→contract/risks crosswalk for remaining critical workflow families, using current exact refs and preserving scope-specific gate status."
     },
     {
       "order": 20,
@@ -1430,9 +1435,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
           "sha": "bb1f994f159efe71382a90e70f39202c32dd2f59",
           "detail": "O crosswalk fixou os inputs do audit VIS-002C nos três public routes e provou que o gate antigo era push/dispatch-only, com path filter incompleto (incluía app/styles.css sem vínculo com essas rotas e omitia páginas/estilos que o navegador realmente carregava). O PR adiciona pull_request para development, fecha o path closure dos inputs e troca source SHA/blob de relatório de valores históricos para leitura dinâmica exata. A execução pré-merge deste PR ainda deve ser lida no SHA final; sem ela, reachability/result = UNKNOWN."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
+          "sha": "690178860c8f926783c8db881104a9a01e018ee7",
+          "detail": "Exact path→event→job→assertion crosswalk records the only confirmed overlap: both asset/variant workflows derive and render the same cases on intersecting paths. Candidate-specific approved-material, intake, provenance, mask and exposed-pixel checks remain distinct; Variant Fidelity provides its own focused review artifact. Existing exact PR runs prove both current development workflow blobs execute, but do not justify removal or consolidation. The semantic contrast gate is also now proven on development PR #864 exact head run 47044341718; the squash tree equals the tested candidate tree."
         }
       ],
-      "nextAction": "Ler a execução e o artefato do audit semântico no SHA final do PR; então continuar contratos de assets/variantes. Manter UNKNOWN em #806/#807 e não remover os gates de candidate-assets/variant-fidelity sem separar todas as assertions."
+      "nextAction": "Preserve candidate-assets and variant-fidelity as distinct gates. Consider their repeated render only after confirming whether either review artifact can be safely derived from the other; continue mapping the remaining critical workflows."
     },
     {
       "order": 22,
@@ -1477,9 +1487,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
           "sha": "bb1f994f159efe71382a90e70f39202c32dd2f59",
           "detail": "O crosswalk fixou os inputs do audit VIS-002C nos três public routes e provou que o gate antigo era push/dispatch-only, com path filter incompleto (incluía app/styles.css sem vínculo com essas rotas e omitia páginas/estilos que o navegador realmente carregava). O PR adiciona pull_request para development, fecha o path closure dos inputs e troca source SHA/blob de relatório de valores históricos para leitura dinâmica exata. A execução pré-merge deste PR ainda deve ser lida no SHA final; sem ela, reachability/result = UNKNOWN."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
+          "sha": "690178860c8f926783c8db881104a9a01e018ee7",
+          "detail": "PR #864 exact-head check readback confirms the semantic contrast status now emits on development pull_request: run 47044341718 completed successfully for head 9b067fa0f1558042a97cd6e31955687e054e3583 and artifact 15689282470 was uploaded. This proves this workflow/event publication only. Required-check configuration remains unproven and the historical #806/#807 discrepancy remains UNKNOWN."
         }
       ],
-      "nextAction": "Verificar se o novo evento publica o status de contraste no PR exato e reconciliar o estado do check; required-check policy continua parcial até leitura de configuração e cobertura crítica."
+      "nextAction": "Contrast status emission is now proven on development PR #864; keep partial until effective required-check configuration and coverage of the remaining critical checks are proven. Preserve UNKNOWN for #806/#807."
     },
     {
       "order": 23,
