@@ -2643,9 +2643,14 @@
           "source": "Product exact-source and preview readback for CMP-004 / TST-012",
           "sha": "38849375454976c3edaa9b51bb56289b4bdfe020",
           "detail": "Current exact refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@38849375454976c3edaa9b51bb56289b4bdfe020. Primary fragment and generated public header review: routes JSON and header controller have identical blobs; source fragment text readback is equal after the connector's text normalization although blob SHAs differ; generated <header> blocks are identical on /, /about/ and /how-it-works/. The landing stylesheet differs only in the environment-track rule/comment; header selector lines match. Existing development public-navigation test source is blob 223367d2dc4cd40c34410074bc79bbf5e0e7369c, with 124 scenarios across four routes, light/dark themes and Chromium/WebKit; primary page narrow widths include 275-320 CSS px and how-it-works includes additional breakpoint widths. Source contains no direct browser zoom or text-enlargement scenario. These narrow viewport checks support reflow but are not a direct 200%/400% zoom test. Prior #612 gates passed on its exact historical head, not the current development head; no current-head rerun was performed. Read-only desktop visual check on READY preview #837 confirmed the public home and visible primary header; it is not route-by-route or zoom homologation. Keep both IDs partial and approvalPublication unknown; no duplicate gate, main port, or production change."
+        },
+        {
+          "source": "Product PR #850 exact-head public-navigation gate and browser-zoom receipt, 2026-12-03",
+          "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
+          "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         }
       ],
-      "nextAction": "Source, consumer, generated header and existing gate are reconciled on exact current refs. Narrow viewport coverage is reflow evidence, not direct browser zoom/text enlargement. Keep partial until a focused 3-route zoom/text receipt and explicit homologation are recorded; do not duplicate the gate or promote to main."
+      "nextAction": "A prova automatizada de zoom real agora passa nos três percursos. Manter parcial até homologação humana explícita dos estados 200%/400% em Início, Sobre e Como funciona e até os demais critérios do DoD estarem atendidos; sem promoção a main por esta evidência."
     },
     {
       "order": 55,
@@ -2697,9 +2702,14 @@
           "source": "Product exact-source and preview readback for CMP-004 / TST-012",
           "sha": "38849375454976c3edaa9b51bb56289b4bdfe020",
           "detail": "Current exact refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@38849375454976c3edaa9b51bb56289b4bdfe020. Primary fragment and generated public header review: routes JSON and header controller have identical blobs; source fragment text readback is equal after the connector's text normalization although blob SHAs differ; generated <header> blocks are identical on /, /about/ and /how-it-works/. The landing stylesheet differs only in the environment-track rule/comment; header selector lines match. Existing development public-navigation test source is blob 223367d2dc4cd40c34410074bc79bbf5e0e7369c, with 124 scenarios across four routes, light/dark themes and Chromium/WebKit; primary page narrow widths include 275-320 CSS px and how-it-works includes additional breakpoint widths. Source contains no direct browser zoom or text-enlargement scenario. These narrow viewport checks support reflow but are not a direct 200%/400% zoom test. Prior #612 gates passed on its exact historical head, not the current development head; no current-head rerun was performed. Read-only desktop visual check on READY preview #837 confirmed the public home and visible primary header; it is not route-by-route or zoom homologation. Keep both IDs partial and approvalPublication unknown; no duplicate gate, main port, or production change."
+        },
+        {
+          "source": "Product PR #850 exact-head public-navigation gate and browser-zoom receipt, 2026-12-03",
+          "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
+          "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         }
       ],
-      "nextAction": "Retain the existing 124-scenario navigation bundle and route-specific checks. Narrow widths support reflow but do not prove direct browser zoom/text enlargement. Keep partial until the focused receipt and explicit homologation are recorded; add no duplicate gate without a distinct uncovered contract."
+      "nextAction": "Manter o bundle existente e a nova prova de zoom real; os gates exatos passaram. Manter parcial até homologação humana explícita nos três percursos e concluir a reconciliação do DoD; não duplicar cenários já cobertos."
     },
     {
       "order": 57,
