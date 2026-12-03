@@ -133,7 +133,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+          "blobSha": "52c0e287bb4eb50fbc48916b3ec5a4302380bcb5"
         }
       ],
       "state": "partial",
@@ -226,7 +226,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+          "blobSha": "52c0e287bb4eb50fbc48916b3ec5a4302380bcb5"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -287,7 +287,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+          "blobSha": "52c0e287bb4eb50fbc48916b3ec5a4302380bcb5"
         }
       ],
       "state": "partial",
@@ -551,7 +551,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+          "blobSha": "52c0e287bb4eb50fbc48916b3ec5a4302380bcb5"
         }
       ],
       "state": "partial",
@@ -1155,5 +1155,25 @@
       "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
     }
-  ]
+  ],
+  "matrixValidation": {
+    "candidate": {
+      "baseDevelopmentSha": "286e74e3b989dbda9b430ee78dcdbcc44724e50b",
+      "sourceCommitSha": "6b34f4846dd37a52c07d867dfde579757aacad8b",
+      "sourceTreeSha": "f6e638752c60781724bdc50469ac5bbe16d29d26"
+    },
+    "test": {
+      "path": "tests/md002-arc-obligation-matrix.test.mjs",
+      "blobSha": "26228cfa0d082ca31d3d0ba6d605330af95a0021"
+    },
+    "workflow": {
+      "path": ".github/workflows/development-public-navigation-semantic.yml",
+      "blobSha": "52c0e287bb4eb50fbc48916b3ec5a4302380bcb5",
+      "triggers": [
+        "pull_request",
+        "push"
+      ]
+    },
+    "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
+  }
 }
