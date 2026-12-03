@@ -1770,9 +1770,14 @@
           "source": "docs/architecture/git/git-003-viewer-mask-family-readback-2026-12-02.md",
           "sha": "b838ce1cf60ba06542b8487876bd1f30430bf50d",
           "detail": "Bounded exact-source Viewer/mask family review at main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@b838ce1cf60ba06542b8487876bd1f30430bf50d. Scene component/adapter have a development-only typed missing-mask error and Viewer fallback; mask data, scene data, and mask semantic test blobs are identical. The existing adapter assertion is reached by public-routing-before-clerk on PR changes to app/viewer/** or app/core/scene-component.js; three other direct invocations have unrelated historical path filters. This is an evolved robustness behavior, not a missing asset/data migration. No main port or duplicate gate is selected."
+        },
+        {
+          "source": "Product GIT-003 exact public-page/navigation readback",
+          "sha": "a7de29a7dad6039e63ab2c3225071a82ec3518d1",
+          "detail": "Exact recursive trees at main 7ed8afc (833 blob paths) and development a7de29a (1,371) differ at 650 paths overall; this count is not a whole-tree merge candidate. In the bounded public-header slice, architecture/fragments/primary-header.fragment.html is identical (71da449d), as are app/landing/header-menu.js (b5690000) and app/core/ui-theme.js (8c212061). The home/about/how-it-works shells preserve the same primary-header DOM and route/menu controls; the observed shell edits are script cache-query revisions. The existing public-navigation-semantic-browser is larger in development (638 lines, blob 00b185ae) than main (306 lines, blob 89df67df), including additional theme mode/label/focus/logo and touch-target checks. No runtime port is justified by this slice; retain development gates, keep main stable and GIT-003 partial."
         }
       ],
-      "nextAction": "Config/V5/Buyer e Viewer/máscaras já têm disposições por família; não foi selecionado port para main nem duplicação de gate. Esta PR registra a evidência atual e o caminho de teste. Depois dos gates do head exato, seguir para Public pages/navigation e os grupos restantes; manter GIT-003 parcial e main estável."
+      "nextAction": "Família do header público reconciliada sem delta de runtime que justifique port; os controles de tema/menu e o fragmento compartilhado já têm blobs idênticos, enquanto development mantém cobertura semântica adicional. Classificar as diferenças restantes de páginas públicas (conteúdo, imagens, CSS e build triggers) em recortes separados antes de selecionar qualquer integração. Manter GIT-003 partial e main estável."
     },
     {
       "order": 27,
