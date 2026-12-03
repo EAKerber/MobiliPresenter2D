@@ -3811,14 +3811,25 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product Actions keyboard-browser run #553 on development",
+          "sha": "78964f2e26dabde5066863891e728339049a9e96",
+          "detail": "Exact development run passed against the local Buyer V5 fixture. It exercises loaded configuration, first enabled module checkbox focus, Tab navigation, module selection, keyboard shortcuts, Escape/focus restoration, stage changes, and responsive focus states. This confirms current test execution, not hosted Admin authentication."
+        },
+        {
+          "source": "Historical keyboard-browser runs #543/#544 and same-run rerun",
+          "sha": "c634de5fce62950a6a2d53c7195f9cbaae7955dd",
+          "detail": "Two historical attempts failed at the same initial-focus assertion; rerun attempt 2 of #544 passed on the same SHA. The test blob was identical across that historical SHA and current development, establishing nondeterministic behavior for that assertion; the failure context did not preserve active element, viewport, and focused card DOM, so the cause remains unclassified."
+        }
+      ],
+      "nextAction": "Integrar diagnóstico delimitado na assertion de foco inicial, preservar a expectativa, executar o gate no head exato e classificar a divergência se reaparecer; reconciliar Main separadamente antes de fechar o ID."
     },
     {
       "order": 94,
