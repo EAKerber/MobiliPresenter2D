@@ -1438,40 +1438,15 @@ async function loadSettings() {
   renderAdminTabs();
 }
 
-const primaryAdminTabList = document.querySelector(".admin-tabs[role='tablist']:not(.admin-tabs--nested)");
-const primaryAdminTabButtons = [...primaryAdminTabList.querySelectorAll('[role="tab"][data-admin-tab]')];
-
-function activatePrimaryAdminTab(button, { focus = false } = {}) {
-  if (!primaryAdminTabButtons.includes(button)) return;
-  primaryAdminTabButtons.forEach((tab) => {
+document.querySelector(".admin-tabs").addEventListener("click", (event) => {
+  const button = event.target.closest("[data-admin-tab]");
+  if (!button) return;
+  document.querySelectorAll("[data-admin-tab]").forEach((tab) => {
     const active = tab === button;
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
-    tab.tabIndex = active ? 0 : -1;
   });
-  document.querySelectorAll("[data-admin-panel]").forEach((panel) => {
-    panel.hidden = panel.dataset.adminPanel !== button.dataset.adminTab;
-  });
-  if (focus) button.focus();
-}
-
-activatePrimaryAdminTab(
-  primaryAdminTabButtons.find((tab) => tab.getAttribute("aria-selected") === "true") || primaryAdminTabButtons[0]
-);
-
-primaryAdminTabList.addEventListener("click", (event) => {
-  const button = event.target.closest("[data-admin-tab]");
-  if (button) activatePrimaryAdminTab(button);
-});
-
-primaryAdminTabList.addEventListener("keydown", (event) => {
-  const current = event.target.closest('[role="tab"][data-admin-tab]');
-  if (!current || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
-  event.preventDefault();
-  const currentIndex = primaryAdminTabButtons.indexOf(current);
-  const offset = event.key === "ArrowRight" ? 1 : -1;
-  const nextIndex = (currentIndex + offset + primaryAdminTabButtons.length) % primaryAdminTabButtons.length;
-  activatePrimaryAdminTab(primaryAdminTabButtons[nextIndex], { focus: true });
+  document.querySelectorAll("[data-admin-panel]").forEach((panel) => { panel.hidden = panel.dataset.adminPanel !== button.dataset.adminTab; });
 });
 
 objectsList.addEventListener("input", (event) => {
