@@ -132,8 +132,45 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   assert.equal(await firstModuleToggle.isEnabled(), true,
     'the local V5 fixture exposes the first module checkbox as enabled');
   await firstModuleToggle.focus();
-  assert.equal(await firstModuleToggle.evaluate((element) => element === document.activeElement), true,
-    'keyboard test starts with focus on the first module inclusion checkbox');
+  const focusPreTabDiagnostic = await page.evaluate(() => {
+    const target = document.querySelector('#moduleList .module-card [data-module-toggle]');
+    const active = document.activeElement;
+    const describe = element => element instanceof HTMLElement ? {
+      tag: element.tagName.toLowerCase(),
+      id: element.id || null,
+      className: typeof element.className === 'string' ? element.className : null,
+      role: element.getAttribute('role'),
+      ariaLabel: element.getAttribute('aria-label'),
+      disabled: 'disabled' in element ? element.disabled : null,
+      tabIndex: element.tabIndex
+    } : null;
+    const firstCard = document.querySelector('#moduleList .module-card');
+    return {
+      url: location.href,
+      documentHasFocus: document.hasFocus(),
+      visibilityState: document.visibilityState,
+      activeElement: describe(active),
+      targetFocused: active === target,
+      target: target ? {
+        ...describe(target),
+        checked: target.checked,
+        rect: (() => {
+          const rect = target.getBoundingClientRect();
+          return {x: rect.x, y: rect.y, width: rect.width, height: rect.height};
+        })()
+      } : null,
+      viewport: {width: innerWidth, height: innerHeight, devicePixelRatio},
+      configuratorState: {
+        layoutProfile: document.documentElement.dataset.layoutProfile || null,
+        activeStage: document.querySelector('.flow-nav [data-step][aria-current="step"]')?.dataset.step || null,
+        selectedModule: document.querySelector('#moduleList .module-card.is-selected .module-number')?.textContent?.trim() || null,
+        moduleCount: document.querySelectorAll('#moduleList .module-card').length
+      },
+      firstModuleCardHtml: firstCard?.outerHTML.slice(0, 1600) || null
+    };
+  });
+  assert.equal(focusPreTabDiagnostic.targetFocused, true,
+    `keyboard test starts with focus on the first module inclusion checkbox; pre-Tab diagnostic=${JSON.stringify(focusPreTabDiagnostic)}`);
   await page.keyboard.press('Tab');
   const focusAfterTab = await page.evaluate(() => {
     const element = document.activeElement;
