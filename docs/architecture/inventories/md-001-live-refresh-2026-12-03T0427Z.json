@@ -188,7 +188,7 @@
   ],
   "crosswalkCheck": {
     "priorMapPath": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md",
-    "result": "18 codex/* branches now have exact current head SHAs and REST crosswalks: 13 current heads are PR heads for merged PRs (#516 is historical and not the current head); three heads map to closed unmerged PRs (#634, #521 draft, #784); three heads have no matching PR (#css04-viewerhint-complete, #git003-public-assets-css-build-classification, #md002-admin-buyer-obligation-audit). The PR queue is empty; 16 active issue records were read and their IDs match the prior map.",
+    "result": "18 codex/* branches have exact current head SHAs and REST crosswalks: 12 current heads are PR heads for merged PRs; 3 heads map to closed unmerged PRs (#634, #521 draft, #784); 3 heads have no matching PR. Branch codex/tst001-exact-ref-inventory has an earlier merged PR #516, but its current head belongs to closed unmerged draft #521. The PR queue is empty; 16 active issue records were read and their IDs match the prior map.",
     "limitation": "For the three unattached branches and three closed-unmerged PR heads, intended disposition/tree equivalence still requires exact comparison. The prior 32 source/consumer blob pairs and the current main/development full tree delta were not recomputed. The current issue-to-source/consumer mapping is therefore still partial."
   },
   "decision": "Do not infer purpose, target, integration, or cleanup eligibility from branch names or counts. Preserve branches with unresolved lineage; only the PR head #859 authoring branch was retired after its own verified squash integration.",
@@ -411,5 +411,15 @@
         }
       ]
     }
-  ]
+  ],
+  "crosswalkCounts": {
+    "currentHeadsMerged": 12,
+    "currentHeadsClosedUnmerged": 3,
+    "currentHeadsWithoutPullRequest": 3,
+    "historicalMergedPullRequestOnCurrentRef": {
+      "branch": "codex/tst001-exact-ref-inventory-20261126",
+      "number": 516,
+      "currentHeadPr": 521
+    }
+  }
 }
