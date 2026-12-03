@@ -845,6 +845,14 @@
         {
           "path": "app/viewer/viewer.js",
           "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+        },
+        {
+          "path": "app/admin/admin.js",
+          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+        },
+        {
+          "path": "netlify/functions/buyer-configuration.mjs",
+          "blobSha": "aaace7bc2187aca4b1c4849622d000c452a3e6ba"
         }
       ],
       "consumers": [
@@ -855,6 +863,10 @@
         {
           "path": "app/viewer/index.html",
           "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/admin.html",
+          "blobSha": "067656ac04037de849ad64b813775edbf6bb2dfc"
         }
       ],
       "tests": [
@@ -869,6 +881,18 @@
         {
           "path": "app/tools/test-presentation-contract.js",
           "blobSha": "cf1ea3a3b20b3dfae2029b24cec715f3422994e0"
+        },
+        {
+          "path": "tests/admin-v5-save-browser.cjs",
+          "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1"
+        },
+        {
+          "path": "tests/buyer-v5-browser.cjs",
+          "blobSha": "215e31b5b98cae728daab2390e175cae43bf55f8"
+        },
+        {
+          "path": "tests/flow-layout-browser.cjs",
+          "blobSha": "4e1bbb3cb4fc4e482794d4219780be6a70781517"
         }
       ],
       "workflows": [
@@ -879,13 +903,84 @@
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
           "blobSha": "861b7b106450f25d0df49e92ae2ab93711d86a71"
+        },
+        {
+          "path": ".github/workflows/flow-layout-browser.yml",
+          "blobSha": "a8920a6666b6b590f4aa1059080cf2b57589f303"
         }
       ],
       "state": "partial",
-      "gap": "Tests establish bounded domain/projection separation; Admin-authored V5→Buyer projection→Viewer price path is not assembled into one crosswalk, and no relevant exact-head functional run exists.",
-      "next": "Add one row for Admin V5→Buyer projection→Viewer rendered-price with exact sources, consumers and assertions; keep unresolved ARC assignments explicit.",
+      "gap": "The Admin V5→published projection→public Viewer price path is now one bounded end-to-end evidence row, with historical exact-preview readback linked separately from local assertions. Current-head functional execution, independent DTO obligation and provider-backed grant/session remain unproven.",
+      "next": "Use the existing Buyer browser gate at an exact candidate when a relevant functional delivery occurs; keep Buyer Identity/grant/session lifecycle as a separate ARC-12/TST-002 gap. Do not split DTO shape absent a canonical standalone contract.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "obligationSlices": [
+        {
+          "id": "ARC-11-admin-v5-viewer-price",
+          "linkedRegisterIds": [
+            "DOM-001",
+            "ARC-11"
+          ],
+          "canonicalDenominator": false,
+          "acceptanceGranularity": "One end-to-end consumer criterion: an Admin-authored V5 base-price publication reaches the public Viewer and is shown/removed when the publish flag is turned ON/OFF. Projection DTO shape is not a separate obligation in this row.",
+          "steps": [
+            {
+              "role": "Admin authoring and V5 save/readback",
+              "path": "app/admin/admin.js",
+              "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+            },
+            {
+              "role": "Published projection contract",
+              "path": "app/core/published-buyer-projection.js",
+              "blobSha": "079f0d9f575243364fb0369022d000c452a3e6ba"
+            },
+            {
+              "role": "Public module endpoint",
+              "path": "netlify/functions/buyer-configuration.mjs",
+              "blobSha": "aaace7bc2187aca4b1c4849622d000c452a3e6ba"
+            },
+            {
+              "role": "Viewer public-data boundary",
+              "path": "app/viewer/public-data.js",
+              "blobSha": "fde86e84745daa16e803d769af22f1e6c3857919"
+            },
+            {
+              "role": "Rendered Viewer price",
+              "path": "app/viewer/viewer.js",
+              "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+            }
+          ],
+          "assertions": [
+            {
+              "path": "tests/admin-v5-save-browser.cjs",
+              "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1",
+              "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
+            },
+            {
+              "path": "app/tools/test-published-buyer-projection.js",
+              "blobSha": "45cbd4250444b78f092d88b93dcec4abf7dc09f2",
+              "scope": "Projection contract assertions; not hosted Admin-to-Viewer behavior."
+            },
+            {
+              "path": "tests/buyer-v5-browser.cjs",
+              "blobSha": "215e31b5b98cae728daab2390e175cae43bf55f8",
+              "scope": "Historical browser run used an intercepted route; not a provider-backed request."
+            },
+            {
+              "path": "tests/flow-layout-browser.cjs",
+              "blobSha": "4e1bbb3cb4fc4e482794d4219780be6a70781517",
+              "scope": "Browser workflow inputs are mapped; this row does not claim a current-head execution."
+            }
+          ],
+          "hostedEvidence": {
+            "source": "Product execution register MD-002 evidence for PR #798",
+            "previewHead": "9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece",
+            "integratedDevelopmentHead": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
+            "scope": "On the exact READY preview, Admin saved ON and read back V5 version 2; public module-01 projection exposed basePriceCents=90000 and Viewer displayed the price. Admin saved OFF and read back version 3; Viewer no longer displayed it after reload. Production was untouched.",
+            "limitations": "Historical exact candidate preview, not an execution on current development. Does not prove provider-backed Buyer grant/session or a standalone DTO-shape obligation."
+          }
+        }
+      ]
     },
     {
       "id": "ARC-12",
@@ -1264,7 +1359,7 @@
     },
     "test": {
       "path": "tests/md002-arc-obligation-matrix.test.mjs",
-      "blobSha": "7cb6de83bda7e6f098e14592575d77d2a9fc51c8"
+      "blobSha": "e3259c9e1472bbfa2ad105da87ca0c6189081c59"
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
@@ -1278,6 +1373,6 @@
   },
   "denominatorDisposition": {
     "canonicalPlanIdsChanged": false,
-    "detail": "The two ARC-01 rows split current evidence by independent consumer; they do not add IDs to or change the canonical 125-ID denominator."
+    "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
   }
 }
