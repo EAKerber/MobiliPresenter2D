@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import {mkdir,readFile,writeFile} from "node:fs/promises";
 import {createRequire} from "node:module";
+import {createHash} from "node:crypto";
+import {execFileSync} from "node:child_process";
 const require=createRequire(import.meta.url);
 const {chromium,webkit}=require("playwright");
 const m=JSON.parse(await readFile(new URL("../../design-system/pins/vis-002/context-v0.3.0/contextual-mapping.json",import.meta.url),"utf8"));
@@ -31,6 +33,13 @@ const samples=[
  ["/how-it-works/","signature",".finish-copy > p.finish-signature"]
 ];
 const approved=new Map(m.contexts.map(x=>[x.route+"|"+x.selector,x]));
+async function gitBlobSha(path){
+ const bytes=await readFile(path);
+ return createHash("sha1").update(Buffer.concat([Buffer.from("blob "+bytes.length),Buffer.from([0]),bytes])).digest("hex");
+}
+const sourceCommit=process.env.PUBLIC_AUDIT_SOURCE_SHA||execFileSync("git",["rev-parse","HEAD"],{encoding:"utf8"}).trim();
+const sourceTestBlob=await gitBlobSha("tests/ci/public-text-contrast-semantic.mjs");
+const currentMappingBlob=await gitBlobSha("design-system/pins/vis-002/context-v0.3.0/contextual-mapping.json");
 const light=x=>{const v=[0,2,4].map(i=>parseInt(x.slice(i+1,i+3),16)/255).map(q=>q<=.04045?q/12.92:((q+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2];};
 const ratio=(a,b)=>(Math.max(light(a),light(b))+.05)/(Math.min(light(a),light(b))+.05);
 function measure(selector){
@@ -115,9 +124,7 @@ for(const [engineName,engine] of [["chromium",chromium],["webkit",webkit]]){
 assert.equal(scenarios,36);
 assert.ok(approvedChecks>=24,"mapped contexts did not have enough visible coverage");
 const counts=Object.fromEntries(["pass","candidate","unverified"].map(x=>[x,rows.filter(y=>y.status===x).length]));
-const report={schema:"M2DPublicTextContrastSemanticAudit/2",sourceCommit:"ace851004713f92b4425e5832c6c892825814f0a",
- sourceTestBlob:"67f5e3556afde97f4ba7396443a583688e1d3a31",
- currentMappingBlob:"e8f42f76e2732cbcf3e9a68d1dc8f82ea79dd73d",
+const report={schema:"M2DPublicTextContrastSemanticAudit/2",sourceCommit,sourceTestBlob,currentMappingBlob,
  policy:"read-only; candidate and unverified are observations, not permission to mutate CSS",
  scenarios,approvedChecks,counts,missing,rows};
 await mkdir("artifacts/public-contrast-semantic",{recursive:true});
