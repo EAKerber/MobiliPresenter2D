@@ -431,7 +431,7 @@
         },
         {
           "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
-          "sha": "21f05bac072603ce42ed1028a1d418b8b82606df",
+          "sha": "577f364771b2087ca11c189ae95d66a3c4c92978",
           "detail": "Decision-level ARC-01…16 crosswalk pinned originally to Product development bb43205 and the canonical Design System plan blob 59bb530. Sixteen unique rows map source/delivery, real consumers, exact blob pins, tests/workflows, scope, implementation state, unaudited legacy status and gaps. The focused validator distinguishes 210 evidence references from 90 distinct paths, checks each pin against HEAD and runs in the existing development plan/inventory workflow for PR and push. Exact candidate gate results are tracked separately. ARC-09 remains UNKNOWN as a standalone assignment. This is not full atomic coverage or ID completion."
         }
       ],
