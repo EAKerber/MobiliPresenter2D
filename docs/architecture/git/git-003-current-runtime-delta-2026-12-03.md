@@ -14,7 +14,7 @@ As duas árvores recursivas foram lidas sem truncamento: 953 caminhos em `main` 
 | Só em `main` | 6 |
 | Só em `development` | 791 |
 | Mesmo caminho, blobs diferentes | 135 |
-| Mesmo caminho, blob idêntico | 818 |
+| Mesmo caminho, blob idêntico | 812 |
 
 Os seis caminhos exclusivos de `main` são dois workflows de higiene, três manifests de disposições/retirada ligados a refs exatas e um snapshot ARC-13 histórico. **Nenhum caminho de aplicação existe somente em `main`.** Os dois caminhos de aplicação exclusivos de `development` são `app/admin/admin-tabs-keyboard.js` e `app/core/scene-component.css`.
 
