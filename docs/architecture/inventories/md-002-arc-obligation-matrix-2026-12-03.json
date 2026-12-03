@@ -59,6 +59,22 @@
         {
           "path": "app/viewer/scene-adapters.js",
           "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        },
+        {
+          "path": "app/data/scene-data.js",
+          "blobSha": "6fb6f79bc4d360d0c8d4d1e799fe6a7ae617cefd"
+        },
+        {
+          "path": "app/data/catalog-data.js",
+          "blobSha": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e"
+        },
+        {
+          "path": "app/viewer/public-data.js",
+          "blobSha": "fde86e84745daa16e803d769af22f1e6c3857919"
+        },
+        {
+          "path": "app/viewer/viewer.js",
+          "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
         }
       ],
       "consumers": [
@@ -92,10 +108,94 @@
         }
       ],
       "state": "partial",
-      "gap": "Shared scene primitive is present and both Configurator and Viewer have scoped assertions, but no full owner/variant/editable-source crosswalk ties both consumers to one scoped contract.",
-      "next": "Record one component row with both consumers, their adapters/visual owners, editable sources and separate tests.",
+      "gap": "The two consumer-specific ownership/adaptation/source/assertion paths are now recorded separately. Full contract and variant coverage, including applicable browser/visual proof, remains open.",
+      "next": "Use these consumer rows in the next relevant delivery; add only assertions for still-unproven behavior and keep hosted and visual evidence separate.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "consumerObligations": [
+        {
+          "id": "ARC-01-configurator",
+          "consumer": {
+            "path": "app/config/index.html",
+            "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+          },
+          "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
+          "adapter": {
+            "path": "app/app.js",
+            "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+            "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
+          },
+          "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
+          "editableSources": [
+            {
+              "path": "app/core/scene-component.js",
+              "blobSha": "94130bd00d471cc64af196dde78870aac2788263"
+            },
+            {
+              "path": "app/core/scene-component.css",
+              "blobSha": "7bbc0b8014346a981b9135e73dba884cc720f7e9"
+            },
+            {
+              "path": "app/data/scene-data.js",
+              "blobSha": "6fb6f79bc4d360d0c8d4d1e799fe6a7ae617cefd"
+            },
+            {
+              "path": "app/data/catalog-data.js",
+              "blobSha": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e"
+            }
+          ],
+          "assertions": [
+            {
+              "path": "app/tools/test-core.js",
+              "blobSha": "006a3d6d97384df8003439821ff7c26472388246",
+              "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
+            }
+          ]
+        },
+        {
+          "id": "ARC-01-viewer",
+          "consumer": {
+            "path": "app/viewer/index.html",
+            "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+          },
+          "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
+          "adapter": {
+            "path": "app/viewer/scene-adapters.js",
+            "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4",
+            "role": "Maps public scene/product state to shared rendering, selection and finish APIs."
+          },
+          "variant": "Published public Viewer consumer with module selection and presentation data; it is separate from Configurator authoring and does not start app/app.js.",
+          "editableSources": [
+            {
+              "path": "app/core/scene-component.js",
+              "blobSha": "94130bd00d471cc64af196dde78870aac2788263"
+            },
+            {
+              "path": "app/core/scene-component.css",
+              "blobSha": "7bbc0b8014346a981b9135e73dba884cc720f7e9"
+            },
+            {
+              "path": "app/data/scene-data.js",
+              "blobSha": "6fb6f79bc4d360d0c8d4d1e799fe6a7ae617cefd"
+            },
+            {
+              "path": "app/viewer/public-data.js",
+              "blobSha": "fde86e84745daa16e803d769af22f1e6c3857919"
+            },
+            {
+              "path": "app/viewer/viewer.js",
+              "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+            }
+          ],
+          "assertions": [
+            {
+              "path": "app/viewer/scene-adapters.test.mjs",
+              "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30",
+              "scope": "Viewer adapter mount, selection and remount assertions; not hosted rendering or complete visual equivalence."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ARC-02",
@@ -1164,7 +1264,7 @@
     },
     "test": {
       "path": "tests/md002-arc-obligation-matrix.test.mjs",
-      "blobSha": "590353fff9b766f1b60b3d0d69655a7bca7f27be"
+      "blobSha": "7cb6de83bda7e6f098e14592575d77d2a9fc51c8"
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
@@ -1175,5 +1275,9 @@
       ]
     },
     "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
+  },
+  "denominatorDisposition": {
+    "canonicalPlanIdsChanged": false,
+    "detail": "The two ARC-01 rows split current evidence by independent consumer; they do not add IDs to or change the canonical 125-ID denominator."
   }
 }

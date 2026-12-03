@@ -433,9 +433,14 @@
           "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
           "sha": "6299e3cfeb6d3ad146e132b2a22ce50127429009",
           "detail": "Decision-level ARC-01…16 crosswalk pinned originally to Product development bb43205 and the canonical Design System plan blob 59bb530. Sixteen unique rows map source/delivery, real consumers, exact blob pins, tests/workflows, scope, implementation state, unaudited legacy status and gaps. The focused validator distinguishes 210 evidence references from 90 distinct paths, checks each pin against HEAD and runs in the existing development plan/inventory workflow for PR and push. Exact candidate gate results are tracked separately. ARC-09 remains UNKNOWN as a standalone assignment. This is not full atomic coverage or ID completion."
+        },
+        {
+          "source": "Product ARC-01 consumer-specific crosswalk (PR candidate)",
+          "sha": "19f7627b9f882553c27e2f6957f38cce185e5a13",
+          "detail": "ARC-01 now separates Configurator and public Viewer consumer paths, runtime responsibility, adapters, editable sources, and distinct assertions. Source refs are exact blobs; Configurator evidence is bounded to core/source/CSS assertions, Viewer evidence to adapter mount/selection/remount. No hosted or complete visual equivalence is claimed. These evidence rows do not change the canonical 125-ID denominator; MD-002 remains partial."
         }
       ],
-      "nextAction": "Review and integrate the provenance validator only if its existing NAV gate passes on the exact PR and post-merge development heads. Then split decisions with multiple independent consumers/assertions into additional obligation rows, keeping unknowns and avoiding cross-phase duplicates; use the next substantive package to advance confirmed gaps."
+      "nextAction": "Continue the bounded decomposition for ARC-11/ARC-12 only where canonical contracts and independent consumer assertions support it; preserve the Buyer projection/render criterion as one row unless a standalone DTO obligation is established. Keep provider-backed Buyer Identity/Blob lifecycle UNKNOWN."
     },
     {
       "order": 6,
