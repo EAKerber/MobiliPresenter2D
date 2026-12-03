@@ -410,8 +410,26 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await pricingTab.focus();
   await page.keyboard.press("ArrowRight");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "stages", "ArrowRight wraps from the last primary tab to the first");
+  assert.equal(await stagesTab.getAttribute("aria-selected"), "true", "wrapped focus activates the first tab");
+  assert.equal(await page.locator('[data-admin-panel="stages"]').isVisible(), true, "wrapped activation shows the first panel");
+  assert.equal(await pricingTab.getAttribute("aria-selected"), "false", "wrapped activation deselects the last tab");
+  assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), false, "wrapped activation hides the last panel");
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1, -1, -1, -1],
+    "roving tabindex follows the selected tab after ArrowRight wrap");
+  assert.equal(await objectTabs.locator('[data-object-tab="content"]').getAttribute("aria-selected"), "true",
+    "primary navigation leaves nested object selection unchanged");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
+    "primary navigation leaves the nested object panel visible");
+  assert.equal(await objectTabs.locator('[data-object-tab="assets"]').getAttribute("aria-selected"), "false",
+    "primary navigation does not select a nested object tab");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), false,
+    "primary navigation does not expose the nested object panel");
   await page.keyboard.press("ArrowLeft");
   assert.equal(await page.evaluate(() => document.activeElement?.dataset.adminTab), "pricing", "ArrowLeft wraps from the first primary tab to the last");
+  assert.equal(await pricingTab.getAttribute("aria-selected"), "true", "wrapped focus activates the last tab");
+  assert.equal(await page.locator('[data-admin-panel="pricing"]').isVisible(), true, "wrapped activation shows the last panel");
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, -1, -1, -1, 0],
+    "roving tabindex follows the selected tab after ArrowLeft wrap");
   assert.equal(await primaryTabButtons.evaluateAll((nodes) => nodes.filter((node) => node.getAttribute("aria-selected") === "true").length), 1,
     "primary tablist keeps exactly one selected tab");
   assert.equal(putCount, 0, "keyboard navigation between Admin tabs does not save");
