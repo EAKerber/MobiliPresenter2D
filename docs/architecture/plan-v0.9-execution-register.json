@@ -4985,9 +4985,14 @@
           "source": "docs/architecture/git/git-023-served-hash-readback-2026-12-03.md",
           "sha": "467bb6207100e42f64a3fcc99c57f59f854f584a",
           "detail": "Read-only comparison on 2026-12-03 against READY Netlify Development deploy 6b110442037ff2161825c33d at the exact current SHA. The 327-entry manifest from the two-clean-build App purity run #1098 (source ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6; full Git compare shows no App/Netlify build input changes since then) yielded 255 direct 200/hash matches. Two route aliases also matched their canonical targets (/access/manage.html→/admin.html and /config/index.html→/access/). The other 70 entries were 67 ignored app/dist outputs, two non-public metadata files and app/data/mock-price-book.js (404, intended disposition unresolved). Production is a separate tree/deploy and is not inferred. GIT-023 remains partial."
+        },
+        {
+          "source": "docs/architecture/git/git-023-production-readback-2026-12-03.md",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+          "detail": "Read-only Production comparison on 2026-12-03. READY Netlify deploy 6b10e7c2c5ba5d73e261945f points to exact main@03245cd333ec74a261bdc234dc3af2113514a559. Four public page bodies and 66 distinct local CSS/JS/image/icon/font/data files referenced by them and their CSS were HTTP 200 and byte-identical to raw source at that exact commit. GET /api/public-modules returned 200 JSON, PublicModulePresentation2D 0.1, seven modules. No authenticated access, writes, or deployment. This does not supply a reproducible-build manifest for the exact main SHA; GIT-023 remains partial."
         }
       ],
-      "nextAction": "Classify why app/data/mock-price-book.js is not present in the Development deploy and obtain/compare a build artifact and served-file readback pinned to the current Production commit. Preserve partial status until the remaining published/production criteria are proven."
+      "nextAction": "Generate or obtain a reproducible-build artifact pinned to exact main@03245cd and reconcile the remaining procedure checks against the current Production deploy. The current Development artifact and hash readback do not substitute for a Production build artifact; keep partial."
     },
     {
       "order": 120,
