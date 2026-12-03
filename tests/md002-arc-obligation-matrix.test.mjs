@@ -53,6 +53,19 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
     assert.ok(row.hostedEvidence.previewHead && row.hostedEvidence.limitations);
   }
 
+
+  const adminSaveSlices = matrix.entries.find(entry => entry.id === "ARC-12")?.obligationSlices || [];
+  assert.deepEqual(adminSaveSlices.map(row => row.id), ["ARC-12-admin-v5-save-readback"]);
+  for (const row of adminSaveSlices) {
+    assert.equal(row.canonicalDenominator, false);
+    assert.ok(row.acceptanceGranularity.includes("does not include a real hosted Identity/Blob provider"));
+    for (const item of [...row.steps, ...row.assertions]) {
+      assert.equal(pins.get(item.path), item.blobSha, `${row.id}: ${item.path} has an exact evidence pin`);
+    }
+    assert.ok(row.assertions.some(item => item.path === "app/tools/test-v5-normal-save.js"));
+    assert.ok(row.assertions.some(item => item.path === "tests/admin-v5-save-browser.cjs"));
+  }
+
   assert.ok(pins.size >= 80, "the ARC matrix covers at least 80 distinct evidence paths");
   assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 

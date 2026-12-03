@@ -1057,6 +1057,10 @@
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
           "blobSha": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+        },
+        {
+          "path": "tests/admin-v5-save-browser.cjs",
+          "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1"
         }
       ],
       "workflows": [
@@ -1067,13 +1071,56 @@
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
           "blobSha": "cff0671b7b50083ecd9be8d24c763dc8ede83d59"
+        },
+        {
+          "path": ".github/workflows/admin-hierarchy-browser.yml",
+          "blobSha": "1e580d88c70d3423731a8eac4684b79603a1f166"
         }
       ],
       "state": "partial",
-      "gap": "Synthetic handler paths prove fail-closed boundaries; live positive Buyer Identity/session/Blob lifecycle remains UNKNOWN. Admin/Buyer crosswalk has stale source pin.",
-      "next": "Refresh one Admin V5 save/readback row against current blobs and preserve provider-backed Buyer grant/session as a separate unresolved row.",
+      "gap": "Current-source Admin V5 validation/save/readback is mapped to existing domain and browser assertions. The local fixture does not prove hosted Identity/Blob persistence; the positive Buyer grant/session lifecycle remains UNKNOWN. This bounded slice does not complete ARC-12.",
+      "next": "Run the existing Admin browser gate on the exact candidate; then use an isolated Development Deploy Preview for provider-backed Buyer Identity/grant/session proof when a safe fixture is available. Keep ARC-12 partial until the full contract is proven.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "obligationSlices": [
+        {
+          "id": "ARC-12-admin-v5-save-readback",
+          "linkedRegisterIds": [
+            "ARC-12"
+          ],
+          "canonicalDenominator": false,
+          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: the domain normalizes and validates the document; explicit Save performs a revision and ETag compare-and-set, then verifies readback; a fresh Admin load restores the persisted values. This does not include a real hosted Identity/Blob provider or Buyer grant/session.",
+          "steps": [
+            {
+              "role": "V5 domain normalization and semantic validation",
+              "path": "app/core/administration-v5.js",
+              "blobSha": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32"
+            },
+            {
+              "role": "Normal V5 compare-and-set persistence and exact readback",
+              "path": "app/core/v5-normal-save.js",
+              "blobSha": "e9da3059ec2bbb566a0ac4c087553d383451e2e7"
+            },
+            {
+              "role": "Admin authoring, explicit Save and fresh reload consumer",
+              "path": "app/admin/admin.js",
+              "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+            }
+          ],
+          "assertions": [
+            {
+              "path": "app/tools/test-v5-normal-save.js",
+              "blobSha": "1e0377916e9d38b441c609bd3a55e28beb824bbe",
+              "scope": "Injected local store verifies V5 validation, stale revision and ETag conflicts, no silent retry, exact ETag/digest/semantic readback, and a two-editor race with exactly one winner."
+            },
+            {
+              "path": "tests/admin-v5-save-browser.cjs",
+              "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1",
+              "scope": "Browser fixture with synthetic Identity/storage verifies draft-only edits, explicit Save, conflict/readback failure handling and fresh Admin reload. It does not prove hosted provider persistence."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "ARC-13",
