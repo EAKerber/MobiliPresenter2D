@@ -1140,6 +1140,103 @@ async function main() {
       fullDocumentEqual: true, pricingUnchanged: true, initialStateUnchanged: true, reload: true
     }));
 
+    // DOM-009 / CMP-017: keep the three initial commercial choices independent
+    // through draft, explicit native-V5 save, and fresh readback.
+    const beforeCommercialDefaults = structuredClone(current);
+    const materialTargetPager = page.locator("#materialTargetPager");
+    const selectMaterialControl = async (selector) => {
+      const previous = materialTargetPager.locator("button").first();
+      const next = materialTargetPager.locator("button").last();
+      while (await previous.isEnabled()) await previous.click();
+      while (!(await page.locator(selector).count()) && await next.isEnabled()) await next.click();
+      assert.equal(await page.locator(selector).count(), 1, selector + " is available on its material page");
+      return page.locator(selector);
+    };
+    const accessibleLabel = async (control) => control.evaluate((element) =>
+      Array.from(element.labels || []).map((label) => label.textContent.trim()).join(" ").trim()
+    );
+
+    await page.locator('[data-admin-tab="finishes"]').click();
+    const initialFinish = await selectMaterialControl("[data-initial-finish]");
+    const initialFinishLabel = await accessibleLabel(initialFinish);
+    const finishOptions = await initialFinish.locator("option").evaluateAll((options) =>
+      options.map((option) => option.value).filter(Boolean)
+    );
+    const nextInitialFinish = finishOptions.find((id) => id !== beforeCommercialDefaults.initialState.finishId);
+    assert.ok(initialFinishLabel, "initial finish has an accessible name");
+    assert.ok(nextInitialFinish, "fixture contains a second eligible initial finish");
+    await initialFinish.selectOption(nextInitialFinish);
+
+    const initialHandle = await selectMaterialControl("[data-initial-handle]");
+    const initialHandleLabel = await accessibleLabel(initialHandle);
+    const handleOptions = await initialHandle.locator("option").evaluateAll((options) =>
+      options.map((option) => option.value).filter((id) => id && id !== "none")
+    );
+    const nextInitialHandle = handleOptions.find((id) => id !== beforeCommercialDefaults.initialState.handleId);
+    assert.ok(initialHandleLabel, "initial handle has an accessible name");
+    assert.ok(nextInitialHandle, "fixture contains a second eligible initial handle");
+    await initialHandle.selectOption(nextInitialHandle);
+
+    const initialStone = await selectMaterialControl("[data-initial-stone]");
+    const initialStoneLabel = await accessibleLabel(initialStone);
+    const stoneOptions = await initialStone.locator("option").evaluateAll((options) =>
+      options.map((option) => option.value).filter(Boolean)
+    );
+    const nextInitialStone = stoneOptions.find((id) => id !== beforeCommercialDefaults.initialState.stonePackageId);
+    assert.ok(initialStoneLabel, "initial stone has an accessible name");
+    assert.ok(nextInitialStone, "fixture contains a second eligible initial stone package");
+    await initialStone.selectOption(nextInitialStone);
+
+    assert.equal(new Set([initialFinishLabel, initialHandleLabel, initialStoneLabel]).size, 3,
+      "finish, handle, and stone defaults have distinct accessible names");
+    assert.equal(putCount, 18, "commercial defaults remain draft-only until explicit Save");
+    assert.deepEqual(current, beforeCommercialDefaults, "commercial default drafts do not mutate stored V5");
+    const expectedCommercialCandidate = administrationV5.normalize({
+      ...beforeCommercialDefaults,
+      initialState: {
+        ...beforeCommercialDefaults.initialState,
+        finishId: nextInitialFinish,
+        handleId: nextInitialHandle,
+        stonePackageId: nextInitialStone
+      }
+    });
+    assert.deepEqual(administrationV5.validate(expectedCommercialCandidate, configuration, catalog, priceBook, scene), [],
+      "selected defaults remain valid for the existing catalogue");
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, 19, "one explicit save persists the three defaults together");
+    assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "defaults remain in the native V5 payload");
+    assert.deepEqual(lastPut, expectedCommercialCandidate, "save changes only the three selected defaults");
+    const expectedCommercialReadback = administrationV5.normalize({
+      ...expectedCommercialCandidate,
+      revision: beforeCommercialDefaults.revision + 1
+    });
+    assert.deepEqual(current, expectedCommercialReadback, "complete V5 readback preserves unrelated configuration");
+    assert.deepEqual(current.pricing, beforeCommercialDefaults.pricing, "defaults do not change commercial price rules");
+    assert.deepEqual(current.materialGroups, beforeCommercialDefaults.materialGroups,
+      "defaults do not change material eligibility");
+    assert.deepEqual(current.handleProducts, beforeCommercialDefaults.handleProducts,
+      "defaults do not change handle-material associations");
+
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="finishes"]').click();
+    const finishReadback = await selectMaterialControl("[data-initial-finish]");
+    assert.equal(await finishReadback.inputValue(), nextInitialFinish, "fresh readback restores the initial finish");
+    const handleReadback = await selectMaterialControl("[data-initial-handle]");
+    assert.equal(await handleReadback.inputValue(), nextInitialHandle, "fresh readback restores the initial handle");
+    const stoneReadback = await selectMaterialControl("[data-initial-stone]");
+    assert.equal(await stoneReadback.inputValue(), nextInitialStone, "fresh readback restores the initial stone package");
+    assert.equal(await accessibleLabel(finishReadback), initialFinishLabel);
+    assert.equal(await accessibleLabel(handleReadback), initialHandleLabel);
+    assert.equal(await accessibleLabel(stoneReadback), initialStoneLabel);
+    assert.equal(putCount, 19, "commercial default readback performs no write");
+    assert.deepEqual(current, expectedCommercialReadback);
+    console.log("M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP " + JSON.stringify({
+      defaults: ["finish", "handle", "stonePackage"], accessibleNames: true,
+      draftOnly: true, explicitSave: true, nativeV5: true,
+      fullDocumentEqual: true, unrelatedRulesPreserved: true, reload: true
+    }));
+
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
