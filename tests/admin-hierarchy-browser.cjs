@@ -1168,6 +1168,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator("[data-hierarchy-stage]").count(), 12, "rejected stage creation does not add a thirteenth stage");
   assert.equal(await page.locator("#saveMessage").textContent(), hierarchyEditorCopy.stageLimitValidation.replace("{limit}", "12"), "stage limit validation uses catalog copy");
   assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error", "stage limit feedback is exposed as an error state");
+  assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite", "dynamic Save and validation feedback is announced through a polite live region");
   assert.equal(putCount, 1, "stage-limit validation does not write configuration");
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"]');
