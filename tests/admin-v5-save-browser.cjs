@@ -19,6 +19,11 @@ let current = administrationV5.upgrade(
   configuration.createDefaultAdministration(defaults, catalog, priceBook, scene),
   configuration, flow, catalog, priceBook, scene, hierarchyDefaults
 );
+const initialHandles = current.materialGroups.find(group => group.id === "handles-all")?.materialIds || [];
+const selectedInitialHandle = current.handleProducts.find(product => initialHandles.includes(product.id));
+assert.ok(selectedInitialHandle, "fixture includes an available initial handle");
+current.initialState.handleId = selectedInitialHandle.priceEntryId;
+current = administrationV5.normalize(current);
 let putCount = 0;
 let lastPut = null;
 let forceConflict = false;
