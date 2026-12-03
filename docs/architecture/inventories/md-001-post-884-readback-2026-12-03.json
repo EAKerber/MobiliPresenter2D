@@ -313,9 +313,11 @@
     "branch": null,
     "dirtyPaths": 0,
     "localBranchHeads": 87,
-    "cachedOriginTrackingRefs": 19,
     "registeredWorktrees": 54,
-    "caveat": "Local refs/worktrees belong to this shared clone and are not GitHub branch counts; cached origin refs are not remote authority. No local branch/worktree was removed."
+    "caveat": "Local refs/worktrees belong to this shared clone and are not GitHub branch counts; cached origin refs are not remote authority. No local branch/worktree was removed.",
+    "cachedOriginRefsIncludingHead": 19,
+    "cachedOriginBranchRefs": 18,
+    "originHeadSymref": true
   },
   "interpretation": [
     "The Product GitHub remote readback returned 9 branches (main, development and seven work branches), not 25.",
@@ -324,7 +326,7 @@
     "This readback updates current pins and refs but does not complete MD-001's remaining issue-to-source-to-consumer/ARC classification or required runtime/visual proofs."
   ],
   "limits": [
-    "GitHub remote branches and local Git refs are different scopes; this JSON does not claim all registered worktrees were checked for dirtiness.",
+    "GitHub remote branches and local Git refs are different scopes; the local cache count is 18 origin branch refs plus origin/HEAD. This JSON does not claim all registered worktrees were checked for dirtiness.",
     "No branch was deleted as part of this readback.",
     "No main or Production write/deploy occurred."
   ]
