@@ -9,6 +9,7 @@ on:
       - 'app/landing/landing.css'
       - 'app/about/about.css'
       - 'app/how-it-works/how-it-works.css'
+      - 'app/styles.css'
       - '.github/workflows/development-public-contrast-semantic.yml'
   workflow_dispatch:
 permissions:
