@@ -15,6 +15,7 @@ on:
       - '!architecture/generated/primary-pages.manifest.json'
       - 'scripts/compile-primary-pages.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/md002-arc-obligation-matrix.test.mjs'
       - 'tests/public-cutover-contract.cjs'
       - 'tests/ui-theme-focus-token-contract.cjs'
       - 'app/core/ui-theme.js'
@@ -97,6 +98,7 @@ jobs:
           node --check app/how-it-works/how-it-works.js
           node --check tests/ci/public-navigation-semantic-browser.mjs
           node --test tests/arc03c-source-authority.test.mjs
+          node --test tests/md002-arc-obligation-matrix.test.mjs
           npm run pages:check
           node tests/public-cutover-contract.cjs
           node tests/ui-theme-focus-token-contract.cjs
