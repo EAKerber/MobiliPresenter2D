@@ -251,9 +251,14 @@
           "source": "docs/architecture/inventories/md-001-current-refresh-2026-12-02T2006Z.json",
           "sha": "a7ade594d035f72f71575584ed44fe7d7d33e42a",
           "detail": "Exact live refresh on 2026-12-02: Product main@7ed8afc and development@99bab6f; complete trees 953/1701 entries; 16 open issues and sole open PR #634 against main. Product refs=9 including this active authoring ref; Design System refs=2. Full tree comparison is 6 main-only, 527 development-only, 97 same-path/different-blob and 730 same-blob; commits diverged +935/-67 from 221b54b2. #634 remains KEEP for its exact-head validation scope. Register now shows 32 reconciliation done, 56 partial, 37 unreviewed. Snapshot and its limits are explicit; this is not a whole-tree integration recommendation."
+        },
+        {
+          "source": "Product PR #634 disposition and #798 successor proof, live readback 2026-12-03",
+          "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
+          "detail": "PR #634 was closed unmerged as superseded by #798 after preserving its useful preview fixture work in development. PR #798 was merged into development at fbb5a4b4845dd736feffac26ab3885e1b71bdbfa; its exact READY preview source was 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. The authenticated Admin ON/save/readback (V5 version 2) and OFF/save/readback (version 3) cycle was performed only on that preview. ON exposed 0.2 public module-01 basePriceCents=90000 and Viewer price; OFF returned to 0.1/no price. Production was untouched. This is not a positive hosted Buyer grant/session/Identity/Blob journey and does not validate main."
         }
       ],
-      "nextAction": "Continue the current source/consumer crosswalk for the 16 live issues and remaining obligations. Preserve #634 as a separate main-target validation candidate; do not infer broad integration from the tree delta."
+      "nextAction": "Continue the current source/consumer crosswalk for the 16 live issues and remaining obligations. PR #634 is closed unmerged as superseded by #798; its useful fixture work and exact-preview evidence are preserved. Do not infer broad integration from the tree delta."
     },
     {
       "order": 5,
@@ -393,9 +398,14 @@
           "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
+        },
+        {
+          "source": "Product PR #634 disposition and #798 successor proof, live readback 2026-12-03",
+          "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
+          "detail": "PR #634 was closed unmerged as superseded by #798 after preserving its useful preview fixture work in development. PR #798 was merged into development at fbb5a4b4845dd736feffac26ab3885e1b71bdbfa; its exact READY preview source was 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. The authenticated Admin ON/save/readback (V5 version 2) and OFF/save/readback (version 3) cycle was performed only on that preview. ON exposed 0.2 public module-01 basePriceCents=90000 and Viewer price; OFF returned to 0.1/no price. Production was untouched. This is not a positive hosted Buyer grant/session/Identity/Blob journey and does not validate main."
         }
       ],
-      "nextAction": "Manter parcial. A cadeia sintética local cobre grant, sessão e projeção Buyer; a falha de Identity agora também para fail-closed antes de sessão/Blob. A prévia #634 prova somente readback persistente do toggle público de preços em armazenamento por deploy. Continua faltando o fluxo positivo Buyer hospedado com grant/sessão e Identity/Blob reais."
+      "nextAction": "Manter parcial. A cadeia sintética local cobre grant, sessão e projeção Buyer; Identity indisponível continua fail-closed. A prévia #798 prova readback persistente do toggle público e projeção de preço ON/OFF em armazenamento do deploy. Continua faltando o fluxo positivo Buyer hospedado com grant/sessão e Identity/Blob reais."
     },
     {
       "order": 6,
@@ -658,9 +668,14 @@
           "source": "Product PR #634 exact-preview proof and live open-PR disposition, 2026-12-02",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "Live open-PR readback finds #634 as the sole open Product PR; it remains a non-draft candidate against main@7ed8afc with head d8695cfc. Its exact candidate Preview is READY; authenticated Admin save/readback and Viewer price ON/OFF/public projection proof are recorded for this exact head. #798 is merged into development and its hosted proof applies to development only; it does not replace the main-target candidate. Disposition: KEEP, bounded to validation/fixture scope. No merge/publication authorization; main and Production unchanged. DOM-010/MD-007 remain partial."
+        },
+        {
+          "source": "Product PR #634 disposition and #798 successor proof, live readback 2026-12-03",
+          "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
+          "detail": "PR #634 was closed unmerged as superseded by #798 after preserving its useful preview fixture work in development. PR #798 was merged into development at fbb5a4b4845dd736feffac26ab3885e1b71bdbfa; its exact READY preview source was 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. The authenticated Admin ON/save/readback (V5 version 2) and OFF/save/readback (version 3) cycle was performed only on that preview. ON exposed 0.2 public module-01 basePriceCents=90000 and Viewer price; OFF returned to 0.1/no price. Production was untouched. This is not a positive hosted Buyer grant/session/Identity/Blob journey and does not validate main."
         }
       ],
-      "nextAction": "Manter #634 aberta como candidata delimitada à main. A prova está concluída apenas para seu head exato d8695cfc; #798 cobre development e não a substitui. Qualquer integração na main depende de decisão explícita separada; não misturar a fixture com a integração atual em development."
+      "nextAction": "PR #634 foi fechada sem merge após preservar seu trabalho útil na #798. A prova hospedada da #798 aplica-se somente a development; continuam separados o fluxo Buyer positivo com Identity/Blob e qualquer validação dirigida a main. Manter parcial; não inferir autorização para publicar."
     },
     {
       "order": 11,
@@ -2643,9 +2658,14 @@
           "source": "Product exact-source and preview readback for CMP-004 / TST-012",
           "sha": "38849375454976c3edaa9b51bb56289b4bdfe020",
           "detail": "Current exact refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@38849375454976c3edaa9b51bb56289b4bdfe020. Primary fragment and generated public header review: routes JSON and header controller have identical blobs; source fragment text readback is equal after the connector's text normalization although blob SHAs differ; generated <header> blocks are identical on /, /about/ and /how-it-works/. The landing stylesheet differs only in the environment-track rule/comment; header selector lines match. Existing development public-navigation test source is blob 223367d2dc4cd40c34410074bc79bbf5e0e7369c, with 124 scenarios across four routes, light/dark themes and Chromium/WebKit; primary page narrow widths include 275-320 CSS px and how-it-works includes additional breakpoint widths. Source contains no direct browser zoom or text-enlargement scenario. These narrow viewport checks support reflow but are not a direct 200%/400% zoom test. Prior #612 gates passed on its exact historical head, not the current development head; no current-head rerun was performed. Read-only desktop visual check on READY preview #837 confirmed the public home and visible primary header; it is not route-by-route or zoom homologation. Keep both IDs partial and approvalPublication unknown; no duplicate gate, main port, or production change."
+        },
+        {
+          "source": "Product PR #850 exact-head public-navigation gate and browser-zoom receipt, 2026-12-03",
+          "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
+          "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         }
       ],
-      "nextAction": "Source, consumer, generated header and existing gate are reconciled on exact current refs. Narrow viewport coverage is reflow evidence, not direct browser zoom/text enlargement. Keep partial until a focused 3-route zoom/text receipt and explicit homologation are recorded; do not duplicate the gate or promote to main."
+      "nextAction": "A prova automatizada de zoom real agora passa nos três percursos. Manter parcial até homologação humana explícita dos estados 200%/400% em Início, Sobre e Como funciona e até os demais critérios do DoD estarem atendidos; sem promoção a main por esta evidência."
     },
     {
       "order": 55,
@@ -2697,9 +2717,14 @@
           "source": "Product exact-source and preview readback for CMP-004 / TST-012",
           "sha": "38849375454976c3edaa9b51bb56289b4bdfe020",
           "detail": "Current exact refs main@7ed8afca55270793ba2e1efc1e29226c86624706 and development@38849375454976c3edaa9b51bb56289b4bdfe020. Primary fragment and generated public header review: routes JSON and header controller have identical blobs; source fragment text readback is equal after the connector's text normalization although blob SHAs differ; generated <header> blocks are identical on /, /about/ and /how-it-works/. The landing stylesheet differs only in the environment-track rule/comment; header selector lines match. Existing development public-navigation test source is blob 223367d2dc4cd40c34410074bc79bbf5e0e7369c, with 124 scenarios across four routes, light/dark themes and Chromium/WebKit; primary page narrow widths include 275-320 CSS px and how-it-works includes additional breakpoint widths. Source contains no direct browser zoom or text-enlargement scenario. These narrow viewport checks support reflow but are not a direct 200%/400% zoom test. Prior #612 gates passed on its exact historical head, not the current development head; no current-head rerun was performed. Read-only desktop visual check on READY preview #837 confirmed the public home and visible primary header; it is not route-by-route or zoom homologation. Keep both IDs partial and approvalPublication unknown; no duplicate gate, main port, or production change."
+        },
+        {
+          "source": "Product PR #850 exact-head public-navigation gate and browser-zoom receipt, 2026-12-03",
+          "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
+          "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
         }
       ],
-      "nextAction": "Retain the existing 124-scenario navigation bundle and route-specific checks. Narrow widths support reflow but do not prove direct browser zoom/text enlargement. Keep partial until the focused receipt and explicit homologation are recorded; add no duplicate gate without a distinct uncovered contract."
+      "nextAction": "Manter o bundle existente e a nova prova de zoom real; os gates exatos passaram. Manter parcial até homologação humana explícita nos três percursos e concluir a reconciliação do DoD; não duplicar cenários já cobertos."
     },
     {
       "order": 57,

@@ -3,6 +3,9 @@
 // No production request, browser auth, grant, external script, or Netlify deploy.
 import assert from "node:assert/strict";
 import {createRequire} from "node:module";
+import {mkdtemp, mkdir, rm, writeFile} from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
 const require=createRequire(import.meta.url);
 const {chromium,webkit}=require("playwright");
 
@@ -485,3 +488,150 @@ console.log("M2D_PUBLIC_NAV_SEMANTIC_COMPLETE "+JSON.stringify({
   nav005HowWidths:NAV005_HOW_WIDTHS,nav005PublicNarrowWidths:NAV005_PUBLIC_NARROW_WIDTHS,themes:THEMES.length,
   scope:"static localhost; generated public headers vs independently authored Viewer"
 }));
+
+
+// Direct browser-zoom receipt for the three public primary-header routes.
+// Chrome's tabs.setZoom API is used; viewport resizing, CSS zoom and DPR do not simulate this.
+async function runActualBrowserZoomReceipt(){
+  const zoomBase=process.env.M2D_PUBLIC_LOOPBACK_URL||"http://127.0.0.1:8123";
+  const zoomRoutes=["/","/about/","/how-it-works/"];
+  const zoomThemes=["light","dark"];
+  const zoomFactors=[1,2,4];
+  const zoomRoot=await mkdtemp(path.join(os.tmpdir(),"m2d-nav-zoom-"));
+  let zoomCases=0,zoomBaselineWidth=0;
+  try{
+    for(const zoomFactor of zoomFactors){
+      const extensionDir=path.join(zoomRoot,"extension-"+zoomFactor);
+      const profileDir=path.join(zoomRoot,"profile-"+zoomFactor);
+      await mkdir(extensionDir,{recursive:true});
+      await writeFile(path.join(extensionDir,"manifest.json"),JSON.stringify({
+        manifest_version:3,
+        name:"MobiliPresenter public navigation zoom receipt",
+        version:"1.0.0",
+        permissions:["tabs"],
+        host_permissions:[zoomBase+"/*"],
+        background:{service_worker:"service-worker.js"}
+      }));
+      await writeFile(path.join(extensionDir,"service-worker.js"),
+        "chrome.runtime.onInstalled.addListener(()=>{});\n");
+      const zoomContext=await chromium.launchPersistentContext(profileDir,{
+        channel:"chromium",
+        headless:true,
+        viewport:null,
+        args:[
+          "--disable-extensions-except="+extensionDir,
+          "--load-extension="+extensionDir,
+          "--no-first-run",
+          "--no-default-browser-check",
+          "--force-device-scale-factor=1",
+          "--window-size=1366,1000"
+        ]
+      });
+      try{
+        await zoomContext.route("**/*",async route=>{
+          const url=new URL(route.request().url());
+          if(url.protocol==="data:"||(url.hostname==="127.0.0.1"&&url.port==="8123"))
+            await route.continue();
+          else await route.abort("blockedbyclient");
+        });
+        const zoomWorker=zoomContext.serviceWorkers()[0]||
+          await zoomContext.waitForEvent("serviceworker",{timeout:10000});
+        const zoomPage=zoomContext.pages()[0]||await zoomContext.newPage();
+        for(const zoomRoute of zoomRoutes){
+          for(const zoomTheme of zoomThemes){
+            await zoomPage.addInitScript(mode=>localStorage.setItem("casa-ui-theme-mode-v1",mode),zoomTheme);
+            const response=await zoomPage.goto(zoomBase+zoomRoute,{waitUntil:"domcontentloaded",timeout:25000});
+            assert.equal(response?.status(),200,zoomRoute+" must load from the localhost fixture");
+            await zoomPage.locator("[data-ui-theme-toggle]").first().waitFor({timeout:14000});
+            const applied=await zoomWorker.evaluate(async({factor,origin})=>{
+              const tabs=await chrome.tabs.query({});
+              const tab=tabs.find(item=>item.url?.startsWith(origin));
+              if(!tab)throw new Error("No localhost page tab found for zoom application");
+              await chrome.tabs.setZoomSettings(tab.id,{mode:"automatic",scope:"per-origin"});
+              await chrome.tabs.setZoom(tab.id,factor);
+              return await chrome.tabs.getZoom(tab.id);
+            },{factor:zoomFactor,origin:zoomBase});
+            assert.ok(Math.abs(applied-zoomFactor)<0.01,
+              zoomRoute+" Chrome extension API must report the requested zoom factor");
+            await zoomPage.waitForFunction(({factor,baseWidth})=>{
+              return Math.abs(baseWidth/window.innerWidth-factor)<=0.12;
+            },{factor:zoomFactor,baseWidth:zoomBaselineWidth||1366},{timeout:12000});
+            const zoomState=await zoomPage.evaluate(()=>({
+              dpr:window.devicePixelRatio,
+              innerWidth:window.innerWidth,
+              outerWidth:window.outerWidth,
+              scrollWidth:document.documentElement.scrollWidth,
+              theme:document.documentElement.dataset.theme,
+              header:document.querySelector(".site-header--public")?.getBoundingClientRect().toJSON(),
+              toggle:document.querySelector("#menuToggle")?.getBoundingClientRect().toJSON()
+            }));
+            if(zoomFactor===1&&zoomBaselineWidth===0)zoomBaselineWidth=zoomState.innerWidth;
+            assert.equal(zoomState.theme,zoomTheme,zoomRoute+" theme must initialize");
+            assert.ok(zoomState.innerWidth>0&&zoomState.innerWidth<=zoomState.outerWidth+1,
+              zoomRoute+" must expose a real layout viewport");
+            assert.ok(zoomState.scrollWidth<=zoomState.innerWidth+1,
+              zoomRoute+" must not scroll horizontally at "+Math.round(zoomFactor*100)+"% browser zoom");
+            assert.ok(zoomState.header&&zoomState.header.left>=-1&&
+              zoomState.header.right<=zoomState.innerWidth+1,
+              zoomRoute+" public header must remain inside the zoomed viewport");
+            const zoomMenu=zoomPage.locator("#menuToggle");
+            const zoomNav=zoomPage.locator("#primaryNav");
+            assert.equal(await zoomMenu.count(),1,zoomRoute+" one menu control");
+            assert.equal(await zoomNav.count(),1,zoomRoute+" one primary navigation");
+            if(zoomState.innerWidth<=900){
+              assert.ok(zoomState.toggle&&zoomState.toggle.width>0&&
+                zoomState.toggle.right<=zoomState.innerWidth+1,
+                zoomRoute+" menu control remains visible at "+Math.round(zoomFactor*100)+"% zoom");
+              await zoomMenu.click();
+              assert.equal(await zoomMenu.getAttribute("aria-expanded"),"true",
+                zoomRoute+" menu opens at "+Math.round(zoomFactor*100)+"% zoom");
+              assert.equal(await zoomNav.isVisible(),true,zoomRoute+" zoomed menu is visible");
+              for(const label of ["Ambientes","Como funciona","Quem somos"]){
+                const link=zoomNav.getByRole("link",{name:label,exact:true});
+                assert.equal(await link.count(),1,zoomRoute+" one "+label+" link");
+                assert.equal(await link.isVisible(),true,zoomRoute+" "+label+" visible while zoomed");
+                const box=await link.boundingBox();
+                assert.ok(box&&box.x>=-1&&box.x+box.width<=zoomState.innerWidth+1,
+                  zoomRoute+" "+label+" stays in the zoomed viewport");
+              }
+              const zoomCta=zoomPage.locator("#primaryNav > .header-cta");
+              assert.equal(await zoomCta.count(),1,zoomRoute+" compact contact action");
+              assert.equal(await zoomCta.isVisible(),true,zoomRoute+" compact contact action visible");
+              const ctaBox=await zoomCta.boundingBox();
+              assert.ok(ctaBox&&ctaBox.x>=-1&&ctaBox.x+ctaBox.width<=zoomState.innerWidth+1,
+                zoomRoute+" contact action stays in the zoomed viewport");
+              await zoomMenu.click();
+              assert.equal(await zoomMenu.getAttribute("aria-expanded"),"false",
+                zoomRoute+" menu closes at "+Math.round(zoomFactor*100)+"% zoom");
+            }else{
+              assert.equal(await zoomNav.isVisible(),true,zoomRoute+" wide navigation stays visible");
+              assert.equal(await zoomPage.locator(".header-cta").isVisible(),true,
+                zoomRoute+" wide contact action stays visible");
+            }
+            assert.equal(await zoomPage.locator("[data-ui-theme-toggle]").isVisible(),true,
+              zoomRoute+" theme control stays visible at "+Math.round(zoomFactor*100)+"% zoom");
+            zoomCases++;
+            console.log("M2D_PUBLIC_NAV_BROWSER_ZOOM_PASS "+JSON.stringify({
+              route:zoomRoute,theme:zoomTheme,zoomPercent:zoomFactor*100,
+              devicePixelRatio:zoomState.dpr,layoutViewportWidth:zoomState.innerWidth,
+              baselineViewportWidth:zoomBaselineWidth,scrollWidth:zoomState.scrollWidth
+            }));
+          }
+        }
+      }finally{
+        await zoomContext.close();
+      }
+    }
+    assert.equal(zoomCases,zoomRoutes.length*zoomThemes.length*zoomFactors.length);
+    assert.ok(Math.abs(zoomBaselineWidth/1366-1)<0.12,
+      "baseline browser viewport must be close to the declared 1366 CSS px window");
+    console.log("M2D_PUBLIC_NAV_BROWSER_ZOOM_COMPLETE "+JSON.stringify({
+      passed:zoomCases,expected:18,zoomFactors:zoomFactors.map(factor=>factor*100),
+      routes:zoomRoutes,themes:zoomThemes,baselineViewportWidth:zoomBaselineWidth,
+      scope:"real Chromium tab zoom API; localhost static public pages"
+    }));
+  }finally{
+    await rm(zoomRoot,{recursive:true,force:true});
+  }
+}
+await runActualBrowserZoomReceipt();
