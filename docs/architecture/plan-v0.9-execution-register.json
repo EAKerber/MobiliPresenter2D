@@ -266,9 +266,14 @@
           "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json; exact GitHub REST branch-to-PR crosswalk",
           "sha": "dde489f2bba36cea8c37601181182d1ce014e6b2",
           "detail": "Atualização somente de leitura em 2026-12-03: 20 refs exatas (18 codex/*, main e development), zero PRs abertas e 16 issues abertas, com identidades iguais ao mapa 11/29. As 18 heads codex foram cruzadas por head SHA com PRs: 12 correspondem a heads atualmente integrados; 3 são PRs fechadas sem merge (#634 em main, #521 draft e #784 em development); 3 não têm PR associada (#css04-viewerhint-complete, #git003-public-assets-css-build-classification, #md002-admin-buyer-obligation-audit). PR #516 é histórico para a branch tst001; a head atual dessa branch pertence à #521 draft fechada sem merge. IDs e refs têm identidade atual; finalidade/alvo e equivalência das refs sem merge ainda não estão provados. Árvores Product main/development e 32 pares fonte-consumidor do mapa anterior também requerem recomputação. MD-001 permanece parcial."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+          "sha": "8af1881c667d4822b2af2df05ab097c68735a161",
+          "detail": "Readback live at Product main@03245cd and development@41547217 (trees 205aa245/56077cad), Design System main@9613116 with open PR #149, 19 Product refs (17 codex), no Product open PRs and 16 open issues. Exact head crosswalk: 11 merged PR heads, 3 closed-unmerged heads (#634/#784/#521) and 3 refs without a PR; each non-merged ref was compared by ancestry, changed paths and current source. All six are preserved; no deletion or promotion was performed. Direct recursive trees: main 833 files, development 1,374; 6 main-only, 547 development-only, 99 shared paths with different blobs, 728 equal blobs. Of the prior 24 source/consumer pin expressions (23 paths), 16 remain exact and 8 development pins changed. Structural evidence only; the full issue/consumer map and runtime/visual DoDs remain open."
         }
       ],
-      "nextAction": "Resolver a disposição das três refs sem PR e das três PRs fechadas sem merge por diff/ancestralidade e intenção; não excluir por padrão. Depois recomputar o delta completo main@03245cd/development@dde489f e atualizar somente pares de fonte/consumidor que mudaram."
+      "nextAction": "A linhagem das seis refs não integradas, o delta completo e os 24 pares do mapa anterior já foram reconciliados no snapshot exato. Preservar todas as refs com prova incompleta. Continuar o mapa restante issue→fonte→consumidor/ARC e as provas runtime/visuais por contrato; atualizar o snapshot quando as refs mudarem."
     },
     {
       "order": 5,
@@ -587,9 +592,14 @@
           "source": "Product PR #843/#845 exact workflow reachability readback",
           "sha": "680626216e9cd20bd57095c007959960a7187f45",
           "detail": "Changed-path PRs for tests/viewer-base-price-publication.test.cjs, tests/ci/viewer-price-wire-contract.test.cjs and tests/viewer-base-price-browser-gate.mjs reached the existing Viewer price contract workflow on both destinations: development run 47004194191 passed at exact head f6b3a0e; main-target PR #845 run 47005203074 passed at exact head 6806262. Both ran the expected price-contract job and cross-engine browser step. This proves reachability for this Viewer slice only; it does not establish required-check policy or map the other workflows."
+        },
+        {
+          "source": "Product PR #862 exact plan/inventory reachability and current workflow inventory",
+          "sha": "575abfd306758343efee20bc055844022b9f6950",
+          "detail": "PR #862 against development@41547217 changed the execution register and current inventory only. On exact head 575abfd, the development-test-impact-plan workflow emitted `plan` and `inventory`, both success; the candidate-layer workflow inventory reports zero workflow-definition changes. This proves reachability for these inventory paths only. It does not explain the missing plan checks on #806/#807, whose cause remains UNKNOWN, and does not justify filter changes or gate consolidation."
         }
       ],
-      "nextAction": "A reachability do Viewer price-contract foi comprovada em PRs contra main e development. Completar o mapa restante dos 67 workflows por trigger→comando→fixture→assertion→contrato/risco e verificar reachability sem inferir redundância; obter runs comparáveis antes de propor consolidação."
+      "nextAction": "A reachability está observada para o slice Viewer price e para os paths do inventário em #862. Completar o mapa dos workflows restantes por trigger→comando→fixture→assertion→contrato/risco, preservar UNKNOWN para #806/#807 e obter runs comparáveis antes de propor qualquer consolidação."
     },
     {
       "order": 8,
@@ -1071,9 +1081,14 @@
           "source": "Product PR #634 candidate workflow and post-#807 TST-001 inventory readback",
           "sha": "f488898923390ff52e00afe13f2b3cb449bcec47",
           "detail": "Exact candidate-layer evidence: #634 targets main@7ed8afca and head d8695cfc (19 ahead, 0 behind); its nine-file diff adds dom010-preview-v5-fixture.yml. Actions run #46341149936 was pull_request:synchronize on that exact head; fixture-contract passed, applicable browser/static checks passed and Deploy Preview status was success. This resolves candidate workflow readback for #634 only, not the command/assertion/contract/result crosswalk. The refreshed post-#807 push inventory run #46934693604 passed on development@f488898; inventory job 143652991806 uploaded artifact 15636611840 (58,912 bytes, sha256:753a7803d875b77b8e934f018b82104164691719912b60ac8b35b8750ad4b111). The PR-only plan job was skipped on push by design."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
+          "sha": "34bad2a955e76ee014d4d0a277f0049055c6274d",
+          "detail": "The existing workflow inventory generator read exact Product main@03245cd/tree 205aa245 and development@41547217/tree 56077cad, plus PR #862 candidate@575abfd/tree e446db22 and the one open PR. It records 29 main workflows, 67 development workflows, 27 shared, 2 main-only, 40 development-only, 89 unique definitions, zero parser warnings and zero workflow changes in the candidate. Event declarations on development: pull_request 34, push 60, workflow_dispatch 53, pull_request_target 1, schedule 1. This is a current structural inventory; assertion-to-contract/result mapping remains unfinished."
         }
       ],
-      "nextAction": "Continue the unfinished command/assertion/contract/result crosswalk from the exact workflow inventory; keep candidate-layer evidence for #634 scoped to that PR."
+      "nextAction": "Continue the command→assertion→contract/risk/result crosswalk from the exact live inventory, beginning with critical Admin/V5/Buyer and theme/asset contracts. Keep generated reachability data distinct from assertion sufficiency and preserve #634 evidence within its successor/fixture scope."
     },
     {
       "order": 20,
@@ -1790,9 +1805,14 @@
           "source": "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
           "sha": "0debb8e58fff6d8d844e1a4b691562f851e6e274",
           "detail": "Exact recursive trees read at main@7ed8afca and development@0debb8e (833/1,372 blobs). Public UI-copy and header fragment are equal after newline normalization; no application image asset differs (the two extra development images are review evidence); landing CSS differs only in mobile environment-track intrinsic width; development Netlify adds a Deploy Preview-only DOM-010 fixture plugin; NAV-005 path triggers differ while dedicated development gates cover 124 public navigation scenarios across Chromium/WebKit and 20 Viewer cases. No app runtime port selected; GIT-003 remains partial pending exact-head WebKit carousel readback and branch-base gate mapping."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+          "sha": "8af1881c667d4822b2af2df05ab097c68735a161",
+          "detail": "Current direct tree comparison at main@03245cd/tree 205aa245 and development@41547217/tree 56077cad: 6 files only on main, 547 only on development, 99 shared paths with different blobs and 728 shared identical blobs. The six main-only files are two development-branch hygiene workflows, three corresponding hygiene manifests and a dated ARC-13 main inventory. Commit ancestry is 68 main-only versus 979 development-only from 221b54b2. This updates only the structural comparison; the exact-head hosted WebKit carousel readback and NAV-005 branch-base trigger mapping remain outstanding."
         }
       ],
-      "nextAction": "Medir no Deploy Preview do head exato de development o início/fim e a distância residual do carrossel de ambientes em WebKit, comparando a regra de .environment-track com main; manter o fixture DOM-010 restrito a Deploy Preview e mapear os gatilhos NAV-005 por branch-base antes de qualquer mudança nos workflows."
+      "nextAction": "Medir no Deploy Preview do head exato de development o início/fim e a distância residual do carrossel de ambientes em WebKit, comparando a regra de .environment-track com main; mapear os gatilhos NAV-005 por branch-base antes de qualquer mudança nos workflows. O delta estrutural atual não autoriza merge integral da árvore."
     },
     {
       "order": 27,
