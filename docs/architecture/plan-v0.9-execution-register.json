@@ -266,9 +266,14 @@
           "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json; exact GitHub REST branch-to-PR crosswalk",
           "sha": "dde489f2bba36cea8c37601181182d1ce014e6b2",
           "detail": "Atualização somente de leitura em 2026-12-03: 20 refs exatas (18 codex/*, main e development), zero PRs abertas e 16 issues abertas, com identidades iguais ao mapa 11/29. As 18 heads codex foram cruzadas por head SHA com PRs: 12 correspondem a heads atualmente integrados; 3 são PRs fechadas sem merge (#634 em main, #521 draft e #784 em development); 3 não têm PR associada (#css04-viewerhint-complete, #git003-public-assets-css-build-classification, #md002-admin-buyer-obligation-audit). PR #516 é histórico para a branch tst001; a head atual dessa branch pertence à #521 draft fechada sem merge. IDs e refs têm identidade atual; finalidade/alvo e equivalência das refs sem merge ainda não estão provados. Árvores Product main/development e 32 pares fonte-consumidor do mapa anterior também requerem recomputação. MD-001 permanece parcial."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+          "sha": "8af1881c667d4822b2af2df05ab097c68735a161",
+          "detail": "Readback live at Product main@03245cd and development@41547217 (trees 205aa245/56077cad), Design System main@9613116 with open PR #149, 19 Product refs (17 codex), no Product open PRs and 16 open issues. Exact head crosswalk: 11 merged PR heads, 3 closed-unmerged heads (#634/#784/#521) and 3 refs without a PR; each non-merged ref was compared by ancestry, changed paths and current source. All six are preserved; no deletion or promotion was performed. Direct recursive trees: main 833 files, development 1,374; 6 main-only, 547 development-only, 99 shared paths with different blobs, 728 equal blobs. Of the prior 24 source/consumer pin expressions (23 paths), 16 remain exact and 8 development pins changed. Structural evidence only; the full issue/consumer map and runtime/visual DoDs remain open."
         }
       ],
-      "nextAction": "Resolver a disposição das três refs sem PR e das três PRs fechadas sem merge por diff/ancestralidade e intenção; não excluir por padrão. Depois recomputar o delta completo main@03245cd/development@dde489f e atualizar somente pares de fonte/consumidor que mudaram."
+      "nextAction": "A linhagem das seis refs não integradas, o delta completo e os 24 pares do mapa anterior já foram reconciliados no snapshot exato. Preservar todas as refs com prova incompleta. Continuar o mapa restante issue→fonte→consumidor/ARC e as provas runtime/visuais por contrato; atualizar o snapshot quando as refs mudarem."
     },
     {
       "order": 5,
@@ -1790,9 +1795,14 @@
           "source": "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
           "sha": "0debb8e58fff6d8d844e1a4b691562f851e6e274",
           "detail": "Exact recursive trees read at main@7ed8afca and development@0debb8e (833/1,372 blobs). Public UI-copy and header fragment are equal after newline normalization; no application image asset differs (the two extra development images are review evidence); landing CSS differs only in mobile environment-track intrinsic width; development Netlify adds a Deploy Preview-only DOM-010 fixture plugin; NAV-005 path triggers differ while dedicated development gates cover 124 public navigation scenarios across Chromium/WebKit and 20 Viewer cases. No app runtime port selected; GIT-003 remains partial pending exact-head WebKit carousel readback and branch-base gate mapping."
+        },
+        {
+          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+          "sha": "8af1881c667d4822b2af2df05ab097c68735a161",
+          "detail": "Current direct tree comparison at main@03245cd/tree 205aa245 and development@41547217/tree 56077cad: 6 files only on main, 547 only on development, 99 shared paths with different blobs and 728 shared identical blobs. The six main-only files are two development-branch hygiene workflows, three corresponding hygiene manifests and a dated ARC-13 main inventory. Commit ancestry is 68 main-only versus 979 development-only from 221b54b2. This updates only the structural comparison; the exact-head hosted WebKit carousel readback and NAV-005 branch-base trigger mapping remain outstanding."
         }
       ],
-      "nextAction": "Medir no Deploy Preview do head exato de development o início/fim e a distância residual do carrossel de ambientes em WebKit, comparando a regra de .environment-track com main; manter o fixture DOM-010 restrito a Deploy Preview e mapear os gatilhos NAV-005 por branch-base antes de qualquer mudança nos workflows."
+      "nextAction": "Medir no Deploy Preview do head exato de development o início/fim e a distância residual do carrossel de ambientes em WebKit, comparando a regra de .environment-track com main; mapear os gatilhos NAV-005 por branch-base antes de qualquer mudança nos workflows. O delta estrutural atual não autoriza merge integral da árvore."
     },
     {
       "order": 27,
