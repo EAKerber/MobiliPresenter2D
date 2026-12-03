@@ -34,7 +34,7 @@ def register_items(observation, edges):
             'intent':entry.get('title'),
             'acceptance':[c for s in observation.get('plan_sections',{}).get(ident,[])
                           for c in s.get('criteria',[])],
-            'claims':{a:entry.get(a,'unknown') for a in AXES},
+            'claims':{a:entry.get(a,'unknown') for a in AXES},'axes':AXES,
             'nextAction':entry.get('nextAction'),
             'priority':entry.get('priority'),
             'evidence':entry.get('evidence',[]),
@@ -70,7 +70,7 @@ def issue_items(issues):
         result.append({'id':url,'source':{'adapter':'github-issue-export','url':url,
                                            'exportRowSha256':_identity(issue),'state':issue.get('state')},
                        'intent':issue['title'],'acceptance':[],
-                       'sourceText':issue.get('body'),'claims':{'reconciliation':'unknown'},
+                       'sourceText':issue.get('body'),'claims':{'reconciliation':'unknown'},'axes':('reconciliation',),
                        'nextAction':'Review source intent, acceptance and affected contracts; issue state alone is not proof.',
                        'evidence':[],'dependencies':[],'dependencyHints':[],'relations':[],
                        'contracts':[],'consumers':[],'gates':[]})
@@ -110,10 +110,11 @@ def execution_view(items, receipts=()):
     rows=[]
     for ident,item in by_id.items():
         claims=item.get('claims',{})
-        unsettled={k:claims.get(k,'unknown') for k in AXES
+        unsettled={k:claims.get(k,'unknown') for k in item.get('axes',claims.keys())
                    if claims.get(k,'unknown') not in SETTLED}
         pending=[d for d in item.get('dependencies',[]) if d not in by_id
-                 or any(by_id[d].get('claims',{}).get(a,'unknown') not in SETTLED for a in AXES)]
+                 or any(by_id[d].get('claims',{}).get(a,'unknown') not in SETTLED
+                        for a in by_id[d].get('axes',by_id[d].get('claims',{}).keys()))]
         # Order is not a recommendation; remaining axis count is not work size.
         profile=('no_open_registered_axes' if not unsettled else
                  'reconcile_first' if claims.get('reconciliation') in ('unknown','unreviewed',None) else
@@ -168,9 +169,18 @@ def arc_view(matrix, tree):
         raise ValueError('unsupported ARC matrix schema')
     rows=[]
     for item in matrix.get('entries',[]):
-        pins=[p for k in ('sources','consumers','tests','workflows') for p in item.get(k,[])]
-        mismatches=[p.get('path') for p in pins if not p.get('path') or not p.get('blobSha')
-                    or (tree.get(p['path']) or [None,None,None])[2]!=p['blobSha']]
+        # Follow declared path/blob pairs throughout the existing row, including
+        # consumer obligations; a scope-only description is not a broken pin.
+        def collect(value):
+            if isinstance(value,dict):
+                if isinstance(value.get('path'),str) and isinstance(value.get('blobSha'),str):
+                    yield value
+                for nested in value.values(): yield from collect(nested)
+            elif isinstance(value,list):
+                for nested in value: yield from collect(nested)
+        pins=list(collect(item))
+        mismatches=sorted({p['path'] for p in pins
+                           if (tree.get(p['path']) or [None,None,None])[2]!=p['blobSha']})
         rows.append({'id':item['id'],'stateClaim':item.get('state'),'gap':item.get('gap'),
                      'next':item.get('next'),'pinStatus':'changed_or_missing' if mismatches else
                      'declared_pins_match' if pins else 'unknown',

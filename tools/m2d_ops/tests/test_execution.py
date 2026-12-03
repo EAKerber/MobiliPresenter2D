@@ -35,6 +35,7 @@ class ExecutionTests(unittest.TestCase):
         r=ops.execution_report(o,self.notes,issues)
         self.assertEqual(r['total'],2)
         self.assertEqual(r['objectives'][0]['registeredAxes']['reconciliation'],'unknown')
+        self.assertEqual(r['objectives'][0]['unsettledAxes'],{'reconciliation':'unknown'})
         self.assertEqual(r['objectives'][0]['sourceText'],'Add a new scene.')
         self.assertNotEqual(r['objectives'][0]['id'],r['objectives'][1]['id'])
         self.assertEqual(len(o['entries']),3)
@@ -77,7 +78,10 @@ class ExecutionTests(unittest.TestCase):
         o=self.capture()
         p='app/shared.js'
         matrix={'schema':'PlanV09ArcObligationMatrix/1','entries':[{'id':'ARC-01','state':'partial',
-            'sources':[{'path':p,'blobSha':o['trees']['development'][p][2]}],'gap':'hosted proof'}]}
+            'sources':[{'path':p,'blobSha':o['trees']['development'][p][2]}],
+            'consumers':[{'scope':'package-specific'}],
+            'consumerObligations':[{'assertions':[{'path':'app/same.js','blobSha':o['trees']['development']['app/same.js'][2]}]}],
+            'gap':'hosted proof'}]}
         self.assertEqual(execution.arc_view(matrix,o['trees']['development'])[0]['pinStatus'],'declared_pins_match')
         put(self.repo,ops.ARC_MATRIX,json.dumps(matrix));commit(self.repo,'matrix')
         self.assertEqual(ops.execution_report(self.capture(),self.notes)['arcMappings'][0]['pinStatus'],'declared_pins_match')

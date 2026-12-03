@@ -1363,7 +1363,7 @@
       "sources": [
         {
           "path": ".github/PULL_REQUEST_TEMPLATE.md",
-          "blobSha": "13892efe456f211618a22733a30c9154d0080f7d"
+          "blobSha": "b502b8e0657d22c78e7c0569e39d94619a700a66"
         },
         {
           "path": "docs/architecture/ci/tst-003-main-duplicate-app-test-review-2026-11-25.json",
@@ -1392,7 +1392,7 @@
         }
       ],
       "state": "partial",
-      "gap": "TST-003 proves one narrow duplicate full-app-test invocation was removed while specialized suites remain; GIT-024 rollback is partial and no package-level closeout sample is assembled at current exact SHA.",
+      "gap": "TST-003 proves one narrow duplicate full-app-test invocation was removed while specialized suites remain; GIT-024 rollback is partial and no package-level closeout sample is assembled at current exact SHA. The execution-package template now explicitly asks for closure obligations, reused evidence and the reason for any split; this is a source-level update only and does not establish completed package execution.",
       "next": "Apply closeout fields to one concrete package in its normal delivery PR; do not run a product-wide duplication census.",
       "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
