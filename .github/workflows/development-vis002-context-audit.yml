@@ -13,6 +13,7 @@ on:
       - 'app/landing/landing.css'
       - 'app/about/about.css'
       - 'app/how-it-works/how-it-works.css'
+      - 'app/styles.css'
   workflow_dispatch:
 
 permissions:
