@@ -1,22 +1,19 @@
 # GIT-003 — Classificação residual de páginas públicas
-Data: 2026-12-03
-Escopo: diferenças públicas de conteúdo, imagens, CSS e gatilhos entre Product `main` e `development`.
-Pins exatos: `main@7ed8afca55270793ba2e1efc1e29226c86624706`; `development@0debb8e58fff6d8d844e1a4b691562f851e6e274`.
-As duas árvores recursivas foram lidas por completo, sem truncamento: 833 blobs em main e 1.372 em development. Este inventário de família não autoriza integrar a árvore inteira.
 
-## Disposição por família
+**Captura:** 2026-12-03  
+**Refs exatas:** Product `main@03245cd333ec74a261bdc234dc3af2113514a559`; `development@56174252bbafd81788f88cbd6092965145f6154f`; merge base `221b54b2a41ecc8c338d1bf2cf67280cf165ce95`.  
+**Árvores:** completas, `truncated=false`; main 833 arquivos, development 1.384. [Inventário completo](git-008-main-development-tree-diff-2026-12-03.json): 6 caminhos só em main, 557 só em development, 99 caminhos compartilhados com blobs diferentes (662 diferenças). O compare de commits é 68 main-only e 1.003 development-only; esses números são história, não funcionalidades.
 
-- **Conteúdo compartilhado:** `app/core/ui-copy.js` tem diferenças apenas de CRLF/LF; após normalizar finais de linha, o conteúdo é idêntico. O fragmento `architecture/fragments/primary-header.fragment.html` também só difere no final de linha. Os controles de tema/menu e os shells públicos já foram reconciliados nos recortes anteriores.
-- **Imagens:** entre 247 e 249 arquivos gráficos, nenhum ativo de aplicação mudou ou está ausente em um dos lados. Os dois arquivos extras em development são capturas de evidência sob `docs/design-system/review-lab/evidence/`.
-- **CSS público:** `app/landing/landing.css` tem uma diferença comportamental em mobile. main define `.environment-track { display:flex; width:max-content; gap:8px; }`; development remove `width:max-content` e registra que isso evita uma faixa de rolagem excedente no WebKit. Não foi encontrada medição visual/runtime no head exato que comprove a correção ou regressão. Manter em development até medir o carrossel em WebKit no preview, incluindo início, fim e distância restante de rolagem.
-- **Netlify/build:** o comando e as rotas de produção são iguais. development acrescenta apenas um plugin de Deploy Preview para semear fixture V5 sintética no preview DOM-010. Não há motivo para levar esse plugin a produção.
-- **Gates de navegação:** ambos os pins têm o workflow NAV-005 de browser direcionado a PRs com base em `main`. A cópia em development estreita alguns gatilhos de caminhos e deixa de invocar diretamente o teste `viewer-secondary-header-browser-gate.mjs`; development também tem dois workflows especializados que cobrem a navegação pública e o contrato secundário do Viewer. O gate público especializado roda 124 cenários em Chromium e WebKit; o gate do Viewer roda 20 casos. Isso é uma reorganização de cobertura, não ausência comprovada. Preservar a cobertura local existente e manter o mapeamento de gatilhos separado por branch base.
-- **Texto dos workflows de Netlify:** a anotação do endpoint público foi atualizada para explicitar o fixture restrito ao preview DOM-010. Nenhuma mudança de rota de produção foi observada.
+## Delta em relação à captura de 2026-12-02
 
-## Decisão atual
+A árvore atual acrescenta 21 caminhos apenas em development e um novo caminho compartilhado com blobs diferentes; 19 pins de blobs previamente inventariados mudaram. O novo código `app/admin/admin-tabs-keyboard.js` é do Admin e está fora do recorte de páginas públicas (família CMP-017). O caminho compartilhado `tests/viewer-base-price-publication.test.cjs` tornou-se divergente após a captura anterior e pertence ao contrato de publicação/preço do Viewer (DOM-010/TST-011), não é uma mudança de runtime público. Os outros 20 dos caminhos adicionados são registros/evidências documentais; preservá-los como documentação não exige port de runtime. Os caminhos e blobs estão listados no JSON citado.
 
-Não há um lote de runtime pronto para portar. O único delta de produto candidato é a regra do carrossel móvel, pendente de readback visual no WebKit. O fixture Netlify é exclusivo de Deploy Preview; conteúdo, header, menu, tema e imagens não justificam cópia de código. GIT-003 permanece parcial, main segue intocada.
+## Páginas públicas e assets
 
-## Próxima ação
+Os shells de páginas, tema/menu e ativos visuais já têm readbacks por família; esse inventário não transforma diferença de blob em diferença funcional. Para a regra móvel de `.environment-track`, consultar o [readback de navegação](git-003-public-pages-navigation-readback-2026-12-03.md). Em Chromium hospedado, os dois heads ficaram dentro da tolerância atual. WebKit passou no gate local para os mesmos blobs exatos, mas ainda não foi medido no deploy hospedado. Nenhum port CSS é indicado sem essa medida.
 
-Medir a rolagem do carrossel no WebKit no Deploy Preview do head atual de development e comparar a borda final com o estado de main. Em paralelo, manter documentado qual workflow executa para PRs com base em development versus main; não consolidar os YAMLs sem comparar os contratos de cobertura por path.
+Os outros recortes classificados continuam separados e vinculados a seus consumidores: [configuração/Buyer](git-003-config-v5-buyer-readback-2026-12-02.md), [Viewer/máscaras](git-003-viewer-mask-family-readback-2026-12-02.md), classificação do header público e inventário de caminhos main-only. Nenhum dos recortes equivale à disposição semântica dos 662 caminhos completos.
+
+## Estado
+
+Não há base para integrar a árvore inteira. Os seis caminhos exclusivos de main já têm disposição no relatório específico; diferenças de conteúdo, implementação, documentação, testes e workflows continuam em famílias. GIT-003 segue parcial enquanto não houver prova WebKit hospedada para o carrossel e classificação completa das diferenças materiais restantes por consumidor/ID. A próxima ação é obter a medição WebKit no head/deploy exato e continuar a triagem por família, sem alterar main.

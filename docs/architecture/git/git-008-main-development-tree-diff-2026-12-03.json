@@ -1,0 +1,4202 @@
+{
+  "schema": "ProductMainDevelopmentTreeDiff/1",
+  "capturedAt": "2026-12-03T18:56:11Z",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "refs": {
+    "main": {
+      "commit": "03245cd333ec74a261bdc234dc3af2113514a559",
+      "tree": "205aa24569bb064eed8ef38d0fbe85ac350bc058",
+      "fileCount": 833
+    },
+    "development": {
+      "commit": "56174252bbafd81788f88cbd6092965145f6154f",
+      "tree": "0b44ddbdc517b44b9f2f2f935fabc8b720704c0d",
+      "fileCount": 1384
+    }
+  },
+  "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+  "commitCompare": {
+    "status": "diverged",
+    "mainOnly": 68,
+    "developmentOnly": 1003
+  },
+  "result": {
+    "differingPaths": 662,
+    "mainOnlyFiles": 6,
+    "developmentOnlyFiles": 557,
+    "contentDifferent": 99,
+    "byTopLevelFamily": {
+      ".github": {
+        "paths": 63,
+        "onlyMain": 2,
+        "onlyDevelopment": 41,
+        "different": 20
+      },
+      "CURRENT_STATE.md": {
+        "paths": 1,
+        "onlyMain": 0,
+        "onlyDevelopment": 0,
+        "different": 1
+      },
+      "README.md": {
+        "paths": 1,
+        "onlyMain": 0,
+        "onlyDevelopment": 0,
+        "different": 1
+      },
+      "app": {
+        "paths": 29,
+        "onlyMain": 0,
+        "onlyDevelopment": 2,
+        "different": 27
+      },
+      "architecture": {
+        "paths": 19,
+        "onlyMain": 0,
+        "onlyDevelopment": 12,
+        "different": 7
+      },
+      "design-system": {
+        "paths": 6,
+        "onlyMain": 0,
+        "onlyDevelopment": 5,
+        "different": 1
+      },
+      "docs": {
+        "paths": 403,
+        "onlyMain": 1,
+        "onlyDevelopment": 397,
+        "different": 5
+      },
+      "netlify.toml": {
+        "paths": 1,
+        "onlyMain": 0,
+        "onlyDevelopment": 0,
+        "different": 1
+      },
+      "netlify": {
+        "paths": 4,
+        "onlyMain": 0,
+        "onlyDevelopment": 3,
+        "different": 1
+      },
+      "ops": {
+        "paths": 13,
+        "onlyMain": 3,
+        "onlyDevelopment": 8,
+        "different": 2
+      },
+      "scripts": {
+        "paths": 4,
+        "onlyMain": 0,
+        "onlyDevelopment": 4,
+        "different": 0
+      },
+      "tests": {
+        "paths": 81,
+        "onlyMain": 0,
+        "onlyDevelopment": 52,
+        "different": 29
+      },
+      "tools": {
+        "paths": 37,
+        "onlyMain": 0,
+        "onlyDevelopment": 33,
+        "different": 4
+      }
+    },
+    "mainOnlyPaths": [
+      ".github/workflows/branch-hygiene-development-audit.yml",
+      ".github/workflows/branch-hygiene-development-retirement.yml",
+      "docs/architecture/arc13/inventory-refresh-main-2026-11-21.md",
+      "ops/branch-dispositions-development.json",
+      "ops/branch-hygiene-development-batch.json",
+      "ops/branch-hygiene-development-retirement.json"
+    ],
+    "appAndNetlifyAreaDifferences": [
+      "app/about/index.html",
+      "app/access/index.html",
+      "app/access/manage.html",
+      "app/admin.html",
+      "app/admin/admin-tabs-keyboard.js",
+      "app/admin/admin.js",
+      "app/app.js",
+      "app/config/index.html",
+      "app/core/configuration.js",
+      "app/core/published-buyer-projection.js",
+      "app/core/published-configuration.js",
+      "app/core/scene-component.css",
+      "app/core/scene-component.js",
+      "app/core/ui-copy.js",
+      "app/how-it-works/index.html",
+      "app/index.html",
+      "app/landing/landing.css",
+      "app/styles.css",
+      "app/tools/test-core.js",
+      "app/tools/test-published-buyer-projection.js",
+      "app/tools/test-published-configuration.js",
+      "app/tools/test-v5-endpoint-safety.js",
+      "app/ui-theme.css",
+      "app/viewer/INTEGRATION.md",
+      "app/viewer/index.html",
+      "app/viewer/scene-adapters.js",
+      "app/viewer/scene-adapters.test.mjs",
+      "app/viewer/viewer.css",
+      "app/viewer/viewer.js",
+      "netlify.toml",
+      "netlify/functions/configuration.mjs",
+      "netlify/plugins/dom010-preview-v5-fixture/index.js",
+      "netlify/plugins/dom010-preview-v5-fixture/manifest.yml",
+      "netlify/plugins/dom010-preview-v5-fixture/package.json"
+    ]
+  },
+  "interpretation": "Complete recursive GitHub trees at the exact refs above. This is a structural inventory, not a feature count or merge recommendation. Since the 2026-12-02 capture, development added 21 paths (20 evidence/documentation files and app/admin/admin-tabs-keyboard.js) and changed 21 existing blobs; main changed three Viewer price test blobs. One previously equal shared path, tests/viewer-base-price-publication.test.cjs, is now divergent. No whole-tree integration is authorized or implied.",
+  "paths": [
+    {
+      "path": ".github/PULL_REQUEST_TEMPLATE.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "13892efe456f211618a22733a30c9154d0080f7d"
+    },
+    {
+      "path": ".github/workflows/about-skip-link-focus.yml",
+      "status": "different",
+      "mainBlob": "5273aeffc6d36342efcc009b45451f43470f01aa",
+      "developmentBlob": "c235cc76b8872ede686542026481252cc52c4053"
+    },
+    {
+      "path": ".github/workflows/admin-hierarchy-browser.yml",
+      "status": "different",
+      "mainBlob": "bb6374561d873e35a032dea6e9f74cdc7ca01a42",
+      "developmentBlob": "1e580d88c70d3423731a8eac4684b79603a1f166"
+    },
+    {
+      "path": ".github/workflows/app-build-purity.yml",
+      "status": "different",
+      "mainBlob": "39a2511dd02a10a2f85afb289bc487e9a867d2f7",
+      "developmentBlob": "2327131086bbbd1e015ba41e8d1506ce6f1427ed"
+    },
+    {
+      "path": ".github/workflows/arc03c-static-page-build-gate.yml",
+      "status": "different",
+      "mainBlob": "c0d4702eceb443d9ac0cf8bb0a8633ae5335312c",
+      "developmentBlob": "8a85e9bcc6336b3e0e9a1f3b0f0e2fa1a11316cd"
+    },
+    {
+      "path": ".github/workflows/arc13-inventory-integrity.yml",
+      "status": "different",
+      "mainBlob": "6f14415d6a53ebaa4e2ff9e42d7168752307a964",
+      "developmentBlob": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+    },
+    {
+      "path": ".github/workflows/branch-hygiene-development-audit.yml",
+      "status": "only_main",
+      "mainBlob": "697ff3521f2b09c105913e387f0936b6478eb921",
+      "developmentBlob": null
+    },
+    {
+      "path": ".github/workflows/branch-hygiene-development-retirement.yml",
+      "status": "only_main",
+      "mainBlob": "e3427aa327bdb4f4daf3b630528743ba6a539a59",
+      "developmentBlob": null
+    },
+    {
+      "path": ".github/workflows/buyer-configuration-boundary.yml",
+      "status": "different",
+      "mainBlob": "c209320c7c686f75d86f8dba5de4b6300fd3ffdb",
+      "developmentBlob": "861b7b106450f25d0df49e92ae2ab93711d86a71"
+    },
+    {
+      "path": ".github/workflows/candidate-assets.yml",
+      "status": "different",
+      "mainBlob": "60ae499590e1c45988c68b8d4bc0963ebe22ac34",
+      "developmentBlob": "23c1f7573d00ad1c5cb2890482a8a43b6899162f"
+    },
+    {
+      "path": ".github/workflows/development-a11y-semantic-fallback.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7af22a90853f2ddaa4fc679765ee3d792008fedb"
+    },
+    {
+      "path": ".github/workflows/development-access-dto-boundary.yml",
+      "status": "different",
+      "mainBlob": "ef1d190d59fee3ba9aebbeb7678ae9f7ea8d12e1",
+      "developmentBlob": "cff0671b7b50083ecd9be8d24c763dc8ede83d59"
+    },
+    {
+      "path": ".github/workflows/development-accordion-semantic-reconcile.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4f8674373fe24f554953f2aa9493393186bd64fa"
+    },
+    {
+      "path": ".github/workflows/development-arc03-prototype-semantic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3043dd0312c61a2346de1d2114f113f9f7127a7d"
+    },
+    {
+      "path": ".github/workflows/development-asset-provenance.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d99726152500ad03548b01b67897413aa79868d2"
+    },
+    {
+      "path": ".github/workflows/development-ci-auth-identity.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2fea0a784a9efa9a80947c4b31f35d42c2b0fa29"
+    },
+    {
+      "path": ".github/workflows/development-ci-auth-lineage.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ee9e90de1fb04cd758783f66fffed58ee7d0f0db"
+    },
+    {
+      "path": ".github/workflows/development-ci-baseline-cluster.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+    },
+    {
+      "path": ".github/workflows/development-ci-label500.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0f8d7d82edd9029a1671b373312b5db774d27dbb"
+    },
+    {
+      "path": ".github/workflows/development-ci-nav-boundary.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8c515e4d9e13d17cfddc5e8b933653b5d5ef8f76"
+    },
+    {
+      "path": ".github/workflows/development-ci-nav-css-causality.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "40702e0d496f2b6b824c66bd0bbf39bddfbbf729"
+    },
+    {
+      "path": ".github/workflows/development-ci-nav-legacy.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "98a7b4fdcaeb10aa2d1191842020f9c81a00d6b8"
+    },
+    {
+      "path": ".github/workflows/development-ci-v5-nav-clean.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "229fca0f4ceffe5cccaaaf5080002785d1a34f3b"
+    },
+    {
+      "path": ".github/workflows/development-ci-v5local-provenance.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "113a1cf118bde87a4ee802828d2923d1c034d95c"
+    },
+    {
+      "path": ".github/workflows/development-ci-v5local-semantic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bfe6c4700217f3c5c8764aa1b2c34059cda94696"
+    },
+    {
+      "path": ".github/workflows/development-cp-public-dto-parity.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9ccea2891007ffbc3be5653a79e31d3b1cc958f9"
+    },
+    {
+      "path": ".github/workflows/development-cp-public-family.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bb18234abd4be3d220b1561713bcab0091e16c09"
+    },
+    {
+      "path": ".github/workflows/development-cp-public-lineage.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "78a3ac744529d66d1cee261a6b4df7b97c5199df"
+    },
+    {
+      "path": ".github/workflows/development-cp-public-prs-175-180.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a275785221b87367ca1b870a49ae538d8d421f7a"
+    },
+    {
+      "path": ".github/workflows/development-cpux-cluster.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ae1623292292627fd69ed5e6c267a94df8c68c38"
+    },
+    {
+      "path": ".github/workflows/development-cpux-main-v5.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ed418bdd921f4371da0735bf63a426114429ecf1"
+    },
+    {
+      "path": ".github/workflows/development-css00-readback.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a28408d40236d26a345620f59f43f1256e089ee9"
+    },
+    {
+      "path": ".github/workflows/development-ds05a-snapshot.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5ca7541e8087bcf74cf2b955c50a94c8513fe5c7"
+    },
+    {
+      "path": ".github/workflows/development-flow-v5-fixture.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "50852f2c90a35a974bd15aeeb0c64cbbc870e938"
+    },
+    {
+      "path": ".github/workflows/development-m2d-ops-live-snapshot.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "11447a5ce877141574580a953932fa5c853012bc"
+    },
+    {
+      "path": ".github/workflows/development-main-authority-public.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "11cf4789b2a1fda4d1815277624dfa516119c28b"
+    },
+    {
+      "path": ".github/workflows/development-migration-inspector.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6e78748afee0b99420a877927f50b7a5a2f72c1c"
+    },
+    {
+      "path": ".github/workflows/development-pr-ancestors-vis002c.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "945966772b8b0daabc4cf33f637464a781561ebb"
+    },
+    {
+      "path": ".github/workflows/development-pr-roster-transition.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "559aac7d5206c82c0e825fb037bf1ca41fc8d0a8"
+    },
+    {
+      "path": ".github/workflows/development-public-contrast-semantic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "381bd01b62f4e8d2ad3a051510241fa22d7a31f7"
+    },
+    {
+      "path": ".github/workflows/development-public-dto-fallback.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8f69d59de64cbc5ad9ad1289a1a15737c9360198"
+    },
+    {
+      "path": ".github/workflows/development-public-menu-legacy-semantic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bafd5a9b720ab142f826adf4c8e20bb8f89b64d1"
+    },
+    {
+      "path": ".github/workflows/development-public-navigation-semantic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
+    },
+    {
+      "path": ".github/workflows/development-test-impact-plan.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b94f6bc93e0285a0837e5a9b238bca8d47a7f161"
+    },
+    {
+      "path": ".github/workflows/development-ux04-geometry.yml",
+      "status": "different",
+      "mainBlob": "96703ca3ae3c195153f10742134dca7aa69b0faf",
+      "developmentBlob": "0ddd8c01e2cbcee6d2c4309bfbb89d67a71d095b"
+    },
+    {
+      "path": ".github/workflows/development-viewer-nav005-semantic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6622042d9bea2179b369ce2389d6532c6d09a5a0"
+    },
+    {
+      "path": ".github/workflows/development-viewer-price-gate.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "83425307d97dc8a5dffc76caade44cc7adc26c71"
+    },
+    {
+      "path": ".github/workflows/development-vis002-context-audit.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "362879efac6c1dce8286fa1052f8e7685d934304"
+    },
+    {
+      "path": ".github/workflows/development-vis002-family-cluster.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "72475d9ac21d5b55dc83b3afb4b73103a205be39"
+    },
+    {
+      "path": ".github/workflows/development-vis002-reference-pin.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "02cdb8fee9449e6a8f78cc43269dfb6fe4b910fc"
+    },
+    {
+      "path": ".github/workflows/development-vis002c-arc03c-triad.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "710ef413949b6fa203c67c33b13ad1a9a174c839"
+    },
+    {
+      "path": ".github/workflows/dom010-preview-v5-fixture.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "dcafa9d3c35ff2e7d8752c5633f0754a4413749f"
+    },
+    {
+      "path": ".github/workflows/flow-layout-browser.yml",
+      "status": "different",
+      "mainBlob": "5bb0493e0e87c79b39c6ee2c8c755a401901f7af",
+      "developmentBlob": "a8920a6666b6b590f4aa1059080cf2b57589f303"
+    },
+    {
+      "path": ".github/workflows/keyboard-browser.yml",
+      "status": "different",
+      "mainBlob": "109b47a196f732545bbb4964f084fa5d84a35330",
+      "developmentBlob": "733eabc6f0f8e691f1098281456ef766e8d9a792"
+    },
+    {
+      "path": ".github/workflows/mobile-browser.yml",
+      "status": "different",
+      "mainBlob": "20f209dc51114f16aa74c5fb035db8e1898012a7",
+      "developmentBlob": "c228a92f067457ed8400c78716228051394fba83"
+    },
+    {
+      "path": ".github/workflows/nav005-public-header-browser.yml",
+      "status": "different",
+      "mainBlob": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+      "developmentBlob": "716ab468150d9e2a5455a7fc2153bb4940a5eb52"
+    },
+    {
+      "path": ".github/workflows/public-production-readonly.yml",
+      "status": "different",
+      "mainBlob": "ff9456583dd00ecc432c2e1d8c27be131c492e58",
+      "developmentBlob": "a7962531494b8dd0a552151bd986b5214b7627c5"
+    },
+    {
+      "path": ".github/workflows/public-routing-before-clerk.yml",
+      "status": "different",
+      "mainBlob": "88b8523f7d88f58d39f6fe8e80abdddaab1c519a",
+      "developmentBlob": "d1fbb8103c55ec225cc9d1c45319f71a80c8659f"
+    },
+    {
+      "path": ".github/workflows/stone-browser.yml",
+      "status": "different",
+      "mainBlob": "af8f1502cfe925b9ca0cc56563b67d2a1a3aad10",
+      "developmentBlob": "889a8475615e5407957b226a1d8c3ac4d6b0f1e4"
+    },
+    {
+      "path": ".github/workflows/summary-pricing-browser.yml",
+      "status": "different",
+      "mainBlob": "286116562f6af80b9193b5214aba93a6a99f7043",
+      "developmentBlob": "7560d837e2c659301713c2566549e0299018d332"
+    },
+    {
+      "path": ".github/workflows/variant-fidelity.yml",
+      "status": "different",
+      "mainBlob": "d7904092e49a6b0c6ce87a069f0aa9886a368c9a",
+      "developmentBlob": "33fa8ba638c32fbc5094360d89d71413376865db"
+    },
+    {
+      "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+      "status": "different",
+      "mainBlob": "8d24d325900ce8bd3c0677c9909d5e9762821bda",
+      "developmentBlob": "ff6c34bea5777f4f2946da287d3380ef9f591124"
+    },
+    {
+      "path": ".github/workflows/vis002c-v03-product-pin.yml",
+      "status": "different",
+      "mainBlob": "279bd63c1284e7724b7451f87986c0ffc8bbb526",
+      "developmentBlob": "b0d440818e2993a0db29937d95f320202697e411"
+    },
+    {
+      "path": "CURRENT_STATE.md",
+      "status": "different",
+      "mainBlob": "2be4ec347f15a4f477a351fbf909b91d3678ca14",
+      "developmentBlob": "769c8d28c1566750f072a2f13b15e2485692ae3b"
+    },
+    {
+      "path": "README.md",
+      "status": "different",
+      "mainBlob": "f44aeae57869f69298e9463ccf9487fbd983b1e8",
+      "developmentBlob": "fdd942d15c5da2344ed3c1793cf2eb0c016b78b6"
+    },
+    {
+      "path": "app/about/index.html",
+      "status": "different",
+      "mainBlob": "32bd8e0632834b20192f6aac9bdeace0291bea87",
+      "developmentBlob": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+    },
+    {
+      "path": "app/access/index.html",
+      "status": "different",
+      "mainBlob": "03e7e6876db233bf22b9993d37358c5f29f98a47",
+      "developmentBlob": "e57b435817ef39a6894b1a00e7cb6e69359547a9"
+    },
+    {
+      "path": "app/access/manage.html",
+      "status": "different",
+      "mainBlob": "89963e06650c76c34668581f0619fc4d96b63c72",
+      "developmentBlob": "642c005512f39eedf1e15d04174b46ea99e8cd95"
+    },
+    {
+      "path": "app/admin.html",
+      "status": "different",
+      "mainBlob": "d42aa5b25c3bd07bd942654fa20b6aa08f6fd1bb",
+      "developmentBlob": "067656ac04037de849ad64b813775edbf6bb2dfc"
+    },
+    {
+      "path": "app/admin/admin-tabs-keyboard.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8b75a14a3985a7469c2c585158966d5014b2b01d"
+    },
+    {
+      "path": "app/admin/admin.js",
+      "status": "different",
+      "mainBlob": "592db79f9485859960ab875f0c4300b7cc381a40",
+      "developmentBlob": "daf18af367d98bd435a9d882d848311cf2866efb"
+    },
+    {
+      "path": "app/app.js",
+      "status": "different",
+      "mainBlob": "ab562033175a6b7aa7cd9868e610655297ad5447",
+      "developmentBlob": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+    },
+    {
+      "path": "app/config/index.html",
+      "status": "different",
+      "mainBlob": "981b1be97ce6086ce97f63642b8e3c1f07bfcf19",
+      "developmentBlob": "612db51043e915bf22bd6522fd9940c245071b24"
+    },
+    {
+      "path": "app/core/configuration.js",
+      "status": "different",
+      "mainBlob": "99a24b4c98bc018bdb7732513a63610800fb4ffe",
+      "developmentBlob": "1094a161a533eed77bd1a6b8b75b1695111da8df"
+    },
+    {
+      "path": "app/core/published-buyer-projection.js",
+      "status": "different",
+      "mainBlob": "c1f8e099f2dce29bd003577e8c0a724d7b6475fa",
+      "developmentBlob": "079f0d9f575243364fb0369022d000c452a3e6ba"
+    },
+    {
+      "path": "app/core/published-configuration.js",
+      "status": "different",
+      "mainBlob": "7b5d13dfb43983a0efa622c1ad4a4531820a8ad0",
+      "developmentBlob": "0811e82ee50d6e436a60767b35bf0990e9bd20f1"
+    },
+    {
+      "path": "app/core/scene-component.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7bbc0b8014346a981b9135e73dba884cc720f7e9"
+    },
+    {
+      "path": "app/core/scene-component.js",
+      "status": "different",
+      "mainBlob": "6fa00bb31d2ecd3eeccb1d0e5eabcf410acdcab6",
+      "developmentBlob": "94130bd00d471cc64af196dde78870aac2788263"
+    },
+    {
+      "path": "app/core/ui-copy.js",
+      "status": "different",
+      "mainBlob": "d7a780552f0e2fd3929560e45f7b0087bee1f21d",
+      "developmentBlob": "3f653a3c08e56cff966b976117b403cd6c936141"
+    },
+    {
+      "path": "app/how-it-works/index.html",
+      "status": "different",
+      "mainBlob": "f55a4263f1ab7ea1e732c63c69676f1f8620cecb",
+      "developmentBlob": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+    },
+    {
+      "path": "app/index.html",
+      "status": "different",
+      "mainBlob": "6dabf1e094ec71fd93ff19186066c06e5d9b36f9",
+      "developmentBlob": "a31beed14383005a2fc88514c002c95c931f316d"
+    },
+    {
+      "path": "app/landing/landing.css",
+      "status": "different",
+      "mainBlob": "ba7986155558b09b335f506da9cc125ed84f8ac7",
+      "developmentBlob": "d2ce868ccf8f97021f839fc1824a66078b1332b8"
+    },
+    {
+      "path": "app/styles.css",
+      "status": "different",
+      "mainBlob": "02c82a1a925c5b672a2e625b861b4a79f2630f43",
+      "developmentBlob": "95c0f6e0b4819244fc588ba69c22f80199cfd293"
+    },
+    {
+      "path": "app/tools/test-core.js",
+      "status": "different",
+      "mainBlob": "0d37884ea1e6eebb302c47fb4d44871ed1e150fb",
+      "developmentBlob": "006a3d6d97384df8003439821ff7c26472388246"
+    },
+    {
+      "path": "app/tools/test-published-buyer-projection.js",
+      "status": "different",
+      "mainBlob": "0789d415f59274b4127a5d5ba11a0110111b4a5f",
+      "developmentBlob": "45cbd4250444b78f092d88b93dcec4abf7dc09f2"
+    },
+    {
+      "path": "app/tools/test-published-configuration.js",
+      "status": "different",
+      "mainBlob": "732fb080a925ebb18af6bf605ef7d87ebbf8baf6",
+      "developmentBlob": "a0be849ee2ad4f229193185719fa401b57fed5df"
+    },
+    {
+      "path": "app/tools/test-v5-endpoint-safety.js",
+      "status": "different",
+      "mainBlob": "fe16a7d94c254f1f8b7d860ef897816d6a04e399",
+      "developmentBlob": "41200f67b2eac1df2b63e8ccbce9cf658e7917f1"
+    },
+    {
+      "path": "app/ui-theme.css",
+      "status": "different",
+      "mainBlob": "2a4f7029637b76f97b2df24ff747ecdaa499a838",
+      "developmentBlob": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15"
+    },
+    {
+      "path": "app/viewer/INTEGRATION.md",
+      "status": "different",
+      "mainBlob": "3ab4c72949ea1322ac84d5126714877fc88ce376",
+      "developmentBlob": "0b551c31892e52ec8495fb3cddb926cc0e00f269"
+    },
+    {
+      "path": "app/viewer/index.html",
+      "status": "different",
+      "mainBlob": "14a0a7724dfdd6d484446b84b600a2233a8e97fb",
+      "developmentBlob": "93724dd32812913a4313da00afd31271576b6779"
+    },
+    {
+      "path": "app/viewer/scene-adapters.js",
+      "status": "different",
+      "mainBlob": "a9c981b3b9cf5a9dfd0c7cd190ae41431d4faa61",
+      "developmentBlob": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+    },
+    {
+      "path": "app/viewer/scene-adapters.test.mjs",
+      "status": "different",
+      "mainBlob": "c281a8e399c0b7b8c4267f5d11b09fa8b99d1d09",
+      "developmentBlob": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+    },
+    {
+      "path": "app/viewer/viewer.css",
+      "status": "different",
+      "mainBlob": "5dd315b4a5a277ebca3c2493c8febe7a4e44c9b5",
+      "developmentBlob": "d7e9c48bd1616c4ea96df4c69709498b33e7e137"
+    },
+    {
+      "path": "app/viewer/viewer.js",
+      "status": "different",
+      "mainBlob": "01e295c1be5778daa3f746d73e3bea88c835ffa7",
+      "developmentBlob": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-benefit-region-labels-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "afd8bd0e57c288de794d64edac351ba5c1f2da2e"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-environments-carousel-a11y-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "083abca2935ac7ccc3a248dfb89545f15ea4cfe9"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-environments-heading-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "556824938576717dc643fb4d0308b680a7262f37"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-footer-environments-link-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8c7ef4b4af34a624b4e860d6ffb2e9294b465706"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-hero-artwork-alt-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d42b8bd0676e67ddc764669394a21db5c7150dea"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-hero-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "db188c1d9978a26068399558f7aee73c8cccbafd"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-hero-video-accessibility-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "527fb91faffef085a0c55e8498094bb779e86b0f"
+    },
+    {
+      "path": "architecture/arc13/loc-004-home-story-section-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "37309299a5629dddc527b9c578ab8ccc55a833b3"
+    },
+    {
+      "path": "architecture/arc13/loc-004-public-footer-logo-alt-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c904e71b6b0e82c44afb362ffef632e0b2d0f5c5"
+    },
+    {
+      "path": "architecture/arc13/loc-004-public-header-brand.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "20c5f94e5623ddba1460cf29a30756e9e57b5d7e"
+    },
+    {
+      "path": "architecture/arc13/loc-004-public-header-navigation.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "35012d4365e4dbbf6c74fe43f2c889de9b2817bb"
+    },
+    {
+      "path": "architecture/arc13/loc-004-public-menu-open-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "592b788c5e4fce265354c9d553e1cac981f06d3f"
+    },
+    {
+      "path": "architecture/arc13/ui-text-candidates.json",
+      "status": "different",
+      "mainBlob": "c3112945d091e5cf14abe0bd5f343a36d8f3fef3",
+      "developmentBlob": "f3639ee2f243e3560d9024d7d3de3697ab5a6f44"
+    },
+    {
+      "path": "architecture/fragments/primary-header.fragment.html",
+      "status": "different",
+      "mainBlob": "71da449df977d58241d5cc9c3c1aec162772f789",
+      "developmentBlob": "141f30c9a32ea582f8e0a30a24955ca598667108"
+    },
+    {
+      "path": "architecture/generated/primary-pages.manifest.json",
+      "status": "different",
+      "mainBlob": "3b0fb1bd8edd9f29f51200746a754dd1f368e589",
+      "developmentBlob": "2020dbc540a9a4919244dcd58c976f3d4614da44"
+    },
+    {
+      "path": "architecture/pages/about.page.html",
+      "status": "different",
+      "mainBlob": "d11ffc58f98b4c71086ea6f55d78a4c9a40f1169",
+      "developmentBlob": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc"
+    },
+    {
+      "path": "architecture/pages/how-it-works.page.html",
+      "status": "different",
+      "mainBlob": "19c7e524074ee56341bf0f9dfb4c3979d8c4d8ed",
+      "developmentBlob": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69"
+    },
+    {
+      "path": "architecture/pages/root.page.html",
+      "status": "different",
+      "mainBlob": "7695366f90a114225b4ea84b82fbbdaf1781f1db",
+      "developmentBlob": "c438e9b14ddf1692ddf2b86916e99f98f2887266"
+    },
+    {
+      "path": "architecture/pages/viewer.page.html",
+      "status": "different",
+      "mainBlob": "005fdb361a08f1c68255cb9379c922d14c1a3568",
+      "developmentBlob": "da75db6136357673ddffdaadc59f5c8bccf87e04"
+    },
+    {
+      "path": "design-system/P_TOKEN_01B_PIN_AND_CONSUMER_AUDIT_2026-10-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c6c39064fd1906ac69f9deb96563289ca458cfbe"
+    },
+    {
+      "path": "design-system/audits/p-token-01b-current-css-literal-observations.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c01b7bc80508d1370e16ec8e40d8a1cb7f519083"
+    },
+    {
+      "path": "design-system/pins/vis-002/context-v0.3.0/PIN.json",
+      "status": "different",
+      "mainBlob": "f475c2929422071aa488714e673485078571be2c",
+      "developmentBlob": "65594bbdf884bbc851ddcc497ffda4f57f056f74"
+    },
+    {
+      "path": "design-system/pins/vis-002/v0.1.0/PIN.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "94caba3a76a4c337aa2d573c7bc60210d783ba6d"
+    },
+    {
+      "path": "design-system/pins/vis-002/v0.1.0/approved-palette-reference.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4a2329955e8c4bb7d3ddca558407145b32724db4"
+    },
+    {
+      "path": "design-system/pins/vis-002/v0.1.0/approved-palette-reference.manifest.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c1f8a474f7ed69e4f1498c397e1940d859b3a72f"
+    },
+    {
+      "path": "docs/architecture/arc13/LOC-004-public-header-brand-2026-11-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "84f2e3ffe397e34c857e6da538a427e3f1c4edfa"
+    },
+    {
+      "path": "docs/architecture/arc13/LOC-004-public-header-navigation-2026-11-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b1ae392d0d6f71b31541457bfb35023cb2eb10c4"
+    },
+    {
+      "path": "docs/architecture/arc13/inventory-refresh-development-2026-11-21.md",
+      "status": "different",
+      "mainBlob": "f2cfe1aa21776e4c15cd4f25f53b0dd825c1018f",
+      "developmentBlob": "52b902af2e2751cf94e3414d76f286bc0c679323"
+    },
+    {
+      "path": "docs/architecture/arc13/inventory-refresh-main-2026-11-21.md",
+      "status": "only_main",
+      "mainBlob": "74df3aa851dc7a72756c2ded1f95c3c86dd069d5",
+      "developmentBlob": null
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-comparison-card-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4d03abe829f25e2d7e1d57303d1f947beaf0ba21"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-comparison-row-labels-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "af8f998e69628211d2f4d176d00bb70016339961"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-footer-home-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7ba03d80c9ac44e375a8ba5eb7045be47cc79edb"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-home-hero-about-link-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "83a7b3e8103c9e59295665e93b6ea3f7b6a9b159"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-public-environments-action-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c95fe164fa7eb85aa378f18fbe7c97cc5c843c44"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-public-footer-tagline-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "526b92aa2bcb601123cbab93b58e765dfd8ca658"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-public-header-contact-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0de310d2138104d6853779789989001506838f94"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-004-youtube-links-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ecaa36dda29dc4233c322a35e90ac48d9bef29b7"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-005-video-fullscreen-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3f352500fbd308e442b894560d4cd3b4c277e5a9"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-005-viewer-public-state-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cd87734d51a9479fa5b66b076da92250a4f20689"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-005-viewer-scene-interaction-guidance-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5889d49882c08e3e520449b36d5f82f9f670f80e"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-005-viewer-scene-selection-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3d8d23c80a6a1c8d64a40d36e78d735009d9b43e"
+    },
+    {
+      "path": "docs/architecture/arc13/loc-005-viewer-view-navigation-copy-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f89a6c6b5ecacafdb9f44a26c5b05f0cc3384fba"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-checkbox-state-distinction-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f6806ccb3601e97bdc36db06c28a39bfb2c80da6"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-finish-availability-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8d912350db7cfc0a3d489b02f9e5f1757a2df261"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-nominal-dimensions-2026-11-23.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "dfb3bf330c4c4e092daf77aae810616e3d2d01c5"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-nominal-dimensions-copy-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f697365d4bbded19a1f818e7dc6f46ddd0cbab49"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-object-asset-policy-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "00abfed0b05006d8f4d5163ca469b25cc81ed173"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-object-content-fields-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "98a30f6a58edcc52cb37174556109e3866805258"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-admin-stage-availability-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fa364cc54d20611a2b56594b60ecec3200b7b1e3"
+    },
+    {
+      "path": "docs/architecture/arc13/loc002-ui-control-copy-2026-11-22.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a0d0633da2cd357b68602d46a04c601254e4d38c"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-access-static-logout-handler-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a58012f60299a41c1efdb128e3715b3406f51394"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-authentication-copy-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a4d0ebd0191045d3ee058df6318efe8fcb24c8c5"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b29407583fdd9d843907b4a4765ba6fd69cccdee"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2127Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "20577fbb79d1ec94b27b1554ce70092ac37eb8e0"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2140Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "edaf68ae732685088ae1523697188c9ddb560dcd"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2202Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "dc01114b0a074ba8c4b5051e5d93ce011c56b54e"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2214Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "80269b4947ae77b35d424b1fd86ae4032b2fd70a"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2222Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e1fa92e641cd83adbaef0db393f8ca9198be7f48"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2235Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1a8eca4308aeeb4c212fdd5be60f0160ff5ecc6c"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2253Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "aeb82ede203b0d2eb4461a210a7713afed16a6a6"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2333Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "83cd520e7cc6d63e45a9e6632818a0bf8f2f8513"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2347Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "04aebde4bdde4e994a164e636d5d3c83532d02d0"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fc082fa2c174a434b0b2a695340dcf57183ab685"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-fixed-copy-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "232ef577636750bce1b1627fe36d01acfac85f7e"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "24a4c5445ac851443ff9932fdc0f7c408299aeee"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "36bc01bb5d1aadee3fc244f2b035a71bd8069141"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f384df9cefeff4d4b24318f8fa312ab5f8ab4784"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2e79a1e2a74361638b126d4cb0bd0f0acc0636ab"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ba3603aac7bf184691e62c34b6cf5051673c2543"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-footer-action-copy-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4923e1b6a3874c03d81bb1cb8e1fb7d2eb9e17e8"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-load-state-copy-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cbd6dc21aedf922ae78878b7894db8d21bd55745"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-materials-library-panel-copy-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "874f9eae88fb4b505f1e69f1436f8b449ab3bbc8"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-pricing-control-accessibility-copy-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9455dc37e9779166a970d4d7141b6bf8078fc957"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-private-header-copy-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0e03521d1c37f2bba9090e37f0c0c5a52a751592"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-product-configuration-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "696adae0c5dee9fc1c53be5054799171a49e7a31"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-product-configuration-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c4407ecaf5ddf8b1d688af4a120cdeb12ff39c07"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-publication-copy-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f649db310043cbc8a86f3cfead84bc3e4704f5c1"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8fc1c2df577da136e3c85efca556b47aca6bf2f7"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c8af358a6fa6413c0d4b280be1351447f0197aec"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a22b2bc6ff9621d6aaadc63d37f91084d62db91c"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "baf88fea8e78545c46205ac043978e4396ac8b9e"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-runtime-copy-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4b58a9e9a130439d29fcc9947e06e73122480d0b"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "103e4f99c957b7da977261c3cae6f72ee4521454"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "07fbc0d50fc12da8371021595163d8cc65832e1f"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "161d3b0d028098f5fdf8b38bb25ddf5b92b91e10"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-scene-asset-copy-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3fbed72f34d1d1a934cf22b0a18215ffbf6b8dfe"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-shell-copy-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e3f82f4be30706f2e48913ea49389ca209ef1357"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-admin-user-label-fallback-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ce5353d99b3b466507647650f8a4e1c8b18f036c"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-config-mini-scene-accessible-labels-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3ddfb404c26b4b06a32d9f5e242663f3d6d0b784"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-config-mini-scene-status-messages-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "33f3fa4df62e7541ce04a4f86a482b33d5f6603b"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-logout-copy-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ecb7e0e5e2f4621875804d05bd6d9b344bd397ce"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-navigation-auth-state-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ef569651a99cf59561bbc9a542bf97e9f861c269"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-navigation-labels-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "65f40fe68caea5728c212a1e649e7abc374cca2c"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-private-session-lookup-failure-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "298327e2678a5ab4947a18d0f26d8874da965be5"
+    },
+    {
+      "path": "docs/architecture/arc13/loc006-temporary-logout-retry-2026-11-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2b6d22a7169a40fbe498ed45a9280832c00fe391"
+    },
+    {
+      "path": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4c426d1328848a337693fce4db694aa8e5e1f516"
+    },
+    {
+      "path": "docs/architecture/ci/m2d-ops-cleanup-readback-2026-11-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f6031b07e014a105659337bf057d17c002f94071"
+    },
+    {
+      "path": "docs/architecture/ci/m2d-ops-shadow-pilot-v5-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2cd4fc8bb69e25afe251386f936e764f02dc59f5"
+    },
+    {
+      "path": "docs/architecture/ci/m2d-ops-shadow-readback-2026-11-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d16e0acafb5d35d18cc9b30aa24663b9916c3372"
+    },
+    {
+      "path": "docs/architecture/ci/md-004-v5-helper-crosswalk-2026-12-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f709029aee36ef59c648b32e851bab5597608c00"
+    },
+    {
+      "path": "docs/architecture/ci/md-005-browser-infrastructure-crosswalk-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "257cf30fe3681c15deaaa21df9a33e4ed50c470f"
+    },
+    {
+      "path": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cbb98ca28a24d692286cb9b9c93a69cdd09f8d38"
+    },
+    {
+      "path": "docs/architecture/ci/retired-workflow-receipts-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7c1c73f09163d83f0ed7ef7543d1504f2522556a"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-draft-pr-readback-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c6c120043de05fb129862e5aa551a604c5cd9967"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-gate-friction-review-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5b9628ed9a335e93e230d08d148a05e88fae422f"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-published-buyer-projection-crosswalk-2026-11-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5a74c95d3b49cb925301c3b93c4850e8a5c0acb8"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-admin-v5-migration-crosswalk-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b1a1f14913e585336bb6d0b2ea75e97f56d0c49c"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "690178860c8f926783c8db881104a9a01e018ee7"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-current-gate-review-2026-11-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f89836e2ca9dedfc082144d42213c42d2170d591"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-current-workflow-readback-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2dca6a704b9ac3dae347ad30811984c2170e0a3d"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-mask-assertion-crosswalk-2026-11-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5294476bad1ba21629c58a8cb76e0f6d00f247de"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-public-modules-endpoint-crosswalk-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "117e5ebf8da5bbf2f7f4a74ce84ce89e1d5ae2e0"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-published-read-crosswalk-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "67d3441c2840b3d3ca0356eb90715301b6cb89de"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bb1f994f159efe71382a90e70f39202c32dd2f59"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-2026-11-24.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cfcbe5b1b84139f60944eb3007d34055e33b9c54"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9ca0cd7a8c52a8dea25f485423e28466de6a1503"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4ce76304a7ce3717a490d2c9a5d6d2ae9ed4112a"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-11-26-run-45902210791.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "78c8eb8cf8d1796c1f40e843d3c4b4459bf4b125"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-11-26-run-45904223459.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d0526711df1122c43c31e730692f512177da4686"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-11-27-run-46084847131.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "69516ce3de5218560c37570993da930d9383dce6"
+    },
+    {
+      "path": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "34bad2a955e76ee014d4d0a277f0049055c6274d"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-access-surface-crosswalk-2026-11-25.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4088b76a497a305e97e416cc9e26664942b45dfa"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-admin-hierarchy-roundtrip-crosswalk-2026-11-25.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5cd26e5fff617905a18c400940946682811088f8"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-asset-provenance-crosswalk-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "527f4f54f4ce247366eec1a61c958fc092a11a0d"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-buyer-auth-boundary-crosswalk-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b452d272eb72e7dbf462e62ffb34d0973fd8032c"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-dom-001-admin-buyer-price-boundary-crosswalk-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "77871249534494342cf54cfaa959a7313bd4718c"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-navigation-keyboard-crosswalk-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c8b765c027cf6b3bcd39d79e4715ca8cc25c4fd7"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-published-projections-crosswalk-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d92766dffbe2f0d98b18bb80e74568a816adf17d"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-tst-004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "635a39051bbbf0840d39a3427e14b90da8beb92c"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-tst004-buyer-grant-lifecycle-crosswalk-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e78a4091612e5139615d8d3bd69431e2357de0da"
+    },
+    {
+      "path": "docs/architecture/ci/tst-002-v5-write-readback-crosswalk-2026-11-24.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7615bd3c6afb9846765f615259224f047bb5d087"
+    },
+    {
+      "path": "docs/architecture/ci/tst-003-main-duplicate-app-test-review-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f1b0019f636f1db30395ca6e189c7d7f39b7708b"
+    },
+    {
+      "path": "docs/architecture/ci/tst-004-current-gate-friction-review-2026-11-24.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4121ff6ad068fc262f62db5d12748f4e14cf764e"
+    },
+    {
+      "path": "docs/architecture/ci/tst-004-mask-gate-reachability-2026-11-24.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b62ba741215fada07098fc840ee441f51bcc57a7"
+    },
+    {
+      "path": "docs/architecture/ci/tst-005-required-checks-status-2026-11-24.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a1fba8d4679e2d7cb246d2c2acfaf60758dd043c"
+    },
+    {
+      "path": "docs/architecture/ci/tst-009-v5-publication-crosswalk-2026-11-25.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7ca05b366dbfe65725a1cdd0066584cb433d20ca"
+    },
+    {
+      "path": "docs/architecture/ci/tst-022-buyer-configuration-follow-up-2026-11-24.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "43863cf231a9d7c914816d407882d6daaaf7e8f0"
+    },
+    {
+      "path": "docs/architecture/ci/tst-022-initial-impact-selector-2026-11-24.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "02080b928fd7dbfc7f09f2e0cbe087d77fb5b27f"
+    },
+    {
+      "path": "docs/architecture/cmp-001-scene-subinventory-2026-11-26.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0c6b0d9e7b2425cbf8143a0dbdfb13397099dbf3"
+    },
+    {
+      "path": "docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d04c012fb771fff95666264c1d116ed6ff29c793"
+    },
+    {
+      "path": "docs/architecture/cmp-family-readback-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "dfa8f1a47ba54ee64aed2d8ff824957be1e3a5b4"
+    },
+    {
+      "path": "docs/architecture/css-00-current-baseline-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "35efb153625a397c17bbc06973a4966b71fca3e5"
+    },
+    {
+      "path": "docs/architecture/css-00-current-baseline-2026-11-29.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b059d00c0501600173c3e537f104da75ac47de19"
+    },
+    {
+      "path": "docs/architecture/css-00-current-baseline-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "182715159aa41ac20b74f7fff464ca4286fd7f22"
+    },
+    {
+      "path": "docs/architecture/css-00-current-runtime-baseline-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "aea58d120422c67a85ef6ee13e3df92fa8b39725"
+    },
+    {
+      "path": "docs/architecture/css-00-runtime-cssom-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f"
+    },
+    {
+      "path": "docs/architecture/css-01-uncertain-cases-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "702975dab89b9f8d99cb1a7c621af9aa698e6eea"
+    },
+    {
+      "path": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2d522d16e691874d5a3006eea9d819bfb4c109c8"
+    },
+    {
+      "path": "docs/architecture/dom-001-admin-v5-form-field-map-2026-11-26.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "59cc195177aa21f86ea86f5ee0e3cd03b3fd44ed"
+    },
+    {
+      "path": "docs/architecture/dom-001-admin-v5-persistence-subinventory-2026-11-26.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7bc96f3753301d894f253978812ca27a245c6d9a"
+    },
+    {
+      "path": "docs/architecture/dom-002-authority-ownership-matrix-2026-12-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6e80bb174fca68f54bcf0d62015d3b6f9ee0f3bf"
+    },
+    {
+      "path": "docs/architecture/git/cmp-004-nav005-current-readback-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4422f0df9ddb9b56c9bf01c920560e8aa034913e"
+    },
+    {
+      "path": "docs/architecture/git/git-001-operational-snapshot-2026-11-25.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7446fbe867528e9a597702858fe0807af3e580c2"
+    },
+    {
+      "path": "docs/architecture/git/git-003-config-v5-buyer-readback-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "68ed686aee0175bd19e45269cb7f1aaf054f1b36"
+    },
+    {
+      "path": "docs/architecture/git/git-003-main-ahead-family-map-2026-11-26.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "be5543e86bdafc9ec25db1b20b88d486868e3046"
+    },
+    {
+      "path": "docs/architecture/git/git-003-main-only-disposition-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9aa2b9aed015d9c5fe2d9869280c5bedab2602ad"
+    },
+    {
+      "path": "docs/architecture/git/git-003-public-pages-navigation-readback-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "11d3359c61f555d3a04f87fc103681309e670584"
+    },
+    {
+      "path": "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "781560ee3d49867405ebcb3617368b3c1603364c"
+    },
+    {
+      "path": "docs/architecture/git/git-003-shared-path-family-classification-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b7c1c875f11a380c16e6e66a64b2b3059577cc22"
+    },
+    {
+      "path": "docs/architecture/git/git-003-viewer-mask-family-readback-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "17895f256152331f30526e98f798faeeb3533e97"
+    },
+    {
+      "path": "docs/architecture/git/git-008-main-development-tree-diff-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3fc809b4cb40d7965ab95e33de81f5ccfda30be5"
+    },
+    {
+      "path": "docs/architecture/git/git-020-merged-pr-cleanup-receipts-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f856f05847e2a5405e0bb7e9fef66faacd829adf"
+    },
+    {
+      "path": "docs/architecture/git/git-023-production-readback-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3d7bdafd56bb7557e39b2b483fa0f5336084f169"
+    },
+    {
+      "path": "docs/architecture/git/git-023-served-hash-readback-2026-12-03.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f0edf05171e633fea450d87618636e50a83fdf1f"
+    },
+    {
+      "path": "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7c23bbb0d31bd55d587da5350e32c883ebaa0534"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-authority-crosswalk-2026-11-29.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4622a6edee3f8b83a8eb798eee16bfe4675de54b"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-current-refresh-2026-11-29T2013Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "28172770ff18915943e1e5e9eac07fba6e4f1936"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-current-refresh-2026-11-29T2330Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7e478d105f1d1b56d43179fb12321174c54d151d"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-current-refresh-2026-11-30T0331Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "814b572a39f7a19fe3d3c04f09af1fd2c510c966"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-current-refresh-2026-12-02T2006Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a7ade594d035f72f71575584ed44fe7d7d33e42a"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-issue-source-map-2026-11-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "94ae58289674ad10423940f5197e9a238e9aed3e"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3438548ce09a11dcf79046d861510d4234bef5ef"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "26c8c5cb045a882cb90293c976854e3067833ce3"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8af1881c667d4822b2af2df05ab097c68735a161"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0702Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bc57169c8b1cc7b23a6c3feff0c103729f296eb4"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-post-884-readback-2026-12-03.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3a19957fd18ddfc07c5ee0431cb653811f988e9e"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fe349cb4b20cc4c08f350f8deded4825a51ea37f"
+    },
+    {
+      "path": "docs/architecture/inventories/md-001-reference-snapshot-2026-11-29T1944Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e99c8b835404f3635df53cea2e7daefe0bee28bd"
+    },
+    {
+      "path": "docs/architecture/inventories/md-002-contract-consumer-slice-arc03c-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "30ed820f70996f96129e631273eba6f0c7b1ca50"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc03c-obligation-sample-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7f90c0e973d510de587d410bd29a0ea62ea6cd84"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc13-candidate-disposition-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e37aa5f48cfc41a9ec1fe30566413d42ee4b4bf8"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc13-menu-theme-current-readback-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7a5e52f7170407590d01a82774f25fb246ddcc30"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1206b76f7d10eb4a43186d26379813e45627d86b"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc13-menu-theme-sample-v2-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a1074876d0428418aad3f892bf30a788f7955207"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "38ee3bcdd5809546e3cb35513ecdfb9188ea15c7"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-arc13-theme-gate-readback-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6374a94866628f9c2a27da46a85b553e998ee9f2"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-buyer-configuration-hosted-readback-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ff0da0f564302d745ee6efe9034eb5853cf19823"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-dom010-hosted-preview-projection-2026-12-01T0014Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8d2e3aa08d61d99293123ef3c674b5332edb01c1"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-dom010-preview-slice-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bdda19d40d1036211f8d2574e2d1dda735db1acc"
+    },
+    {
+      "path": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6dc919ec7eff3ecab9508c8cf57d27108806a750"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a2255cab302e88bf811f6532e6dee0f0e13a102a"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fc591e53f8b731d609bb46abec633e4022606a72"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-candidate-ledger-audit-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bf76586b6fb659f1f2307a80367d572576541c95"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-denominator-classification-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6c52a288537f5238a571707c52bdca5215104e70"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-dependency-graph-coverage-audit-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1ce576d822377e9416a92e0be3daed85d2997cc0"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "56f9a59709c02559dbedb3f6d8c7251da3e6cb5f"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0408Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9349240cf35e572ea045e2a5d3f48e33ef6edb7e"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-live-refresh-2026-11-30T0432Z.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "153e17744be2cee0beba74908cfba69abba00ced"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-normalized-reference-review-2026-11-30.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "28f76b4ee5655324af0e0a51c2751f3085ed83fc"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-obligation-candidate-ledger-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cb410da3e106995a2827c0b93a49a469034e8f51"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d4d6bdaee8dec9a0dfcaffffa1e0b459b4dcade0"
+    },
+    {
+      "path": "docs/architecture/metrics/md-003-status-baseline-2026-11-30.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7b20f17f797ac7d70af8a616e9c5222ced79d178"
+    },
+    {
+      "path": "docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "02e026f6f50cbdfc4e4a141932a856da885e187d"
+    },
+    {
+      "path": "docs/architecture/metrics/md-010-first-shared-utility-review-2026-12-02.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "751c5f406c23ddd1526c959ecbd871a5267fbb06"
+    },
+    {
+      "path": "docs/architecture/plan-v0.9-execution-register.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f4adcd0bb4b4495c3c58560fb375ee098e8fe1fa"
+    },
+    {
+      "path": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7ad6a48d9bc1a7ad495b0baa0bc4330487cac285"
+    },
+    {
+      "path": "docs/architecture/vis002c-v03-product-integration-2026-10-24.md",
+      "status": "different",
+      "mainBlob": "6f98468fa254a3961d2616c69efded5c877c9e6d",
+      "developmentBlob": "8d33a1f1cac743a7e93de5ec89f2516638de3b34"
+    },
+    {
+      "path": "docs/design-system/P-TOKEN-02A1-focus-token-alias-2026-11-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f0953616439ef4e889e50df42481c4f9443d6368"
+    },
+    {
+      "path": "docs/design-system/review-lab/PROVENANCE.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4ca9c0690c0cb2c6563f6a510ee0d38e71e7bdb1"
+    },
+    {
+      "path": "docs/design-system/review-lab/README.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f04738b1f9bf9569e46168ae2446517c9a898c41"
+    },
+    {
+      "path": "docs/design-system/review-lab/audits/DS04-cssom-v2.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a2c75e6bebd7edbe8e0f130d89824f7b70baed6d"
+    },
+    {
+      "path": "docs/design-system/review-lab/audits/DS04-static-v1.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f891ed014475ed9cd234a27ed05a411af8a526b3"
+    },
+    {
+      "path": "docs/design-system/review-lab/audits/DS05A-plan.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f73b291a3f919d5a51cdba866b9498de180d083a"
+    },
+    {
+      "path": "docs/design-system/review-lab/decisions/CMP-001R-2026-10-13.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f9df14c55fe7d8ef6e08f27c495db08638a7a906"
+    },
+    {
+      "path": "docs/design-system/review-lab/decisions/EST-10-2026-10-11.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c43d733f3aea67a3c514960e4358a10ea7edd0ae"
+    },
+    {
+      "path": "docs/design-system/review-lab/evidence/laboratorio-1366.png",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1f11714d1a4d3f8f4b7b89d3995acbef6892446f"
+    },
+    {
+      "path": "docs/design-system/review-lab/evidence/laboratorio-390.png",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1324bcd6602f51630d0bf7a12b36eca9b8720694"
+    },
+    {
+      "path": "docs/design-system/review-lab/history/review-v0.2-original.html",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ace305260977deeb02047c488530dd0fc6885a5e"
+    },
+    {
+      "path": "docs/design-system/review-lab/review-v0.3.html",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "87b7f8beafe669349964409f9d63c41a945a8f7c"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/_fixture/app/admin/admin.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d4507c1fe29183a573af423b41c76f8838d80878"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/_fixture/app/app.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "02926f0efbcb6f52536faf603b5cc62cdc4769d8"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/_fixture/app/config/index.html",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5eff6e107af7e611e54e99666e7c7a81c1579f3e"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/_fixture/app/data/configurator-settings.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e21495359252ae9afe16c5655ce0a1953df4b0ad"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/_fixture/app/styles.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fb2d51a3fe4c22c182e53c28bb79c827c59bb0a7"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/_fixture/app/ui-theme.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bfb011dac0cfa8452c0361e9f6d34ca4272f9f36"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/test_cssom_v2.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ddb54a3024e15aeed09b60ef04be836ff2951abd"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/theme_audit_v1.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d2dce33604394c6cc49c7279ebad7ca469d9f489"
+    },
+    {
+      "path": "docs/design-system/review-lab/tools/theme_cssom_v2.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "231b7598a88bc82739fdfc839a22fb6710280760"
+    },
+    {
+      "path": "docs/handoffs/ARCHITECTURE-CURRENT-2026-10-22.md",
+      "status": "different",
+      "mainBlob": "6398ff9922585f632c762d92d9ea483b022573d2",
+      "developmentBlob": "4f0f345a45db9543e9f03f3c188b5689923b4349"
+    },
+    {
+      "path": "docs/handoffs/ARCHITECTURE_CHECKPOINT_2026-10-23_ARCHIVED.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bf08974b469cf62cba9b1357d86a18c2a896c1ea"
+    },
+    {
+      "path": "docs/handoffs/HANDOVER-CURRENT-2026-10-26.md",
+      "status": "different",
+      "mainBlob": "78cc3662ce778862265b793fe44ab3df6956297f",
+      "developmentBlob": "7a4e07e40ed9fa5ba3a03f73c0edda968aae012d"
+    },
+    {
+      "path": "docs/handoffs/HANDOVER_DEVELOPMENT_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a7efb562e5a5a4ceec0b904cc61f134c30acfd18"
+    },
+    {
+      "path": "docs/handoffs/MIGRATION_INSPECTOR_V0_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4f7cc27e51ee0840c6df90ea335a17cc770b8266"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/nav/.github/workflows/ci-baseline-01-nav-causality.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0ed7a889a3a1267d1bb25705cec65e1f04fda2c5"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/nav/docs/handoffs/CI_BASELINE_01_NAV_SEQUENCE_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "499df49423f5f807cf4137311a10e2dfb84061a5"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/nav/tests/ci/nav-css-visual-differential.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1b436bf6dfa5482190c570d1689a2af84ff580a1"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/nav/tests/ci/v5-container-causality.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "69251cf3596255852b35c6bee25d3c4865eb90d8"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/navfix/docs/handoffs/CI_BASELINE_01_NAV_FLOW_CLEAN_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9a39e5e574db616a4096cb8bbaf581bc418a07f9"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/navfix/tests/ci/ci-baseline-clean-v5.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fc17d522d664e3b506964e633b5e5d1054c3530a"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/navfix/tests/ci/nav-label-width-boundary.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7d15daeac6a88ecd295b5393a1878d610a809d57"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/projection/.github/workflows/ci-baseline-01-public-projection-isolated.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "481b8c8d53a0bfcd3f5f62cc3f215d58becea2dc"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/projection/tests/public-module-projection.test.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6a8faec2f00e0d7cd26084a1927fb6a5d9c660c3"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/readiness/.github/workflows/ci-baseline-01-config-readiness-isolated.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "426a8b7d3655e7481b62ae497856c5597a25c97b"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/readiness/tests/ci-baseline-config-readiness-diagnostic.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e2e88fb563ebb6f5de2a2fec136772ed972fdcd5"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/session/docs/handoffs/CI_BASELINE_01_ISOLATED_AUTH_FIXTURE_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "29ccfe6a42985ecdc4a2b8b678acfc3cb9f993f0"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/session/tests/ci/config-auth-isolation.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "781a662725cfad96e34d842d6f00d33f837716c6"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/v5local/.github/workflows/ci-baseline-01-local-diagnostic.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1c04f12949b137ea6f4a98b9bdb5063e5611cedd"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/legacy/v5local/tests/ci/v5-local-navigation-probe.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c6f889903e3013dffe5473fad414048975837678"
+    },
+    {
+      "path": "docs/reconciliation/ci-baseline/manifest.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d92461576d45dcb1d36a0f08ea0b292f9051c0a2"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/family.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0a2ab1846d8744c6ee47d872ce070a6c4c858895"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/.github/workflows/ci-baseline-01-nav-causality.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0ed7a889a3a1267d1bb25705cec65e1f04fda2c5"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/.github/workflows/ci-baseline-01-nav-visual.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1f6dcdd65213236effdeadced7759dfdb2d08f53"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/tests/ci/config-unlocked-local-diagnostic.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5fa4b679678009867f491ee9c3d632d58cb44e78"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/tests/ci/nav-css-visual-differential.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1b436bf6dfa5482190c570d1689a2af84ff580a1"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/tests/ci/nav-flow-profile-crossbrowser.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "80f1bed91fdde4491b51268b76a1ec89a3058c91"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/tests/ci/v5-container-causality.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "69251cf3596255852b35c6bee25d3c4865eb90d8"
+    },
+    {
+      "path": "docs/reconciliation/ci-nav-legacy/source/tests/ci/v5-local-navigation-probe.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3ee06b4a7a0c137b2ca5eaebad525e5d9eaa5109"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/css-causality.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b0551cb3bdf1c8255827ab8f53ce1f04dbf33653"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/family.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b2d4520c5cf0d17acc088f21391588bd8e207f20"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/.github/workflows/ci-baseline-01-clean-v5.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "00420467e0138db4a8e42c8026361eebf553f7ce"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/.github/workflows/ci-baseline-01-nav-boundary.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fdefcdd8375af52b453945aa028941c6207f54ad"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/app/styles.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "eb55a9b5cb92d2e76ae70e0e41ac9fdf8b366616"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/docs/handoffs/CI_BASELINE_01_NAV_FLOW_CLEAN_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9a39e5e574db616a4096cb8bbaf581bc418a07f9"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/tests/ci/ci-baseline-clean-v5.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fc17d522d664e3b506964e633b5e5d1054c3530a"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/tests/ci/local-buyer-config-server.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "678a1fc2ea9a0d50f32cb17860cc1b20f02b4adb"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/tests/ci/nav-css-visual-differential.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1b436bf6dfa5482190c570d1689a2af84ff580a1"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/tests/ci/nav-flow-profile-crossbrowser.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "80f1bed91fdde4491b51268b76a1ec89a3058c91"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5-nav-clean/source/tests/ci/nav-label-width-boundary.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7d15daeac6a88ecd295b5393a1878d610a809d57"
+    },
+    {
+      "path": "docs/reconciliation/ci-v5local/legacy/tests/ci/config-local-visibility-probe.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9aca354f3ed9641fcb268d3a515df73365135588"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/family.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1a6080d581fe0370461535fda91ef9e022a71140"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/bootstrap/app/core/authorized-bootstrap.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "133c7eae9f70edefe358c84d349f68a318d49ffb"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/bootstrap/docs/architecture/cp-public-03a2-0-failclosed-bootstrap-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c3a5396df422c8092b9f8e9f04c81eda3b06b8ad"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/bootstrap/tests/authorized-bootstrap-browser.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "04df641a54181cafe16b9b7a4bc9bf3a7f272147"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/contract/app/core/authorized-bootstrap.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "133c7eae9f70edefe358c84d349f68a318d49ffb"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/contract/app/core/buyer-configuration-projection.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d618da54275304a56de16b222a2dc3870799da02"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/contract/app/tools/test-authorized-bootstrap.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0eca61b621569df9280b54c691f4356d03543950"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/contract/docs/architecture/cp-public-03a2-0-failclosed-bootstrap-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c3a5396df422c8092b9f8e9f04c81eda3b06b8ad"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/contract/netlify/lib/authorized-buyer-read.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "47ece2d460ba2a558c6cf09872a3efc60ad6f55d"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/email/docs/architecture/cp-public-03a2-2-email-session-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "49478942839174eabb47abcf503e185fb8ec218b"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/email/netlify/access-migrations/001_access_tickets_sessions.sql",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0f1ec5c3a42191cd683521bd18653a48b4dcadb1"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/email/netlify/lib/buyer-session-core.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "989a7c0a5ce294c817aa545e940b51789a041b09"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/email/tests/access-session-core.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b0f0ec8713247f4469651633c6061977bbd12080"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/fixture/tests/flow-layout-browser.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7fe6f086f7f747861c520f51c3cafc6ef79446c2"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/plan/docs/architecture/cp-public-03a2-authorized-buyer-bootstrap-plan-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8e4343c3630b6a935ab0588052d5db9447226202"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/plan/docs/testing/cp-public-03a2-release-gates-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5eaf5755a6797debd6e814a36ba366da4870c34c"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/projection/app/core/buyer-configuration-projection.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d618da54275304a56de16b222a2dc3870799da02"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/projection/app/tools/test-buyer-configuration-projection.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bfc0986308c9451413653437cf67e2640fd6dd07"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/projection/docs/architecture/cp-public-03a2-1-buyer-dto-read-model-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1c82a4c03df9043795f139aca11fedae6639cd52"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/readguard/docs/architecture/cp-public-03a1-configuration-authorization-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f2d951541ec837d847359023b11e03267ca607e6"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/readguard/tests/configuration-access-http.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8e35a8714662065ec1472161fe0dbd9f07a52ea8"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/security/docs/architecture/cp-public-03a-access-security-surface-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "506c573e3dbce8e1a7bba5908f568b24717df53c"
+    },
+    {
+      "path": "docs/reconciliation/cp-public/legacy/security/docs/architecture/cp-public-05-duplications-and-cleanup-ledger-2026-10-08.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "53dcc1f0b4ebfbebe96c39a484c38c35261e9ba7"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp04/app/core/flow-layout.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7ed658c6ded1330e4d17c4fe955cde78415dc41e"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp04/app/tools/test-flow-layout.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e5bcc72cf4b324a055b01ba426bb055ee24b80cb"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp04/docs/backlog/ux-navigation-hierarchy-roadmap-2026-10-05.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1b0d529ff6b60af82c19397c315651efff746496"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05a/app/tools/test-hierarchy-publication-prep.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e9de107dd0ccdb8f8f7369b9f830476e619e34e2"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05a/docs/backlog/ux-navigation-hierarchy-roadmap-2026-10-05.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "57248c49a12343e62c5c2d370e7c0c79689d920a"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05a/netlify/lib/hierarchy-publication.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "847f635a82c24cf6e9a56dfbf8221818e65004af"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05av2/docs/backlog/ux-navigation-hierarchy-roadmap-2026-10-05.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2b335334d24235c92a1e9f2ae3f2128a24b5e077"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05av4/app/core/hierarchy-administration.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5a7714e7f23ac7fb88836014068dd20eb54317ef"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05av4/app/tools/test-hierarchy-administration.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "949e724c9387ec423f60d803b505d515c6b65f35"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05av4/docs/backlog/ux-navigation-hierarchy-roadmap-2026-10-05.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0552faf883932088a8dbe6c5b1dd8cd1ae35c975"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/legacy/cp05av4/netlify/functions/configuration.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f51e5f3fc657623d5a294103a99ab52cc4f23ba2"
+    },
+    {
+      "path": "docs/reconciliation/cp-ux/manifest.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "dde3735ab43b4f27553eadd7942b381027c0b5c9"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/fixture/tests/flow-layout-browser.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7fe6f086f7f747861c520f51c3cafc6ef79446c2"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/preparation/app/tools/test-hierarchy-publication-prep.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e9de107dd0ccdb8f8f7369b9f830476e619e34e2"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/preparation/docs/backlog/ux-navigation-hierarchy-roadmap-2026-10-05.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "57248c49a12343e62c5c2d370e7c0c79689d920a"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/preparation/netlify/functions/configuration.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "72e65947b6a7ba8414bcd7c6803062a649a5dfd3"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/preparation/netlify/lib/hierarchy-publication.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "847f635a82c24cf6e9a56dfbf8221818e65004af"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/ux04/app/core/flow-layout.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7ed658c6ded1330e4d17c4fe955cde78415dc41e"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/ux04/app/core/flow-model.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6d4b4e7da349089d0dbd4cfc0dc96bbdeeb909ce"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/ux04/app/data/hierarchy-defaults.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "86c183ac35f3bb1318b3bf797290daba5bbd65f3"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/ux04/app/tools/test-flow-layout.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e5bcc72cf4b324a055b01ba426bb055ee24b80cb"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/ux04/tests/flow-layout-browser.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "14bc9e098a07593ecf1ded8d7d442962081a6981"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/v4/app/app.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2abeeed36154f752a4a3b634cd5815ef8bd64a25"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/v4/app/core/hierarchy-administration.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5a7714e7f23ac7fb88836014068dd20eb54317ef"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/v4/app/tools/test-hierarchy-administration.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "949e724c9387ec423f60d803b505d515c6b65f35"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/legacy/v4/netlify/functions/configuration.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f51e5f3fc657623d5a294103a99ab52cc4f23ba2"
+    },
+    {
+      "path": "docs/reconciliation/cpux-main-v5/manifest.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "93e5fcab533a4af34bea61fff78d9ea42f2b6480"
+    },
+    {
+      "path": "docs/reconciliation/flow-v5-fixture/equivalence.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bdb442e48b8c1ef576974567eeb465f062529f02"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-family.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fba3f2bd62267c57513c0b1506f22ea2b25f9a13"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/declarative-benefits/app/core/page-composition.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "da890027c5ea822e89303a746935bf273de9ab21"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/declarative-benefits/app/landing/benefit-strip.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "43bd3f5edbc04f2634d9fb8a32ef37dbce0269de"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/declarative-benefits/tests/landing-benefit-composition.test.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "03271a74178542e1f2cbf7a5f2a2ee110d340643"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/declarative-benefits/tests/public-cutover-contract.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ccdac3104263131b94805fd7dbd4f73c1073ba89"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/public-prototype/app/core/scene-component.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "215a22450b3a6367fceeeb215178a8db510ddc85"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/public-prototype/app/landing/landing.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c559c092a3ce8e06548fdbe3986240ea12878e8a"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/public-prototype/app/viewer/viewer.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d750b4e890b57a71197cd1faee054607e2c7fac4"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-editorial/app/viewer/viewer.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8368805ef5a5c82a5d1a16cee5c06b97bd7e6883"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-editorial/app/viewer/viewer.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "87212054c07a1d9f6f5fa2f31fd3b0f945206581"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-editorial/tests/viewer-overview-editorial-browser-gate.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "944cc70e720c8c4bdeb6497d5290057fde35a5ba"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-price/app/core/public-module-projection.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fff325e9699f806f0e4d599b05374aa7c3d2c43f"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-price/docs/architecture/viewer-base-price-publication-2026-10-21.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d68afc2460bc3e83149100ee988848dac03be3da"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-price/tests/viewer-base-price-publication.test.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "72359965aeeed41e263328b359645982ccfcae86"
+    },
+    {
+      "path": "docs/reconciliation/main-authority/public-legacy/viewer-price/tests/viewer-price-v5-save.test.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e9ad71cbdd0a4b26e2ee099adf516fc297b509f4"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/evidence.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1eca4554439071f0d266719c0634bdce362f7e5c"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/admin/admin.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "98abb4350ba05a4eacbb0834e830a94b1b00404f"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/admin/admin.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1b573baee1dacfe903a9da7ba50c0edfb941a935"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/app.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8339217f2780d75fb05712c2059078fa62b03dfd"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/core/flow-layout.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7ed658c6ded1330e4d17c4fe955cde78415dc41e"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/core/flow-model.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6d4b4e7da349089d0dbd4cfc0dc96bbdeeb909ce"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/core/keyboard-shortcuts.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "62c78300aaf1f96c44c0137a2a19be0b3fb62edc"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/data/hierarchy-defaults.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "86c183ac35f3bb1318b3bf797290daba5bbd65f3"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/index.html",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "dabc7e5b38903fb54d73fc124b4a59ce50ddd4d3"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/styles.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2229bc0b4471fa81f071d9752446dcb9b3a7b020"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/app/tools/test-flow-layout.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e5bcc72cf4b324a055b01ba426bb055ee24b80cb"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/docs/backlog/ux-navigation-hierarchy-roadmap-2026-10-05.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1b0d529ff6b60af82c19397c315651efff746496"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/tests/flow-layout-browser.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "14bc9e098a07593ecf1ded8d7d442962081a6981"
+    },
+    {
+      "path": "docs/reconciliation/ux04-main-authority/legacy/tests/keyboard-browser.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e67c00434bbcd3cdaaa9cab30e7aad29ca48aa1f"
+    },
+    {
+      "path": "docs/reconciliation/vis002/cluster.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d8f9361beaa4ff368ea3a0c2b7be29ce965a9cec"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/audit/docs/audits/public-text-contrast-audit-2026-10-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "533f342a68e68174d238b101cdeb53db9a18ef14"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/audit/docs/audits/public-text-contrast-candidate-2026-10-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "abb660e5892fa7d47e1b975334ccb528b0f8fdf7"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/audit/evidence/visual/public-text-contrast-candidate-v1.css",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8bc0188732309d4a903d7b3a72d040c730fef50c"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/consolidated/docs/handoffs/CONSOLIDATED_GATE_RESULT_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5b38b5ccb513584d681a9ed4685ef6b4a49ac873"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/consolidated/docs/handoffs/CONSOLIDATED_INTEGRATION_2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9a0411f1c2a41a5dd2e73f70ec54cedefb101d86"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/fix/docs/audits/vis002c-contextual-text-contrast-2026-10-22.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "da90dfdcc234c90f12c92dcc4fd4bf71ba7484c7"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/fix/tests/vis002c-css-contract.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d087aeac222ac5b2caa5acb6e8f0b79b8f99cb57"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/fix/tests/vis002c-full-page-visual.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "62e8340df5b24e289bbda535726d6f6cbec390d3"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/fix/tests/vis002c-public-contrast.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "291044c281e602e4395cc67c3069f10f7452410f"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/support/docs/architecture/vis002c-p-token02b-integration-2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "372d3220ad9bffcc3de29c182ae8e5e2a1f626a3"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/support/tests/vis002c-original-three-equivalence.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "edbe6fbeae2d294b984208722cc1e52864643a64"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/v2/design-system/pins/vis-002/context-v0.2.0/contextual-mapping.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "717b400da8d5590a03118e4ce58f07fcbababc48"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/v2/docs/architecture/vis002c-p-token02b-integration-2026-10-23.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6249613cb9355940f3c931439edd472ed00d239d"
+    },
+    {
+      "path": "docs/reconciliation/vis002/legacy/v2/tests/vis002c-original-three-equivalence.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "edbe6fbeae2d294b984208722cc1e52864643a64"
+    },
+    {
+      "path": "docs/work/CI_BASELINE_NAV_LABEL500_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1bd204bf3732048f642b5bd7e3bc41c248aa530b"
+    },
+    {
+      "path": "docs/work/CI_BASELINE_PREVIEW_IDENTITY_EXTRACTION_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0f21e1f4642767fb2603b5082c8326cc47f9110a"
+    },
+    {
+      "path": "docs/work/CI_BASELINE_R9_NAV_BOUNDARY_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "98f218fc09de457e242c7f7f02fd8f2a78c9882e"
+    },
+    {
+      "path": "docs/work/CI_BASELINE_R9_PLAYWRIGHT_CONTAINER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "436e9f25e8bc51c42d99bf1dafcaed91885a69ce"
+    },
+    {
+      "path": "docs/work/CI_CLUSTER_RECONCILIATION_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fd3fbac6a521fbd29d9ed3c2f9b4d9350fccb5f5"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_A11Y_FALLBACK_SEMANTIC_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0fa0e02c5d4f879b6a5e703fc47ec9ebca5b7315"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_ACCESS_DTO_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3a4a15d9f14d38c4a1ed79e28e9a06939e26e98b"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_ACCORDION_RECENCY_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "38636b281d3725a152fa889b0723c6c6402e6119"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_ARC03_PROTOTYPE_RECONCILIATION_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ff46569be7426265bc43991fadddd0aba3f2c731"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_AUTH_MIGRATION_ARCHIVE_2026-10-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a218f73d423abbec9fce109974c4bd068404dab4"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_AUX_A1_GATE_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9d7546606d4a70f5b4d191be1750836bdf3d3798"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_AUX_A2_GATE_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d28ebc3baf0da274071f1ecb1a166e2968f1a466"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_AUX_RETIREMENT_PLAN_2026-10-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bcd7dc999b930b021270873d2beb3b00a16765b1"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_AUX_TERMINAL_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1e81e0ecc8ea062efdb69fce8afc76abdb03aa45"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CIBASELINE_CLUSTER_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b61ae18ea6d57d670ba53fe8727f7ca2c7e3159c"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_AUTH_LINEAGE_PR238_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "37f926e139c60a69aa688f374bedff6591d9530d"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_BASELINE_ARCHIVE_2026-10-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7880638b93642782e678cd31f103cf78139b088e"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_NAV_CSS_CAUSAL_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fa40a24a81302c9595f031137a6831c378ebc60b"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_NAV_MAIN_AUTHORITY_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3b8f4f5f64a54fe82ec35c58f4c4594954300805"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_PREVIEW_AUTH_ARCHIVE_2026-10-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fba99331d368eff44ad93568366438c7776234a9"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_V5LOCAL_SEMANTIC_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9cf2968042846a18b04cac244cd7676572578f71"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_V5_LOCAL_DIAGNOSTICS_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "59282a5b4b9085d0aa5d0bbf3d286914d64fbac9"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CI_V5_NAV_CLEAN_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6c488ae539d0a10a02d2497de9877d48f8072dc9"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CLUSTER_INVENTORY_2026-10-27.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2873b9ff60fa15b71ea90ade2d685f2a623ada56"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CLUSTER_INVENTORY_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "aeb720e9f1ffbe3fff2666c27e1a9b1b2f418dbf"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CONFIG_VIEWER_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "750b9ac6972cf55b0f984f3909ef4b027721675e"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CPUX_CLUSTER_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ee808a191a83c82eea40a147a301bb9a12d29402"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CPUX_MAIN_AUTHORITY_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e3de2ebb605c730fd4892396eeec56d0dbcebcc5"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_DTO_FAMILY_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e844e35152a94b7ca2f05f58284ecf11d9ac3634"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_DTO_PARITY_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bac25a92f6eccb1b68a6ec520ad2cd2f7377680e"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_PRS_175_180_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7d7982fd294ebf5b15d114316bef29acc9d4438b"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_PR_CLOSURE_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e9099f1daf91f649b0fa486021d6fcdb46aebfa1"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_CP_PUBLIC_PR_LINEAGE_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ef2483a6ec9cc98a9a7877a024a5f496dfcbdfc7"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_DOCUMENTATION_HYGIENE_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8804cc7a6bd48cef3e84e4b33c9eb0fc07b7d497"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_DS05A_DOCUMENTARY_SNAPSHOT_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6f340350b5137d7c66fc9ad95016fc3970dc8a59"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_FLOW_FIXTURE_MAIN_V5_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "36ad99f9931e84fe967fc8ffe5b9e0b3844494c1"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_HISTORICAL_BRANCH_ARCHIVE_2026-10-29.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "02a1c2bf9802d6e0f45c351938f15e259e0def92"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_IMPORT_RECEIPT_MIGRATION_INSPECTOR_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "138be751537d532f831d1e80edd95360633a1acd"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_MAIN_AUTHORITY_PUBLIC_FAMILY_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8fb43c81dd48754c56c5ed92dfbeb1676ece1ce5"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_MIGRATION_INSPECTOR_RECONCILIATION_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "05591ba2801583faf12d76e256d90b8a979a8579"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_NAV005_SEMANTIC_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e29161e048dccb5dbf058572846a335856d71b79"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_NAVIGATION_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a7255705304ac78efc93e3b7bd4c88c8729b0908"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_PR_ANCESTORS_VIS002C_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7f09b494427611358ff181e94186bc04c78ddedc"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_PR_BRANCH_ARCHIVE_2026-11-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fe63c1fdb7dbe43ee7902463abb8602b0a72bcdc"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_PUBLIC_MENU_LEGACY_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c3b095b6b2296577e372eff118b563dd3bcd5435"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_PUBLIC_PAGES_DTO_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3f9267e32c8f3b0adc6be0f5997d3b4f627f286b"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_PUBLIC_TEXT_CONTRAST_SEMANTIC_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c0238f9d3319e90614c777ffe6d551e56e8d500a"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_SCENE_ASSET_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "96d1dd03c120e4f10fd6648481c88b79ca8671d0"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_SEMANTIC_RECONCILIATION_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "60b7008f6a99070620d6bc744926bc6fa37ec990"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_UX04_GEOMETRY_FOCUS_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "54cb6ac560b3bc7acfa81e6a51db15914323ef0a"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_VIS002C_ARC03C_TRIAD_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1aa9617d88ae4d99120d9ba4c5482e0de1a11b44"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_VIS002_A11Y_CLUSTER_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "af934e279fd873b50bc50e3b83be9c94915c237f"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_VIS002_FAMILY_CLUSTER_2026-10-28.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e88d1dec704f96e556ad41265d296bbdcdc27d6b"
+    },
+    {
+      "path": "docs/work/DEVELOPMENT_VIS002_REFERENCE_PIN_RECONCILIATION_2026-10-27.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e1225828651e679212569704d4a77f058b929ac2"
+    },
+    {
+      "path": "docs/work/UX04_FOCUS_RESTORE_BRANCH_ARCHIVE_2026-11-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bc84847d66751b819e0fd262397fe5615b2b375b"
+    },
+    {
+      "path": "docs/work/UX04_RETIREMENT_GUARD_BRANCH_ARCHIVE_2026-11-01.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "c8e4300b43eba47bad4df32c28e0a13cdb144e3b"
+    },
+    {
+      "path": "docs/work/inventory-evidence-20261027/compare-01.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4177631a4131514c61a0bd4f14dfe980c2f6b6e8"
+    },
+    {
+      "path": "docs/work/inventory-evidence-20261027/compare-02.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "02f2a937ac3f82876d796b20ef35f361bf82d4f9"
+    },
+    {
+      "path": "docs/work/inventory-evidence-20261027/compare-03.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e3d617a37bf5721e803ab275b5854b8f956b7a72"
+    },
+    {
+      "path": "docs/work/inventory-evidence-20261027/compare-04.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2539801a39150fc60c2517b3c261c7becef2afca"
+    },
+    {
+      "path": "docs/work/inventory-evidence-20261027/compare-05.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "53e9ef8f5a98fbb613839f07795b2871783e51a4"
+    },
+    {
+      "path": "docs/work/r1-branch-hygiene.md",
+      "status": "different",
+      "mainBlob": "ccf335f742b1c1539f5836fea138fc4a332ba71c",
+      "developmentBlob": "93761ba67175b4e421f55b429b69be237e7ca7a0"
+    },
+    {
+      "path": "netlify.toml",
+      "status": "different",
+      "mainBlob": "c478691e9aa58ca01700620856d0f26397da4e95",
+      "developmentBlob": "5abdc741e877575c9c0bf524b928ee790ccf0ac0"
+    },
+    {
+      "path": "netlify/functions/configuration.mjs",
+      "status": "different",
+      "mainBlob": "2bd8ec2fe0adb6b861b819d40f5b4285450f1051",
+      "developmentBlob": "db1ac92e24824b3ac1510e1fcd90bff21a240de6"
+    },
+    {
+      "path": "netlify/plugins/dom010-preview-v5-fixture/index.js",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bbe16bf51198ba407e002ea8a2167ecf46f3d29e"
+    },
+    {
+      "path": "netlify/plugins/dom010-preview-v5-fixture/manifest.yml",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3ed187e2a7ff0857a3d7c1eec6b7829d3a689c1c"
+    },
+    {
+      "path": "netlify/plugins/dom010-preview-v5-fixture/package.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4ee62d9120165902a5b60151afe6426cf98672d1"
+    },
+    {
+      "path": "ops/branch-dispositions-development.json",
+      "status": "only_main",
+      "mainBlob": "8880052a1a0da410737c936f7738d4c2b6ff20e4",
+      "developmentBlob": null
+    },
+    {
+      "path": "ops/branch-dispositions.json",
+      "status": "different",
+      "mainBlob": "bd600ca3242923ff888c3eeea35a71ef9973500d",
+      "developmentBlob": "5419da46988f7774681a093fbbecbc574b200972"
+    },
+    {
+      "path": "ops/branch-hygiene-batch.json",
+      "status": "different",
+      "mainBlob": "b7a89c99a76d437aa4fd306300d776a84ccab821",
+      "developmentBlob": "f6893a2cde9a0819265ea409aca70230fbd4300d"
+    },
+    {
+      "path": "ops/branch-hygiene-development-batch.json",
+      "status": "only_main",
+      "mainBlob": "0e4a329a1e36a5897772dfe5597cd55ace0d5410",
+      "developmentBlob": null
+    },
+    {
+      "path": "ops/branch-hygiene-development-retirement.json",
+      "status": "only_main",
+      "mainBlob": "9a70a44b9a6597ee819deefd80cc25deba313ba1",
+      "developmentBlob": null
+    },
+    {
+      "path": "ops/development-aux-retirement-batch-a2.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4c54fa5bb4d7eb542442439d70594770d9a760b5"
+    },
+    {
+      "path": "ops/development-aux-retirement-batch.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fc1614cf9ded7e05d10c1461ed7489a0026552cb"
+    },
+    {
+      "path": "ops/development-main-authority-policy.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b4d000d2d594245b2592f4a0d847deeb649d887b"
+    },
+    {
+      "path": "ops/development-pr-branch-archive-manifest.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "59b6ffd11864f532dedfe102777dc178cf8ec1d6"
+    },
+    {
+      "path": "ops/development-pr-branch-transition.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fcc4d656bd79e3ae350c83e35bac86a03bc5ce73"
+    },
+    {
+      "path": "ops/development-pr-closure-transition.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "30c581a70f0fbf3097b5ddbf64a0df0a2114f22b"
+    },
+    {
+      "path": "ops/development-retirement-batch.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ecfddfec773a9de057a1ea627459d0fb184a6ccf"
+    },
+    {
+      "path": "ops/development-retirement-history.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4ccf4c4c82f60ec80eb6f87eaf97e4a617db4990"
+    },
+    {
+      "path": "scripts/ci/compare-clean-publish-builds.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7f538bb87510fa0763602c4a77f83bb7a9019dbd"
+    },
+    {
+      "path": "scripts/ci/dom010-preview-v5-fixture-attest.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "54d686c7edf3e820dd436fb09e64892ff2dc20ed"
+    },
+    {
+      "path": "scripts/ci/dom010-preview-v5-fixture.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "33608683f0cb25061dddb4e8f9af91ba1dd79ee4"
+    },
+    {
+      "path": "scripts/verify-design-system-reference-pin.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "de26059dbf92dfea2d334dbc7a6d5cadf66a0901"
+    },
+    {
+      "path": "tests/access-buyer-grant-lifecycle.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1e009e2ff20ff0cd31c3b118b0e67f8deba5a5f2"
+    },
+    {
+      "path": "tests/admin-hierarchy-browser.cjs",
+      "status": "different",
+      "mainBlob": "23273f7db5824f2d3fbd1ec7f120067d3587bf41",
+      "developmentBlob": "41f13726acdecd4b92eebc4994e97d84b2d4c6c3"
+    },
+    {
+      "path": "tests/admin-v5-save-browser.cjs",
+      "status": "different",
+      "mainBlob": "a8c7deb4a3b0d44625925b198a0ee21df899118f",
+      "developmentBlob": "4447b24a47e2634b279a27878dd8f9dde49a8be1"
+    },
+    {
+      "path": "tests/arc03c-historical-prototype-guards.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0e00085c8713f4f5ca22403b6c0e296048d0850b"
+    },
+    {
+      "path": "tests/arc03c-source-authority.test.mjs",
+      "status": "different",
+      "mainBlob": "daf244da63e8154aa84fed57570f3a9d0200e1c7",
+      "developmentBlob": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995"
+    },
+    {
+      "path": "tests/arc13_line_ending_normalization_test.py",
+      "status": "different",
+      "mainBlob": "c2d41bdbc2d9f9ffbf6478079de4ca80c53369f2",
+      "developmentBlob": "5c6f0462b146f51bc3d0a88a933b787c3c7193ce"
+    },
+    {
+      "path": "tests/buyer-configuration-endpoint.test.mjs",
+      "status": "different",
+      "mainBlob": "e9051dfbb87bbf144edc13833ed7a4971a97e7c1",
+      "developmentBlob": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+    },
+    {
+      "path": "tests/buyer-v5-browser.cjs",
+      "status": "different",
+      "mainBlob": "6bbc864fc24da35a895263521b55d3886f05724f",
+      "developmentBlob": "215e31b5b98cae728daab2390e175cae43bf55f8"
+    },
+    {
+      "path": "tests/ci/access-surface-boundaries.test.mjs",
+      "status": "different",
+      "mainBlob": "d8782ba0c86abca1ec31f0678372a97568796076",
+      "developmentBlob": "877d228c86d9e68840c8a4063bc9ff09a3040f99"
+    },
+    {
+      "path": "tests/ci/assert-local-v5-url.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "aaed49225ee86d8c63913ff55869fa7f05070fc1"
+    },
+    {
+      "path": "tests/ci/ci-v5-nav-css-container-differential.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7f2b6e13e88a463e65afd662f575c8754d6f65fd"
+    },
+    {
+      "path": "tests/ci/config-unlocked-local-diagnostic.mjs",
+      "status": "different",
+      "mainBlob": "74c3eab7ccfa6bd124e7133b04e793b94340edd3",
+      "developmentBlob": "53eb4b850d58a9058d7015c82ca997dea6600823"
+    },
+    {
+      "path": "tests/ci/cp-public-current-role-boundary.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2e76ed15a7c359fabf4897ccdf9da6dd2e6706d9"
+    },
+    {
+      "path": "tests/ci/cp-public-dto-parity.test.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "58c0fbc0268ca45485aa2fa4ff2f76b7aebc6de1"
+    },
+    {
+      "path": "tests/ci/cp-public-session-contract.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5f4e1b83f290f4bf4357355d17f10f3bb7608501"
+    },
+    {
+      "path": "tests/ci/dom010-preview-v5-fixture.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8e3250552320ed697686fe1d50abbe86d2172be4"
+    },
+    {
+      "path": "tests/ci/legacy-v5local-dto-parity.test.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "316a2461372c354853b6014dbea786c8d68d8980"
+    },
+    {
+      "path": "tests/ci/local-buyer-config-fixture.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "fa1012f7d721c8a643a099b2fb4d2bd7525e170e"
+    },
+    {
+      "path": "tests/ci/local-buyer-config-server-contract.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "88322a1ed7dbd7fe5f170e8ea683e67c7ea7d45b"
+    },
+    {
+      "path": "tests/ci/local-buyer-config-server.mjs",
+      "status": "different",
+      "mainBlob": "7331bf690fce947554595e3326ab6a92a5dc7be9",
+      "developmentBlob": "9c37286eb9eafccf0c57e1dd055f5d09df146245"
+    },
+    {
+      "path": "tests/ci/nav-flow-responsive-crossbrowser.cjs",
+      "status": "different",
+      "mainBlob": "becdd2227abf491470587befeaab3fa12b1f3f28",
+      "developmentBlob": "8a4e200863f5d631c0799ba1501021451f07e00d"
+    },
+    {
+      "path": "tests/ci/nav-label500-invariant.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "663bee6f391bfa2558a586d1ef0aa9941c49a49f"
+    },
+    {
+      "path": "tests/ci/prepare-local-v5-browser.sh",
+      "status": "different",
+      "mainBlob": "74ad21559161765feadfb0c0b4e1b655a3f9b2be",
+      "developmentBlob": "78954f67bac3ea1b2661da2897726d007949e86b"
+    },
+    {
+      "path": "tests/ci/preview-identity-attestation.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "eca74f1c70a9e3bda616c9b568da6f8a8d768901"
+    },
+    {
+      "path": "tests/ci/preview-identity-attestation.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "110ea7c72baa2a62861f3979954da2103150c2e9"
+    },
+    {
+      "path": "tests/ci/public-navigation-semantic-browser.mjs",
+      "status": "different",
+      "mainBlob": "89df67df3b8abcf79d08219fe211328f56d451c4",
+      "developmentBlob": "00b185ae7651319b9a0e972c49df04652b1ff112"
+    },
+    {
+      "path": "tests/ci/public-text-contrast-semantic.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "af032a7a6b7ff993dee95c4c6283b6e2e31c0cca"
+    },
+    {
+      "path": "tests/ci/stop-local-v5-browser.sh",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5691bf1d22d1ca93d714aa804c8879d6a8c38bec"
+    },
+    {
+      "path": "tests/ci/test-impact-selector.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2765284509d53fce29dba6d540eb713f2ec7424b"
+    },
+    {
+      "path": "tests/ci/ux04-geometry-focus-v5.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0ee2ac8db96066232f7c9ac43146c302569a3c0d"
+    },
+    {
+      "path": "tests/ci/v5-local-hit-target-semantic.cjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2fb8cfe33fb840fd4b2b4e76680a83bc5b6931cb"
+    },
+    {
+      "path": "tests/ci/viewer-base-price-trigger-contract.test.cjs",
+      "status": "different",
+      "mainBlob": "a620815ba2ef26b973ed0a0813a7142aa20d757c",
+      "developmentBlob": "52e0abe7df34398eeed11af9cff5b3c71f918425"
+    },
+    {
+      "path": "tests/ci/vis002-context-browser.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "6978441c53140a3d4444235b993b158bd133df25"
+    },
+    {
+      "path": "tests/ci/vis002-family-state-browser.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "195c4f3d3922880ad2ee63c3783ed11bf2bb76cb"
+    },
+    {
+      "path": "tests/ci/workflow-inventory.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8b505ab02a11d05e6f443a71bdb49e7648a8d528"
+    },
+    {
+      "path": "tests/design-system-computed-style-readonly-audit.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bce303b4fd7c1dc8281f5fbdf3efc09d357fb5d7"
+    },
+    {
+      "path": "tests/design-system-reference-pin.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5a7262b95dd7e207ed70cf7f9f2408f018083108"
+    },
+    {
+      "path": "tests/how-accordion-grid-browser-gate.mjs",
+      "status": "different",
+      "mainBlob": "3012904473e0071b29c34ecc39f602ccb3b3c7e5",
+      "developmentBlob": "ff94b32e9fc1f738526adcdd99d7574333a8452a"
+    },
+    {
+      "path": "tests/keyboard-browser.cjs",
+      "status": "different",
+      "mainBlob": "0186edeb4130bc34c1d7ce96a6faa7ac7d8c2e29",
+      "developmentBlob": "c1c77436d5272f3386bbf55c957b019ee8c1e605"
+    },
+    {
+      "path": "tests/migration-inspector.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "abe491f840c82b12e93c578442a9c548f47f8a5a"
+    },
+    {
+      "path": "tests/mobile-pip-main-browser.cjs",
+      "status": "different",
+      "mainBlob": "5da25222742478350e69021f8c62d2e4e4f6a030",
+      "developmentBlob": "3944a5159adc46c727245c73af0f0682c018869a"
+    },
+    {
+      "path": "tests/private-menu-logout-browser.cjs",
+      "status": "different",
+      "mainBlob": "0229889772dfa8ff1e2ba3edbb0494446aeec5d6",
+      "developmentBlob": "adc7f8d1ad40e9b28719aa5171f18d84e4044f15"
+    },
+    {
+      "path": "tests/public-image-fallback-browser.mjs",
+      "status": "different",
+      "mainBlob": "bffeef3dcb5ca9490d0c36d94693fd0f2e07e2ff",
+      "developmentBlob": "192b823e5a90861de701e994dba2e9d0529d8f0b"
+    },
+    {
+      "path": "tests/public-pages-smoke.cjs",
+      "status": "different",
+      "mainBlob": "bd30d27bc65dd15030e3347030fd499218fd679f",
+      "developmentBlob": "328f9d9769c6ae8cb94f238c3c8171b279465752"
+    },
+    {
+      "path": "tests/stone-browser.cjs",
+      "status": "different",
+      "mainBlob": "6e7c083fff0087aea94df5ad5d8dbd0c652f6da8",
+      "developmentBlob": "2c205828b4603d87bf396e9061d26c81380ba1ac"
+    },
+    {
+      "path": "tests/test_branch_hygiene_merged_pr_cleanup.py",
+      "status": "different",
+      "mainBlob": "63913273315793e3df12e48375ebb7d4ca27d731",
+      "developmentBlob": "c90bf6795375a7028d0526ebd0ece8e2b9ef9d20"
+    },
+    {
+      "path": "tests/test_branch_hygiene_retry.py",
+      "status": "different",
+      "mainBlob": "05170a9a766ab07936caf0f3da875f697746ffc4",
+      "developmentBlob": "bdc133d0ed038651004d206f3302b0fc8a6b4a62"
+    },
+    {
+      "path": "tests/test_branch_hygiene_squash.py",
+      "status": "different",
+      "mainBlob": "7a51fac7b0b8ab525ade3fb8e4baae5ba0fc58f8",
+      "developmentBlob": "9fd51d4bb6e3926a01084cec45071ac6b1c5fa83"
+    },
+    {
+      "path": "tests/test_development_access_dto_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ffdac8a72821e0f36eea2d5b3ff8de3a403ebb2c"
+    },
+    {
+      "path": "tests/test_development_asset_provenance.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "aaf99c83d9fddb737e55bf2e026ef1a7fd105230"
+    },
+    {
+      "path": "tests/test_development_ci_auth_lineage.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "034f9a7b2cc2e6eed66d8d43caf2b81e3c64f41e"
+    },
+    {
+      "path": "tests/test_development_ci_baseline_cluster.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a986497422e2c24fd70fafcb24aca57ee0a95e12"
+    },
+    {
+      "path": "tests/test_development_ci_nav_css_causality.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "804b71db46826617e106770023de18f4d2cc86dd"
+    },
+    {
+      "path": "tests/test_development_ci_nav_legacy.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cf6adcba315c84401a4c792f629036a877fcc80c"
+    },
+    {
+      "path": "tests/test_development_ci_v5_local_provenance.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "95c5f294e7ca2a2c861e22c4425b57c0a091c2e6"
+    },
+    {
+      "path": "tests/test_development_ci_v5_nav_clean.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "420139814786f36116203f331bfaa252fc2d1622"
+    },
+    {
+      "path": "tests/test_development_ci_v5local_semantic.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "417c37cef35c754315a0712044efcad1f675a2dc"
+    },
+    {
+      "path": "tests/test_development_cp_public_family.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "28135e3f839c77cce5ad14a080feacb681de81f5"
+    },
+    {
+      "path": "tests/test_development_cp_public_lineage.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7138b06f8020ed7addab4af97128e59e43e4e38e"
+    },
+    {
+      "path": "tests/test_development_cp_public_prs_175_180.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "27daa63f9c50cdeb0dbe745c08052cd449812b44"
+    },
+    {
+      "path": "tests/test_development_cpux_cluster.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e7d1394ab56f35b14916e97aa4be2e905ba502b6"
+    },
+    {
+      "path": "tests/test_development_cpux_main_v5.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "52108d4198a48beaaba834b1df44168ee47317af"
+    },
+    {
+      "path": "tests/test_development_ds05a_snapshot.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "cafe79b09527e338f84042b07e7bf0340897c5ac"
+    },
+    {
+      "path": "tests/test_development_flow_v5_fixture.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d80eb359ec0329adc3d7a79ebbe1ff6472cb26d8"
+    },
+    {
+      "path": "tests/test_development_main_authority_public.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "97715c76439112af0444927a45996083f3f31377"
+    },
+    {
+      "path": "tests/test_development_nav_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "bc9c7775c953a60519e530e9f3f5cfcacf627626"
+    },
+    {
+      "path": "tests/test_development_pr_ancestors_vis002c.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "e3dfe730cb90bf74e10069ea1193fbb8b9c0b0c4"
+    },
+    {
+      "path": "tests/test_development_pr_roster_transition.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a081365195639019fd2c7ca7b00f422de5f368c2"
+    },
+    {
+      "path": "tests/test_development_public_dto_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1f6b021f54e023909155dda6d47a21838749e99d"
+    },
+    {
+      "path": "tests/test_development_scene_asset_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "85fc5b4989e4caff49839e65f52c7160cc593bb8"
+    },
+    {
+      "path": "tests/test_development_ux04_authority.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7d534f4a0b13d66dfce6ee1a19d0b5bebdab0e07"
+    },
+    {
+      "path": "tests/test_development_viewer_price_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "5eeea0ca3941fca4a88517ae3b2dfecbbf68eb02"
+    },
+    {
+      "path": "tests/test_development_vis002_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "3fa6057a6e92d41d52a1aff09e2ec906ecbd9486"
+    },
+    {
+      "path": "tests/test_development_vis002_cluster.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8a9159843ea0a92e5d5b2bb8f1feb6f02ebb3f76"
+    },
+    {
+      "path": "tests/test_development_vis002c_triad.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "67fbdf0d5cb7b14757167fba6a372e3e413b8974"
+    },
+    {
+      "path": "tests/ui-theme-browser.cjs",
+      "status": "different",
+      "mainBlob": "282fb1b71210d19727d8a336998b09241ede655c",
+      "developmentBlob": "88c30c62222a85eecf5cc5329e913f2d4bd99385"
+    },
+    {
+      "path": "tests/ui-theme-contract.cjs",
+      "status": "different",
+      "mainBlob": "9cd680de5be788c41423f7b0eefcc1f716fb7aa9",
+      "developmentBlob": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb"
+    },
+    {
+      "path": "tests/viewer-base-price-browser-gate.mjs",
+      "status": "different",
+      "mainBlob": "41743bf76790625fbab7bf6660abae6c11fd1797",
+      "developmentBlob": "f0a2498dc88e87157abeb55c7841121facb2274a"
+    },
+    {
+      "path": "tests/viewer-base-price-publication.test.cjs",
+      "status": "different",
+      "mainBlob": "fc314105529ba50edc86ca3c51109fe12c0dbe43",
+      "developmentBlob": "eca4b750a22f708a6dc705464b67e63702b7af70"
+    },
+    {
+      "path": "tests/viewer-secondary-header-browser-gate.mjs",
+      "status": "different",
+      "mainBlob": "e57e22a97d6821812c606a327e43e934ebf97bdc",
+      "developmentBlob": "2c7cb1a7ce0cce1869d4dc6979ec9a541db01332"
+    },
+    {
+      "path": "tests/vis002c-v03-scoped-raster.mjs",
+      "status": "different",
+      "mainBlob": "90a5e1b9dedcffb82091a453b59ec55a084337d1",
+      "developmentBlob": "f694c6671ded54dbe9391ae9e8766de741dc0116"
+    },
+    {
+      "path": "tools/arc13/README.md",
+      "status": "different",
+      "mainBlob": "f68bff143d79ddec54a85d1dcb4ff4ceccfd8b94",
+      "developmentBlob": "6f76a83dca63313cab222cb35e679d11e1199539"
+    },
+    {
+      "path": "tools/arc13/scan-js-sinks.mjs",
+      "status": "different",
+      "mainBlob": "e27db53928431333eaa4eef4adf200c01fccb8bd",
+      "developmentBlob": "857b78475721045e22344156a0b11ae4d535b7e4"
+    },
+    {
+      "path": "tools/arc13/ui-copy-contract.test.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "8f67755d5e6f2ee1fbca83489745dbaa58754b88"
+    },
+    {
+      "path": "tools/arc13/validate-reviewed-dispositions.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ee548c4b36216508d66fa121530d88cb1e544182"
+    },
+    {
+      "path": "tools/branch_hygiene_apply.py",
+      "status": "different",
+      "mainBlob": "1790413d55a011056db533a6b5a2ef58aea56db1",
+      "developmentBlob": "71d5db648a693f870bb16c2432c515d391c757b5"
+    },
+    {
+      "path": "tools/branch_hygiene_plan.py",
+      "status": "different",
+      "mainBlob": "3c7a5786df0cc3b0a58f40478c9f817c8a19bdc9",
+      "developmentBlob": "e669719687f72f751f67c77b73659968ef1e2817"
+    },
+    {
+      "path": "tools/ci/build-workflow-inventory.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1fd3bee9c5b541fd02027dd14a3a4f105881f50e"
+    },
+    {
+      "path": "tools/ci/select-test-bundles.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7f73e387128ca3afac773a9a858ec8175e8b2a56"
+    },
+    {
+      "path": "tools/ci/test-impact-bundles.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "45031905f6456dcb173b0bd48f3e04cd5ff44fef"
+    },
+    {
+      "path": "tools/ci/tst-002-buyer-boundary-crosswalk.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "44128432d05970da22aac3c7f0adb0e5a2b879ad"
+    },
+    {
+      "path": "tools/ci/tst-004-mask-assertion-crosswalk.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "af6f62a12117ff817477cebde57c3e23993e8802"
+    },
+    {
+      "path": "tools/ci/tst-004-public-navigation-crosswalk.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "1eaf8d2d63a506cc25fbb509e4f3d980fc20c44a"
+    },
+    {
+      "path": "tools/development_a11y_fallback_semantic_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "993a63e2ad9a92e45ea9c0527336b5eac5bcb6db"
+    },
+    {
+      "path": "tools/development_access_dto_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ca80dfc8da9119da04b91cd2a20600138153e25d"
+    },
+    {
+      "path": "tools/development_arc03_prototype_semantic_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ee21c61226091727552bb82ef40bdfce5e3ec903"
+    },
+    {
+      "path": "tools/development_asset_provenance_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f5a1cef7e04345688348e727caf96ad13848d572"
+    },
+    {
+      "path": "tools/development_nav005_semantic_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b986587af7b82fd4b65dbdf30999796548df676e"
+    },
+    {
+      "path": "tools/development_nav_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "db4769b77ad3360b42cbe1d09b29552af0e797a2"
+    },
+    {
+      "path": "tools/development_public_dto_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9c0da26090b8d96ae05f1e040802115d7418797d"
+    },
+    {
+      "path": "tools/development_public_menu_semantic_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "696e2e9bff0aeb92b6034f03b941b358b2f41db9"
+    },
+    {
+      "path": "tools/development_scene_asset_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d4ecc2d530850988b83535c71a5cf8de0719451e"
+    },
+    {
+      "path": "tools/development_viewer_price_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "f471817f04e7d4892b4140e3a920bd187940c421"
+    },
+    {
+      "path": "tools/development_vis002_aux_retire.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "956a5dcdabf2c42c121ad1f90041a426f0d47a58"
+    },
+    {
+      "path": "tools/development_vis002_reference_pin_audit.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "853256ec95ab7f60f6bb42bbc0e3d713e104ddeb"
+    },
+    {
+      "path": "tools/historical_pr_retention.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "808ec6bed86a1364a9aa5183c748fa5e49ce7844"
+    },
+    {
+      "path": "tools/m2d_ops/DESIGN.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "9cd80c3b5d8e16adf74ceb61eb0cb3d70eb97b0a"
+    },
+    {
+      "path": "tools/m2d_ops/README.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "94f65b3c439c0ae65331f16a3780696b1b3437c5"
+    },
+    {
+      "path": "tools/m2d_ops/SOURCE-READBACK.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "070787ccca49d4f4795da8bbc56810c5c68153b9"
+    },
+    {
+      "path": "tools/m2d_ops/demo.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "ebda15cb40fc7675d4fe6bf84d79c4c3009daa10"
+    },
+    {
+      "path": "tools/m2d_ops/examples/demo-handover.md",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "4f862be960dd38c5547d1c61b5afeee5efee1365"
+    },
+    {
+      "path": "tools/m2d_ops/examples/notes.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "812b491d5398dfeb31e5934cf12814e1ec07a48d"
+    },
+    {
+      "path": "tools/m2d_ops/ops.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "a24cdf664af8dbf266e67d8c7200b8c779e16c33"
+    },
+    {
+      "path": "tools/m2d_ops/pilot-v5-notes.json",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "d2ad52de062f1e554351a84888f26660f8fd44c9"
+    },
+    {
+      "path": "tools/m2d_ops/sync_readback.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "b0e49339ad8db414f8da0b03988f2f6ff0fa7680"
+    },
+    {
+      "path": "tools/m2d_ops/tests/test_ops.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "2234f4cc7e37e0367ae402e13abdca4930e2609e"
+    },
+    {
+      "path": "tools/m2d_ops/tests/test_sync_readback.py",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "7a0f71f2375b16b24d91d4212c2ece979bc3e9e0"
+    },
+    {
+      "path": "tools/migration-inspector.mjs",
+      "status": "only_development",
+      "mainBlob": null,
+      "developmentBlob": "0d862e435898daa8443ada12f7d093c5ab6232bc"
+    }
+  ],
+  "previousCapture": {
+    "capturedAt": "2026-12-02T22:17:43Z",
+    "refs": {
+      "main": {
+        "commit": "7ed8afca55270793ba2e1efc1e29226c86624706",
+        "tree": "7049a004ec119c089741e5aae05685009ff49738",
+        "fileCount": 833
+      },
+      "development": {
+        "commit": "4f3492be0e11b17ac17e36887627d78890dea0b2",
+        "tree": "f35f16a202db756695c375246ace74d4d7918021",
+        "fileCount": 1363
+      }
+    },
+    "changes": {
+      "developmentAddedPaths": [
+        "app/admin/admin-tabs-keyboard.js",
+        "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
+        "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
+        "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
+        "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
+        "docs/architecture/cmp-family-readback-2026-12-02.md",
+        "docs/architecture/css-01-uncertain-cases-2026-12-02.json",
+        "docs/architecture/git/cmp-004-nav005-current-readback-2026-12-02.md",
+        "docs/architecture/git/git-003-config-v5-buyer-readback-2026-12-02.md",
+        "docs/architecture/git/git-003-public-pages-navigation-readback-2026-12-03.md",
+        "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
+        "docs/architecture/git/git-003-viewer-mask-family-readback-2026-12-02.md",
+        "docs/architecture/git/git-008-main-development-tree-diff-2026-12-02.json",
+        "docs/architecture/git/git-023-production-readback-2026-12-03.md",
+        "docs/architecture/git/git-023-served-hash-readback-2026-12-03.md",
+        "docs/architecture/git/md-008-family-reconciliation-map-2026-12-02.md",
+        "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json",
+        "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
+        "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0702Z.json",
+        "docs/architecture/inventories/md-001-post-884-readback-2026-12-03.json",
+        "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json"
+      ],
+      "developmentModifiedPaths": [
+        ".github/PULL_REQUEST_TEMPLATE.md",
+        ".github/workflows/app-build-purity.yml",
+        ".github/workflows/development-public-contrast-semantic.yml",
+        ".github/workflows/development-vis002-context-audit.yml",
+        ".github/workflows/flow-layout-browser.yml",
+        "app/admin.html",
+        "architecture/arc13/ui-text-candidates.json",
+        "docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json",
+        "docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json",
+        "docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json",
+        "docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md",
+        "docs/architecture/plan-v0.9-execution-register.json",
+        "scripts/ci/compare-clean-publish-builds.mjs",
+        "tests/admin-hierarchy-browser.cjs",
+        "tests/admin-v5-save-browser.cjs",
+        "tests/ci/public-navigation-semantic-browser.mjs",
+        "tests/ci/public-text-contrast-semantic.mjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/keyboard-browser.cjs",
+        "tests/viewer-base-price-browser-gate.mjs",
+        "tests/viewer-base-price-publication.test.cjs"
+      ],
+      "developmentRemovedPaths": [],
+      "mainModifiedPaths": [
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/viewer-base-price-browser-gate.mjs",
+        "tests/viewer-base-price-publication.test.cjs"
+      ],
+      "mainAddedPaths": [],
+      "mainRemovedPaths": [],
+      "newlyDivergentSharedPath": [
+        "tests/viewer-base-price-publication.test.cjs"
+      ]
+    }
+  }
+}

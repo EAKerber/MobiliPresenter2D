@@ -1865,9 +1865,24 @@
           "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0456Z.json",
           "sha": "8af1881c667d4822b2af2df05ab097c68735a161",
           "detail": "Current direct tree comparison at main@03245cd/tree 205aa245 and development@41547217/tree 56077cad: 6 files only on main, 547 only on development, 99 shared paths with different blobs and 728 shared identical blobs. The six main-only files are two development-branch hygiene workflows, three corresponding hygiene manifests and a dated ARC-13 main inventory. Commit ancestry is 68 main-only versus 979 development-only from 221b54b2. This updates only the structural comparison; the exact-head hosted WebKit carousel readback and NAV-005 branch-base trigger mapping remain outstanding."
+        },
+        {
+          "source": "docs/architecture/git/git-008-main-development-tree-diff-2026-12-03.json",
+          "sha": "56174252bbafd81788f88cbd6092965145f6154f",
+          "detail": "Captura estrutural recursiva completa em main@03245cd/tree 205aa245 e development@5617425/tree 0b44ddbd: 833/1.384 arquivos; 6 só em main, 557 só em development e 99 blobs compartilhados divergentes (662 diferenças). Compare de commits: 68 main-only e 1.003 development-only desde 221b54b2; não representa funcionalidade nem recomenda merge integral. Desde a captura de 02/12 development adicionou 21 paths e alterou 21 blobs; main alterou três testes de preço do Viewer; tests/viewer-base-price-publication.cjs tornou-se a divergência compartilhada adicional."
+        },
+        {
+          "source": "docs/architecture/git/git-003-public-pages-navigation-readback-2026-12-03.md",
+          "sha": "56174252bbafd81788f88cbd6092965145f6154f",
+          "detail": "Medição hospedada Chromium nos deploys exatos READY: development 6b11b2cc/5617425 com scrollWidth 739 e borda final em 739,316 px; main 6b10e7c2/03245cd com scrollWidth 742 e borda em 739,316 px; ambos dentro da tolerância ±8 px. Gate #171 passou 124 casos Chromium/WebKit usando os mesmos blobs atuais de CSS/teste, mas serviu apenas a app local. NAV-005 continua base-main; o gate dedicado development cobre PR/push development; não há readback WebKit no deploy hospedado."
+        },
+        {
+          "source": "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
+          "sha": "56174252bbafd81788f88cbd6092965145f6154f",
+          "detail": "Reclassificação do delta de 02/12: 21 paths novos em development (20 docs/evidências e app/admin/admin-tabs-keyboard.js, fora de páginas públicas) e uma divergência de teste do Viewer (DOM-010/TST-011). A regra mobile de .environment-track permanece o único candidato CSS observado neste recorte; a diferença hospedada está dentro da tolerância e WebKit hospedado continua desconhecido. Nenhum port funcional selecionado; GIT-003 permanece parcial."
         }
       ],
-      "nextAction": "Medir no Deploy Preview do head exato de development o início/fim e a distância residual do carrossel de ambientes em WebKit, comparando a regra de .environment-track com main; mapear os gatilhos NAV-005 por branch-base antes de qualquer mudança nos workflows. O delta estrutural atual não autoriza merge integral da árvore."
+      "nextAction": "A captura exata em 2026-12-03 atualiza o mapa completo e classifica o delta recente; o candidato público restante é .environment-track. O Chromium hospedado exato ficou dentro da tolerância e o WebKit passou apenas no runner local com blobs de CSS/teste idênticos ao head atual. Obter evidência WebKit no deploy hospedado exato sem relaxar o bloqueio de rede do gate local; em paralelo continuar a disposição semântica das famílias restantes. Manter main estável e não integrar a árvore inteira."
     },
     {
       "order": 27,
