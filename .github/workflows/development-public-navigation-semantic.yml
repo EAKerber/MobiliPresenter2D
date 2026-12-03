@@ -50,6 +50,7 @@ on:
       - '!architecture/generated/primary-pages.manifest.json'
       - 'scripts/compile-primary-pages.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/md002-arc-obligation-matrix.test.mjs'
       - 'tests/public-cutover-contract.cjs'
       - 'tests/ui-theme-focus-token-contract.cjs'
       - 'app/core/ui-theme.js'
