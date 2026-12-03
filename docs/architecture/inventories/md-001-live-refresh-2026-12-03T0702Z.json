@@ -1,0 +1,347 @@
+{
+  "schema": "M2D-125ID-MD001-live-refresh/1",
+  "capturedAt": "2026-12-03T07:02:39Z",
+  "repositories": {
+    "product": {
+      "name": "EAKerber/MobiliPresenter2D",
+      "main": {
+        "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+        "tree": "205aa24569bb064eed8ef38d0fbe85ac350bc058"
+      },
+      "development": {
+        "sha": "d18cdaa800a808c50f5026811cef23d409c53895",
+        "tree": "2b79b56b5921183e669b2fce9d4b45337767325e"
+      },
+      "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95"
+    },
+    "designSystem": {
+      "name": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "main": {
+        "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+        "tree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c"
+      },
+      "branches": [
+        {
+          "name": "codex/css01-config-uncertainty-20261203",
+          "sha": "b7db065e02a215cf8577f4c48aebeccc1dfd835c"
+        },
+        {
+          "name": "main",
+          "sha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c"
+        },
+        {
+          "name": "proposal/ds-hygiene-vnext-batch-20261128",
+          "sha": "d4a2b205d00bb850da55c1369f3e1092c8d4a8a8"
+        }
+      ],
+      "openPullRequests": [
+        {
+          "number": 149,
+          "title": "docs(css-01): classify 98 historic config uncertainty rows",
+          "head": "codex/css01-config-uncertainty-20261203",
+          "headSha": "b7db065e02a215cf8577f4c48aebeccc1dfd835c",
+          "base": "main"
+        }
+      ]
+    }
+  },
+  "productRefs": [
+    {
+      "name": "codex/css04-viewerhint-complete-20261202",
+      "sha": "04565c8123c1e10382be738a6e1cdc273352ad04",
+      "pullRequest": null,
+      "merged": false
+    },
+    {
+      "name": "codex/css04-viewerhint-final-20261202",
+      "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+      "pullRequest": 784,
+      "merged": false
+    },
+    {
+      "name": "codex/dom010-preview-v5-fixture-20261129",
+      "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+      "pullRequest": 634,
+      "merged": false
+    },
+    {
+      "name": "codex/md002-admin-buyer-obligation-audit-20261130",
+      "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb",
+      "pullRequest": null,
+      "merged": false
+    },
+    {
+      "name": "codex/tst001-exact-ref-inventory-20261126",
+      "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+      "pullRequest": 521,
+      "merged": false
+    },
+    {
+      "name": "development",
+      "sha": "d18cdaa800a808c50f5026811cef23d409c53895"
+    },
+    {
+      "name": "main",
+      "sha": "03245cd333ec74a261bdc234dc3af2113514a559"
+    }
+  ],
+  "pullRequestAndIssueReadback": {
+    "productOpenPullRequests": [],
+    "productOpenIssues": [
+      {
+        "number": 232,
+        "title": "[CI-BASELINE-01][P1][Browser] Gates do Configurador falham antes do bootstrap, inclusive na main"
+      },
+      {
+        "number": 229,
+        "title": "[ROADMAP][Prioridade] Execução sequencial dos ajustes de 21/10 — login, Viewer e Como funciona"
+      },
+      {
+        "number": 228,
+        "title": "[P2][Admin→Viewer][Decisão aprovada] Publicar preços base com controle global desligado por padrão"
+      },
+      {
+        "number": 227,
+        "title": "[P2][Viewer][Editorial] Valorizar benefícios e fixar dimensões no rodapé do resumo"
+      },
+      {
+        "number": 225,
+        "title": "[P1][Viewer][NAV-005] Implementar cabeçalho homologado de profundidade 2 (navegação contextual)"
+      },
+      {
+        "number": 222,
+        "title": "[Bug][Acesso] Endpoint da sessão temporária retorna 404 em produção"
+      },
+      {
+        "number": 218,
+        "title": "[NAV-005] Alinhar cabeçalho público compacto ao padrão homologado"
+      },
+      {
+        "number": 216,
+        "title": "[A11y][Visual] Aplicar pares claros homologados nos textos informativos públicos"
+      },
+      {
+        "number": 215,
+        "title": "[Bug][Landing] Primeiro clique no menu pode ser interceptado pela abertura da página"
+      },
+      {
+        "number": 213,
+        "title": "[P0] [Bug][Navegação] Menu pode exibir estado de sessão desatualizado após login"
+      },
+      {
+        "number": 212,
+        "title": "[P0] [Bug][Admin] Falha intermitente ao carregar dados após login"
+      },
+      {
+        "number": 208,
+        "title": "[DS-04][Auditoria] Lacunas estáticas de cobertura light/dark no DOM e CSS"
+      },
+      {
+        "number": 207,
+        "title": "[Backlog][DS-03] Landing — comunicar 'Em breve' nos ambientes sem viewer"
+      },
+      {
+        "number": 206,
+        "title": "[Backlog][DS-01] Vistas técnicas — variante SVG dark com fundo escuro e cotas claras"
+      },
+      {
+        "number": 205,
+        "title": "[Backlog][DS-01] Viewer — cards de detalhes devem aderir ao dark mode"
+      },
+      {
+        "number": 192,
+        "title": "FOCO ATUAL — CP-PUBLIC: Identity Netlify e acesso temporário"
+      }
+    ],
+    "productClosedUnmergedReadback": [
+      {
+        "number": 634,
+        "state": "closed",
+        "merged": false,
+        "head": "codex/dom010-preview-v5-fixture-20261129",
+        "headSha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+        "base": "main",
+        "supersededBy": 798,
+        "supersedingMerge": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa"
+      },
+      {
+        "number": 521,
+        "state": "closed",
+        "merged": false,
+        "head": "codex/tst001-exact-ref-inventory-20261126",
+        "headSha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+        "base": "development"
+      },
+      {
+        "number": 784,
+        "state": "closed",
+        "merged": false,
+        "head": "codex/css04-viewerhint-final-20261202",
+        "headSha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+        "base": "development",
+        "supersededBy": 785,
+        "supersedingMerge": "4fce34f5ce7d99e2bb7084c35a48106738bac726"
+      }
+    ]
+  },
+  "branchLineage": {
+    "counts": {
+      "productRefs": 7,
+      "codexRefs": 5,
+      "mergedPullRequestHeads": 0,
+      "closedUnmergedHeads": 3,
+      "refsWithoutPullRequest": 2
+    },
+    "retained": [
+      {
+        "branch": "codex/css04-viewerhint-complete-20261202",
+        "sha": "04565c8123c1e10382be738a6e1cdc273352ad04",
+        "pullRequest": null,
+        "relationToDevelopment": {
+          "ahead": 1,
+          "behind": 82,
+          "changedPaths": [
+            "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json"
+          ]
+        },
+        "reason": "Preserve the unique runtime reconciliation JSON as evidence candidate; disposition awaits content-level reconciliation with the current CSS-04 report/register pointer."
+      },
+      {
+        "branch": "codex/css04-viewerhint-final-20261202",
+        "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+        "pullRequest": 784,
+        "merged": false,
+        "relationToDevelopment": {
+          "ahead": 2,
+          "behind": 85,
+          "changedPaths": [
+            "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+            "docs/architecture/plan-v0.9-execution-register.json"
+          ]
+        },
+        "reason": "Closed unmerged and superseded by #785; preserve provenance until the unique report's disposition and register citation are reconciled."
+      },
+      {
+        "branch": "codex/dom010-preview-v5-fixture-20261129",
+        "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+        "pullRequest": 634,
+        "merged": false,
+        "relationToDevelopment": {
+          "ahead": 86,
+          "behind": 985,
+          "changedPathCount": 161
+        },
+        "reason": "Closed unmerged as superseded by #798; preserve original fixture/provenance, do not transplant the divergent branch wholesale."
+      },
+      {
+        "branch": "codex/md002-admin-buyer-obligation-audit-20261130",
+        "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb",
+        "pullRequest": null,
+        "relationToDevelopment": {
+          "ahead": 7,
+          "behind": 205,
+          "changedPaths": [
+            "docs/architecture/metrics/md-003-admin-buyer-obligation-review-2026-11-30.md",
+            "docs/architecture/metrics/md-003-obligation-candidate-ledger-2026-11-30.json",
+            "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+            "docs/architecture/plan-v0.9-execution-register.json"
+          ]
+        },
+        "reason": "Preserve until exact content-level review confirms whether historical measurements or ledger rows are unique; do not copy all four files over later development versions."
+      },
+      {
+        "branch": "codex/tst001-exact-ref-inventory-20261126",
+        "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+        "pullRequest": 521,
+        "merged": false,
+        "relationToDevelopment": {
+          "ahead": 9,
+          "behind": 344,
+          "changedPaths": [
+            ".github/workflows/development-test-impact-plan.yml",
+            "docs/architecture/ci/tst-001-workflow-inventory-2026-11-26.json",
+            "docs/architecture/plan-v0.9-execution-register.json",
+            "tests/ci/workflow-inventory.test.mjs",
+            "tools/ci/build-workflow-inventory.mjs"
+          ]
+        },
+        "reason": "Closed unmerged draft with unique workflow/inventory paths; preserve pending content reconciliation."
+      }
+    ],
+    "decision": "No current branch was deleted in this refresh. Current refs were re-read after the prior cleanup; the five non-base refs remain preserved as unresolved work/evidence."
+  },
+  "treeComparison": {
+    "method": "Direct recursive blob comparison between exact Product main/development tree SHAs; independent of commit ancestry.",
+    "mainFiles": 833,
+    "developmentFiles": 1381,
+    "mainOnlyPaths": 6,
+    "developmentOnlyPaths": 554,
+    "sharedDifferentBlobPaths": 99,
+    "sharedSameBlobPaths": 728,
+    "commitAncestry": {
+      "mainOnlyCommits": 68,
+      "developmentOnlyCommits": 985,
+      "mergeBase": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95"
+    },
+    "interpretation": "Tree/ancestry divergence is structural evidence, not a recommendation to merge all of development into main."
+  },
+  "priorSourceConsumerPairs": {
+    "sourceMap": "docs/architecture/inventories/md-001-issue-source-map-2026-11-30.md",
+    "sourceMapBlob": "3438548ce09a11dcf79046d861510d4234bef5ef",
+    "expressionsParsed": 24,
+    "uniquePaths": 23,
+    "currentMainPins": "all 24 original main pins match current main",
+    "currentDevelopmentPins": "16 original development pins match; the other 8 are replaced by the exact updated pins below, all verified against current development",
+    "updatedDevelopmentPins": [
+      {
+        "path": "netlify/functions/configuration.mjs",
+        "sha": "db1ac92e24824b3ac1510e1fcd90bff21a240de6"
+      },
+      {
+        "path": "tests/admin-v5-save-browser.cjs",
+        "sha": "9151e50922e5d06b8ff2a79ea69477cc1b3f2192"
+      },
+      {
+        "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+        "sha": "ff6c34bea5777f4f2946da287d3380ef9f591124"
+      },
+      {
+        "path": "app/viewer/index.html",
+        "sha": "93724dd32812913a4313da00afd31271576b6779"
+      },
+      {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "sha": "00b185ae7651319b9a0e972c49df04652b1ff112"
+      },
+      {
+        "path": "tests/ui-theme-browser.cjs",
+        "sha": "88c30c62222a85eecf5cc5329e913f2d4bd99385"
+      },
+      {
+        "path": "tests/ui-theme-contract.cjs",
+        "sha": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb"
+      },
+      {
+        "path": "tests/buyer-v5-browser.cjs",
+        "sha": "215e31b5b98cae728daab2390e175cae43bf55f8"
+      }
+    ]
+  },
+  "executionRegister": {
+    "source": "docs/architecture/plan-v0.9-execution-register.json",
+    "blob": "86f1066e4fd15426ede4af7374bec814362f6ede",
+    "atDevelopmentSha": "d18cdaa800a808c50f5026811cef23d409c53895",
+    "reconciliationCounts": {
+      "done": 38,
+      "partial": 67,
+      "unreviewed": 20
+    },
+    "currentDevelopmentTree": "2b79b56b5921183e669b2fce9d4b45337767325e"
+  },
+  "limits": [
+    "This exact refresh reconciles current refs, open PR/issues, tree comparison, retained branch lineage and prior explicit source/consumer blob pins only.",
+    "It does not complete the remaining issue/source/consumer/ARC classification or runtime/visual acceptance required by MD-001.",
+    "Blob identity proves source provenance only; it is not runtime, hosted, accessibility or visual acceptance.",
+    "No main or Production write/deployment occurred."
+  ]
+}
