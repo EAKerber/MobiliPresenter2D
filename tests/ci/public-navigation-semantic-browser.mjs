@@ -120,8 +120,11 @@ for(const [engineName,engine] of ENGINES){
           };
           await assertThemeAccessibleCopy(theme);
           const themeTarget=await themeButton.boundingBox();
+          const measuredThemeTarget=themeTarget
+            ? `${themeTarget.width.toFixed(2)}x${themeTarget.height.toFixed(2)} CSS px`
+            : "missing";
           assert.ok(themeTarget&&themeTarget.width>=43.5&&themeTarget.height>=43.5,
-            id+" shared theme touch target is at least 44 by 44 CSS pixels");
+            id+" shared theme touch target is at least 44 by 44 CSS pixels; measured "+measuredThemeTarget);
           if(width===390&&theme==="dark"){
             await page.emulateMedia({colorScheme:"light"});
             const themeState=()=>page.evaluate(()=>({
