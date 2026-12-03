@@ -431,8 +431,8 @@
         },
         {
           "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
-          "sha": "3da885ccfa1bf575e909f9bb80c94157d3e94934",
-          "detail": "Decision-level ARC-01…16 crosswalk pinned originally to Product development bb43205 and the canonical Design System plan blob 59bb530. Sixteen unique rows map source/delivery, real consumers, exact blob pins, tests/workflows, scope, implementation state, unaudited legacy status and gaps. A focused validator now checks all path pins against the checked-out tree and is wired into the existing public-navigation gate for both PR and development push; exact candidate run remains pending. ARC-09 remains UNKNOWN as a standalone assignment. This is not full atomic coverage or ID completion."
+          "sha": "134a29d5e4580fa26a1d1d26870ec0ad9dd047da",
+          "detail": "Decision-level ARC-01…16 crosswalk pinned originally to Product development bb43205 and the canonical Design System plan blob 59bb530. Sixteen unique rows map source/delivery, real consumers, exact blob pins, tests/workflows, scope, implementation state, unaudited legacy status and gaps. Focused validator checks all path pins against HEAD and runs in the existing public-navigation gate for pull requests and development pushes; exact candidate result is tracked separately. ARC-09 remains UNKNOWN as a standalone assignment. This is not full atomic coverage or ID completion."
         }
       ],
       "nextAction": "Review and integrate the provenance validator only if its existing NAV gate passes on the exact PR and post-merge development heads. Then split decisions with multiple independent consumers/assertions into additional obligation rows, keeping unknowns and avoiding cross-phase duplicates; use the next substantive package to advance confirmed gaps."
