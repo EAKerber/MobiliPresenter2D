@@ -431,7 +431,7 @@
         },
         {
           "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
-          "sha": "a20dbf63a5851ee8d8973bebc883077c3db52b08",
+          "sha": "3da885ccfa1bf575e909f9bb80c94157d3e94934",
           "detail": "Decision-level ARC-01…16 crosswalk pinned originally to Product development bb43205 and the canonical Design System plan blob 59bb530. Sixteen unique rows map source/delivery, real consumers, exact blob pins, tests/workflows, scope, implementation state, unaudited legacy status and gaps. A focused validator now checks all path pins against the checked-out tree and is wired into the existing public-navigation gate for both PR and development push; exact candidate run remains pending. ARC-09 remains UNKNOWN as a standalone assignment. This is not full atomic coverage or ID completion."
         }
       ],
