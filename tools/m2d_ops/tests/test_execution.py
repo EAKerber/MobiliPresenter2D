@@ -53,6 +53,13 @@ class ExecutionTests(unittest.TestCase):
         self.assertEqual(group['members'],['DOM-004','DOM-010'])
         self.assertNotIn('TST-011',group['members'])
         self.assertIn('advisory',r['authority'])
+    def test_asserted_relation_surfaces_conflict_not_readiness(self):
+        o=self.capture()
+        self.notes['edges']=[{'from':'DOM-004','to':'DOM-010','type':'conflicts_with','reason':'fixture conflict','evidence':['fixture']}]
+        groups=ops.execution_report(o,self.notes)['affinityGroups']
+        g=next(x for x in groups if x['basis']=='asserted_relation')
+        self.assertEqual(g['reference'],'conflicts_with')
+        self.assertIn('do not group incompatible work',g['agentReview'])
     def test_scope_exact_ref_changed_even_if_content_identical(self):
         o=self.capture()
         self.notes['receipts']=[{'id':'R','destination':'development',

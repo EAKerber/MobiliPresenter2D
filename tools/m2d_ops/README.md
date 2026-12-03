@@ -94,11 +94,11 @@ Autoridade normativa: [protocolo geral no DS, PR #150](https://github.com/EAKerb
 
 ```sh
 python tools/m2d_ops/ops.py execution /tmp/m2d-observation.json --notes tools/m2d_ops/pilot-v5-notes.json
-python tools/m2d_ops/ops.py execution /tmp/m2d-observation.json --issues /tmp/issues.json
+python tools/m2d_ops/ops.py execution --issues /tmp/issues.json
 python tools/m2d_ops/ops.py execution /tmp/m2d-observation.json --pr-history /tmp/pr-history.json
 ```
 
-A primeira forma usa o adaptador do registro v0.9; a segunda usa um **export JSON fornecido** de GitHub Issues (array de objetos REST com number/html_url/title/body/state; PRs excluídas; URL é identidade; closed não é DoD), sem nova fonte canônica ou consulta remota. O núcleo de agrupamento não tem denominador fixo. A terceira aceita array de metadados de PR fornecido (number, title, opcional objectives e paths); IDs podem ser declarados ou extraídos do título, sem deduzir coesão pela proximidade temporal. A saída é consultiva; não inventar estimativa de tempo.
+A primeira forma usa o adaptador do registro v0.9; a segunda usa um **export JSON fornecido** de GitHub Issues (array de objetos REST com number/html_url/title/body/state; PRs excluídas; URL é identidade; closed não é DoD), sem nova fonte canônica ou consulta remota, nem dependência do snapshot v0.9. Um snapshot opcional pode fornecer contexto Git/ARC, sem misturar seus IDs com as Issues. O núcleo de agrupamento não tem denominador fixo. A terceira aceita array de metadados de PR fornecido (number, title, opcional objectives e paths); IDs podem ser declarados ou extraídos do título, sem deduzir coesão pela proximidade temporal. A saída é consultiva; não inventar estimativa de tempo.
 
 As afinidades usam contratos, consumidores e bundles do mapa de impacto com ID textual exato, relações declaradas e referências de evidência compartilhadas; revisar significado, rollback, dependências, autoridade e risco. A matriz ARC existente é lida do blob commitado, sem duplicação, e sua identidade de pins é conferida contra development. Não substitui prova de execução. Recibos opcionais podem declarar `requiresExactRef: true` e `sourceRef` SHA integral: igualdade de conteúdo não substitui referência exata. Se não houver escopo ou referência suficiente, manter desconhecido. Nunca usar a saída para pular gates obrigatórios.
 

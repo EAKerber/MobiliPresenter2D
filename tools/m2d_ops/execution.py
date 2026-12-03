@@ -132,6 +132,13 @@ def execution_view(items, receipts=()):
                      'relatedAssertions':item.get('relations',[]),
                      'effort':'unknown; agent estimates implementation and validation, not axis count'})
     active={r['id'] for r in rows if r['unsettledAxes']}
+    relations={}
+    for item in items:
+        for link in item.get('relations',[]):
+            a,b=link.get('from'),link.get('to')
+            if a in by_id and b in by_id and a!=b:
+                pair=tuple(sorted((a,b)))
+                relations.setdefault(pair,[]).append(link)
     groups=[]
     for (kind,value),members in sorted(affinities.items()):
         targets=sorted(members & active)
@@ -139,6 +146,13 @@ def execution_view(items, receipts=()):
             groups.append({'basis':kind,'reference':value,'members':sorted(members),
                            'openMembers':targets,'agentReview':
                            'Check shared intent, missing acceptance, risk, rollback, dependencies and authority before grouping.'})
+    for pair,links in sorted(relations.items()):
+        if not active.intersection(pair):
+            continue
+        kinds=sorted({link['type'] for link in links})
+        groups.append({'basis':'asserted_relation','reference':','.join(kinds),'members':list(pair),
+                       'openMembers':sorted(active.intersection(pair)),
+                       'agentReview':'Explicit agent assertion, not an inferred hard dependency. Check conflicts, ordering and authority; do not group incompatible work.'})
     return {'total':len(rows),'objectives':rows,'affinityGroups':groups,
             'evidenceIndex':{key:{'source':pairs[0][1]['source'],'sha':pairs[0][1]['sha'],
                                    'assertions':[{'id':ident,'record':ev} for ident,ev in pairs],
@@ -180,7 +194,7 @@ def fragmentation(history):
         title=row.get('title') or ''
         if not isinstance(title,str):
             raise ValueError('invalid PR title')
-        ids=set(row.get('objectives',[]))|_tokens([title])
+        ids={i.upper() for i in row.get('objectives',[]) if isinstance(i,str)}|_tokens([title.upper()])
         category='documentation' if re.match(r'^docs(?:\(|:)',title,re.I) else 'test' if re.match(r'^test(?:\(|:)',title,re.I) else 'other'
         for ident in ids:
             groups[ident].append((row,category))

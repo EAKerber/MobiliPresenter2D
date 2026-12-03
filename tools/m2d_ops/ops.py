@@ -413,7 +413,7 @@ def cli(argv=None):
     p=argparse.ArgumentParser(description=__doc__); sub=p.add_subparsers(dest='cmd',required=True)
     cap=sub.add_parser('snapshot'); cap.add_argument('--repo',required=True); cap.add_argument('--main',required=True); cap.add_argument('--development',required=True); cap.add_argument('--ds-repo'); cap.add_argument('--ds-ref')
     for name in ('status','context','candidates','reconcile','handover','validate','execution'):
-        a=sub.add_parser(name); a.add_argument('observation'); a.add_argument('--notes');
+        a=sub.add_parser(name); a.add_argument('observation',nargs='?' if name=='execution' else None); a.add_argument('--notes');
         if name=='context': a.add_argument('id')
         if name=='execution':
             a.add_argument('--issues',help='optional supplied GitHub issue-list JSON export, not live data')
@@ -423,6 +423,13 @@ def cli(argv=None):
         if name=='handover': a.add_argument('--format',choices=('json','markdown'),default='markdown')
     a=p.parse_args(argv)
     if a.cmd=='snapshot': result=seal(snapshot(a.repo,a.main,a.development,a.ds_repo,a.ds_ref))
+    elif a.cmd=='execution' and not a.observation:
+        if not a.issues or a.notes:
+            raise ValueError('execution without observation requires --issues and no scoped notes')
+        result=execution.execution_view(execution.issue_items(load(a.issues)))
+        result['observationId']=None
+        result['arcMappings']=[]
+        if a.pr_history: result['fragmentation']=execution.fragmentation(load(a.pr_history))
     else:
         o=validate(load(a.observation)); n=load(a.notes) if a.notes else {'schema':'M2DOpsNotes/0.1','authority':'agent_assertion_not_verified'}
         edges,invalid,cycles=resolve_notes(o,n)
