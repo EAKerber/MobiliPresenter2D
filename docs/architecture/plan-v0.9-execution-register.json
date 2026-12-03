@@ -1086,9 +1086,14 @@
           "source": "docs/architecture/ci/tst-001-workflow-inventory-live-2026-12-03.json",
           "sha": "34bad2a955e76ee014d4d0a277f0049055c6274d",
           "detail": "The existing workflow inventory generator read exact Product main@03245cd/tree 205aa245 and development@41547217/tree 56077cad, plus PR #862 candidate@575abfd/tree e446db22 and the one open PR. It records 29 main workflows, 67 development workflows, 27 shared, 2 main-only, 40 development-only, 89 unique definitions, zero parser warnings and zero workflow changes in the candidate. Event declarations on development: pull_request 34, push 60, workflow_dispatch 53, pull_request_target 1, schedule 1. This is a current structural inventory; assertion-to-contract/result mapping remains unfinished."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
+          "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
+          "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
         }
       ],
-      "nextAction": "Continue the command→assertion→contract/risk/result crosswalk from the exact live inventory, beginning with critical Admin/V5/Buyer and theme/asset contracts. Keep generated reachability data distinct from assertion sufficiency and preserve #634 evidence within its successor/fixture scope."
+      "nextAction": "Completar o crosswalk command→assertion→contrato/risco/resultado para os contratos críticos restantes, começando por temas/assets; manter inventário reachability separado de suficiência das assertions e dos resultados."
     },
     {
       "order": 20,
@@ -1268,9 +1273,14 @@
           "source": "Product PR #832: redemption expiry guard; exact gates and post-merge readback, 2026-12-02",
           "sha": "76383bcd7d6a8f4ce099ce1b13541e07b7bd6811",
           "detail": "PR #832 head e8b5b7e375c18665cbfead719422aba8f327ce96 adds a handler-level case where redeemGrant succeeds but returns an already-expired expiresAt. The handler must return 400 invalid_or_expired_link and emit no Set-Cookie. Existing Access and temporary-session boundary workflow run #46981567316 passed authorization-contract and access-session-browser on the exact PR head; advisory impact plan #46981567277 passed and the Deploy Preview was READY. Squash merged to development at 76383bcd7d6a8f4ce099ce1b13541e07b7bd6811. Post-merge run #46981781074 initially failed in an existing private-menu browser assertion (/admin.html expected /config/); rerunning only access-session-browser succeeded, and the workflow completed successfully. Synthetic handler evidence only; no runtime change and no hosted Identity/Blob positive-path proof."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
+          "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
+          "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
         }
       ],
-      "nextAction": "Continue TST-002's assertion-to-contract matrix by prioritizing material uncovered contract boundaries. The offline grant/session/Buyer fixtures, Identity/store failures, malformed redemption inputs, expired grant response, and Admin preview toggle are distinct evidence. A hosted positive Buyer grant/session journey remains unproven; do not infer it from these fixtures."
+      "nextAction": "Expandir a matriz assertion→contrato→risco para os contratos ainda não cobertos. Preservar a distinção entre lifecycle sintético já mapeado e a jornada positiva Buyer hospedada com Identity/Blob, ainda não provada."
     },
     {
       "order": 21,
@@ -1405,9 +1415,14 @@
           "source": "Product PR #843/#845 exact workflow reachability readback",
           "sha": "680626216e9cd20bd57095c007959960a7187f45",
           "detail": "Changed-path PRs for tests/viewer-base-price-publication.test.cjs, tests/ci/viewer-price-wire-contract.test.cjs and tests/viewer-base-price-browser-gate.mjs reached the existing Viewer price contract workflow on both destinations: development run 47004194191 passed at exact head f6b3a0e; main-target PR #845 run 47005203074 passed at exact head 6806262. Both ran the expected price-contract job and cross-engine browser step. This proves reachability for this Viewer slice only; it does not establish required-check policy or map the other workflows."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
+          "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
+          "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
         }
       ],
-      "nextAction": "O gate Viewer price-contract agora tem reachability observada em main e development (runs 47005203074 e 47004194191). Continuar a matriz para contratos críticos restantes e resolver os eventos/checks ainda desconhecidos; não consolidar gates nem alterar filtros com base apenas nesta prova."
+      "nextAction": "Completar o mapa para os contratos críticos restantes, começando por temas/assets. Manter UNKNOWN para a ausência dos checks #806/#807; não consolidar comandos, alterar filtros nem tratar um push documental como gate de aplicação."
     },
     {
       "order": 22,
