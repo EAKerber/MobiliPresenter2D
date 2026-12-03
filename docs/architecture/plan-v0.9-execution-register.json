@@ -263,12 +263,12 @@
           "detail": "PR #634 was closed unmerged as superseded by #798 after preserving its useful preview fixture work in development. PR #798 was merged into development at fbb5a4b4845dd736feffac26ab3885e1b71bdbfa; its exact READY preview source was 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. The authenticated Admin ON/save/readback (V5 version 2) and OFF/save/readback (version 3) cycle was performed only on that preview. ON exposed 0.2 public module-01 basePriceCents=90000 and Viewer price; OFF returned to 0.1/no price. Production was untouched. This is not a positive hosted Buyer grant/session/Identity/Blob journey and does not validate main."
         },
         {
-          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json; Product issue and refs readback",
+          "source": "docs/architecture/inventories/md-001-live-refresh-2026-12-03T0427Z.json; exact GitHub REST branch-to-PR crosswalk",
           "sha": "dde489f2bba36cea8c37601181182d1ce014e6b2",
-          "detail": "Snapshot read-only em 2026-12-03T04:27:09Z: Product main 03245cd/tree 205aa245; development dde489f/tree ac00432; Design System main 9613116/tree f7939a9e. Exatas 20 refs no Product (18 codex/*, main, development), zero PRs abertas pela REST e 16 issues abertas. Os 16 IDs ativos coincidem com o mapa de 29/11; os 16 registros de issue foram lidos. O mapa antigo continua histórico: nesta captura ainda não foram reconciliados os 18 codex heads contra PRs fechadas/alvos, as árvores Product main/development e os pares fonte-consumidor. A captura não transforma nomes de branches em propósito nem critérios para exclusão."
+          "detail": "Atualização somente de leitura em 2026-12-03: 20 refs exatas (18 codex/*, main e development), zero PRs abertas e 16 issues abertas, com identidades iguais ao mapa 11/29. As 18 heads codex foram cruzadas por head SHA com PRs: 13 correspondem a heads atualmente integrados; 3 são PRs fechadas sem merge (#634 em main, #521 draft e #784 em development); 3 não têm PR associada (#css04-viewerhint-complete, #git003-public-assets-css-build-classification, #md002-admin-buyer-obligation-audit). PR #516 é histórico para a branch tst001, mas não é o head atual. IDs e refs têm identidade atual; finalidade/alvo e equivalência das refs sem merge ainda não estão provados. Árvores Product main/development e 32 pares fonte-consumidor do mapa anterior também requerem recomputação. MD-001 permanece parcial."
         }
       ],
-      "nextAction": "Reconciliar os 18 heads codex/* a PRs fechadas/objetivos e branch-alvo, preservar UNKNOWN quando não houver linhagem. Depois revalidar os pares fonte-consumidor e o delta de árvores no par main@03245cd/development@dde489f. O roster de 16 issues foi confirmado sem mudança."
+      "nextAction": "Resolver a disposição das três refs sem PR e das três PRs fechadas sem merge por diff/ancestralidade e intenção; não excluir por padrão. Depois recomputar o delta completo main@03245cd/development@dde489f e atualizar somente pares de fonte/consumidor que mudaram."
     },
     {
       "order": 5,
