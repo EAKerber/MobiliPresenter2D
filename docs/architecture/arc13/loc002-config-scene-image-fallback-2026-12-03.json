@@ -1,0 +1,142 @@
+{
+  "schema": "ARC13LOC002SemanticOverlay/1.0",
+  "plan": "MobiliPresenter2D Plano Diretor v0.9",
+  "workItems": [
+    "LOC-002"
+  ],
+  "family": "config-scene-image-failure-feedback-and-accessibility",
+  "status": "semantic-review-recorded",
+  "evidence": {
+    "sourceRevision": "a7b959e70e285b30f5ac93d266caf754b76f6ada",
+    "inventoryPath": "architecture/arc13/ui-text-candidates.json",
+    "inventoryBlob": "f3639ee2f243e3560d9024d7d3de3697ab5a6f44",
+    "inventorySourceCommit": "f432833f6e52c88a6121ef1e29f43cda24d1ae89",
+    "sourceFiles": [
+      {
+        "path": "app/app.js",
+        "gitBlob": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+        "sha256": "5405631ed585cc9ecf5d5ee2be198e09c005fe1e926fdd6c36f76cbb05332390"
+      },
+      {
+        "path": "app/config/index.html",
+        "gitBlob": "612db51043e915bf22bd6522fd9940c245071b24",
+        "sha256": "fd9f1b196fe372a98e428bcfebcc10f7ef69bcdd6a4c9a8e3322e367733b905b"
+      },
+      {
+        "path": "app/core/ui-copy.js",
+        "gitBlob": "3f653a3c08e56cff966b976117b403cd6c936141"
+      }
+    ],
+    "route": "/config/"
+  },
+  "decisions": [
+    {
+      "candidateIds": [
+        "5bcd623704f91cef",
+        "335876e050bdd17c"
+      ],
+      "sourcePaths": [
+        "app/app.js",
+        "app/config/index.html"
+      ],
+      "sourceSha256": [
+        "5405631ed585cc9ecf5d5ee2be198e09c005fe1e926fdd6c36f76cbb05332390",
+        "fd9f1b196fe372a98e428bcfebcc10f7ef69bcdd6a4c9a8e3322e367733b905b"
+      ],
+      "expressions": [
+        "uiCopy(\"viewer.scene.fallbackStatus\", \"Imagem indisponível\")",
+        "Imagem indisponível"
+      ],
+      "classification": "feedback",
+      "contentOwner": "config",
+      "authority": "app/core/ui-copy.js: viewer.scene.fallbackStatus",
+      "destinationKey": "viewer.scene.fallbackStatus",
+      "consumers": [
+        "/config/"
+      ],
+      "decision": "Static feedback shown conditionally when the base scene image is unavailable. The catalog key is the canonical pt-BR authority; the uiCopy fallback argument and initially hidden HTML span are resilience/initial-markup copies of the same message. Keep one semantic destination and preserve the published wording."
+    },
+    {
+      "candidateIds": [
+        "81953bd900699623",
+        "460020ba49836810"
+      ],
+      "sourcePaths": [
+        "app/app.js",
+        "app/config/index.html"
+      ],
+      "sourceSha256": [
+        "5405631ed585cc9ecf5d5ee2be198e09c005fe1e926fdd6c36f76f6bb05332390",
+        "fd9f1b196fe372a98e428bcfebcc10f7ef69bcdd6a4c9a8e3322e367733b905b"
+      ],
+      "expressions": [
+        "uiCopy(\"viewer.scene.fallbackDescription\", \"A composição completa da cozinha não pôde ser exibida.\")",
+        "A composição completa da cozinha não pôde ser exibida."
+      ],
+      "classification": "feedback",
+      "contentOwner": "config",
+      "authority": "app/core/ui-copy.js: viewer.scene.fallbackDescription",
+      "destinationKey": "viewer.scene.fallbackDescription",
+      "consumers": [
+        "/config/"
+      ],
+      "decision": "Static explanatory feedback shown conditionally with the image-failure alert. The catalog key is canonical; runtime fallback and initially hidden HTML are duplicate resilience copies, not independent editorial sources. Keep it distinct from the short status label and preserve the exact wording."
+    },
+    {
+      "candidateIds": [
+        "a2f35594ab2b5ce4"
+      ],
+      "sourcePaths": [
+        "app/app.js"
+      ],
+      "sourceSha256": [
+        "5405631ed585cc9ecf5d5ee2be198e09c005fe1e926fdd6c36f76f6bb05332390"
+      ],
+      "expression": "uiCopy(\"viewer.scene.fallbackAccessibleLabel\", \"Cena da cozinha indisponível. A composição completa não pôde ser exibida.\")",
+      "classification": "accessibility",
+      "contentOwner": "config",
+      "authority": "app/core/ui-copy.js: viewer.scene.fallbackAccessibleLabel",
+      "destinationKey": "viewer.scene.fallbackAccessibleLabel",
+      "consumers": [
+        "/config/"
+      ],
+      "decision": "This string is assigned to aria-label on the scene container only after the base image fails. It names the unavailable scene for assistive technology and stays separate from the visible alert status and description."
+    },
+    {
+      "candidateIds": [
+        "02ec2ec4683bc8c6"
+      ],
+      "sourcePaths": [
+        "app/config/index.html"
+      ],
+      "sourceSha256": [
+        "fd9f1b196fe372a98e428bcfebcc10f7ef69bcdd6a4c9a8e3322e367733b905b"
+      ],
+      "expression": "▧",
+      "classification": "decorative",
+      "contentOwner": "config",
+      "authority": "No text authority; decorative symbol in markup",
+      "consumers": [
+        "/config/"
+      ],
+      "decision": "The icon span has aria-hidden=\"true\" and supplies no spoken content. Treat the symbol as decorative: do not create a localization key or translate it automatically."
+    }
+  ],
+  "validation": {
+    "checks": [
+      "Read exact development source app/app.js, app/config/index.html, and app/core/ui-copy.js at sourceRevision.",
+      "Matched all six candidate IDs and their source hashes in the development ARC-13 v4 inventory.",
+      "Confirmed the fallback alert is hidden in markup, role=alert, and its icon span is aria-hidden=true.",
+      "Confirmed the runtime uses the three named catalog keys with same-text pt-BR fallback arguments."
+    ],
+    "notRun": [
+      "No runtime/browser behavior test; this change records semantic classification only."
+    ]
+  },
+  "limits": [
+    "No application source, catalog, DOM, or generated inventory was changed.",
+    "The six generated inventory entries remain candidate-unreviewed; this overlay records bounded semantic decisions without rewriting scanner output.",
+    "This review does not complete LOC-002; the other 1,035 development candidates remain outside this family and require separate classification.",
+    "No main integration or publication is claimed."
+  ]
+}
