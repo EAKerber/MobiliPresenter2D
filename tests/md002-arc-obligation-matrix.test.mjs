@@ -33,12 +33,12 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
   assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 
   for (const [path, expectedBlob] of pins) {
-    const actualBlob = execFileSync("git", ["-c", `safe.directory=${root}`, "rev-parse", `HEAD:${path}`], { encoding: "utf8" }).trim();
+    const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${path}`], { encoding: "utf8" }).trim();
     assert.equal(actualBlob, expectedBlob, `${path} changed; refresh the MD-002 crosswalk before merging`);
   }
   for (const item of [matrix.matrixValidation.test, matrix.matrixValidation.workflow]) {
     assert.match(item.blobSha, /^[a-f0-9]{40}$/, `${item.path} has a full blob pin`);
-    const actualBlob = execFileSync("git", ["-c", `safe.directory=${root}`, "rev-parse", `HEAD:${item.path}`], { encoding: "utf8" }).trim();
+    const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${item.path}`], { encoding: "utf8" }).trim();
     assert.equal(actualBlob, item.blobSha, `${item.path} changed; refresh the MD-002 validation pin`);
   }
 
