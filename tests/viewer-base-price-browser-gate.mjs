@@ -59,7 +59,7 @@ let unpublishedDeepLinkScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
-  for(const width of [390,1366])for(const theme of ["light","dark"])for(const [permission,fixture] of [["on",on],["off",off]]){
+  for(const width of [320,390,1366])for(const theme of ["light","dark"])for(const [permission,fixture] of [["on",on],["off",off]]){
    const context=await browser.newContext({viewport:{width,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:theme,reducedMotion:"reduce"});
    await context.addInitScript(x=>localStorage.setItem("casa-ui-theme-mode-v1",x),theme);
    await context.route("**/api/public-modules",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
@@ -81,8 +81,24 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     assert.ok(a.x < b.x,"dimensions left, price right");
     assert.ok(b.x+b.width<=c.x+c.width+2,"price within footer");
     assert.ok(a.y>=c.y-1&&b.y>=c.y-1,"footer content position");
+   if(width===320){
+    for(const [name,box] of [["dimensions",a],["price",b]]){
+     assert.ok(box.x>=c.x-1&&box.x+box.width<=c.x+c.width+1,name+" stays inside the footer at 320px");
+     assert.ok(box.x>=-1&&box.x+box.width<=width+1,name+" stays inside the viewport at 320px");
+    }
+    const overlaps=a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y;
+    assert.equal(overlaps,false,"dimensions and price do not overlap at 320px");
+   }
    }else{
     assert.equal(await price.count(),0,"OFF must render no price");
+    if(width===320){
+     const dimensionBox=await dimension.boundingBox(),footerBox=await footer.boundingBox();
+     assert.ok(dimensionBox&&footerBox);
+     assert.ok(dimensionBox.x>=footerBox.x-1&&dimensionBox.x+dimensionBox.width<=footerBox.x+footerBox.width+1,
+      "dimensions stay inside the footer with publication OFF at 320px");
+     assert.ok(dimensionBox.x>=-1&&dimensionBox.x+dimensionBox.width<=width+1,
+      "dimensions stay inside the viewport with publication OFF at 320px");
+    }
    }
    if(width===1366&&theme==="light"&&permission==="on"){
     const published=fixture.modules.find(module=>module.id==="module-01");
@@ -138,8 +154,8 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   unpublishedDeepLinkScenarios+=await assertUnavailableDeepLink(browser,unpublishedDeepLink,"module-01","module-02",false);
  }finally{await browser.close();}
 }
-console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:16}));
-assert.equal(total,16);
+console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:24}));
+assert.equal(total,24);
 console.log("VIEWER_PUBLIC_CONSUMER_RESULT",JSON.stringify({passed:consumerScenarios,expected:2}));
 assert.equal(consumerScenarios,2,"Chromium and WebKit must each cover the published Viewer consumer path");
 console.log("VIEWER_HIDDEN_DEEPLINK_RESULT",JSON.stringify({passed:hiddenDeepLinkScenarios,expected:2}));

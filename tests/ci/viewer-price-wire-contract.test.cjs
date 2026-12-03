@@ -26,6 +26,20 @@ function fixture(version = UNPRICED) {
     }
   };
 }
+function assertPublicWireAllowlist(result) {
+  assert.deepEqual(Object.keys(result).sort(), ["publicModules", "publicState"]);
+  assert.deepEqual(Object.keys(result.publicState).sort(), ["availableFinishes", "finishId", "viewerEntities"]);
+  const moduleKeys = new Set([
+    "id", "referenceLabel", "title", "description", "category", "dimensionLabel",
+    "nominalDimensionsMm", "benefits", "components", "requirements", "basePriceCents"
+  ]);
+  for (const module of result.publicModules) {
+    assert.ok(Object.keys(module).every((key) => moduleKeys.has(key)));
+    assert.deepEqual(Object.keys(module.nominalDimensionsMm).sort(), ["depth", "height", "width"]);
+  }
+  for (const finish of result.publicState.availableFinishes)
+    assert.deepEqual(Object.keys(finish).sort(), ["color", "id", "label", "textureAsset", "textureSize"]);
+}
 async function invoke(payload, { status = 200, reject = false } = {}) {
   const calls = [];
   const context = {
@@ -60,6 +74,7 @@ test("0.2 explicitly priced scalar survives unchanged without local pricebook", 
   const { result, error } = await invoke(fixture(PRICED));
   assert.equal(error, undefined);
   assert.equal(result.publicModules[0].basePriceCents, 45200);
+  assertPublicWireAllowlist(result);
   assert.equal(result.publicState.viewerEntities["module-01"], true);
 });
 test("stale 0.1 clients cannot smuggle prices into the 0.2-capable Viewer", async () => {
@@ -97,6 +112,7 @@ test("public DTO rejects unknown fields and non-exact nested memberships", async
   const invalid = [
     (v) => { v.admin = { pricing: { secret: true } }; },
     (v) => { v.modules[0].adminNotes = "private"; },
+    (v) => { v.modules[0].internalMarginBps = 875; },
     (v) => { v.modules[0].nominalDimensionsMm.widthMm = 1000; },
     (v) => { v.publicState.viewerEntities["unpublished-module"] = true; },
     (v) => { v.publicState.availableFinishes[0].internalCost = 12; },
