@@ -9,6 +9,7 @@ on:
       - 'tools/m2d_ops/**'
       - 'docs/architecture/ci/**'
       - 'docs/architecture/plan-v0.9-execution-register.json'
+      - 'tests/md002-arc-obligation-matrix.test.mjs'
   pull_request:
     branches: [development]
     paths:
@@ -43,7 +44,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate impact map, inventory evidence and historical path cases
-        run: node --test tests/ci/test-impact-selector.test.mjs tests/ci/workflow-inventory.test.mjs
+        run: node --test tests/ci/test-impact-selector.test.mjs tests/ci/workflow-inventory.test.mjs tests/md002-arc-obligation-matrix.test.mjs
       - name: Validate operations tool when changed
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -71,6 +72,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Validate MD-002 ARC evidence matrix
+        run: node --test tests/md002-arc-obligation-matrix.test.mjs
       - name: Capture exact inventory refs and open PRs
         id: refs
         env:
