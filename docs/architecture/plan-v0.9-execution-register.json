@@ -1775,9 +1775,14 @@
           "source": "Product GIT-003 exact public-page/navigation readback",
           "sha": "a7de29a7dad6039e63ab2c3225071a82ec3518d1",
           "detail": "Exact recursive trees at main 7ed8afc (833 blob paths) and development a7de29a (1,371) differ at 650 paths overall; this count is not a whole-tree merge candidate. In the bounded public-header slice, architecture/fragments/primary-header.fragment.html is identical (71da449d), as are app/landing/header-menu.js (b5690000) and app/core/ui-theme.js (8c212061). The home/about/how-it-works shells preserve the same primary-header DOM and route/menu controls; the observed shell edits are script cache-query revisions. The existing public-navigation-semantic-browser is larger in development (638 lines, blob 00b185ae) than main (306 lines, blob 89df67df), including additional theme mode/label/focus/logo and touch-target checks. No runtime port is justified by this slice; retain development gates, keep main stable and GIT-003 partial."
+        },
+        {
+          "source": "docs/architecture/git/git-003-public-pages-residual-classification-2026-12-03.md",
+          "sha": "0debb8e58fff6d8d844e1a4b691562f851e6e274",
+          "detail": "Exact recursive trees read at main@7ed8afca and development@0debb8e (833/1,372 blobs). Public UI-copy and header fragment are equal after newline normalization; no application image asset differs (the two extra development images are review evidence); landing CSS differs only in mobile environment-track intrinsic width; development Netlify adds a Deploy Preview-only DOM-010 fixture plugin; NAV-005 path triggers differ while dedicated development gates cover 124 public navigation scenarios across Chromium/WebKit and 20 Viewer cases. No app runtime port selected; GIT-003 remains partial pending exact-head WebKit carousel readback and branch-base gate mapping."
         }
       ],
-      "nextAction": "Família do header público reconciliada sem delta de runtime que justifique port; os controles de tema/menu e o fragmento compartilhado já têm blobs idênticos, enquanto development mantém cobertura semântica adicional. Classificar as diferenças restantes de páginas públicas (conteúdo, imagens, CSS e build triggers) em recortes separados antes de selecionar qualquer integração. Manter GIT-003 partial e main estável."
+      "nextAction": "Medir no Deploy Preview do head exato de development o início/fim e a distância residual do carrossel de ambientes em WebKit, comparando a regra de .environment-track com main; manter o fixture DOM-010 restrito a Deploy Preview e mapear os gatilhos NAV-005 por branch-base antes de qualquer mudança nos workflows."
     },
     {
       "order": 27,
