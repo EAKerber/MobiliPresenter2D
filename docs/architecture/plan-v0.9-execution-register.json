@@ -4215,12 +4215,12 @@
       "title": "Consolidar o inventário ARC-13",
       "chapter": "V",
       "priority": "P0",
-      "planState": "in_progress",
-      "reconciliation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -4267,9 +4267,14 @@
           "source": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30.json — corrected lineage and review proposal",
           "sha": "b29407583fdd9d843907b4a4765ba6fd69cccdee",
           "detail": "Updated ARC-13 Admin candidate lineage captured from Product development@cf22a27c1547e823cf1f0f7fd394a35cd49a64c1 (tree f511ea6871c989901aca7c685ada7b601a1e6626), with Product main@7ed8afca55270793ba2e1efc1e29226c86624706 and Design System main@9613116b85c6db560659bc3c396c3e6c0ac7a76c. Inventory f9e7ef2: 1,035 total, 263 Admin-associated, all still unreviewed. Receipt scan inspected 18 LOC-006 artifacts (excluding the ledger itself); 18 exact current-ID links span five receipts, leaving 245 candidates without exact-ID links in those receipts. Corrected hint precedence moves the technical reference/mechanism cases ahead of product hints and removes the three newly linked logout candidates from the residual queue. A separate source-review proposal covers 71 current IDs but changes no canonical classifications; hosted Admin readback remains unavailable because the shared browser tab displayed login."
+        },
+        {
+          "source": "Exact current main/development ARC-13 inventory and source/consumer crosswalk",
+          "sha": "crosswalk-created",
+          "detail": "docs/architecture/arc13/loc001-current-source-consumer-crosswalk-2026-12-03.json pins current main@03245cd and development@215c4ad inventories (schema v4). Exact ARC-13 runs passed at inventory commits main@a9903f4 (run #350) and development@f432833 (run #446); source/generator-scoped comparison shows no relevant source or inventory changes after those runs. Main's 1,035 occurrences are an exact stable-signature subset of development's 1,041; the six additional records are the Configurator image-fallback presentation. All 293 source entries match across refs. All generated candidates remain unreviewed, with owner/route/source hashes and HTML authoring provenance complete. Semantic classification remains under LOC-002/related IDs."
         }
       ],
-      "nextAction": "Use the corrected Admin current-ID lineage and 245-candidate residual queue only as a bounded provenance bridge. Reconcile remaining current main/development ARC-13 inventories by stable source/consumer identity; preserve unreviewed status until owner, authority, sink and consumer are resolved, including uiCopy-to-consumer gaps."
+      "nextAction": "Inventário ARC-13 atualizado e reconciliado entre main e development. Prosseguir com a classificação semântica e os consumidores sob LOC-002/LOC-004…008; manter os 1.041 candidatos explicitamente unreviewed até revisão autorizada."
     },
     {
       "order": 101,

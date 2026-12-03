@@ -1,0 +1,198 @@
+{
+  "schema": "ARC13CurrentBranchSourceConsumerCrosswalk/1",
+  "capturedAt": "2026-12-03 22:32:47 UTC",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "refs": {
+    "main": {
+      "branch": "main",
+      "head": "03245cd333ec74a261bdc234dc3af2113514a559",
+      "inventoryPath": "architecture/arc13/ui-text-candidates.json",
+      "inventoryBlob": "c3112945d091e5cf14abe0bd5f343a36d8f3fef3",
+      "inventoryCommit": "a9903f45551d49ff8d67468640a4aa99a35977a9"
+    },
+    "development": {
+      "branch": "development",
+      "head": "215c4ad2a1b948530983a539c3bba325dddd969a",
+      "inventoryPath": "architecture/arc13/ui-text-candidates.json",
+      "inventoryBlob": "f3639ee2f243e3560d9024d7d3de3697ab5a6f44",
+      "inventoryCommit": "f432833f6e52c88a6121ef1e29f43cda24d1ae89"
+    }
+  },
+  "inventorySummaries": {
+    "main": {
+      "schemaVersion": 4,
+      "status": "candidate-unreviewed",
+      "candidateOccurrences": 1035,
+      "uniqueOccurrenceIds": 1035,
+      "htmlOccurrences": 581,
+      "javascriptSinkSites": 454,
+      "sourceEntries": 293,
+      "sourceFiles": 68,
+      "authoringMappedPrimaryPageOccurrences": 438,
+      "unreviewedOccurrences": 1035,
+      "parseErrors": 0,
+      "unassignedOwners": 0,
+      "unassignedRoutes": 0,
+      "unresolvedAuthoringOccurrences": 0,
+      "entriesMissingOwner": 0,
+      "entriesMissingRoute": 0,
+      "entriesMissingSourceHash": 0
+    },
+    "development": {
+      "schemaVersion": 4,
+      "status": "candidate-unreviewed",
+      "candidateOccurrences": 1041,
+      "uniqueOccurrenceIds": 1041,
+      "htmlOccurrences": 584,
+      "javascriptSinkSites": 457,
+      "sourceEntries": 293,
+      "sourceFiles": 69,
+      "authoringMappedPrimaryPageOccurrences": 438,
+      "unreviewedOccurrences": 1041,
+      "parseErrors": 0,
+      "unassignedOwners": 0,
+      "unassignedRoutes": 0,
+      "unresolvedAuthoringOccurrences": 0,
+      "entriesMissingOwner": 0,
+      "entriesMissingRoute": 0,
+      "entriesMissingSourceHash": 0
+    }
+  },
+  "identityComparison": {
+    "method": "Multiset signatures match source path, occurrence kind, sink, attribute/metadata role, source role/binding/value path, expression, owner, route consumers, and consumer sink/flow/routes. Line, column, occurrence ID, and source content hash are excluded so position-only changes do not break lineage.",
+    "candidateOccurrences": {
+      "mainOnly": 0,
+      "developmentOnly": 6
+    },
+    "sourceEntries": {
+      "mainOnly": 0,
+      "developmentOnly": 0
+    },
+    "sourceFiles": {
+      "mainOnlyPaths": [],
+      "developmentOnlyPaths": [
+        "app/admin/admin-tabs-keyboard.js"
+      ],
+      "changedHashCount": 15
+    },
+    "ownerCountDeltaDevelopmentMinusMain": {
+      "about": 0,
+      "access": 0,
+      "admin": 0,
+      "config": 6,
+      "shared-runtime": 0,
+      "how-it-works": 0,
+      "landing": 0,
+      "viewer": 0
+    },
+    "developmentOnlyCandidates": [
+      {
+        "source": "app/app.js",
+        "kind": "javascript-sink",
+        "sink": "property:textContent",
+        "routeConsumers": [
+          "/config/"
+        ],
+        "copyKey": "viewer.scene.fallbackStatus",
+        "fallback": "Imagem indisponível"
+      },
+      {
+        "source": "app/app.js",
+        "kind": "javascript-sink",
+        "sink": "property:textContent",
+        "routeConsumers": [
+          "/config/"
+        ],
+        "copyKey": "viewer.scene.fallbackDescription",
+        "fallback": "A composição completa da cozinha não pôde ser exibida."
+      },
+      {
+        "source": "app/app.js",
+        "kind": "javascript-sink",
+        "sink": "call:setAttribute",
+        "attribute": "aria-label",
+        "routeConsumers": [
+          "/config/"
+        ],
+        "copyKey": "viewer.scene.fallbackAccessibleLabel",
+        "fallback": "Cena da cozinha indisponível. A composição completa não pôde ser exibida."
+      },
+      {
+        "source": "app/config/index.html",
+        "kind": "html-text",
+        "sink": "text:span",
+        "routeConsumers": [
+          "/config/"
+        ],
+        "value": "▧"
+      },
+      {
+        "source": "app/config/index.html",
+        "kind": "html-text",
+        "sink": "text:span",
+        "routeConsumers": [
+          "/config/"
+        ],
+        "value": "Imagem indisponível"
+      },
+      {
+        "source": "app/config/index.html",
+        "kind": "html-text",
+        "sink": "text:span",
+        "routeConsumers": [
+          "/config/"
+        ],
+        "value": "A composição completa da cozinha não pôde ser exibida."
+      }
+    ],
+    "uiCopySourceSubset": {
+      "path": "app/core/ui-copy.js",
+      "recordsPerRef": 34,
+      "mainOnly": 0,
+      "developmentOnly": 0,
+      "missingConsumerRefs": 0,
+      "roles": {
+        "errorMessageSource": 5,
+        "technicalDrawingCopy": 8,
+        "fixedViewerCopy": 19,
+        "detailHeading": 2
+      }
+    }
+  },
+  "exactWorkflowEvidence": [
+    {
+      "branch": "main",
+      "testedCommit": "a9903f45551d49ff8d67468640a4aa99a35977a9",
+      "workflow": "ARC-13 inventory provenance and determinism",
+      "runNumber": 350,
+      "runId": 46217711716,
+      "conclusion": "success",
+      "currentHead": "03245cd333ec74a261bdc234dc3af2113514a559",
+      "commitsAfterTestedCommit": 7,
+      "changedPathsAfterTestedCommit": 18,
+      "scannerScopeChangesAfterTestedCommit": [
+        "app/landing/landing.css"
+      ],
+      "inventoryOrGeneratorInputsChanged": false
+    },
+    {
+      "branch": "development",
+      "testedCommit": "f432833f6e52c88a6121ef1e29f43cda24d1ae89",
+      "workflow": "ARC-13 inventory provenance and determinism",
+      "runNumber": 446,
+      "runId": 47166200664,
+      "conclusion": "success",
+      "currentHead": "215c4ad2a1b948530983a539c3bba325dddd969a",
+      "commitsAfterTestedCommit": 9,
+      "changedPathsAfterTestedCommit": 14,
+      "appPathsAfterTestedCommit": [],
+      "inventoryOrGeneratorInputsChanged": false
+    }
+  ],
+  "disposition": "LOC-001 inventory DoD is met on both current refs. Every generated occurrence has unique ID, source hash, technical owner and route; all HTML authored-source mappings are resolved; the generator gate passes on both snapshots. Candidate classification intentionally remains unreviewed for semantic disposition under LOC-002 and related IDs.",
+  "limitations": [
+    "This crosswalk does not classify candidate text or migrate content; all generated occurrences remain candidate-unreviewed.",
+    "Stable signature comparison is a provenance bridge, not proof of runtime visual/accessibility behavior.",
+    "The 34 ui-copy.js source entries are the scanner's catalog-backed source subset, not a global proof that every catalog key has a mapped consumer."
+  ]
+}
