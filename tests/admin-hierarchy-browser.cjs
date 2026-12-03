@@ -438,6 +438,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator("#objectNext").textContent(), shellCopy.objectPager.next, "object pager next label is catalog-backed");
   await page.locator('[data-admin-tab="objects"]').click();
   await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1],
+    "manual primary-tab activation moves the roving tab stop to the selected tab");
   assert.equal(await primaryAdminTabs.locator('[data-admin-tab="objects"]').getAttribute("aria-selected"), "true", "object tab behavior and selection remain intact");
   await page.locator('[data-object-tab="assets"]').click();
   await page.waitForSelector('[data-object-panel="assets"]:not([hidden])');
