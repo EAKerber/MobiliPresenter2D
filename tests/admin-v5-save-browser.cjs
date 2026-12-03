@@ -1143,6 +1143,7 @@ async function main() {
     // DOM-009 / CMP-017: keep the three initial commercial choices independent
     // through draft, explicit native-V5 save, and fresh readback.
     const beforeCommercialDefaults = structuredClone(current);
+    const commercialWriteCount = putCount;
     const materialTargetPager = page.locator("#materialTargetPager");
     const selectMaterialControl = async (selector) => {
       const previous = materialTargetPager.locator("button").first();
@@ -1170,7 +1171,7 @@ async function main() {
     const initialHandle = await selectMaterialControl("[data-initial-handle]");
     const initialHandleLabel = await accessibleLabel(initialHandle);
     const handleOptions = await initialHandle.locator("option").evaluateAll((options) =>
-      options.map((option) => option.value).filter((id) => id && id !== "none")
+      options.map((option) => option.value).filter(Boolean)
     );
     const nextInitialHandle = handleOptions.find((id) => id !== beforeCommercialDefaults.initialState.handleId);
     assert.ok(initialHandleLabel, "initial handle has an accessible name");
@@ -1189,7 +1190,7 @@ async function main() {
 
     assert.equal(new Set([initialFinishLabel, initialHandleLabel, initialStoneLabel]).size, 3,
       "finish, handle, and stone defaults have distinct accessible names");
-    assert.equal(putCount, 18, "commercial defaults remain draft-only until explicit Save");
+    assert.equal(putCount, commercialWriteCount, "commercial defaults remain draft-only until explicit Save");
     assert.deepEqual(current, beforeCommercialDefaults, "commercial default drafts do not mutate stored V5");
     const expectedCommercialCandidate = administrationV5.normalize({
       ...beforeCommercialDefaults,
@@ -1204,7 +1205,7 @@ async function main() {
       "selected defaults remain valid for the existing catalogue");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
-    assert.equal(putCount, 19, "one explicit save persists the three defaults together");
+    assert.equal(putCount, commercialWriteCount + 1, "one explicit save persists the three defaults together");
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "defaults remain in the native V5 payload");
     assert.deepEqual(lastPut, expectedCommercialCandidate, "save changes only the three selected defaults");
     const expectedCommercialReadback = administrationV5.normalize({
@@ -1229,7 +1230,7 @@ async function main() {
     assert.equal(await accessibleLabel(finishReadback), initialFinishLabel);
     assert.equal(await accessibleLabel(handleReadback), initialHandleLabel);
     assert.equal(await accessibleLabel(stoneReadback), initialStoneLabel);
-    assert.equal(putCount, 19, "commercial default readback performs no write");
+    assert.equal(putCount, commercialWriteCount + 1, "commercial default readback performs no write");
     assert.deepEqual(current, expectedCommercialReadback);
     console.log("M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP " + JSON.stringify({
       defaults: ["finish", "handle", "stonePackage"], accessibleNames: true,
