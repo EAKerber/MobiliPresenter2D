@@ -1091,9 +1091,14 @@
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
           "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
           "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
+          "sha": "bb1f994f159efe71382a90e70f39202c32dd2f59",
+          "detail": "O crosswalk fixou os inputs do audit VIS-002C nos três public routes e provou que o gate antigo era push/dispatch-only, com path filter incompleto (incluía app/styles.css sem vínculo com essas rotas e omitia páginas/estilos que o navegador realmente carregava). O PR adiciona pull_request para development, fecha o path closure dos inputs e troca source SHA/blob de relatório de valores históricos para leitura dinâmica exata. A execução pré-merge deste PR ainda deve ser lida no SHA final; sem ela, reachability/result = UNKNOWN."
         }
       ],
-      "nextAction": "Completar o crosswalk command→assertion→contrato/risco/resultado para os contratos críticos restantes, começando por temas/assets; manter inventário reachability separado de suficiência das assertions e dos resultados."
+      "nextAction": "Após o audit pré-merge exact-head, continuar o crosswalk command→assertion→contrato/risco/resultado para candidate-assets, variant-fidelity e famílias críticas ainda não mapeadas."
     },
     {
       "order": 20,
@@ -1420,9 +1425,14 @@
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
           "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
           "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
+          "sha": "bb1f994f159efe71382a90e70f39202c32dd2f59",
+          "detail": "O crosswalk fixou os inputs do audit VIS-002C nos três public routes e provou que o gate antigo era push/dispatch-only, com path filter incompleto (incluía app/styles.css sem vínculo com essas rotas e omitia páginas/estilos que o navegador realmente carregava). O PR adiciona pull_request para development, fecha o path closure dos inputs e troca source SHA/blob de relatório de valores históricos para leitura dinâmica exata. A execução pré-merge deste PR ainda deve ser lida no SHA final; sem ela, reachability/result = UNKNOWN."
         }
       ],
-      "nextAction": "Completar o mapa para os contratos críticos restantes, começando por temas/assets. Manter UNKNOWN para a ausência dos checks #806/#807; não consolidar comandos, alterar filtros nem tratar um push documental como gate de aplicação."
+      "nextAction": "Ler a execução e o artefato do audit semântico no SHA final do PR; então continuar contratos de assets/variantes. Manter UNKNOWN em #806/#807 e não remover os gates de candidate-assets/variant-fidelity sem separar todas as assertions."
     },
     {
       "order": 22,
@@ -1462,9 +1472,14 @@
           "source": "PR #799 successful check control versus PRs #806-#808 and post-merge #808",
           "sha": "c2debb88d62ac7433f2ba381d82b541c17902528",
           "detail": "PR #799 emitted plan/inventory successfully for a same-repository documentation PR to development with the same CI documentation/register paths (head a07b11fa, run #46926107079). Exact PR diagnostics for #806/#807/#808 show only Supabase Preview:skipped and no impact-plan Actions status. #808's exact post-merge development deploy is READY but its push inventory run was not found in the connected readback. This confirms inconsistent check emission, without proving a cause or a passing gate. No protection policy changed."
+        },
+        {
+          "source": "docs/architecture/ci/tst-001-tst-004-tst-005-vis002c-semantic-contrast-reachability-2026-12-03.md",
+          "sha": "bb1f994f159efe71382a90e70f39202c32dd2f59",
+          "detail": "O crosswalk fixou os inputs do audit VIS-002C nos três public routes e provou que o gate antigo era push/dispatch-only, com path filter incompleto (incluía app/styles.css sem vínculo com essas rotas e omitia páginas/estilos que o navegador realmente carregava). O PR adiciona pull_request para development, fecha o path closure dos inputs e troca source SHA/blob de relatório de valores históricos para leitura dinâmica exata. A execução pré-merge deste PR ainda deve ser lida no SHA final; sem ela, reachability/result = UNKNOWN."
         }
       ],
-      "nextAction": "Retain partial until check emission is explained and the TST-001/TST-004 workflow matrix supports a stable policy; do not add required checks by inference."
+      "nextAction": "Verificar se o novo evento publica o status de contraste no PR exato e reconciliar o estado do check; required-check policy continua parcial até leitura de configuração e cobertura crítica."
     },
     {
       "order": 23,
