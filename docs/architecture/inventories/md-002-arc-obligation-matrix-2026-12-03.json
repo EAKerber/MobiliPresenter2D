@@ -1,0 +1,1159 @@
+{
+  "schema": "PlanV09ArcObligationMatrix/1",
+  "capturedAt": "2026-12-03",
+  "purpose": "Current-state source→consumer→assertion crosswalk for the 16 ARC decisions, used to continue MD-002. This is a bounded architecture matrix, not proof that all plan IDs or runtime gates are complete.",
+  "authority": {
+    "plan": {
+      "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+      "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+      "ref": "main",
+      "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
+    },
+    "product": {
+      "repository": "EAKerber/MobiliPresenter2D",
+      "ref": "development",
+      "commitSha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
+      "treeSha": "20f9a548aafb57c1429d1d406d60cd45c921fbe3"
+    }
+  },
+  "semantics": {
+    "partial": "Current source and scoped assertions are mapped, but the explicit gap/next slice remains open.",
+    "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
+  },
+  "exactHeadExecution": {
+    "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
+    "observedRuns": [
+      {
+        "workflow": "Development test impact plan (advisory)",
+        "runId": 47191745583,
+        "conclusion": "success",
+        "scope": "advisory plan only"
+      },
+      {
+        "workflow": "Development M2D Operations live snapshot",
+        "runId": 47191745463,
+        "conclusion": "success",
+        "scope": "operational snapshot only"
+      }
+    ],
+    "functionalPullRequestRuns": [],
+    "claim": "No targeted functional ARC gate or product behavior test run was found at this exact SHA; workflow definitions and test source presence are not execution proof."
+  },
+  "entries": [
+    {
+      "id": "ARC-01",
+      "obligation": "Produto owns the executable component by maintenance contract; Design System supplies decisions, contracts and proofs. Output should map component→owner→consumers→variants→editable sources.",
+      "sources": [
+        {
+          "path": "app/core/scene-component.js",
+          "blobSha": "94130bd00d471cc64af196dde78870aac2788263"
+        },
+        {
+          "path": "app/core/scene-component.css",
+          "blobSha": "7bbc0b8014346a981b9135e73dba884cc720f7e9"
+        },
+        {
+          "path": "app/app.js",
+          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        }
+      ],
+      "tests": [
+        {
+          "path": "app/tools/test-core.js",
+          "blobSha": "006a3d6d97384df8003439821ff7c26472388246"
+        },
+        {
+          "path": "app/viewer/scene-adapters.test.mjs",
+          "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-cp-public-dto-parity.yml",
+          "blobSha": "9ccea2891007ffbc3be5653a79e31d3b1cc958f9"
+        },
+        {
+          "path": ".github/workflows/development-ci-baseline-cluster.yml",
+          "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        }
+      ],
+      "state": "partial",
+      "gap": "Shared scene primitive is present and both Configurator and Viewer have scoped assertions, but no full owner/variant/editable-source crosswalk ties both consumers to one scoped contract.",
+      "next": "Record one component row with both consumers, their adapters/visual owners, editable sources and separate tests.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-02",
+      "obligation": "Use Design System as canonical source only for approved executable tokens; distinguish approved token, equivalent alias, contextual local value and unapproved candidate. Trace origin, consumers, computed values, cascade, fallback and states.",
+      "sources": [
+        {
+          "path": "app/ui-theme.css",
+          "blobSha": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15"
+        },
+        {
+          "path": "app/core/ui-theme.js",
+          "blobSha": "8c212061cf6c8f46099f23c28cf297cfb48ce50d"
+        },
+        {
+          "path": "docs/design-system/P-TOKEN-02A1-focus-token-alias-2026-11-01.md",
+          "blobSha": "f0953616439ef4e889e50df42481c4f9443d6368"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/landing/header-menu.js",
+          "blobSha": "b56900009aca9cc7212b5f2134a310ff539be86b"
+        },
+        {
+          "path": "app/viewer/viewer.js",
+          "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/ui-theme-focus-token-contract.cjs",
+          "blobSha": "792a7bb65f97f33144918a2dec395c713d7e6772"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-public-navigation-semantic.yml",
+          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+        }
+      ],
+      "state": "partial",
+      "gap": "Focus values and one consumer are asserted; relationship to an approved DS token/export and exact-head computed/fallback proof are not established. Historical CSSOM evidence is earlier-head only.",
+      "next": "Classify only the existing focus pair as equivalent alias or contextual local with source relationship; refresh exact-head computed/fallback evidence.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-03",
+      "obligation": "Share HTML fragments at build time only across compatible real consumers; preserve semantic static output and route-specific navigation variants, including Viewer/private shells.",
+      "sources": [
+        {
+          "path": "architecture/fragments/primary-header.fragment.html",
+          "blobSha": "141f30c9a32ea582f8e0a30a24955ca598667108"
+        },
+        {
+          "path": "architecture/fragments/primary-header.routes.json",
+          "blobSha": "403236777f2eef3abfcb189a9e693e125db8f0a3"
+        },
+        {
+          "path": "scripts/compile-primary-pages.mjs",
+          "blobSha": "59a0d33848e37af3e215383665ddd063c8889249"
+        },
+        {
+          "path": "architecture/pages/root.page.html",
+          "blobSha": "c438e9b14ddf1692ddf2b86916e99f98f2887266"
+        },
+        {
+          "path": "architecture/pages/about.page.html",
+          "blobSha": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc"
+        },
+        {
+          "path": "architecture/pages/how-it-works.page.html",
+          "blobSha": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69"
+        },
+        {
+          "path": "architecture/pages/viewer.page.html",
+          "blobSha": "da75db6136357673ddffdaadc59f5c8bccf87e04"
+        },
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/arc03c-source-authority.test.mjs",
+          "blobSha": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995"
+        },
+        {
+          "path": "tests/arc03c-published-pages-browser-differential.mjs",
+          "blobSha": "291dea7d4bad864bc0d571cd9eba633a1ede2c48"
+        },
+        {
+          "path": "tests/ci/public-navigation-semantic-browser.mjs",
+          "blobSha": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-public-navigation-semantic.yml",
+          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+        },
+        {
+          "path": ".github/workflows/arc03c-static-page-build-gate.yml",
+          "blobSha": "8a85e9bcc6336b3e0e9a1f3b0f0e2fa1a11316cd"
+        }
+      ],
+      "state": "partial",
+      "gap": "Current sources show three public shared-header consumers and a distinct Viewer shell. The existing 21-row crosswalk has a stale development pin; no exact-head ARC-03C workflow run exists at bb43205.",
+      "next": "Refresh the bounded public-header crosswalk and attach current exact-head source/build/semantic/differential results; keep Viewer separate.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-04",
+      "obligation": "Default consolidation changes preserve functional and visual fidelity; bug fixes or deliberate visual changes are separate, explicitly evidenced increments.",
+      "sources": [
+        {
+          "path": "architecture/fragments/primary-header.routes.json",
+          "blobSha": "403236777f2eef3abfcb189a9e693e125db8f0a3"
+        },
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/arc03c-published-pages-browser-differential.mjs",
+          "blobSha": "291dea7d4bad864bc0d571cd9eba633a1ede2c48"
+        },
+        {
+          "path": "tests/ci/public-navigation-semantic-browser.mjs",
+          "blobSha": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-public-navigation-semantic.yml",
+          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+        }
+      ],
+      "state": "partial",
+      "gap": "Differential comparison is scoped to three public headers × five widths × two themes. It is not whole-site fidelity evidence and exact-head execution was not found.",
+      "next": "Record one exact-head fidelity receipt for the three public routes, separating equivalent refactor from intentional changes.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-05",
+      "obligation": "Share components by semantic/behavior responsibility and preserve meaningful variants; visual similarity alone does not require one component.",
+      "sources": [
+        {
+          "path": "app/core/scene-component.js",
+          "blobSha": "94130bd00d471cc64af196dde78870aac2788263"
+        },
+        {
+          "path": "app/core/scene-component.css",
+          "blobSha": "7bbc0b8014346a981b9135e73dba884cc720f7e9"
+        },
+        {
+          "path": "app/app.js",
+          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        }
+      ],
+      "tests": [
+        {
+          "path": "app/tools/test-core.js",
+          "blobSha": "006a3d6d97384df8003439821ff7c26472388246"
+        },
+        {
+          "path": "app/viewer/scene-adapters.test.mjs",
+          "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-cp-public-dto-parity.yml",
+          "blobSha": "9ccea2891007ffbc3be5653a79e31d3b1cc958f9"
+        },
+        {
+          "path": ".github/workflows/development-ci-baseline-cluster.yml",
+          "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        }
+      ],
+      "state": "partial",
+      "gap": "Shared geometry/render primitives and contextual adapters are visible; the matrix does not yet state which interaction/render responsibilities remain consumer-owned.",
+      "next": "Map one scene family as shared primitives plus separate Configurator and Viewer adapters; add an assertion only for a boundary still unproven.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-06",
+      "obligation": "Classify prioritized controllers by lifecycle; require disposal only for actual remount/teardown or dynamic lifetime, and test repeated initialization/listeners/timers/observers/async state where applicable.",
+      "sources": [
+        {
+          "path": "app/landing/header-menu.js",
+          "blobSha": "b56900009aca9cc7212b5f2134a310ff539be86b"
+        },
+        {
+          "path": "app/core/scene-component.js",
+          "blobSha": "94130bd00d471cc64af196dde78870aac2788263"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        }
+      ],
+      "tests": [
+        {
+          "path": "app/viewer/scene-adapters.test.mjs",
+          "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-ci-baseline-cluster.yml",
+          "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        }
+      ],
+      "state": "partial",
+      "gap": "Viewer adapter protects repeat mount and test asserts one global keydown listener. Caller teardown and lifecycle classification across prioritized controllers are not established.",
+      "next": "Verify actual Viewer stage lifetime; record static page lifetime if no teardown exists, otherwise add narrow teardown assertion.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-07",
+      "obligation": "Keep static structure, versioned editorial, dynamic UI and domain rendering separate; dynamic UI does not own persistence/pricing, and shared declarative composition is justified only by real repeated consumers or benefit.",
+      "sources": [
+        {
+          "path": "architecture/pages/root.page.html",
+          "blobSha": "c438e9b14ddf1692ddf2b86916e99f98f2887266"
+        },
+        {
+          "path": "architecture/pages/about.page.html",
+          "blobSha": "1e1d7341d748ff55d97094b6eb9104c1857dbcdc"
+        },
+        {
+          "path": "architecture/pages/how-it-works.page.html",
+          "blobSha": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69"
+        },
+        {
+          "path": "architecture/fragments/primary-header.fragment.html",
+          "blobSha": "141f30c9a32ea582f8e0a30a24955ca598667108"
+        },
+        {
+          "path": "architecture/pages/viewer.page.html",
+          "blobSha": "da75db6136357673ddffdaadc59f5c8bccf87e04"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        },
+        {
+          "path": "app/app.js",
+          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/arc03c-source-authority.test.mjs",
+          "blobSha": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995"
+        },
+        {
+          "path": "app/viewer/scene-adapters.test.mjs",
+          "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        },
+        {
+          "path": "tests/arc03c-published-pages-browser-differential.mjs",
+          "blobSha": "291dea7d4bad864bc0d571cd9eba633a1ede2c48"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/arc03c-static-page-build-gate.yml",
+          "blobSha": "8a85e9bcc6336b3e0e9a1f3b0f0e2fa1a11316cd"
+        }
+      ],
+      "state": "partial",
+      "gap": "Boundary tests prove bounded source/Viewer separation; full state-owner map and exact current execution are not present.",
+      "next": "Document the concrete public-shell vs Viewer-renderer vs Configurator price/persistence path without expanding static compilation into runtime bodies.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-08",
+      "obligation": "Scope CSS by property owner and actual consumers. Each candidate needs semantic role, co-loaded sheets, competing selectors, theme/state, layout, ancestors, media/supports/inherited vars and proof; hold only dependent candidate families.",
+      "sources": [
+        {
+          "path": "app/public-theme.css",
+          "blobSha": "b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40"
+        },
+        {
+          "path": "app/ui-theme.css",
+          "blobSha": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15"
+        },
+        {
+          "path": "app/core/scene-component.css",
+          "blobSha": "7bbc0b8014346a981b9135e73dba884cc720f7e9"
+        },
+        {
+          "path": "docs/architecture/css-04-viewerhint-runtime-reconciliation-2026-12-02.json",
+          "blobSha": "2d522d16e691874d5a3006eea9d819bfb4c109c8"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        },
+        {
+          "path": "app/admin.html",
+          "blobSha": "067656ac04037de849ad64b813775edbf6bb2dfc"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/ui-theme-browser.cjs",
+          "blobSha": "88c30c62222a85eecf5cc5329e913f2d4bd99385"
+        },
+        {
+          "path": "tests/ui-theme-contract.cjs",
+          "blobSha": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb"
+        },
+        {
+          "path": "tests/ui-theme-focus-token-contract.cjs",
+          "blobSha": "792a7bb65f97f33144918a2dec395c713d7e6772"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-public-contrast-semantic.yml",
+          "blobSha": "381bd01b62f4e8d2ad3a051510241fa22d7a31f7"
+        },
+        {
+          "path": ".github/workflows/development-public-navigation-semantic.yml",
+          "blobSha": "8c985be9a9bdef056742936d63d195894180520c"
+        }
+      ],
+      "state": "partial",
+      "gap": "Theme/focus checks cover bounded surfaces. CSS-04 reconciliation embeds older Product refs; full cross-file exact-head CSSOM candidate graph is not proven.",
+      "next": "Choose one CSS family and refresh its recipients/co-load/selector/theme/runtime evidence at the current SHA; preserve unobserved consumers as UNKNOWN.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-09",
+      "obligation": "Version editorial content and distinguish it from UI messages, metadata and V5 domain data; classify localization semantically rather than by string count.",
+      "sources": [
+        {
+          "path": "app/core/ui-copy.js",
+          "blobSha": "3f653a3c08e56cff966b976117b403cd6c936141"
+        },
+        {
+          "path": "app/core/ui-theme.js",
+          "blobSha": "8c212061cf6c8f46099f23c28cf297cfb48ce50d"
+        },
+        {
+          "path": "scripts/compile-primary-pages.mjs",
+          "blobSha": "59a0d33848e37af3e215383665ddd063c8889249"
+        },
+        {
+          "path": "tools/arc13/ui-copy-contract.test.mjs",
+          "blobSha": "8f67755d5e6f2ee1fbca83489745dbaa58754b88"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tools/arc13/ui-copy-contract.test.mjs",
+          "blobSha": "8f67755d5e6f2ee1fbca83489745dbaa58754b88"
+        },
+        {
+          "path": "tests/ui-theme-contract.cjs",
+          "blobSha": "d3ce2fab6c4e5ac8b891521f35c177bba53c4fdb"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+        }
+      ],
+      "state": "unknown",
+      "gap": "Plan couples ARC-09 with ARC-13 but does not define a standalone ARC-09 contract; current catalog tests do not prove exhaustive text inventory.",
+      "next": "Keep standalone ARC-09 assignment UNKNOWN; pin one text family’s source→consumer→catalog key and document editorial/domain exclusions.",
+      "implementationStatus": "catalog_path_present_standalone_assignment_unknown",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-10",
+      "obligation": "Maintain a bounded explicit build-time compiler for actual repeated public structure, with source/fragment/route, insertion, accessibility, links, drift, generated output and protection of private/Viewer domain boundaries.",
+      "sources": [
+        {
+          "path": "scripts/compile-primary-pages.mjs",
+          "blobSha": "59a0d33848e37af3e215383665ddd063c8889249"
+        },
+        {
+          "path": "architecture/generated/primary-pages.manifest.json",
+          "blobSha": "2020dbc540a9a4919244dcd58c976f3d4614da44"
+        },
+        {
+          "path": "architecture/fragments/primary-header.fragment.html",
+          "blobSha": "141f30c9a32ea582f8e0a30a24955ca598667108"
+        },
+        {
+          "path": "architecture/fragments/primary-header.routes.json",
+          "blobSha": "403236777f2eef3abfcb189a9e693e125db8f0a3"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/arc03c-source-authority.test.mjs",
+          "blobSha": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995"
+        },
+        {
+          "path": "tests/arc03c-published-pages-browser-differential.mjs",
+          "blobSha": "291dea7d4bad864bc0d571cd9eba633a1ede2c48"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/arc03c-static-page-build-gate.yml",
+          "blobSha": "8a85e9bcc6336b3e0e9a1f3b0f0e2fa1a11316cd"
+        }
+      ],
+      "state": "partial",
+      "gap": "Compiler and source checks are present; its differential workflow is manual-only and no run exists at exact bb43205.",
+      "next": "Run and review the existing manual build/browser gate at exact development SHA; keep compiler limited to shell composition.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-11",
+      "obligation": "Preserve common Configurator/Viewer domain core while retaining distinct presentation/renderers and commercial authority.",
+      "sources": [
+        {
+          "path": "app/core/configuration.js",
+          "blobSha": "1094a161a533eed77bd1a6b8b75b1695111da8df"
+        },
+        {
+          "path": "app/core/state.js",
+          "blobSha": "792b89525e5421c889f0ab42ee5977f3fdd1069b"
+        },
+        {
+          "path": "app/core/visibility.js",
+          "blobSha": "d7af0f76530233e0d3dfb32f2ca08397f855e176"
+        },
+        {
+          "path": "app/core/validation.js",
+          "blobSha": "74ce846a1cb934990ef38200d82175c0425162fb"
+        },
+        {
+          "path": "app/core/pricing-contract.js",
+          "blobSha": "d16e7954e80216c4448ddc82410012d8aa889b8b"
+        },
+        {
+          "path": "app/core/public-module-projection.js",
+          "blobSha": "fff325e9699f806f0e4d599b05374aa7c3d2c43f"
+        },
+        {
+          "path": "app/core/published-buyer-projection.js",
+          "blobSha": "079f0d9f575243364fb0369022d000c452a3e6ba"
+        },
+        {
+          "path": "app/app.js",
+          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+        },
+        {
+          "path": "app/viewer/public-data.js",
+          "blobSha": "fde86e84745daa16e803d769af22f1e6c3857919"
+        },
+        {
+          "path": "app/viewer/scene-adapters.js",
+          "blobSha": "dc125014547a660964961c0d6717e96bc8ebe2a4"
+        },
+        {
+          "path": "app/viewer/viewer.js",
+          "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        }
+      ],
+      "tests": [
+        {
+          "path": "app/viewer/scene-adapters.test.mjs",
+          "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        },
+        {
+          "path": "app/tools/test-published-buyer-projection.js",
+          "blobSha": "45cbd4250444b78f092d88b93dcec4abf7dc09f2"
+        },
+        {
+          "path": "app/tools/test-presentation-contract.js",
+          "blobSha": "cf1ea3a3b20b3dfae2029b24cec715f3422994e0"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ff6c34bea5777f4f2946da287d3380ef9f591124"
+        },
+        {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "861b7b106450f25d0df49e92ae2ab93711d86a71"
+        }
+      ],
+      "state": "partial",
+      "gap": "Tests establish bounded domain/projection separation; Admin-authored V5→Buyer projection→Viewer price path is not assembled into one crosswalk, and no relevant exact-head functional run exists.",
+      "next": "Add one row for Admin V5→Buyer projection→Viewer rendered-price with exact sources, consumers and assertions; keep unresolved ARC assignments explicit.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-12",
+      "obligation": "Domain/application owns validation, authorization, persistence, conflict/retry and publication; UI presents states/intents and cannot assume business authority.",
+      "sources": [
+        {
+          "path": "app/core/administration-v5.js",
+          "blobSha": "fce8319c7ed56d6e0e7e525742275aa2f0e25a32"
+        },
+        {
+          "path": "app/core/v5-normal-save.js",
+          "blobSha": "e9da3059ec2bbb566a0ac4c087553d383451e2e7"
+        },
+        {
+          "path": "netlify/functions/configuration.mjs",
+          "blobSha": "db1ac92e24824b3ac1510e1fcd90bff21a240de6"
+        },
+        {
+          "path": "netlify/functions/access-grants.mjs",
+          "blobSha": "06c910428b9da0801681f36d395b6f730811e0d8"
+        },
+        {
+          "path": "netlify/functions/access-redeem.mjs",
+          "blobSha": "5154209a07d30c6daecf71ef286ae3a102c5c0c4"
+        },
+        {
+          "path": "netlify/functions/access-session-status.mjs",
+          "blobSha": "d272bcf01648362e39e5564240e991220d9e9ac9"
+        },
+        {
+          "path": "netlify/functions/buyer-configuration.mjs",
+          "blobSha": "aaace7bc2187aca4b1c484962f239ae00b20de80"
+        },
+        {
+          "path": "netlify/access/identity-policy.mjs",
+          "blobSha": "fc529362c8b611b9f4e1b566a3b4b52f00bd7ca5"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/admin.html",
+          "blobSha": "067656ac04037de849ad64b813775edbf6bb2dfc"
+        },
+        {
+          "path": "app/admin/admin.js",
+          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+        },
+        {
+          "path": "app/access/index.html",
+          "blobSha": "e57b435817ef39a6894b1a00e7cb6e69359547a9"
+        },
+        {
+          "path": "app/access/manage.html",
+          "blobSha": "642c005512f39eedf1e15d04174b46ea99e8cd95"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        }
+      ],
+      "tests": [
+        {
+          "path": "app/tools/test-v5-normal-save.js",
+          "blobSha": "1e0377916e9d38b441c609bd3a55e28beb824bbe"
+        },
+        {
+          "path": "app/tools/test-v5-endpoint-safety.js",
+          "blobSha": "41200f67b2eac1df2b63e8ccbce9cf658e7917f1"
+        },
+        {
+          "path": "tests/access-buyer-grant-lifecycle.test.mjs",
+          "blobSha": "1e009e2ff20ff0cd31c3b118b0e67f8deba5a5f2"
+        },
+        {
+          "path": "tests/buyer-configuration-endpoint.test.mjs",
+          "blobSha": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "861b7b106450f25d0df49e92ae2ab93711d86a71"
+        },
+        {
+          "path": ".github/workflows/development-access-dto-boundary.yml",
+          "blobSha": "cff0671b7b50083ecd9be8d24c763dc8ede83d59"
+        }
+      ],
+      "state": "partial",
+      "gap": "Synthetic handler paths prove fail-closed boundaries; live positive Buyer Identity/session/Blob lifecycle remains UNKNOWN. Admin/Buyer crosswalk has stale source pin.",
+      "next": "Refresh one Admin V5 save/readback row against current blobs and preserve provider-backed Buyer grant/session as a separate unresolved row.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-13",
+      "obligation": "Inventory broadly, semantically classify localizable texts and migrate reversibly by contract/consumer; preserve pt-BR, exclude commercial/user/server data and keep scanner candidates distinct from obligations.",
+      "sources": [
+        {
+          "path": "app/core/ui-copy.js",
+          "blobSha": "3f653a3c08e56cff966b976117b403cd6c936141"
+        },
+        {
+          "path": "tools/arc13/run-inventory.mjs",
+          "blobSha": "e5589018a64ca89ee74c4d3f240bafbce26fbfa9"
+        },
+        {
+          "path": "tools/arc13/scan-js-sinks.mjs",
+          "blobSha": "857b78475721045e22344156a0b11ae4d535b7e4"
+        },
+        {
+          "path": "tools/arc13/scan-ui-inventory.py",
+          "blobSha": "317e56c477f8bc4c220b3b6ec75170bb1cff69b0"
+        },
+        {
+          "path": "tools/arc13/validate-reviewed-dispositions.py",
+          "blobSha": "ee548c4b36216508d66fa121530d88cb1e544182"
+        },
+        {
+          "path": "tools/arc13/ui-copy-contract.test.mjs",
+          "blobSha": "8f67755d5e6f2ee1fbca83489745dbaa58754b88"
+        },
+        {
+          "path": "docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json",
+          "blobSha": "38ee3bcdd5809546e3cb35513ecdfb9188ea15c7"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/index.html",
+          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+        },
+        {
+          "path": "app/about/index.html",
+          "blobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085"
+        },
+        {
+          "path": "app/how-it-works/index.html",
+          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+        },
+        {
+          "path": "app/viewer/index.html",
+          "blobSha": "93724dd32812913a4313da00afd31271576b6779"
+        },
+        {
+          "path": "app/config/index.html",
+          "blobSha": "612db51043e915bf22bd6522fd9940c245071b24"
+        },
+        {
+          "path": "app/admin.html",
+          "blobSha": "067656ac04037de849ad64b813775edbf6bb2dfc"
+        },
+        {
+          "path": "app/admin/admin.js",
+          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tools/arc13/ui-copy-contract.test.mjs",
+          "blobSha": "8f67755d5e6f2ee1fbca83489745dbaa58754b88"
+        },
+        {
+          "path": "tests/arc03c-source-authority.test.mjs",
+          "blobSha": "e4ad7703b730db45ee7d3fee5ecd5b4ddad8b995"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+        }
+      ],
+      "state": "partial",
+      "gap": "Current 21-row sample covers only public menu/theme (12 static, 9 dynamic), excludes Admin LOC-006 and has stale Product source pins; scanner counts are not obligations.",
+      "next": "Refresh the existing 21-row crosswalk’s pins and reconcile changed rows, then add only a bounded LOC-006 Admin family with explicit classification.",
+      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-14",
+      "obligation": "Distribute approved DS assets through a versioned, deterministic Product pin with provenance, manifest/hash, integrity, consumer verification, tests and explicit update path; no unnecessary service/package.",
+      "sources": [
+        {
+          "path": "app/design-system/vis002c-long-copy-light-v0.3.0.css",
+          "blobSha": "9e7f243039a717d02f897d7320a4c383856f8fa0"
+        },
+        {
+          "path": "design-system/pins/vis-002/context-v0.3.0/PIN.json",
+          "blobSha": "65594bbdf884bbc851ddcc497ffda4f57f056f74"
+        },
+        {
+          "path": "design-system/pins/vis-002/context-v0.3.0/manifest.json",
+          "blobSha": "7389f7d4ba87b772c43a53836fc336b61a61acb7"
+        },
+        {
+          "path": "design-system/pins/vis-002/context-v0.3.0/contextual-mapping.json",
+          "blobSha": "e8f42f76e2732cbcf3e9a68d1dc8f82ea79dd73d"
+        },
+        {
+          "path": "design-system/pins/vis-002/v0.1.0/approved-palette-reference.manifest.json",
+          "blobSha": "c1f8a474f7ed69e4f1498c397e1940d859b3a72f"
+        },
+        {
+          "path": "scripts/verify-design-system-reference-pin.mjs",
+          "blobSha": "de26059dbf92dfea2d334dbc7a6d5cadf66a0901"
+        },
+        {
+          "path": "tests/design-system-reference-pin.test.mjs",
+          "blobSha": "5a7262b95dd7e207ed70cf7f9f2408f018083108"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/ui-theme.css",
+          "blobSha": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15"
+        },
+        {
+          "path": "app/styles.css",
+          "blobSha": "95c0f6e0b4819244fc588ba69c22f80199cfd293"
+        },
+        {
+          "path": "app/public-theme.css",
+          "blobSha": "b8122a6a02cd1be67e2bedf9a0ce3b55dbc47b40"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/design-system-reference-pin.test.mjs",
+          "blobSha": "5a7262b95dd7e207ed70cf7f9f2408f018083108"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/vis002c-v03-product-pin.yml",
+          "blobSha": "b0d440818e2993a0db29937d95f320202697e411"
+        }
+      ],
+      "state": "partial",
+      "gap": "Existing pinned artifact chain is implemented, but exact bb43205 workflow run is absent; VIS-002 palette manifest is reference-only and no new token candidate is approved.",
+      "next": "Verify source/pin/manifest/generated CSS and exact gate in the next relevant delivery; keep TOK-03 dependent on CSS evidence and actual two-consumer benefit.",
+      "implementationStatus": "versioned_pin_chain_present_token_candidate_unapproved",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-15",
+      "obligation": "Select test bundles by risk and contract; distinguish static assertions, synthetic lifecycle, hosted identity, visual/raster and real-device proof. Consolidate only when coverage survives.",
+      "sources": [
+        {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "861b7b106450f25d0df49e92ae2ab93711d86a71"
+        },
+        {
+          "path": ".github/workflows/development-access-dto-boundary.yml",
+          "blobSha": "cff0671b7b50083ecd9be8d24c763dc8ede83d59"
+        },
+        {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ff6c34bea5777f4f2946da287d3380ef9f591124"
+        },
+        {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+        }
+      ],
+      "consumers": [
+        {
+          "path": "app/admin/admin.js",
+          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+        },
+        {
+          "path": "netlify/functions/buyer-configuration.mjs",
+          "blobSha": "aaace7bc2187aca4b1c484962f239ae00b20de80"
+        },
+        {
+          "path": "app/viewer/viewer.js",
+          "blobSha": "5d8b58060e2147b81cf6c4f4dc9bacf84cbae49c"
+        },
+        {
+          "path": "app/core/ui-copy.js",
+          "blobSha": "3f653a3c08e56cff966b976117b403cd6c936141"
+        },
+        {
+          "path": "app/core/scene-component.js",
+          "blobSha": "94130bd00d471cc64af196dde78870aac2788263"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/buyer-configuration-endpoint.test.mjs",
+          "blobSha": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+        },
+        {
+          "path": "tests/access-buyer-grant-lifecycle.test.mjs",
+          "blobSha": "1e009e2ff20ff0cd31c3b118b0e67f8deba5a5f2"
+        },
+        {
+          "path": "tests/ci/public-navigation-semantic-browser.mjs",
+          "blobSha": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
+        },
+        {
+          "path": "app/viewer/scene-adapters.test.mjs",
+          "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "861b7b106450f25d0df49e92ae2ab93711d86a71"
+        },
+        {
+          "path": ".github/workflows/development-access-dto-boundary.yml",
+          "blobSha": "cff0671b7b50083ecd9be8d24c763dc8ede83d59"
+        },
+        {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ff6c34bea5777f4f2946da287d3380ef9f591124"
+        },
+        {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+        }
+      ],
+      "state": "partial",
+      "gap": "The current tree has 67 workflow YAMLs; historical 21+21 inventory and current workflow mapping remain partial. On bb43205 only advisory plan/snapshot runs passed; no functional gate run is exact-head evidence.",
+      "next": "Complete one risk row with exact workflow trigger, command, fixture, assertion, contract and artifact; keep UNKNOWN for discrepancies #806/#807.",
+      "implementationStatus": "risk_workflow_infrastructure_present_inventory_incomplete",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    },
+    {
+      "id": "ARC-16",
+      "obligation": "Close each package with contract, equivalence/benefit, consumers, owner, applicable gate, rollback and readback; classify duplication in scope and carry justified exceptions without blocking all work.",
+      "sources": [
+        {
+          "path": ".github/PULL_REQUEST_TEMPLATE.md",
+          "blobSha": "13892efe456f211618a22733a30c9154d0080f7d"
+        },
+        {
+          "path": "docs/architecture/ci/tst-003-main-duplicate-app-test-review-2026-11-25.json",
+          "blobSha": "f1b0019f636f1db30395ca6e189c7d7f39b7708b"
+        }
+      ],
+      "consumers": [
+        {
+          "scope": "package-specific; no single global consumer list"
+        }
+      ],
+      "tests": [
+        {
+          "path": "tests/test_branch_hygiene_merged_pr_cleanup.py",
+          "blobSha": "c90bf6795375a7028d0526ebd0ece8e2b9ef9d20"
+        },
+        {
+          "path": "tests/ci/workflow-inventory.test.mjs",
+          "blobSha": "8b505ab02a11d05e6f443a71bdb49e7648a8d528"
+        }
+      ],
+      "workflows": [
+        {
+          "path": ".github/workflows/development-test-impact-plan.yml",
+          "blobSha": "b94f6bc93e0285a0837e5a9b238bca8d47a7f161"
+        }
+      ],
+      "state": "partial",
+      "gap": "TST-003 proves one narrow duplicate full-app-test invocation was removed while specialized suites remain; GIT-024 rollback is partial and no package-level closeout sample is assembled at current exact SHA.",
+      "next": "Apply closeout fields to one concrete package in its normal delivery PR; do not run a product-wide duplication census.",
+      "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
+      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    }
+  ]
+}

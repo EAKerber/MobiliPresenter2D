@@ -428,9 +428,14 @@
           "source": "Product PR #634 disposition and #798 successor proof, live readback 2026-12-03",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "PR #634 was closed unmerged as superseded by #798 after preserving its useful preview fixture work in development. PR #798 was merged into development at fbb5a4b4845dd736feffac26ab3885e1b71bdbfa; its exact READY preview source was 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. The authenticated Admin ON/save/readback (V5 version 2) and OFF/save/readback (version 3) cycle was performed only on that preview. ON exposed 0.2 public module-01 basePriceCents=90000 and Viewer price; OFF returned to 0.1/no price. Production was untouched. This is not a positive hosted Buyer grant/session/Identity/Blob journey and does not validate main."
+        },
+        {
+          "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+          "sha": "0d0d36560508074769bbaf9366e179ef45d314e6",
+          "detail": "Decision-level ARC-01…16 crosswalk read back from the current development candidate, pinned to Product development bb43205fac7c5245e7f80db9ce95c5f66432a697 and canonical Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c. Sixteen unique ARC rows map current source/delivery, real consumers, current-tree blob pins, tests/workflows and their evidence scope, implementation status and explicitly unaudited legacy status; no deletion or retirement inferred, gaps and smallest next slice; all 210 path references resolve to exact current development blobs. ARC-09 remains UNKNOWN as a standalone assignment. Only the advisory test-impact plan and live snapshot ran on bb43205; no functional ARC gate run was found. This is a decision-level map, not full atomic coverage or ID completion."
         }
       ],
-      "nextAction": "Continue the ARC-01…16 obligation matrix beyond the bounded 21-row ARC-13 public menu/theme sample. Link each explicit obligation to its delivery/source, real consumers, implementation/legacy status, existing assertions, and test gaps; preserve unknown ARC assignments and deduplicate obligations across phases. Hosted Buyer Identity/Blob evidence is tracked under MD-006 and related DOM/TST obligations, not as the MD-002 completion criterion."
+      "nextAction": "Use the ARC-01…16 matrix to expand any decision whose obligations split across independent consumers or assertions; prioritize exact-head execution of existing gates and the narrow confirmed gaps (starting with ARC-03/10 or LOC-006). Preserve ARC-09 as UNKNOWN, avoid duplicate cross-phase obligations, and keep MD-002 partial until the full obligation-level crosswalk is independently reviewed."
     },
     {
       "order": 6,
