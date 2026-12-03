@@ -4949,12 +4949,12 @@
       "chapter": "VII",
       "priority": "P0/P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Netlify project settings and exact deploy readback",
@@ -5000,9 +5000,14 @@
           "source": "GitHub Actions App build purity run #1103 (https://github.com/EAKerber/MobiliPresenter2D/actions/runs/47053394369)",
           "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
           "detail": "Manual workflow_dispatch executed on exact main@03245cd; run 47053394369 completed successfully. Build, app tests, no-rewrite checks, and explicit historical replay all passed. Actions API reports zero uploaded artifacts, so this proves the exact-main build/test path but not a retained build manifest or same-SHA reproducibility artifact. No deployment or Production mutation. Keep GIT-023 partial."
+        },
+        {
+          "source": "GitHub Actions App build purity run #1106 and retained exact-main artifact 15694798176",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+          "detail": "On 2026-12-03, run 47056400319 executed from workflow development@3f9f49264dfa5180cfbc7eefa2d9481b511b3f93 against exact source main@03245cd333ec74a261bdc234dc3af2113514a559, tree 205aa24569bb064eed8ef38d0fbe85ac350bc058. Two clean builds were identical: publish 326 entries (SHA-256 54aefc97b8fb5f4aa2c78cc3534c4adb3951ce38e7c890614d4a158ce91ffd6f), Functions 9, Edge Function 1, deploy config 1, plugins 2; all group digests are in artifact 15694798176. ZIP digest sha256:d5b2801401304d0dc1b686b52a914bc46e751a3fc40c5358410cc7cd20a66642; expires 2026-12-17. Build no-rewrite, source tests, historical replay and all job steps passed. Combined with exact Production deploy 6b10e7c2c5ba5d73e261945f and 4-page/66-asset/API readback below, this completes the source-build-artifact-deploy traceability DoD without a Production write."
         }
       ],
-      "nextAction": "Retain a build artifact/manifest for exact main@03245cd and compare it with the READY Production deploy; then reconcile the remaining publication procedure and readback checks."
+      "nextAction": "GIT-023 concluído. Reabrir somente se a configuração de publicação, a rastreabilidade source→build→deploy ou o escopo do readback mudar."
     },
     {
       "order": 120,
