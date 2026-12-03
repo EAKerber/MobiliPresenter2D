@@ -3277,6 +3277,11 @@
           "source": "Product PR #774, initial-state keyboard and V5 save/readback",
           "sha": "e291ab7c96c2fc877c467648b52932d0330991e6",
           "detail": "At this exact head, Admin hierarchy browser run #46792738119 passed and emitted M2D_ADMIN_INITIAL_STATE_KEYBOARD with Space for Configurator visibility, Viewer visibility and initial service selection. The V5 initial-state round-trip retained the three independent fields, saved explicitly and read back after reload. Plan and inventory run #46792738140 passed at the same head. The source-pinned matrix is docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md. data-handle-availability still lacks a save/readback proof; CMP-017 and DOM-009 remain partial."
+        },
+        {
+          "source": "Product PR #842 exact-head Admin hierarchy browser run",
+          "sha": "ed737afacae09400c6793736badb7f40a5753518",
+          "detail": "The Admin hierarchy browser run 47003089704 passed on this exact PR head and emitted M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP. Finish, handle, and stone-package defaults expose distinct accessible names, remain draft-only until one explicit native-V5 save, preserve unrelated rules, and survive full readback plus reload. PR #842 was squash-integrated into development at fb5c846d6ccc6bc25b7b01bae22679bd504a2611. The proof is a single family slice; it does not close remaining authoring or invalid-transition/error-feedback criteria."
         }
       ],
       "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
@@ -3739,6 +3744,11 @@
           "source": "docs/architecture/cmp-017-admin-control-inventory-2026-12-02.md",
           "sha": "df58a9b84633bec7708d18376ff185ed7f15073d",
           "detail": "Residual procedure crosswalk now maps criteria 2, 4, 9, 10, 13 and 22 across initial-state controls, stage/finish/handle availability, associations, price publication, object/module/dimension/assets, hierarchy and shell/auth/save. The matrix separates assertions from code-only and missing proof, preserves domain-specific validators and error ownership, and records existing style reuse without declaring the controls visually equivalent. Existing Preview #634 ON/save/reload/OFF/save/reload receipt remains limited to deploy-scoped persistence and does not prove Viewer/API consumption. Documentary reconciliation is complete; CMP-017 implementation and technical validation remain partial."
+        },
+        {
+          "source": "Product PR #842 exact-head Admin hierarchy browser run",
+          "sha": "ed737afacae09400c6793736badb7f40a5753518",
+          "detail": "The Admin hierarchy browser run 47003089704 passed on this exact PR head and emitted M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP. Finish, handle, and stone-package defaults expose distinct accessible names, remain draft-only until one explicit native-V5 save, preserve unrelated rules, and survive full readback plus reload. PR #842 was squash-integrated into development at fb5c846d6ccc6bc25b7b01bae22679bd504a2611. The proof is a single family slice; it does not close remaining authoring or invalid-transition/error-feedback criteria."
         }
       ],
       "nextAction": "Use the existing Admin hierarchy browser gate to add one bounded family-level proof for the highest-risk remaining gap identified in the matrix: accessible name + invalid transition/error feedback + explicit Save/readback, without changing unrelated families. Keep visual review and DOM-009 separate; leave CMP-017 partial until its remaining family behavior and DoD are proven."
