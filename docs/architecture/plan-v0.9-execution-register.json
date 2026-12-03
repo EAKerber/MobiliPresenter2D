@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-02",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -562,9 +562,14 @@
           "source": "Product PR #816 MD-004 TST-001 crosswalk correction and repeated-test review",
           "sha": "116e125c5267d896874896b56df2dab461865675",
           "detail": "TST-001 run #46953413444 / artifact #15645831769 (SHA-256 bd1871ba9e46f99f5833c3c13537a81d6e3f0c37059f1db970a2bd0f6f1244c9), repeated on PR #815 run #46953551295 / artifact #15645552307 (SHA-256 6360d74e22842b6b1f077d5ebd0b57a5904ca140d1c02013904f31fb02f8b7bd), pins inventory input development@cdf2da7. PR #815 was documentation/register-only; exact comparison found zero drift across the 67 workflow YAML files at current development@48f0bfe. Inventory: 29 main workflows, 67 development, 27 shared, 2 main-only, 40 development-only, 69 union paths, 89 definitions, 289 declared run invocations, 250 distinct command hashes, 14 repeated hashes, zero parse warnings. Corrected the prior false count of four npm test consumers to the two literal callers (app-build-purity and module02-fidelity). Source review found identical suites in multiple workflows; Admin save/readback has overlapping path triggers and repeats assertions, but both workflows carry other contracts. Other repetitions have distinct triggers/fixtures/assertion scope; NAV/menu assertion intersection is partly UNKNOWN. No workflow/gate was removed. MD-004 remains partial pending complete 67-workflow contract/reachability mapping and comparative duration/flakiness evidence."
+        },
+        {
+          "source": "Product PR #843/#845 exact workflow reachability readback",
+          "sha": "680626216e9cd20bd57095c007959960a7187f45",
+          "detail": "Changed-path PRs for tests/viewer-base-price-publication.test.cjs, tests/ci/viewer-price-wire-contract.test.cjs and tests/viewer-base-price-browser-gate.mjs reached the existing Viewer price contract workflow on both destinations: development run 47004194191 passed at exact head f6b3a0e; main-target PR #845 run 47005203074 passed at exact head 6806262. Both ran the expected price-contract job and cross-engine browser step. This proves reachability for this Viewer slice only; it does not establish required-check policy or map the other workflows."
         }
       ],
-      "nextAction": "Completar o mapa dos 67 workflows atuais para trigger→comando→fixture→assertion→contrato/risco e verificar reachability das assertions. Obter runs comparáveis para duração/falhas/intermitência antes de qualquer proposta de consolidação. Preservar os gates atuais; MD-004 permanece parcial."
+      "nextAction": "A reachability do Viewer price-contract foi comprovada em PRs contra main e development. Completar o mapa restante dos 67 workflows por trigger→comando→fixture→assertion→contrato/risco e verificar reachability sem inferir redundância; obter runs comparáveis antes de propor consolidação."
     },
     {
       "order": 8,
@@ -1355,9 +1360,14 @@
           "source": "Product workflow/test readback at development@b838ce1cf60ba06542b8487876bd1f30430bf50d",
           "sha": "b838ce1cf60ba06542b8487876bd1f30430bf50d",
           "detail": "The existing app/viewer/scene-adapters.test.mjs is invoked by four workflows. Only public-routing-before-clerk.yml matches a PR changing app/viewer/** or app/core/scene-component.js; its static contract job runs for development PRs. The other three workflows use separate, narrow historical-only path filters and do not run for those source changes. stone-browser.yml does not invoke this test; no extra gate was added to avoid duplicate execution."
+        },
+        {
+          "source": "Product PR #843/#845 exact workflow reachability readback",
+          "sha": "680626216e9cd20bd57095c007959960a7187f45",
+          "detail": "Changed-path PRs for tests/viewer-base-price-publication.test.cjs, tests/ci/viewer-price-wire-contract.test.cjs and tests/viewer-base-price-browser-gate.mjs reached the existing Viewer price contract workflow on both destinations: development run 47004194191 passed at exact head f6b3a0e; main-target PR #845 run 47005203074 passed at exact head 6806262. Both ran the expected price-contract job and cross-engine browser step. This proves reachability for this Viewer slice only; it does not establish required-check policy or map the other workflows."
         }
       ],
-      "nextAction": "Keep partial. The Viewer adapter test path is now mapped: public-routing-before-clerk.yml reaches it on relevant PR paths; other direct invocations are separately filtered historical checks. Continue the broader critical-contract/path/job/assertion matrix and resolve remaining event/check questions before any gate consolidation or filter changes."
+      "nextAction": "O gate Viewer price-contract agora tem reachability observada em main e development (runs 47005203074 e 47004194191). Continuar a matriz para contratos críticos restantes e resolver os eventos/checks ainda desconhecidos; não consolidar gates nem alterar filtros com base apenas nesta prova."
     },
     {
       "order": 22,
