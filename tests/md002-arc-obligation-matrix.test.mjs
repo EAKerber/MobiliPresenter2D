@@ -29,6 +29,19 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
       }
     }
   }
+
+  const sceneEntry = matrix.entries.find(entry => entry.id === "ARC-01");
+  const consumerRows = sceneEntry?.consumerObligations || [];
+  assert.deepEqual(consumerRows.map(row => row.id).sort(), ["ARC-01-configurator", "ARC-01-viewer"]);
+  for (const row of consumerRows) {
+    assert.ok(pins.has(row.consumer.path), `${row.id}: consumer path is pinned`);
+    assert.ok(pins.has(row.adapter.path), `${row.id}: adapter path is pinned`);
+    assert.ok(row.runtimeOwner.trim() && row.variant.trim(), `${row.id}: ownership and variant are explicit`);
+    for (const item of [...row.editableSources, ...row.assertions]) {
+      assert.equal(pins.get(item.path), item.blobSha, `${row.id}: ${item.path} is an exact matrix pin`);
+    }
+  }
+  assert.equal(matrix.denominatorDisposition.canonicalPlanIdsChanged, false);
   assert.ok(pins.size >= 80, "the ARC matrix covers at least 80 distinct evidence paths");
   assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 
