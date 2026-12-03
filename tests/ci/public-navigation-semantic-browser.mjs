@@ -497,13 +497,19 @@ assert.equal(passed,expected);
 console.log("M2D_PUBLIC_NAV_SEMANTIC_COMPLETE "+JSON.stringify({
   passed,expected,engines:ENGINES.length,routes:ROUTES.length,baseWidths:WIDTHS,
   nav005HowWidths:NAV005_HOW_WIDTHS,nav005PublicNarrowWidths:NAV005_PUBLIC_NARROW_WIDTHS,themes:THEMES.length,
-  scope:"static localhost; generated public headers vs independently authored Viewer"
+  scope:process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1" ? "exact immutable Netlify Deploy Preview; WebKit" : "static localhost; generated public headers vs independently authored Viewer"
 }));
 
 
 // Direct browser-zoom receipt for the three public primary-header routes.
 // Chrome's tabs.setZoom API is used; viewport resizing, CSS zoom and DPR do not simulate this.
 async function runActualBrowserZoomReceipt(){
+  if(process.env.M2D_PUBLIC_HOSTED_WEBKIT==="1"){
+    console.log("M2D_PUBLIC_BROWSER_ZOOM_SKIPPED "+JSON.stringify({
+      reason:"The tabs.setZoom extension receipt is a separate local Chromium check; this hosted job verifies the WebKit scenarios against the exact immutable preview."
+    }));
+    return;
+  }
   const zoomBase=process.env.M2D_PUBLIC_LOOPBACK_URL||"http://127.0.0.1:8123";
   const zoomRoutes=["/","/about/","/how-it-works/"];
   const zoomThemes=["light","dark"];

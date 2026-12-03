@@ -343,7 +343,7 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
   assert.deepEqual(publicNavigationCrosswalk.executions.map((entry) => entry.workflow),
     bundle.execution.map((entry) => entry.workflow),
     'crosswalk routes must match the existing impact bundle routes');
-  assert.equal(publicNavigationCrosswalk.executions.length, 2);
+  assert.equal(publicNavigationCrosswalk.executions.length, 3);
   assert.equal(publicNavigationCrosswalk.scenarioModel.count, 124);
   assert(publicNavigationCrosswalk.scenarioModel.statement.includes('Viewer depth-2 20-case contract is separate'));
 
