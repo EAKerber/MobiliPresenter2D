@@ -7209,9 +7209,9 @@
     {
       "source": "app/admin/admin.js",
       "line": 902,
-      "column": 109,
+      "column": 160,
       "kind": "javascript-sink",
-      "sink": "call:createTextNode",
+      "sink": "property:textContent",
       "attribute": null,
       "expression": "title",
       "value": null,
@@ -7226,7 +7226,7 @@
         "/admin"
       ],
       "sourceSha256": "4d3d7029883f6643ae40be6384b8cc5fa968282ca73b3b19263c93fbbdd7bbd8",
-      "id": "282f542a51ab38bc"
+      "id": "4e67076052a6a575"
     },
     {
       "source": "app/admin/admin.js",
