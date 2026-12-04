@@ -4041,6 +4041,11 @@
           "source": "Product PR #884 exact-head Admin keyboard proof for nested object tabs",
           "sha": "ec59259a66e7c306bb2f65eefcd8d4e77cfee3a0",
           "detail": "Admin hierarchy browser run 47164316381 passed at the exact candidate head. The nested Content / Images and masks tablist verifies initial roving tabindex, ArrowLeft/ArrowRight navigation, both wrap directions, focus/selection/panel synchronization, click synchronization and no configuration writes. ARC-13, build purity and all applicable development gates passed; Deploy Preview #884 was READY. At this evidence snapshot the PR is open and not integrated. This proves only nested-tab DOM/browser behavior, not assistive-technology experience or the full CMP-017 DoD."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for service and stage checkbox accent",
+          "sha": "b7e6519d1d68bd12a6bd638e78bbcbc6a6808770",
+          "detail": "Admin hierarchy browser run #467 (47244247640) passed at this exact code commit. It confirms that the initial-service checkbox (“Iniciar ativo”) and stage-availability checkbox (“Ativa/Inativa”) retain distinct accessible names while using the same theme accent in both light and dark modes; the existing initial-entity comparison remains covered. This closes only this scoped style cross-check. It does not approve a global checkbox redesign, prove screenshot equivalence or assistive-technology experience, or close CMP-017."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
