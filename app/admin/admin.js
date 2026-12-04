@@ -898,10 +898,8 @@ function renderObjectAssets(id, label) {
   const hasSceneEntity = scene.entities.some((entity) => entity.id === id);
   const noteId = `object-asset-policy-${id}`;
   [["imageAsset", "sceneImage", assetChoices("imageAsset")], ["detailImageAsset", "detailImage", assetChoices("imageAsset")], ["maskAsset", "finishMask", assetChoices("maskAsset")]].forEach(([field, copyKey, choices]) => {
-    const title = objectAssetsCopy.fields[copyKey];
-    const fieldNode = document.createElement("div"); fieldNode.className = "data-field";
-    const controlId = `object-asset-${id}-${field}`;
-    const labelNode = document.createElement("label"); labelNode.htmlFor = controlId; labelNode.textContent = title; fieldNode.append(labelNode);
+    const title = objectAssetsCopy.fields[copyKey]; const fieldNode = document.createElement("div"); fieldNode.className = "data-field";
+    const controlId = `object-asset-${id}-${field}`; const labelNode = document.createElement("label"); labelNode.htmlFor = controlId; labelNode.textContent = title; fieldNode.append(labelNode);
     const select = document.createElement("select"); select.id = controlId; select.dataset.objectAsset = field;
     const empty = document.createElement("option"); empty.value = ""; empty.textContent = objectAssetsCopy.defaultSelection; select.append(empty);
     choices.forEach((path) => { const option = document.createElement("option"); option.value = path; option.textContent = path; select.append(option); });
