@@ -641,6 +641,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(putCount, 0, "changing an asset selector does not save the V5 document implicitly");
 
   await page.reload({ waitUntil: "networkidle" });
+  await page.locator('[data-admin-tab="objects"]').click();
+  await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
+  await page.locator("#objectSelector").waitFor({ state: "visible" });
   await page.locator("#objectSelector").selectOption("0");
   await page.locator('[data-object-tab="assets"]').click();
   await page.waitForSelector('[data-asset-object-id]:not([hidden])');
