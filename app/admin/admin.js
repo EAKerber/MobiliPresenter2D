@@ -1270,6 +1270,46 @@ function priceLabel(section, id) {
   return id;
 }
 
+function pricingInputError(input) {
+  if (!input.value || !input.validity.valid) {
+    return input.dataset.priceType === "percentage"
+      ? pricingEditorCopy.invalidPercentageValue
+      : pricingEditorCopy.invalidAmountValue;
+  }
+  return "";
+}
+
+function applyPricingInput(input) {
+  const error = pricingInputError(input);
+  if (error) {
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", saveMessage.id);
+    return error;
+  }
+
+  input.removeAttribute("aria-invalid");
+  if (input.getAttribute("aria-describedby") === saveMessage.id) input.removeAttribute("aria-describedby");
+  const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
+  if (!rule) return input.dataset.priceType === "percentage"
+    ? pricingEditorCopy.invalidPercentageValue
+    : pricingEditorCopy.invalidAmountValue;
+  const storedValue = Math.round(input.valueAsNumber * 100);
+  if (rule.type === "percentage") rule.bps = storedValue;
+  else rule.cents = storedValue;
+  return "";
+}
+
+function validatePricingInputs() {
+  for (const input of pricingList.querySelectorAll("input[data-price-role]")) {
+    const error = applyPricingInput(input);
+    if (!error) continue;
+    setMessage(saveMessage, error, "error");
+    input.focus();
+    return false;
+  }
+  return true;
+}
+
 function renderPricing() {
   pricingList.replaceChildren();
   // The switch changes a draft only; publication requires the existing
@@ -1332,7 +1372,9 @@ function renderPricing() {
       const input = document.createElement("input");
       input.type = "number";
       input.min = "0";
+      input.max = String((percentage ? pricingContract.PERCENTAGE_MAX_BPS : pricingContract.AMOUNT_MAX_CENTS) / 100);
       input.step = "0.01";
+      input.required = true;
       input.value = (storedValue / 100).toFixed(2);
       input.dataset.priceRole = role;
       input.dataset.priceId = id;
@@ -1678,13 +1720,17 @@ pricingList.addEventListener("change", (event) => {
 
   const input = event.target.closest("input[data-price-role]");
   if (!input) return;
-  const amount = Number(input.value);
-  if (!Number.isFinite(amount) || amount < 0) return;
-  const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
-  if (!rule) return;
-  const storedValue = Math.round(amount * 100);
-  if (rule.type === "percentage") rule.bps = storedValue;
-  else rule.cents = storedValue;
+  const error = applyPricingInput(input);
+  if (error) {
+    setMessage(saveMessage, error, "error");
+    return;
+  }
+  if (
+    !pricingList.querySelector('input[data-price-role][aria-invalid="true"]') &&
+    [pricingEditorCopy.invalidAmountValue, pricingEditorCopy.invalidPercentageValue].includes(saveMessage.textContent)
+  ) {
+    setMessage(saveMessage, "");
+  }
 });
 
 async function showUser(user) {
@@ -2109,6 +2155,7 @@ persistHandlesButton.addEventListener("click", async () => {
 saveButton.addEventListener("click", async () => {
   saveButton.disabled = true;
   try {
+    if (!validatePricingInputs()) return;
     const hierarchyValidation = hierarchyErrors(model);
     if (hierarchyValidation.length) throw new Error(hierarchyValidation[0]);
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
