@@ -189,7 +189,11 @@ async function verifyHeaderSessions(browser, origin) {
       await toggle.click();
       await resolveIdentity(await lookup(),null);
       await release(4,200,{authenticated:true,email:"temporary@example.test"});
-      await page.waitForLoadState("networkidle");
+      await page.waitForFunction(() => {
+        const email = document.querySelector("[data-private-email]")?.textContent;
+        const links = [...document.querySelectorAll("[data-private-links] .private-menu__group:first-child a")].map(link => link.getAttribute("href"));
+        return email === "temporary@example.test" && links.includes("/config/");
+      });
       await expectState(["/config/"],null,"temporary@example.test");
       const before = seq;
       await page.evaluate(()=>window.CASA_UI_THEME.setMode("dark"));

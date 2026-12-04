@@ -588,31 +588,38 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await pointObjectMaterials.locator(".admin-note").textContent(), objectMaterialCopy.handleMaterialsEmptyState, "empty handle-material guidance comes from the catalog");
   await page.locator("#objectSelector").selectOption({ label: "Mover pedra" });
   await page.locator('[data-object-tab="assets"]').click();
+  const objectAssetsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.objectAssets);
+  const assetControlLabels = {
+    imageAsset: objectAssetsCopy.fields.sceneImage,
+    detailImageAsset: objectAssetsCopy.fields.detailImage,
+    maskAsset: objectAssetsCopy.fields.finishMask
+  };
   const moveStoneAssets = page.locator('[data-asset-object-id="move-stone"]');
   const moveStoneAssetReason = moveStoneAssets.locator("#object-asset-policy-move-stone");
   assert.equal(await moveStoneAssetReason.isVisible(), true, "object asset policy reason is visible");
   assert.equal(await moveStoneAssetReason.textContent(), "Este item não possui camada visual própria na cena. Configure cores e texturas na biblioteca de materiais.", "non-visual service explains why scene asset selectors are unavailable");
-  for (const field of ["imageAsset", "detailImageAsset", "maskAsset"]) {
+  for (const [field, accessibleName] of Object.entries(assetControlLabels)) {
     const selector = moveStoneAssets.locator(`[data-object-asset="${field}"]`);
+    assert.equal(await moveStoneAssets.getByRole("combobox", { name: accessibleName, exact: true }).count(), 1, `${field} keeps a concise accessible name while disabled`);
     assert.equal(await selector.isDisabled(), true, `${field} is disabled without a scene entity`);
     assert.equal(await selector.getAttribute("aria-describedby"), "object-asset-policy-move-stone", `${field} references its visible reason`);
   }
   await page.locator("#objectSelector").selectOption("0");
   const visualObjectAssets = page.locator(`[data-asset-object-id="${catalog.modules[0].entityId}"]`);
-  const objectAssetsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.objectAssets);
   const firstObjectLabel = `${catalog.modules[0].referenceLabel} · ${catalog.modules[0].title}`;
   assert.equal(await visualObjectAssets.locator("h2").textContent(),
     objectAssetsCopy.heading.replace("{item}", firstObjectLabel),
     "scene asset heading is catalog-backed while the object name remains authored data");
-  assert.deepEqual(await visualObjectAssets.locator("label.data-field").evaluateAll((labels) =>
-    labels.map((label) => label.firstChild?.textContent)),
+  assert.deepEqual(await visualObjectAssets.locator(".data-field > label").evaluateAll((labels) =>
+    labels.map((label) => label.textContent)),
   [objectAssetsCopy.fields.sceneImage, objectAssetsCopy.fields.detailImage, objectAssetsCopy.fields.finishMask],
   "scene asset labels come from the shared catalog");
   assert.equal(await visualObjectAssets.locator("#object-asset-policy-" + catalog.modules[0].entityId).textContent(),
     "A lista contém apenas arquivos já presentes na cena. O painel não carrega arquivos novos nem permite caminhos externos.",
     "scene-backed asset selectors explain their bounded file list");
-  for (const field of ["imageAsset", "detailImageAsset", "maskAsset"]) {
-    const selector = page.locator(`[data-asset-object-id="${catalog.modules[0].entityId}"] [data-object-asset="${field}"]`);
+  for (const [field, accessibleName] of Object.entries(assetControlLabels)) {
+    const selector = visualObjectAssets.locator(`[data-object-asset="${field}"]`);
+    assert.equal(await visualObjectAssets.getByRole("combobox", { name: accessibleName, exact: true }).count(), 1, `${field} has the concise accessible name shown to editors`);
     assert.equal(await selector.isEnabled(), true, `${field} remains editable when an object has a scene entity`);
     assert.equal(await selector.getAttribute("aria-describedby"), null, `${field} exposes no disabled reason while enabled`);
     assert.equal(await selector.locator("option").first().textContent(), objectAssetsCopy.defaultSelection,
@@ -621,6 +628,40 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await visualObjectAssets.locator("img").first().getAttribute("alt"),
     objectAssetsCopy.previewAlt.replace("{asset}", objectAssetsCopy.fields.sceneImage).replace("{item}", firstObjectLabel),
     "scene asset preview alternative text keeps the authored object name");
+
+  const imageAssetControl = visualObjectAssets.getByRole("combobox", { name: assetControlLabels.imageAsset, exact: true });
+  const originalImageAsset = await imageAssetControl.inputValue();
+  const availableImageAssets = await imageAssetControl.locator("option").evaluateAll((options) =>
+    options.map((option) => option.value).filter(Boolean)
+  );
+  const draftImageAsset = availableImageAssets.find((assetPath) => assetPath !== originalImageAsset);
+  assert.ok(draftImageAsset, "scene-backed image selector offers another existing scene asset");
+  await imageAssetControl.selectOption(draftImageAsset);
+  assert.equal(await imageAssetControl.inputValue(), draftImageAsset, "asset selection updates the draft");
+  assert.equal(putCount, 0, "changing an asset selector does not save the V5 document implicitly");
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator('[data-admin-tab="objects"]').click();
+  await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
+  await page.locator("#objectSelector").waitFor({ state: "visible" });
+  await page.locator("#objectSelector").selectOption("0");
+  await page.locator('[data-object-tab="assets"]').click();
+  await page.waitForSelector('[data-asset-object-id]:not([hidden])');
+  const reloadedVisualObjectAssets = page.locator(`[data-asset-object-id="${catalog.modules[0].entityId}"]`);
+  const reloadedImageAssetControl = reloadedVisualObjectAssets.getByRole("combobox", { name: assetControlLabels.imageAsset, exact: true });
+  assert.equal(await reloadedImageAssetControl.inputValue(), originalImageAsset, "unsaved asset selection is discarded on reload");
+  assert.equal(putCount, 0, "discarding the asset draft does not write the V5 document");
+
+  const failedPreviewSelector = `[data-asset-object-id="${catalog.modules[0].entityId}"] .asset-preview`;
+  const failedPreview = reloadedVisualObjectAssets.locator(".asset-preview").first();
+  await failedPreview.locator("img").evaluate((image) => {
+    image.src = "data:image/png;base64,broken";
+  });
+  await page.waitForFunction(({ selector, expected }) => {
+    return document.querySelector(selector)?.textContent.trim() === expected;
+  }, { selector: failedPreviewSelector, expected: objectAssetsCopy.previewUnavailable });
+  assert.equal(await failedPreview.textContent(), objectAssetsCopy.previewUnavailable, "broken asset preview has an accessible text fallback");
+  assert.equal(putCount, 0, "preview recovery stays separate from configuration persistence");
 
   await page.locator('[data-admin-tab="stages"]').click();
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
@@ -708,6 +749,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator('[data-remove-stage="finishes"]').textContent(), hierarchyEditorCopy.removeStage, "stage removal action uses catalog copy");
   const initialEntity = page.locator('[data-initial-configurator-entity="module-01"]');
   const initialObject = page.locator('[data-initial-configurator-entity="lighting-08"]');
+  const initialViewer = page.locator('[data-initial-viewer-entity="module-01"]');
+  const initialService = page.locator('[data-initial-service]').first();
   const stageAvailability = page.locator('[data-stage-enabled="finishes"]');
   assert.equal(await initialEntity.getAttribute("type"), "checkbox", "initial configurator state remains a checkbox preference");
   assert.equal(await initialEntity.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial state keeps its own presentation label");
@@ -718,8 +761,14 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await stageAvailability.getAttribute("type"), "checkbox", "stage availability remains a native checkbox");
   assert.equal(await stageAvailability.locator("xpath=..").getAttribute("class"), "switch", "stage availability keeps its switch presentation");
   assert.match(await initialEntity.getAttribute("aria-label"), /visível inicialmente no configurador/, "module accessible text names configurator visibility");
-  assert.match(await page.locator('[data-initial-viewer-entity="module-01"]').getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
-  assert.match(await page.locator('[data-initial-service]').first().getAttribute("aria-label"), /ativo inicialmente/, "initial service state remains a separate active-by-default preference");
+  assert.equal(await initialViewer.getAttribute("type"), "checkbox", "initial Viewer visibility remains a native checkbox");
+  assert.equal(await initialViewer.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial Viewer visibility shares the initial-state presentation family");
+  assert.equal((await initialViewer.locator("xpath=..").textContent()).trim(), "Iniciar visível no viewer", "Viewer label names its own initial visibility policy");
+  assert.match(await initialViewer.getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
+  assert.match(await initialService.getAttribute("aria-label"), /ativo inicialmente/, "initial service state remains a separate active-by-default preference");
+  assert.equal(await initialService.getAttribute("type"), "checkbox", "initial service state remains a native checkbox");
+  assert.equal(await initialService.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial service state shares the initial-state presentation family");
+  assert.equal((await initialService.locator("xpath=..").textContent()).trim(), "Iniciar ativo", "initial service control exposes its visible activity label");
   const nominalDimensionsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
   assert.deepEqual(nominalDimensionsCopy, {
     legend: "Medidas nominais (mm)",
@@ -806,18 +855,28 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     await page.evaluate((nextTheme) => window.CASA_UI_THEME.setMode(nextTheme), theme);
     accentColors[theme] = await page.evaluate(() => {
       const entity = document.querySelector('[data-initial-configurator-entity="module-01"]');
+      const viewer = document.querySelector('[data-initial-viewer-entity="module-01"]');
+      const service = document.querySelector('[data-initial-service]');
       const stage = document.querySelector('[data-stage-enabled="finishes"]');
       return {
         entity: getComputedStyle(entity).accentColor,
+        viewer: getComputedStyle(viewer).accentColor,
+        service: getComputedStyle(service).accentColor,
         stage: getComputedStyle(stage).accentColor
       };
     });
     assert.notEqual(accentColors[theme].entity, "auto", `initial-state checkbox uses a defined ${theme} theme color`);
-    assert.equal(accentColors[theme].entity, accentColors[theme].stage, `${theme} initial-state color follows the existing stage accent`);
+    assert.equal(accentColors[theme].entity, accentColors[theme].stage, `${theme} Configurator-initial and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].viewer, accentColors[theme].stage, `${theme} Viewer-initial and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].service, accentColors[theme].stage, `${theme} service-initial and stage-availability controls share the theme accent`);
   }
   assert.notEqual(accentColors.light.entity, accentColors.dark.entity, "initial-state checkbox responds to the selected theme");
   await page.evaluate(() => window.CASA_UI_THEME.setMode("auto"));
 
+  const serviceBefore = await initialService.isChecked();
+  await initialService.focus();
+  await page.keyboard.press("Space");
+  assert.equal(await initialService.isChecked(), !serviceBefore, "Space changes the initial service preference");
   const initialBefore = await initialEntity.isChecked();
   const stageBefore = await stageAvailability.isChecked();
   await initialEntity.setChecked(!initialBefore);
@@ -826,6 +885,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
   assert.equal(await page.locator('[data-initial-configurator-entity="module-01"]').isChecked(), initialBefore, "initial state is discarded when the unsaved editor is reloaded");
+  assert.equal(await page.locator('[data-initial-service]').first().isChecked(), serviceBefore, "unsaved initial service preference is discarded when the editor reloads");
   assert.equal(await page.locator('[data-stage-enabled="finishes"]').isChecked(), stageBefore, "stage availability is discarded when the unsaved editor is reloaded");
 
   assert.deepEqual(await stageGroupIds(page, "finishes"), ["cabinet-finishes", "stone"], "Acabamentos opens as two explicit groups");
@@ -905,6 +965,22 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await cocoaPrice.getAttribute("aria-label"), pricingEditorCopy.valueAriaLabel.replace("{label}", cocoaPublicLabel), "pricing value accessible name comes from the shared catalog");
   assert.equal(await cocoaType.inputValue(), "percentage", "migrated front-finish pricing starts as percentage");
   assert.equal(await cocoaPrice.inputValue(), "15.00", "migrated cocoa BPS displays as 15 percent");
+  assert.equal(await module01Price.getAttribute("max"), "1000000", "amount inputs expose the pricing contract maximum in BRL");
+  assert.equal(await module01Price.getAttribute("required"), "", "amount inputs reject an empty draft");
+  assert.equal(await cocoaPrice.getAttribute("max"), "100", "percentage inputs expose the pricing contract maximum in percent");
+  assert.equal(await cocoaPrice.getAttribute("required"), "", "percentage inputs reject an empty draft");
+  await cocoaPrice.fill("100.01");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "over-limit percentage remains marked invalid");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "invalid pricing points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "percentage validation message comes from shared Admin copy");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "invalid visible percentage cannot save the previous valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "100.01", "invalid text remains visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid recovery clears the invalid state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "valid recovery clears the pricing error message");
   assert.equal(await cocoaRow.locator(".pricing-unit").textContent(), "%", "percentage rule renders a percent unit");
   assert.equal(await cocoaRow.locator(".pricing-basis").textContent(), pricingEditorCopy.basisLabels["eligible-module-base"], "percentage authoring exposes the catalog-backed calculation basis");
 
@@ -1286,3 +1362,4 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   server.close();
   process.exitCode = 1;
 });
+

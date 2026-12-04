@@ -4046,6 +4046,11 @@
           "source": "Product PR #884 exact-head Admin keyboard proof for nested object tabs",
           "sha": "ec59259a66e7c306bb2f65eefcd8d4e77cfee3a0",
           "detail": "Admin hierarchy browser run 47164316381 passed at the exact candidate head. The nested Content / Images and masks tablist verifies initial roving tabindex, ArrowLeft/ArrowRight navigation, both wrap directions, focus/selection/panel synchronization, click synchronization and no configuration writes. ARC-13, build purity and all applicable development gates passed; Deploy Preview #884 was READY. At this evidence snapshot the PR is open and not integrated. This proves only nested-tab DOM/browser behavior, not assistive-technology experience or the full CMP-017 DoD."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for service checkbox interaction and theme accent",
+          "sha": "75ef7967616819e14ff1f79e29695b4291b871ca",
+          "detail": "At exact test code commit 75ef7967616819e14ff1f79e29695b4291b871ca, Admin hierarchy browser run 47249863997 passed; final-head plan/inventory run 47249863834 passed before the register-only update. The test proves that initial Configurator visibility, initial Viewer visibility, and initial service selection are native checkboxes in the same `initial-state-option` presentation family, with context-specific visible and accessible wording. Stage availability remains a distinct native `switch` control with its own state wording and policy. All four share the selected theme accent in light and dark modes. Space toggles initial service selection, editing is draft-only, and reload discards the unsaved value. This closes only this scoped Admin checkbox-family review; it does not prove assistive-technology experience or close CMP-017."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."

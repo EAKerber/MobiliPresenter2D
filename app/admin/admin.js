@@ -898,21 +898,21 @@ function renderObjectAssets(id, label) {
   const hasSceneEntity = scene.entities.some((entity) => entity.id === id);
   const noteId = `object-asset-policy-${id}`;
   [["imageAsset", "sceneImage", assetChoices("imageAsset")], ["detailImageAsset", "detailImage", assetChoices("imageAsset")], ["maskAsset", "finishMask", assetChoices("maskAsset")]].forEach(([field, copyKey, choices]) => {
-    const title = objectAssetsCopy.fields[copyKey];
-    const labelNode = document.createElement("label"); labelNode.className = "data-field"; labelNode.append(document.createTextNode(title));
-    const select = document.createElement("select"); select.dataset.objectAsset = field;
+    const title = objectAssetsCopy.fields[copyKey]; const fieldNode = document.createElement("div"); fieldNode.className = "data-field";
+    const controlId = `object-asset-${id}-${field}`; const labelNode = document.createElement("label"); labelNode.htmlFor = controlId; labelNode.textContent = title; fieldNode.append(labelNode);
+    const select = document.createElement("select"); select.id = controlId; select.dataset.objectAsset = field;
     const empty = document.createElement("option"); empty.value = ""; empty.textContent = objectAssetsCopy.defaultSelection; select.append(empty);
     choices.forEach((path) => { const option = document.createElement("option"); option.value = path; option.textContent = path; select.append(option); });
     select.value = assets[field] || ""; select.disabled = !hasSceneEntity;
     if (select.disabled) select.setAttribute("aria-describedby", noteId);
-    labelNode.append(select);
+    fieldNode.append(select);
     const previewPath = assets[field] || (field !== "maskAsset" ? scene.entities.find((entity) => entity.id === id)?.asset || "" : "");
     const preview = document.createElement("div"); preview.className = `asset-preview${field === "maskAsset" ? " asset-preview--mask" : ""}`;
     if (previewPath) {
       const image = document.createElement("img"); image.src = previewPath; image.alt = formatAdminCopy(objectAssetsCopy.previewAlt, { asset: title, item: label }); image.loading = "lazy"; image.decoding = "async";
       image.addEventListener("error", () => { preview.textContent = objectAssetsCopy.previewUnavailable; }, { once: true }); preview.append(image);
     } else { const empty = document.createElement("span"); empty.textContent = objectAssetsCopy.emptyPreview; preview.append(empty); }
-    labelNode.append(preview); card.append(labelNode);
+    fieldNode.append(preview); card.append(fieldNode);
   });
   const note = document.createElement("p"); note.className = "admin-note"; note.id = noteId;
   note.textContent = hasSceneEntity ? objectAssetsCopy.sceneEntityPolicy : objectAssetsCopy.nonSceneEntityPolicy;
@@ -1270,6 +1270,46 @@ function priceLabel(section, id) {
   return id;
 }
 
+function pricingInputError(input) {
+  if (!input.value || !input.validity.valid) {
+    return input.dataset.priceType === "percentage"
+      ? pricingEditorCopy.invalidPercentageValue
+      : pricingEditorCopy.invalidAmountValue;
+  }
+  return "";
+}
+
+function applyPricingInput(input) {
+  const error = pricingInputError(input);
+  if (error) {
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", saveMessage.id);
+    return error;
+  }
+
+  input.removeAttribute("aria-invalid");
+  if (input.getAttribute("aria-describedby") === saveMessage.id) input.removeAttribute("aria-describedby");
+  const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
+  if (!rule) return input.dataset.priceType === "percentage"
+    ? pricingEditorCopy.invalidPercentageValue
+    : pricingEditorCopy.invalidAmountValue;
+  const storedValue = Math.round(input.valueAsNumber * 100);
+  if (rule.type === "percentage") rule.bps = storedValue;
+  else rule.cents = storedValue;
+  return "";
+}
+
+function validatePricingInputs() {
+  for (const input of pricingList.querySelectorAll("input[data-price-role]")) {
+    const error = applyPricingInput(input);
+    if (!error) continue;
+    setMessage(saveMessage, error, "error");
+    input.focus();
+    return false;
+  }
+  return true;
+}
+
 function renderPricing() {
   pricingList.replaceChildren();
   // The switch changes a draft only; publication requires the existing
@@ -1332,7 +1372,9 @@ function renderPricing() {
       const input = document.createElement("input");
       input.type = "number";
       input.min = "0";
+      input.max = String((percentage ? pricingContract.PERCENTAGE_MAX_BPS : pricingContract.AMOUNT_MAX_CENTS) / 100);
       input.step = "0.01";
+      input.required = true;
       input.value = (storedValue / 100).toFixed(2);
       input.dataset.priceRole = role;
       input.dataset.priceId = id;
@@ -1678,13 +1720,17 @@ pricingList.addEventListener("change", (event) => {
 
   const input = event.target.closest("input[data-price-role]");
   if (!input) return;
-  const amount = Number(input.value);
-  if (!Number.isFinite(amount) || amount < 0) return;
-  const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
-  if (!rule) return;
-  const storedValue = Math.round(amount * 100);
-  if (rule.type === "percentage") rule.bps = storedValue;
-  else rule.cents = storedValue;
+  const error = applyPricingInput(input);
+  if (error) {
+    setMessage(saveMessage, error, "error");
+    return;
+  }
+  if (
+    !pricingList.querySelector('input[data-price-role][aria-invalid="true"]') &&
+    [pricingEditorCopy.invalidAmountValue, pricingEditorCopy.invalidPercentageValue].includes(saveMessage.textContent)
+  ) {
+    setMessage(saveMessage, "");
+  }
 });
 
 async function showUser(user) {
@@ -2109,6 +2155,7 @@ persistHandlesButton.addEventListener("click", async () => {
 saveButton.addEventListener("click", async () => {
   saveButton.disabled = true;
   try {
+    if (!validatePricingInputs()) return;
     const hierarchyValidation = hierarchyErrors(model);
     if (hierarchyValidation.length) throw new Error(hierarchyValidation[0]);
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
