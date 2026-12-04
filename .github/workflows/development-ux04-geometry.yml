@@ -19,7 +19,15 @@ on:
 permissions:
   contents: read
 jobs:
+  main-scope-notice:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Explain this workflow's scope
+        run: echo 'This UX04 workflow validates development only; no product gate ran for the selected ref.'
+
   exact-archive-and-static-intent:
+    if: github.ref != 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -37,6 +45,7 @@ jobs:
           node --check tests/ci/ux04-geometry-focus-v5.cjs
           npm run pages:check
   live-local-browser:
+    if: github.ref != 'refs/heads/main'
     needs: exact-archive-and-static-intent
     runs-on: ubuntu-latest
     timeout-minutes: 24

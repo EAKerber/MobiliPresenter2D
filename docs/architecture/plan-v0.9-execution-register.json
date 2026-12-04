@@ -4067,12 +4067,12 @@
       "title": "Consolidar teclado e foco do Configurador",
       "chapter": "VI",
       "priority": "P1",
-      "planState": "not_started",
+      "planState": "in_progress",
       "reconciliation": "partial",
       "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -4084,9 +4084,19 @@
           "source": "Historical keyboard-browser runs #543/#544 and same-run rerun",
           "sha": "c634de5fce62950a6a2d53c7195f9cbaae7955dd",
           "detail": "Two historical attempts failed at the same initial-focus assertion; rerun attempt 2 of #544 passed on the same SHA. The test blob was identical across that historical SHA and current development, establishing nondeterministic behavior for that assertion; the failure context did not preserve active element, viewport, and focused card DOM, so the cause remains unclassified."
+        },
+        {
+          "source": "Product GitHub Actions UX04 Development run #30 (47231847821), manual dispatch",
+          "detail": "Exact development head passed the static authority check and local Buyer V5 browser gate. The gate ran responsive geometry at 1366/1050/390, the initial module-toggle focus assertion with diagnostic, full keyboard navigation, and selected-handle focus restoration. The authority test compares the current keyboard assertions with the archived main version; the keyboard/focus assertions match. Artifact development-ux04-geometry-focus-47231847821 digest sha256:b88a67f98ba330a89a28c1db92d69afcc2ac7ab68dece295472f5d65ead3b803. This is local-fixture evidence, not hosted Admin proof or a main-hosted run.",
+          "sha": "6d3e0f65a2bbc1a8ebb488b3dde64fc3b671345e"
+        },
+        {
+          "source": "Product GitHub Actions UX04 run #31 (47232874461), manual dispatch on main",
+          "detail": "This development-only workflow cannot validate main: the static job failed because tests/test_development_ux04_authority.py is absent from main; the browser job was skipped. This is a workflow-scope mismatch, not a product assertion failure. The failure is retained as a limitation and does not count as main technical validation.",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559"
         }
       ],
-      "nextAction": "Integrar diagnóstico delimitado na assertion de foco inicial, preservar a expectativa, executar o gate no head exato e classificar a divergência se reaparecer; reconciliar Main separadamente antes de fechar o ID."
+      "nextAction": "Manter main estável; incorporar a evidência e o diagnóstico no registro de development. Para fechar o ID, reconciliar a suíte de teclado/foco com um gate adequado ao head de main após autorização explícita de promoção; não reutilizar o workflow Development-only como gate de main."
     },
     {
       "order": 94,

@@ -18,6 +18,12 @@ class LegacyUX04(unittest.TestCase):
             self.assertEqual(git("rev-parse",p["source"]["sha"]+":"+f["path"]),f["blob"])
             self.assertEqual(blob(f["archive"]),f["blob"])
             self.assertEqual(git("rev-parse","HEAD:"+f["archive"]),f["blob"])
+    def test_manual_dispatch_on_main_is_explicitly_non_gating(self):
+        workflow=Path(".github/workflows/development-ux04-geometry.yml").read_text(encoding="utf-8")
+        self.assertEqual(workflow.count("if: github.ref != 'refs/heads/main'"),2)
+        self.assertIn("main-scope-notice:",workflow)
+        self.assertIn("if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'",workflow)
+        self.assertIn("no product gate ran for the selected ref",workflow)
     def test_main_and_development_baseline_remain_exact(self):
         p=self.p
         self.assertEqual(git("rev-parse",p["mainSha"]),p["mainSha"])
