@@ -4044,8 +4044,8 @@
         },
         {
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for service checkbox interaction and theme accent",
-          "sha": "7e77a8453f29feba8461c95323298f80d2ccbad8",
-          "detail": "At exact code head 7e77a8453f29feba8461c95323298f80d2ccbad8, Admin hierarchy browser run 47246789006 passed; final-head plan/inventory runs 47247842081 passed. The test proves the initial-service control is a native checkbox in the initial-state presentation family with visible label “Iniciar ativo”; its accessible name stays distinct from stage availability, both controls share the theme accent in light/dark modes, Space toggles the service preference, no implicit save occurs, and reload discards the unsaved value. This is a scoped Admin interaction/style slice; it does not prove assistive-technology experience or close CMP-017."
+          "sha": "75ef7967616819e14ff1f79e29695b4291b871ca",
+          "detail": "At exact test code commit 75ef7967616819e14ff1f79e29695b4291b871ca, Admin hierarchy browser run 47249863997 passed; final-head plan/inventory run 47249863834 passed before the register-only update. The test proves that initial Configurator visibility, initial Viewer visibility, and initial service selection are native checkboxes in the same `initial-state-option` presentation family, with context-specific visible and accessible wording. Stage availability remains a distinct native `switch` control with its own state wording and policy. All four share the selected theme accent in light and dark modes. Space toggles initial service selection, editing is draft-only, and reload discards the unsaved value. This closes only this scoped Admin checkbox-family review; it does not prove assistive-technology experience or close CMP-017."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
