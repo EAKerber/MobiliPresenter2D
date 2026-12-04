@@ -4044,8 +4044,8 @@
         },
         {
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for service and stage checkbox accent",
-          "sha": "b7e6519d1d68bd12a6bd638e78bbcbc6a6808770",
-          "detail": "Admin hierarchy browser run #467 (47244247640) passed at this exact code commit. It confirms that the initial-service checkbox (“Iniciar ativo”) and stage-availability checkbox (“Ativa/Inativa”) retain distinct accessible names while using the same theme accent in both light and dark modes; the existing initial-entity comparison remains covered. This closes only this scoped style cross-check. It does not approve a global checkbox redesign, prove screenshot equivalence or assistive-technology experience, or close CMP-017."
+          "sha": "7e77a8453f29feba8461c95323298f80d2ccbad8",
+          "detail": "At exact head 7e77a8453f29feba8461c95323298f80d2ccbad8, Development plan/inventory run 47246788933 and Admin hierarchy browser run 47246789006 passed. The browser gate confirms the initial-service control is a native checkbox in the initial-state presentation family with visible label “Iniciar ativo”; it retains a distinct accessible name from stage availability, shares the theme accent in light/dark modes, toggles by Space, does not save implicitly, and the unsaved preference is discarded on reload. This proves only this scoped Admin interaction/style slice; it does not approve a global checkbox redesign, prove assistive-technology experience, or close CMP-017."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
