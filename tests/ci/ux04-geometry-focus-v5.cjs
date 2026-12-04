@@ -111,7 +111,6 @@ const flush=async(page,profile)=>page.waitForFunction(x=>document.documentElemen
  });
  fs.writeFileSync(path.join(out,"result.json"),JSON.stringify({geometry,errors,environment:"isolated-local-buyer-V5"},null,2));
  console.log("UX04_FOCUS_DIAGNOSTIC "+JSON.stringify({focus:geometry.focus,manualActivation:geometry.manualActivation}));
- fs.writeFileSync(path.join(out,"result.json"),JSON.stringify({geometry,errors,environment:"isolated-local-buyer-V5"},null,2));
  assert.equal(geometry.focus.actual,id,"selected handle should recover keyboard focus after redraw (legacy accessibility obligation)");
  assert.deepEqual(errors,[],"page and console errors");
  console.log("UX04_CURRENT_GEOMETRY_AND_FOCUS_PASS");
