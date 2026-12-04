@@ -3540,12 +3540,12 @@
       "chapter": "V",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #505 exact-head gates, Deploy Preview, merge and production readback",
@@ -3621,9 +3621,14 @@
           "source": "Product PR #843 exact-head verification and development integration",
           "sha": "f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf",
           "detail": "PR #843 added exact module/finish/public-state allowlists to the priced 0.2 projection and Viewer consumer contract, hostile administration/margin exclusion, and ON/OFF responsive checks at 320px. The Viewer base-price publication contract workflow run 47004194191 passed on this exact head, including Chromium/WebKit 320/390/1366px, themes and publication states; development integration is squash ab64ab762acaf5842ec2e31d0b4bfabc3f953958. Test-only change; no hosted database, email, or Production write."
+        },
+        {
+          "source": "DOM-010 canonical DoD crosswalk against current Product main/development and existing hosted preview evidence",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+          "detail": "M2D Operations live snapshot #205 pins Product development 0db373d4d39142b92149e95a3180b425cdf9c664 and Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; the 125-ID annex/register match and plan pin validate. DOM-010's full DoD is covered by the existing Product PR #798 hosted Deploy Preview proof (deploy 6b10415469f04a6e463ce286, source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece: isolated Admin ON/save/readback, raw public DTO 0.2 with eligible basePriceCents and no-store, legacy 0.1 without prices, OFF save/readback/revocation, Viewer removal and negative endpoint cases), plus exact development price gate run #47004194191 on PR #843 head f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf and exact main gate run #47005203074 on PR #845 head 680626216e9cd20bd57095c007959960a7187f45. PR #843 adds positive-amount/visible-module constraints, 0.2 DTO allowlists, hostile admin/margin exclusion and Chromium/WebKit ON/OFF checks at 320/390/1366px; PR #845 carries the same three test-file blobs into current main 03245cd333ec74a261bdc234dc3af2113514a559 and changed tests only. Price-specific runtime paths did not change from #798 preview source to current development. Local exact-source validation on ccd1295b786131b9a30b8827290cbecd1235f802 passed 19 Node tests and the V5 administration, normal-save, endpoint-safety and public-modules checks. The remaining broader DOM-008 calculations and DOM-001 Admin obligations are not needed by DOM-010's scoped public base-price DoD: the Viewer consumes only an authorized itemBase scalar and never computes prices. approvalPublication is not_applicable for this ID's current scope: its DoD requires ON/OFF writes only in a controlled fixture, not Production enablement; Production state was neither read nor changed and is not claimed."
         }
       ],
-      "nextAction": "A prova local exata para DTO 0.2 agora fixa a allowlist pública e cobre preço ON/OFF a 320px; a integração em development é ab64ab7. Reconciliar esse contrato com main e completar a decisão/validação do contexto de publicação; não promover nem escrever em Production sem autorização explícita."
+      "nextAction": "DOM-010 DoD concluído em development e main: OFF por ausência ou publicação desativada; ON somente após autorização V5 persistida; projeção pública restrita e apresentação correta no Viewer. O ciclo ON/OFF foi validado exclusivamente em fixture/Deploy Preview. Nenhum estado de Production foi consultado ou alterado; reabrir apenas se o contrato, consumidor ou evidência funcional mudar."
     },
     {
       "order": 81,
