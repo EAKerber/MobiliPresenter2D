@@ -708,6 +708,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator('[data-remove-stage="finishes"]').textContent(), hierarchyEditorCopy.removeStage, "stage removal action uses catalog copy");
   const initialEntity = page.locator('[data-initial-configurator-entity="module-01"]');
   const initialObject = page.locator('[data-initial-configurator-entity="lighting-08"]');
+  const initialViewer = page.locator('[data-initial-viewer-entity="module-01"]');
   const initialService = page.locator('[data-initial-service]').first();
   const stageAvailability = page.locator('[data-stage-enabled="finishes"]');
   assert.equal(await initialEntity.getAttribute("type"), "checkbox", "initial configurator state remains a checkbox preference");
@@ -719,7 +720,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await stageAvailability.getAttribute("type"), "checkbox", "stage availability remains a native checkbox");
   assert.equal(await stageAvailability.locator("xpath=..").getAttribute("class"), "switch", "stage availability keeps its switch presentation");
   assert.match(await initialEntity.getAttribute("aria-label"), /visível inicialmente no configurador/, "module accessible text names configurator visibility");
-  assert.match(await page.locator('[data-initial-viewer-entity="module-01"]').getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
+  assert.equal(await initialViewer.getAttribute("type"), "checkbox", "initial Viewer visibility remains a native checkbox");
+  assert.equal(await initialViewer.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial Viewer visibility shares the initial-state presentation family");
+  assert.equal((await initialViewer.locator("xpath=..").textContent()).trim(), "Iniciar visível no viewer", "Viewer label names its own initial visibility policy");
+  assert.match(await initialViewer.getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
   assert.match(await initialService.getAttribute("aria-label"), /ativo inicialmente/, "initial service state remains a separate active-by-default preference");
   assert.equal(await initialService.getAttribute("type"), "checkbox", "initial service state remains a native checkbox");
   assert.equal(await initialService.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial service state shares the initial-state presentation family");
@@ -810,17 +814,20 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     await page.evaluate((nextTheme) => window.CASA_UI_THEME.setMode(nextTheme), theme);
     accentColors[theme] = await page.evaluate(() => {
       const entity = document.querySelector('[data-initial-configurator-entity="module-01"]');
+      const viewer = document.querySelector('[data-initial-viewer-entity="module-01"]');
       const service = document.querySelector('[data-initial-service]');
       const stage = document.querySelector('[data-stage-enabled="finishes"]');
       return {
         entity: getComputedStyle(entity).accentColor,
+        viewer: getComputedStyle(viewer).accentColor,
         service: getComputedStyle(service).accentColor,
         stage: getComputedStyle(stage).accentColor
       };
     });
     assert.notEqual(accentColors[theme].entity, "auto", `initial-state checkbox uses a defined ${theme} theme color`);
-    assert.equal(accentColors[theme].entity, accentColors[theme].stage, `${theme} entity-initialization and stage-availability controls share the theme accent`);
-    assert.equal(accentColors[theme].service, accentColors[theme].stage, `${theme} service-initialization and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].entity, accentColors[theme].stage, `${theme} Configurator-initial and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].viewer, accentColors[theme].stage, `${theme} Viewer-initial and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].service, accentColors[theme].stage, `${theme} service-initial and stage-availability controls share the theme accent`);
   }
   assert.notEqual(accentColors.light.entity, accentColors.dark.entity, "initial-state checkbox responds to the selected theme");
   await page.evaluate(() => window.CASA_UI_THEME.setMode("auto"));
