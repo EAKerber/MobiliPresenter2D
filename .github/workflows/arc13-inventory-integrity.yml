@@ -141,6 +141,13 @@ jobs:
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json
+      - name: Upload regenerated ARC-13 inventory evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: arc13-candidate-inventory-${{ github.run_id }}
+          path: architecture/arc13/ui-text-candidates.json
+          if-no-files-found: error
       - name: Verify provenance coverage and unreviewed status
         run: |
           node <<'NODE'
