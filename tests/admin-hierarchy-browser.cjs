@@ -825,11 +825,11 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.notEqual(accentColors.light.entity, accentColors.dark.entity, "initial-state checkbox responds to the selected theme");
   await page.evaluate(() => window.CASA_UI_THEME.setMode("auto"));
 
-  const initialBefore = await initialEntity.isChecked();
   const serviceBefore = await initialService.isChecked();
   await initialService.focus();
   await page.keyboard.press("Space");
   assert.equal(await initialService.isChecked(), !serviceBefore, "Space changes the initial service preference");
+  const initialBefore = await initialEntity.isChecked();
   const stageBefore = await stageAvailability.isChecked();
   await initialEntity.setChecked(!initialBefore);
   await stageAvailability.setChecked(!stageBefore);
@@ -1298,3 +1298,4 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   server.close();
   process.exitCode = 1;
 });
+
