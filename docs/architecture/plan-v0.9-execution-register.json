@@ -4094,9 +4094,14 @@
           "source": "Product GitHub Actions UX04 run #31 (47232874461), manual dispatch on main",
           "detail": "This development-only workflow cannot validate main: the static job failed because tests/test_development_ux04_authority.py is absent from main; the browser job was skipped. This is a workflow-scope mismatch, not a product assertion failure. The failure is retained as a limitation and does not count as main technical validation.",
           "sha": "03245cd333ec74a261bdc234dc3af2113514a559"
+        },
+        {
+          "source": "Product GitHub Actions UX04 Development run #32 (47236149335), manual dispatch",
+          "sha": "496166724dc22c645c117f50470924d02a191d8b",
+          "detail": "Exact cumulative PR head passed the static authority check and local Buyer V5 browser gate. Responsive geometry and selected-handle focus restoration passed; full V5 keyboard navigation regression passed; local fixture cleanup succeeded. Artifact development-ux04-geometry-focus-47236149335 digest sha256:6d35c8a01a4bba14a9b987fad2eb95756663bc0ef3961749b8d9796f0afcaae8. Evidence is limited to the local isolated fixture; it does not prove hosted Admin authentication or main publication."
         }
       ],
-      "nextAction": "Manter main estável; incorporar a evidência e o diagnóstico no registro de development. Para fechar o ID, reconciliar a suíte de teclado/foco com um gate adequado ao head de main após autorização explícita de promoção; não reutilizar o workflow Development-only como gate de main."
+      "nextAction": "Manter main estável. Após autorização explícita de promoção, reconciliar a suíte com um gate compatível com o head de main; não reutilizar o workflow Development-only como gate de main."
     },
     {
       "order": 94,
