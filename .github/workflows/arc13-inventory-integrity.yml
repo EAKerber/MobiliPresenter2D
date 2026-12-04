@@ -141,6 +141,56 @@ jobs:
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json
+      - name: Summarize regenerated ARC-13 inventory delta
+        run: |
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const { execFileSync } = require('node:child_process');
+          const fs = require('node:fs');
+          const path = 'architecture/arc13/ui-text-candidates.json';
+          const before = JSON.parse(execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8' }));
+          const after = JSON.parse(fs.readFileSync(path, 'utf8'));
+          const byId = (entries) => new Map(entries.map((entry) => [entry.id, entry]));
+          const beforeEntries = byId(before.entries);
+          const afterEntries = byId(after.entries);
+          const changedFields = {};
+          const changedEntries = [];
+          for (const [id, entry] of afterEntries) {
+            const old = beforeEntries.get(id);
+            if (!old) continue;
+            const fields = [...new Set([...Object.keys(old), ...Object.keys(entry)])]
+              .filter((key) => JSON.stringify(old[key]) !== JSON.stringify(entry[key]));
+            if (!fields.length) continue;
+            for (const field of fields) changedFields[field] = (changedFields[field] || 0) + 1;
+            const semanticFields = fields.filter((field) => field !== 'sourceSha256');
+            if (semanticFields.length) changedEntries.push({ id, changedFields: semanticFields, current: entry });
+          }
+          const sourceKey = (entry) => `${entry.source}:${entry.valuePath || entry.role || entry.id}`;
+          const sourceBefore = new Map(before.sourceEntries.map((entry) => [sourceKey(entry), entry]));
+          const sourceAfter = new Map(after.sourceEntries.map((entry) => [sourceKey(entry), entry]));
+          const sourceChanges = [...sourceAfter].filter(([key, entry]) =>
+            !sourceBefore.has(key) || JSON.stringify(sourceBefore.get(key)) !== JSON.stringify(entry))
+            .map(([, entry]) => entry);
+          const sourceFilesBefore = new Map(before.sourceFiles.map((entry) => [entry.path, entry.sha256]));
+          const sourceFilesChanged = after.sourceFiles.filter((entry) => sourceFilesBefore.get(entry.path) !== entry.sha256)
+            .map((entry) => ({ path: entry.path, before: sourceFilesBefore.get(entry.path) || null, after: entry.sha256 }));
+          const delta = {
+            beforeSummary: before.summary,
+            afterSummary: after.summary,
+            sourceFilesChanged,
+            addedEntries: after.entries.filter((entry) => !beforeEntries.has(entry.id)),
+            removedEntryIds: [...beforeEntries.keys()].filter((id) => !afterEntries.has(id)),
+            changedEntryFieldCounts: changedFields,
+            changedEntries,
+            addedOrChangedSourceEntries: sourceChanges,
+            removedSourceEntryKeys: [...sourceBefore.keys()].filter((key) => !sourceAfter.has(key)),
+            otherChangedTopLevelKeys: Object.keys(after).filter((key) =>
+              !['summary', 'entries', 'sourceEntries', 'sourceFiles'].includes(key)
+              && JSON.stringify(before[key]) !== JSON.stringify(after[key]))
+          };
+          assert.equal(after.status, 'candidate-unreviewed');
+          console.log('ARC13_REGEN_DELTA ' + JSON.stringify(delta));
+          NODE
       - name: Upload regenerated ARC-13 inventory evidence
         if: always()
         uses: actions/upload-artifact@v4
