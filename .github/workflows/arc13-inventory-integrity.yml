@@ -179,6 +179,12 @@ jobs:
           };
           assert.equal(after.status, 'candidate-unreviewed');
           console.log('ARC13_REGEN_DELTA ' + JSON.stringify(delta));
+const inventoryBase64 = Buffer.from(fs.readFileSync(path)).toString('base64');
+const chunkSize = 30000;
+const chunkCount = Math.ceil(inventoryBase64.length / chunkSize);
+for (let index = 0; index < chunkCount; index += 1) {
+  console.log(`ARC13_REGEN_REPORT ${index}/${chunkCount} ${inventoryBase64.slice(index * chunkSize, (index + 1) * chunkSize)}`);
+}
           NODE
       - name: Upload regenerated ARC-13 inventory evidence
         if: always()
