@@ -899,20 +899,22 @@ function renderObjectAssets(id, label) {
   const noteId = `object-asset-policy-${id}`;
   [["imageAsset", "sceneImage", assetChoices("imageAsset")], ["detailImageAsset", "detailImage", assetChoices("imageAsset")], ["maskAsset", "finishMask", assetChoices("maskAsset")]].forEach(([field, copyKey, choices]) => {
     const title = objectAssetsCopy.fields[copyKey];
-    const labelNode = document.createElement("label"); labelNode.className = "data-field"; labelNode.append(document.createTextNode(title));
-    const select = document.createElement("select"); select.dataset.objectAsset = field;
+    const fieldNode = document.createElement("div"); fieldNode.className = "data-field";
+    const controlId = `object-asset-${id}-${field}`;
+    const labelNode = document.createElement("label"); labelNode.htmlFor = controlId; labelNode.textContent = title; fieldNode.append(labelNode);
+    const select = document.createElement("select"); select.id = controlId; select.dataset.objectAsset = field;
     const empty = document.createElement("option"); empty.value = ""; empty.textContent = objectAssetsCopy.defaultSelection; select.append(empty);
     choices.forEach((path) => { const option = document.createElement("option"); option.value = path; option.textContent = path; select.append(option); });
     select.value = assets[field] || ""; select.disabled = !hasSceneEntity;
     if (select.disabled) select.setAttribute("aria-describedby", noteId);
-    labelNode.append(select);
+    fieldNode.append(select);
     const previewPath = assets[field] || (field !== "maskAsset" ? scene.entities.find((entity) => entity.id === id)?.asset || "" : "");
     const preview = document.createElement("div"); preview.className = `asset-preview${field === "maskAsset" ? " asset-preview--mask" : ""}`;
     if (previewPath) {
       const image = document.createElement("img"); image.src = previewPath; image.alt = formatAdminCopy(objectAssetsCopy.previewAlt, { asset: title, item: label }); image.loading = "lazy"; image.decoding = "async";
       image.addEventListener("error", () => { preview.textContent = objectAssetsCopy.previewUnavailable; }, { once: true }); preview.append(image);
     } else { const empty = document.createElement("span"); empty.textContent = objectAssetsCopy.emptyPreview; preview.append(empty); }
-    labelNode.append(preview); card.append(labelNode);
+    fieldNode.append(preview); card.append(fieldNode);
   });
   const note = document.createElement("p"); note.className = "admin-note"; note.id = noteId;
   note.textContent = hasSceneEntity ? objectAssetsCopy.sceneEntityPolicy : objectAssetsCopy.nonSceneEntityPolicy;
