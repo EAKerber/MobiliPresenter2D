@@ -137,7 +137,7 @@ jobs:
           const { execFileSync } = require('node:child_process');
           const fs = require('node:fs');
           const path = 'architecture/arc13/ui-text-candidates.json';
-          const before = JSON.parse(execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8' }));
+          const before = JSON.parse(execFileSync('git', ['show', `HEAD:${path}`], { encoding: 'utf8', maxBuffer: 20 * 1024 * 1024 }));
           const after = JSON.parse(fs.readFileSync(path, 'utf8'));
           const byId = (entries) => new Map(entries.map((entry) => [entry.id, entry]));
           const beforeEntries = byId(before.entries);
