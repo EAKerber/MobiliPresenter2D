@@ -721,6 +721,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.match(await initialEntity.getAttribute("aria-label"), /visível inicialmente no configurador/, "module accessible text names configurator visibility");
   assert.match(await page.locator('[data-initial-viewer-entity="module-01"]').getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
   assert.match(await initialService.getAttribute("aria-label"), /ativo inicialmente/, "initial service state remains a separate active-by-default preference");
+  assert.equal(await initialService.getAttribute("type"), "checkbox", "initial service state remains a native checkbox");
+  assert.equal(await initialService.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial service state shares the initial-state presentation family");
+  assert.equal((await initialService.locator("xpath=..").textContent()).trim(), "Iniciar ativo", "initial service control exposes its visible activity label");
   const nominalDimensionsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
   assert.deepEqual(nominalDimensionsCopy, {
     legend: "Medidas nominais (mm)",
@@ -823,6 +826,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.evaluate(() => window.CASA_UI_THEME.setMode("auto"));
 
   const initialBefore = await initialEntity.isChecked();
+  const serviceBefore = await initialService.isChecked();
+  await initialService.focus();
+  await page.keyboard.press("Space");
+  assert.equal(await initialService.isChecked(), !serviceBefore, "Space changes the initial service preference");
   const stageBefore = await stageAvailability.isChecked();
   await initialEntity.setChecked(!initialBefore);
   await stageAvailability.setChecked(!stageBefore);
@@ -830,6 +837,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
   assert.equal(await page.locator('[data-initial-configurator-entity="module-01"]').isChecked(), initialBefore, "initial state is discarded when the unsaved editor is reloaded");
+  assert.equal(await page.locator('[data-initial-service]').first().isChecked(), serviceBefore, "unsaved initial service preference is discarded when the editor reloads");
   assert.equal(await page.locator('[data-stage-enabled="finishes"]').isChecked(), stageBefore, "stage availability is discarded when the unsaved editor is reloaded");
 
   assert.deepEqual(await stageGroupIds(page, "finishes"), ["cabinet-finishes", "stone"], "Acabamentos opens as two explicit groups");
