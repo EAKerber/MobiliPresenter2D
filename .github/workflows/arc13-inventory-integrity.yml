@@ -130,17 +130,6 @@ jobs:
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Regenerate the candidate inventory
         run: npm run inventory --prefix tools/arc13
-      - name: Validate bounded reviewed dispositions against the generated inventory and pinned source
-        run: |
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-product-configuration-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json
-          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json
       - name: Summarize regenerated ARC-13 inventory delta
         run: |
           node <<'NODE'
@@ -198,6 +187,17 @@ jobs:
           name: arc13-candidate-inventory-${{ github.run_id }}
           path: architecture/arc13/ui-text-candidates.json
           if-no-files-found: error
+      - name: Validate bounded reviewed dispositions against the generated inventory and pinned source
+        run: |
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-product-configuration-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-copy-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-reference-state-diagnostic-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-reference-symbol-dynamic-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-dynamic-counts-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-fixed-ui-residual-batch2-reviewed-overlay-2026-11-30.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json
       - name: Verify provenance coverage and unreviewed status
         run: |
           node <<'NODE'
