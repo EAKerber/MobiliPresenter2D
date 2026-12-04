@@ -7212,14 +7212,14 @@
       "column": 136,
       "kind": "javascript-sink",
       "sink": "property:textContent",
-      "attribute": null,
+      "attribute": "text-content",
       "expression": "title",
       "value": null,
       "literalSegments": [],
       "constantCandidates": [],
       "classification": "unreviewed",
       "classificationHints": [
-        "review-consumer"
+        "visible-or-accessible-ui"
       ],
       "owner": "admin",
       "routeConsumers": [
