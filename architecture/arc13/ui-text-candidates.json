@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "a20e5d26478f984c28cc9671113136ecf686419033273c6e5cb2d7b4373e53b0"
+      "sha256": "962160c07b030b9859dd2d5b48c6bae3b119ddfb3053430894694d8753fbb1bc"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 2,
     "javascriptTextSourceRecordsNeedsFlowReview": 30,
     "javascriptTextSourceRecordsDiagnostic": 39,
-    "javascriptTextSourceRecordsWithSinkLinks": 29,
-    "javascriptTextSourceSinkLinks": 30,
+    "javascriptTextSourceRecordsWithSinkLinks": 35,
+    "javascriptTextSourceSinkLinks": 36,
     "javascriptTextSourceRecordsWithFailureFallbacks": 20,
     "javascriptTextSourceFailureFallbackLinks": 21,
     "javascriptTextSourceRoles": {
@@ -34757,10 +34757,10 @@
       "classificationHints": [
         "conditional-diagnostic-message-reaches-visible-error-sink"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-admin-load-settings-to-set-message",
       "useStatus": "active",
       "consumerEvidence": [
-        "Exact chain: admin.js:1427 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1376; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1699. The normal published payload is non-null, so keep this conditional and diagnostic."
+        "Exact chain: admin.js:1427 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1376; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1763. The normal published payload is non-null, so keep this conditional and diagnostic."
       ],
       "sourceExpression": "\"configuration is required\"",
       "selectionOperators": [],
@@ -34771,7 +34771,20 @@
         "/config/"
       ],
       "sourceSha256": "dbe81923ea9fcfd66199fbdeaa0effcf8b9f5f46dbd08437ce5a7bd91d7cac3f",
-      "id": "0dad984f630c3c07"
+      "id": "0dad984f630c3c07",
+      "consumerRefs": [
+        {
+          "sinkId": "ee847fa281b7798e",
+          "source": "app/admin/admin.js",
+          "line": 1763,
+          "sink": "helper:setMessage",
+          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "flow": "bounded-admin-load-settings-to-set-message"
+        }
+      ]
     },
     {
       "source": "app/core/browser-compat.js",
@@ -36186,7 +36199,7 @@
         "user-visible-operational-message",
         "catalog-error-copy-to-admin-status"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-custom-error-to-admin-status",
       "useStatus": "active",
       "consumerEvidence": [
         "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper."
@@ -36203,7 +36216,20 @@
         "/viewer/"
       ],
       "sourceSha256": "1e255905073d53a764fb3689bb3e707a42d8fb779ed11999fd6a07c73128d197",
-      "id": "4ad7e5278061990f"
+      "id": "4ad7e5278061990f",
+      "consumerRefs": [
+        {
+          "sinkId": "ee847fa281b7798e",
+          "source": "app/admin/admin.js",
+          "line": 1763,
+          "sink": "helper:setMessage",
+          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "flow": "bounded-custom-error-to-admin-status"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -36224,7 +36250,7 @@
         "user-visible-operational-message",
         "catalog-error-copy-to-admin-status"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-custom-error-to-admin-status",
       "useStatus": "active",
       "consumerEvidence": [
         "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper."
@@ -36241,7 +36267,20 @@
         "/viewer/"
       ],
       "sourceSha256": "1e255905073d53a764fb3689bb3e707a42d8fb779ed11999fd6a07c73128d197",
-      "id": "1c6fcc49671070d8"
+      "id": "1c6fcc49671070d8",
+      "consumerRefs": [
+        {
+          "sinkId": "ee847fa281b7798e",
+          "source": "app/admin/admin.js",
+          "line": 1763,
+          "sink": "helper:setMessage",
+          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "flow": "bounded-custom-error-to-admin-status"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -36262,7 +36301,7 @@
         "user-visible-operational-message",
         "catalog-error-copy-to-admin-status"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-custom-error-to-admin-status",
       "useStatus": "active",
       "consumerEvidence": [
         "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper."
@@ -36279,7 +36318,20 @@
         "/viewer/"
       ],
       "sourceSha256": "1e255905073d53a764fb3689bb3e707a42d8fb779ed11999fd6a07c73128d197",
-      "id": "c472d91ff308865d"
+      "id": "c472d91ff308865d",
+      "consumerRefs": [
+        {
+          "sinkId": "ee847fa281b7798e",
+          "source": "app/admin/admin.js",
+          "line": 1763,
+          "sink": "helper:setMessage",
+          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "flow": "bounded-custom-error-to-admin-status"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -36300,7 +36352,7 @@
         "user-visible-operational-message",
         "catalog-error-copy-to-admin-status"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-custom-error-to-admin-status",
       "useStatus": "active",
       "consumerEvidence": [
         "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper."
@@ -36317,7 +36369,20 @@
         "/viewer/"
       ],
       "sourceSha256": "1e255905073d53a764fb3689bb3e707a42d8fb779ed11999fd6a07c73128d197",
-      "id": "4fc5236525fa383f"
+      "id": "4fc5236525fa383f",
+      "consumerRefs": [
+        {
+          "sinkId": "ee847fa281b7798e",
+          "source": "app/admin/admin.js",
+          "line": 1763,
+          "sink": "helper:setMessage",
+          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "flow": "bounded-custom-error-to-admin-status"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -36338,7 +36403,7 @@
         "user-visible-operational-message",
         "catalog-error-copy-to-admin-status"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-custom-error-to-admin-status",
       "useStatus": "active",
       "consumerEvidence": [
         "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper."
@@ -36355,7 +36420,20 @@
         "/viewer/"
       ],
       "sourceSha256": "1e255905073d53a764fb3689bb3e707a42d8fb779ed11999fd6a07c73128d197",
-      "id": "2d8f84487ec73a55"
+      "id": "2d8f84487ec73a55",
+      "consumerRefs": [
+        {
+          "sinkId": "ee847fa281b7798e",
+          "source": "app/admin/admin.js",
+          "line": 1763,
+          "sink": "helper:setMessage",
+          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "flow": "bounded-custom-error-to-admin-status"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",

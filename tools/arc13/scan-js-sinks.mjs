@@ -209,10 +209,10 @@ const knownErrorConsumerTargets = new Map([
     useStatus: "active",
     consumerLinkStatus: "manual-consumer-review",
     consumerConfidence: "conditional",
-    consumerEvidence: ["Exact chain: admin.js:1427 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1376; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1699. The normal published payload is non-null, so keep this conditional and diagnostic."],
+    consumerEvidence: ["Exact chain: admin.js:1427 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1376; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1763. The normal published payload is non-null, so keep this conditional and diagnostic."],
     target: {
       source: "app/admin/admin.js",
-      line: 1717,
+      line: 1763,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-admin-load-settings-to-set-message",
@@ -241,7 +241,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1717,
+      line: 1763,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
@@ -294,7 +294,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper.",
     target: {
       source: "app/admin/admin.js",
-      line: 1717,
+      line: 1763,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
