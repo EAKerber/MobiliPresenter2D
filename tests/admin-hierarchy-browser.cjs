@@ -976,9 +976,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await cocoaPrice.getAttribute("aria-label"), pricingEditorCopy.valueAriaLabel.replace("{label}", cocoaPublicLabel), "pricing value accessible name comes from the shared catalog");
   assert.equal(await cocoaType.inputValue(), "percentage", "migrated front-finish pricing starts as percentage");
   assert.equal(await cocoaPrice.inputValue(), "15.00", "migrated cocoa BPS displays as 15 percent");
+  assert.equal(await module01Price.getAttribute("min"), "0", "amount inputs expose the non-negative pricing bound");
   assert.equal(await module01Price.getAttribute("max"), "1000000", "amount inputs expose the pricing contract maximum in BRL");
+  assert.equal(await module01Price.getAttribute("step"), "0.01", "amount inputs enforce cent precision");
   assert.equal(await module01Price.getAttribute("required"), "", "amount inputs reject an empty draft");
+  assert.equal(await cocoaPrice.getAttribute("min"), "0", "percentage inputs expose the non-negative pricing bound");
   assert.equal(await cocoaPrice.getAttribute("max"), "100", "percentage inputs expose the pricing contract maximum in percent");
+  assert.equal(await cocoaPrice.getAttribute("step"), "0.01", "percentage inputs enforce basis-point precision");
   assert.equal(await cocoaPrice.getAttribute("required"), "", "percentage inputs reject an empty draft");
 
   await module01Price.fill("");
@@ -1007,6 +1011,19 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid recovery clears the over-limit amount state");
   assert.equal(await page.locator("#saveMessage").textContent(), "", "amount recovery clears the over-limit message");
 
+  await module01Price.fill("-0.01");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "negative amount remains marked invalid");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "negative amount points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "negative amount uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "negative amount cannot save the previous valid model value");
+  assert.equal(await module01Price.inputValue(), "-0.01", "negative text remains visible until corrected");
+  await module01Price.fill("900.00");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid recovery clears the negative amount state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "amount recovery clears the negative-value message");
+
   await cocoaPrice.fill("100.01");
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "over-limit percentage remains marked invalid");
@@ -1019,6 +1036,20 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid recovery clears the invalid state");
   assert.equal(await page.locator("#saveMessage").textContent(), "", "valid recovery clears the pricing error message");
+
+  await cocoaPrice.fill("15.001");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "fractional precision beyond basis points remains invalid");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "step-mismatched percentage points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "step mismatch uses the catalog percentage message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "step-mismatched percentage cannot save the previous valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "15.001", "step-mismatched percentage remains visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid recovery clears the step-mismatch state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "percentage recovery clears the precision message");
+
   assert.equal(await cocoaRow.locator(".pricing-unit").textContent(), "%", "percentage rule renders a percent unit");
   assert.equal(await cocoaRow.locator(".pricing-basis").textContent(), pricingEditorCopy.basisLabels["eligible-module-base"], "percentage authoring exposes the catalog-backed calculation basis");
 
