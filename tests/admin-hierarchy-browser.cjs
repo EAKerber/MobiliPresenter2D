@@ -980,6 +980,33 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await module01Price.getAttribute("required"), "", "amount inputs reject an empty draft");
   assert.equal(await cocoaPrice.getAttribute("max"), "100", "percentage inputs expose the pricing contract maximum in percent");
   assert.equal(await cocoaPrice.getAttribute("required"), "", "percentage inputs reject an empty draft");
+
+  await module01Price.fill("");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "empty required amount remains marked invalid");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "empty amount points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "empty amount cannot save the previous valid model value");
+  assert.equal(await module01Price.inputValue(), "", "empty text remains visible until corrected");
+  await module01Price.fill("900.00");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid amount recovery clears the invalid state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "valid amount recovery clears the validation message");
+
+  await module01Price.fill("1000000.01");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "over-limit amount remains marked invalid");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "over-limit amount points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "over-limit amount uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "invalid visible amount cannot save the previous valid model value");
+  assert.equal(await module01Price.inputValue(), "1000000.01", "invalid amount remains visible until corrected");
+  await module01Price.fill("900.00");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid recovery clears the over-limit amount state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "amount recovery clears the over-limit message");
+
   await cocoaPrice.fill("100.01");
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "over-limit percentage remains marked invalid");
