@@ -119,6 +119,13 @@ for(const [engineName,engine] of ENGINES){
               `Tema: ${current} (próximo: ${next})`,id+` ${mode} theme title`);
           };
           await assertThemeAccessibleCopy(theme);
+          // The shared control is inserted at DOMContentLoaded while the page
+          // stylesheet may still be loading. Wait for its 44px header rule
+          // before measuring the rendered hit target; keep the geometry gate.
+          await page.waitForFunction(() => {
+            const button=document.querySelector("[data-ui-theme-toggle]");
+            return Boolean(button && getComputedStyle(button).minHeight === "44px");
+          },null,{timeout:10000});
           const themeTarget=await themeButton.boundingBox();
           const measuredThemeTarget=themeTarget
             ? `${themeTarget.width.toFixed(2)}x${themeTarget.height.toFixed(2)} CSS px`
