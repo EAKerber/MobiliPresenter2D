@@ -1,6 +1,7 @@
 name: ARC-13 inventory provenance and determinism
 
 on:
+  workflow_dispatch:
   pull_request:
     types: [opened, reopened, synchronize, ready_for_review]
     branches: [main, development]
