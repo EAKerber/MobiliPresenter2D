@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05 20:20:09 UTC",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4051,6 +4051,11 @@
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for service checkbox interaction and theme accent",
           "sha": "75ef7967616819e14ff1f79e29695b4291b871ca",
           "detail": "At exact test code commit 75ef7967616819e14ff1f79e29695b4291b871ca, Admin hierarchy browser run 47249863997 passed; final-head plan/inventory run 47249863834 passed before the register-only update. The test proves that initial Configurator visibility, initial Viewer visibility, and initial service selection are native checkboxes in the same `initial-state-option` presentation family, with context-specific visible and accessible wording. Stage availability remains a distinct native `switch` control with its own state wording and policy. All four share the selected theme accent in light and dark modes. Space toggles initial service selection, editing is draft-only, and reload discards the unsaved value. This closes only this scoped Admin checkbox-family review; it does not prove assistive-technology experience or close CMP-017."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser run #512 association accessible names",
+          "sha": "5e68049f5e5ca2570b9345196f026182c5e2b9e0",
+          "detail": "Admin hierarchy run #512 (workflow run 47564404156) passed at this exact head. The gate now confirms via checkbox role and exact visible label the accessible names of a material-to-target association option, a stone material-availability option, and a handle material-availability option. Existing checks retain front-material picker and finish-to-module association coverage. Artifact admin-hierarchy-browser-47564404156 is retained. This closes only sampled association name coverage: not all pickers, validation/error paths, screenshot equivalence, or assistive-technology experience; CMP-017 remains partial."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
