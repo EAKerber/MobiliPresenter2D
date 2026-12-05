@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-05 20:51:50 UTC",
+  "updatedAt": "2026-12-05 21:09:01 UTC",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3492,6 +3492,11 @@
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
           "sha": "544426d491f69552b12ecd128066fc8283ce3470",
           "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. DOM-008 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
+          "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
+          "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-008 permanece parcial."
         }
       ],
       "nextAction": "Reconcile remaining DOM-008 obligations against the live price contract and consumers, including missing/invalid values, Viewer/public projection and main separately. Keep DOM-008 partial while DOM-001 compatibility/consumer closure and hosted DOM-004 publication/storage proofs remain open."
@@ -3539,6 +3544,11 @@
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
           "sha": "544426d491f69552b12ecd128066fc8283ce3470",
           "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. DOM-009 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
+          "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
+          "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-009 permanece parcial."
         }
       ],
       "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
@@ -4071,6 +4081,11 @@
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
           "sha": "544426d491f69552b12ecd128066fc8283ce3470",
           "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. CMP-017 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
+          "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
+          "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. CMP-017 permanece parcial."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
