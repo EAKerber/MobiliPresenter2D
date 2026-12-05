@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-05 22:38:49",
+  "updatedAt": "2026-12-05 23:02:20",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4096,9 +4096,14 @@
           "source": "Product PR #899 exact-head Admin hierarchy browser proof for object-asset accessible names and availability states",
           "sha": "6a2f72c549972adbcbedde01de9160994820be36",
           "detail": "Admin hierarchy browser run 47570901870 passed at this exact head and preserved admin-hierarchy-browser-47570901870 (sha256:c04ab2caca45908682e60c812dcb27e199a9bcf1f74d704410111cd5cbade1e5). The scene-image, detail-image and finish-mask selectors are found as comboboxes by exact catalog names for both a non-visual service and a scene-backed object; disabled selectors reference the visible reason and enabled selectors have no disabled reason. This closes only these three name/availability samples in browser DOM, not assistive technology, screenshot equivalence, asset persistence or the full CMP-017 DoD."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for percentage lower bounds",
+          "sha": "9fff25e6c9bad0b3e0f3a456887e0ec200a7b539",
+          "detail": "At exact PR head 9fff25e6c9bad0b3e0f3a456887e0ec200a7b539, Admin hierarchy browser run #524 (workflow 47578588157) passed and retained artifact admin-hierarchy-browser-47578588157 (sha256:bcda4a6e9a311e552ce585e9fefdb4dc252c9c257253f247279b312dcccc21ef; expires 2027-03-05). The test covers percentage empty and negative values in addition to earlier upper-bound and precision cases: each invalid value remains in the input, exposes the catalog error with aria-invalid/aria-describedby, blocks configuration PUT, and recovers after correction. This closes only these typed-pricing browser paths; calculation, hosted/public persistence, other control families and assistive-technology behavior remain outside the proof. CMP-017 remains partial."
         }
       ],
-      "nextAction": "Review Admin controls outside the now-covered asset-selector and initial-selection samples, prioritizing remaining distinct accessible names and concrete validation/error-recovery gaps. Extend the existing Admin gate only where a specific uncovered obligation is confirmed; keep CMP-017 partial until its full DoD is proven."
+      "nextAction": "Continue the Admin control inventory beyond the sampled asset, initial-selection, and pricing boundaries. Prioritize remaining concrete validation/error-recovery paths and distinct accessible names; extend the existing gate only for verified gaps. Keep CMP-017 partial until every procedural obligation and its required evidence is proven."
     },
     {
       "order": 92,
