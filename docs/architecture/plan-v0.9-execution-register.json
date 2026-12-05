@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3540,12 +3540,12 @@
       "chapter": "V",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #505 exact-head gates, Deploy Preview, merge and production readback",
@@ -3621,9 +3621,14 @@
           "source": "Product PR #843 exact-head verification and development integration",
           "sha": "f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf",
           "detail": "PR #843 added exact module/finish/public-state allowlists to the priced 0.2 projection and Viewer consumer contract, hostile administration/margin exclusion, and ON/OFF responsive checks at 320px. The Viewer base-price publication contract workflow run 47004194191 passed on this exact head, including Chromium/WebKit 320/390/1366px, themes and publication states; development integration is squash ab64ab762acaf5842ec2e31d0b4bfabc3f953958. Test-only change; no hosted database, email, or Production write."
+        },
+        {
+          "source": "DOM-010 full DoD reconciliation: current main/development gates plus existing hosted fixture proof",
+          "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
+          "detail": "M2D Operations snapshot #205 pins development 0db373d4d39142b92149e95a3180b425cdf9c664 and the canonical plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; all 125 annex/register IDs and the plan pin validate. Crosswalk of the DOM-010 procedure and DoD: schema/default/invalid authorization, draft-only Admin control, public-parameter rejection, typed positive amount and hidden/invalid/zero/oversized price exclusion, price/admin/margin allowlists, 0.1 compatibility, OFF revocation, Viewer presentation, dimensions, selection and 320px behavior are covered by the existing publication, wire and browser gates. Product development PR #843 gate #47004194191 passed at f6b3a0e5d0523e71e8f488f91b78c67c929f0fbf; Product main PR #845 gate #47005203074 passed at 680626216e9cd20bd57095c007959960a7187f45, and the squash main 03245cd333ec74a261bdc234dc3af2113514a559 contains the same three test-file blobs. The hosted ON/save/readback→0.2 and OFF/save/readback→0.1 cycle, no-store behavior, Viewer revocation and endpoint negatives were proven in isolated Deploy Preview #798 (deploy 6b10415469f04a6e463ce286, source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece); price-specific runtime paths have not changed since that preview source. Local verification on ccd1295b786131b9a30b8827290cbecd1235f802 passed 19 Node tests and four V5/public endpoint checks. Broader DOM-008 pricing calculations and DOM-001 Admin obligations remain separate: DOM-010 consumes only an authorized itemBase scalar and does not calculate totals or move pricing into the Viewer. approvalPublication is not_applicable for this scoped DoD: ON/OFF writes are required only in a controlled fixture, not Production enablement. Production state was not read, changed, or inferred."
         }
       ],
-      "nextAction": "A prova local exata para DTO 0.2 agora fixa a allowlist pública e cobre preço ON/OFF a 320px; a integração em development é ab64ab7. Reconciliar esse contrato com main e completar a decisão/validação do contexto de publicação; não promover nem escrever em Production sem autorização explícita."
+      "nextAction": "DOM-010 DoD concluído em development e main: publicação OFF por ausência ou autorização desativada; ON somente após autorização V5 persistida; projeção pública restrita e apresentação correta no Viewer. O ciclo ON/OFF foi comprovado no Deploy Preview isolado. Nenhuma configuração de Production foi consultada ou alterada; reabrir somente se o contrato, consumidor ou prova funcional mudar."
     },
     {
       "order": 81,
