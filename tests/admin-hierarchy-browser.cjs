@@ -1037,6 +1037,31 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid recovery clears the invalid state");
   assert.equal(await page.locator("#saveMessage").textContent(), "", "valid recovery clears the pricing error message");
 
+  await cocoaPrice.fill("");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "empty percentage remains invalid");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "empty percentage uses its catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "empty percentage cannot save the prior valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "", "empty percentage stays visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid percentage recovery clears the empty-value state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "percentage recovery clears the empty-value message");
+
+  await cocoaPrice.fill("-0.01");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "negative percentage remains invalid");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "negative percentage references the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "negative percentage uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "negative percentage cannot save the prior valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "-0.01", "negative percentage stays visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid percentage recovery clears the negative-value state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "percentage recovery clears the negative-value message");
+
   await cocoaPrice.fill("15.001");
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "fractional precision beyond basis points remains invalid");
