@@ -178,3 +178,8 @@ O ciclo autenticado #634 já registrado em TST-002 foi ON → Save → reload �
 - No head exato 6a2f72c549972adbcbedde01de9160994820be36, o Admin hierarchy browser run 47570901870 passou. O artefato admin-hierarchy-browser-47570901870 foi preservado (digest SHA-256 c04ab2caca45908682e60c812dcb27e199a9bcf1f74d704410111cd5cbade1e5).
 - Os seletores de imagem de cena, imagem de detalhe e máscara são localizados como comboboxes por nomes catalogados exatos tanto para um serviço sem entidade visual quanto para um objeto presente na cena. O caso sem entidade mantém cada seletor desabilitado e ligado ao motivo visível; o caso de cena mantém os seletores habilitados sem descrição de bloqueio.
 - A amostra fecha apenas nomes e estado de disponibilidade desses três seletores no DOM/browser. Não prova leitor de tela, equivalência visual por screenshot, persistência de assets ou o DoD completo de CMP-017.
+
+
+## Atualização da PR #899 — limites inferiores percentuais
+
+Na cabeça exata `9fff25e6c9bad0b3e0f3a456887e0ec200a7b539`, o gate Admin hierarchy browser #524 (workflow `47578588157`) passou. O artefato `admin-hierarchy-browser-47578588157` foi preservado com digest `sha256:bcda4a6e9a311e552ce585e9fefdb4dc252c9c257253f247279b312dcccc21ef` (expira em 2027-03-05). A suíte verifica percentual vazio e negativo, além dos limites superiores e precisão já cobertos: os valores inválidos permanecem no campo, expõem erro catalogado associado por `aria-invalid`/`aria-describedby`, bloqueiam PUT e recuperam após correção. A prova cobre esses caminhos tipados no Admin; não fecha cálculo/publicação, persistência hospedada, todas as famílias de controle ou tecnologia assistiva. CMP-017 permanece parcial.
