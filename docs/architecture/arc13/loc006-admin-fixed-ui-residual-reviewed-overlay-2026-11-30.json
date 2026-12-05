@@ -15,7 +15,7 @@
   "pinnedSources": {
     "app/admin/admin.js": {
       "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
-      "sha256": "4d3d7029883f6643ae40be6384b8cc5fa968282ca73b3b19263c93fbbdd7bbd8"
+      "sha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "0495bbbcd7357a26",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "4d3d7029883f6643ae40be6384b8cc5fa968282ca73b3b19263c93fbbdd7bbd8",
+        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
         "line": 55,
         "column": 3,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "568567b4a7afc549",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "4d3d7029883f6643ae40be6384b8cc5fa968282ca73b3b19263c93fbbdd7bbd8",
+        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
         "line": 732,
         "column": 5,
         "sink": "property:textContent",
@@ -67,11 +67,11 @@
       }
     },
     {
-      "id": "68cea8be5ade5038",
+      "id": "24637d91b061c34a",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "4d3d7029883f6643ae40be6384b8cc5fa968282ca73b3b19263c93fbbdd7bbd8",
-        "line": 1323,
+        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "line": 1363,
         "column": 11,
         "sink": "property:textContent",
         "expression": "pricingTypeLabels[type] || type",
