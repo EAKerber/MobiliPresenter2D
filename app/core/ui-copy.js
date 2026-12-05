@@ -376,6 +376,8 @@
           }),
           typeAriaLabel: "Tipo de preço: {label}",
           valueAriaLabel: "Valor de {label}",
+          invalidAmountValue: "Informe um valor entre R$ 0,00 e R$ 1.000.000,00, com até duas casas decimais.",
+          invalidPercentageValue: "Informe um percentual entre 0,00% e 100,00%, com até duas casas decimais.",
           typeChangedResetNotice: "Tipo de preço alterado. O valor foi zerado para evitar conversão implícita entre R$ e %."
         }),
         viewerBasePricePublication: Object.freeze({

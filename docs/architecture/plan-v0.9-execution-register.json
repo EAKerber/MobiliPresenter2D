@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05 23:02:20",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3487,6 +3487,16 @@
           "source": "Product PR #769 exact-head core pricing gate and development impact plan",
           "sha": "c09e4d9bdc4f1090dc700dc6662bc1564e8a53be",
           "detail": "PR #769 adds a direct visible-module missing-base test: the calculator returns status=unavailable, totalCents=null, and the missing module ID. Exact-head App build purity run #46785598774 passed its npm test chain including node tools/test-core.js; Development test impact plan run #46785598766 passed its plan and inventory jobs. Current variant, asset, Stone, Mobile and Summary/Pricing browser workflows also passed on the same head. This closes one fail-closed calculation assertion only; DOM-008 remains partial, DOM-001 remains partial, hosted Identity/Blob/publication is not proven, and Product main is unchanged."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
+          "sha": "544426d491f69552b12ecd128066fc8283ce3470",
+          "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. DOM-008 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
+          "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
+          "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-008 permanece parcial."
         }
       ],
       "nextAction": "Reconcile remaining DOM-008 obligations against the live price contract and consumers, including missing/invalid values, Viewer/public projection and main separately. Keep DOM-008 partial while DOM-001 compatibility/consumer closure and hosted DOM-004 publication/storage proofs remain open."
@@ -3529,6 +3539,16 @@
           "source": "Product PR #842 exact-head Admin hierarchy browser run",
           "sha": "ed737afacae09400c6793736badb7f40a5753518",
           "detail": "The Admin hierarchy browser run 47003089704 passed on this exact PR head and emitted M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP. Finish, handle, and stone-package defaults expose distinct accessible names, remain draft-only until one explicit native-V5 save, preserve unrelated rules, and survive full readback plus reload. PR #842 was squash-integrated into development at fb5c846d6ccc6bc25b7b01bae22679bd504a2611. The proof is a single family slice; it does not close remaining authoring or invalid-transition/error-feedback criteria."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
+          "sha": "544426d491f69552b12ecd128066fc8283ce3470",
+          "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. DOM-009 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
+          "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
+          "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-009 permanece parcial."
         }
       ],
       "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
@@ -4046,9 +4066,44 @@
           "source": "Product PR #884 exact-head Admin keyboard proof for nested object tabs",
           "sha": "ec59259a66e7c306bb2f65eefcd8d4e77cfee3a0",
           "detail": "Admin hierarchy browser run 47164316381 passed at the exact candidate head. The nested Content / Images and masks tablist verifies initial roving tabindex, ArrowLeft/ArrowRight navigation, both wrap directions, focus/selection/panel synchronization, click synchronization and no configuration writes. ARC-13, build purity and all applicable development gates passed; Deploy Preview #884 was READY. At this evidence snapshot the PR is open and not integrated. This proves only nested-tab DOM/browser behavior, not assistive-technology experience or the full CMP-017 DoD."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for service checkbox interaction and theme accent",
+          "sha": "75ef7967616819e14ff1f79e29695b4291b871ca",
+          "detail": "At exact test code commit 75ef7967616819e14ff1f79e29695b4291b871ca, Admin hierarchy browser run 47249863997 passed; final-head plan/inventory run 47249863834 passed before the register-only update. The test proves that initial Configurator visibility, initial Viewer visibility, and initial service selection are native checkboxes in the same `initial-state-option` presentation family, with context-specific visible and accessible wording. Stage availability remains a distinct native `switch` control with its own state wording and policy. All four share the selected theme accent in light and dark modes. Space toggles initial service selection, editing is draft-only, and reload discards the unsaved value. This closes only this scoped Admin checkbox-family review; it does not prove assistive-technology experience or close CMP-017."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser run #512 association accessible names",
+          "sha": "5e68049f5e5ca2570b9345196f026182c5e2b9e0",
+          "detail": "Admin hierarchy run #512 (workflow run 47564404156) passed at this exact head. The gate now confirms via checkbox role and exact visible label the accessible names of a material-to-target association option, a stone material-availability option, and a handle material-availability option. Existing checks retain front-material picker and finish-to-module association coverage. Artifact admin-hierarchy-browser-47564404156 is retained. This closes only sampled association name coverage: not all pickers, validation/error paths, screenshot equivalence, or assistive-technology experience; CMP-017 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
+          "sha": "544426d491f69552b12ecd128066fc8283ce3470",
+          "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. CMP-017 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
+          "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
+          "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. CMP-017 permanece parcial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for initial commercial selection names",
+          "sha": "e3c4fdec31e11a6bca63b778439c230bc62f5eff",
+          "detail": "No head exato e3c4fdec31e11a6bca63b778439c230bc62f5eff, Admin hierarchy browser workflow 47570570769 passou e preservou o artefato admin-hierarchy-browser-47570570769. No card de material, os controles de seleção inicial de cor/acabamento, pedra e puxador são localizados como comboboxes pelos nomes acessíveis exatos catalogados. Isso distingue seleção inicial de disponibilidade e associação; é uma amostra de nomes, não uma auditoria de toda opção, validação/persistência comercial ou tecnologia assistiva. CMP-017 permanece parcial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for object-asset accessible names and availability states",
+          "sha": "6a2f72c549972adbcbedde01de9160994820be36",
+          "detail": "Admin hierarchy browser run 47570901870 passed at this exact head and preserved admin-hierarchy-browser-47570901870 (sha256:c04ab2caca45908682e60c812dcb27e199a9bcf1f74d704410111cd5cbade1e5). The scene-image, detail-image and finish-mask selectors are found as comboboxes by exact catalog names for both a non-visual service and a scene-backed object; disabled selectors reference the visible reason and enabled selectors have no disabled reason. This closes only these three name/availability samples in browser DOM, not assistive technology, screenshot equivalence, asset persistence or the full CMP-017 DoD."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for percentage lower bounds",
+          "sha": "9fff25e6c9bad0b3e0f3a456887e0ec200a7b539",
+          "detail": "At exact PR head 9fff25e6c9bad0b3e0f3a456887e0ec200a7b539, Admin hierarchy browser run #524 (workflow 47578588157) passed and retained artifact admin-hierarchy-browser-47578588157 (sha256:bcda4a6e9a311e552ce585e9fefdb4dc252c9c257253f247279b312dcccc21ef; expires 2027-03-05). The test covers percentage empty and negative values in addition to earlier upper-bound and precision cases: each invalid value remains in the input, exposes the catalog error with aria-invalid/aria-describedby, blocks configuration PUT, and recovers after correction. This closes only these typed-pricing browser paths; calculation, hosted/public persistence, other control families and assistive-technology behavior remain outside the proof. CMP-017 remains partial."
         }
       ],
-      "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
+      "nextAction": "Continue the Admin control inventory beyond the sampled asset, initial-selection, and pricing boundaries. Prioritize remaining concrete validation/error-recovery paths and distinct accessible names; extend the existing gate only for verified gaps. Keep CMP-017 partial until every procedural obligation and its required evidence is proven."
     },
     {
       "order": 92,

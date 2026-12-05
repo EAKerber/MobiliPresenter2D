@@ -320,7 +320,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
+          "blobSha": "b16f5e9c7c4a8356e404bf04627856799d34243c"
         }
       ],
       "workflows": [
@@ -381,7 +381,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
+          "blobSha": "b16f5e9c7c4a8356e404bf04627856799d34243c"
         }
       ],
       "workflows": [
@@ -666,7 +666,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "3f653a3c08e56cff966b976117b403cd6c936141"
+          "blobSha": "1ba5a91cc52558b709fb95f7e7d92feec20dbfff"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -735,7 +735,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "2020dbc540a9a4919244dcd58c976f3d4614da44"
+          "blobSha": "b73a5342bb9925f77e50449ecd10894d9590d357"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -848,7 +848,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+          "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -927,7 +927,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+              "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
             },
             {
               "role": "Published projection contract",
@@ -1026,7 +1026,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+          "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
         },
         {
           "path": "app/access/index.html",
@@ -1104,7 +1104,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+              "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
             }
           ],
           "assertions": [
@@ -1128,7 +1128,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "3f653a3c08e56cff966b976117b403cd6c936141"
+          "blobSha": "1ba5a91cc52558b709fb95f7e7d92feec20dbfff"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1136,7 +1136,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "857b78475721045e22344156a0b11ae4d535b7e4"
+          "blobSha": "2bdeb2138ef9be449414c531dc63517d983287b0"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1182,7 +1182,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+          "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
         }
       ],
       "tests": [
@@ -1296,7 +1296,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "daf18af367d98bd435a9d882d848311cf2866efb"
+          "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1308,7 +1308,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "3f653a3c08e56cff966b976117b403cd6c936141"
+          "blobSha": "1ba5a91cc52558b709fb95f7e7d92feec20dbfff"
         },
         {
           "path": "app/core/scene-component.js",
@@ -1326,7 +1326,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "15cbc7021bba97f1353cb7fa6d188ec48dec1b86"
+          "blobSha": "b16f5e9c7c4a8356e404bf04627856799d34243c"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
