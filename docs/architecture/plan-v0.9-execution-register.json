@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-05 21:09:01 UTC",
+  "updatedAt": "2026-12-05 21:23:00 UTC",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4086,6 +4086,11 @@
           "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
           "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
           "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. CMP-017 permanece parcial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin browser proof for initial commercial selection names",
+          "sha": "e3c4fdec31e11a6bca63b778439c230bc62f5eff",
+          "detail": "No head exato e3c4fdec31e11a6bca63b778439c230bc62f5eff, Admin hierarchy browser workflow 47570570769 passou e preservou o artefato admin-hierarchy-browser-47570570769. No card de material, os controles de seleção inicial de cor/acabamento, pedra e puxador são localizados como comboboxes pelos nomes acessíveis exatos catalogados. Isso distingue seleção inicial de disponibilidade e associação; é uma amostra de nomes, não uma auditoria de toda opção, validação/persistência comercial ou tecnologia assistiva. CMP-017 permanece parcial."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
