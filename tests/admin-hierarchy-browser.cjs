@@ -1180,6 +1180,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok((await targetCard.locator('label:has([data-material-group-label])').textContent()).startsWith(materialStateCopy.groupName), "material group field label comes from the catalog");
   assert.equal(await targetCard.locator('[data-material-group-label]').inputValue(), "Frentes", "group names continue to come from authored data");
   assert.ok((await targetCard.locator('label:has(select[data-initial-finish])').textContent()).startsWith(materialStateCopy.initialColorLabel), "initial color field label comes from the catalog");
+  assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialColorLabel, exact: true }).count(), 1, "initial color selection exposes its distinct accessible name");
   const frontSelectionSummary = await targetCard.locator(".multi-picker > summary").textContent();
   assert.ok(frontSelectionSummary.startsWith(`${materialStateCopy.frontMaterialsLabel} · `) && frontSelectionSummary.endsWith(` ${materialStateCopy.selectedCountSuffix}`), "front-material selection count uses catalog copy");
   await page.locator("#materialTargetPager button").last().click();
@@ -1188,6 +1189,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok(stoneAvailabilityHeading.startsWith(`${materialStateCopy.stoneAvailabilityHeading} · `) && stoneAvailabilityHeading.endsWith(` ${materialStateCopy.availableCountSuffix}`), "stone availability count uses catalog copy");
   await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material="stone-all"]', "stone material availability option");
   assert.ok((await targetCard.locator('label:has(select[data-initial-stone])').textContent()).startsWith(materialStateCopy.initialStoneLabel), "initial stone field label comes from the catalog");
+  assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialStoneLabel, exact: true }).count(), 1, "initial stone selection exposes its distinct accessible name");
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.baseboardAvailabilityNote, "baseboard availability note comes from the catalog");
   await page.locator("#materialTargetPager button").last().click();
   assert.match(await targetCard.locator("h2").textContent(), new RegExp(`^${materialStateCopy.handleTargetPrefix} · .+ · ${materialStateCopy.validOptionsSuffix}$`), "handle target keeps its data-backed name and uses catalog prefix/suffix");
@@ -1197,6 +1199,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const customerAvailability = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes.customerAvailability);
   assert.equal((await targetCard.locator('label:has([data-handle-availability])').textContent()).trim(), customerAvailability, "customer availability reuses the existing canonical catalog label");
   assert.ok((await targetCard.locator('label:has(select[data-initial-handle])').textContent()).startsWith(materialStateCopy.initialHandleLabel), "initial handle field label comes from the catalog");
+  assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialHandleLabel, exact: true }).count(), 1, "initial handle selection exposes its distinct accessible name");
   assert.equal(await targetCard.locator('select[data-initial-handle] option[value="none"]').textContent(), materialStateCopy.defineLater, "initial handle empty option comes from the catalog");
   await targetPager.locator("button").first().click();
   await targetPager.locator("button").first().click();
