@@ -42,6 +42,17 @@ const identityStub = [
   'export async function updateUser() { return admin; }'
 ].join("\n");
 
+async function assertVisibleLabelNamesCheckbox(container, selector, description) {
+  const checkbox = container.locator(selector).first();
+  const visibleName = await checkbox.evaluate((input) => input.labels?.[0]?.textContent?.trim() || "");
+  assert.ok(visibleName, `${description} exposes a visible native label`);
+  assert.equal(
+    await container.getByRole("checkbox", { name: visibleName, exact: true }).count(),
+    1,
+    `${description} exposes the visible label as its accessible name`
+  );
+}
+
 function contentType(filePath) {
   if (filePath.endsWith(".html")) return "text/html; charset=utf-8";
   if (filePath.endsWith(".css")) return "text/css; charset=utf-8";
@@ -1089,6 +1100,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok((await solidMaterialCard.locator('label:has([data-material-texture])').textContent()).startsWith(materialStateCopy.textureAssetLabel), "existing texture field label comes from the catalog");
   assert.equal(await solidMaterialCard.locator("[data-material-texture] option").first().textContent(), materialStateCopy.onlyColor, "empty texture option comes from the catalog");
   assert.equal(await solidMaterialCard.locator(".material-targets > summary").textContent(), materialStateCopy.validForSummary, "valid-target summary comes from the catalog");
+  const materialTargets = solidMaterialCard.locator(".material-targets");
+  await materialTargets.locator("summary").click();
+  await assertVisibleLabelNamesCheckbox(materialTargets, "input[data-material-target]", "material assignment target");
   assert.equal(await solidMaterialCard.locator("[data-remove-material]").textContent(), materialStateCopy.removeMaterial, "remove action comes from the catalog");
   assert.equal((await solidMaterialCard.locator('label:has([data-material-color])').textContent()).trim(), materialStateCopy.baseColor, "base color label comes from the catalog");
   assert.equal((await solidMaterialCard.locator('label:has([data-material-no-color])').textContent()).trim(), materialStateCopy.noColor, "no-color label comes from the catalog");
@@ -1114,11 +1128,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await targetCard.locator("h2").textContent(), `${materialStateCopy.stoneTarget} · ${materialStateCopy.validOptionsSuffix}`, "stone group heading is composed from catalog copy");
   const stoneAvailabilityHeading = await targetCard.locator(".material-availability-list h3").textContent();
   assert.ok(stoneAvailabilityHeading.startsWith(`${materialStateCopy.stoneAvailabilityHeading} · `) && stoneAvailabilityHeading.endsWith(` ${materialStateCopy.availableCountSuffix}`), "stone availability count uses catalog copy");
+  await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material="stone-all"]', "stone material availability option");
   assert.ok((await targetCard.locator('label:has(select[data-initial-stone])').textContent()).startsWith(materialStateCopy.initialStoneLabel), "initial stone field label comes from the catalog");
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.baseboardAvailabilityNote, "baseboard availability note comes from the catalog");
   await page.locator("#materialTargetPager button").last().click();
   assert.match(await targetCard.locator("h2").textContent(), new RegExp(`^${materialStateCopy.handleTargetPrefix} · .+ · ${materialStateCopy.validOptionsSuffix}$`), "handle target keeps its data-backed name and uses catalog prefix/suffix");
   assert.ok((await targetCard.locator(".material-availability-list h3").first().textContent()).startsWith(`${materialStateCopy.handleMaterialsHeading} · `), "handle availability heading comes from the catalog");
+  await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material^="handle:"]', "handle material availability option");
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.handleAvailabilityNote, "handle availability note comes from the catalog");
   const customerAvailability = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes.customerAvailability);
   assert.equal((await targetCard.locator('label:has([data-handle-availability])').textContent()).trim(), customerAvailability, "customer availability reuses the existing canonical catalog label");
