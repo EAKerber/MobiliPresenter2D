@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-05 20:20:09 UTC",
+  "updatedAt": "2026-12-05 20:55:00 UTC",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3487,6 +3487,11 @@
           "source": "Product PR #769 exact-head core pricing gate and development impact plan",
           "sha": "c09e4d9bdc4f1090dc700dc6662bc1564e8a53be",
           "detail": "PR #769 adds a direct visible-module missing-base test: the calculator returns status=unavailable, totalCents=null, and the missing module ID. Exact-head App build purity run #46785598774 passed its npm test chain including node tools/test-core.js; Development test impact plan run #46785598766 passed its plan and inventory jobs. Current variant, asset, Stone, Mobile and Summary/Pricing browser workflows also passed on the same head. This closes one fail-closed calculation assertion only; DOM-008 remains partial, DOM-001 remains partial, hosted Identity/Blob/publication is not proven, and Product main is unchanged."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
+          "sha": "544426d491f69552b12ecd128066fc8283ce3470",
+          "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. DOM-008 remains partial."
         }
       ],
       "nextAction": "Reconcile remaining DOM-008 obligations against the live price contract and consumers, including missing/invalid values, Viewer/public projection and main separately. Keep DOM-008 partial while DOM-001 compatibility/consumer closure and hosted DOM-004 publication/storage proofs remain open."
@@ -3529,6 +3534,11 @@
           "source": "Product PR #842 exact-head Admin hierarchy browser run",
           "sha": "ed737afacae09400c6793736badb7f40a5753518",
           "detail": "The Admin hierarchy browser run 47003089704 passed on this exact PR head and emitted M2D_ADMIN_COMMERCIAL_DEFAULTS_ROUNDTRIP. Finish, handle, and stone-package defaults expose distinct accessible names, remain draft-only until one explicit native-V5 save, preserve unrelated rules, and survive full readback plus reload. PR #842 was squash-integrated into development at fb5c846d6ccc6bc25b7b01bae22679bd504a2611. The proof is a single family slice; it does not close remaining authoring or invalid-transition/error-feedback criteria."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
+          "sha": "544426d491f69552b12ecd128066fc8283ce3470",
+          "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. DOM-009 remains partial."
         }
       ],
       "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
@@ -4056,6 +4066,11 @@
           "source": "Product PR #899 exact-head Admin hierarchy browser run #512 association accessible names",
           "sha": "5e68049f5e5ca2570b9345196f026182c5e2b9e0",
           "detail": "Admin hierarchy run #512 (workflow run 47564404156) passed at this exact head. The gate now confirms via checkbox role and exact visible label the accessible names of a material-to-target association option, a stone material-availability option, and a handle material-availability option. Existing checks retain front-material picker and finish-to-module association coverage. Artifact admin-hierarchy-browser-47564404156 is retained. This closes only sampled association name coverage: not all pickers, validation/error paths, screenshot equivalence, or assistive-technology experience; CMP-017 remains partial."
+        },
+        {
+          "source": "Product PR #899 exact-head Admin hierarchy browser proof for typed pricing bounds",
+          "sha": "544426d491f69552b12ecd128066fc8283ce3470",
+          "detail": "At exact PR head 544426d491f69552b12ecd128066fc8283ce3470, Admin hierarchy browser run #515 (workflow 47567293675) passed, with retained artifact admin-hierarchy-browser-47567293675. The existing Admin gate verifies a required amount left empty and an amount above the BRL ceiling: both remain visibly invalid, point to the shared save message, show the catalog error, produce no PUT, and recover when corrected. The same test run covers over-limit percentage behavior. This is bounded browser evidence for typed pricing validation and no-write/recovery only; it does not prove the complete CMP-017 control inventory, all pricing consumers, hosted persistence or assistive-technology behavior. CMP-017 remains partial."
         }
       ],
       "nextAction": "Review remaining control families for distinct untested accessible names, validations, error/recovery states, and exceptions. Prefer bounded additions to existing Admin gates; keep the full ID partial until the complete CMP-017 DoD is proven."
