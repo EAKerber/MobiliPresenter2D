@@ -299,6 +299,11 @@ for (const file of shells) {
   assert(html.includes("data-brand-variant"), file + " proper brand logo");
   assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
 }
+for (const file of ["app/config/index.html", "app/admin.html"]) {
+  const html = read(file);
+  assert(html.includes('data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png"'),
+    file + " starts with the light-theme logo fallback");
+}
 const themeCSS = read("app/ui-theme.css");
 const adminCSS = read("app/admin/admin.css");
 const configCSS = read("app/styles.css");
