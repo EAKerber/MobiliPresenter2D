@@ -196,3 +196,8 @@ No candidato local exato `4fbe083562877b6b823d45d0347be93fe567a106`, `tests/admi
 ### PR #902 — semântica nativa das disponibilidades Admin (validação local)
 
 No commit local exato `83e240571743033cbefb29e147537cddbbea8041`, `tests/admin-hierarchy-browser.cjs` passou com Playwright 1.62.1 e Chromium local e emitiu `M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS`. Disponibilidade de etapa, acabamento global e puxador para clientes são localizados por nomes acessíveis distintos como `checkbox` nativo; a consulta por `switch` não encontra esses controles. A prova cobre semântica no DOM/browser, não tecnologia assistiva nem todas as famílias. O commit segue local e sem validação no head remoto/Actions; CMP-017 permanece parcial.
+
+
+### PR #902 — preferência inicial e disponibilidade de etapa (validação local)
+
+No commit local exato `a24f248743a86a3ac36937b9ed759daeb9833972`, a suíte Admin hierarchy browser passou e emitiu `M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS`. “Iniciar ativo” é uma preferência inicial de serviço; “Ativar etapa …” controla disponibilidade do fluxo. Ambos são encontrados por nomes acessíveis distintos como `checkbox` nativo, sem correspondência como `switch`. Com o recorte anterior, acabamento global e disponibilidade de puxador também são verificados como controles nativos nomeados. A prova não avalia tecnologia assistiva, não cobre todas as famílias e não fecha CMP-017.

@@ -4126,6 +4126,11 @@
           "source": "PR #902 local Admin hierarchy browser proof for distinct availability checkbox semantics",
           "sha": "83e240571743033cbefb29e147537cddbbea8041",
           "detail": "At this exact local commit, tests/admin-hierarchy-browser.cjs passed with Playwright 1.62.1 and local Chromium, emitting M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. Stage availability, global finish availability, and handle customer availability each resolve by their exact accessible name as a native checkbox; a switch query with the same name returns no match. This covers three browser-DOM semantics only, not assistive-technology use or all control families. The commit is local and unpushed; no exact-head Actions or hosted proof is claimed. CMP-017 remains partial."
+        },
+        {
+          "source": "PR #902 local Admin hierarchy browser proof distinguishing initial service choice from flow availability",
+          "sha": "a24f248743a86a3ac36937b9ed759daeb9833972",
+          "detail": "At this exact local commit, the existing Admin hierarchy browser suite passed again and emitted M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. The initial service choice labeled “Iniciar ativo” is exposed as a checkbox by its item-specific accessible name; the stage control remains a checkbox with the distinct “Ativar etapa …” name. Together with the preceding evidence entry, finish availability and handle customer availability also remain named native checkboxes. This confirms distinct browser-DOM semantics while the shared visual pattern is not treated as shared domain meaning. It does not claim assistive-technology evaluation, hosted behavior, exact-head Actions, or full CMP-017 closure; the commit is local and unpushed."
         }
       ],
       "nextAction": "Continue the remaining CMP-017 control families by closing co-located gaps in the existing Admin browser gate; preserve separate state meanings and distinguish local evidence from exact-head integration and hosted proof."
