@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-06 15:36:00",
+  "updatedAt": "2026-12-06 17:47:49",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2592,7 +2592,7 @@
       "title": "Resolver `.module-number`",
       "chapter": "III",
       "priority": "P1",
-      "planState": "in_progress",
+      "planState": "done",
       "reconciliation": "done",
       "local": "done",
       "development": "done",
@@ -4106,9 +4106,14 @@
           "source": "Product PR #899 exact-head Admin browser proof for percentage lower bounds",
           "sha": "9fff25e6c9bad0b3e0f3a456887e0ec200a7b539",
           "detail": "At exact PR head 9fff25e6c9bad0b3e0f3a456887e0ec200a7b539, Admin hierarchy browser run #524 (workflow 47578588157) passed and retained artifact admin-hierarchy-browser-47578588157 (sha256:bcda4a6e9a311e552ce585e9fefdb4dc252c9c257253f247279b312dcccc21ef; expires 2027-03-05). The test covers percentage empty and negative values in addition to earlier upper-bound and precision cases: each invalid value remains in the input, exposes the catalog error with aria-invalid/aria-describedby, blocks configuration PUT, and recovers after correction. This closes only these typed-pricing browser paths; calculation, hosted/public persistence, other control families and assistive-technology behavior remain outside the proof. CMP-017 remains partial."
+        },
+        {
+          "source": "Product PR #902 exact-head Admin browser proof for base-price publication accessible name",
+          "sha": "b8a0f2f890878b4d4f1f33826ef02f5d113bdf75",
+          "detail": "Admin hierarchy browser run 47699283485 passed at this exact head. In both the validated V5 editor and legacy disabled state, the Viewer base-price publication control is found as a checkbox by its exact catalog label; no switch with that name is exposed. The same run retained the V5 publication draft/save/readback assertions. This closes one semantic accessible-name sample only; it does not prove assistive-technology experience, every publication error path, or the complete CMP-017/DOM-009 DoD."
         }
       ],
-      "nextAction": "Continue the Admin control inventory beyond the sampled asset, initial-selection, and pricing boundaries. Prioritize remaining concrete validation/error-recovery paths and distinct accessible names; extend the existing gate only for verified gaps. Keep CMP-017 partial until every procedural obligation and its required evidence is proven."
+      "nextAction": "PR #902 closes the exact accessible-name and checkbox-role sample for the Viewer base-price permission in both V5 and legacy-disabled contexts. Continue with other verified Admin validation/error-recovery gaps and accessible-name families; keep CMP-017 partial until every procedural obligation and its required evidence is proven."
     },
     {
       "order": 92,
