@@ -28,6 +28,7 @@ let putCount = 0;
 let lastPut = null;
 let forceConflict = false;
 let rejectNextV5Save = false;
+let failNextV5SaveWithServiceUnavailable = false;
 let wrongReadback = false;
 let tamperNextReadback = false;
 let configurationGetStatus = null;
@@ -110,6 +111,11 @@ const server = http.createServer(async (req, res) => {
       if (rejectNextV5Save) {
         rejectNextV5Save = false;
         json({ error: "invalid_v5_configuration", message: "fixture rejected this V5 save" }, 422);
+        return;
+      }
+      if (failNextV5SaveWithServiceUnavailable) {
+        failNextV5SaveWithServiceUnavailable = false;
+        json({ message: "A API está temporariamente indisponível." }, 503);
         return;
       }
       const problems = administrationV5.validate(lastPut, configuration, catalog, priceBook, scene);
@@ -1106,15 +1112,73 @@ async function main() {
     assert.deepEqual(current, expectedPublishedPermission, "the published document preserves every unrelated field");
     assert.deepEqual(current.pricing, beforePricePublication.pricing, "publication permission does not change pricing rules");
     assert.deepEqual(current.initialState, beforePricePublication.initialState, "publication permission does not change initial choices");
+
+    const beforeDisablePricePublication = structuredClone(current);
+    const disableWriteCount = putCount;
+    await pricePublicationToggle.uncheck();
+    assert.equal(putCount, disableWriteCount, "disabling public prices remains a draft until explicit Save");
+    const expectedDisabledPublicationCandidate = administrationV5.normalize({
+      ...beforeDisablePricePublication,
+      viewerPricePublication: { enabled: false }
+    });
+    failNextV5SaveWithServiceUnavailable = true;
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("temporariamente indisponível"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
+      "a transient service failure is exposed as an error, not success");
+    assert.equal(await pricePublicationToggle.isChecked(), false,
+      "a failed disable save preserves the user's current draft choice");
+    assert.equal(await page.locator("#saveButton").isDisabled(), false,
+      "the save action becomes available again after the transient failure");
+    assert.equal(putCount, disableWriteCount + 1, "the transiently rejected save performs exactly one request");
+    assert.deepEqual(lastPut, expectedDisabledPublicationCandidate,
+      "the service receives the exact disable candidate before rejecting it");
+    assert.deepEqual(current, beforeDisablePricePublication,
+      "a transient service failure leaves the stored publication permission untouched");
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, disableWriteCount + 2, "retrying after service recovery persists the same draft once");
+    assert.deepEqual(lastPut, expectedDisabledPublicationCandidate,
+      "retry uses the unchanged candidate without toggling the user's choice");
+    const expectedDisabledPublication = administrationV5.normalize({
+      ...expectedDisabledPublicationCandidate,
+      revision: beforeDisablePricePublication.revision + 1
+    });
+    assert.deepEqual(current, expectedDisabledPublication,
+      "the recovered save persists the complete document with price publication disabled");
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
     await page.locator('[data-admin-tab="pricing"]').click();
-    assert.equal(await pricePublicationToggle.isChecked(), true, "fresh V5 readback restores the explicit price-publication permission");
-    assert.equal(putCount, publicationWriteCount + 2, "fresh permission readback performs no write");
-    assert.deepEqual(current, expectedPublishedPermission);
+    assert.equal(await pricePublicationToggle.isChecked(), false, "fresh V5 readback restores the explicit price-publication revocation");
+    assert.equal(putCount, publicationWriteCount + 4, "fresh permission readback performs no write");
+    assert.deepEqual(current, expectedDisabledPublication);
+    const beforeRestorePricePublication = structuredClone(current);
+    await pricePublicationToggle.check();
+    assert.equal(putCount, publicationWriteCount + 4, "restoring the fixture policy remains draft-only");
+    const expectedRestoredPublicationCandidate = administrationV5.normalize({
+      ...beforeRestorePricePublication,
+      viewerPricePublication: { enabled: true }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, publicationWriteCount + 5, "restoring the fixture policy performs one explicit save");
+    assert.deepEqual(lastPut, expectedRestoredPublicationCandidate);
+    const expectedRestoredPublication = administrationV5.normalize({
+      ...expectedRestoredPublicationCandidate,
+      revision: beforeRestorePricePublication.revision + 1
+    });
+    assert.deepEqual(current, expectedRestoredPublication, "the synthetic fixture returns to its initial enabled policy");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
+    await page.locator('[data-admin-tab="pricing"]').click();
+    assert.equal(await pricePublicationToggle.isChecked(), true, "fresh readback restores the synthetic fixture's initial policy");
+    assert.equal(putCount, publicationWriteCount + 5, "restored permission readback performs no write");
+    assert.deepEqual(current, expectedRestoredPublication);
     console.log("M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP " + JSON.stringify({
       draftOnly: true, explicitSave: true, fullDocumentEqual: true,
-      pricingUnchanged: true, initialStateUnchanged: true, reload: true
+      pricingUnchanged: true, initialStateUnchanged: true, reload: true,
+      serviceUnavailable: { draftPreserved: true, storedStateUnchanged: true, retry: true },
+      fixtureRestored: true
     }));
 
 
