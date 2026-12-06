@@ -89,7 +89,17 @@ const server = http.createServer(async (req, res) => {
       for await (const chunk of req) body += chunk;
       lastPut = JSON.parse(body);
       putCount++;
-      if (forceConflict || lastPut.revision !== current.revision) {
+      if (forceConflict) {
+        forceConflict = false;
+        current = administrationV5.normalize({
+          ...current,
+          revision: current.revision + 1,
+          stages: current.stages.map((stage) => stage.id === "finishes"
+            ? { ...stage, label: "Acabamentos concorrentes" }
+            : stage)
+        });
+      }
+      if (lastPut.revision !== current.revision) {
         json({ error: "revision_conflict" }, 409);
         return;
       }
@@ -139,6 +149,7 @@ async function main() {
     await page.goto(base + "/admin-test.html", { waitUntil: "networkidle" });
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
     const loadStateCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.loadState);
+    const publicationSaveCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.publication);
     assert.equal(await page.locator("#saveMessage").textContent(), loadStateCopy.version5Loaded,
       "native v5 settings announce the validated published state");
 
@@ -985,16 +996,37 @@ async function main() {
     }));
 
     await page.locator('[data-admin-tab="stages"]').click();
+    const beforeConcurrentSave = structuredClone(current);
+    const concurrentStageLabel = "Acabamentos concorrentes";
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos rejeitados");
     forceConflict = true;
     await page.locator("#saveButton").click();
-    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("Recarregue o painel"));
+    await page.waitForFunction((copy) => document.querySelector("#saveMessage")?.textContent.includes(copy),
+      publicationSaveCopy.publishConflict);
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
+      "a concurrent revision conflict is exposed as an error");
+    assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos rejeitados",
+      "the local draft remains visible until the user reloads");
     assert.equal(putCount, 16);
-    assert.equal(current.stages.find((s) => s.id === "finishes").label !== "Acabamentos rejeitados", true);
-    forceConflict = false;
+    assert.equal(lastPut.revision, beforeConcurrentSave.revision, "the attempted write carries the stale revision");
+    assert.equal(current.revision, beforeConcurrentSave.revision + 1, "the competing save advances the stored revision");
+    assert.equal(current.stages.find((s) => s.id === "finishes").label, concurrentStageLabel,
+      "the fixture retains the competing session's document");
+    assert.notEqual(current.stages.find((s) => s.id === "finishes").label, "Acabamentos rejeitados",
+      "the stale draft does not overwrite the competing save");
+    assert.deepEqual(administrationV5.validate(current, configuration, catalog, priceBook, scene), [],
+      "the competing document remains a valid V5 configuration");
 
+    const conflictReloadWriteCount = putCount;
     await page.reload({ waitUntil: "networkidle" });
     await page.waitForSelector('[data-stage-label="finishes"]');
+    assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), concurrentStageLabel,
+      "reload reads the concurrent document from storage");
+    assert.equal(putCount, conflictReloadWriteCount, "reloading after conflict does not write the concurrent document again");
+    console.log("M2D_ADMIN_V5_CONCURRENT_CONFLICT " + JSON.stringify({
+      status: 409, staleDraftPreservedUntilReload: true, competingRevisionRetained: true,
+      competingValueReadAfterReload: true, reloadWithoutWrite: true
+    }));
     wrongReadback = true;
     await page.locator('[data-stage-label="finishes"]').fill("Publicação sem confirmação");
     await page.locator("#saveButton").click();
