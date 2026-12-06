@@ -998,6 +998,7 @@ async function main() {
     await page.locator('[data-admin-tab="stages"]').click();
     const beforeConcurrentSave = structuredClone(current);
     const concurrentStageLabel = "Acabamentos concorrentes";
+    const conflictWriteCount = putCount;
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos rejeitados");
     forceConflict = true;
     await page.locator("#saveButton").click();
@@ -1007,8 +1008,10 @@ async function main() {
       "a concurrent revision conflict is exposed as an error");
     assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos rejeitados",
       "the local draft remains visible until the user reloads");
-    assert.equal(putCount, 16);
+    assert.equal(putCount, conflictWriteCount + 1, "the stale save issues exactly one request");
     assert.equal(lastPut.revision, beforeConcurrentSave.revision, "the attempted write carries the stale revision");
+    assert.equal(lastPut.stages.find((stage) => stage.id === "finishes").label, "Acabamentos rejeitados",
+      "the rejected request contains the visible stale draft");
     assert.equal(current.revision, beforeConcurrentSave.revision + 1, "the competing save advances the stored revision");
     assert.equal(current.stages.find((s) => s.id === "finishes").label, concurrentStageLabel,
       "the fixture retains the competing session's document");
