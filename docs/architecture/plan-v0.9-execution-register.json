@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-06 18:04:32",
+  "updatedAt": "2026-12-06 18:15:22",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3556,12 +3556,12 @@
           "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-009 permanece parcial."
         },
         {
-          "source": "PR #902 local Admin V5 browser run for persisted price-publication authoring recovery",
-          "sha": "628f9d0139ebfcc0495c8f7b7b13094fc259637a",
-          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The Viewer price-publication Admin control edits only the draft V5 document. A fixture HTTP 422 showed an error, retained the authored draft and left stored V5 unchanged; retry persisted and read back the same field without changing pricing or initial state. This is one local synthetic Admin-authoring path only; it does not prove hosted persistence, all V5 fields/consumers, or full DOM-009."
+          "source": "PR #902 local Admin V5 browser run for 422 rejection and 409 concurrent-conflict recovery",
+          "sha": "4fbe083562877b6b823d45d0347be93fe567a106",
+          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The HTTP 422 fixture case exposes an error, preserves the checked publication draft, leaves stored V5 unchanged and allows the same candidate to save and read back after reload. The HTTP 409 fixture case advances a competing valid V5 revision before comparing the stale request; the Admin preserves the unsaved draft until reload, does not overwrite the competing value, and reloads that value without another PUT. These are synthetic local-fixture scenarios only; the browser asserts the fixture conflict response through the published error copy and state, not by reading the HTTP status directly. This is not hosted Identity/Blob proof, real provider concurrency evidence, full consumer coverage, or closure of CMP-017/DOM-009."
         }
       ],
-      "nextAction": "The local PR #902 candidate adds one V5 Admin-authoring rejection/retry path without moving commercial rules into a visual component. Keep DOM-009 partial while hosted persistence, other authored fields and consumer behavior remain unproven."
+      "nextAction": "The local PR #902 candidate adds 422 and 409 save-failure recovery for one V5 Admin field and preserves a competing valid document. Keep DOM-009 partial while hosted persistence, other authored fields and consumer behavior remain unproven."
     },
     {
       "order": 80,
@@ -4118,12 +4118,12 @@
           "detail": "Admin hierarchy browser run 47699283485 passed at this exact head. In both the validated V5 editor and legacy disabled state, the Viewer base-price publication control is found as a checkbox by its exact catalog label; no switch with that name is exposed. The same run retained the V5 publication draft/save/readback assertions. This closes one semantic accessible-name sample only; it does not prove assistive-technology experience, every publication error path, or the complete CMP-017/DOM-009 DoD."
         },
         {
-          "source": "PR #902 local Admin V5 browser run for price-publication rejection recovery",
-          "sha": "628f9d0139ebfcc0495c8f7b7b13094fc259637a",
-          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The fixture rejected the first valid price-publication PUT with HTTP 422. The Admin exposed an error instead of success, retained the checked draft, and left the saved V5 document unchanged. Retrying the same candidate succeeded; the normalized full document and reload readback confirmed publication enabled. This is local synthetic-fixture evidence only: the final PR head has not received its hosted gate, and this does not prove hosted Identity/Blob persistence or complete CMP-017."
+          "source": "PR #902 local Admin V5 browser run for 422 rejection and 409 concurrent-conflict recovery",
+          "sha": "4fbe083562877b6b823d45d0347be93fe567a106",
+          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The HTTP 422 fixture case exposes an error, preserves the checked publication draft, leaves stored V5 unchanged and allows the same candidate to save and read back after reload. The HTTP 409 fixture case advances a competing valid V5 revision before comparing the stale request; the Admin preserves the unsaved draft until reload, does not overwrite the competing value, and reloads that value without another PUT. These are synthetic local-fixture scenarios only; the browser asserts the fixture conflict response through the published error copy and state, not by reading the HTTP status directly. This is not hosted Identity/Blob proof, real provider concurrency evidence, full consumer coverage, or closure of CMP-017/DOM-009."
         }
       ],
-      "nextAction": "The local PR #902 candidate adds a V5 price-publication 422 rejection/retry proof to the exact accessible-name sample. Keep it local while preview usage is constrained; when a hosted run is authorized, validate the final PR head and then continue remaining control names, validation paths and consumers. CMP-017 and DOM-009 remain partial."
+      "nextAction": "The local PR #902 candidate now exercises HTTP 422 rejection and a fixture-side concurrent revision conflict in the existing Admin V5 browser gate. Keep this ID partial; when preview use is released, validate the final PR head and continue remaining control names, validation/error families and consumers."
     },
     {
       "order": 92,
