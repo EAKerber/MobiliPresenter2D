@@ -29,7 +29,7 @@ O código local em `netlify/access/` e `netlify/functions/access-*` usa `DATABAS
 
 `access_service` já foi criada como login dedicado com associação a `access_runtime`. Use a connection string do Transaction pooler com essa role para configurar `DATABASE_URL`; nunca use `postgres`. Não colar a URI em mensagens.
 
-Com `DATABASE_URL` configurada, use inicialmente um Deploy Preview e limite as variáveis ao contexto de preview. O gate Edge e as Functions precisam de `ACCESS_GATE_SECRET` (segredo aleatório compartilhado; escopo Functions, disponível também à Edge). O envio precisa de `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GMAIL_OAUTH_REFRESH_TOKEN`, `GMAIL_SENDER_EMAIL=casaemmodulos@gmail.com` e `ACCESS_PUBLIC_ORIGIN` com a origem HTTPS exata do preview usado. Crie/identifique contas Identity de teste com papéis `admin` e `staff`; não conceda esses papéis a usuários de teste do configurador.
+Com `DATABASE_URL` configurada, use inicialmente um Deploy Preview e limite as variáveis ao contexto de preview. O gate Edge e as Functions precisam de `ACCESS_GATE_SECRET` (segredo aleatório compartilhado; escopo Functions, disponível também à Edge). O envio precisa de `GMAIL_OAUTH_CLIENT_ID`, `GMAIL_OAUTH_CLIENT_SECRET`, `GMAIL_OAUTH_REFRESH_TOKEN`, `GMAIL_SENDER_EMAIL` configurado para o remetente oficial e `ACCESS_PUBLIC_ORIGIN` com a origem HTTPS exata do preview usado. Crie/identifique contas Identity de teste com papéis `admin` e `staff`; não conceda esses papéis a usuários de teste do configurador.
 
 Referências oficiais: [criar projeto Supabase](https://supabase.com/docs/guides/platform), [conexões e pooler Supabase](https://supabase.com/docs/guides/database/connecting-to-postgres/serverless-drivers), [variáveis de ambiente em Functions Netlify](https://docs.netlify.com/build/functions/environment-variables/).
 
@@ -37,7 +37,7 @@ Não são necessárias `SUPABASE_ANON_KEY` nem `SUPABASE_SERVICE_ROLE_KEY`: o de
 
 ## Email Gmail — necessário para testar emissão e entrega
 
-O adaptador Gmail API existe em `netlify/access/gmail.mjs`, mas ainda não foi executado com credenciais. Ele usa o escopo mínimo `gmail.send` para a conta oficial `casaemmodulos@gmail.com` e exige `ACCESS_PUBLIC_ORIGIN` com a origem HTTPS do site. A tela admin carrega o livro de preços via `/api/admin-bootstrap`, que exige `admin`; o asset estático desse livro está no Edge gate junto ao configurador.
+O adaptador Gmail API existe em `netlify/access/gmail.mjs`, mas ainda não foi executado com credenciais. Ele usa o escopo mínimo `gmail.send` para o remetente definido em `GMAIL_SENDER_EMAIL` e exige `ACCESS_PUBLIC_ORIGIN` com a origem HTTPS do site. A tela admin carrega o livro de preços via `/api/admin-bootstrap`, que exige `admin`; o asset estático desse livro está no Edge gate junto ao configurador.
 
 Quando chegar essa etapa:
 
@@ -57,3 +57,4 @@ Uma senha de app via SMTP é uma alternativa operacional, mas exige verificaçã
 - Variáveis usadas pelas Functions precisam do escopo **Functions**. O gate Edge lê `ACCESS_GATE_SECRET` por esse escopo.
 - Não configurar produção enquanto autorização server-side, proteção dos arquivos estáticos, políticas de cache, envio e resgate, revogação e restauração de backup não tiverem sido validados em Deploy Preview.
 - `ACCESS_GATE_SECRET` é necessário com escopo de Functions para o gate Edge e a Function de verificação interna; sem ele, o acesso temporário falha fechado. Mudanças nas variáveis exigem novo deploy para surtirem efeito.
+
