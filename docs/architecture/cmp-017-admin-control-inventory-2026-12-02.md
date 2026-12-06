@@ -191,3 +191,8 @@ No head exato `b8a0f2f890878b4d4f1f33826ef02f5d113bdf75`, o gate Admin hierarchy
 ### PR #902 — rejeições de gravação e recuperação (validação local)
 
 No candidato local exato `4fbe083562877b6b823d45d0347be93fe567a106`, `tests/admin-v5-save-browser.cjs` passou com Chromium/Playwright local. No HTTP 422, o Admin expôs erro, preservou o rascunho e não alterou a configuração armazenada; repetir Save persistiu o mesmo candidato e o controle foi relido após reload. No HTTP 409, a fixture avançou a revisão e alterou uma etapa concorrente válida antes de comparar a revisão enviada. O Admin manteve o rascunho antigo visível até reload, não sobrescreveu o documento concorrente, e a recarga exibiu o valor concorrente sem novo PUT. São cenários locais sintéticos: não provam a concorrência real de Netlify Blobs, persistência hospedada ou o DoD completo de CMP-017/DOM-009. A validação hospedada do head final da PR permanece pendente.
+
+
+### PR #902 — semântica nativa das disponibilidades Admin (validação local)
+
+No commit local exato `83e240571743033cbefb29e147537cddbbea8041`, `tests/admin-hierarchy-browser.cjs` passou com Playwright 1.62.1 e Chromium local e emitiu `M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS`. Disponibilidade de etapa, acabamento global e puxador para clientes são localizados por nomes acessíveis distintos como `checkbox` nativo; a consulta por `switch` não encontra esses controles. A prova cobre semântica no DOM/browser, não tecnologia assistiva nem todas as famílias. O commit segue local e sem validação no head remoto/Actions; CMP-017 permanece parcial.

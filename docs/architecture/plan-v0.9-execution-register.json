@@ -3991,7 +3991,7 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -4121,9 +4121,14 @@
           "source": "PR #902 local Admin V5 browser run for 422 rejection and 409 concurrent-conflict recovery",
           "sha": "4fbe083562877b6b823d45d0347be93fe567a106",
           "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The HTTP 422 fixture case exposes an error, preserves the checked publication draft, leaves stored V5 unchanged and allows the same candidate to save and read back after reload. The HTTP 409 fixture case advances a competing valid V5 revision before comparing the stale request; the Admin preserves the unsaved draft until reload, does not overwrite the competing value, and reloads that value without another PUT. These are synthetic local-fixture scenarios only; the browser asserts the fixture conflict response through the published error copy and state, not by reading the HTTP status directly. This is not hosted Identity/Blob proof, real provider concurrency evidence, full consumer coverage, or closure of CMP-017/DOM-009."
+        },
+        {
+          "source": "PR #902 local Admin hierarchy browser proof for distinct availability checkbox semantics",
+          "sha": "83e240571743033cbefb29e147537cddbbea8041",
+          "detail": "At this exact local commit, tests/admin-hierarchy-browser.cjs passed with Playwright 1.62.1 and local Chromium, emitting M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. Stage availability, global finish availability, and handle customer availability each resolve by their exact accessible name as a native checkbox; a switch query with the same name returns no match. This covers three browser-DOM semantics only, not assistive-technology use or all control families. The commit is local and unpushed; no exact-head Actions or hosted proof is claimed. CMP-017 remains partial."
         }
       ],
-      "nextAction": "The local PR #902 candidate now exercises HTTP 422 rejection and a fixture-side concurrent revision conflict in the existing Admin V5 browser gate. Keep this ID partial; when preview use is released, validate the final PR head and continue remaining control names, validation/error families and consumers."
+      "nextAction": "Continue the remaining CMP-017 control families by closing co-located gaps in the existing Admin browser gate; preserve separate state meanings and distinguish local evidence from exact-head integration and hosted proof."
     },
     {
       "order": 92,
