@@ -1318,6 +1318,11 @@
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
           "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
           "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
+        },
+        {
+          "source": "Shared with CMP-017: PR #902 local Admin hierarchy browser assertion group for checkbox semantics",
+          "sha": "a24f248743a86a3ac36937b9ed759daeb9833972",
+          "detail": "The exact local Admin hierarchy browser run passed and emitted M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. Assertion group: tests/admin-hierarchy-browser.cjs resolves the initial service control “Iniciar ativo” by its exact item-specific accessible name as a native checkbox and confirms the stage-availability control uses a distinct “Ativar etapa …” name and is not a switch; the same marker covers finish and handle availability. Contract: CMP-017’s explicit distinction between initial service selection and flow availability. Risk detected: a shared visual control or refactor could collapse their exposed role/name and confuse preference with eligibility. Consumer: Admin hierarchy editor. State: local V5 fixture. Environment: local Playwright/Chromium browser DOM. Trigger: existing Admin hierarchy browser test. Negative assertion: no matching switch. This is one scoped crosswalk row, not full TST-002 coverage, hosted evidence, assistive-technology validation, or objective completion."
         }
       ],
       "nextAction": "Expandir a matriz assertion→contrato→risco para os contratos ainda não cobertos. Preservar a distinção entre lifecycle sintético já mapeado e a jornada positiva Buyer hospedada com Identity/Blob, ainda não provada."
