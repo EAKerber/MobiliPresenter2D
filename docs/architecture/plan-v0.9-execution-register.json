@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-06 17:47:49",
+  "updatedAt": "2026-12-06 18:02:11",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2624,11 +2624,11 @@
           "source": "PR #271 integrated implementation; user-approved scope for this component",
           "sha": "badbc062cd0771939c0aceda33b0a49578175ba0",
           "detail": "The color/background-only candidate is already integrated in Product main and development; user approval was scoped to this component, not other badges. It changes neither the 32×32 box dimensions nor position rules. No new CSS patch is needed."
-      },
-      {
-        "source": "docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json",
-        "sha": "8c5041895757d21a2ac38e9d56131857c87442c1",
-        "detail": "Clean exact Product development source 4977624bfd08a08fbf1c996252163ff327b7a3c7; runner SHA-256 1e0c24ce158f525139175464d2cd8dbea3d19071a9c6e273236850590f15981a; synthetic Buyer V5 projection from the versioned local fixture, no hosted services. Twelve Chromium scenarios: six widths 320/390/768/1050/1051/1366 × light/dark, seven actual rendered module labels each. All boxes 32×32 and 8px radius; exact scoped colors measured; computed contrast minima 13.02:1 light and 8.10:1 dark. Component position relative to its card matched between themes; absolute page Y offset varied from -4px to +4px by width and remains in the report, not attributed to this color-only selector. Crops at 1050 stacked and 1051 side-rail were visually inspected. This closes the focused local CSSOM/raster readback; it does not establish hosted Identity/Blob behavior, every painted surface, or universal human visual approval."
+        },
+        {
+          "source": "docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json",
+          "sha": "8c5041895757d21a2ac38e9d56131857c87442c1",
+          "detail": "Clean exact Product development source 4977624bfd08a08fbf1c996252163ff327b7a3c7; runner SHA-256 1e0c24ce158f525139175464d2cd8dbea3d19071a9c6e273236850590f15981a; synthetic Buyer V5 projection from the versioned local fixture, no hosted services. Twelve Chromium scenarios: six widths 320/390/768/1050/1051/1366 × light/dark, seven actual rendered module labels each. All boxes 32×32 and 8px radius; exact scoped colors measured; computed contrast minima 13.02:1 light and 8.10:1 dark. Component position relative to its card matched between themes; absolute page Y offset varied from -4px to +4px by width and remains in the report, not attributed to this color-only selector. Crops at 1050 stacked and 1051 side-rail were visually inspected. This closes the focused local CSSOM/raster readback; it does not establish hosted Identity/Blob behavior, every painted surface, or universal human visual approval."
         }
       ],
       "nextAction": "CSS-03's scoped implementation, consumer mapping and exact development CSSOM/raster validation are complete; keep the rule limited to .module-number and do not create a duplicate CSS patch. The source confirms 1050px is stacked and 1051px begins side-rail; the full report retains a small absolute page Y offset between themes while the component's position within its card and its 32×32 geometry remain equal. Reopen only if this selector, its consumer, or its owner changes; review the separate page offset under its owning obligation if it becomes a confirmed user-facing issue."
@@ -4111,9 +4111,14 @@
           "source": "Product PR #902 exact-head Admin browser proof for base-price publication accessible name",
           "sha": "b8a0f2f890878b4d4f1f33826ef02f5d113bdf75",
           "detail": "Admin hierarchy browser run 47699283485 passed at this exact head. In both the validated V5 editor and legacy disabled state, the Viewer base-price publication control is found as a checkbox by its exact catalog label; no switch with that name is exposed. The same run retained the V5 publication draft/save/readback assertions. This closes one semantic accessible-name sample only; it does not prove assistive-technology experience, every publication error path, or the complete CMP-017/DOM-009 DoD."
+        },
+        {
+          "source": "PR #902 local Admin V5 browser run for price-publication rejection recovery",
+          "sha": "628f9d0139ebfcc0495c8f7b7b13094fc259637a",
+          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The fixture rejected the first valid price-publication PUT with HTTP 422. The Admin exposed an error instead of success, retained the checked draft, and left the saved V5 document unchanged. Retrying the same candidate succeeded; the normalized full document and reload readback confirmed publication enabled. This is local synthetic-fixture evidence only: the final PR head has not received its hosted gate, and this does not prove hosted Identity/Blob persistence or complete CMP-017."
         }
       ],
-      "nextAction": "PR #902 closes the exact accessible-name and checkbox-role sample for the Viewer base-price permission in both V5 and legacy-disabled contexts. Continue with other verified Admin validation/error-recovery gaps and accessible-name families; keep CMP-017 partial until every procedural obligation and its required evidence is proven."
+      "nextAction": "The local PR #902 candidate adds a V5 price-publication 422 rejection/retry proof to the exact accessible-name sample. Keep it local while preview usage is constrained; when a hosted run is authorized, validate the final PR head and then continue remaining control names, validation paths and consumers. CMP-017 and DOM-009 remain partial."
     },
     {
       "order": 92,

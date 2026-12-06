@@ -187,3 +187,7 @@ Na cabeça exata `9fff25e6c9bad0b3e0f3a456887e0ec200a7b539`, o gate Admin hierar
 ## Atualização da PR #902 — papel e nome acessível da publicação de preço
 
 No head exato `b8a0f2f890878b4d4f1f33826ef02f5d113bdf75`, o gate Admin hierarchy browser `47699283485` passou. O controle de permissão de preço-base do Viewer foi localizado como `checkbox` pelo nome exato do catálogo nos contextos V5 habilitado e legado desabilitado; a consulta por `switch` não encontrou controle com esse nome. O mesmo run manteve o cenário de Save explícito e readback V5 existente. Esta amostra fecha somente a distinção de nome/papel acessível no DOM/browser, sem prova de tecnologia assistiva, e CMP-017 permanece parcial.
+
+### PR #902 — rejeição do servidor e retomada da publicação (validação local)
+
+No candidato local exato `628f9d0139ebfcc0495c8f7b7b13094fc259637a`, `tests/admin-v5-save-browser.cjs` passou com Chromium/Playwright local. A fixture rejeitou o primeiro PUT válido com HTTP 422; o Admin apresentou erro sem sucesso falso, manteve o checkbox marcado como rascunho e deixou o documento publicado inalterado. Repetir Save persistiu o mesmo candidato e a releitura após reload confirmou a permissão ativa. O gate local cobre somente este fluxo sintético; a validação hospedada no head final da PR continua pendente, assim como todo o restante do DoD de CMP-017.
