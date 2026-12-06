@@ -12,10 +12,18 @@ const path = require("node:path");
 const { execFileSync } = require("node:child_process");
 const { chromium } = require("playwright");
 
+const repositoryRoot = path.resolve(__dirname, "..");
 const appRoot = path.resolve(__dirname, "../app");
 const outputDir = path.resolve(process.argv[2] || "artifacts/css-03/module-number-readback");
 const widths = [320, 390, 768, 1050, 1051, 1366];
 const themes = ["light", "dark"];
+
+function gitOutput(args) {
+  return execFileSync("git", ["-c", `safe.directory=${repositoryRoot}`, ...args], {
+    cwd: repositoryRoot,
+    encoding: "utf8",
+  }).trim();
+}
 
 function contentType(file) {
   return ({
@@ -76,10 +84,10 @@ async function main() {
     schema: "CSS03.ModuleNumberReadback/1",
     createdAt: new Date().toISOString(),
     source: {
-      ref: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
-      appJsBlob: execFileSync("git", ["rev-parse", "HEAD:app/app.js"], { encoding: "utf8" }).trim(),
-      stylesCssBlob: execFileSync("git", ["rev-parse", "HEAD:app/styles.css"], { encoding: "utf8" }).trim(),
-      uiThemeCssBlob: execFileSync("git", ["rev-parse", "HEAD:app/ui-theme.css"], { encoding: "utf8" }).trim(),
+      ref: gitOutput(["rev-parse", "HEAD"]),
+      appJsBlob: gitOutput(["rev-parse", "HEAD:app/app.js"]),
+      stylesCssBlob: gitOutput(["rev-parse", "HEAD:app/styles.css"]),
+      uiThemeCssBlob: gitOutput(["rev-parse", "HEAD:app/ui-theme.css"]),
       appJsSha256: sha256(path.join(appRoot, "app.js")),
       stylesCssSha256: sha256(path.join(appRoot, "styles.css")),
       uiThemeCssSha256: sha256(path.join(appRoot, "ui-theme.css")),
