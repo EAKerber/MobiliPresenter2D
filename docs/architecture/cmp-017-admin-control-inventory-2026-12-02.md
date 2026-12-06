@@ -201,3 +201,10 @@ No commit local exato `83e240571743033cbefb29e147537cddbbea8041`, `tests/admin-h
 ### PR #902 — preferência inicial e disponibilidade de etapa (validação local)
 
 No commit local exato `a24f248743a86a3ac36937b9ed759daeb9833972`, a suíte Admin hierarchy browser passou e emitiu `M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS`. “Iniciar ativo” é uma preferência inicial de serviço; “Ativar etapa …” controla disponibilidade do fluxo. Ambos são encontrados por nomes acessíveis distintos como `checkbox` nativo, sem correspondência como `switch`. Com o recorte anterior, acabamento global e disponibilidade de puxador também são verificados como controles nativos nomeados. A prova não avalia tecnologia assistiva, não cobre todas as famílias e não fecha CMP-017.
+
+### Atualização da PR #902 — lote cumulativo no head cbc6af19
+
+- No SHA exato cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, passaram Admin hierarchy #532 (workflow 47707414737), Flow layout #624 (47707414871) e o plano advisory #1125 (47707414751). Artefatos retidos: Admin 16011526936, digest sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93; Flow 16011986586, digest sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0.
+- O gate confirma “Iniciar ativo” como preferência inicial e “Ativar etapa …” como disponibilidade de fluxo, com nomes distintos e papel nativo checkbox; os demais exemplos amostrados de disponibilidade mantêm sua semântica própria.
+- No campo de publicação de preço em V5, os cenários sintéticos de 422, 409 e 503 preservam o rascunho; a concorrência de fixture não sobrescreve a configuração competidora; o 503 permite retry e readback e restaura o estado inicial da fixture.
+- Limite: DOM/browser em fixtures sintéticas, sem prova de tecnologia assistiva, concorrência real do Blob, persistência hospedada ou censo completo. CMP-017 e DOM-009 permanecem parciais.
