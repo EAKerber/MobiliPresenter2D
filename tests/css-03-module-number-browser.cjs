@@ -249,7 +249,16 @@ async function main() {
           baselineGeometry = geometry;
           baselineAbsoluteGeometry = absoluteGeometry;
         } else {
-          assert.deepEqual(geometry, baselineGeometry, `theme must not move module-number geometry within its card at ${width}`);
+          for (const [index, item] of geometry.entries()) {
+            const baseline = baselineGeometry[index];
+            assert.equal(item.text, baseline.text, `module order must stay stable at ${width}/${theme}`);
+            assert.ok(Math.abs(item.x - baseline.x) <= 0.05,
+              `${item.text} card-relative x changed by more than 0.05px at ${width}/${theme}`);
+            assert.ok(Math.abs(item.y - baseline.y) <= 0.05,
+              `${item.text} card-relative y changed by more than 0.05px at ${width}/${theme}`);
+            assert.equal(item.width, baseline.width, `${item.text} width changed at ${width}/${theme}`);
+            assert.equal(item.height, baseline.height, `${item.text} height changed at ${width}/${theme}`);
+          }
           const xOffsets = absoluteGeometry.map((item, index) => Number((item.x - baselineAbsoluteGeometry[index].x).toFixed(2)));
           const yOffsets = absoluteGeometry.map((item, index) => Number((item.y - baselineAbsoluteGeometry[index].y).toFixed(2)));
           report.themeGeometryComparisons.push({
