@@ -165,6 +165,8 @@ assert(read("app/about/index.html").includes('aria-controls="primaryNav"'));
 assert(read("app/about/index.html").includes('header-menu.js'));
 assert(read("app/admin.html").includes('id="loginForm"'));
 assert(read("app/config/index.html").includes('id="restoreButton"'));
+const configBrandTag = read("app/config/index.html").match(/<img class="brand__logo"[^>]*>/)?.[0] || "";
+assert(configBrandTag.includes('data-src-light="/branding/logo-light-380.png"') && configBrandTag.includes('data-src-dark="/branding/logo-dark-380.png"') && configBrandTag.includes('src="/branding/logo-light-380.png"'), "Configurator starts with the approved light logo while retaining its dark-mode mapping");
 
 const expectedBlobs = {
   "app/branding/logo-light-380.png": "636b0e72187d6dc00d760dbce5f05d11c99cc5f4",
