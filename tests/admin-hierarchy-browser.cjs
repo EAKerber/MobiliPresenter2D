@@ -952,6 +952,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   );
   assert.equal(await page.locator(".pricing-publication-card h2").textContent(), publicationCopy.title, "publication title comes from the shared copy catalog");
   assert.equal((await publicationToggle.locator("xpath=..").textContent()).trim(), publicationCopy.label, "publication checkbox name comes from the shared copy catalog");
+  assert.equal(await page.getByRole("checkbox", { name: publicationCopy.label, exact: true }).count(), 1,
+    "legacy publication permission remains a checkbox discoverable by its exact accessible name");
+  assert.equal(await page.getByRole("switch", { name: publicationCopy.label, exact: true }).count(), 0,
+    "legacy publication permission is not exposed as a stage-availability switch");
   assert.equal(await publicationToggle.isDisabled(), true, "legacy configuration cannot enable V5 base-price publication");
   assert.equal(await publicationReason.textContent(), publicationCopy.requiresV5, "disabled publication explains its V5 prerequisite from the shared copy catalog");
   assert.equal(await publicationReason.isVisible(), true, "publication prerequisite stays visible beside the control");

@@ -143,6 +143,10 @@ async function main() {
     const publicationNote = page.locator("#viewer-base-price-publication-note");
     assert.equal(await publicationToggle.isDisabled(), false, "a validated V5 source enables editing the publication draft");
     assert.equal(await publicationToggle.isChecked(), false, "base-price publication remains off by default");
+    assert.equal(await page.getByRole("checkbox", { name: publicationCopy.label, exact: true }).count(), 1,
+      "V5 publication permission has the catalog label as its exact accessible checkbox name");
+    assert.equal(await page.getByRole("switch", { name: publicationCopy.label, exact: true }).count(), 0,
+      "publication permission remains a checkbox, distinct from availability switches");
     assert.equal(await publicationNote.textContent(), publicationCopy.explanation, "enabled-state explanation comes from the shared copy catalog");
     await publicationToggle.check();
     assert.equal(await page.locator("#saveMessage").textContent(), publicationCopy.enabledDraft, "enabling the option explains that this changes only the draft");
