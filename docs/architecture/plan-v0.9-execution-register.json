@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-05 23:02:20",
+  "updatedAt": "2026-12-06 15:36:00",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2594,10 +2594,10 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "partial",
+      "local": "done",
       "development": "done",
       "main": "done",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2624,9 +2624,14 @@
           "source": "PR #271 integrated implementation; user-approved scope for this component",
           "sha": "badbc062cd0771939c0aceda33b0a49578175ba0",
           "detail": "The color/background-only candidate is already integrated in Product main and development; user approval was scoped to this component, not other badges. It changes neither the 32×32 box dimensions nor position rules. No new CSS patch is needed."
+      },
+      {
+        "source": "docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json",
+        "sha": "8c5041895757d21a2ac38e9d56131857c87442c1",
+        "detail": "Clean exact Product development source 4977624bfd08a08fbf1c996252163ff327b7a3c7; runner SHA-256 1e0c24ce158f525139175464d2cd8dbea3d19071a9c6e273236850590f15981a; synthetic Buyer V5 projection from the versioned local fixture, no hosted services. Twelve Chromium scenarios: six widths 320/390/768/1050/1051/1366 × light/dark, seven actual rendered module labels each. All boxes 32×32 and 8px radius; exact scoped colors measured; computed contrast minima 13.02:1 light and 8.10:1 dark. Component position relative to its card matched between themes; absolute page Y offset varied from -4px to +4px by width and remains in the report, not attributed to this color-only selector. Crops at 1050 stacked and 1051 side-rail were visually inspected. This closes the focused local CSSOM/raster readback; it does not establish hosted Identity/Blob behavior, every painted surface, or universal human visual approval."
         }
       ],
-      "nextAction": "Implementation and consumer mapping are complete on main and development; retain the scoped dark-text/gray-background rule only for .module-number. Before closing CSS-03, refresh the CSSOM/raster receipt from a clean exact-head source (including the 1050 side-rail width) and compare the visual/geometry state against the user-approved candidate. Do not create a duplicate CSS patch."
+      "nextAction": "CSS-03's scoped implementation, consumer mapping and exact development CSSOM/raster validation are complete; keep the rule limited to .module-number and do not create a duplicate CSS patch. The source confirms 1050px is stacked and 1051px begins side-rail; the full report retains a small absolute page Y offset between themes while the component's position within its card and its 32×32 geometry remain equal. Reopen only if this selector, its consumer, or its owner changes; review the separate page offset under its owning obligation if it becomes a confirmed user-facing issue."
     },
     {
       "order": 46,
