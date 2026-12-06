@@ -12,6 +12,15 @@ SPEC.loader.exec_module(SCANNER)
 
 
 class SourceMapLineEndingNormalizationTest(unittest.TestCase):
+    def test_ignored_build_output_does_not_enter_generated_inventory(self):
+        ignored = SCANNER.ignored_git_paths([
+            "app/admin/admin.bundle.js",
+            "app/core/ui-theme.js",
+        ])
+
+        self.assertIn("app/admin/admin.bundle.js", ignored)
+        self.assertNotIn("app/core/ui-theme.js", ignored)
+
     def test_lf_and_crlf_share_source_map_offsets(self):
         lf = "<nav>\n  <a aria-label=\"Abrir menu\">Menu</a>\n</nav>".encode("utf-8")
         crlf = lf.replace(b"\n", b"\r\n")

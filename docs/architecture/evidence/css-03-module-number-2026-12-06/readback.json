@@ -1,0 +1,1867 @@
+{
+  "schema": "CSS03.ModuleNumberReadback/1",
+  "createdAt": "2026-12-06T18:38:34.550Z",
+  "source": {
+    "ref": "4977624bfd08a08fbf1c996252163ff327b7a3c7",
+    "appJsBlob": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+    "stylesCssBlob": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
+    "uiThemeCssBlob": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
+    "appJsSha256": "bb2b10f3e54314a389511dd01e30e3663c3e2fcd35048352e9a7042f16c46caf",
+    "stylesCssSha256": "c43c4ff17685d9eb1e5370050fa67c43b68d09c3ae8296133fad9756048a6582",
+    "uiThemeCssSha256": "de69da0ac5be4131b2bbb56d6abe9bb7823c6f753ad3583c47580360b1c0c13a",
+    "runnerSha256": "1e0c24ce158f525139175464d2cd8dbea3d19071a9c6e273236850590f15981a",
+    "fixtureSha256": "c4f362adfd794a4f1e1bb37e99c7709b08ef765726ad6f9b7c2bb2b86f5dda23"
+  },
+  "method": "Exact Product Configurator source on loopback; actual app JS and default local module data; Chromium CSSOM, layout geometry, and focused screenshots.",
+  "scenarios": [
+    {
+      "width": 320,
+      "theme": "light",
+      "layoutProfile": "compact",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 614.55,
+          "card": {
+            "x": 31,
+            "y": 581,
+            "width": 258,
+            "height": 99.09
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 713.52,
+          "card": {
+            "x": 31,
+            "y": 688.09,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 804.36,
+          "card": {
+            "x": 31,
+            "y": 778.94,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 903.33,
+          "card": {
+            "x": 31,
+            "y": 869.78,
+            "width": 258,
+            "height": 99.09
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1002.3,
+          "card": {
+            "x": 31,
+            "y": 976.88,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1093.14,
+          "card": {
+            "x": 31,
+            "y": 1067.72,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1192.11,
+          "card": {
+            "x": 31,
+            "y": 1158.56,
+            "width": 258,
+            "height": 99.09
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "layoutProfile": "compact",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 610.55,
+          "card": {
+            "x": 31,
+            "y": 577,
+            "width": 258,
+            "height": 99.09
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 709.52,
+          "card": {
+            "x": 31,
+            "y": 684.09,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 800.36,
+          "card": {
+            "x": 31,
+            "y": 774.94,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 899.33,
+          "card": {
+            "x": 31,
+            "y": 865.78,
+            "width": 258,
+            "height": 99.09
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 998.3,
+          "card": {
+            "x": 31,
+            "y": 972.88,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1089.14,
+          "card": {
+            "x": 31,
+            "y": 1063.72,
+            "width": 258,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1188.11,
+          "card": {
+            "x": 31,
+            "y": 1154.56,
+            "width": 258,
+            "height": 99.09
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "layoutProfile": "compact",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 626.05,
+          "card": {
+            "x": 31,
+            "y": 600.63,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 716.89,
+          "card": {
+            "x": 31,
+            "y": 691.47,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 807.73,
+          "card": {
+            "x": 31,
+            "y": 782.31,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 898.58,
+          "card": {
+            "x": 31,
+            "y": 873.16,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 989.42,
+          "card": {
+            "x": 31,
+            "y": 964,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1080.27,
+          "card": {
+            "x": 31,
+            "y": 1054.84,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1171.11,
+          "card": {
+            "x": 31,
+            "y": 1145.69,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "layoutProfile": "compact",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 626.05,
+          "card": {
+            "x": 31,
+            "y": 600.63,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 716.89,
+          "card": {
+            "x": 31,
+            "y": 691.47,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 807.73,
+          "card": {
+            "x": 31,
+            "y": 782.31,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 898.58,
+          "card": {
+            "x": 31,
+            "y": 873.16,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 989.42,
+          "card": {
+            "x": 31,
+            "y": 964,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1080.27,
+          "card": {
+            "x": 31,
+            "y": 1054.84,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 102,
+          "y": 1171.11,
+          "card": {
+            "x": 31,
+            "y": 1145.69,
+            "width": 328,
+            "height": 82.84
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "layoutProfile": "stacked",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 793.84,
+          "card": {
+            "x": 407.8,
+            "y": 768.05,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 885.44,
+          "card": {
+            "x": 407.8,
+            "y": 859.64,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 977.03,
+          "card": {
+            "x": 407.8,
+            "y": 951.23,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1068.63,
+          "card": {
+            "x": 407.8,
+            "y": 1042.83,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1160.22,
+          "card": {
+            "x": 407.8,
+            "y": 1134.42,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1251.81,
+          "card": {
+            "x": 407.8,
+            "y": 1226.02,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1343.41,
+          "card": {
+            "x": 407.8,
+            "y": 1317.61,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "layoutProfile": "stacked",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 795.84,
+          "card": {
+            "x": 407.8,
+            "y": 770.05,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 887.44,
+          "card": {
+            "x": 407.8,
+            "y": 861.64,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 979.03,
+          "card": {
+            "x": 407.8,
+            "y": 953.23,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1070.63,
+          "card": {
+            "x": 407.8,
+            "y": 1044.83,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1162.22,
+          "card": {
+            "x": 407.8,
+            "y": 1136.42,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1253.81,
+          "card": {
+            "x": 407.8,
+            "y": 1228.02,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 478.8,
+          "y": 1345.41,
+          "card": {
+            "x": 407.8,
+            "y": 1319.61,
+            "width": 304.19,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 1050,
+      "theme": "light",
+      "layoutProfile": "stacked",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 805.2,
+          "card": {
+            "x": 555.84,
+            "y": 779.41,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 896.8,
+          "card": {
+            "x": 555.84,
+            "y": 871,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 988.39,
+          "card": {
+            "x": 555.84,
+            "y": 962.59,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1079.98,
+          "card": {
+            "x": 555.84,
+            "y": 1054.19,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1171.58,
+          "card": {
+            "x": 555.84,
+            "y": 1145.78,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1263.17,
+          "card": {
+            "x": 555.84,
+            "y": 1237.38,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1354.77,
+          "card": {
+            "x": 555.84,
+            "y": 1328.97,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        }
+      ],
+      "crop": "module-number-1050-light.png",
+      "cropSha256": "6db645a7db6d847516e8e7e5d14148d2e58ba1bf9b2cadb03188f17cb303b026"
+    },
+    {
+      "width": 1050,
+      "theme": "dark",
+      "layoutProfile": "stacked",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 805.2,
+          "card": {
+            "x": 555.84,
+            "y": 779.41,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 896.8,
+          "card": {
+            "x": 555.84,
+            "y": 871,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 988.39,
+          "card": {
+            "x": 555.84,
+            "y": 962.59,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1079.98,
+          "card": {
+            "x": 555.84,
+            "y": 1054.19,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1171.58,
+          "card": {
+            "x": 555.84,
+            "y": 1145.78,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1263.17,
+          "card": {
+            "x": 555.84,
+            "y": 1237.38,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 626.84,
+          "y": 1354.77,
+          "card": {
+            "x": 555.84,
+            "y": 1328.97,
+            "width": 438.14,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        }
+      ],
+      "crop": "module-number-1050-dark.png",
+      "cropSha256": "ecb2e828cb2401b02045f1298f8f0051b8b3c33b1423ce3db336dee2f68ae9b7"
+    },
+    {
+      "width": 1051,
+      "theme": "light",
+      "layoutProfile": "side-rail",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 488.19,
+          "card": {
+            "x": 694,
+            "y": 462.39,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 579.78,
+          "card": {
+            "x": 694,
+            "y": 553.98,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 671.38,
+          "card": {
+            "x": 694,
+            "y": 645.58,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 762.97,
+          "card": {
+            "x": 694,
+            "y": 737.17,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 854.56,
+          "card": {
+            "x": 694,
+            "y": 828.77,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 946.16,
+          "card": {
+            "x": 694,
+            "y": 920.36,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 1037.75,
+          "card": {
+            "x": 694,
+            "y": 1011.95,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        }
+      ],
+      "crop": "module-number-1051-light.png",
+      "cropSha256": "f4e93d6d1e0d424cb06e933a941447fb447cd39e638875d23f4180934b39adeb"
+    },
+    {
+      "width": 1051,
+      "theme": "dark",
+      "layoutProfile": "side-rail",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 488.19,
+          "card": {
+            "x": 694,
+            "y": 462.39,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 579.78,
+          "card": {
+            "x": 694,
+            "y": 553.98,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 671.38,
+          "card": {
+            "x": 694,
+            "y": 645.58,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 762.97,
+          "card": {
+            "x": 694,
+            "y": 737.17,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 854.56,
+          "card": {
+            "x": 694,
+            "y": 828.77,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 946.16,
+          "card": {
+            "x": 694,
+            "y": 920.36,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 765,
+          "y": 1037.75,
+          "card": {
+            "x": 694,
+            "y": 1011.95,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        }
+      ],
+      "crop": "module-number-1051-dark.png",
+      "cropSha256": "d1c8e583c5c0f56e6d837fe533717ce8551756b8a56db8645d35fdc675c464e2"
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "layoutProfile": "side-rail",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 489.03,
+          "card": {
+            "x": 1009,
+            "y": 463.23,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 580.63,
+          "card": {
+            "x": 1009,
+            "y": 554.83,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 672.22,
+          "card": {
+            "x": 1009,
+            "y": 646.42,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 763.81,
+          "card": {
+            "x": 1009,
+            "y": 738.02,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 855.41,
+          "card": {
+            "x": 1009,
+            "y": 829.61,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 947,
+          "card": {
+            "x": 1009,
+            "y": 921.2,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgb(34, 33, 31)",
+          "background": "rgba(34, 33, 31, 0.08)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 1038.59,
+          "card": {
+            "x": 1009,
+            "y": 1012.8,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 13.02,
+          "uncertaintyFlags": []
+        }
+      ]
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "layoutProfile": "side-rail",
+      "numbers": [
+        {
+          "text": "01",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 493.03,
+          "card": {
+            "x": 1009,
+            "y": 467.23,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "02",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 584.63,
+          "card": {
+            "x": 1009,
+            "y": 558.83,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "03",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 676.22,
+          "card": {
+            "x": 1009,
+            "y": 650.42,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "04",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 767.81,
+          "card": {
+            "x": 1009,
+            "y": 742.02,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "05",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 859.41,
+          "card": {
+            "x": 1009,
+            "y": 833.61,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "06",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 951,
+          "card": {
+            "x": 1009,
+            "y": 925.2,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        },
+        {
+          "text": "07",
+          "color": "rgba(255, 255, 255, 0.65)",
+          "background": "rgba(0, 0, 0, 0.2)",
+          "display": "grid",
+          "width": 32,
+          "height": 32,
+          "borderRadius": "8px",
+          "x": 1080,
+          "y": 1042.59,
+          "card": {
+            "x": 1009,
+            "y": 1016.8,
+            "width": 301,
+            "height": 83.59
+          },
+          "containedInCard": true,
+          "effectiveContrast": 8.1,
+          "uncertaintyFlags": []
+        }
+      ]
+    }
+  ],
+  "themeGeometryComparisons": [
+    {
+      "width": 320,
+      "relativeComponentGeometryMatches": true,
+      "absolutePageOffset": {
+        "minX": 0,
+        "maxX": 0,
+        "minY": -4,
+        "maxY": -4
+      }
+    },
+    {
+      "width": 390,
+      "relativeComponentGeometryMatches": true,
+      "absolutePageOffset": {
+        "minX": 0,
+        "maxX": 0,
+        "minY": 0,
+        "maxY": 0
+      }
+    },
+    {
+      "width": 768,
+      "relativeComponentGeometryMatches": true,
+      "absolutePageOffset": {
+        "minX": 0,
+        "maxX": 0,
+        "minY": 2,
+        "maxY": 2
+      }
+    },
+    {
+      "width": 1050,
+      "relativeComponentGeometryMatches": true,
+      "absolutePageOffset": {
+        "minX": 0,
+        "maxX": 0,
+        "minY": 0,
+        "maxY": 0
+      }
+    },
+    {
+      "width": 1051,
+      "relativeComponentGeometryMatches": true,
+      "absolutePageOffset": {
+        "minX": 0,
+        "maxX": 0,
+        "minY": 0,
+        "maxY": 0
+      }
+    },
+    {
+      "width": 1366,
+      "relativeComponentGeometryMatches": true,
+      "absolutePageOffset": {
+        "minX": 0,
+        "maxX": 0,
+        "minY": 4,
+        "maxY": 4
+      }
+    }
+  ],
+  "limits": [
+    "Versioned synthetic buyer projection from local defaults; no Netlify Edge, Functions, Identity, Blob, hosted preview, or Production behavior.",
+    "Computed CSS and element crops do not prove every painted surface, device, or human visual approval.",
+    "The stylesheet remains scoped to .module-number; no global token or other component is evaluated as approved."
+  ],
+  "layoutBoundary": {
+    "1050": "stacked",
+    "1051": "side-rail"
+  },
+  "summary": {
+    "scenarios": 12,
+    "themes": 2,
+    "widths": 6,
+    "moduleLabelsPerScenario": 7
+  }
+}

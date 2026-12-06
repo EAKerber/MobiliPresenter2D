@@ -879,6 +879,27 @@ def build_bundle_sources() -> dict[str, str]:
     return bundles
 
 
+def ignored_git_paths(paths: list[str]) -> set[str]:
+    """Return untracked paths ignored by Git so local build outputs cannot drift the inventory."""
+    if not paths:
+        return set()
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "--stdin", "-z"],
+            input="\0".join(paths) + "\0",
+            text=True,
+            encoding="utf-8",
+            capture_output=True,
+            cwd=ROOT,
+            check=False,
+        )
+    except OSError:
+        return set()
+    if result.returncode not in (0, 1):
+        raise RuntimeError("Git ignore check failed: " + result.stderr.strip())
+    return {path for path in result.stdout.split("\0") if path}
+
+
 def scan(html_only: bool = False) -> dict:
     html_entries: list[dict] = []
     html_exclusions: list[dict] = []
@@ -920,10 +941,17 @@ def scan(html_only: bool = False) -> dict:
 
     skipped: list[dict] = []
     js_paths = sorted(APP.rglob("*"))
-    for path in js_paths:
-        if not path.is_file() or path.suffix.lower() not in {".js", ".mjs"}:
-            continue
+    js_files = [
+        path for path in js_paths
+        if path.is_file() and path.suffix.lower() in {".js", ".mjs"}
+    ]
+    ignored_paths = ignored_git_paths([
+        path.relative_to(ROOT).as_posix() for path in js_files
+    ])
+    for path in js_files:
         relative = path.relative_to(ROOT).as_posix()
+        if relative in ignored_paths:
+            continue
         name = path.name.lower()
         if "node_modules" in path.parts:
             skipped.append({"source": relative, "reason": "third-party"})
