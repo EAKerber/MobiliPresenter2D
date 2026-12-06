@@ -8,7 +8,7 @@
     },
     {
       "path": "tools/arc13/scan-ui-inventory.py",
-      "sha256": "1a832e6a507d9250da1d9eef78cb58d5a89465f9cf6abd461f5c3d26637c105a"
+      "sha256": "dcce7e3440c33d8e8720cdabbeb311843db7a1bb9f7505785dcc4872a05afa28"
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
@@ -202,10 +202,6 @@
   },
   "parseErrors": [],
   "skippedSources": [
-    {
-      "source": "app/admin/admin.bundle.js",
-      "reason": "generated-or-minified"
-    },
     {
       "source": "app/tools/test-access-policy.mjs",
       "reason": "test"
