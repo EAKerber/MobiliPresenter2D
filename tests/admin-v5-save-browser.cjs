@@ -27,6 +27,7 @@ current = administrationV5.normalize(current);
 let putCount = 0;
 let lastPut = null;
 let forceConflict = false;
+let rejectNextV5Save = false;
 let wrongReadback = false;
 let tamperNextReadback = false;
 let configurationGetStatus = null;
@@ -94,6 +95,11 @@ const server = http.createServer(async (req, res) => {
       }
       if (lastPut.schemaVersion !== administrationV5.SCHEMA) {
         json({ error: "schema_downgrade_forbidden" }, 409);
+        return;
+      }
+      if (rejectNextV5Save) {
+        rejectNextV5Save = false;
+        json({ error: "invalid_v5_configuration", message: "fixture rejected this V5 save" }, 422);
         return;
       }
       const problems = administrationV5.validate(lastPut, configuration, catalog, priceBook, scene);
@@ -1044,9 +1050,19 @@ async function main() {
       ...beforePricePublication,
       viewerPricePublication: { enabled: true }
     });
+    rejectNextV5Save = true;
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("fixture rejected this V5 save"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
+      "server-side V5 rejection is exposed as an error, not success");
+    assert.equal(await pricePublicationToggle.isChecked(), true,
+      "a rejected publication save preserves the user's draft choice");
+    assert.equal(putCount, publicationWriteCount + 1, "the rejected attempt performs exactly one request");
+    assert.deepEqual(lastPut, expectedPublicationCandidate, "the server receives the exact draft candidate");
+    assert.deepEqual(current, beforePricePublication, "a rejected save leaves the stored V5 document untouched");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
-    assert.equal(putCount, publicationWriteCount + 1, "explicit Save persists the permission once");
+    assert.equal(putCount, publicationWriteCount + 2, "retrying the same draft persists the permission once");
     assert.deepEqual(lastPut, expectedPublicationCandidate, "the save changes only the publication permission in the authored V5 document");
     const expectedPublishedPermission = administrationV5.normalize({
       ...expectedPublicationCandidate,
@@ -1059,7 +1075,7 @@ async function main() {
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
     await page.locator('[data-admin-tab="pricing"]').click();
     assert.equal(await pricePublicationToggle.isChecked(), true, "fresh V5 readback restores the explicit price-publication permission");
-    assert.equal(putCount, publicationWriteCount + 1, "fresh permission readback performs no write");
+    assert.equal(putCount, publicationWriteCount + 2, "fresh permission readback performs no write");
     assert.deepEqual(current, expectedPublishedPermission);
     console.log("M2D_ADMIN_PRICE_PUBLICATION_ROUNDTRIP " + JSON.stringify({
       draftOnly: true, explicitSave: true, fullDocumentEqual: true,
