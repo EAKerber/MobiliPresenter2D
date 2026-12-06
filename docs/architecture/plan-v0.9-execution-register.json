@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-06 18:02:11",
+  "updatedAt": "2026-12-06 18:04:32",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3554,9 +3554,14 @@
           "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
           "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
           "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-009 permanece parcial."
+        },
+        {
+          "source": "PR #902 local Admin V5 browser run for persisted price-publication authoring recovery",
+          "sha": "628f9d0139ebfcc0495c8f7b7b13094fc259637a",
+          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The Viewer price-publication Admin control edits only the draft V5 document. A fixture HTTP 422 showed an error, retained the authored draft and left stored V5 unchanged; retry persisted and read back the same field without changing pricing or initial state. This is one local synthetic Admin-authoring path only; it does not prove hosted persistence, all V5 fields/consumers, or full DOM-009."
         }
       ],
-      "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
+      "nextAction": "The local PR #902 candidate adds one V5 Admin-authoring rejection/retry path without moving commercial rules into a visual component. Keep DOM-009 partial while hosted persistence, other authored fields and consumer behavior remain unproven."
     },
     {
       "order": 80,
