@@ -798,6 +798,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await initialService.getAttribute("type"), "checkbox", "initial service state remains a native checkbox");
   assert.equal(await initialService.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial service state shares the initial-state presentation family");
   assert.equal((await initialService.locator("xpath=..").textContent()).trim(), "Iniciar ativo", "initial service control exposes its visible activity label");
+  await assertNamedNativeCheckbox(initialService.locator("xpath=.."), "input[data-initial-service]", await initialService.getAttribute("aria-label"), "initial service selection");
   const nominalDimensionsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
   assert.deepEqual(nominalDimensionsCopy, {
     legend: "Medidas nominais (mm)",
