@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T17:33:34Z",
+  "updatedAt": "2026-12-07T17:39:56Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2285,12 +2285,12 @@
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
         },
         {
-          "source": "Product candidate commit e88201414dce2fa1c859a09fab67af2cc9d8e999; Admin hierarchy transfer into Buyer",
-          "sha": "e88201414dce2fa1c859a09fab67af2cc9d8e999",
-          "detail": "Bounded implementation for the DOM-001 Admin hierarchy → Buyer consumer seam, also mapped to TST-002. The Buyer flow reconciler now finds the unique rendered semantic section across its stage and reparents it into the authored destination group, preserving its interactive adapter. The Admin V5 browser exports the exact persisted hierarchy after section transfer, explicit save, and fresh reload; the Buyer V5 browser consumes that fixture through the published projection and checks group order, section placement, item ownership, and the rendered handles-all options adapter under stone exactly once and absent from its former group. The first exact-head browser run failed because the rendered section stayed in its old group; the runtime reparenting fix now needs an exact-head rerun. Playwright is unavailable locally. The MD-002 matrix test passed 1/1 after refreshing the pins for the changed browser tests and workflow; app/app.js also needs its exact pin refreshed for this runtime change. CI uses a local Buyer fixture and stubbed/in-memory Admin persistence, not hosted Identity/Blob. Keep DOM-001 and TST-002 partial."
+          "source": "Product PR #915 exact-head implementation and browser evidence; Admin-to-Buyer hierarchy fixture",
+          "sha": "2fe7a3f203cd5c5e8bafced9c21005dd5077ae5c",
+          "detail": "Bounded implementation for the DOM-001 Admin hierarchy to Buyer consumer seam, also mapped to TST-002. The Buyer flow reconciler finds the unique rendered semantic section across its stage and reparents it into the Admin-authored destination group, preserving its interactive adapter. The Admin V5 browser exports the exact persisted hierarchy after section transfer, explicit save, and fresh reload; the Buyer V5 browser consumes that fixture through the published projection and verifies group order, section placement, exact item ownership, and the handles-all options adapter under stone exactly once and absent from its former group. On tested PR head 2fe7a3f203cd5c5e8bafced9c21005dd5077ae5c, Flow layout browser run 47880356102 passed with artifact 16088280844 (sha256 c69a0f61ea9bd46b393bb3e312c1881038e169e577236016bc6c0602557a1c82); Admin hierarchy browser run 47880356031 passed with artifact 16086287986 (sha256 f201382adea1dc6dd3c51881c46d65e22afda78a3c20ae194e7faa119bcf5d83). Development impact plan run 47880356080 and ARC-13 determinism run 47880356420 passed; all 14 workflows triggered by the runtime change passed. Local node checks and the MD-002 matrix test pass. Playwright and the ARC-13 Acorn dependency are unavailable locally; Actions verified both browser behavior and deterministic ARC-13 report generation. CI uses a local Buyer fixture and stubbed/in-memory Admin persistence, not hosted Identity/Blob. Keep DOM-001 and TST-002 partial."
         }
       ],
-      "nextAction": "Run the existing Flow layout browser workflow on the exact candidate head and record its artifact. This proves only the Admin-authored hierarchy consumer seam; continue the remaining Admin field/route, compatibility, Buyer/Identity/Blob, and cross-family TST-002 obligations."
+      "nextAction": "Continue DOM-001 through the remaining prioritized Admin field/route and compatibility inventory, then plan hosted Buyer Identity/Blob and other TST-002 consumer-family evidence. The hierarchy transfer seam is verified, but DOM-001 and TST-002 remain partial."
     },
     {
       "order": 36,
