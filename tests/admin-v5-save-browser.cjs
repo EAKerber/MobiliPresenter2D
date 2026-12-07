@@ -1465,7 +1465,7 @@ async function main() {
     await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
     await page.locator('[data-admin-tab="objects"]').click();
     await page.locator("#objectSelector").selectOption("0");
-    assert.equal(await page.locator("#objectEditor [data-object-description]").inputValue(), authoredDescriptionValue,
+    assert.equal(await object.locator("[data-object-description]").inputValue(), authoredDescriptionValue,
       "fresh Admin readback restores the saved authored content");
     assert.equal(putCount, authoredSaveCount + 2, "reloading authored content performs no additional write");
     console.log("M2D_ADMIN_AUTHORED_SAVE_FAILURE_RECOVERY PASS");
