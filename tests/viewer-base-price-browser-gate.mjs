@@ -214,9 +214,9 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    body:JSON.stringify(legacyPrice),sentinel:"PRIVATE_FIXTURE_SECRET"
   });
   const privateField=JSON.parse(JSON.stringify(on));
-  privateField.modules[0].adminNotes="PRIVATE_FIXTURE_SECRET";
+  privateField.modules[0].unrecognizedField="PRIVATE_FIXTURE_SECRET";
   publicFailureScenarios+=await assertPublicDataFailure(browser,{
-   label:"Unknown private module field",status:200,contentType:"application/json",
+   label:"Unrecognized additional module field",status:200,contentType:"application/json",
    body:JSON.stringify(privateField),sentinel:"PRIVATE_FIXTURE_SECRET"
   });
   const invalidDimensions=JSON.parse(JSON.stringify(on));

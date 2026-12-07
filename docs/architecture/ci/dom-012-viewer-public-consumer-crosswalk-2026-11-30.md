@@ -46,11 +46,11 @@ Pinned Product `development` base: `5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0`. T
 
 | Added DTO case | Contract risk | Expected consumer behavior |
 |---|---|---|
-| Schema 0.1 carrying `basePriceCents` | A legacy client must not receive a field reserved for schema 0.2. | Reject the DTO, render only the generic alert, reveal no fixture sentinel, and expose no module data. |
-| Unexpected private module field | The Viewer must enforce the public module allowlist. | Reject the DTO before overview, detail, or scene content appears. |
+| Schema 0.1 carrying `basePriceCents` | A schema 0.1 DTO must not carry a price field reserved for schema 0.2. | Reject the DTO, render only the generic alert, reveal no fixture sentinel, and expose no module data. |
+| Unrecognized additional module field | The Viewer must enforce the public module allowlist and reject unrecognized keys. | Reject the DTO before overview, detail, or scene content appears. |
 | Nominal width above 5,000 mm | Invalid source dimensions must not enter scene or technical views. | Reject the DTO with the same no-data behavior. |
 | `finishId` absent from `availableFinishes` | Selected material state must be a member of the published finish set. | Reject the DTO before rendering consumer surfaces. |
 
-The existing 503 and unknown-schema cases remain. The result expectation rises from 4 to 12 cross-engine failures (six cases per engine). Local validation on this candidate: Viewer wire, public projection and V5 save suites passed 17/17; public endpoint safety passed; browser-gate syntax passed. The local Playwright dependency install stalled in the restricted environment, so Chromium/WebKit results are **pending exact-head Actions** and are not claimed here. The existing workflow is reused and does not request a Netlify preview.
+The existing 503 and unknown-schema cases remain. The result expectation rises from 4 to 12 cross-engine failures (six cases per engine). Local validation on this candidate: Viewer wire, public projection and V5 save suites passed 17/17; public endpoint safety passed; browser-gate syntax passed. The local Playwright dependency install stalled in the restricted environment, so Chromium/WebKit results are **pending exact-head Actions** and are not claimed here. The existing workflow is reused and does not itself invoke Netlify. No Deploy Preview was requested for this branch.
 
 This adds a bounded assertion-to-contract slice for DOM-012 and TST-002; neither objective is closed. Hosted Identity/Blob and production behavior are outside this evidence.
