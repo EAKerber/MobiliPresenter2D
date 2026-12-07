@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07 02:38",
+  "updatedAt": "2026-12-07T17:19:45Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2283,9 +2283,14 @@
           "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
+        },
+        {
+          "source": "Product candidate commit f111ff02eb7c7124f77437040dc4cc51dd9db569; Admin-to-Buyer authored hierarchy fixture",
+          "sha": "f111ff02eb7c7124f77437040dc4cc51dd9db569",
+          "detail": "Bounded candidate for the DOM-001 Admin hierarchy → Buyer consumer seam, also mapped to TST-002. The existing Admin V5 browser now exports the exact persisted hierarchy immediately after section transfer, explicit save, and fresh reload; the existing Buyer V5 browser consumes that fixture through the published Buyer projection and asserts group order, section placement, and exact item ownership in normalized state and rendered DOM, including that the handles-all options adapter appears exactly once inside the transferred handles section under stone and is absent from its former group. `node --check` passes both modified browser tests. Playwright is unavailable locally, so the browser run is pending on the draft PR exact head. The existing CI uses a local Buyer fixture and in-memory/stubbed Admin persistence; this is not hosted Identity/Blob proof. Keep DOM-001 and TST-002 partial."
         }
       ],
-      "nextAction": "A prévia #634 agora comprova readback persistente ON/OFF do controle de preço após recarga, isolado no armazenamento daquele deploy. Continuar os controles Admin restantes, compatibilidade de outros campos, rotas/consumidores não provados e evidência hospedada Buyer de Identity/Blob; manter DOM-001 partial."
+      "nextAction": "Run the existing Flow layout browser workflow on the exact candidate head and record its artifact. This proves only the Admin-authored hierarchy consumer seam; continue the remaining Admin field/route, compatibility, Buyer/Identity/Blob, and cross-family TST-002 obligations."
     },
     {
       "order": 36,
