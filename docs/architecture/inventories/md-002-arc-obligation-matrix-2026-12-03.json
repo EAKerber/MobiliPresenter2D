@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09ArcObligationMatrix/1",
-  "capturedAt": "2026-12-06",
+  "capturedAt": "2026-12-07",
   "purpose": "Current-state source→consumer→assertion crosswalk for the 16 ARC decisions, used to continue MD-002. This is a bounded architecture matrix, not proof that all plan IDs or runtime gates are complete.",
   "authority": {
     "plan": {
@@ -12,8 +12,8 @@
     "product": {
       "repository": "EAKerber/MobiliPresenter2D",
       "ref": "development",
-      "commitSha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
-      "treeSha": "20f9a548aafb57c1429d1d406d60cd45c921fbe3"
+      "commitSha": "ed023ace16b1aad2ad00c448645dba9546d949c3",
+      "treeSha": "6728fe288c4f0db3327b4f0d037eec4d18eab566"
     }
   },
   "semantics": {
@@ -95,6 +95,11 @@
         {
           "path": "app/viewer/scene-adapters.test.mjs",
           "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30"
+        },
+        {
+          "path": "tests/viewer-base-price-browser-gate.mjs",
+          "blobSha": "a4fde27aef1b035a867933ff05f734a3b15680fb",
+          "scope": "Cross-browser public Viewer consumer tests, including representative fail-closed API handling; not hosted publication or complete ARC-01 coverage."
         }
       ],
       "workflows": [
@@ -105,6 +110,10 @@
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
           "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        },
+        {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ff6c34bea5777f4f2946da287d3380ef9f591124"
         }
       ],
       "state": "partial",
@@ -192,6 +201,11 @@
               "path": "app/viewer/scene-adapters.test.mjs",
               "blobSha": "bc847149a919aa8e62b9b51035aa49333eaa0f30",
               "scope": "Viewer adapter mount, selection and remount assertions; not hosted rendering or complete visual equivalence."
+            },
+            {
+              "path": "tests/viewer-base-price-browser-gate.mjs",
+              "blobSha": "a4fde27aef1b035a867933ff05f734a3b15680fb",
+              "scope": "Chromium and WebKit: HTTP 503 and unknown-schema DTO responses show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
         }

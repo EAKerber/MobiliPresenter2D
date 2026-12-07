@@ -54,3 +54,20 @@ PR head: `1f5515c5416ce877fcc8072db2b869bb3046625c`; squash integration: `c78a20
 - The test also contains checks beyond the grouped rows. The IDs identify contract-level groups, not a claim that every assertion line has a separate identifier.
 - Continue with Header/navigation/keyboard, CSS/theme, assets, and localization after the critical published/configuration families are mapped.
 - No runtime, Viewer behavior, mask content, or mask consumer is changed by this documentation.
+
+## Viewer public-data failure handling — candidate slice
+
+Candidate base: Product `development@ed023ace16b1aad2ad00c448645dba9546d949c3`. Runtime source remains unchanged. The existing Viewer browser gate already covers valid published data, hidden modules, and unpublished deep links; this slice adds the missing consumer outcomes for two representative failure classes.
+
+| Assertion ID | Source assertion group | Contract | Risk | Consumer | Fixture / environment | Evidence state |
+|---|---|---|---|---|---|---|
+| VIEWER-FAIL-01 | `VIEWER_PUBLIC_FAILURE_RESULT`: API returns HTTP 503 with an opaque diagnostic sentinel | Viewer fails closed when public data is unavailable and exposes only the accessible generic alert | Upstream error text or private diagnostics leak to the public page, or stale/bundled module content appears | Public Viewer | Chromium and WebKit; loopback shell with intercepted API response | E3: Viewer contract run #47745037971 passed on exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b; public-failure marker 4/4 across Chromium/WebKit |
+| VIEWER-FAIL-02 | `VIEWER_PUBLIC_FAILURE_RESULT`: HTTP 200 returns an unsupported DTO schema containing the same sentinel | Public DTO schema validation failure stays fail-closed and does not fall back to bundled catalog data | Unsupported public data is rendered, raw schema details leak, or hidden scene controls remain interactive | Public Viewer | Chromium and WebKit; loopback shell with intercepted API response | E3: Viewer contract run #47745037971 passed on exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b; public-failure marker 4/4 across Chromium/WebKit |
+
+The browser assertion checks a single generic `role=alert`, absence of overview/dimensions/price/scene selection/hotspots, absence of the sentinel in rendered text, one API request, and no uncaught page errors. It does not claim hosted Identity/Blob behavior, production behavior, a standalone DTO obligation, or full DOM-012/TST-002 completion.
+
+Trigger: `.github/workflows/viewer-base-price-contract-gate.yml` directly executes `tests/viewer-base-price-browser-gate.mjs` on matching PR source paths and runs local Chromium/WebKit; no Netlify Deploy Preview is part of this workflow.
+
+### PR #911 exact-head readback
+
+PR #911 head `1d64b16c42d5864c497dee5830e2ece2e2a6741b` passed the Viewer contract gate (#47745037971) and the development test-impact plan (#47745037960). The browser marker reported 24/24 price scenarios, 2/2 valid consumer scenarios, 2/2 hidden-link scenarios, 2/2 unpublished-link scenarios, and 4/4 public-failure scenarios across Chromium and WebKit. The Viewer runtime files did not change. This is local loopback/intercepted API evidence only; no hosted Identity/Blob or Production outcome is claimed. DOM-012 and TST-002 remain partial.

@@ -55,11 +55,37 @@ async function assertUnavailableDeepLink(browser,fixture,targetId,fallbackId,tar
  await context.close();
  return 1;
 }
+async function assertPublicDataFailure(browser,{label,status,contentType,body,sentinel}){
+ const context=await browser.newContext({viewport:{width:390,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:"light",reducedMotion:"reduce"});
+ let apiRequests=0;
+ await context.route("**/api/public-modules",route=>{
+  apiRequests++;
+  return route.fulfill({status,contentType,body});
+ });
+ const page=await context.newPage(),errors=[];
+ page.on("pageerror",error=>errors.push(error.message));
+ const response=await page.goto(venue+"/viewer/?module=module-01",{waitUntil:"domcontentloaded",timeout:30000});
+ assert.equal(response?.status(),200,label+" keeps the Viewer shell available");
+ const alert=page.getByRole("alert");
+ await alert.waitFor({state:"visible",timeout:12000});
+ assert.equal(await alert.count(),1,label+" exposes one accessible alert");
+ assert.equal(await alert.innerText(),"Informações temporariamente indisponíveis. Tente novamente mais tarde.",
+  label+" shows only the generic failure message");
+ assert.equal(apiRequests,1,label+" makes one public-data request");
+ assert.equal(await page.locator(".overview-title, .dimension-pill, .overview-base-price, #sceneSelection, [data-select-scene-entity]").count(),0,
+  label+" does not render module data or hotspots from failed public data");
+ assert.equal((await page.locator("body").textContent()||"").includes(sentinel),false,
+  label+" never exposes raw API diagnostics");
+ assert.deepEqual(errors,[],label+" has no uncaught browser errors");
+ await context.close();
+ return 1;
+}
 await mkdir("artifacts/viewer-base-price",{recursive:true});
 let total=0;
 let consumerScenarios=0;
 let hiddenDeepLinkScenarios=0;
 let unpublishedDeepLinkScenarios=0;
+let publicFailureScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
@@ -170,6 +196,16 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
   }
   hiddenDeepLinkScenarios+=await assertUnavailableDeepLink(browser,hiddenDeepLink,"module-01","module-02",true);
   unpublishedDeepLinkScenarios+=await assertUnavailableDeepLink(browser,unpublishedDeepLink,"module-01","module-02",false);
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"HTTP 503 public API failure",status:503,contentType:"text/plain",
+   body:"PRIVATE_FIXTURE_SECRET upstream diagnostic",
+   sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Unknown public DTO schema",status:200,contentType:"application/json",
+   body:JSON.stringify({schemaVersion:"PRIVATE_FIXTURE_SECRET",modules:[],publicState:{entities:{}}}),
+   sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
  }finally{await browser.close();}
 }
 console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:24}));
@@ -180,3 +216,5 @@ console.log("VIEWER_HIDDEN_DEEPLINK_RESULT",JSON.stringify({passed:hiddenDeepLin
 assert.equal(hiddenDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to a hidden module");
 console.log("VIEWER_UNPUBLISHED_DEEPLINK_RESULT",JSON.stringify({passed:unpublishedDeepLinkScenarios,expected:2}));
 assert.equal(unpublishedDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to an unpublished module ID");
+console.log("VIEWER_PUBLIC_FAILURE_RESULT",JSON.stringify({passed:publicFailureScenarios,expected:4}));
+assert.equal(publicFailureScenarios,4,"Chromium and WebKit must fail closed for HTTP errors and invalid DTO schemas");
