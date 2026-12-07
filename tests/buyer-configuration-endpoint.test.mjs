@@ -30,6 +30,14 @@ const v3=configCore.normalizeConfiguratorSettings(
 const v5=administrationV5.upgrade(
  v3,configCore,flowCore,catalog,priceBook,scene,hierarchyDefaults
 );
+const authoredBuyerCopy={
+ title:"Buyer projection title fixture",
+ description:"Buyer projection description fixture",
+ benefits:["Buyer benefit fixture"],
+ components:["Buyer component fixture"],
+ requirements:["Buyer requirement fixture"]
+};
+v5.objects["module-01"]={...authoredBuyerCopy,adminOnlyMetadata:"private admin fixture"};
 
 test("Buyer endpoint denies before storage and exposes only the projected DTO",async()=>{
  let actor=null,identityUnavailable=false,activeSession=null,sessionStoreUnavailable=false;
@@ -105,6 +113,8 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
    assert.equal(Object.hasOwn(payload,"source"),false,"raw administrative source is not exposed");
    assert.equal(Object.hasOwn(payload.displaySettings,"revision"),false,"admin revision is not exposed");
    assert.equal(Object.hasOwn(payload.displaySettings,"pricing"),false,"admin pricing storage is not exposed");
+   assert.deepEqual(payload.displaySettings.objects["module-01"],authoredBuyerCopy,
+    "the Buyer DTO preserves all five Admin-authored public content fields and excludes admin-only metadata");
   };
 
   let result=await invoke(null,{method:"POST"});
