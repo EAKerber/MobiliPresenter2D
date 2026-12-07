@@ -120,9 +120,17 @@ async function main() {
         );
         assert.deepEqual(stoneSections, ["stone-packages", "stone-skirting", "handles"],
           "Buyer renders the Admin-transferred section under its saved group");
-        assert.equal(await page.locator('[data-flow-group-shell="stone"] [data-keyboard-section="handles"]').count(), 1);
+        const handlesOptions = page.locator('[data-flow-item-id="handles-all"] #handleOptions');
+        assert.equal(await handlesOptions.count(), 1,
+          "Buyer renders the transferred Handles item adapter exactly once");
+        assert.equal(await handlesOptions.evaluate((node) => node.closest("[data-keyboard-section]")?.dataset.keyboardSection), "handles",
+          "Buyer keeps the Handles options adapter inside its transferred semantic section");
+        assert.equal(await handlesOptions.evaluate((node) => node.closest("[data-flow-group-shell]")?.dataset.flowGroupShell), "stone",
+          "Buyer keeps the Handles options adapter under the Admin-authored destination group");
+        assert.equal(await page.locator('[data-flow-group-shell="cabinet-finishes"] [data-flow-item-id="handles-all"] #handleOptions').count(), 0,
+          "Buyer does not leave a duplicate Handles options adapter under its previous group");
         console.log("M2D_BUYER_ADMIN_AUTHORED_HIERARCHY PASS");
-        return { groupOrder, stoneSections, handlesSectionRendered: true };
+        return { groupOrder, stoneSections, handlesSectionRendered: true, handlesOptionsOwnedByStone: true };
       });
       const buyerFinishes = authoredHierarchyBuyer.stages.find((stage) => stage.id === "finishes");
       assert.deepEqual(buyerFinishes.groups.map((group) => group.id), sourceFinishes.groups.map((group) => group.id),
