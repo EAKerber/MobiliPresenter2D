@@ -3,18 +3,46 @@
   "repository": "EAKerber/MobiliPresenter2D",
   "controlBranch": "development",
   "approvedRetirement": true,
-  "seriesId": "V09-ANCESTOR-RETIREMENT-20261129",
+  "seriesId": "V09-POSTMERGE-STARTUP-RECOVERY-20261206",
   "waves": [
     {
       "id": "batch-1",
       "branches": [
         {
-          "branch": "codex/v09-loc006-register-correction-20261126",
-          "sha": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86",
+          "branch": "proposal/ops-execution-units-20261203",
+          "sha": "7fbdb7a19500823648968ce92efa429c4377f423",
           "squashMerge": {
-            "pullRequest": 479,
-            "mergeCommit": "f64d7f8c05b305f2536a44c2873008f8f2eb6d86",
-            "mode": "merge-commit-alias"
+            "pullRequest": 897,
+            "mergeCommit": "6d3e0f65a2bbc1a8ebb488b3dde64fc3b671345e"
+          }
+        },
+        {
+          "branch": "codex/dom010-v09-dod-reconcile-20261204",
+          "sha": "cc41f4c67cb5fcc638a0e9e3927327ecf90d6ef5",
+          "squashMerge": {
+            "pullRequest": 900,
+            "mergeCommit": "dd6f03b55855eebd34c009f44d61ba4596a10837"
+          }
+        },
+        {
+          "branch": "codex/cmp017-initial-service-accent-20261203",
+          "sha": "ea7b4fdd103c1b1b738f4a97c253bd8171aa49c3",
+          "squashMerge": {
+            "pullRequest": 899,
+            "mergeCommit": "4977624bfd08a08fbf1c996252163ff327b7a3c7"
+          }
+        }
+      ]
+    },
+    {
+      "id": "batch-2",
+      "branches": [
+        {
+          "branch": "codex/css03-exact-readback-20261206",
+          "sha": "8414e4d1df309dcbc481a46bef2d37ace187d58e",
+          "squashMerge": {
+            "pullRequest": 901,
+            "mergeCommit": "e0fef58c1c0f11d117fa40a91c6b73b58a373dd7"
           }
         }
       ]
