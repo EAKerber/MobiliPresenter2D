@@ -43,6 +43,10 @@ async function assertUnavailableDeepLink(browser,fixture,targetId,fallbackId,tar
   assert.equal(await target.isVisible(),false,"hidden deep-link target is not rendered as an available hotspot");
   assert.equal(await target.getAttribute("aria-pressed"),"false","hidden target is not selected");
   assert.equal(await target.getAttribute("aria-disabled"),"true","hidden target remains disabled");
+  const hiddenName=await target.getAttribute("aria-label");
+  assert.ok(hiddenName,"hidden hotspot keeps its descriptive accessible name in the DOM");
+  assert.equal(await page.getByRole("button",{name:hiddenName,exact:true}).count(),0,
+   "hidden hotspot is excluded from the accessible button tree");
  }else{
   assert.equal(await target.count(),0,"module outside the published allowlist has no hotspot");
  }
@@ -124,7 +128,17 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     assert.ok(frontLabel,"published module must render a technical front view");
     assert.ok(frontLabel.includes(new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(published.nominalDimensionsMm.width)),
      "technical view width must use published nominal dimensions");
-    await page.locator(`#sceneStage [data-select-scene-entity="${nextPublished.id}"]`).click();
+    const nextHotspot=page.locator(`#sceneStage [data-select-scene-entity="${nextPublished.id}"]`);
+    const nextHotspotName=await nextHotspot.getAttribute("aria-label");
+    assert.ok(nextHotspotName,"published hotspot exposes a descriptive accessible name");
+    const nextHotspotButton=page.getByRole("button",{name:nextHotspotName,exact:true});
+    assert.equal(await nextHotspotButton.count(),1,"published hotspot is discoverable by its accessible name");
+    await nextHotspotButton.focus();
+    await nextHotspotButton.press("Enter");
+    await page.waitForFunction(title=>document.querySelector("#sceneSelection")?.textContent.includes(title),nextPublished.title);
+    assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute("data-select-scene-entity")),nextPublished.id,
+     "keyboard selection keeps focus on the activated hotspot");
+    assert.equal(await nextHotspot.getAttribute("aria-pressed"),"true","keyboard activation updates hotspot selection state");
     await page.waitForFunction(title=>document.querySelector("#sceneSelection")?.textContent.includes(title),nextPublished.title);
     assert.equal(await page.locator(".overview-title").innerText(),nextPublished.title,"scene selection must update the overview from the same public DTO");
     assert.equal(await page.locator(".dimension-pill").innerText(),nextPublished.dimensionLabel,"scene selection must update public dimensions");
@@ -143,6 +157,10 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
     const nextFrontLabel=await page.locator('#block-views svg[aria-label^="Vista frontal"]').getAttribute("aria-label");
     assert.ok(nextFrontLabel.includes(new Intl.NumberFormat("pt-BR",{maximumFractionDigits:1}).format(nextPublished.nominalDimensionsMm.width)),
      "selection must update technical dimensions from the public DTO");
+    await selected.click();
+    await page.waitForFunction(title=>document.querySelector("#sceneSelection")?.textContent.includes(title),published.title);
+    assert.equal(await page.locator(".overview-title").innerText(),published.title,
+     "pointer selection remains synchronized after keyboard activation");
     consumerScenarios++;
    }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow");
