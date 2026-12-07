@@ -159,6 +159,19 @@ async function main() {
     assert.equal(await page.locator("#saveMessage").textContent(), loadStateCopy.version5Loaded,
       "native v5 settings announce the validated published state");
 
+    await page.locator('[data-admin-tab="stages"]').click();
+    const requiredStagePolicy = await page.evaluate(() =>
+      window.CASA_UI_COPY.admin.stages.requiredAvailabilityPolicy
+    );
+    for (const stageId of ["modules", "summary"]) {
+      const toggle = page.locator(`[data-stage-enabled="${stageId}"]`);
+      assert.equal(await toggle.isDisabled(), true, `${stageId} stage availability is required`);
+      const reasonId = await toggle.getAttribute("aria-describedby");
+      assert.ok(reasonId, `${stageId} disabled availability explains its policy to assistive technology`);
+      assert.equal(await page.locator(`#${reasonId}`).textContent(), requiredStagePolicy,
+        `${stageId} availability reason matches the visible policy note`);
+    }
+
     assert.equal(await page.locator("#persistHandlesButton").isHidden(), true, "v3-only repair action must stay hidden for v5");
     await page.locator('[data-admin-tab="pricing"]').click();
     const publicationCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.pricing.viewerBasePricePublication);
@@ -1404,6 +1417,29 @@ async function main() {
       draftOnly: true, explicitSave: true, nativeV5: true,
       fullDocumentEqual: true, unrelatedRulesPreserved: true, reload: true
     }));
+
+    // TST-021 / CMP-017: an empty optional stage stays disabled and explains why.
+    await page.locator('[data-admin-tab="stages"]').click();
+    const emptyAvailabilityPolicy = await page.evaluate(() =>
+      window.CASA_UI_COPY.admin.stages.emptyAvailabilityPolicy
+    );
+    const emptyStageWriteCount = putCount;
+    const beforeEmptyStage = structuredClone(current);
+    await page.locator("#stageKindInput").selectOption("custom");
+    page.once("dialog", (dialog) => dialog.accept("Teste vazio TST021"));
+    await page.locator("#addStageButton").click();
+    const emptyStageId = "stage-teste-vazio-tst021";
+    const emptyStage = page.locator(`[data-hierarchy-stage="${emptyStageId}"]`);
+    const emptyStageToggle = emptyStage.locator(`[data-stage-enabled="${emptyStageId}"]`);
+    assert.equal(await emptyStage.count(), 1, "the optional empty stage is added to the Admin draft");
+    assert.equal(await emptyStage.locator(".stage-drop-hint").count(), 1, "the stage has no item groups");
+    assert.equal(await emptyStageToggle.isDisabled(), true, "an empty optional stage cannot be activated");
+    const emptyReasonId = await emptyStageToggle.getAttribute("aria-describedby");
+    assert.equal(emptyReasonId, `stage-policy-${emptyStageId}`);
+    assert.equal(await page.locator(`#${emptyReasonId}`).textContent(), emptyAvailabilityPolicy,
+      "the disabled empty-stage control describes how to make it available");
+    assert.equal(putCount, emptyStageWriteCount, "adding a stage remains a draft and does not persist");
+    assert.deepEqual(current, beforeEmptyStage, "the empty-stage draft does not mutate stored V5");
 
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
