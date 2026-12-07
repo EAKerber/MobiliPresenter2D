@@ -503,7 +503,7 @@ html[data-layout-profile="compact"] .viewer-card__footer { align-items: flex-sta
 .module-detail__benefits li::before { content: "•"; margin-right: 7px; color: #8b6a40; }
 .module-detail__components { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .module-detail__components li { padding: 7px; border-radius: 7px; background: rgba(65,56,47,.08); }
-.module-detail__requirements { padding: 9px 10px; border-left: 3px solid #8b6a40; background: rgba(139,106,64,.1); color: #514537; font-size: 12px; line-height: 1.45; }
+.module-detail__requirements { padding: 9px 10px; border-left: 3px solid #8b6a40; background: rgba(139,106,64,.1); color: #514537; font-size: 12px; line-height: 1.45; white-space: pre-line; }
 .module-detail.is-unavailable { border-color: rgba(65,56,47,.24); background: linear-gradient(145deg, rgba(246,242,233,.76), rgba(222,213,200,.78)); }
 .module-detail.is-unavailable > :not(.module-detail__header), .module-detail.is-unavailable .module-detail__number, .module-detail.is-unavailable .module-detail__header-copy, .module-detail.is-unavailable .module-detail__actions { opacity: .72; }
 .module-detail.is-unavailable .module-detail__selection-toggle { opacity: 1; border-color: #a77d47; background: #fffaf0; box-shadow: 0 2px 10px rgba(139,106,64,.16); }

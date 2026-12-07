@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T20:06:03Z",
+  "updatedAt": "2026-12-07T20:21:43.148Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1358,9 +1358,19 @@
           "source": "docs/architecture/ci/tst-002-asset-provenance-crosswalk-2026-11-24.md",
           "sha": "ec38f353466dab6d328392a9db8bbedd7312a60b",
           "detail": "Clean Product development-based local replay candidate at 5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0. Asset-specific Windows batch passed 22/22: candidate asset gates 8/8, authoring provenance 5/5, backing 1/1, cleanplate 2/2, surface masks 5/5, faucet 1/1. Independent VIS-002 context-pin test was 4/5; the CRCRLF failure is a separate existing Windows line-ending defect and is excluded from the asset package. No exact-head hosted run, visual approval, or runtime installation; keep TST-002 partial."
+        },
+        {
+          "source": "Product PR #915 cumulative Buyer initial-state consumer slice; exact test source blob",
+          "sha": "9303548a10dd917d4303fbbe44818333c4ea4728",
+          "detail": "Adds one assertion-to-contract-to-risk row: confusing Viewer visibility with the Configurator initial selection, checked at the rendered Buyer control through the saved V5 fixture and an existing reachable workflow. TST-002 remains partial; other Admin/Buyer/session/workflow families and the full DoD remain open. Local-only bounded Admin-to-Buyer slice: the saved Admin V5 fixture intentionally distinguishes initialState.entities[module-01] from viewerEntities[module-01], and Buyer must initialize the module inclusion control from entities. M2D Operations maps this consumer to the existing Flow layout browser gate. Local impact-selector tests passed 28/28 and MD-002 pin validation passed 1/1 after refreshing the exact Buyer test blob pin. The changed Buyer browser assertion has not yet run in a browser on this head; hosted Identity/Blob, remaining fields/routes, and full objective DoD remain open."
+        },
+        {
+          "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
+          "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
+          "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open."
+      "nextAction": "Continue Admin field/route, compatibility, session and uncovered consumer-family obligations. The Admin initial Configurator-state to Buyer consumer slice has bounded exact-head evidence from its earlier candidate; rerun all applicable browser gates on the synchronized head before relying on it. The historical stone replay is integrated on development and does not close the wider TST-002 matrix. Hosted Identity/Blob proof and visual asset approval remain separate; keep TST-002 partial."
     },
     {
       "order": 21,
@@ -2295,12 +2305,27 @@
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
         },
         {
+          "source": "Product PR #915 exact-head implementation and browser evidence; Admin-to-Buyer hierarchy fixture",
+          "sha": "2fe7a3f203cd5c5e8bafced9c21005dd5077ae5c",
+          "detail": "Bounded implementation for the DOM-001 Admin hierarchy to Buyer consumer seam, also mapped to TST-002. The Buyer flow reconciler finds the unique rendered semantic section across its stage and reparents it into the Admin-authored destination group, preserving its interactive adapter. The Admin V5 browser exports the exact persisted hierarchy after section transfer, explicit save, and fresh reload; the Buyer V5 browser consumes that fixture through the published projection and verifies group order, section placement, exact item ownership, and the handles-all options adapter under stone exactly once and absent from its former group. On tested PR head 2fe7a3f203cd5c5e8bafced9c21005dd5077ae5c, Flow layout browser run 47880356102 passed with artifact 16088280844 (sha256 c69a0f61ea9bd46b393bb3e312c1881038e169e577236016bc6c0602557a1c82); Admin hierarchy browser run 47880356031 passed with artifact 16086287986 (sha256 f201382adea1dc6dd3c51881c46d65e22afda78a3c20ae194e7faa119bcf5d83). Development impact plan run 47880356080 and ARC-13 determinism run 47880356420 passed; all 14 workflows triggered by the runtime change passed. Local node checks and the MD-002 matrix test pass. Playwright and the ARC-13 Acorn dependency are unavailable locally; Actions verified both browser behavior and deterministic ARC-13 report generation. CI uses a local Buyer fixture and stubbed/in-memory Admin persistence, not hosted Identity/Blob. Keep DOM-001 and TST-002 partial."
+        },
+        {
+          "source": "Product PR #915 cumulative Buyer initial-state consumer slice; exact test source blob",
+          "sha": "9303548a10dd917d4303fbbe44818333c4ea4728",
+          "detail": "Extends the executable V5 consumer inventory by proving the distinction between Configurator inclusion and public Viewer visibility for one saved module. DOM-001 remains partial; this is not a complete field, route, default, compatibility, or hosted persistence inventory. Local-only bounded Admin-to-Buyer slice: the saved Admin V5 fixture intentionally distinguishes initialState.entities[module-01] from viewerEntities[module-01], and Buyer must initialize the module inclusion control from entities. M2D Operations maps this consumer to the existing Flow layout browser gate. Local impact-selector tests passed 28/28 and MD-002 pin validation passed 1/1 after refreshing the exact Buyer test blob pin. The changed Buyer browser assertion has not yet run in a browser on this head; hosted Identity/Blob, remaining fields/routes, and full objective DoD remain open."
+        },
+        {
+          "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
+          "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
+          "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
+        },
+        {
           "source": "Product Buyer authored-copy endpoint DTO slice",
           "sha": "c40268200900fdad5373657cc0662e3645475eb4",
           "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial. Exact PR head 66b2e5c66b5794adae54eb6029409ac8627913fe passed the Configuration endpoint authorization boundaries run #47890350280 and Development test-impact plan/inventory run #47890350376."
         }
       ],
-      "nextAction": "A prévia #634 agora comprova readback persistente ON/OFF do controle de preço após recarga, isolado no armazenamento daquele deploy. Continuar os controles Admin restantes, compatibilidade de outros campos, rotas/consumidores não provados e evidência hospedada Buyer de Identity/Blob; manter DOM-001 partial."
+      "nextAction": "Continue the remaining Admin field/route, compatibility, and uncovered consumer-family obligations. The initial Configurator selection to Buyer consumer slice now has exact-head Flow and impact gate evidence, but the wider objective remains partial; plan hosted Buyer Identity/Blob proof separately."
     },
     {
       "order": 36,
@@ -3661,6 +3686,11 @@
           "source": "Product PR #910 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "88cef745ffc6859ae0bda134952720af0f881511",
           "detail": "Assertion ID M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob bcfc108b1b0e204a80f5e3a320664ad579dd70b7 to the authored-object selector. Admin run #47741520419 emitted the marker and passed; Flow layout run #47741520341 and impact-plan run #47741520434 also passed at this exact head. Two object records retain separate title/description drafts through selection changes; no write occurs before Save; one V5 save and reload preserve both records while leaving the second object's untouched description unchanged. Local synthetic fixture only, not hosted Identity/Blob, Buyer lifecycle, screen-reader quality, or complete objective closure."
+        },
+        {
+          "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
+          "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
+          "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
         },
         {
           "source": "Product Buyer authored-copy endpoint DTO slice",
@@ -5104,9 +5134,14 @@
           "source": "Product PR #914 exact-head current asset and historical replay gates",
           "sha": "6697f52f8552598e6798db9e434100b24cb78c2c",
           "detail": "At exact draft PR head 6697f52f8552598e6798db9e434100b24cb78c2c, Current asset gates run #47872317109 passed both current-asset-gates and Historical stone replay (d324eb0); the replay overlaid only the current candidate builder and three replay tests on immutable source d324eb0bdcf56be343712946189d3007e896f901 and passed 10/10. Receipt artifact #16083945912 has zip digest sha256:157f2df4b939b7f29a338f77900961cfca0efed5b3d7092359a5e570f7c13e8a. Exact-head test-impact plan run #47872317093 passed. This resolves the stale local-receipt question for the exact candidate head, but development remains partial until integration; the report/config provenance mismatch remains unresolved, assets stay REVIEW/PENDING, semanticApproval=PENDING, and runtimeInstalled=false. No asset approval or publication is claimed."
+        },
+        {
+          "source": "Product PR #914 exact-head gates and development integration",
+          "sha": "f103f2edf538a67f635bc40d99c10084f5e8e95c",
+          "detail": "PR #914 exact head ae322f26d4e75ed1e56016078339ab1a6a689a89 has the same tree as development integration f103f2edf538a67f635bc40d99c10084f5e8e95c, whose parent was exact development base 5fa10efdd756d5e611473327cf59142782adf007. Current asset gates and pinned historical replay passed in run 47907699359; test-impact plan and generated inventory passed in run 47907699310. Replay passed 10/10 with immutable source d324eb0 and candidate-only builder/test overlays. The package is integrated into development; no Deploy Preview or main/Production mutation. Candidate assets remain REVIEW/PENDING; report/config provenance mismatch unresolved; semanticApproval=PENDING; runtimeInstalled=false. No asset approval or publication."
         }
       ],
-      "nextAction": "If PR #914 is integrated, refresh the development axis from the exact post-merge live readback. Preserve the unresolved report/config provenance mismatch; keep semantic approval pending and do not install or publish these review assets."
+      "nextAction": "Keep partial. The exact-head 10/10 historical-input replay and development integration are recorded. Preserve the unresolved report/config provenance mismatch and fail-closed source-drift evidence. Recalibrate REVIEW masks against current assets only with visual review; never infer semantic approval or install candidates."
     },
     {
       "order": 112,

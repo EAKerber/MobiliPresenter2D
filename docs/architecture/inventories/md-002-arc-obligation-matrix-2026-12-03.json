@@ -39,6 +39,30 @@
     "functionalPullRequestRuns": [],
     "claim": "No targeted functional ARC gate or product behavior test run was found at this exact SHA; workflow definitions and test source presence are not execution proof."
   },
+  "matrixValidation": {
+    "candidate": {
+      "baseDevelopmentSha": "286e74e3b989dbda9b430ee78dcdbcc44724e50b",
+      "sourceCommitSha": "70726e6161a07269c4f572ad730d50cdde70c81c",
+      "sourceTreeSha": "d5da7eb60b8c52e28fc1d5d32ee1505fa14889bd"
+    },
+    "test": {
+      "path": "tests/md002-arc-obligation-matrix.test.mjs",
+      "identity": "executed from exact workflow checkout HEAD; content hash omitted because a file cannot pin its own blob hash"
+    },
+    "workflow": {
+      "path": ".github/workflows/development-test-impact-plan.yml",
+      "blobSha": "a5f546c562bf19a5a27cf8793483a2e681dfc6cd",
+      "triggers": [
+        "pull_request",
+        "push"
+      ]
+    },
+    "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
+  },
+  "denominatorDisposition": {
+    "canonicalPlanIdsChanged": false,
+    "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
+  },
   "entries": [
     {
       "id": "ARC-01",
@@ -54,7 +78,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+          "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -131,7 +155,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d",
+            "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -424,7 +448,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+          "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -542,7 +566,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+          "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -846,7 +870,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+          "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -898,11 +922,11 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7"
+          "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "215e31b5b98cae728daab2390e175cae43bf55f8"
+          "blobSha": "3907d764b3fdd253936632edbd53ea9f27ae6076"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -920,7 +944,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "a8920a6666b6b590f4aa1059080cf2b57589f303"
+          "blobSha": "5a2d99dec4ee9d358b15a062a06605c13d2f5cfb"
         }
       ],
       "state": "partial",
@@ -967,7 +991,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
+              "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -977,7 +1001,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "215e31b5b98cae728daab2390e175cae43bf55f8",
+              "blobSha": "3907d764b3fdd253936632edbd53ea9f27ae6076",
               "scope": "Historical browser run used an intercepted route; not a provider-backed request."
             },
             {
@@ -1074,7 +1098,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
+          "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         }
       ],
@@ -1130,7 +1154,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
+              "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
               "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
             }
           ]
@@ -1262,7 +1286,7 @@
         },
         {
           "path": "app/styles.css",
-          "blobSha": "95c0f6e0b4819244fc588ba69c22f80199cfd293"
+          "blobSha": "5f51beef37ab7c71b821ccac2695c75f78b4cb96"
         },
         {
           "path": "app/public-theme.css",
@@ -1412,29 +1436,5 @@
       "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
     }
-  ],
-  "matrixValidation": {
-    "candidate": {
-      "baseDevelopmentSha": "286e74e3b989dbda9b430ee78dcdbcc44724e50b",
-      "sourceCommitSha": "70726e6161a07269c4f572ad730d50cdde70c81c",
-      "sourceTreeSha": "d5da7eb60b8c52e28fc1d5d32ee1505fa14889bd"
-    },
-    "test": {
-      "path": "tests/md002-arc-obligation-matrix.test.mjs",
-      "identity": "executed from exact workflow checkout HEAD; content hash omitted because a file cannot pin its own blob hash"
-    },
-    "workflow": {
-      "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "a5f546c562bf19a5a27cf8793483a2e681dfc6cd",
-      "triggers": [
-        "pull_request",
-        "push"
-      ]
-    },
-    "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
-  },
-  "denominatorDisposition": {
-    "canonicalPlanIdsChanged": false,
-    "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
-  }
+  ]
 }

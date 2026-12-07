@@ -105,6 +105,7 @@ jobs:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
           ADMIN_V5_FIXTURE_OUTPUT: /tmp/admin-authored-v5.json
           ADMIN_V5_RULES_FIXTURE_OUTPUT: /tmp/admin-authored-v5-rules.json
+          ADMIN_V5_HIERARCHY_FIXTURE_OUTPUT: /tmp/admin-authored-v5-hierarchy.json
         run: node tests/admin-v5-save-browser.cjs
       - name: Test hierarchy-driven buyer layout
         env:
@@ -115,6 +116,7 @@ jobs:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
           ADMIN_AUTHORED_V5_FIXTURE: /tmp/admin-authored-v5.json
           ADMIN_AUTHORED_V5_RULES_FIXTURE: /tmp/admin-authored-v5-rules.json
+          ADMIN_AUTHORED_V5_HIERARCHY_FIXTURE: /tmp/admin-authored-v5-hierarchy.json
         run: node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review
       - name: Test dynamic navigation across 700/701 and 1050/1051 breakpoints
         env:
@@ -130,6 +132,7 @@ jobs:
             /tmp/buyer-v5-review
             /tmp/admin-authored-v5.json
             /tmp/admin-authored-v5-rules.json
+            /tmp/admin-authored-v5-hierarchy.json
           if-no-files-found: ignore
 
       - name: Stop local Buyer V5 fixture

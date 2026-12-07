@@ -93,11 +93,69 @@ async function main() {
     assert.deepEqual(current.errors, [], "v5 runtime binds all sections without fallback");
     assert.deepEqual(current.policy, v5.presentationPolicy, "authored v5 policy must control buyer presentation");
 
+    const adminAuthoredHierarchyPath = process.env.ADMIN_AUTHORED_V5_HIERARCHY_FIXTURE;
+    if (adminAuthoredHierarchyPath) {
+      const authoredHierarchy = JSON.parse(fs.readFileSync(adminAuthoredHierarchyPath, "utf8"));
+      assert.equal(authoredHierarchy.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredHierarchy, configuration, catalog, priceBook, scene), []);
+      const sourceFinishes = authoredHierarchy.stages.find((stage) => stage.id === "finishes");
+      assert.deepEqual(sourceFinishes.groups.map((group) => group.id), ["stone", "cabinet-finishes"],
+        "Admin readback fixture preserves the saved destination group order");
+      assert.deepEqual(sourceFinishes.groups[0].sections.map((section) => section.id), ["stone-packages", "stone-skirting", "handles"],
+        "Admin readback fixture preserves the transferred section under the destination group");
+      assert.deepEqual(sourceFinishes.groups[0].sections[2].itemIds, ["handles-all"],
+        "Admin readback fixture keeps the transferred section's exact item ownership");
+
+      const authoredHierarchyBuyer = await openFixture("adminAuthoredHierarchy", authoredHierarchy, async page => {
+        await page.locator('.flow-nav [data-step="finishes"]').click();
+        await page.waitForFunction(() => !document.getElementById("finishesStagePanel").hidden);
+        const groupOrder = await page.locator('[data-flow-group-grid="finishes"] > [data-flow-group-shell]').evaluateAll(
+          (nodes) => nodes.map((node) => node.dataset.flowGroupShell)
+        );
+        assert.deepEqual(groupOrder, ["stone", "cabinet-finishes"],
+          "Buyer renders the Admin-authored destination group order");
+        const stoneSections = await page.locator('[data-flow-group-shell="stone"] [data-keyboard-section]').evaluateAll(
+          (nodes) => nodes.filter((node) => node.closest("[data-flow-group-shell]")?.dataset.flowGroupShell === "stone")
+            .map((node) => node.dataset.keyboardSection)
+        );
+        assert.deepEqual(stoneSections, ["stone-packages", "stone-skirting", "handles"],
+          "Buyer renders the Admin-transferred section under its saved group");
+        const handlesOptions = page.locator('[data-flow-item-id="handles-all"] #handleOptions');
+        assert.equal(await handlesOptions.count(), 1,
+          "Buyer renders the transferred Handles item adapter exactly once");
+        assert.equal(await handlesOptions.evaluate((node) => node.closest("[data-keyboard-section]")?.dataset.keyboardSection), "handles",
+          "Buyer keeps the Handles options adapter inside its transferred semantic section");
+        assert.equal(await handlesOptions.evaluate((node) => node.closest("[data-flow-group-shell]")?.dataset.flowGroupShell), "stone",
+          "Buyer keeps the Handles options adapter under the Admin-authored destination group");
+        assert.equal(await page.locator('[data-flow-group-shell="cabinet-finishes"] [data-flow-item-id="handles-all"] #handleOptions').count(), 0,
+          "Buyer does not leave a duplicate Handles options adapter under its previous group");
+        console.log("M2D_BUYER_ADMIN_AUTHORED_HIERARCHY PASS");
+        return { groupOrder, stoneSections, handlesSectionRendered: true, handlesOptionsOwnedByStone: true };
+      });
+      const buyerFinishes = authoredHierarchyBuyer.stages.find((stage) => stage.id === "finishes");
+      assert.deepEqual(buyerFinishes.groups.map((group) => group.id), sourceFinishes.groups.map((group) => group.id),
+        "published Buyer projection preserves the Admin-authored group order");
+      const sourceStoneSections = sourceFinishes.groups[0].sections.map(({ id, itemIds }) => ({ id, itemIds }));
+      const buyerStoneSections = buyerFinishes.groups[0].sections.map(({ id, itemIds }) => ({ id, itemIds }));
+      assert.deepEqual(buyerStoneSections, sourceStoneSections,
+        "published Buyer projection preserves section order and exact item ownership");
+    }
+
     const adminAuthoredV5Path = process.env.ADMIN_AUTHORED_V5_FIXTURE;
     if (adminAuthoredV5Path) {
       const authoredV5 = JSON.parse(fs.readFileSync(adminAuthoredV5Path, "utf8"));
       assert.equal(authoredV5.schemaVersion, administrationV5.SCHEMA);
       assert.deepEqual(administrationV5.validate(authoredV5, configuration, catalog, priceBook, scene), []);
+      const authoredObjectRecords = Object.entries(authoredV5.objects || {}).filter(([entityId, authoredObject]) => {
+        const defaults = v5.objects?.[entityId] || {};
+        return ["title", "description", "benefits", "components", "requirements"].some(field =>
+          JSON.stringify(authoredObject[field]) !== JSON.stringify(defaults[field])
+        );
+      });
+      assert.equal(authoredObjectRecords.length, 1, "Admin save fixture changes one object's public text fields");
+      const [authoredObjectId, authoredObject] = authoredObjectRecords[0];
+      assert.deepEqual(toPublishedBuyerPayload(authoredV5).displaySettings.objects[authoredObjectId], authoredObject,
+        "Buyer projection preserves all five Admin-authored public object fields");
       const authoredAssetRecords = Object.entries(authoredV5.objectAssets || {}).filter(([entityId, assets]) => {
         const defaults = v5.objectAssets?.[entityId] || {};
         return ["imageAsset", "detailImageAsset", "maskAsset"].every(field =>
@@ -129,8 +187,22 @@ async function main() {
         await detailImage.waitFor({ state: "attached" });
         assert.equal(await detailImage.getAttribute("src"), assetPaths.detailImageAsset,
           "the focused module detail renders the exact Admin-authored detailImageAsset");
+        await page.locator('#moduleList [data-select-entity="' + authoredObjectId + '"]').click();
+        const detail = page.locator("#moduleDetail");
+        await detail.locator(".module-detail__header h3").waitFor({ state: "visible" });
+        assert.equal(await detail.locator(".module-detail__header h3").textContent(), authoredObject.title,
+          "Buyer renders the Admin-authored title");
+        assert.equal(await detail.getByText(authoredObject.description, { exact: true }).count(), 1,
+          "Buyer renders the Admin-authored description");
+        assert.deepEqual(await detail.locator(".module-detail__benefits > li").allTextContents(), authoredObject.benefits,
+          "Buyer renders each Admin-authored benefit");
+        assert.deepEqual(await detail.locator(".module-detail__components > li").allTextContents(), authoredObject.components,
+          "Buyer renders each Admin-authored component");
+        assert.equal(await detail.locator(".module-detail__requirements").textContent(), authoredObject.requirements.join("\n"),
+          "Buyer renders every Admin-authored requirement on its own line");
+        console.log("M2D_BUYER_ADMIN_AUTHORED_OBJECT_CONTENT PASS");
         console.log("M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS");
-        return { entityId, imageAsset: assetPaths.imageAsset, detailImageAsset: assetPaths.detailImageAsset, maskAsset: assetPaths.maskAsset };
+        return { entityId, authoredObjectId, authoredContent: authoredObject, imageAsset: assetPaths.imageAsset, detailImageAsset: assetPaths.detailImageAsset, maskAsset: assetPaths.maskAsset };
       });
     }
 
@@ -306,11 +378,19 @@ async function main() {
       assert.equal(authoredPricing.pricing.roles.itemBase["module-01"]?.type, "amount");
       assert.equal(authoredPricing.pricing.roles.itemBase["module-01"]?.cents, 123456,
         "Buyer consumes the exact itemBase value saved and read back by Admin");
+      assert.notEqual(authoredPricing.initialState.entities["module-01"],
+        authoredPricing.initialState.viewerEntities["module-01"],
+        "Admin readback fixture deliberately separates Configurator inclusion from Viewer visibility");
       console.log("M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS");
     } else {
       authoredPricing.pricing.roles.itemBase["module-01"] = { type: "amount", cents: 123456 };
     }
     await openFixture("authoredPricing", authoredPricing, async page => {
+      if (adminAuthoredFixturePath) {
+        const initialToggle = page.locator('[data-module-toggle="module-01"]');
+        assert.equal(await initialToggle.isChecked(), authoredPricing.initialState.entities["module-01"],
+          "Buyer initial inclusion follows Admin-saved Configurator state, not Viewer visibility");
+      }
       await page.locator('#moduleList [data-select-entity="module-01"]').click();
       const renderedBaseAmount = page.locator(".module-detail__price-breakdown dd strong").first();
       await renderedBaseAmount.waitFor({ state: "visible" });

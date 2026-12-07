@@ -466,12 +466,12 @@
 
       const ordered = [];
       group.sections.forEach((section) => {
-        const candidateSections = allSectionElements.filter((element) => {
-          if (!grid.contains(element)) return false;
-          const owner = element.closest("[data-flow-group-shell]");
-          return owner === shell || owner == null;
-        });
-        let matches = candidateSections.filter((element) => element.dataset.keyboardSection === section.id);
+        // Authored V5 hierarchy can move a semantic section between groups.
+        // Resolve its unique DOM owner across the stage, then append it to the
+        // destination shell below so its interactive adapters move with it.
+        let matches = allSectionElements.filter((element) =>
+          grid.contains(element) && element.dataset.keyboardSection === section.id
+        );
         if (!matches.length) {
           const generated = createSectionShell(section);
           if (generated.element) matches = [generated.element];
@@ -1544,7 +1544,7 @@
     if (reason === "requirement-hidden") {
       requirements.textContent = "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.";
     } else if (product.requirements.length) {
-      requirements.textContent = product.requirements[0];
+      requirements.textContent = product.requirements.join("\n");
     }
     title.id = "moduleDetailTitle";
     moduleDetail.setAttribute("aria-labelledby", title.id);
