@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "TST-018.LocalValidationReceipt/1",
+  "date": "2026-12-07",
+  "objective": "TST-018",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "candidateBaseSha": "b9ff0991406cca1e97d59ee6002809a029252441",
+  "candidateBranch": "codex/v09-tst018-asset-contracts-20261207",
+  "scope": "Local-only validation of a candidate overlay on the exact live development source; no PR, Deploy Preview, main, Production, or semantic asset approval is represented.",
+  "currentAssetValidation": {
+    "result": "PASS",
+    "commands": [
+      "python -m unittest tests.test_candidate_asset_gates tests.test_candidate_asset_sets tests.test_candidate_delta_authoring tests.test_candidate_authoring_provenance tests.test_perspective_editorial_gate tests.test_gap_parallelism_gate tests.test_gap_pixel_gate tests.test_faucet_edge",
+      "python -m unittest tests.test_mask_semantics",
+      "python tests/validate-exposed-side-pixels.py",
+      "python tools/validate_candidate_assets.py --output <temporary file>",
+      "python tools/validate_authoring_provenance.py --output <temporary file>",
+      "node tools/variant_fidelity_manifest.js --cases reference/variant-cases.json --output <temporary file>",
+      "python tools/render_variant_fidelity.py --manifest <temporary file> --output-dir <temporary directory>",
+      "python tools/validate_approved_stone.py --manifest <temporary file> --output-dir <temporary directory>",
+      "python tools/validate_approved_faucet.py --manifest <temporary file> --output-dir <temporary directory>",
+      "python tools/validate_approved_range.py --manifest <temporary file> --output-dir <temporary directory>"
+    ],
+    "environment": "Windows, Python 3.14.6, Node 24.20.0; exact source base development@b9ff0991406cca1e97d59ee6002809a029252441 with the candidate overlay hashes below.",
+    "meaning": "Current-source candidate, provenance, mask, exposed-side and approved runtime asset checks passed. Outputs were confined to temporary directories."
+  },
+  "historicalReplay": {
+    "result": "PASS",
+    "sourceCommit": "d324eb0bdcf56be343712946189d3007e896f901",
+    "method": "Extract the exact historical commit into a temporary directory, overlay only the current stone-backing builder and three stone replay tests, then run the historical mask/stone suites.",
+    "overlaidPaths": [
+      "tools/build_stone_backing.py",
+      "tests/test_stone_backing.py",
+      "tests/test_stone_cleanplate.py",
+      "tests/test_stone_surface_masks.py"
+    ],
+    "command": "python -m unittest tests.test_mask_semantics tests.test_stone_backing tests.test_stone_cleanplate tests.test_stone_surface_masks",
+    "testsPassed": 10,
+    "elapsedSeconds": 5.598,
+    "meaning": "Pinned historical review outputs reproduce by decoded image pixels and their stored receipts remain intact. This does not approve current assets or their semantic review."
+  },
+  "currentSourceBoundary": {
+    "directHistoricalReplayAgainstCurrentDevelopment": "FAIL_SOURCE_DRIFT",
+    "observedFailures": 4,
+    "explanation": "The historical stone tests fail closed when run against current development assets that changed after the d324eb0 checkpoint, including changes introduced by 4d23950b (approved stone/glass hot swap). These are historical input/source-pin mismatches, not a reason to rewrite old hashes. The new CI job runs the replay on d324eb0 and keeps current-source gates separate.",
+    "changedCurrentInputs": [
+      "app/assets/kitchen/composicao-completa.png",
+      "app/assets/kitchen/variants/stone-02-cozinha-exposed-right.png",
+      "app/assets/kitchen/variants/stone-03-pia-exposed-left.png",
+      "app/assets/kitchen/bridges/stone-03-joint-bridge.png"
+    ]
+  },
+  "preservedDiscrepancy": {
+    "historicalReportConfigSha256": "40d3c2a237c51455ad39a2410c3d66690b1281854a4fc2f4e89e5218709a6c36",
+    "trackedConfigRawSha256": "011575614ddeb928ab6fc23d6afab5fc4e41d823971a75d909fb81627553bab5",
+    "builderCanonicalConfigSha256": "fa9bbeaae10bc4d85c65593f1ef8e262abe9f7277829ad88c2fb124606ddb052",
+    "status": "UNRESOLVED_PROVENANCE_MISMATCH",
+    "handling": "Pins and report are preserved. The rebuilt report is checked against the canonical config and explicitly remains semanticApproval=PENDING and runtimeInstalled=false."
+  },
+  "candidateFileSha256": {
+    ".github/workflows/candidate-assets.yml": "8ad830312ba751166fa66ea70fb658b9d57b0eb41b06b13f6808e384c9cdf7ab",
+    "tests/ci/test-impact-selector.test.mjs": "3d30dc6bed5bb7e12519d07b899c1fcedc1e30eecc5ceb67b329ce8b6df2550b",
+    "tests/test_candidate_asset_gates.py": "9f7df090fe344587b1d89cf15a1468ca55dec53a52ee80d558c4065056ce58c9",
+    "tests/test_candidate_authoring_provenance.py": "9279b331278679b45cce45478921c24ad2fd5adca057cd6b7cdabe7e0c1a0044",
+    "tests/test_faucet_edge.py": "5d66b6261238ec52489c2d2b01cb0e5d983f0979dfedd6c8a7f2ae468d75ecff",
+    "tests/test_stone_backing.py": "3f83e460824e2dc0677c7fd5c1020f01efc40a20f656208fa929f537c28cc59e",
+    "tests/test_stone_cleanplate.py": "2aba3ef9718c6748e1fe7dc4afbdf59058ee0630e694c11cb9ad5d2cd72a84bc",
+    "tests/test_stone_surface_masks.py": "e34fe591cc8820d422ed0f906e6e1a5eacc449ff943e3574877e3c057ea7524d",
+    "tools/build_stone_backing.py": "b56fb21c02b652db3cb7725a2adb9acbcc8758f6803064b18e67838d4d0329b5",
+    "tools/ci/test-impact-bundles.json": "e7cb598a516585a5a438957a90d8a4f9a1e20a28062c8dd6cb920e9d4f0b085a",
+    "tools/validate_approved_stone.py": "d1dffeccac971567ff24858466e88c122f5123f68b9087af9719aeb63da902e7",
+    "tools/validate_authoring_provenance.py": "21c63472580db134432f751d723d84f0dd624ab492b373e9b1f9735141e165d0"
+  },
+  "limits": [
+    "The candidate workflow has not yet run on an exact GitHub PR head.",
+    "No visual/semantic approval, runtime installation, main integration, or Production action is established.",
+    "Historical replay and current-source validation remain separate because they answer different questions."
+  ]
+}

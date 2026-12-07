@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from PIL import Image, ImageChops
-from tools.build_stone_backing import ROOT, build
+from tools.build_stone_backing import ROOT, build, sha
 
 
 class StoneBackingTests(unittest.TestCase):
@@ -12,6 +12,13 @@ class StoneBackingTests(unittest.TestCase):
         root = ROOT / 'review-assets/stone-backing'
         config = json.loads((root / 'config.json').read_text())
         expected = json.loads((root / 'generated/gate.json').read_text())
+        receipt = json.loads((root / 'generation-receipt.json').read_text())
+        self.assertEqual(sha(root / 'source.png'), config['sourceSha256'])
+        self.assertEqual(expected['sourceSha256'], config['sourceSha256'])
+        self.assertEqual(receipt['inputs']['source.png'], config['sourceSha256'])
+        self.assertEqual(sha(root / 'generated/backing.png'), expected['backingSha256'])
+        for layer in expected['layers']:
+            self.assertEqual(sha(root / 'generated' / layer['image']), layer['sha256'])
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
             manifest_path = directory / 'manifest.json'
@@ -26,7 +33,11 @@ class StoneBackingTests(unittest.TestCase):
             corrupt.paste(donor, (0, 0), allowed)
             corrupt.save(directory / 'donor.png')
             actual = build(config, json.loads(manifest_path.read_text()), directory / 'donor.png', directory / 'out')
-            self.assertEqual(actual['backingSha256'], expected['backingSha256'])
+            with Image.open(directory / 'out/backing.png') as rendered:
+                with Image.open(root / 'generated/backing.png') as reference:
+                    self.assertEqual(rendered.mode, reference.mode)
+                    self.assertEqual(rendered.size, reference.size)
+                    self.assertEqual(rendered.tobytes(), reference.tobytes())
             self.assertEqual(actual['allPresentMismatchPixels'], 0)
             self.assertEqual(actual['outsideBackingMaskPixels'], 0)
             self.assertEqual(actual['frontEdgeAndPlinthChangedPixels'], 0)

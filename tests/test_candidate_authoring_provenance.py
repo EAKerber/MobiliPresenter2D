@@ -56,6 +56,17 @@ class CandidateAuthoringProvenanceTests(unittest.TestCase):
     def sha(path: Path) -> str:
         return hashlib.sha256(path.read_bytes()).hexdigest()
 
+    def test_json_recipe_hash_ignores_windows_line_endings(self):
+        recipe = self.root / "recipe.json"
+        recipe.write_bytes(b'{\r\n  "mode": "derived"\r\n}\r\n')
+        expected = hashlib.sha256(b'{\n  "mode": "derived"\n}\n').hexdigest()
+        self.assertEqual(provenance.sha256_file(recipe), expected)
+
+    def test_binary_provenance_hash_remains_byte_exact(self):
+        binary = self.root / "candidate.png"
+        binary.write_bytes(b"\x89PNG\r\n\x1a\n\r\n")
+        self.assertEqual(provenance.sha256_file(binary), hashlib.sha256(binary.read_bytes()).hexdigest())
+
     def metadata(self):
         return {
             "schemaVersion": "CandidateAsset 0.1",

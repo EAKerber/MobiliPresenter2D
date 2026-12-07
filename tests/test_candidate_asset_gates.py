@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,7 @@ from PIL import Image, ImageChops
 
 import tools.validate_candidate_assets as gates
 import tools.render_candidate_review as review
+import tools.validate_approved_stone as approved_stone
 
 
 class CandidateAssetGateTests(unittest.TestCase):
@@ -144,6 +146,22 @@ class CandidateAssetGateTests(unittest.TestCase):
         self.assertEqual(report["status"], "PASS")
         self.assertEqual(report["code"], "NO_CANDIDATES")
         self.assertEqual(report["candidateCount"], 0)
+
+    def test_approved_text_hash_ignores_windows_line_endings_but_binary_hash_stays_exact(self):
+        lf = self.root / "source.json"
+        crlf = self.root / "source.js"
+        binary = self.root / "asset.png"
+        lf.write_bytes(b"approved source\n")
+        crlf.write_bytes(b"approved source\r\n")
+        binary.write_bytes(b"\x89PNG\r\n\x1a\n")
+
+        expected_text = hashlib.sha256(b"approved source\n").hexdigest()
+        self.assertEqual(approved_stone.source_sha256(lf), expected_text)
+        self.assertEqual(approved_stone.source_sha256(crlf), expected_text)
+        self.assertEqual(approved_stone.source_sha256(binary), hashlib.sha256(binary.read_bytes()).hexdigest())
+
+        crlf.write_bytes(b"changed source\r\n")
+        self.assertNotEqual(approved_stone.source_sha256(crlf), expected_text)
 
 
 if __name__ == "__main__":
