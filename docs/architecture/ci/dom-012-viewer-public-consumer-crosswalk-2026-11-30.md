@@ -38,3 +38,19 @@ Local verification on the isolated candidate: Viewer price/writeback, workflow-t
 ## Additional hosted price-boundary readback
 
 On the exact Product PR #634 Deploy Preview (deploy `6b0cdf6fdb1c1999eb5bd562`, source `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`), authenticated Admin V5 persistence was exercised with two ON/OFF save-and-readback cycles. While ON, the public Viewer rendered the base price for module 01; a no-header GET continued to return schema 0.1 with seven modules and no `basePriceCents`. After the final OFF save and reload, the Viewer showed no price. The V5 configuration ended at version 9 with publication OFF. The exact preview source routes configuration reads/writes and public reads through `getDeployStore`, while production uses `getStore`; no production state was read or written. This adds one hosted non-production consumer proof. The raw 0.2 response body was not captured, other Viewer consumers remain out of scope, and neither DOM-010 nor DOM-012 is closed.
+
+
+## Candidate extension — public DTO denial boundaries (2026-12-07)
+
+Pinned Product `development` base: `5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0`. The candidate extends the existing cross-engine browser gate without changing Viewer runtime code. Four additional malformed-publication cases now use the same generic accessible failure assertion in Chromium and WebKit:
+
+| Added DTO case | Contract risk | Expected consumer behavior |
+|---|---|---|
+| Schema 0.1 carrying `basePriceCents` | A legacy client must not receive a field reserved for schema 0.2. | Reject the DTO, render only the generic alert, reveal no fixture sentinel, and expose no module data. |
+| Unexpected private module field | The Viewer must enforce the public module allowlist. | Reject the DTO before overview, detail, or scene content appears. |
+| Nominal width above 5,000 mm | Invalid source dimensions must not enter scene or technical views. | Reject the DTO with the same no-data behavior. |
+| `finishId` absent from `availableFinishes` | Selected material state must be a member of the published finish set. | Reject the DTO before rendering consumer surfaces. |
+
+The existing 503 and unknown-schema cases remain. The result expectation rises from 4 to 12 cross-engine failures (six cases per engine). Local validation on this candidate: Viewer wire, public projection and V5 save suites passed 17/17; public endpoint safety passed; browser-gate syntax passed. The local Playwright dependency install stalled in the restricted environment, so Chromium/WebKit results are **pending exact-head Actions** and are not claimed here. The existing workflow is reused and does not request a Netlify preview.
+
+This adds a bounded assertion-to-contract slice for DOM-012 and TST-002; neither objective is closed. Hosted Identity/Blob and production behavior are outside this evidence.

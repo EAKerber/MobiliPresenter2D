@@ -1348,9 +1348,14 @@
           "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
           "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
           "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
+        },
+        {
+          "source": "Product DOM-012/TST-002 candidate on development base 5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0; exact-head browser gate pending",
+          "sha": "5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0",
+          "detail": "Expanded tests/viewer-base-price-browser-gate.mjs with fail-closed consumer fixtures for schema 0.1 carrying 0.2 base price, unexpected private module field, out-of-contract nominal dimension, and finishId absent from availableFinishes. Maps each risk to the existing Chromium/WebKit public-failure assertions; no runtime code changed. Local wire/projection/V5 tests passed 17/17 and public endpoint safety passed. Playwright cross-engine execution remains pending because installing the pinned local browser dependency stalled in this restricted environment; keep DOM-012 and TST-002 partial until exact-head Actions results and remaining DoD are reviewed."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open."
+      "nextAction": "Run the exact-head cross-engine gate for the added public DTO assertion map, then continue the broader risk-based assertion→contract→risk matrix for remaining critical contract families; keep partial."
     },
     {
       "order": 21,
@@ -3916,9 +3921,14 @@
           "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
           "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
           "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
+        },
+        {
+          "source": "Product DOM-012/TST-002 candidate on development base 5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0; exact-head browser gate pending",
+          "sha": "5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0",
+          "detail": "Expanded tests/viewer-base-price-browser-gate.mjs with fail-closed consumer fixtures for schema 0.1 carrying 0.2 base price, unexpected private module field, out-of-contract nominal dimension, and finishId absent from availableFinishes. Maps each risk to the existing Chromium/WebKit public-failure assertions; no runtime code changed. Local wire/projection/V5 tests passed 17/17 and public endpoint safety passed. Playwright cross-engine execution remains pending because installing the pinned local browser dependency stalled in this restricted environment; keep DOM-012 and TST-002 partial until exact-head Actions results and remaining DoD are reviewed."
         }
       ],
-      "nextAction": "Continue the full Viewer consumer inventory and DOM-012 DoD. Exact-candidate Chromium/WebKit assertions now cover valid consumer rendering, hidden/unpublished links, HTTP failure, and unsupported DTO schema in loopback fixtures. Remaining hosted/public-consumer conditions where required, main reconciliation, and the rest of the contract/variant scope remain open; do not infer Production behavior."
+      "nextAction": "Run the existing Chromium/WebKit Viewer contract gate on the exact candidate head and attach its artifact; reconcile the public DTO risk map with current refs. Continue remaining hosted/public-consumer conditions and contract/variant DoD; keep partial until all criteria are proven."
     },
     {
       "order": 85,
