@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T20:57:59.000Z",
+  "updatedAt": "2026-12-07 22:23:24",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3144,7 +3144,7 @@
         {
           "source": "Product CMP-008 Admin brand fallback and theme-shell contract candidate",
           "sha": "7179c89cf016122767a1a506a78f6af428dd3c5e",
-          "detail": "From exact Product development base 19cfa518b7536b4728b86ec66c2d0d77ce98e241: app/admin.html blob 37f7a7a32b28a9f879516df063fd8d779f4aa774 changes the initial brand source from logo-dark to logo-light, matching its declared light-theme asset. The theme contract blob 7179c89cf016122767a1a506a78f6af428dd3c5e is extended to assert every theme-aware shell initially uses its approved light asset before theme bootstrap. This is a bounded Admin fallback candidate; the Configurator HTML in both main and development already names logo-light, so this does not explain the pale logo in the supplied Configurator screenshot. Exact-head gates and hosted visual confirmation remain pending."
+          "detail": "From exact Product development base 19cfa518b7536b4728b86ec66c2d0d77ce98e241: app/admin.html blob 37f7a7a32b28a9f879516df063fd8d779f4aa774 changes the initial brand source from logo-dark to logo-light, matching its declared light-theme asset. The theme contract blob 7179c89cf016122767a1a506a78f6af428dd3c5e is extended to assert every theme-aware shell initially uses its approved light asset before theme bootstrap. This is a bounded Admin fallback candidate; the Configurator HTML in both main and development already names logo-light, so this does not explain the pale logo in the supplied Configurator screenshot. On exact candidate commit 24f3acd03a8f5b4d196863686b72d2cc6aaeb64a, 14 relevant CI runs passed: ARC-13 #47932659153; test-impact/MD-002 #47932659324; assets #47932659187; Admin hierarchy #47932659157; Flow #47932659145; Stone #47932659152; Mobile #47932659205; Summary pricing #47932659198; variant fidelity #47932659106; app build purity #47932659212; CSS-00 #47932659170; NAV-005 #47932659255; Access #47932659177; Viewer price #47932659127. This exact-head proof covers local/synthetic contracts only. CMP-008 remains partial pending hosted visual confirmation and broader asset/fallback scope; the screenshot's Configurator cause is still unknown."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
