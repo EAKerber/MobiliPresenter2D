@@ -263,6 +263,19 @@ async function main() {
     ), ["stone-all", "stone-skirting", "handles-all"],
       "reloaded section transfer preserves the exact items under the destination group");
 
+    const hierarchyFixtureOutput = process.env.ADMIN_V5_HIERARCHY_FIXTURE_OUTPUT;
+    if (hierarchyFixtureOutput) {
+      assert.equal(current.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(current, configuration, catalog, priceBook, scene), []);
+      const finishes = current.stages.find((stage) => stage.id === "finishes");
+      assert.deepEqual(finishes.groups.map((group) => group.id), ["stone", "cabinet-finishes"]);
+      assert.deepEqual(finishes.groups[0].sections.map((section) => section.id), ["stone-packages", "stone-skirting", "handles"]);
+      assert.deepEqual(finishes.groups[0].sections[2].itemIds, ["handles-all"]);
+      fs.mkdirSync(path.dirname(hierarchyFixtureOutput), { recursive: true });
+      fs.writeFileSync(hierarchyFixtureOutput, JSON.stringify(current, null, 2));
+      console.log("M2D_ADMIN_V5_HIERARCHY_FIXTURE_READY " + hierarchyFixtureOutput);
+    }
+
     page.once("dialog", (dialog) => dialog.accept("Puxadores em grupo separado"));
     await page.locator('[data-split-hierarchy-section="finishes|stone|handles"]').click();
     await page.waitForSelector('[data-hierarchy-group="puxadores-em-grupo-separado"]');

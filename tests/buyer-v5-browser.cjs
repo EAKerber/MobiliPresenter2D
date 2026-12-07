@@ -93,6 +93,46 @@ async function main() {
     assert.deepEqual(current.errors, [], "v5 runtime binds all sections without fallback");
     assert.deepEqual(current.policy, v5.presentationPolicy, "authored v5 policy must control buyer presentation");
 
+    const adminAuthoredHierarchyPath = process.env.ADMIN_AUTHORED_V5_HIERARCHY_FIXTURE;
+    if (adminAuthoredHierarchyPath) {
+      const authoredHierarchy = JSON.parse(fs.readFileSync(adminAuthoredHierarchyPath, "utf8"));
+      assert.equal(authoredHierarchy.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredHierarchy, configuration, catalog, priceBook, scene), []);
+      const sourceFinishes = authoredHierarchy.stages.find((stage) => stage.id === "finishes");
+      assert.deepEqual(sourceFinishes.groups.map((group) => group.id), ["stone", "cabinet-finishes"],
+        "Admin readback fixture preserves the saved destination group order");
+      assert.deepEqual(sourceFinishes.groups[0].sections.map((section) => section.id), ["stone-packages", "stone-skirting", "handles"],
+        "Admin readback fixture preserves the transferred section under the destination group");
+      assert.deepEqual(sourceFinishes.groups[0].sections[2].itemIds, ["handles-all"],
+        "Admin readback fixture keeps the transferred section's exact item ownership");
+
+      const authoredHierarchyBuyer = await openFixture("adminAuthoredHierarchy", authoredHierarchy, async page => {
+        await page.locator('.flow-nav [data-step="finishes"]').click();
+        await page.waitForFunction(() => !document.getElementById("finishesStagePanel").hidden);
+        const groupOrder = await page.locator('[data-flow-group-grid="finishes"] > [data-flow-group-shell]').evaluateAll(
+          (nodes) => nodes.map((node) => node.dataset.flowGroupShell)
+        );
+        assert.deepEqual(groupOrder, ["stone", "cabinet-finishes"],
+          "Buyer renders the Admin-authored destination group order");
+        const stoneSections = await page.locator('[data-flow-group-shell="stone"] [data-keyboard-section]').evaluateAll(
+          (nodes) => nodes.filter((node) => node.closest("[data-flow-group-shell]")?.dataset.flowGroupShell === "stone")
+            .map((node) => node.dataset.keyboardSection)
+        );
+        assert.deepEqual(stoneSections, ["stone-packages", "stone-skirting", "handles"],
+          "Buyer renders the Admin-transferred section under its saved group");
+        assert.equal(await page.locator('[data-flow-group-shell="stone"] [data-keyboard-section="handles"]').count(), 1);
+        console.log("M2D_BUYER_ADMIN_AUTHORED_HIERARCHY PASS");
+        return { groupOrder, stoneSections, handlesSectionRendered: true };
+      });
+      const buyerFinishes = authoredHierarchyBuyer.stages.find((stage) => stage.id === "finishes");
+      assert.deepEqual(buyerFinishes.groups.map((group) => group.id), sourceFinishes.groups.map((group) => group.id),
+        "published Buyer projection preserves the Admin-authored group order");
+      const sourceStoneSections = sourceFinishes.groups[0].sections.map(({ id, itemIds }) => ({ id, itemIds }));
+      const buyerStoneSections = buyerFinishes.groups[0].sections.map(({ id, itemIds }) => ({ id, itemIds }));
+      assert.deepEqual(buyerStoneSections, sourceStoneSections,
+        "published Buyer projection preserves section order and exact item ownership");
+    }
+
     const adminAuthoredV5Path = process.env.ADMIN_AUTHORED_V5_FIXTURE;
     if (adminAuthoredV5Path) {
       const authoredV5 = JSON.parse(fs.readFileSync(adminAuthoredV5Path, "utf8"));
