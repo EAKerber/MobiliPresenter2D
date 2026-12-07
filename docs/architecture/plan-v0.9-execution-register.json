@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07 02:14",
+  "updatedAt": "2026-12-07 02:38",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1328,9 +1328,14 @@
           "source": "Product PR #902 exact-head Admin browser assertion-contract-risk evidence for V5 save failures",
           "sha": "cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2",
           "detail": "At exact PR #902 head cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, Admin hierarchy run #532 (workflow 47707414737) and Flow layout run #624 (workflow 47707414871) passed; advisory test-impact plan run #1125 (workflow 47707414751) passed. The Admin artifact admin-hierarchy-browser-47707414737 is retained as artifact 16011526936 (sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93); Flow artifact flow-layout-browser-47707414871 is retained as artifact 16011986586 (sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0). Bounded mapping: existing Admin browser assertions cover the accessible checkbox distinction and V5 draft/save/readback; added 422, stale 409 and transient 503 cases assert error visibility, draft preservation and no unintended stored-state overwrite, followed by retry/readback where applicable. Risk covered: a failed or stale save could silently discard the user’s choice or overwrite a competing configuration. Fixture state is restored after the 503 case. These are synthetic local-fixture assertions exercised by exact-head CI, not hosted Identity/Blob or real provider concurrency; this is one bounded row, not TST-002 closure."
+        },
+        {
+          "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
+          "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
+          "detail": "Assertion ID M2D_ADMIN_AUTHORED_SAVE_FAILURE_RECOVERY maps tests/admin-v5-save-browser.cjs to Admin V5 draft/save behavior (DOM-009/CMP-017) and accessible feedback (TST-021); risk is false success or loss/alteration of authored data during transient service failure; consumer is /admin object description; state is 503 then retry; fixture is a local V5 stub; trigger is Admin hierarchy browser PR run 47736612877 on source-exact test blob 65757298d5d8e9f43d22f954c583d07ca1d84acf; negative assertions verify persisted state is unchanged after failure. This is an E3 browser fixture, not hosted Identity/Blob evidence."
         }
       ],
-      "nextAction": "Continue the assertion→contract→risk matrix for uncovered contract families. Keep this bounded PR #902 save-failure row separate from the synthetic lifecycle inventory and the still-unproven hosted positive Buyer Identity/Blob journey."
+      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families; this Admin authored-field recovery assertion is one bounded E3 row and does not establish complete matrix coverage."
     },
     {
       "order": 21,
@@ -3342,9 +3347,14 @@
             "Admin hierarchy browser run 47733855332 passou (inclui Test hierarchy administration, Test isolated Puxadores persistence e Verify native v5 admin Save); artifact 16023485068, sha256:621ef8a5833b1190b2e17c837fa97c8205afade32dbd6212c2411d9fa65bf5ad. Flow layout browser run 47733855354 passou; artifact 16023007102, sha256:43c0c20078c0e532c5038cdec5477f92d0ae026495640c8b701adec5e5bb370f. Impact plan run 47733855358 passou no mesmo head.",
             "A mudança só acrescenta testes e atualiza os quatro pins do teste no inventário MD-002. Não altera runtime e não criou Deploy Preview. Evidência de navegador/DOM e teclado, sem avaliação de leitor de tela; TST-021 continua parcial."
           ]
+        },
+        {
+          "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
+          "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
+          "detail": "Browser/DOM evidence now covers live-region error feedback and recovery for one Admin authored-field save. This does not prove screen-reader announcement quality or other prioritized TST-021 contexts; assistive-technology review remains open."
         }
       ],
-      "nextAction": "Manter TST-021 parcial. Usar tecnologia assistiva para revisar os estados prioritários em que anúncio, ordem e retorno de foco ainda não foram demonstrados; a cobertura DOM/browser/teclado da PR #906 é evidência delimitada e não substitui essa revisão."
+      "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."
     },
     {
       "order": 72,
@@ -3606,9 +3616,14 @@
           "source": "Product PR #902 exact-head Admin and Flow browser evidence for V5 save rejection, conflict and retry",
           "sha": "cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2",
           "detail": "At exact PR #902 head cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, Admin hierarchy run #532 (workflow 47707414737) and Flow layout run #624 (workflow 47707414871) passed; advisory test-impact plan run #1125 (workflow 47707414751) passed. The Admin artifact admin-hierarchy-browser-47707414737 is retained as artifact 16011526936 (sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93); Flow artifact flow-layout-browser-47707414871 is retained as artifact 16011986586 (sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0). The synthetic V5 Admin fixture rejects 422 while preserving the edited draft and stored document, then saves and reads back the same choice on retry. A stale 409 scenario preserves the draft until reload and does not overwrite a competing valid fixture document. A temporary 503 scenario preserves the draft and unchanged stored state, retries successfully with the same choice, verifies readback, and restores the fixture’s initial enabled policy for downstream scenarios. This proves only the tested Admin field and local synthetic responses; it does not prove Netlify Blobs concurrency, hosted persistence, other authored fields or Buyer consumption. DOM-009 remains partial."
+        },
+        {
+          "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
+          "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
+          "detail": "Authored object description is exercised through draft, failed save, unchanged V5, retry, and fresh readback on the native Admin V5 fixture. This adds a distinct authored-field recovery path; it does not complete the remaining Admin tabs, fields, routes, or hosted provider behavior."
         }
       ],
-      "nextAction": "Keep DOM-009 partial. PR #902 now has exact-head browser coverage for 422, 409 and 503 recovery on one V5 Admin field; extend only to materially distinct authored-field and consumer gaps, while keeping hosted persistence and Buyer behavior separate."
+      "nextAction": "Continue remaining authored fields, validation, tab-preservation and consumer gaps; keep the positive hosted Identity/Blob and Buyer lifecycle proof separate."
     },
     {
       "order": 80,
@@ -4183,9 +4198,14 @@
           "source": "Product PR #902 exact-head Admin and Flow browser evidence for checkbox semantics and V5 save recovery",
           "sha": "cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2",
           "detail": "At exact PR #902 head cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, Admin hierarchy run #532 (workflow 47707414737) and Flow layout run #624 (workflow 47707414871) passed; advisory test-impact plan run #1125 (workflow 47707414751) passed. The Admin artifact admin-hierarchy-browser-47707414737 is retained as artifact 16011526936 (sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93); Flow artifact flow-layout-browser-47707414871 is retained as artifact 16011986586 (sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0). The existing browser gate confirms “Iniciar ativo” (initial service preference) and “Ativar etapa …” (flow availability) as differently named native checkboxes, and retains distinct finish/handle availability semantics. The V5 save fixture covers HTTP 422 rejection, 409 stale conflict and 503 temporary service failure; the 503 path preserves the draft and stored state, permits retry of the same choice, verifies readback, then restores the fixture’s original enabled state. Browser/DOM evidence only: synthetic fixture, no provider-backed concurrency, assistive-technology validation, full control-family census or CMP-017 completion."
+        },
+        {
+          "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
+          "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
+          "detail": "The Admin browser gate now distinguishes a failed save of authored object content from publication controls: it verifies the typed draft remains in the editor, failure feedback is exposed through the polite live region, a 503 does not mutate persisted V5, retry persists the same candidate, and reload reads it back. This is one error/recovery family only; it does not authorize a shared visual primitive for controls with different domain meanings."
         }
       ],
-      "nextAction": "Continue the remaining CMP-017 control families by closing co-located gaps in the existing Admin browser gate; preserve separate state meanings and distinguish local evidence from exact-head integration and hosted proof."
+      "nextAction": "Continue remaining Admin control families by semantic owner; retain distinct controls for preference, visibility and eligibility. This exact browser slice adds one save-error state and does not complete all families."
     },
     {
       "order": 92,
