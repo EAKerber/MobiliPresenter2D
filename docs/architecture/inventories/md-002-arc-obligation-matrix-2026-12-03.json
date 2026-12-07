@@ -1001,8 +1001,8 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "3907d764b3fdd253936632edbd53ea9f27ae6076",
-              "scope": "Historical browser run used an intercepted route; not a provider-backed request."
+              "blobSha": "d828a4aef90685347a78a0638e3aae6ab904f36d",
+              "scope": "This path pin tracks the current source blob; historical Buyer price browser evidence used prior blob 3907d764b3fdd253936632edbd53ea9f27ae6076 through an intercepted route and remains local-only, not provider-backed."
             },
             {
               "path": "tests/flow-layout-browser.cjs",
