@@ -110,3 +110,9 @@ The historical replay package was copied selectively into a clean worktree at Pr
 The asset-specific Windows batch passed 22/22: candidate asset gates 8/8, authoring provenance 5/5, backing 1/1, cleanplate 2/2, stone surface masks 5/5, and faucet edge 1/1. The separately run VIS-002 context-pin suite passed 4/5; its CRCRLF failure is an existing Windows line-ending defect on the base and is outside this asset package. The correction from the prior dirty checkout was not included. Do not describe this candidate as a 27/27 pass.
 
 This is local proof for a clean development-based candidate only. No exact-head hosted gate, semantic/visual approval, or runtime installation is claimed. The historical donor and report/config digest discrepancies remain unresolved; TST-002 remains partial.
+
+### 2026-12-07 PR #914 exact-head gate evidence
+
+At Product PR #914 head `6697f52f8552598e6798db9e434100b24cb78c2c`, the Current asset gates workflow run `47872317109` passed its `current-asset-gates` and `Historical stone replay (d324eb0)` jobs. The replay checked out immutable source commit `d324eb0bdcf56be343712946189d3007e896f901`, overlaid only the candidate builder and three replay test files, and passed all 10 tests. Its receipt was retained as artifact `16083945912` (`sha256:157f2df4b939b7f29a338f77900961cfca0efed5b3d7092359a5e570f7c13e8a`). The exact-head Development test-impact plan run `47872317093` also passed.
+
+This replaces the stale local replay receipt as evidence for the current candidate overlay. Current asset checks and historical replay remain separate; the historical report/config digest discrepancy is unresolved, candidates remain `REVIEW/PENDING`, `semanticApproval` remains `PENDING`, and `runtimeInstalled=false`. No asset approval or publication follows from these tests.

@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T16:50:53Z",
+  "updatedAt": "2026-12-07T18:35:15.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -5084,9 +5084,14 @@
           "source": "docs/architecture/metrics/tst-018-local-validation-2026-12-07.json",
           "sha": "sha256:60b597b467fe7eeb45605c47f7a2d0452eb7f987f711ea2728dbb5bd91993587",
           "detail": "Classified current-source asset gates separately from historical stone replay. On exact development base b9ff099 with candidate overlay, all ten current-asset validation steps passed; the pinned d324eb0 historical replay passed 10/10 tests using only the current builder and three replay-test overlays; impact-selector/workflow-inventory tests passed 37/37. This is local evidence only; exact PR-head Actions evidence and development integration remain pending. The current historical report/config provenance mismatch is preserved; semanticApproval remains PENDING and runtimeInstalled=false. This test-only obligation has no asset approval or publication action."
+        },
+        {
+          "source": "Product PR #914 exact-head current asset and historical replay gates",
+          "sha": "6697f52f8552598e6798db9e434100b24cb78c2c",
+          "detail": "At exact draft PR head 6697f52f8552598e6798db9e434100b24cb78c2c, Current asset gates run #47872317109 passed both current-asset-gates and Historical stone replay (d324eb0); the replay overlaid only the current candidate builder and three replay tests on immutable source d324eb0bdcf56be343712946189d3007e896f901 and passed 10/10. Receipt artifact #16083945912 has zip digest sha256:157f2df4b939b7f29a338f77900961cfca0efed5b3d7092359a5e570f7c13e8a. Exact-head test-impact plan run #47872317093 passed. This resolves the stale local-receipt question for the exact candidate head, but development remains partial until integration; the report/config provenance mismatch remains unresolved, assets stay REVIEW/PENDING, semanticApproval=PENDING, and runtimeInstalled=false. No asset approval or publication is claimed."
         }
       ],
-      "nextAction": "Run current-asset and pinned d324eb0 replay jobs on the exact draft-PR head, retain the replay receipt, then integrate into development and refresh this axis from exact live evidence. Preserve the unresolved report/config pin mismatch and do not infer semantic asset approval."
+      "nextAction": "If PR #914 is integrated, refresh the development axis from the exact post-merge live readback. Preserve the unresolved report/config provenance mismatch; keep semantic approval pending and do not install or publish these review assets."
     },
     {
       "order": 112,
