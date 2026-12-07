@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07 02:38",
+  "updatedAt": "2026-12-07T16:50:53Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1348,9 +1348,14 @@
           "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
           "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
           "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
+        },
+        {
+          "source": "docs/architecture/ci/tst-002-asset-provenance-crosswalk-2026-11-24.md",
+          "sha": "ec38f353466dab6d328392a9db8bbedd7312a60b",
+          "detail": "Clean Product development-based local replay candidate at 5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0. Asset-specific Windows batch passed 22/22: candidate asset gates 8/8, authoring provenance 5/5, backing 1/1, cleanplate 2/2, surface masks 5/5, faucet 1/1. Independent VIS-002 context-pin test was 4/5; the CRCRLF failure is a separate existing Windows line-ending defect and is excluded from the asset package. No exact-head hosted run, visual approval, or runtime installation; keep TST-002 partial."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open."
+      "nextAction": "Run exact-head asset and historical-stone gates for this isolated replay package; keep the separate VIS-002 Windows line-ending defect out of scope. Continue the uncovered Admin/browser, Buyer/session, copy/localization, and workflow-trigger assertion families. Keep semantic/visual approval and runtime installation pending."
     },
     {
       "order": 21,
