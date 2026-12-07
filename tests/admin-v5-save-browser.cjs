@@ -1418,6 +1418,58 @@ async function main() {
       fullDocumentEqual: true, unrelatedRulesPreserved: true, reload: true
     }));
 
+    // DOM-009 / CMP-017 / TST-021: preserve an authored content draft across a transient save failure.
+    await page.locator('[data-admin-tab="objects"]').click();
+    await page.locator("#objectSelector").selectOption("0");
+    const authoredDescription = object.locator("[data-object-description]");
+    const beforeAuthoredFailure = structuredClone(current);
+    const authoredDescriptionValue = "Descrição revisada após falha temporária";
+    const authoredSaveCount = putCount;
+    await authoredDescription.fill(authoredDescriptionValue);
+    assert.equal(putCount, authoredSaveCount, "authored content stays in the local draft before Save");
+    failNextV5SaveWithServiceUnavailable = true;
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("temporariamente indisponível"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite",
+      "authored-save feedback remains exposed through the existing live status region");
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
+      "a failed authored-content save is announced as an error");
+    assert.equal(await authoredDescription.inputValue(), authoredDescriptionValue,
+      "the user's authored content remains in the editor after a transient failure");
+    assert.equal(await page.locator("#saveButton").isDisabled(), false,
+      "the authored-content Save action becomes available again after the failure");
+    assert.equal(putCount, authoredSaveCount + 1, "the failed authored-content save sends one request");
+    assert.equal(lastPut.objects[objectId].description, authoredDescriptionValue,
+      "the failed request contains the exact authored field candidate");
+    assert.deepEqual(current, beforeAuthoredFailure,
+      "a rejected authored-content save does not mutate the persisted V5 fixture");
+    const expectedAuthoredCandidate = administrationV5.normalize({
+      ...beforeAuthoredFailure,
+      objects: {
+        ...beforeAuthoredFailure.objects,
+        [objectId]: { ...beforeAuthoredFailure.objects[objectId], description: authoredDescriptionValue }
+      }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    const expectedAuthoredReadback = administrationV5.normalize({
+      ...expectedAuthoredCandidate,
+      revision: beforeAuthoredFailure.revision + 1
+    });
+    assert.equal(putCount, authoredSaveCount + 2, "retry after service recovery performs one additional save");
+    assert.deepEqual(lastPut, expectedAuthoredCandidate,
+      "retry submits the unchanged authored candidate without reverting the user's text");
+    assert.deepEqual(current, expectedAuthoredReadback,
+      "successful retry persists the authored field and preserves the rest of the V5 document");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
+    await page.locator('[data-admin-tab="objects"]').click();
+    await page.locator("#objectSelector").selectOption("0");
+    assert.equal(await object.locator("[data-object-description]").inputValue(), authoredDescriptionValue,
+      "fresh Admin readback restores the saved authored content");
+    assert.equal(putCount, authoredSaveCount + 2, "reloading authored content performs no additional write");
+    console.log("M2D_ADMIN_AUTHORED_SAVE_FAILURE_RECOVERY PASS");
+
     // TST-021 / CMP-017: an empty optional stage stays disabled and explains why.
     await page.locator('[data-admin-tab="stages"]').click();
     const emptyAvailabilityPolicy = await page.evaluate(() =>
