@@ -3317,9 +3317,16 @@
           "detail": [
             "O gate proprietário tests/viewer-secondary-header-browser-gate.mjs agora cobre Espaço no botão Próxima, Enter em Anterior e, quando visível no breakpoint, Enter num ponto de vista. Cada ação confirma a vista ativa, aria-current e o contador. O head exato passou no workflow Development 13 run 47724534887 e no plano de impacto advisory run 47724534793. Artefato development-nav005-semantic-47724534887 retido como 16018578203, digest sha256:cfe4efc303d05426f61c198c8569f514df515162144995eaf204d07bc1844369. A suíte executou Chromium e WebKit em cinco larguras e dois temas, servindo o site estaticamente; o título [skip netlify] evitou Deploy Preview. Evidência de browser/DOM em branch candidata, sem integração ainda: não prova tecnologia assistiva, revisão visual, publicação hospedada ou fechamento de TST-021."
           ]
+        },
+        {
+          "source": "Product PR #905 exact-head fullscreen keyboard gate, d1375282e751a4fd6aa7c71b5281a95482db4783",
+          "sha": "d1375282e751a4fd6aa7c71b5281a95482db4783",
+          "detail": [
+            "O gate tests/home-hero-phone-geometry-browser.cjs usa o botão nativo de tela cheia por teclado nos dois contextos públicos: Enter entra e atualiza aria-pressed/rótulo; Espaço sai e restaura rótulo e foco. A API de fullscreen é simulada no fixture, portanto não é prova do fullscreen real do navegador nem de YouTube/tecnologia assistiva. No head exato passaram Mobile browser run 47725821494, Viewer NAV005 run 47725821421 e plano advisory run 47725821412. Artefato mobile-browser-47725821494 retido como 16019002952, digest sha256:d988924affe44992c36ac27f2a132450226a5e71985f175f0b3a5ffdb472696d. O gate usa fixture local e não gerou Deploy Preview; runtime permanece inalterado. TST-021 continua parcial."
+          ]
         }
       ],
-      "nextAction": "Escolher a próxima interação prioritária ainda descoberta e estender o gate proprietário existente; manter a prova DOM/browser separada de tecnologia assistiva e revisão visual."
+      "nextAction": "Reconciliar os itens remanescentes de TST-021 — nomes acessíveis, publicação/erros/status, tema, navegação privada e controles Admin desabilitados — contra os gates atuais antes de escolher o próximo recorte; manter prova DOM/browser distinta de tecnologia assistiva."
     },
     {
       "order": 72,
