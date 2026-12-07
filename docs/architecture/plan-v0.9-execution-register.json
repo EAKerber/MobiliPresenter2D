@@ -1343,9 +1343,14 @@
           "source": "Product PR #910 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "88cef745ffc6859ae0bda134952720af0f881511",
           "detail": "Assertion ID M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob bcfc108b1b0e204a80f5e3a320664ad579dd70b7 to the authored-object selector. Admin run #47741520419 emitted the marker and passed; Flow layout run #47741520341 and impact-plan run #47741520434 also passed at this exact head. Two object records retain separate title/description drafts through selection changes; no write occurs before Save; one V5 save and reload preserve both records while leaving the second object's untouched description unchanged. Local synthetic fixture only, not hosted Identity/Blob, Buyer lifecycle, screen-reader quality, or complete objective closure."
+        },
+        {
+          "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
+          "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
+          "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. The Admin object-selection draft assertion is one bounded E3 row; it does not establish complete matrix coverage."
+      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open."
     },
     {
       "order": 21,
@@ -3906,9 +3911,14 @@
           "source": "Product PR #798 merged into development; post-merge Deploy Preview V5/0.2 readback, 2026-12-02",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "GitHub readback confirms development=fbb5a4b4845dd736feffac26ab3885e1b71bdbfa, tree 70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc, exactly the same tree as PR #798 preview source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece. Netlify Deploy Preview 6b10415469f04a6e463ce286 (source 9cf0f1e, READY, fixture marker exact) was tested with authenticated Admin: initial version 1/OFF, ON saved/read back as version 2; raw GET /api/public-modules with X-Public-Modules-Version: 0.2 returned PublicModulePresentation2D 0.2, 7 modules, module-01 basePriceCents=90000, Cache-Control no-store,max-age=0. Headerless GET returned 0.1 with 7 modules and no basePriceCents. After OFF was saved/read back as version 3, the Viewer showed no price and both 0.2-request and headerless GETs returned 0.1 without basePriceCents. Negative checks on the same preview returned 406 for unsupported version, 400 for unsupported query, and 405 for POST. The separate development Branch Deploy observed at that time 6b1041eb832c761240ac3774 (source fbb5a4b, READY) has a separate deploy-scoped store with no published fixture; its public endpoint returned 503 public_modules_unavailable, consistent with fail-closed behavior and the fixture plugin being limited to Deploy Preview. This distinction does not invalidate the same-tree preview contract proof. Production and main were untouched; full ID criteria remain open."
+        },
+        {
+          "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
+          "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
+          "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
         }
       ],
-      "nextAction": "Complete the remaining Viewer consumer inventory and full DOM-012 DoD, including untested visibility/allowlist and consumer outcomes. The exact-tree preview now supplies one hosted price-consumer slice; reconcile main separately and do not infer production behavior."
+      "nextAction": "Continue the full Viewer consumer inventory and DOM-012 DoD. Exact-candidate Chromium/WebKit assertions now cover valid consumer rendering, hidden/unpublished links, HTTP failure, and unsupported DTO schema in loopback fixtures. Remaining hosted/public-consumer conditions where required, main reconciliation, and the rest of the contract/variant scope remain open; do not infer Production behavior."
     },
     {
       "order": 85,
