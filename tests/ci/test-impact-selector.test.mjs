@@ -549,8 +549,10 @@ test('Admin initial Configurator state maps to the Buyer saved-V5 consumer gate'
   const workflowPath = '.github/workflows/flow-layout-browser.yml';
   const execution = bundle.execution.find(entry => entry.workflow === workflowPath);
   assert(execution, 'saved Admin state to Buyer maps to the existing Flow browser gate');
+  assert(bundle.contract.includes('DOM-009 Admin-authored object content reaches the Buyer detail'));
   assert(execution.commands.includes('node tests/admin-v5-save-browser.cjs'));
   assert(execution.commands.includes('node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review'));
+  assert(bundle.paths.includes('app/styles.css'));
   const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
   for (const eventName of ['pull_request', 'push']) {
     const event = workflow.events.find(candidate => candidate.name === eventName);

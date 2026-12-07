@@ -146,6 +146,16 @@ async function main() {
       const authoredV5 = JSON.parse(fs.readFileSync(adminAuthoredV5Path, "utf8"));
       assert.equal(authoredV5.schemaVersion, administrationV5.SCHEMA);
       assert.deepEqual(administrationV5.validate(authoredV5, configuration, catalog, priceBook, scene), []);
+      const authoredObjectRecords = Object.entries(authoredV5.objects || {}).filter(([entityId, authoredObject]) => {
+        const defaults = v5.objects?.[entityId] || {};
+        return ["title", "description", "benefits", "components", "requirements"].some(field =>
+          JSON.stringify(authoredObject[field]) !== JSON.stringify(defaults[field])
+        );
+      });
+      assert.equal(authoredObjectRecords.length, 1, "Admin save fixture changes one object's public text fields");
+      const [authoredObjectId, authoredObject] = authoredObjectRecords[0];
+      assert.deepEqual(toPublishedBuyerPayload(authoredV5).displaySettings.objects[authoredObjectId], authoredObject,
+        "Buyer projection preserves all five Admin-authored public object fields");
       const authoredAssetRecords = Object.entries(authoredV5.objectAssets || {}).filter(([entityId, assets]) => {
         const defaults = v5.objectAssets?.[entityId] || {};
         return ["imageAsset", "detailImageAsset", "maskAsset"].every(field =>
@@ -177,8 +187,22 @@ async function main() {
         await detailImage.waitFor({ state: "attached" });
         assert.equal(await detailImage.getAttribute("src"), assetPaths.detailImageAsset,
           "the focused module detail renders the exact Admin-authored detailImageAsset");
+        await page.locator('#moduleList [data-select-entity="' + authoredObjectId + '"]').click();
+        const detail = page.locator("#moduleDetail");
+        await detail.locator(".module-detail__header h3").waitFor({ state: "visible" });
+        assert.equal(await detail.locator(".module-detail__header h3").textContent(), authoredObject.title,
+          "Buyer renders the Admin-authored title");
+        assert.equal(await detail.getByText(authoredObject.description, { exact: true }).count(), 1,
+          "Buyer renders the Admin-authored description");
+        assert.deepEqual(await detail.locator(".module-detail__benefits > li").allTextContents(), authoredObject.benefits,
+          "Buyer renders each Admin-authored benefit");
+        assert.deepEqual(await detail.locator(".module-detail__components > li").allTextContents(), authoredObject.components,
+          "Buyer renders each Admin-authored component");
+        assert.equal(await detail.locator(".module-detail__requirements").textContent(), authoredObject.requirements.join("\n"),
+          "Buyer renders every Admin-authored requirement on its own line");
+        console.log("M2D_BUYER_ADMIN_AUTHORED_OBJECT_CONTENT PASS");
         console.log("M2D_BUYER_ADMIN_AUTHORED_OBJECT_ASSETS PASS");
-        return { entityId, imageAsset: assetPaths.imageAsset, detailImageAsset: assetPaths.detailImageAsset, maskAsset: assetPaths.maskAsset };
+        return { entityId, authoredObjectId, authoredContent: authoredObject, imageAsset: assetPaths.imageAsset, detailImageAsset: assetPaths.detailImageAsset, maskAsset: assetPaths.maskAsset };
       });
     }
 

@@ -1544,7 +1544,7 @@
     if (reason === "requirement-hidden") {
       requirements.textContent = "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.";
     } else if (product.requirements.length) {
-      requirements.textContent = product.requirements[0];
+      requirements.textContent = product.requirements.join("\n");
     }
     title.id = "moduleDetailTitle";
     moduleDetail.setAttribute("aria-labelledby", title.id);
