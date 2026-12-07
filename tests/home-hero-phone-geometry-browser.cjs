@@ -179,6 +179,54 @@ async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
   }, { buttonSelector, targetSelector });
 }
 
+async function fullscreenKeyboardActions(page, buttonSelector, targetSelector) {
+  await page.evaluate(({ buttonSelector, targetSelector }) => {
+    const button = document.querySelector(buttonSelector);
+    const target = document.querySelector(targetSelector);
+    let active = null;
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => active
+    });
+    Object.defineProperty(target, "requestFullscreen", {
+      configurable: true,
+      value() {
+        active = target;
+        document.dispatchEvent(new Event("fullscreenchange"));
+        return Promise.resolve();
+      }
+    });
+    Object.defineProperty(document, "exitFullscreen", {
+      configurable: true,
+      value() {
+        active = null;
+        document.dispatchEvent(new Event("fullscreenchange"));
+        return Promise.resolve();
+      }
+    });
+  }, { buttonSelector, targetSelector });
+
+  const button = page.locator(buttonSelector);
+  await button.focus();
+  await page.keyboard.press("Enter");
+  const entered = await page.evaluate(({ buttonSelector, targetSelector }) => ({
+    active: document.fullscreenElement === document.querySelector(targetSelector),
+    pressed: document.querySelector(buttonSelector).getAttribute("aria-pressed"),
+    label: document.querySelector(buttonSelector).getAttribute("aria-label"),
+    focusRetained: document.activeElement === document.querySelector(buttonSelector)
+  }), { buttonSelector, targetSelector });
+
+  await page.keyboard.press("Space");
+  const exited = await page.evaluate(({ buttonSelector }) => ({
+    active: document.fullscreenElement === null,
+    pressed: document.querySelector(buttonSelector).getAttribute("aria-pressed"),
+    label: document.querySelector(buttonSelector).getAttribute("aria-label"),
+    focusRetained: document.activeElement === document.querySelector(buttonSelector)
+  }), { buttonSelector });
+
+  return { entered, exited };
+}
+
 async function main() {
   await fs.promises.mkdir(reportDir, { recursive: true });
   const origin = await startServer();
@@ -214,6 +262,10 @@ async function main() {
           assert.deepEqual(await fullscreenButtonActions(page, "#heroPhoneFullscreen", ".hero-phone-player"), {
             entered: true, exited: true, restoredLabel: fullscreenLabels.copy.open, restoredPressed: "false"
           }, context + " shared fullscreen button actions");
+          assert.deepEqual(await fullscreenKeyboardActions(page, "#heroPhoneFullscreen", ".hero-phone-player"), {
+            entered: { active: true, pressed: "true", label: fullscreenLabels.copy.close, focusRetained: true },
+            exited: { active: true, pressed: "false", label: fullscreenLabels.copy.open, focusRetained: true }
+          }, context + " Enter and Space fullscreen actions retain state and focus");
         }
         await page.evaluate(async () => {
           await document.fonts.ready;
@@ -363,6 +415,10 @@ async function main() {
       assert.deepEqual(await fullscreenButtonActions(howPage, "#howVideoFullscreen", ".video-embed"), {
         entered: true, exited: true, restoredLabel: fullscreenLabels.copy.open, restoredPressed: "false"
       }, "How it works shared fullscreen button actions");
+      assert.deepEqual(await fullscreenKeyboardActions(howPage, "#howVideoFullscreen", ".video-embed"), {
+        entered: { active: true, pressed: "true", label: fullscreenLabels.copy.close, focusRetained: true },
+        exited: { active: true, pressed: "false", label: fullscreenLabels.copy.open, focusRetained: true }
+      }, "How it works Enter and Space fullscreen actions retain state and focus");
       console.log("HOME_HERO_PHONE_FULLSCREEN_COPY_CASE PASS");
       console.log("HOW_IT_WORKS_FULLSCREEN_COPY_CASE PASS");
     } finally {
