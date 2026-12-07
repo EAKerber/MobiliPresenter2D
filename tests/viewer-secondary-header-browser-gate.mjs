@@ -156,9 +156,43 @@ for(const engine of [chromium,webkit]){
    const themeButton=page.locator(".viewer-header [data-ui-theme-toggle]");
    await themeButton.click();
    assert.notEqual(await page.locator("html").getAttribute("data-theme-mode"),theme);
+   const viewPanels=page.locator("#block-views .technical-view");
+   const viewDots=page.locator("#block-views .mobile-view-nav button");
+   const viewCounter=page.locator("#block-views .view-counter");
+   assert.ok(await viewPanels.count()>=3,"the keyboard fixture contains the published technical-view family");
+   assert.equal(await viewPanels.nth(0).getAttribute("aria-current"),"true");
+   const firstCounter=await viewCounter.textContent();
+   const nextView=page.locator("[data-view-next]");
+   await nextView.focus();
+   await page.keyboard.press("Space");
+   assert.equal(await viewPanels.nth(1).getAttribute("aria-current"),"true",
+     "Space advances the technical view from the focused native Next button");
+   assert.equal(await viewDots.nth(1).getAttribute("aria-current"),"true",
+     "keyboard navigation updates the current view dot");
+   assert.notEqual(await viewCounter.textContent(),firstCounter,
+     "keyboard navigation updates the visible view counter");
+   const counterAfterNext=await viewCounter.textContent();
+   const previousView=page.locator("[data-view-previous]");
+   await previousView.focus();
+   await page.keyboard.press("Enter");
+   assert.equal(await viewPanels.nth(0).getAttribute("aria-current"),"true",
+     "Enter returns to the first technical view from the focused Previous button");
+   assert.equal(await viewDots.nth(0).getAttribute("aria-current"),"true");
+   assert.equal(await viewCounter.textContent(),firstCounter,
+     "returning by keyboard restores the initial counter");
+   const viewDotNavigationVisible=await viewDots.first().isVisible();
+   if(viewDotNavigationVisible){
+    await viewDots.nth(2).focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await viewPanels.nth(2).getAttribute("aria-current"),"true",
+      "Enter selects a technical view from the focused native view dot");
+    assert.equal(await viewDots.nth(2).getAttribute("aria-current"),"true");
+    assert.notEqual(await viewCounter.textContent(),counterAfterNext,
+      "selecting a later view updates the visible counter");
+   }
    assert.deepEqual(errors,[]);
    const scenario={engine:engine.name(),width,theme,nav:true,secondary:true,themeInside:true,detailHeadings:true,
-     singleRow:true,keyboard:true,outsideClick:true,errors:0};
+     singleRow:true,keyboard:true,viewKeyboard:true,viewDotNavigationVisible,outsideClick:true,errors:0};
    results.push(scenario);
    if(width===320||width===1366){
      await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed.png",closed);
