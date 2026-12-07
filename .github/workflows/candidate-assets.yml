@@ -13,6 +13,7 @@ on:
       - 'tools/variant_fidelity_manifest.js'
       - 'tools/render_variant_fidelity.py'
       - 'tools/validate_approved_stone.py'
+      - 'tools/build_stone_backing.py'
       - 'tools/validate_approved_faucet.py'
       - 'tools/validate_approved_range.py'
       - 'tools/validate_candidate_assets.py'
@@ -33,6 +34,9 @@ on:
       - 'tests/test_gap_pixel_gate.py'
       - 'tests/test_faucet_edge.py'
       - 'tests/test_mask_semantics.py'
+      - 'tests/test_stone_backing.py'
+      - 'tests/test_stone_cleanplate.py'
+      - 'tests/test_stone_surface_masks.py'
       - 'tests/validate-exposed-side-pixels.py'
       - '.github/workflows/candidate-assets.yml'
   push:
@@ -48,6 +52,7 @@ on:
       - 'tools/variant_fidelity_manifest.js'
       - 'tools/render_variant_fidelity.py'
       - 'tools/validate_approved_stone.py'
+      - 'tools/build_stone_backing.py'
       - 'tools/validate_approved_faucet.py'
       - 'tools/validate_approved_range.py'
       - 'tools/validate_candidate_assets.py'
@@ -68,6 +73,9 @@ on:
       - 'tests/test_gap_pixel_gate.py'
       - 'tests/test_faucet_edge.py'
       - 'tests/test_mask_semantics.py'
+      - 'tests/test_stone_backing.py'
+      - 'tests/test_stone_cleanplate.py'
+      - 'tests/test_stone_surface_masks.py'
       - 'tests/validate-exposed-side-pixels.py'
       - '.github/workflows/candidate-assets.yml'
   workflow_dispatch:
@@ -149,3 +157,61 @@ jobs:
             echo "Mask semantics or exposed-side pixel validation failed." >&2
             exit 1
           fi
+
+  historical-stone-replay:
+    name: Historical stone replay (d324eb0)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          ref: d324eb0bdcf56be343712946189d3007e896f901
+          path: historical
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image tooling
+        run: python -m pip install -r candidate/tools/requirements.txt
+      - name: Overlay only replay implementation and assertions
+        run: |
+          cp candidate/tools/build_stone_backing.py historical/tools/build_stone_backing.py
+          cp candidate/tests/test_stone_backing.py historical/tests/test_stone_backing.py
+          cp candidate/tests/test_stone_cleanplate.py historical/tests/test_stone_cleanplate.py
+          cp candidate/tests/test_stone_surface_masks.py historical/tests/test_stone_surface_masks.py
+      - name: Replay pinned historical assets
+        working-directory: historical
+        run: python -m unittest tests.test_mask_semantics tests.test_stone_backing tests.test_stone_cleanplate tests.test_stone_surface_masks
+      - name: Record replay provenance
+        env:
+          CANDIDATE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/tst018-replay"
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path('candidate')
+          overlays = [
+              'tools/build_stone_backing.py',
+              'tests/test_stone_backing.py',
+              'tests/test_stone_cleanplate.py',
+              'tests/test_stone_surface_masks.py',
+          ]
+          receipt = {
+              'schemaVersion': 'TST-018.HistoricalReplayReceipt/1',
+              'status': 'PASS',
+              'candidateSha': os.environ['CANDIDATE_SHA'],
+              'historicalSourceSha': 'd324eb0bdcf56be343712946189d3007e896f901',
+              'testCommand': 'python -m unittest tests.test_mask_semantics tests.test_stone_backing tests.test_stone_cleanplate tests.test_stone_surface_masks',
+              'overlays': {path: hashlib.sha256((root / path).read_bytes()).hexdigest() for path in overlays},
+              'limits': ['Historical replay only; it does not approve current assets or semantic review.'],
+          }
+          Path(os.environ['RUNNER_TEMP'], 'tst018-replay', 'receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tst018-historical-replay-${{ github.run_id }}
+          path: ${{ runner.temp }}/tst018-replay/receipt.json
+          if-no-files-found: error

@@ -1,4 +1,5 @@
 import copy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -32,15 +33,30 @@ class StoneSurfaceMasksTests(unittest.TestCase):
         self.assertGreater(Image.open(self.output/'stone-03-exposed-backsplash.png').getpixel((1120,535)),0)
 
     def test_reproducible_disjoint_masks_within_owner_alpha(self):
+        expected=json.loads((ROOT/'review-assets/stone-masks/generated/report.json').read_text())
+        expected_by_file={row['file']:row['sha256'] for row in expected['records']}
         for asset in self.config['assets']:
             alpha=Image.open(ROOT/asset['path']).convert('RGBA').getchannel('A')
             occupied=Image.new('L',alpha.size)
             for record in (r for r in self.report['records'] if r['asset']==asset['id']):
-                mask=Image.open(self.output/record['file'])
-                self.assertEqual(sha(self.output/record['file']),sha(ROOT/'review-assets/stone-masks/generated'/record['file']))
-                self.assertIsNone(ImageChops.subtract(mask,alpha).getbbox())
-                self.assertIsNone(ImageChops.multiply(mask,occupied).getbbox())
-                occupied=ImageChops.lighter(occupied,mask.point(lambda v:255 if v else 0))
+                reference_path=ROOT/'review-assets/stone-masks/generated'/record['file']
+                self.assertEqual(sha(reference_path),expected_by_file[record['file']])
+                with Image.open(self.output/record['file']) as mask, Image.open(reference_path) as reference:
+                    self.assertEqual(mask.mode,reference.mode)
+                    self.assertEqual(mask.size,reference.size)
+                    self.assertEqual(mask.tobytes(),reference.tobytes())
+                    self.assertIsNone(ImageChops.subtract(mask,alpha).getbbox())
+                    self.assertIsNone(ImageChops.multiply(mask,occupied).getbbox())
+                    occupied=ImageChops.lighter(occupied,mask.point(lambda v:255 if v else 0))
+
+    def test_build_report_pins_canonical_config_and_keeps_historical_pin_separate(self):
+        canonical_config_sha=hashlib.sha256(json.dumps(self.config,sort_keys=True).encode()).hexdigest()
+        historical=json.loads((ROOT/'review-assets/stone-masks/generated/report.json').read_text())
+        self.assertEqual(self.report['configSha256'],canonical_config_sha)
+        self.assertEqual(historical['configSha256'],'40d3c2a237c51455ad39a2410c3d66690b1281854a4fc2f4e89e5218709a6c36')
+        self.assertNotEqual(historical['configSha256'],canonical_config_sha)
+        self.assertEqual(historical['semanticApproval'],'PENDING')
+        self.assertFalse(historical['runtimeInstalled'])
 
     def test_approved_materializer_bridges_require_both_hosts(self):
         both={'module-02','module-03'}

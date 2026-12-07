@@ -6,7 +6,19 @@ from PIL import Image, ImageChops, ImageDraw
 ROOT=Path(__file__).resolve().parents[1]
 RECORD=ROOT/'review-assets/approved/stone-components'
 SIZE=(1536,1024)
-from render_variant_fidelity import render_case
+if __package__:
+    from .render_variant_fidelity import render_case
+else:
+    from render_variant_fidelity import render_case
+
+
+def source_sha256(path):
+    """Hash text sources with canonical LF endings; preserve binary bytes exactly."""
+    path=Path(path)
+    data=path.read_bytes()
+    if path.suffix.lower() in {'.json','.js'}:
+        data=data.replace(b'\r\n',b'\n')
+    return hashlib.sha256(data).hexdigest()
 
 
 def approved_patches():
@@ -18,7 +30,7 @@ def approved_patches():
         # validate the current cooktop through the package and asset manifests.
         if path == 'app/assets/kitchen/overlays/approved-stone-02.png':
             continue
-        assert hashlib.sha256((ROOT/path).read_bytes()).hexdigest()==digest, 'approved source drift: '+path
+        assert source_sha256(ROOT/path)==digest, 'approved source drift: '+path
     assets=ROOT/'app/assets/kitchen/overlays'
     tech=json.loads((ROOT/'app/data/technical-data.json').read_text())
     current={}
@@ -47,7 +59,7 @@ def entity_alpha(entity):
 def material_inputs(out):
     source=ROOT/'app/data/stone-data.js'
     receipt=json.loads((ROOT/'app/reports/hot-swap-integration.json').read_text())
-    assert hashlib.sha256(source.read_bytes()).hexdigest()==receipt['stoneDataSha256'], 'hot-swap stone inputs changed'
+    assert source_sha256(source)==receipt['stoneDataSha256'], 'hot-swap stone inputs changed'
     bundled=json.loads(source.read_text().removeprefix('window.CASA_STONE_DATA = ').strip().removesuffix(';'))
     out.mkdir(parents=True,exist_ok=True)
     for case_id,inputs in bundled.items():
