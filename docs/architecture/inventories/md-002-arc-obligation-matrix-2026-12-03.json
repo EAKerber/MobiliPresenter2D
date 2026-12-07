@@ -898,11 +898,11 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7"
+          "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "215e31b5b98cae728daab2390e175cae43bf55f8"
+          "blobSha": "ef6d9458cbc5d2ec6786e46284932d201aea0a29"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -920,7 +920,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "a8920a6666b6b590f4aa1059080cf2b57589f303"
+          "blobSha": "5a2d99dec4ee9d358b15a062a06605c13d2f5cfb"
         }
       ],
       "state": "partial",
@@ -967,7 +967,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
+              "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -977,7 +977,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "215e31b5b98cae728daab2390e175cae43bf55f8",
+              "blobSha": "ef6d9458cbc5d2ec6786e46284932d201aea0a29",
               "scope": "Historical browser run used an intercepted route; not a provider-backed request."
             },
             {
@@ -1074,7 +1074,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
+          "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         }
       ],
@@ -1130,7 +1130,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
+              "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
               "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
             }
           ]
