@@ -496,16 +496,19 @@
       "contract": [
         "DOM-001 Admin-authored initial Configurator state",
         "DOM-009 Admin-authored object content reaches the Buyer detail",
-        "TST-002 Admin save/readback to Buyer consumer"
+        "TST-002 Admin save/readback to Buyer consumer",
+        "DOM-001 Admin-authored nominal module dimensions reach Buyer detail"
       ],
       "consumer": [
         "V5 Admin initial-state controls",
-        "Buyer module inclusion and detail content"
+        "Buyer module inclusion and detail content",
+        "Buyer nominal dimensions and technical facts"
       ],
       "risks": [
         "Viewer visibility is mistaken for Configurator inclusion",
         "Admin-saved initial selection is lost in Buyer projection",
-        "Admin-authored public object fields are omitted from the Buyer detail"
+        "Admin-authored public object fields are omitted from the Buyer detail",
+        "Buyer nominal dimensions are replaced with catalog defaults or dropped before technical facts render"
       ],
       "paths": [
         "app/core/administration-v5.js",
@@ -523,7 +526,7 @@
             "node tests/admin-v5-save-browser.cjs",
             "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
           ],
-          "assertion": "The Admin native-V5 save/readback fixture deliberately separates Configurator inclusion from Viewer visibility and authors one object's five public text fields; Buyer must use the saved Configurator value and render the authored title, description, benefits, components, and requirement."
+          "assertion": "The Admin native-V5 save/readback fixture separates Configurator inclusion from Viewer visibility and authors an object's public text and nominal dimensions; Buyer must render the saved inclusion, public fields, and exact nominal width, height, and depth."
         }
       ]
     }
