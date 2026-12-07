@@ -1333,9 +1333,14 @@
           "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
           "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
           "detail": "Assertion ID M2D_ADMIN_AUTHORED_SAVE_FAILURE_RECOVERY maps tests/admin-v5-save-browser.cjs to Admin V5 draft/save behavior (DOM-009/CMP-017) and accessible feedback (TST-021); risk is false success or loss/alteration of authored data during transient service failure; consumer is /admin object description; state is 503 then retry; fixture is a local V5 stub; trigger is Admin hierarchy browser PR run 47736612877 on source-exact test blob 65757298d5d8e9f43d22f954c583d07ca1d84acf; negative assertions verify persisted state is unchanged after failure. This is an E3 browser fixture, not hosted Identity/Blob evidence."
+        },
+        {
+          "source": "Product PR #908 Admin browser, Flow layout browser, and test-impact gates",
+          "sha": "604b7c2a1aed4cfd52d58e095cf84614948f7bcd",
+          "detail": "Assertion ID M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob 6a1055f04a227491387c30a101dc3cd8a22415e0 to the Admin object-description draft. Run #47739151673 passed and emitted the tab-preservation and existing save-recovery markers; Flow layout run #47739151681 and impact-plan run #47739151708 also passed at this exact head. Switching to Stages and back causes no PUT, keeps the authored text, and leaves persisted V5 unchanged until explicit Save; the existing failure/retry/readback/reload path remains in the same test. This is local synthetic Identity/storage evidence only, not hosted Identity/Blob, Buyer lifecycle, screen-reader, or complete objective closure."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families; this Admin authored-field recovery assertion is one bounded E3 row and does not establish complete matrix coverage."
+      "nextAction": "Continue mapping uncovered critical families. The Admin tab-switch draft-loss assertion is one bounded E3 row; it does not establish complete matrix coverage."
     },
     {
       "order": 21,
@@ -3621,9 +3626,14 @@
           "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
           "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
           "detail": "Authored object description is exercised through draft, failed save, unchanged V5, retry, and fresh readback on the native Admin V5 fixture. This adds a distinct authored-field recovery path; it does not complete the remaining Admin tabs, fields, routes, or hosted provider behavior."
+        },
+        {
+          "source": "Product PR #908 Admin browser, Flow layout browser, and test-impact gates",
+          "sha": "604b7c2a1aed4cfd52d58e095cf84614948f7bcd",
+          "detail": "Assertion ID M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob 6a1055f04a227491387c30a101dc3cd8a22415e0 to the Admin object-description draft. Run #47739151673 passed and emitted the tab-preservation and existing save-recovery markers; Flow layout run #47739151681 and impact-plan run #47739151708 also passed at this exact head. Switching to Stages and back causes no PUT, keeps the authored text, and leaves persisted V5 unchanged until explicit Save; the existing failure/retry/readback/reload path remains in the same test. This is local synthetic Identity/storage evidence only, not hosted Identity/Blob, Buyer lifecycle, screen-reader, or complete objective closure."
         }
       ],
-      "nextAction": "Continue remaining authored fields, validation, tab-preservation and consumer gaps; keep the positive hosted Identity/Blob and Buyer lifecycle proof separate."
+      "nextAction": "Continue the remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
     },
     {
       "order": 80,
@@ -4052,7 +4062,7 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "done",
+      "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
       "main": "unknown",
@@ -4203,9 +4213,14 @@
           "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
           "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
           "detail": "The Admin browser gate now distinguishes a failed save of authored object content from publication controls: it verifies the typed draft remains in the editor, failure feedback is exposed through the polite live region, a 503 does not mutate persisted V5, retry persists the same candidate, and reload reads it back. This is one error/recovery family only; it does not authorize a shared visual primitive for controls with different domain meanings."
+        },
+        {
+          "source": "Product PR #908 Admin browser, Flow layout browser, and test-impact gates",
+          "sha": "604b7c2a1aed4cfd52d58e095cf84614948f7bcd",
+          "detail": "Assertion ID M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob 6a1055f04a227491387c30a101dc3cd8a22415e0 to the Admin object-description draft. Run #47739151673 passed and emitted the tab-preservation and existing save-recovery markers; Flow layout run #47739151681 and impact-plan run #47739151708 also passed at this exact head. Switching to Stages and back causes no PUT, keeps the authored text, and leaves persisted V5 unchanged until explicit Save; the existing failure/retry/readback/reload path remains in the same test. This is local synthetic Identity/storage evidence only, not hosted Identity/Blob, Buyer lifecycle, screen-reader, or complete objective closure."
         }
       ],
-      "nextAction": "Continue remaining Admin control families by semantic owner; retain distinct controls for preference, visibility and eligibility. This exact browser slice adds one save-error state and does not complete all families."
+      "nextAction": "Continue remaining Admin control families by semantic owner; retain distinct controls for preference, availability and eligibility. This exact slice covers authored draft preservation across tab switches, not all control families."
     },
     {
       "order": 92,

@@ -1426,7 +1426,17 @@ async function main() {
     const authoredDescriptionValue = "Descrição revisada após falha temporária";
     const authoredSaveCount = putCount;
     await authoredDescription.fill(authoredDescriptionValue);
+    const tabSwitchWriteCount = putCount;
+    await page.locator('[data-admin-tab="stages"]').click();
+    assert.equal(putCount, tabSwitchWriteCount, "switching Admin tabs does not persist authored content");
+    await page.locator('[data-admin-tab="objects"]').click();
+    await page.locator("#objectSelector").selectOption("0");
+    assert.equal(await authoredDescription.inputValue(), authoredDescriptionValue,
+      "authored content draft survives switching away from and back to its tab");
+    assert.deepEqual(current, beforeAuthoredFailure,
+      "switching tabs leaves the persisted V5 fixture unchanged until explicit Save");
     assert.equal(putCount, authoredSaveCount, "authored content stays in the local draft before Save");
+    console.log("M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION PASS");
     failNextV5SaveWithServiceUnavailable = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("temporariamente indisponível"));

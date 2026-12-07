@@ -884,7 +884,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "65757298d5d8e9f43d22f954c583d07ca1d84acf"
+          "blobSha": "6a1055f04a227491387c30a101dc3cd8a22415e0"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -953,7 +953,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "65757298d5d8e9f43d22f954c583d07ca1d84acf",
+              "blobSha": "6a1055f04a227491387c30a101dc3cd8a22415e0",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1060,8 +1060,8 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "65757298d5d8e9f43d22f954c583d07ca1d84acf",
-          "scope": "Admin V5 authored-content save, transient 503 recovery, retry, and fresh readback; browser fixture only, not hosted Identity/Blob."
+          "blobSha": "6a1055f04a227491387c30a101dc3cd8a22415e0",
+          "scope": "Local Admin V5 browser fixture verifies draft-only edits survive tab switching without a write, explicit Save, transient 503 recovery/retry, and fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         }
       ],
       "workflows": [
@@ -1079,8 +1079,8 @@
         }
       ],
       "state": "partial",
-      "gap": "The Admin V5 authored-content draft has exact-head browser evidence for transient 503 recovery, retry and readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
-      "next": "Reuse the authored-content failure/recovery assertion in the Admin gate; continue hosted provider-backed and separate Buyer lifecycle proof.",
+      "gap": "The Admin V5 authored-content draft now has exact-head browser evidence for surviving a tab switch without a write, transient 503 recovery, retry and readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
+      "next": "Continue remaining authored fields, validation and consumer gaps; keep hosted Identity/Blob persistence and the separate Buyer grant/session journey distinct.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
       "obligationSlices": [
@@ -1090,7 +1090,7 @@
             "ARC-12"
           ],
           "canonicalDenominator": false,
-          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: the domain normalizes and validates the document; explicit Save performs a revision and ETag compare-and-set, then verifies readback; a fresh Admin load restores the persisted values. This does not include a real hosted Identity/Blob provider or Buyer grant/session.",
+          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: the domain normalizes and validates the document; explicit Save performs a revision and ETag compare-and-set, then verifies readback; a fresh Admin load restores persisted values; and switching tabs preserves unsaved authored text until Save. This does not include a real hosted Identity/Blob provider or Buyer grant/session.",
           "steps": [
             {
               "role": "V5 domain normalization and semantic validation",
@@ -1116,8 +1116,8 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "65757298d5d8e9f43d22f954c583d07ca1d84acf",
-              "scope": "Browser fixture with synthetic Identity/storage verifies draft-only edits, explicit Save, HTTP 422 rejection, stale 409 conflict, transient 503 recovery/retry with fixture restoration, readback failure handling and fresh Admin reload. It does not prove hosted provider persistence."
+              "blobSha": "6a1055f04a227491387c30a101dc3cd8a22415e0",
+              "scope": "Local Admin V5 browser fixture verifies draft-only edits survive tab switching without a write, explicit Save, transient 503 recovery/retry, and fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
             }
           ]
         }
