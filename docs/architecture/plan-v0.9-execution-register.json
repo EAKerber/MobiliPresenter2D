@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07 02:38",
+  "updatedAt": "2026-12-07T18:22:54.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1348,6 +1348,11 @@
           "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
           "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
           "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
+        },
+        {
+          "source": "Product Buyer authored-copy endpoint DTO slice",
+          "sha": "c40268200900fdad5373657cc0662e3645475eb4",
+          "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial."
         }
       ],
       "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open."
@@ -2133,7 +2138,7 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
@@ -2283,6 +2288,11 @@
           "source": "Admin autenticado no Netlify Deploy Preview #634; leitura por UI após salvar e recarregar",
           "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
           "detail": "No deploy-preview #634, a opção “Mostrar preços base no Viewer” iniciou OFF na versão 21. ON foi publicada; após recarregar, permaneceu ON na versão 22. Em seguida OFF foi publicada; após recarregar, permaneceu OFF na versão 23. O código exato do preview usa getDeployStore para contextos não production e getStore apenas em production (configuration.mjs blob 2bd8ec2fe0adb6b861b819d40f5b4285450f1051); a documentação Netlify define getDeployStore como escopo específico do deploy. Isso demonstra readback persistente do toggle na prévia, sem escrita no armazenamento de produção. Não foi lida a API pública nem verificado o Viewer renderizado; isso não prova o caminho Buyer."
+        },
+        {
+          "source": "Product Buyer authored-copy endpoint DTO slice",
+          "sha": "c40268200900fdad5373657cc0662e3645475eb4",
+          "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial."
         }
       ],
       "nextAction": "A prévia #634 agora comprova readback persistente ON/OFF do controle de preço após recarga, isolado no armazenamento daquele deploy. Continuar os controles Admin restantes, compatibilidade de outros campos, rotas/consumidores não provados e evidência hospedada Buyer de Identity/Blob; manter DOM-001 partial."
@@ -3581,7 +3591,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -3646,6 +3656,11 @@
           "source": "Product PR #910 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "88cef745ffc6859ae0bda134952720af0f881511",
           "detail": "Assertion ID M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob bcfc108b1b0e204a80f5e3a320664ad579dd70b7 to the authored-object selector. Admin run #47741520419 emitted the marker and passed; Flow layout run #47741520341 and impact-plan run #47741520434 also passed at this exact head. Two object records retain separate title/description drafts through selection changes; no write occurs before Save; one V5 save and reload preserve both records while leaving the second object's untouched description unchanged. Local synthetic fixture only, not hosted Identity/Blob, Buyer lifecycle, screen-reader quality, or complete objective closure."
+        },
+        {
+          "source": "Product Buyer authored-copy endpoint DTO slice",
+          "sha": "c40268200900fdad5373657cc0662e3645475eb4",
+          "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial."
         }
       ],
       "nextAction": "Continue remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
