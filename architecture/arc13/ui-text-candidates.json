@@ -12192,21 +12192,24 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "product.requirements[0]",
+      "expression": "product.requirements.join(\"\\n\")",
       "value": null,
-      "literalSegments": [],
+      "literalSegments": [
+        "\n"
+      ],
       "constantCandidates": [],
       "classification": "unreviewed",
       "classificationHints": [
         "visible-or-accessible-ui",
-        "possible-product-or-v5-content"
+        "possible-product-or-v5-content",
+        "punctuation-in-dynamic-text"
       ],
       "owner": "config",
       "routeConsumers": [
         "/config/"
       ],
       "sourceSha256": "dbe7bf081f6958b18c72275e86c02305c653b7a208c289841518dae61a9f7479",
-      "id": "57a5743b3cb89d38"
+      "id": "601336b0a49b9c25"
     },
     {
       "source": "app/app.js",
