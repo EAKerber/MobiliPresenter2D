@@ -513,11 +513,12 @@ test('Admin hierarchy edit and V5 round-trip changes select the existing browser
     'tests/admin-v5-save-browser.cjs'
   ];
   const selection = selectBundles(focusedPaths, map);
-  assert.deepEqual(ids(selection), ['admin-hierarchy-editing']);
+  assert.deepEqual(ids(selection), ['admin-hierarchy-editing', 'admin-initial-state-buyer-consumer'],
+    'the Admin V5 fixture feeds both hierarchy persistence and the Buyer consumer contract');
   assert.equal(selection.fallback.enabled, false);
   assert.deepEqual(selection.unknownPaths, []);
 
-  const bundle = selection.selectedBundles[0];
+  const bundle = selection.selectedBundles.find(entry => entry.id === 'admin-hierarchy-editing');
   const workflowPath = '.github/workflows/admin-hierarchy-browser.yml';
   const execution = bundle.execution.find((entry) => entry.workflow === workflowPath);
   assert(execution, 'hierarchy round-trip maps to the existing Admin browser gate');
@@ -537,6 +538,27 @@ test('Admin hierarchy edit and V5 round-trip changes select the existing browser
     assert(workflow.commands.some((entry) => entry.command.includes(command)),
       workflowPath + ' must run mapped command: ' + command);
   }
+});
+
+test('Admin initial Configurator state maps to the Buyer saved-V5 consumer gate', () => {
+  const selection = selectBundles(['tests/buyer-v5-browser.cjs'], map);
+  assert(selection.selectedBundles.some(bundle => bundle.id === 'admin-initial-state-buyer-consumer'));
+  assert.equal(selection.fallback.enabled, false);
+  assert.deepEqual(selection.unknownPaths, []);
+  const bundle = selection.selectedBundles.find(entry => entry.id === 'admin-initial-state-buyer-consumer');
+  const workflowPath = '.github/workflows/flow-layout-browser.yml';
+  const execution = bundle.execution.find(entry => entry.workflow === workflowPath);
+  assert(execution, 'saved Admin state to Buyer maps to the existing Flow browser gate');
+  assert(execution.commands.includes('node tests/admin-v5-save-browser.cjs'));
+  assert(execution.commands.includes('node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review'));
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event, workflowPath + ' must retain ' + eventName);
+    assert(event.paths.includes('tests/buyer-v5-browser.cjs'));
+    assert(event.paths.includes('tests/admin-v5-save-browser.cjs'));
+  }
+  assert.deepEqual(workflow.events.find(event => event.name === 'push').branches, ['main']);
 });
 
 test('Admin and Identity policy changes retain their distinct access and configuration contracts', () => {

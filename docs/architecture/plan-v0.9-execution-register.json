@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T17:39:56Z",
+  "updatedAt": "2026-12-07T18:01:46.223Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1348,9 +1348,14 @@
           "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
           "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
           "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
+        },
+        {
+          "source": "Product PR #915 cumulative Buyer initial-state consumer slice; exact test source blob",
+          "sha": "9303548a10dd917d4303fbbe44818333c4ea4728",
+          "detail": "Adds one assertion-to-contract-to-risk row: confusing Viewer visibility with the Configurator initial selection, checked at the rendered Buyer control through the saved V5 fixture and an existing reachable workflow. TST-002 remains partial; other Admin/Buyer/session/workflow families and the full DoD remain open. Local-only bounded Admin-to-Buyer slice: the saved Admin V5 fixture intentionally distinguishes initialState.entities[module-01] from viewerEntities[module-01], and Buyer must initialize the module inclusion control from entities. M2D Operations maps this consumer to the existing Flow layout browser gate. Local impact-selector tests passed 28/28 and MD-002 pin validation passed 1/1. The changed Buyer browser assertion has not yet run in a browser on this head; hosted Identity/Blob, remaining fields/routes, and full objective DoD remain open."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open."
+      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open. For the new Buyer initial-state assertion, run the existing Flow layout browser gate on the exact PR head and retain its artifact; continue the remaining consumers and criteria."
     },
     {
       "order": 21,
@@ -2288,9 +2293,14 @@
           "source": "Product PR #915 exact-head implementation and browser evidence; Admin-to-Buyer hierarchy fixture",
           "sha": "2fe7a3f203cd5c5e8bafced9c21005dd5077ae5c",
           "detail": "Bounded implementation for the DOM-001 Admin hierarchy to Buyer consumer seam, also mapped to TST-002. The Buyer flow reconciler finds the unique rendered semantic section across its stage and reparents it into the Admin-authored destination group, preserving its interactive adapter. The Admin V5 browser exports the exact persisted hierarchy after section transfer, explicit save, and fresh reload; the Buyer V5 browser consumes that fixture through the published projection and verifies group order, section placement, exact item ownership, and the handles-all options adapter under stone exactly once and absent from its former group. On tested PR head 2fe7a3f203cd5c5e8bafced9c21005dd5077ae5c, Flow layout browser run 47880356102 passed with artifact 16088280844 (sha256 c69a0f61ea9bd46b393bb3e312c1881038e169e577236016bc6c0602557a1c82); Admin hierarchy browser run 47880356031 passed with artifact 16086287986 (sha256 f201382adea1dc6dd3c51881c46d65e22afda78a3c20ae194e7faa119bcf5d83). Development impact plan run 47880356080 and ARC-13 determinism run 47880356420 passed; all 14 workflows triggered by the runtime change passed. Local node checks and the MD-002 matrix test pass. Playwright and the ARC-13 Acorn dependency are unavailable locally; Actions verified both browser behavior and deterministic ARC-13 report generation. CI uses a local Buyer fixture and stubbed/in-memory Admin persistence, not hosted Identity/Blob. Keep DOM-001 and TST-002 partial."
+        },
+        {
+          "source": "Product PR #915 cumulative Buyer initial-state consumer slice; exact test source blob",
+          "sha": "9303548a10dd917d4303fbbe44818333c4ea4728",
+          "detail": "Extends the executable V5 consumer inventory by proving the distinction between Configurator inclusion and public Viewer visibility for one saved module. DOM-001 remains partial; this is not a complete field, route, default, compatibility, or hosted persistence inventory. Local-only bounded Admin-to-Buyer slice: the saved Admin V5 fixture intentionally distinguishes initialState.entities[module-01] from viewerEntities[module-01], and Buyer must initialize the module inclusion control from entities. M2D Operations maps this consumer to the existing Flow layout browser gate. Local impact-selector tests passed 28/28 and MD-002 pin validation passed 1/1. The changed Buyer browser assertion has not yet run in a browser on this head; hosted Identity/Blob, remaining fields/routes, and full objective DoD remain open."
         }
       ],
-      "nextAction": "Continue DOM-001 through the remaining prioritized Admin field/route and compatibility inventory, then plan hosted Buyer Identity/Blob and other TST-002 consumer-family evidence. The hierarchy transfer seam is verified, but DOM-001 and TST-002 remain partial."
+      "nextAction": "Continue DOM-001 through the remaining prioritized Admin field/route and compatibility inventory, then plan hosted Buyer Identity/Blob and other TST-002 consumer-family evidence. The hierarchy transfer seam is verified, but DOM-001 and TST-002 remain partial. For the new Buyer initial-state assertion, run the existing Flow layout browser gate on the exact PR head and retain its artifact; continue the remaining consumers and criteria."
     },
     {
       "order": 36,

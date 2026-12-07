@@ -354,11 +354,19 @@ async function main() {
       assert.equal(authoredPricing.pricing.roles.itemBase["module-01"]?.type, "amount");
       assert.equal(authoredPricing.pricing.roles.itemBase["module-01"]?.cents, 123456,
         "Buyer consumes the exact itemBase value saved and read back by Admin");
+      assert.notEqual(authoredPricing.initialState.entities["module-01"],
+        authoredPricing.initialState.viewerEntities["module-01"],
+        "Admin readback fixture deliberately separates Configurator inclusion from Viewer visibility");
       console.log("M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS");
     } else {
       authoredPricing.pricing.roles.itemBase["module-01"] = { type: "amount", cents: 123456 };
     }
     await openFixture("authoredPricing", authoredPricing, async page => {
+      if (adminAuthoredFixturePath) {
+        const initialToggle = page.locator('[data-module-toggle="module-01"]');
+        assert.equal(await initialToggle.isChecked(), authoredPricing.initialState.entities["module-01"],
+          "Buyer initial inclusion follows Admin-saved Configurator state, not Viewer visibility");
+      }
       await page.locator('#moduleList [data-select-entity="module-01"]').click();
       const renderedBaseAmount = page.locator(".module-detail__price-breakdown dd strong").first();
       await renderedBaseAmount.waitFor({ state: "visible" });

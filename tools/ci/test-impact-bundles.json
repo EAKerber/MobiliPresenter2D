@@ -280,6 +280,39 @@
       ]
     },
     {
+      "id": "admin-initial-state-buyer-consumer",
+      "contract": [
+        "DOM-001 Admin-authored initial Configurator state",
+        "TST-002 Admin save/readback to Buyer consumer"
+      ],
+      "consumer": [
+        "V5 Admin initial-state controls",
+        "Buyer module inclusion controls"
+      ],
+      "risks": [
+        "Viewer visibility is mistaken for Configurator inclusion",
+        "Admin-saved initial selection is lost in Buyer projection"
+      ],
+      "paths": [
+        "app/core/administration-v5.js",
+        "app/core/published-buyer-projection.js",
+        "app/app.js",
+        "tests/admin-v5-save-browser.cjs",
+        "tests/buyer-v5-browser.cjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/flow-layout-browser.yml",
+          "scope": "pull_request; local V5 loopback only",
+          "commands": [
+            "node tests/admin-v5-save-browser.cjs",
+            "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+          ],
+          "assertion": "One Admin native-V5 save/readback fixture deliberately separates Configurator inclusion from Viewer visibility; Buyer must initialize the module toggle from the saved Configurator value."
+        }
+      ]
+    },
+    {
       "id": "v5-normal-save-concurrency",
       "contract": [
         "DOM-004 concurrent configuration edits",
