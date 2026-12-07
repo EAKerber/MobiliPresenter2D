@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T20:21:43.148Z",
+  "updatedAt": "2026-12-07T20:57:59.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3140,6 +3140,11 @@
           "detail": [
             "Identidade de tema e ativos de marca confirmada em main/development; leitura cobre usos públicos, Viewer e fonte de Admin/Access/Config. Dimensões intrínsecas, falhas, favicon e runtime privado seguem sem prova."
           ]
+        },
+        {
+          "source": "Product CMP-008 Admin brand fallback and theme-shell contract candidate",
+          "sha": "7179c89cf016122767a1a506a78f6af428dd3c5e",
+          "detail": "From exact Product development base 19cfa518b7536b4728b86ec66c2d0d77ce98e241: app/admin.html blob 37f7a7a32b28a9f879516df063fd8d779f4aa774 changes the initial brand source from logo-dark to logo-light, matching its declared light-theme asset. The theme contract blob 7179c89cf016122767a1a506a78f6af428dd3c5e is extended to assert every theme-aware shell initially uses its approved light asset before theme bootstrap. This is a bounded Admin fallback candidate; the Configurator HTML in both main and development already names logo-light, so this does not explain the pale logo in the supplied Configurator screenshot. Exact-head gates and hosted visual confirmation remain pending."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
