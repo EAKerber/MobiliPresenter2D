@@ -884,7 +884,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "e60c7fc6e85f00caf478eeaf7ff34d3ec0017e08"
+          "blobSha": "74ae667371ccec6cb56819dbe7d5f6ec540064bf"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -1079,7 +1079,7 @@
         }
       ],
       "state": "partial",
-      "gap": "The Admin V5 authored-content draft now has exact-head browser evidence for transient 503 recovery, retry and readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
+      "gap": "The Admin V5 authored-content draft has exact-head browser evidence for transient 503 recovery, retry and readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
       "next": "Reuse the authored-content failure/recovery assertion in the Admin gate; continue hosted provider-backed and separate Buyer lifecycle proof.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
