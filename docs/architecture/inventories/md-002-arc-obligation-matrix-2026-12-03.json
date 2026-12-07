@@ -1061,7 +1061,7 @@
         {
           "path": "tests/admin-v5-save-browser.cjs",
           "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
-          "scope": "Local Admin V5 browser fixture verifies draft-only edits survive tab switching without a write, explicit Save, transient 503 recovery/retry, and fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
+          "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         }
       ],
       "workflows": [
@@ -1079,8 +1079,8 @@
         }
       ],
       "state": "partial",
-      "gap": "The Admin V5 authored-content draft now has exact-head browser evidence for surviving a tab switch without a write, transient 503 recovery, retry and readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
-      "next": "Continue remaining authored fields, validation and consumer gaps; keep hosted Identity/Blob persistence and the separate Buyer grant/session journey distinct.",
+      "gap": "The local Admin V5 browser now covers authored object drafts across switching between object selection, tab changes, transient 503 recovery, retry and fresh readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
+      "next": "Continue other authored-field, validation and consumer gaps; keep hosted Identity/Blob persistence and Buyer grant/session as separate proof.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
       "obligationSlices": [
@@ -1090,7 +1090,7 @@
             "ARC-12"
           ],
           "canonicalDenominator": false,
-          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: the domain normalizes and validates the document; explicit Save performs a revision and ETag compare-and-set, then verifies readback; a fresh Admin load restores persisted values; and switching tabs preserves unsaved authored text until Save. This does not include a real hosted Identity/Blob provider or Buyer grant/session.",
+          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: normalization/validation, draft-only editing, object selection and tab changes preserving text by object ID, explicit Save with revision/ETag compare-and-set, exact readback, and fresh Admin reload. This does not include a real hosted Identity/Blob provider or Buyer grant/session.",
           "steps": [
             {
               "role": "V5 domain normalization and semantic validation",
@@ -1117,7 +1117,7 @@
             {
               "path": "tests/admin-v5-save-browser.cjs",
               "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
-              "scope": "Local Admin V5 browser fixture verifies draft-only edits survive tab switching without a write, explicit Save, transient 503 recovery/retry, and fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
+              "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
             }
           ]
         }

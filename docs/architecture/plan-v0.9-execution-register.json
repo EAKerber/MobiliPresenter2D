@@ -1338,9 +1338,14 @@
           "source": "Product PR #908 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "604b7c2a1aed4cfd52d58e095cf84614948f7bcd",
           "detail": "Assertion ID M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob 6a1055f04a227491387c30a101dc3cd8a22415e0 to the Admin object-description draft. Run #47739151673 passed and emitted the tab-preservation and existing save-recovery markers; Flow layout run #47739151681 and impact-plan run #47739151708 also passed at this exact head. Switching to Stages and back causes no PUT, keeps the authored text, and leaves persisted V5 unchanged until explicit Save; the existing failure/retry/readback/reload path remains in the same test. This is local synthetic Identity/storage evidence only, not hosted Identity/Blob, Buyer lifecycle, screen-reader, or complete objective closure."
+        },
+        {
+          "source": "Product PR #910 Admin browser, Flow layout browser, and test-impact gates",
+          "sha": "88cef745ffc6859ae0bda134952720af0f881511",
+          "detail": "Assertion ID M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob bcfc108b1b0e204a80f5e3a320664ad579dd70b7 to the authored-object selector. Admin run #47741520419 emitted the marker and passed; Flow layout run #47741520341 and impact-plan run #47741520434 also passed at this exact head. Two object records retain separate title/description drafts through selection changes; no write occurs before Save; one V5 save and reload preserve both records while leaving the second object's untouched description unchanged. Local synthetic fixture only, not hosted Identity/Blob, Buyer lifecycle, screen-reader quality, or complete objective closure."
         }
       ],
-      "nextAction": "Continue mapping uncovered critical families. The Admin tab-switch draft-loss assertion is one bounded E3 row; it does not establish complete matrix coverage."
+      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. The Admin object-selection draft assertion is one bounded E3 row; it does not establish complete matrix coverage."
     },
     {
       "order": 21,
@@ -3631,9 +3636,14 @@
           "source": "Product PR #908 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "604b7c2a1aed4cfd52d58e095cf84614948f7bcd",
           "detail": "Assertion ID M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob 6a1055f04a227491387c30a101dc3cd8a22415e0 to the Admin object-description draft. Run #47739151673 passed and emitted the tab-preservation and existing save-recovery markers; Flow layout run #47739151681 and impact-plan run #47739151708 also passed at this exact head. Switching to Stages and back causes no PUT, keeps the authored text, and leaves persisted V5 unchanged until explicit Save; the existing failure/retry/readback/reload path remains in the same test. This is local synthetic Identity/storage evidence only, not hosted Identity/Blob, Buyer lifecycle, screen-reader, or complete objective closure."
+        },
+        {
+          "source": "Product PR #910 Admin browser, Flow layout browser, and test-impact gates",
+          "sha": "88cef745ffc6859ae0bda134952720af0f881511",
+          "detail": "Assertion ID M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob bcfc108b1b0e204a80f5e3a320664ad579dd70b7 to the authored-object selector. Admin run #47741520419 emitted the marker and passed; Flow layout run #47741520341 and impact-plan run #47741520434 also passed at this exact head. Two object records retain separate title/description drafts through selection changes; no write occurs before Save; one V5 save and reload preserve both records while leaving the second object's untouched description unchanged. Local synthetic fixture only, not hosted Identity/Blob, Buyer lifecycle, screen-reader quality, or complete objective closure."
         }
       ],
-      "nextAction": "Continue the remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
+      "nextAction": "Continue remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
     },
     {
       "order": 80,
