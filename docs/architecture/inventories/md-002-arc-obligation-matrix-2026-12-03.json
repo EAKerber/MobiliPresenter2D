@@ -884,7 +884,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "6f4c71c295a382a3e93bd4cb75c32e84fc591b83"
+          "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -953,7 +953,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "6f4c71c295a382a3e93bd4cb75c32e84fc591b83",
+              "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1060,7 +1060,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "6f4c71c295a382a3e93bd4cb75c32e84fc591b83",
+          "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
           "scope": "Local Admin V5 browser fixture verifies draft-only edits survive tab switching without a write, explicit Save, transient 503 recovery/retry, and fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         }
       ],
@@ -1116,7 +1116,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "6f4c71c295a382a3e93bd4cb75c32e84fc591b83",
+              "blobSha": "bcfc108b1b0e204a80f5e3a320664ad579dd70b7",
               "scope": "Local Admin V5 browser fixture verifies draft-only edits survive tab switching without a write, explicit Save, transient 503 recovery/retry, and fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
             }
           ]

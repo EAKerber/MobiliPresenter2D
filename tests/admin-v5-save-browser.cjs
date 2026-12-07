@@ -1492,21 +1492,21 @@ async function main() {
     const firstObjectDescriptionDraft = "Descrição do primeiro objeto em rascunho";
     const secondObjectTitleDraft = "Módulo dois em rascunho";
     await objectSelector.selectOption("0");
-    await object.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).fill(firstObjectTitleDraft);
+    await object.getByRole("textbox", { name: objectFieldNames.title, exact: true }).fill(firstObjectTitleDraft);
     await object.getByRole("textbox", { name: objectFieldNames.description, exact: true }).fill(firstObjectDescriptionDraft);
     assert.equal(putCount, objectSelectionWriteCount, "first object edits remain draft-only");
     await objectSelector.selectOption("1");
-    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.title, exact: true }).inputValue(),
       beforeObjectSelectionDraft.objects[secondObjectId].title, "selecting another object shows its own persisted title");
     const secondObjectBefore = beforeObjectSelectionDraft.objects[secondObjectId];
-    await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).fill(secondObjectTitleDraft);
+    await secondObject.getByRole("textbox", { name: objectFieldNames.title, exact: true }).fill(secondObjectTitleDraft);
     await objectSelector.selectOption("0");
-    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.title, exact: true }).inputValue(),
       firstObjectTitleDraft, "returning to the first object restores its title draft");
     assert.equal(await object.getByRole("textbox", { name: objectFieldNames.description, exact: true }).inputValue(),
       firstObjectDescriptionDraft, "returning to the first object restores its description draft");
     await objectSelector.selectOption("1");
-    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.title, exact: true }).inputValue(),
       secondObjectTitleDraft, "returning to the second object restores its separate title draft");
     assert.equal(putCount, objectSelectionWriteCount, "switching authored objects performs no save");
     assert.deepEqual(current, beforeObjectSelectionDraft, "object-selection drafts do not mutate persisted V5");
@@ -1539,12 +1539,12 @@ async function main() {
     await page.reload({ waitUntil: "networkidle" });
     await page.locator('[data-admin-tab="objects"]').click();
     await objectSelector.selectOption("0");
-    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.title, exact: true }).inputValue(),
       firstObjectTitleDraft, "reload restores the first object title");
     assert.equal(await object.getByRole("textbox", { name: objectFieldNames.description, exact: true }).inputValue(),
       firstObjectDescriptionDraft, "reload restores the first object description");
     await objectSelector.selectOption("1");
-    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.title, exact: true }).inputValue(),
       secondObjectTitleDraft, "reload restores the second object title");
     assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.description, exact: true }).inputValue(),
       secondObjectBefore.description, "second object's untouched description remains unchanged");
