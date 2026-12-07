@@ -25,6 +25,15 @@ def load_json(path: Path) -> dict[str, Any]:
 
 
 def sha256_file(path: Path) -> str:
+    """Hash text metadata consistently across LF and CRLF checkouts.
+
+    Image and other binary provenance remains byte-exact. Recipe files are
+    JSON source and Git may materialize them with platform-specific line
+    endings, so normalize only CRLF pairs for that text format.
+    """
+    if path.suffix.lower() == ".json":
+        content = path.read_bytes().replace(b"\r\n", b"\n")
+        return hashlib.sha256(content).hexdigest()
     digest = hashlib.sha256()
     with path.open("rb") as stream:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):

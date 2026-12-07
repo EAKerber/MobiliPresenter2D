@@ -41,6 +41,16 @@ test('mask source and mask regression tests select candidate asset assertions', 
   assert(selection.selectedBundles[0].execution[0].commands.includes('python tests/validate-exposed-side-pixels.py'));
 });
 
+test('stone replay changes select both current asset gates and exact historical replay', () => {
+  const selection = selectBundles(['tools/build_stone_backing.py', 'tests/test_stone_backing.py'], map);
+  assert.deepEqual(ids(selection), ['candidate-assets']);
+  assert.equal(selection.fallback.enabled, false);
+  assert.deepEqual(selection.unknownPaths, []);
+  const replay = selection.selectedBundles[0].execution.find((entry) => entry.scope.includes('d324eb0bdcf56be343712946189d3007e896f901'));
+  assert(replay);
+  assert(replay.commands.includes('python -m unittest tests.test_mask_semantics tests.test_stone_backing tests.test_stone_cleanplate tests.test_stone_surface_masks'));
+});
+
 test('Viewer price source selects V5 publication, save, and cross-browser assertions', () => {
   const selection = selectBundles(['app/data/mock-price-book.js'], map);
   assert.deepEqual(ids(selection), ['viewer-pricing']);

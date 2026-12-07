@@ -5067,15 +5067,21 @@
       "title": "Preservar contratos de assets atuais e replays históricos",
       "chapter": "VI",
       "priority": "P1",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "planState": "in_progress",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "technicalValidation": "partial",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "docs/architecture/metrics/tst-018-local-validation-2026-12-07.json",
+          "sha": "sha256:60b597b467fe7eeb45605c47f7a2d0452eb7f987f711ea2728dbb5bd91993587",
+          "detail": "Classified current-source asset gates separately from historical stone replay. On exact development base b9ff099 with candidate overlay, all ten current-asset validation steps passed; the pinned d324eb0 historical replay passed 10/10 tests using only the current builder and three replay-test overlays; impact-selector/workflow-inventory tests passed 37/37. This is local evidence only; exact PR-head Actions evidence and development integration remain pending. The current historical report/config provenance mismatch is preserved; semanticApproval remains PENDING and runtimeInstalled=false. This test-only obligation has no asset approval or publication action."
+        }
+      ],
+      "nextAction": "Run current-asset and pinned d324eb0 replay jobs on the exact draft-PR head, retain the replay receipt, then integrate into development and refresh this axis from exact live evidence. Preserve the unresolved report/config pin mismatch and do not infer semantic asset approval."
     },
     {
       "order": 112,

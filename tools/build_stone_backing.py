@@ -25,8 +25,15 @@ def source_frame(manifest):
     return im
 
 def build(config,manifest,donor_path,out):
-    out.mkdir(parents=True,exist_ok=True);src_rgba=source_frame(manifest);src_rgba.save(out/'source.png')
-    if sha(out/'source.png')!=config['sourceSha256']:raise ValueError('source components drift')
+    out.mkdir(parents=True,exist_ok=True);src_rgba=source_frame(manifest)
+    source_reference=ROOT/'review-assets/stone-backing/source.png'
+    receipt=json.loads((ROOT/'review-assets/stone-backing/generation-receipt.json').read_text())
+    if sha(source_reference)!=config['sourceSha256'] or receipt['inputs']['source.png']!=config['sourceSha256']:
+        raise ValueError('pinned source snapshot drift')
+    with Image.open(source_reference) as reference:
+        if reference.mode!='RGBA' or src_rgba.size!=reference.size or src_rgba.tobytes()!=reference.tobytes():
+            raise ValueError('source components drift')
+    src_rgba.save(out/'source.png')
     src=src_rgba.convert('RGB');donor=Image.open(donor_path).convert('RGB')
     if donor.size!=src.size:raise ValueError('canvas mismatch; no resizing')
     claimed=Image.new('L',src.size);masks={}
