@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-06 15:36:00",
+  "updatedAt": "2026-12-06 19:08:33",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1318,9 +1318,19 @@
           "source": "docs/architecture/ci/tst-001-tst-002-tst-004-admin-v5-buyer-crosswalk-2026-12-03.md",
           "sha": "81645bb5de2fc13f6d7e5371e87d380e1fb7b696",
           "detail": "Matriz viva no Produto main@03245cd3 e development@e35e052: quatro workflows Admin/V5/Buyer comparados entre refs; filtros, comandos, assertions proprietárias e repetições de test-v5-normal-save/test-v5-endpoint-safety vinculados a blobs exatos. Readback de execução: development push #952/#175 só plan/snapshot (documentação não selecionou os gates de app); main viewer gate #297 passou; PR #845 exato #296 passou. O ciclo Buyer grant/session permanece sintético/in-memory; nenhum gate foi removido e nenhuma prova hospedada positiva foi inferida."
+        },
+        {
+          "source": "Shared with CMP-017: PR #902 local Admin hierarchy browser assertion group for checkbox semantics",
+          "sha": "a24f248743a86a3ac36937b9ed759daeb9833972",
+          "detail": "The exact local Admin hierarchy browser run passed and emitted M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. Assertion group: tests/admin-hierarchy-browser.cjs resolves the initial service control “Iniciar ativo” by its exact item-specific accessible name as a native checkbox and confirms the stage-availability control uses a distinct “Ativar etapa …” name and is not a switch; the same marker covers finish and handle availability. Contract: CMP-017’s explicit distinction between initial service selection and flow availability. Risk detected: a shared visual control or refactor could collapse their exposed role/name and confuse preference with eligibility. Consumer: Admin hierarchy editor. State: local V5 fixture. Environment: local Playwright/Chromium browser DOM. Trigger: existing Admin hierarchy browser test. Negative assertion: no matching switch. This is one scoped crosswalk row, not full TST-002 coverage, hosted evidence, assistive-technology validation, or objective completion."
+        },
+        {
+          "source": "Product PR #902 exact-head Admin browser assertion-contract-risk evidence for V5 save failures",
+          "sha": "cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2",
+          "detail": "At exact PR #902 head cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, Admin hierarchy run #532 (workflow 47707414737) and Flow layout run #624 (workflow 47707414871) passed; advisory test-impact plan run #1125 (workflow 47707414751) passed. The Admin artifact admin-hierarchy-browser-47707414737 is retained as artifact 16011526936 (sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93); Flow artifact flow-layout-browser-47707414871 is retained as artifact 16011986586 (sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0). Bounded mapping: existing Admin browser assertions cover the accessible checkbox distinction and V5 draft/save/readback; added 422, stale 409 and transient 503 cases assert error visibility, draft preservation and no unintended stored-state overwrite, followed by retry/readback where applicable. Risk covered: a failed or stale save could silently discard the user’s choice or overwrite a competing configuration. Fixture state is restored after the 503 case. These are synthetic local-fixture assertions exercised by exact-head CI, not hosted Identity/Blob or real provider concurrency; this is one bounded row, not TST-002 closure."
         }
       ],
-      "nextAction": "Expandir a matriz assertion→contrato→risco para os contratos ainda não cobertos. Preservar a distinção entre lifecycle sintético já mapeado e a jornada positiva Buyer hospedada com Identity/Blob, ainda não provada."
+      "nextAction": "Continue the assertion→contract→risk matrix for uncovered contract families. Keep this bounded PR #902 save-failure row separate from the synthetic lifecycle inventory and the still-unproven hosted positive Buyer Identity/Blob journey."
     },
     {
       "order": 21,
@@ -2592,7 +2602,7 @@
       "title": "Resolver `.module-number`",
       "chapter": "III",
       "priority": "P1",
-      "planState": "in_progress",
+      "planState": "done",
       "reconciliation": "done",
       "local": "done",
       "development": "done",
@@ -2624,11 +2634,11 @@
           "source": "PR #271 integrated implementation; user-approved scope for this component",
           "sha": "badbc062cd0771939c0aceda33b0a49578175ba0",
           "detail": "The color/background-only candidate is already integrated in Product main and development; user approval was scoped to this component, not other badges. It changes neither the 32×32 box dimensions nor position rules. No new CSS patch is needed."
-      },
-      {
-        "source": "docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json",
-        "sha": "8c5041895757d21a2ac38e9d56131857c87442c1",
-        "detail": "Clean exact Product development source 4977624bfd08a08fbf1c996252163ff327b7a3c7; runner SHA-256 1e0c24ce158f525139175464d2cd8dbea3d19071a9c6e273236850590f15981a; synthetic Buyer V5 projection from the versioned local fixture, no hosted services. Twelve Chromium scenarios: six widths 320/390/768/1050/1051/1366 × light/dark, seven actual rendered module labels each. All boxes 32×32 and 8px radius; exact scoped colors measured; computed contrast minima 13.02:1 light and 8.10:1 dark. Component position relative to its card matched between themes; absolute page Y offset varied from -4px to +4px by width and remains in the report, not attributed to this color-only selector. Crops at 1050 stacked and 1051 side-rail were visually inspected. This closes the focused local CSSOM/raster readback; it does not establish hosted Identity/Blob behavior, every painted surface, or universal human visual approval."
+        },
+        {
+          "source": "docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json",
+          "sha": "8c5041895757d21a2ac38e9d56131857c87442c1",
+          "detail": "Clean exact Product development source 4977624bfd08a08fbf1c996252163ff327b7a3c7; runner SHA-256 1e0c24ce158f525139175464d2cd8dbea3d19071a9c6e273236850590f15981a; synthetic Buyer V5 projection from the versioned local fixture, no hosted services. Twelve Chromium scenarios: six widths 320/390/768/1050/1051/1366 × light/dark, seven actual rendered module labels each. All boxes 32×32 and 8px radius; exact scoped colors measured; computed contrast minima 13.02:1 light and 8.10:1 dark. Component position relative to its card matched between themes; absolute page Y offset varied from -4px to +4px by width and remains in the report, not attributed to this color-only selector. Crops at 1050 stacked and 1051 side-rail were visually inspected. This closes the focused local CSSOM/raster readback; it does not establish hosted Identity/Blob behavior, every painted surface, or universal human visual approval."
         }
       ],
       "nextAction": "CSS-03's scoped implementation, consumer mapping and exact development CSSOM/raster validation are complete; keep the rule limited to .module-number and do not create a duplicate CSS patch. The source confirms 1050px is stacked and 1051px begins side-rail; the full report retains a small absolute page Y offset between themes while the component's position within its card and its 32×32 geometry remain equal. Reopen only if this selector, its consumer, or its owner changes; review the separate page offset under its owning obligation if it becomes a confirmed user-facing issue."
@@ -3554,9 +3564,19 @@
           "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
           "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
           "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-009 permanece parcial."
+        },
+        {
+          "source": "PR #902 local Admin V5 browser run for 422 rejection and 409 concurrent-conflict recovery",
+          "sha": "4fbe083562877b6b823d45d0347be93fe567a106",
+          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The HTTP 422 fixture case exposes an error, preserves the checked publication draft, leaves stored V5 unchanged and allows the same candidate to save and read back after reload. The HTTP 409 fixture case advances a competing valid V5 revision before comparing the stale request; the Admin preserves the unsaved draft until reload, does not overwrite the competing value, and reloads that value without another PUT. These are synthetic local-fixture scenarios only; the browser asserts the fixture conflict response through the published error copy and state, not by reading the HTTP status directly. This is not hosted Identity/Blob proof, real provider concurrency evidence, full consumer coverage, or closure of CMP-017/DOM-009."
+        },
+        {
+          "source": "Product PR #902 exact-head Admin and Flow browser evidence for V5 save rejection, conflict and retry",
+          "sha": "cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2",
+          "detail": "At exact PR #902 head cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, Admin hierarchy run #532 (workflow 47707414737) and Flow layout run #624 (workflow 47707414871) passed; advisory test-impact plan run #1125 (workflow 47707414751) passed. The Admin artifact admin-hierarchy-browser-47707414737 is retained as artifact 16011526936 (sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93); Flow artifact flow-layout-browser-47707414871 is retained as artifact 16011986586 (sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0). The synthetic V5 Admin fixture rejects 422 while preserving the edited draft and stored document, then saves and reads back the same choice on retry. A stale 409 scenario preserves the draft until reload and does not overwrite a competing valid fixture document. A temporary 503 scenario preserves the draft and unchanged stored state, retries successfully with the same choice, verifies readback, and restores the fixture’s initial enabled policy for downstream scenarios. This proves only the tested Admin field and local synthetic responses; it does not prove Netlify Blobs concurrency, hosted persistence, other authored fields or Buyer consumption. DOM-009 remains partial."
         }
       ],
-      "nextAction": "Continue reconciling Admin authoring obligations beyond the now-tested price-publication revocation and stage availability, including remaining fields, validation, consumers and required hosted evidence; keep DOM-009 partial until its full DoD is proven."
+      "nextAction": "Keep DOM-009 partial. PR #902 now has exact-head browser coverage for 422, 409 and 503 recovery on one V5 Admin field; extend only to materially distinct authored-field and consumer gaps, while keeping hosted persistence and Buyer behavior separate."
     },
     {
       "order": 80,
@@ -3986,7 +4006,7 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -4106,9 +4126,34 @@
           "source": "Product PR #899 exact-head Admin browser proof for percentage lower bounds",
           "sha": "9fff25e6c9bad0b3e0f3a456887e0ec200a7b539",
           "detail": "At exact PR head 9fff25e6c9bad0b3e0f3a456887e0ec200a7b539, Admin hierarchy browser run #524 (workflow 47578588157) passed and retained artifact admin-hierarchy-browser-47578588157 (sha256:bcda4a6e9a311e552ce585e9fefdb4dc252c9c257253f247279b312dcccc21ef; expires 2027-03-05). The test covers percentage empty and negative values in addition to earlier upper-bound and precision cases: each invalid value remains in the input, exposes the catalog error with aria-invalid/aria-describedby, blocks configuration PUT, and recovers after correction. This closes only these typed-pricing browser paths; calculation, hosted/public persistence, other control families and assistive-technology behavior remain outside the proof. CMP-017 remains partial."
+        },
+        {
+          "source": "Product PR #902 exact-head Admin browser proof for base-price publication accessible name",
+          "sha": "b8a0f2f890878b4d4f1f33826ef02f5d113bdf75",
+          "detail": "Admin hierarchy browser run 47699283485 passed at this exact head. In both the validated V5 editor and legacy disabled state, the Viewer base-price publication control is found as a checkbox by its exact catalog label; no switch with that name is exposed. The same run retained the V5 publication draft/save/readback assertions. This closes one semantic accessible-name sample only; it does not prove assistive-technology experience, every publication error path, or the complete CMP-017/DOM-009 DoD."
+        },
+        {
+          "source": "PR #902 local Admin V5 browser run for 422 rejection and 409 concurrent-conflict recovery",
+          "sha": "4fbe083562877b6b823d45d0347be93fe567a106",
+          "detail": "At this exact local candidate, tests/admin-v5-save-browser.cjs passed with local Playwright/Chromium. The HTTP 422 fixture case exposes an error, preserves the checked publication draft, leaves stored V5 unchanged and allows the same candidate to save and read back after reload. The HTTP 409 fixture case advances a competing valid V5 revision before comparing the stale request; the Admin preserves the unsaved draft until reload, does not overwrite the competing value, and reloads that value without another PUT. These are synthetic local-fixture scenarios only; the browser asserts the fixture conflict response through the published error copy and state, not by reading the HTTP status directly. This is not hosted Identity/Blob proof, real provider concurrency evidence, full consumer coverage, or closure of CMP-017/DOM-009."
+        },
+        {
+          "source": "PR #902 local Admin hierarchy browser proof for distinct availability checkbox semantics",
+          "sha": "83e240571743033cbefb29e147537cddbbea8041",
+          "detail": "At this exact local commit, tests/admin-hierarchy-browser.cjs passed with Playwright 1.62.1 and local Chromium, emitting M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. Stage availability, global finish availability, and handle customer availability each resolve by their exact accessible name as a native checkbox; a switch query with the same name returns no match. This covers three browser-DOM semantics only, not assistive-technology use or all control families. The commit is local and unpushed; no exact-head Actions or hosted proof is claimed. CMP-017 remains partial."
+        },
+        {
+          "source": "PR #902 local Admin hierarchy browser proof distinguishing initial service choice from flow availability",
+          "sha": "a24f248743a86a3ac36937b9ed759daeb9833972",
+          "detail": "At this exact local commit, the existing Admin hierarchy browser suite passed again and emitted M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS. The initial service choice labeled “Iniciar ativo” is exposed as a checkbox by its item-specific accessible name; the stage control remains a checkbox with the distinct “Ativar etapa …” name. Together with the preceding evidence entry, finish availability and handle customer availability also remain named native checkboxes. This confirms distinct browser-DOM semantics while the shared visual pattern is not treated as shared domain meaning. It does not claim assistive-technology evaluation, hosted behavior, exact-head Actions, or full CMP-017 closure; the commit is local and unpushed."
+        },
+        {
+          "source": "Product PR #902 exact-head Admin and Flow browser evidence for checkbox semantics and V5 save recovery",
+          "sha": "cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2",
+          "detail": "At exact PR #902 head cbc6af19a7cc74c62f9c8f55d2bbe4dc6c364bc2, Admin hierarchy run #532 (workflow 47707414737) and Flow layout run #624 (workflow 47707414871) passed; advisory test-impact plan run #1125 (workflow 47707414751) passed. The Admin artifact admin-hierarchy-browser-47707414737 is retained as artifact 16011526936 (sha256:1368797a3a359de3dcc22ba6710eaa37fb28f11d06992d1b98cee5d128117a93); Flow artifact flow-layout-browser-47707414871 is retained as artifact 16011986586 (sha256:39e4a177787c22b28765dcbdde1c0c0e7f4fed5bc1ccf0f67d7642c50a8872b0). The existing browser gate confirms “Iniciar ativo” (initial service preference) and “Ativar etapa …” (flow availability) as differently named native checkboxes, and retains distinct finish/handle availability semantics. The V5 save fixture covers HTTP 422 rejection, 409 stale conflict and 503 temporary service failure; the 503 path preserves the draft and stored state, permits retry of the same choice, verifies readback, then restores the fixture’s original enabled state. Browser/DOM evidence only: synthetic fixture, no provider-backed concurrency, assistive-technology validation, full control-family census or CMP-017 completion."
         }
       ],
-      "nextAction": "Continue the Admin control inventory beyond the sampled asset, initial-selection, and pricing boundaries. Prioritize remaining concrete validation/error-recovery paths and distinct accessible names; extend the existing gate only for verified gaps. Keep CMP-017 partial until every procedural obligation and its required evidence is proven."
+      "nextAction": "Continue the remaining CMP-017 control families by closing co-located gaps in the existing Admin browser gate; preserve separate state meanings and distinguish local evidence from exact-head integration and hosted proof."
     },
     {
       "order": 92,

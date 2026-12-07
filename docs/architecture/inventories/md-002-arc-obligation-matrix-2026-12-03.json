@@ -884,7 +884,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1"
+          "blobSha": "f0ed5c88337e831aeb3aab1bfeb8992f88a1b488"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -953,7 +953,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1",
+              "blobSha": "f0ed5c88337e831aeb3aab1bfeb8992f88a1b488",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1060,7 +1060,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1"
+          "blobSha": "f0ed5c88337e831aeb3aab1bfeb8992f88a1b488"
         }
       ],
       "workflows": [
@@ -1115,8 +1115,8 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "4447b24a47e2634b279a27878dd8f9dde49a8be1",
-              "scope": "Browser fixture with synthetic Identity/storage verifies draft-only edits, explicit Save, conflict/readback failure handling and fresh Admin reload. It does not prove hosted provider persistence."
+              "blobSha": "f0ed5c88337e831aeb3aab1bfeb8992f88a1b488",
+              "scope": "Browser fixture with synthetic Identity/storage verifies draft-only edits, explicit Save, HTTP 422 rejection, stale 409 conflict, transient 503 recovery/retry with fixture restoration, readback failure handling and fresh Admin reload. It does not prove hosted provider persistence."
             }
           ]
         }

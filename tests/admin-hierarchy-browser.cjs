@@ -53,6 +53,22 @@ async function assertVisibleLabelNamesCheckbox(container, selector, description)
   );
 }
 
+async function assertNamedNativeCheckbox(container, selector, accessibleName, description) {
+  const checkbox = container.locator(selector);
+  assert.equal(await checkbox.count(), 1, `${description} resolves to one control`);
+  assert.equal(await checkbox.getAttribute("type"), "checkbox", `${description} remains a native checkbox`);
+  assert.equal(
+    await container.getByRole("checkbox", { name: accessibleName, exact: true }).count(),
+    1,
+    `${description} exposes its distinct accessible name as a checkbox`
+  );
+  assert.equal(
+    await container.getByRole("switch", { name: accessibleName, exact: true }).count(),
+    0,
+    `${description} is not exposed as a switch`
+  );
+}
+
 function contentType(filePath) {
   if (filePath.endsWith(".html")) return "text/html; charset=utf-8";
   if (filePath.endsWith(".css")) return "text/css; charset=utf-8";
@@ -236,6 +252,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const globalPolicyNote = finishPolicyPage.locator(`#finish-policy-${globalFinish.id}`);
   assert.equal(await globalFinishToggle.isDisabled(), true, "the last global client finish cannot be disabled");
   assert.equal(await globalFinishToggle.getAttribute("aria-label"), `${sandbox.window.CASA_EM_MODULOS_CATALOG.options.finishes[0].publicLabel}: disponível para clientes`, "global finish availability names the finish");
+  await assertNamedNativeCheckbox(finishPolicyPage, `[data-finish-enabled="${globalFinish.id}"]`, `${sandbox.window.CASA_EM_MODULOS_CATALOG.options.finishes[0].publicLabel}: disponível para clientes`, "global finish availability");
   assert.equal(await globalFinishScope.isDisabled(), true, "the last global finish cannot change scope");
   assert.equal(await globalFinishScope.getAttribute("aria-label"), `${sandbox.window.CASA_EM_MODULOS_CATALOG.options.finishes[0].publicLabel}: aplicação`, "finish scope names the finish");
   assert.deepEqual(await globalFinishScope.locator("option").allTextContents(), ["Global · conjunto todo", "Local · módulo individual"], "finish scope keeps global and module-local policies distinct");
@@ -321,6 +338,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await literalStageToggle.waitFor();
   assert.equal(await literalStageToggle.getAttribute("aria-label"), `Ativar etapa ${authoredStageLabel}`,
     "authored replacement syntax is rendered literally in the stage accessible name");
+  await assertNamedNativeCheckbox(literalLabelPage, '[data-stage-enabled="finishes"]', `Ativar etapa ${authoredStageLabel}`, "stage availability");
   await literalLabelPage.locator('[data-admin-tab="finishes"]').click();
   const literalFinishModule = literalLabelPage.locator(`[data-finish-module="${literalFinish.id}:${catalog.modules[0].entityId}"]`);
   assert.equal(await literalFinishModule.getAttribute("aria-label"),
@@ -780,6 +798,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await initialService.getAttribute("type"), "checkbox", "initial service state remains a native checkbox");
   assert.equal(await initialService.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial service state shares the initial-state presentation family");
   assert.equal((await initialService.locator("xpath=..").textContent()).trim(), "Iniciar ativo", "initial service control exposes its visible activity label");
+  await assertNamedNativeCheckbox(initialService.locator("xpath=.."), "input[data-initial-service]", await initialService.getAttribute("aria-label"), "initial service selection");
   const nominalDimensionsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
   assert.deepEqual(nominalDimensionsCopy, {
     legend: "Medidas nominais (mm)",
@@ -952,6 +971,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   );
   assert.equal(await page.locator(".pricing-publication-card h2").textContent(), publicationCopy.title, "publication title comes from the shared copy catalog");
   assert.equal((await publicationToggle.locator("xpath=..").textContent()).trim(), publicationCopy.label, "publication checkbox name comes from the shared copy catalog");
+  assert.equal(await page.getByRole("checkbox", { name: publicationCopy.label, exact: true }).count(), 1,
+    "legacy publication permission remains a checkbox discoverable by its exact accessible name");
+  assert.equal(await page.getByRole("switch", { name: publicationCopy.label, exact: true }).count(), 0,
+    "legacy publication permission is not exposed as a stage-availability switch");
   assert.equal(await publicationToggle.isDisabled(), true, "legacy configuration cannot enable V5 base-price publication");
   assert.equal(await publicationReason.textContent(), publicationCopy.requiresV5, "disabled publication explains its V5 prerequisite from the shared copy catalog");
   assert.equal(await publicationReason.isVisible(), true, "publication prerequisite stays visible beside the control");
@@ -1223,6 +1246,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.handleAvailabilityNote, "handle availability note comes from the catalog");
   const customerAvailability = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes.customerAvailability);
   assert.equal((await targetCard.locator('label:has([data-handle-availability])').textContent()).trim(), customerAvailability, "customer availability reuses the existing canonical catalog label");
+  await assertNamedNativeCheckbox(targetCard, "[data-handle-availability]", customerAvailability, "handle customer availability");
   assert.ok((await targetCard.locator('label:has(select[data-initial-handle])').textContent()).startsWith(materialStateCopy.initialHandleLabel), "initial handle field label comes from the catalog");
   assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialHandleLabel, exact: true }).count(), 1, "initial handle selection exposes its distinct accessible name");
   assert.equal(await targetCard.locator('select[data-initial-handle] option[value="none"]').textContent(), materialStateCopy.defineLater, "initial handle empty option comes from the catalog");
@@ -1457,6 +1481,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.deepEqual(errors, [], "admin hierarchy browser run has no console/page errors");
   await browser.close();
   server.close();
+  console.log("M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS PASS");
   console.log("admin hierarchy browser: PASS");
 })().catch(async (error) => {
   console.error(error);
