@@ -1480,6 +1480,78 @@ async function main() {
     assert.equal(putCount, authoredSaveCount + 2, "reloading authored content performs no additional write");
     console.log("M2D_ADMIN_AUTHORED_SAVE_FAILURE_RECOVERY PASS");
 
+    // DOM-009 / TST-002: object re-render keeps authored drafts attached to each object.
+    await page.locator('[data-admin-tab="objects"]').click();
+    const objectSelector = page.locator("#objectSelector");
+    const secondObjectId = catalog.modules[1].entityId;
+    assert.notEqual(secondObjectId, objectId, "fixture provides a second authored object");
+    const secondObject = page.locator(`[data-object-id="${secondObjectId}"]`);
+    const beforeObjectSelectionDraft = structuredClone(current);
+    const objectSelectionWriteCount = putCount;
+    const firstObjectTitleDraft = "Módulo um em rascunho";
+    const firstObjectDescriptionDraft = "Descrição do primeiro objeto em rascunho";
+    const secondObjectTitleDraft = "Módulo dois em rascunho";
+    await objectSelector.selectOption("0");
+    await object.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).fill(firstObjectTitleDraft);
+    await object.getByRole("textbox", { name: objectFieldNames.description, exact: true }).fill(firstObjectDescriptionDraft);
+    assert.equal(putCount, objectSelectionWriteCount, "first object edits remain draft-only");
+    await objectSelector.selectOption("1");
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+      beforeObjectSelectionDraft.objects[secondObjectId].title, "selecting another object shows its own persisted title");
+    const secondObjectBefore = beforeObjectSelectionDraft.objects[secondObjectId];
+    await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).fill(secondObjectTitleDraft);
+    await objectSelector.selectOption("0");
+    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+      firstObjectTitleDraft, "returning to the first object restores its title draft");
+    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.description, exact: true }).inputValue(),
+      firstObjectDescriptionDraft, "returning to the first object restores its description draft");
+    await objectSelector.selectOption("1");
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+      secondObjectTitleDraft, "returning to the second object restores its separate title draft");
+    assert.equal(putCount, objectSelectionWriteCount, "switching authored objects performs no save");
+    assert.deepEqual(current, beforeObjectSelectionDraft, "object-selection drafts do not mutate persisted V5");
+
+    const expectedObjectSelectionCandidate = administrationV5.normalize({
+      ...beforeObjectSelectionDraft,
+      objects: {
+        ...beforeObjectSelectionDraft.objects,
+        [objectId]: {
+          ...beforeObjectSelectionDraft.objects[objectId],
+          title: firstObjectTitleDraft,
+          description: firstObjectDescriptionDraft
+        },
+        [secondObjectId]: {
+          ...secondObjectBefore,
+          title: secondObjectTitleDraft
+        }
+      }
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, objectSelectionWriteCount + 1, "explicit Save persists object drafts once");
+    assert.deepEqual(lastPut, expectedObjectSelectionCandidate,
+      "V5 payload contains only the two edited object records and their authored fields");
+    const expectedObjectSelectionReadback = administrationV5.normalize({
+      ...expectedObjectSelectionCandidate,
+      revision: beforeObjectSelectionDraft.revision + 1
+    });
+    assert.deepEqual(current, expectedObjectSelectionReadback, "V5 readback preserves both object records");
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="objects"]').click();
+    await objectSelector.selectOption("0");
+    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+      firstObjectTitleDraft, "reload restores the first object title");
+    assert.equal(await object.getByRole("textbox", { name: objectFieldNames.description, exact: true }).inputValue(),
+      firstObjectDescriptionDraft, "reload restores the first object description");
+    await objectSelector.selectOption("1");
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.publicName, exact: true }).inputValue(),
+      secondObjectTitleDraft, "reload restores the second object title");
+    assert.equal(await secondObject.getByRole("textbox", { name: objectFieldNames.description, exact: true }).inputValue(),
+      secondObjectBefore.description, "second object's untouched description remains unchanged");
+    assert.equal(putCount, objectSelectionWriteCount + 1, "object selection readback performs no extra write");
+    assert.deepEqual(current, expectedObjectSelectionReadback);
+    console.log("M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION PASS");
+
     // TST-021 / CMP-017: an empty optional stage stays disabled and explains why.
     await page.locator('[data-admin-tab="stages"]').click();
     const emptyAvailabilityPolicy = await page.evaluate(() =>
