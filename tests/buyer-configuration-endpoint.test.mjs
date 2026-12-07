@@ -38,6 +38,8 @@ const authoredBuyerCopy={
  requirements:["Buyer requirement fixture"]
 };
 v5.objects["module-01"]={...authoredBuyerCopy,adminOnlyMetadata:"private admin fixture"};
+const authoredModuleDimensions={width:1333.3,height:888.8,depth:444.4};
+v5.moduleDimensions["module-01"]={...authoredModuleDimensions};
 
 test("Buyer endpoint denies before storage and exposes only the projected DTO",async()=>{
  let actor=null,identityUnavailable=false,activeSession=null,sessionStoreUnavailable=false;
@@ -115,6 +117,10 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
    assert.equal(Object.hasOwn(payload.displaySettings,"pricing"),false,"admin pricing storage is not exposed");
    assert.deepEqual(payload.displaySettings.objects["module-01"],authoredBuyerCopy,
     "the Buyer DTO preserves all five Admin-authored public content fields and excludes admin-only metadata");
+   assert.deepEqual(payload.displaySettings.moduleDimensions["module-01"],authoredModuleDimensions,
+    "the Buyer DTO preserves the exact Admin-authored nominal width, height and depth");
+   assert.deepEqual(Object.keys(payload.displaySettings.moduleDimensions["module-01"]).sort(),["depth","height","width"],
+    "the Buyer DTO exposes only the nominal dimension fields");
   };
 
   let result=await invoke(null,{method:"POST"});
