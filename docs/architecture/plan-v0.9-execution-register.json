@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T18:08:07.670Z",
+  "updatedAt": "2026-12-07T18:18:42.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1353,9 +1353,14 @@
           "source": "Product PR #915 cumulative Buyer initial-state consumer slice; exact test source blob",
           "sha": "9303548a10dd917d4303fbbe44818333c4ea4728",
           "detail": "Adds one assertion-to-contract-to-risk row: confusing Viewer visibility with the Configurator initial selection, checked at the rendered Buyer control through the saved V5 fixture and an existing reachable workflow. TST-002 remains partial; other Admin/Buyer/session/workflow families and the full DoD remain open. Local-only bounded Admin-to-Buyer slice: the saved Admin V5 fixture intentionally distinguishes initialState.entities[module-01] from viewerEntities[module-01], and Buyer must initialize the module inclusion control from entities. M2D Operations maps this consumer to the existing Flow layout browser gate. Local impact-selector tests passed 28/28 and MD-002 pin validation passed 1/1 after refreshing the exact Buyer test blob pin. The changed Buyer browser assertion has not yet run in a browser on this head; hosted Identity/Blob, remaining fields/routes, and full objective DoD remain open."
+        },
+        {
+          "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
+          "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
+          "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
         }
       ],
-      "nextAction": "Continue assertion-to-contract-to-risk mapping for uncovered critical families. This Viewer consumer failure row is bounded evidence only; Admin/browser, Buyer/session, other workflow families, and the full TST-002 DoD remain open. For the new Buyer initial-state assertion, run the existing Flow layout browser gate on the exact PR head and retain its artifact; continue the remaining consumers and criteria."
+      "nextAction": "Continue the remaining Admin field/route, compatibility, and uncovered consumer-family obligations. The initial Configurator selection to Buyer consumer slice now has exact-head Flow and impact gate evidence, but the wider objective remains partial; plan hosted Buyer Identity/Blob proof separately."
     },
     {
       "order": 21,
@@ -2138,7 +2143,7 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
@@ -2298,9 +2303,14 @@
           "source": "Product PR #915 cumulative Buyer initial-state consumer slice; exact test source blob",
           "sha": "9303548a10dd917d4303fbbe44818333c4ea4728",
           "detail": "Extends the executable V5 consumer inventory by proving the distinction between Configurator inclusion and public Viewer visibility for one saved module. DOM-001 remains partial; this is not a complete field, route, default, compatibility, or hosted persistence inventory. Local-only bounded Admin-to-Buyer slice: the saved Admin V5 fixture intentionally distinguishes initialState.entities[module-01] from viewerEntities[module-01], and Buyer must initialize the module inclusion control from entities. M2D Operations maps this consumer to the existing Flow layout browser gate. Local impact-selector tests passed 28/28 and MD-002 pin validation passed 1/1 after refreshing the exact Buyer test blob pin. The changed Buyer browser assertion has not yet run in a browser on this head; hosted Identity/Blob, remaining fields/routes, and full objective DoD remain open."
+        },
+        {
+          "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
+          "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
+          "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
         }
       ],
-      "nextAction": "Continue DOM-001 through the remaining prioritized Admin field/route and compatibility inventory, then plan hosted Buyer Identity/Blob and other TST-002 consumer-family evidence. The hierarchy transfer seam is verified, but DOM-001 and TST-002 remain partial. For the new Buyer initial-state assertion, run the existing Flow layout browser gate on the exact PR head and retain its artifact; continue the remaining consumers and criteria."
+      "nextAction": "Continue the remaining Admin field/route, compatibility, and uncovered consumer-family obligations. The initial Configurator selection to Buyer consumer slice now has exact-head Flow and impact gate evidence, but the wider objective remains partial; plan hosted Buyer Identity/Blob proof separately."
     },
     {
       "order": 36,
@@ -3596,7 +3606,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -3661,6 +3671,11 @@
           "source": "Product PR #910 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "88cef745ffc6859ae0bda134952720af0f881511",
           "detail": "Assertion ID M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob bcfc108b1b0e204a80f5e3a320664ad579dd70b7 to the authored-object selector. Admin run #47741520419 emitted the marker and passed; Flow layout run #47741520341 and impact-plan run #47741520434 also passed at this exact head. Two object records retain separate title/description drafts through selection changes; no write occurs before Save; one V5 save and reload preserve both records while leaving the second object's untouched description unchanged. Local synthetic fixture only, not hosted Identity/Blob, Buyer lifecycle, screen-reader quality, or complete objective closure."
+        },
+        {
+          "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
+          "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
+          "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
         }
       ],
       "nextAction": "Continue remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
