@@ -23,6 +23,8 @@ O feather atua para dentro da máscara, sem ampliar a região autorizada.
 
 `config.json` é a autoridade final dos recortes; as máscaras PNG correspondentes
 foram atualizadas após a inspeção. A guia inicial é histórica e não define o gate final.
+A fonte é arquivada em `source/composicao-completa.png`, correspondente ao blob em
+`d324eb0bdcf56be343712946189d3007e896f901`; o replay não depende da imagem atual do runtime.
 A geração foi usada somente como donor. Os pixels de fora das máscaras foram
 substituídos pelos bytes RGB originais antes da extração da camada delta.
 `generated/donor-regions.png` contém apenas os pixels necessários para replay.

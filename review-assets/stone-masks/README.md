@@ -5,6 +5,8 @@ Estado: **REVIEW**, sem instalação no runtime. O preset original permanece int
 `config.json` define polígonos em pixels canônicos para quatro superfícies:
 revestimento vertical, tampo, borda frontal e rodapé. As exclusões protegem cooktop,
 panelas, cuba, torneira e escorredor. Branco seleciona; preto protege; cinza é cobertura parcial.
+Os quatro PNGs em `source/` são snapshots exatos dos inputs em
+`d324eb0bdcf56be343712946189d3007e896f901`; os hashes mantêm esse replay separado dos assets atuais do runtime.
 
 As máscaras são separadas por asset proprietário: variantes expostas e pontes dos
 módulos 02/03. Uma ponte só deve receber acabamento quando a própria ponte estiver
