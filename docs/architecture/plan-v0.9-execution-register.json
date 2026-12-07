@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-06 19:08:33",
+  "updatedAt": "2026-12-07 01:13",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3323,6 +3323,15 @@
           "sha": "d1375282e751a4fd6aa7c71b5281a95482db4783",
           "detail": [
             "O gate tests/home-hero-phone-geometry-browser.cjs usa o botão nativo de tela cheia por teclado nos dois contextos públicos: Enter entra e atualiza aria-pressed/rótulo; Espaço sai e restaura rótulo e foco. A API de fullscreen é simulada no fixture, portanto não é prova do fullscreen real do navegador nem de YouTube/tecnologia assistiva. No head exato passaram Mobile browser run 47725821494, Viewer NAV005 run 47725821421 e plano advisory run 47725821412. Artefato mobile-browser-47725821494 retido como 16019002952, digest sha256:d988924affe44992c36ac27f2a132450226a5e71985f175f0b3a5ffdb472696d. O gate usa fixture local e não gerou Deploy Preview; runtime permanece inalterado. TST-021 continua parcial."
+          ]
+        },
+        {
+          "source": "Product PR #905 exact-head Viewer hotspot keyboard gate, fe8bc18eac218d8ab63f3ec5a9cf7d31520800f6",
+          "sha": "fe8bc18eac218d8ab63f3ec5a9cf7d31520800f6",
+          "detail": [
+            "O gate tests/viewer-base-price-browser-gate.mjs seleciona hotspot publicado por Enter via nome acessível e verifica retenção do foco, aria-pressed e sincronização do overview, dimensões, componentes, requisitos e vista técnica. Mantém também a verificação de seleção por ponteiro após a ativação por teclado. Para hotspot projetado mas oculto, confirma que não aparece na árvore de botões acessíveis; módulo não publicado continua sem hotspot.",
+            "No head exato passaram Viewer base-price run 47727219032, Mobile browser run 47727219203, Development NAV005 run 47727219058 e plano advisory run 47727218945. O gate base-price executa Chromium e WebKit. Artefatos retidos: viewer-base-price-browser 16019839196, digest sha256:64f348e0e3dd8f4e7d634d17a650d8f13cd903409cc155e95361023691eef59e; mobile-browser-47727219203 16019554459, digest sha256:a82fe5583c1e7fe3bd5828cc8029d911705b34c357e7233fc8b05e3e607d687c; development-nav005-semantic-47727219058 16019458699, digest sha256:812b68b20e201b147b5d550253e43e3788eb9e81a5c00e4821053444cdfb95ef.",
+            "A PR [skip netlify] não gera Deploy Preview e não altera runtime. Evidência de browser/DOM no branch candidato; não prova leitor de tela/tecnologia assistiva nem encerra TST-021, que permanece parcial."
           ]
         }
       ],
