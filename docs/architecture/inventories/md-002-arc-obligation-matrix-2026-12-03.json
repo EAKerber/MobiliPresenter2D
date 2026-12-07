@@ -39,6 +39,30 @@
     "functionalPullRequestRuns": [],
     "claim": "No targeted functional ARC gate or product behavior test run was found at this exact SHA; workflow definitions and test source presence are not execution proof."
   },
+  "matrixValidation": {
+    "candidate": {
+      "baseDevelopmentSha": "286e74e3b989dbda9b430ee78dcdbcc44724e50b",
+      "sourceCommitSha": "70726e6161a07269c4f572ad730d50cdde70c81c",
+      "sourceTreeSha": "d5da7eb60b8c52e28fc1d5d32ee1505fa14889bd"
+    },
+    "test": {
+      "path": "tests/md002-arc-obligation-matrix.test.mjs",
+      "identity": "executed from exact workflow checkout HEAD; content hash omitted because a file cannot pin its own blob hash"
+    },
+    "workflow": {
+      "path": ".github/workflows/development-test-impact-plan.yml",
+      "blobSha": "a5f546c562bf19a5a27cf8793483a2e681dfc6cd",
+      "triggers": [
+        "pull_request",
+        "push"
+      ]
+    },
+    "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
+  },
+  "denominatorDisposition": {
+    "canonicalPlanIdsChanged": false,
+    "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
+  },
   "entries": [
     {
       "id": "ARC-01",
@@ -1070,7 +1094,7 @@
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
-          "blobSha": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+          "blobSha": "d788771c1f7d5bbe4755d1aea60e9083048c75c0"
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
@@ -1333,7 +1357,7 @@
       "tests": [
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
-          "blobSha": "f61eb8d670f76b65f44967781dbde5f26e50efc2"
+          "blobSha": "d788771c1f7d5bbe4755d1aea60e9083048c75c0"
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
@@ -1412,29 +1436,5 @@
       "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
     }
-  ],
-  "matrixValidation": {
-    "candidate": {
-      "baseDevelopmentSha": "286e74e3b989dbda9b430ee78dcdbcc44724e50b",
-      "sourceCommitSha": "70726e6161a07269c4f572ad730d50cdde70c81c",
-      "sourceTreeSha": "d5da7eb60b8c52e28fc1d5d32ee1505fa14889bd"
-    },
-    "test": {
-      "path": "tests/md002-arc-obligation-matrix.test.mjs",
-      "identity": "executed from exact workflow checkout HEAD; content hash omitted because a file cannot pin its own blob hash"
-    },
-    "workflow": {
-      "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "a5f546c562bf19a5a27cf8793483a2e681dfc6cd",
-      "triggers": [
-        "pull_request",
-        "push"
-      ]
-    },
-    "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
-  },
-  "denominatorDisposition": {
-    "canonicalPlanIdsChanged": false,
-    "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
-  }
+  ]
 }

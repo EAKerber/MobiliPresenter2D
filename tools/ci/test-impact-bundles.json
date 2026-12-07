@@ -280,42 +280,6 @@
       ]
     },
     {
-      "id": "admin-initial-state-buyer-consumer",
-      "contract": [
-        "DOM-001 Admin-authored initial Configurator state",
-        "DOM-009 Admin-authored object content reaches the Buyer detail",
-        "TST-002 Admin save/readback to Buyer consumer"
-      ],
-      "consumer": [
-        "V5 Admin initial-state controls",
-        "Buyer module inclusion and detail content"
-      ],
-      "risks": [
-        "Viewer visibility is mistaken for Configurator inclusion",
-        "Admin-saved initial selection is lost in Buyer projection",
-        "Admin-authored public object fields are omitted from the Buyer detail"
-      ],
-      "paths": [
-        "app/core/administration-v5.js",
-        "app/core/published-buyer-projection.js",
-        "app/app.js",
-        "app/styles.css",
-        "tests/admin-v5-save-browser.cjs",
-        "tests/buyer-v5-browser.cjs"
-      ],
-      "execution": [
-        {
-          "workflow": ".github/workflows/flow-layout-browser.yml",
-          "scope": "pull_request; local V5 loopback only",
-          "commands": [
-            "node tests/admin-v5-save-browser.cjs",
-            "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
-          ],
-          "assertion": "The Admin native-V5 save/readback fixture deliberately separates Configurator inclusion from Viewer visibility and authors one object's five public text fields; Buyer must use the saved Configurator value and render the authored title, description, benefits, components, and requirement."
-        }
-      ]
-    },
-    {
       "id": "v5-normal-save-concurrency",
       "contract": [
         "DOM-004 concurrent configuration edits",
@@ -346,6 +310,9 @@
     {
       "id": "buyer-configuration-boundary",
       "contract": [
+        "DOM-001 Admin-authored object content reaches Buyer projection",
+        "DOM-009 Admin-authored object content is consumed by Buyer",
+        "TST-002 Admin-authored Buyer DTO projection assertion",
         "DOM-003 published-source states",
         "DOM-004 V5 save, CAS, and readback",
         "TST-009 configuration endpoint safety",
@@ -359,6 +326,7 @@
         "Buyer configuration endpoint"
       ],
       "risks": [
+        "Admin-authored Buyer-facing copy is dropped, altered, or leaks private metadata in the projected DTO",
         "missing or invalid published state is presented as valid",
         "a stale edit overwrites a newer save or readback is misclassified",
         "endpoint authorization or Buyer DTO boundaries regress"
@@ -520,6 +488,42 @@
             "node tests/ui-theme-browser.cjs /tmp/mobile-browser-review"
           ],
           "assertion": "Eight real shells x two viewports, unique placement, keyboard and touch geometry, computed focus alias comparison in both palettes against historic literal and separate VIS-002 reference."
+        }
+      ]
+    },
+    {
+      "id": "admin-initial-state-buyer-consumer",
+      "contract": [
+        "DOM-001 Admin-authored initial Configurator state",
+        "DOM-009 Admin-authored object content reaches the Buyer detail",
+        "TST-002 Admin save/readback to Buyer consumer"
+      ],
+      "consumer": [
+        "V5 Admin initial-state controls",
+        "Buyer module inclusion and detail content"
+      ],
+      "risks": [
+        "Viewer visibility is mistaken for Configurator inclusion",
+        "Admin-saved initial selection is lost in Buyer projection",
+        "Admin-authored public object fields are omitted from the Buyer detail"
+      ],
+      "paths": [
+        "app/core/administration-v5.js",
+        "app/core/published-buyer-projection.js",
+        "app/app.js",
+        "app/styles.css",
+        "tests/admin-v5-save-browser.cjs",
+        "tests/buyer-v5-browser.cjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/flow-layout-browser.yml",
+          "scope": "pull_request; local V5 loopback only",
+          "commands": [
+            "node tests/admin-v5-save-browser.cjs",
+            "node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review"
+          ],
+          "assertion": "The Admin native-V5 save/readback fixture deliberately separates Configurator inclusion from Viewer visibility and authors one object's five public text fields; Buyer must use the saved Configurator value and render the authored title, description, benefits, components, and requirement."
         }
       ]
     }

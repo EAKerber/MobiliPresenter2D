@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07T18:18:42.000Z",
+  "updatedAt": "2026-12-07T18:26:04.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -10,6 +10,44 @@
     "done": "Usar somente após provar o DoD completo do ID e integrá-lo no destino requerido.",
     "blocked": "Usar somente com impedimento atual nomeado e próxima ação registrada.",
     "not_applicable": "Usar somente com justificativa ligada ao ID."
+  },
+  "planSource": {
+    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
+    "ref": "main",
+    "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
+  },
+  "baselineReadback": {
+    "capturedAt": "2026-11-30T03:42:54Z",
+    "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
+    "productDevelopmentSha": "1288358fe9e41c6292ae8d0788d8f4916fa825fe",
+    "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
+    "productDevelopmentTree": "94f116dd0a50590b47f5e7cd68af3f20d6125ee7",
+    "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
+    "meaning": "Exact live snapshot after PR #673 and current development-m2d-ops-live-snapshot run #46348755522. Complete Product tree comparison: 6 main-only, 456 development-only, 83 same-path/different-blob, 744 same-blob; development is 771 commits ahead and main 67 ahead from merge base 221b54b2. The snapshot checked all 125 registered objectives, its 545-path delta matched independent git diff, and refs remained stable during capture. Product roster: 6 refs, 16 open issues, only PR #634 open; Design System: 2 refs, no open PRs. Exact current refs and graph evidence are in docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json. Difference inventory only, not a merge recommendation or effort estimate."
+  },
+  "pilotControl": {
+    "version": "M2D-V5-125ID/1",
+    "currentObjective": "Recalibrar o Plano Diretor v0.9 por obrigações únicas (contrato × consumidor × critério), medir esforço humano e estimar o restante dos 125 IDs.",
+    "targetBusinessDays": 10,
+    "targetStatus": "conditional_not_supported_yet",
+    "measurement": {
+      "humanActiveMinutes": "not_measured",
+      "waitingMinutes": "not_measured",
+      "reworkMinutes": "not_measured",
+      "status": "prospective_capture_required"
+    },
+    "forecastRule": "Only retain <=10 business days when the audited unique-obligation denominator and observed per-class effort/capacity, shared gates counted once, observed dependency waits, and an explicit 20% planning reserve fit within 10 business days. Otherwise report a measured range and dominant bottleneck; without denominator or class evidence report not_estimable_yet.",
+    "guardrails": [
+      "M2D graph remains advisory; human semantic review required",
+      "No critical-gate reduction",
+      "Keep main stable and development as buffer",
+      "Separate development, publication, and production",
+      "No merge or production authorization is implied by candidates"
+    ],
+    "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
+    "nextAction": "Nos próximos cinco PRs aplicáveis, registrar no próprio PR uma medição prospectiva aproximada em blocos de 5 minutos: trabalho direto, retrabalho e espera realmente bloqueante. Usar “não medido” sem observação confiável; não reconstruir histórico nem alterar estados por inferência. Após cinco amostras, avaliar se a captura ajudou e recalibrar a faixa de esforço e prazo."
   },
   "entries": [
     {
@@ -1358,6 +1396,11 @@
           "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
           "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
           "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
+        },
+        {
+          "source": "Product Buyer authored-copy endpoint DTO slice",
+          "sha": "c40268200900fdad5373657cc0662e3645475eb4",
+          "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial. Exact PR head 66b2e5c66b5794adae54eb6029409ac8627913fe passed the Configuration endpoint authorization boundaries run #47890350280 and Development test-impact plan/inventory run #47890350376."
         }
       ],
       "nextAction": "Continue the remaining Admin field/route, compatibility, and uncovered consumer-family obligations. The initial Configurator selection to Buyer consumer slice now has exact-head Flow and impact gate evidence, but the wider objective remains partial; plan hosted Buyer Identity/Blob proof separately."
@@ -2308,6 +2351,11 @@
           "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
           "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
           "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
+        },
+        {
+          "source": "Product Buyer authored-copy endpoint DTO slice",
+          "sha": "c40268200900fdad5373657cc0662e3645475eb4",
+          "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial. Exact PR head 66b2e5c66b5794adae54eb6029409ac8627913fe passed the Configuration endpoint authorization boundaries run #47890350280 and Development test-impact plan/inventory run #47890350376."
         }
       ],
       "nextAction": "Continue the remaining Admin field/route, compatibility, and uncovered consumer-family obligations. The initial Configurator selection to Buyer consumer slice now has exact-head Flow and impact gate evidence, but the wider objective remains partial; plan hosted Buyer Identity/Blob proof separately."
@@ -3676,6 +3724,11 @@
           "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
           "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
           "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
+        },
+        {
+          "source": "Product Buyer authored-copy endpoint DTO slice",
+          "sha": "c40268200900fdad5373657cc0662e3645475eb4",
+          "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial. Exact PR head 66b2e5c66b5794adae54eb6029409ac8627913fe passed the Configuration endpoint authorization boundaries run #47890350280 and Development test-impact plan/inventory run #47890350376."
         }
       ],
       "nextAction": "Continue remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
@@ -5459,43 +5512,5 @@
       "evidence": [],
       "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
     }
-  ],
-  "planSource": {
-    "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
-    "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
-    "ref": "main",
-    "blobSha": "59bb530b14172eb9772b9f89bb62272173f4381c"
-  },
-  "baselineReadback": {
-    "capturedAt": "2026-11-30T03:42:54Z",
-    "productMainSha": "7ed8afca55270793ba2e1efc1e29226c86624706",
-    "productDevelopmentSha": "1288358fe9e41c6292ae8d0788d8f4916fa825fe",
-    "designSystemMainSha": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
-    "productMainTree": "7049a004ec119c089741e5aae05685009ff49738",
-    "productDevelopmentTree": "94f116dd0a50590b47f5e7cd68af3f20d6125ee7",
-    "designSystemMainTree": "f7939a9e5fcc19f813060a45e9e6e7a2276ff83c",
-    "meaning": "Exact live snapshot after PR #673 and current development-m2d-ops-live-snapshot run #46348755522. Complete Product tree comparison: 6 main-only, 456 development-only, 83 same-path/different-blob, 744 same-blob; development is 771 commits ahead and main 67 ahead from merge base 221b54b2. The snapshot checked all 125 registered objectives, its 545-path delta matched independent git diff, and refs remained stable during capture. Product roster: 6 refs, 16 open issues, only PR #634 open; Design System: 2 refs, no open PRs. Exact current refs and graph evidence are in docs/architecture/metrics/md-003-live-refresh-2026-11-30T0342Z.json. Difference inventory only, not a merge recommendation or effort estimate."
-  },
-  "pilotControl": {
-    "version": "M2D-V5-125ID/1",
-    "currentObjective": "Recalibrar o Plano Diretor v0.9 por obrigações únicas (contrato × consumidor × critério), medir esforço humano e estimar o restante dos 125 IDs.",
-    "targetBusinessDays": 10,
-    "targetStatus": "conditional_not_supported_yet",
-    "measurement": {
-      "humanActiveMinutes": "not_measured",
-      "waitingMinutes": "not_measured",
-      "reworkMinutes": "not_measured",
-      "status": "prospective_capture_required"
-    },
-    "forecastRule": "Only retain <=10 business days when the audited unique-obligation denominator and observed per-class effort/capacity, shared gates counted once, observed dependency waits, and an explicit 20% planning reserve fit within 10 business days. Otherwise report a measured range and dominant bottleneck; without denominator or class evidence report not_estimable_yet.",
-    "guardrails": [
-      "M2D graph remains advisory; human semantic review required",
-      "No critical-gate reduction",
-      "Keep main stable and development as buffer",
-      "Separate development, publication, and production",
-      "No merge or production authorization is implied by candidates"
-    ],
-    "procedure": "docs/architecture/metrics/md-003-pilot-operations-and-effort-receipt.md",
-    "nextAction": "Nos próximos cinco PRs aplicáveis, registrar no próprio PR uma medição prospectiva aproximada em blocos de 5 minutos: trabalho direto, retrabalho e espera realmente bloqueante. Usar “não medido” sem observação confiável; não reconstruir histórico nem alterar estados por inferência. Após cinco amostras, avaliar se a captura ajudou e recalibrar a faixa de esforço e prazo."
-  }
+  ]
 }
