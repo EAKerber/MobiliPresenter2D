@@ -883,6 +883,25 @@
         "originalHead": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7"
       },
       "note": "Owner authorized exact batch B subject to fresh audit, archival retention and leased readback. No whole-tree integration claim."
+    },
+    {
+      "branch": "codex/v09-cumulative-closures-20261203",
+      "sha": "105dac59f2623d9068c30cc226d8da2dd3dea813",
+      "reason": "postmerge-moved-ux04-exact-history",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/v09-cumulative-closures-105dac59",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "verifiedAgainstDevelopment": "150b723fdd506c99aaf8fc1f82cf2e10303477d1",
+        "successorPullRequests": [
+          898,
+          900,
+          922
+        ],
+        "originalHead": "105dac59f2623d9068c30cc226d8da2dd3dea813"
+      },
+      "note": "Moved after PR #898 merge; three functional blobs match development, historical DOM-010 register wording superseded by #900. Preserve exact DAG before leased deletion. Draft requires fresh audit and explicit approval of this exact batch; no squash equivalence asserted."
     }
   ]
 }
