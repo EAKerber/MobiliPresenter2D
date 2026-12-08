@@ -1430,6 +1430,14 @@ async function main() {
       draftOnly: true, explicitSave: true, nativeV5: true,
       fullDocumentEqual: true, unrelatedRulesPreserved: true, reload: true
     }));
+    const commercialDefaultsFixtureOutput = process.env.ADMIN_V5_COMMERCIAL_DEFAULTS_FIXTURE_OUTPUT;
+    if (commercialDefaultsFixtureOutput) {
+      assert.equal(current.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(current, configuration, catalog, priceBook, scene), []);
+      fs.mkdirSync(path.dirname(commercialDefaultsFixtureOutput), { recursive: true });
+      fs.writeFileSync(commercialDefaultsFixtureOutput, JSON.stringify(current, null, 2));
+      console.log("M2D_ADMIN_V5_COMMERCIAL_DEFAULTS_FIXTURE_READY " + commercialDefaultsFixtureOutput);
+    }
 
     // DOM-009 / CMP-017 / TST-021: preserve an authored content draft across a transient save failure.
     await page.locator('[data-admin-tab="objects"]').click();

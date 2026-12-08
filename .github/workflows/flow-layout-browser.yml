@@ -104,6 +104,7 @@ jobs:
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
           ADMIN_V5_FIXTURE_OUTPUT: /tmp/admin-authored-v5.json
+          ADMIN_V5_COMMERCIAL_DEFAULTS_FIXTURE_OUTPUT: /tmp/admin-authored-v5-commercial-defaults.json
           ADMIN_V5_RULES_FIXTURE_OUTPUT: /tmp/admin-authored-v5-rules.json
           ADMIN_V5_HIERARCHY_FIXTURE_OUTPUT: /tmp/admin-authored-v5-hierarchy.json
         run: node tests/admin-v5-save-browser.cjs
@@ -115,6 +116,7 @@ jobs:
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
           ADMIN_AUTHORED_V5_FIXTURE: /tmp/admin-authored-v5.json
+          ADMIN_AUTHORED_V5_COMMERCIAL_DEFAULTS_FIXTURE: /tmp/admin-authored-v5-commercial-defaults.json
           ADMIN_AUTHORED_V5_RULES_FIXTURE: /tmp/admin-authored-v5-rules.json
           ADMIN_AUTHORED_V5_HIERARCHY_FIXTURE: /tmp/admin-authored-v5-hierarchy.json
         run: node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review

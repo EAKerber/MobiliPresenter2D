@@ -12,8 +12,8 @@
     "product": {
       "repository": "EAKerber/MobiliPresenter2D",
       "ref": "development",
-      "commitSha": "ed023ace16b1aad2ad00c448645dba9546d949c3",
-      "treeSha": "6728fe288c4f0db3327b4f0d037eec4d18eab566"
+      "commitSha": "0b037c9d24223da8ee8d7c6ee7ebdce0298da827",
+      "treeSha": "8d1bd035bd928b1178878840128842d5063f4549"
     }
   },
   "semantics": {
@@ -922,11 +922,11 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203"
+          "blobSha": "5463b0446936a331f1a55fe07c64acbfc7345239"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "d828a4aef90685347a78a0638e3aae6ab904f36d"
+          "blobSha": "e2a9d464f6331398a4e6f4116d16c7a23219e2b5"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -944,7 +944,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "5a2d99dec4ee9d358b15a062a06605c13d2f5cfb"
+          "blobSha": "408df746c501aba81925dd14fd19596f7f97ef04"
         }
       ],
       "state": "partial",
@@ -991,7 +991,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
+              "blobSha": "5463b0446936a331f1a55fe07c64acbfc7345239",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1001,8 +1001,8 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "d828a4aef90685347a78a0638e3aae6ab904f36d",
-              "scope": "This path pin tracks the current source blob; historical Buyer price browser evidence used prior blob 3907d764b3fdd253936632edbd53ea9f27ae6076 through an intercepted route and remains local-only, not provider-backed."
+              "blobSha": "e2a9d464f6331398a4e6f4116d16c7a23219e2b5",
+              "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
               "path": "tests/flow-layout-browser.cjs",
@@ -1077,6 +1077,10 @@
         {
           "path": "app/config/index.html",
           "blobSha": "16b8dae0e791c617c98b5279e4a704658d2e133b"
+        },
+        {
+          "path": "app/app.js",
+          "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b"
         }
       ],
       "tests": [
@@ -1098,8 +1102,12 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
+          "blobSha": "5463b0446936a331f1a55fe07c64acbfc7345239",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
+        },
+        {
+          "path": "tests/buyer-v5-browser.cjs",
+          "blobSha": "e2a9d464f6331398a4e6f4116d16c7a23219e2b5"
         }
       ],
       "workflows": [
@@ -1114,12 +1122,16 @@
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
           "blobSha": "1e580d88c70d3423731a8eac4684b79603a1f166"
+        },
+        {
+          "path": ".github/workflows/flow-layout-browser.yml",
+          "blobSha": "408df746c501aba81925dd14fd19596f7f97ef04"
         }
       ],
       "state": "partial",
-      "gap": "The local Admin V5 browser now covers authored object drafts across switching between object selection, tab changes, transient 503 recovery, retry and fresh readback. Hosted Identity/Blob persistence and positive Buyer grant/session remain unproven.",
-      "next": "Continue other authored-field, validation and consumer gaps; keep hosted Identity/Blob persistence and Buyer grant/session as separate proof.",
-      "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
+      "gap": "The local Admin V5 save/readback produces a distinct fixture after commercial defaults are persisted; the Flow Browser gate consumes it and asserts the three material choices in the Buyer DTO and rendered controls plus initial service preferences in their separate controls. Hosted Identity/Blob persistence, positive Buyer grant/session, compatibility and other authored-field families remain unproven.",
+      "next": "Run the existing Flow Browser and impact/inventory gates on the exact candidate head; preserve this as synthetic local browser evidence. Keep hosted Identity/Blob persistence and Buyer grant/session as separate gaps.",
+      "implementationStatus": "local_admin_to_buyer_initial_commercial_defaults_and_service_preferences_proof_pending_exact_candidate_gates",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
       "obligationSlices": [
         {
@@ -1128,7 +1140,7 @@
             "ARC-12"
           ],
           "canonicalDenominator": false,
-          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: normalization/validation, draft-only editing, object selection and tab changes preserving text by object ID, explicit Save with revision/ETag compare-and-set, exact readback, and fresh Admin reload. This does not include a real hosted Identity/Blob provider or Buyer grant/session.",
+          "acceptanceGranularity": "One bounded Admin V5 authoring and save/readback criterion: normalization/validation, draft-only editing, object selection and tab changes preserving text by object ID, explicit Save with revision/ETag compare-and-set, exact readback, and fresh Admin reload. This does not include a real hosted Identity/Blob provider or Buyer grant/session. It also follows the three saved initial finish/handle/stone choices through the public Buyer DTO into selected rendered controls using the same synthetic V5 fixture; this is still not provider-backed Buyer authorization or session proof. The same fixture also verifies Admin-saved initialState.services in Buyer service controls, keeping the special stone-skirting toggle semantically distinct.",
           "steps": [
             {
               "role": "V5 domain normalization and semantic validation",
@@ -1144,6 +1156,16 @@
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
               "blobSha": "f74a585dc3e29135bb66993edeeda3ed2addc339"
+            },
+            {
+              "role": "Published Buyer allowlist for saved initial material choices",
+              "path": "app/core/published-buyer-projection.js",
+              "blobSha": "079f0d9f575243364fb0369022d000c452a3e6ba"
+            },
+            {
+              "role": "Buyer initial-state controls",
+              "path": "app/app.js",
+              "blobSha": "40f9be50a88efc929379965b2de14d526bb4dc4b"
             }
           ],
           "assertions": [
@@ -1154,8 +1176,13 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "6487bb31f9195a0fb14988edc7c07aa9ad5e6203",
-              "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
+              "blobSha": "5463b0446936a331f1a55fe07c64acbfc7345239",
+              "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
+            },
+            {
+              "path": "tests/buyer-v5-browser.cjs",
+              "blobSha": "e2a9d464f6331398a4e6f4116d16c7a23219e2b5",
+              "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
         }
