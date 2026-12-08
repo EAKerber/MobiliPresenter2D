@@ -1388,6 +1388,11 @@
           "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
           "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
           "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Residual DOM-012 browser candidate; historical exact workflow_dispatch runs #47764980942 and #47765406275",
+          "sha": "c819c03d04ffd8c5db45491ccf0a8288ee2d066c",
+          "detail": "Historical candidate test blob 8c11650b8eb116ddb71a9087b07969a54a69daff is identical at residual branch head d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1. GitHub Actions runs completed successfully at their exact historical heads; crosswalk records 12/12 public-failure cases, including legacy schema price, unknown module key, width above 5000 mm, and unavailable selected finish. The same blob is proposed on development base e399806ba249f67bfa3e0e2d82c38a1bc73dca39. This is candidate preservation and historical browser evidence, not a newly validated integration; require exact-head gates. No runtime, hosted Identity/Blob, Production or status change."
         }
       ],
       "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
@@ -4041,9 +4046,14 @@
           "source": "Product PR #911 exact-head Viewer browser gate and test-impact plan",
           "sha": "1d64b16c42d5864c497dee5830e2ece2e2a6741b",
           "detail": "At exact candidate head 1d64b16c42d5864c497dee5830e2ece2e2a6741b (source test blob a4fde27aef1b035a867933ff05f734a3b15680fb), Viewer contract run #47745037971 and development test-impact plan #47745037960 passed. The cross-engine browser output records price 24/24, published consumer 2/2, hidden deep link 2/2, unpublished deep link 2/2, and public failure 4/4. The new failure cases cover HTTP 503 with a raw diagnostic sentinel and HTTP 200 with unsupported schema; Chromium and WebKit show only the generic role=alert, render no overview/dimensions/price/scene selection/hotspots, do not reveal the sentinel, and emit no page errors. Runtime code is unchanged; the API is intercepted on the local loopback browser fixture. The automatically-created Netlify Deploy Preview was not used. This does not prove hosted Identity/Blob, production behavior, the remaining DOM-012 DoD or full TST-002 coverage; keep both IDs partial."
+        },
+        {
+          "source": "Residual DOM-012 browser candidate; historical exact workflow_dispatch runs #47764980942 and #47765406275",
+          "sha": "c819c03d04ffd8c5db45491ccf0a8288ee2d066c",
+          "detail": "Historical candidate test blob 8c11650b8eb116ddb71a9087b07969a54a69daff is identical at residual branch head d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1. GitHub Actions runs completed successfully at their exact historical heads; crosswalk records 12/12 public-failure cases, including legacy schema price, unknown module key, width above 5000 mm, and unavailable selected finish. The same blob is proposed on development base e399806ba249f67bfa3e0e2d82c38a1bc73dca39. This is candidate preservation and historical browser evidence, not a newly validated integration; require exact-head gates. No runtime, hosted Identity/Blob, Production or status change."
         }
       ],
-      "nextAction": "Continue the full Viewer consumer inventory and DOM-012 DoD. Exact-candidate Chromium/WebKit assertions now cover valid consumer rendering, hidden/unpublished links, HTTP failure, and unsupported DTO schema in loopback fixtures. Remaining hosted/public-consumer conditions where required, main reconciliation, and the rest of the contract/variant scope remain open; do not infer Production behavior."
+      "nextAction": "Continue the full Viewer consumer inventory and DOM-012 DoD. Exact-candidate Chromium/WebKit assertions now cover valid consumer rendering, hidden/unpublished links, HTTP failure, and unsupported DTO schema in loopback fixtures. Remaining hosted/public-consumer conditions where required, main reconciliation, and the rest of the contract/variant scope remain open; do not infer Production behavior. The four additional malformed DTO consumer cases are recovered as a candidate; verify the exact integration head before claiming current coverage."
     },
     {
       "order": 85,

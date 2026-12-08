@@ -38,3 +38,22 @@ Local verification on the isolated candidate: Viewer price/writeback, workflow-t
 ## Additional hosted price-boundary readback
 
 On the exact Product PR #634 Deploy Preview (deploy `6b0cdf6fdb1c1999eb5bd562`, source `d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452`), authenticated Admin V5 persistence was exercised with two ON/OFF save-and-readback cycles. While ON, the public Viewer rendered the base price for module 01; a no-header GET continued to return schema 0.1 with seven modules and no `basePriceCents`. After the final OFF save and reload, the Viewer showed no price. The V5 configuration ended at version 9 with publication OFF. The exact preview source routes configuration reads/writes and public reads through `getDeployStore`, while production uses `getStore`; no production state was read or written. This adds one hosted non-production consumer proof. The raw 0.2 response body was not captured, other Viewer consumers remain out of scope, and neither DOM-010 nor DOM-012 is closed.
+
+## Candidate extension — public DTO denial boundaries (2026-12-07)
+
+Pinned Product `development` base: `5306c4ba8ca37f16ca5685c782811b6d0d0ed1b0`. The candidate extends the existing cross-engine browser gate without changing Viewer runtime code. Four additional malformed-publication cases now use the same generic accessible failure assertion in Chromium and WebKit:
+
+| Added DTO case | Contract risk | Expected consumer behavior |
+|---|---|---|
+| Schema 0.1 carrying `basePriceCents` | A schema 0.1 DTO must not carry a price field reserved for schema 0.2. | Reject the DTO, render only the generic alert, reveal no fixture sentinel, and expose no module data. |
+| Unrecognized additional module field | The Viewer must enforce the public module allowlist and reject unrecognized keys. | Reject the DTO before overview, detail, or scene content appears. |
+| Nominal width above 5,000 mm | Invalid source dimensions must not enter scene or technical views. | Reject the DTO with the same no-data behavior. |
+| `finishId` absent from `availableFinishes` | Selected material state must be a member of the published finish set. | Reject the DTO before rendering consumer surfaces. |
+
+The existing 503 and unknown-schema cases remain. The result expectation rises from 4 to 12 cross-engine failures (six cases per engine). Local validation on this candidate: Viewer wire, public projection and V5 save suites passed 17/17; public endpoint safety passed; browser-gate syntax passed. The local Playwright dependency install stalled in the restricted environment, so Chromium/WebKit results are **pending exact-head Actions** and are not claimed here. The existing workflow is reused and does not itself invoke Netlify. No Deploy Preview was requested for this branch. Exact candidate head `646013a119496b7f4cad1696b8a7e4064cb0a66b` passed GitHub Actions run `47764980942`: 24/24 price matrix, 2/2 public consumers, 2/2 hidden links, 2/2 unpublished links, and 12/12 public-failure cases in Chromium and WebKit. V5, endpoint safety, wire/projection checks, syntax and build also passed. Browser artifact `viewer-base-price-browser` is retained as artifact `16035871627` through 2026-12-14. The workflow was manually dispatched on the branch; no PR was opened. The evidence-update head `c819c03d04ffd8c5db45491ccf0a8288ee2d066c` also passed run `47765406275`; artifact `viewer-base-price-browser` is `16034959337` (expires 2026-12-14).
+
+This adds a bounded assertion-to-contract slice for DOM-012 and TST-002; neither objective is closed. Hosted Identity/Blob and production behavior are outside this evidence.
+
+## Residual branch reconciliation (2026-12-08)
+
+The four additional browser-consumer cases were ported unchanged from the residual branch head `d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1` onto `development@e399806ba249f67bfa3e0e2d82c38a1bc73dca39`. The test blob is identical to the historical manually dispatched passing head `c819c03d04ffd8c5db45491ccf0a8288ee2d066c`; the wire unit suite already covers legacy-price rejection, unknown keys, invalid finish membership and invalid dimensions, while the browser extension independently checks the actual no-data, no-sentinel UI boundary. The previous 503 and unknown-schema cases and all positive consumer assertions are retained. Historical run success is not a claim of success on the new integration candidate; require its own exact-head gate before integration. No runtime or Production change; DOM-012 and TST-002 remain partial.
