@@ -298,6 +298,15 @@ for (const file of shells) {
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
   assert(html.includes("data-brand-variant"), file + " proper brand logo");
   assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
+  const brandImages = [...html.matchAll(/<img\b[^>]*\bdata-brand-variant\b[^>]*>/gi)];
+  assert(brandImages.length > 0, file + " has a theme-aware brand image");
+  for (const [index, [tag]] of brandImages.entries()) {
+    const lightSource = tag.match(/\bdata-src-light="([^"]+)"/i)?.[1];
+    const initialSource = tag.match(/\bsrc="([^"]+)"/i)?.[1];
+    assert.ok(lightSource, file + " brand image " + index + " has an approved light asset");
+    assert.equal(initialSource, lightSource,
+      file + " brand image " + index + " initially matches the light palette before theme bootstrap");
+  }
 }
 const configShell = read("app/config/index.html");
 assert(configShell.includes('data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png"'),
@@ -634,4 +643,18 @@ assert.equal(darkDefault.themeLabels.full.textContent, "Escuro");
 assert.equal(darkDefault.themeLabels.short.textContent, "Escuro");
 darkDefault.window.CASA_UI_THEME.setMode("light");
 assert.equal(attributes.src, "/branding/logo-light-380.png");
+const configLogoTheme = harness(false, "light");
+const configLogoAttributes = {
+  "data-src-light": "/branding/logo-light-380.png",
+  "data-src-dark": "/branding/logo-dark-380.png",
+  src: "/branding/logo-light-380.png"
+};
+configLogoTheme.images.push({
+  getAttribute(k) { return configLogoAttributes[k]; },
+  setAttribute(k, v) { configLogoAttributes[k] = v; },
+  closest(selector) { return selector === ".private-header--config"; }
+});
+configLogoTheme.window.CASA_UI_THEME.setMode("dark");
+assert.equal(configLogoAttributes.src, "/branding/logo-light-380.png",
+  "Configurator remains on dark-ink logo because its page surface does not implement dark mode");
 console.log("DS-01 asset hashes, eight shells, catalog-backed theme labels, theme auto/explicit/sync and image switching: PASS");

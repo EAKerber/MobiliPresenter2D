@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "067656ac04037de849ad64b813775edbf6bb2dfc",
-      "sha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794"
+      "gitBlob": "37f7a7a32b28a9f879516df063fd8d779f4aa774",
+      "sha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716"
     },
     "app/admin/admin.js": {
       "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
@@ -26,8 +26,8 @@
       "sha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
     },
     "app/core/ui-theme.js": {
-      "gitBlob": "8c212061cf6c8f46099f23c28cf297cfb48ce50d",
-      "sha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456"
+      "gitBlob": "8223915098429005d9c25085dc3dd5d301c3c60a",
+      "sha256": "bddc52bd884e0b799a1390ab58ba6633a20eb31d2b54d03879ce102df4fd7302"
     }
   },
   "taxonomy": [
@@ -46,7 +46,7 @@
       "id": "121b66f20dd44186",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 13,
         "column": 50,
         "sink": "text:title",
@@ -66,7 +66,7 @@
       "id": "9bb955cdc74a49f3",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 34,
         "column": 69,
         "sink": "text:p",
@@ -86,7 +86,7 @@
       "id": "6492c15b9b697b4f",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 35,
         "column": 49,
         "sink": "text:h1",
@@ -106,7 +106,7 @@
       "id": "86df395a6ca2a62a",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 36,
         "column": 60,
         "sink": "text:p",
@@ -126,7 +126,7 @@
       "id": "257b96de64e695e2",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 38,
         "column": 58,
         "sink": "text:span",
@@ -146,7 +146,7 @@
       "id": "fdd7a6055eb31d9e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 40,
         "column": 77,
         "sink": "text:label",
@@ -166,7 +166,7 @@
       "id": "51e59854977e6938",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-label",
@@ -186,7 +186,7 @@
       "id": "8dd2ba689b9f0a3d",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 43,
         "column": 15,
         "sink": "attribute:title",
@@ -206,7 +206,7 @@
       "id": "7ff6e3714c19176d",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 43,
         "column": 198,
         "sink": "text:button",
@@ -226,7 +226,7 @@
       "id": "a4babf2c9d9be61d",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 46,
         "column": 125,
         "sink": "text:button",
@@ -246,7 +246,7 @@
       "id": "b1bcbcc6da11bc36",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 46,
         "column": 241,
         "sink": "text:button",
@@ -266,7 +266,7 @@
       "id": "065724dc4c4cadd9",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 51,
         "column": 83,
         "sink": "text:label",
@@ -286,7 +286,7 @@
       "id": "28c821213a5c5783",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-label",
@@ -306,7 +306,7 @@
       "id": "3404cb761cc7cdaa",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 54,
         "column": 15,
         "sink": "attribute:title",
@@ -326,7 +326,7 @@
       "id": "4ea8fdc97ee5d75c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 54,
         "column": 204,
         "sink": "text:button",
@@ -346,7 +346,7 @@
       "id": "cb1d2463746c5248",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 57,
         "column": 126,
         "sink": "text:button",
@@ -366,7 +366,7 @@
       "id": "61439eaffa56cf4e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 63,
         "column": 69,
         "sink": "text:p",
@@ -386,7 +386,7 @@
       "id": "caf90233c46427bf",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 63,
         "column": 129,
         "sink": "text:h1",
@@ -406,7 +406,7 @@
       "id": "7a667b5ef8cebf6c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 64,
         "column": 73,
         "sink": "text:span",
@@ -426,7 +426,7 @@
       "id": "6b7078ab752dcf80",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
+        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
         "line": 64,
         "column": 189,
         "sink": "text:span",
@@ -2594,7 +2594,7 @@
       "id": "7e0ddb16b4946155",
       "expected": {
         "source": "app/core/ui-theme.js",
-        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "sourceSha256": "bddc52bd884e0b799a1390ab58ba6633a20eb31d2b54d03879ce102df4fd7302",
         "line": 64,
         "column": 7,
         "sink": "call:setAttribute",
@@ -2621,7 +2621,7 @@
       "id": "acc7e11a9ff755f3",
       "expected": {
         "source": "app/core/ui-theme.js",
-        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "sourceSha256": "bddc52bd884e0b799a1390ab58ba6633a20eb31d2b54d03879ce102df4fd7302",
         "line": 65,
         "column": 7,
         "sink": "call:setAttribute",
@@ -2648,7 +2648,7 @@
       "id": "869573d83b1fae35",
       "expected": {
         "source": "app/core/ui-theme.js",
-        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "sourceSha256": "bddc52bd884e0b799a1390ab58ba6633a20eb31d2b54d03879ce102df4fd7302",
         "line": 68,
         "column": 17,
         "sink": "property:textContent",
@@ -2675,7 +2675,7 @@
       "id": "295d517f064a63eb",
       "expected": {
         "source": "app/core/ui-theme.js",
-        "sourceSha256": "c7e2235b46ca9b3a78a5e6ea5bad06b8fdf41b20747e96978cc07c77b2b4a456",
+        "sourceSha256": "bddc52bd884e0b799a1390ab58ba6633a20eb31d2b54d03879ce102df4fd7302",
         "line": 69,
         "column": 18,
         "sink": "property:textContent",
@@ -2699,5 +2699,5 @@
       }
     }
   ],
-  "provenanceCorrection": "Source SHA-256 values are taken from the exact candidate inventory source pins (and cross-checked against each selected expected.sourceSha256); Git blob pins remain unchanged. After the approved Admin keyboard module was added as one script include, the HTML review was revalidated mechanically: all 20 selected text expressions and locations remain unchanged; only whole-file source digests were refreshed."
+  "provenanceCorrection": "Source SHA-256 values are taken from the exact candidate inventory source pins (and cross-checked against each selected expected.sourceSha256); Git blob pins remain unchanged. After the approved Admin keyboard module was added as one script include, the HTML review was revalidated mechanically: all 20 selected text expressions and locations remain unchanged; only whole-file source digests were refreshed. Revalidated against the exact package diff: app/admin.html changed only the img src asset from logo-dark to logo-light (blob 067656ac04037de849ad64b813775edbf6bb2dfc to 37f7a7a32b28a9f879516df063fd8d779f4aa774); selected expressions, locations, sinks and reviewed classifications remain unchanged."
 }

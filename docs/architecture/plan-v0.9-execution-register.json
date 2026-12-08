@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T01:44:23Z",
+  "updatedAt": "2026-12-08T03:33:27.046Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3180,6 +3180,21 @@
           "detail": [
             "Identidade de tema e ativos de marca confirmada em main/development; leitura cobre usos públicos, Viewer e fonte de Admin/Access/Config. Dimensões intrínsecas, falhas, favicon e runtime privado seguem sem prova."
           ]
+        },
+        {
+          "source": "Product CMP-008 Admin brand fallback and theme-shell contract candidate",
+          "sha": "7179c89cf016122767a1a506a78f6af428dd3c5e",
+          "detail": "From exact Product development base 19cfa518b7536b4728b86ec66c2d0d77ce98e241: app/admin.html blob 37f7a7a32b28a9f879516df063fd8d779f4aa774 changes the initial brand source from logo-dark to logo-light, matching its declared light-theme asset. The theme contract blob 7179c89cf016122767a1a506a78f6af428dd3c5e is extended to assert every theme-aware shell initially uses its approved light asset before theme bootstrap. This is a bounded Admin fallback candidate; the Configurator HTML in both main and development already names logo-light, so this does not explain the pale logo in the supplied Configurator screenshot. On exact candidate commit 24f3acd03a8f5b4d196863686b72d2cc6aaeb64a, 14 relevant CI runs passed: ARC-13 #47932659153; test-impact/MD-002 #47932659324; assets #47932659187; Admin hierarchy #47932659157; Flow #47932659145; Stone #47932659152; Mobile #47932659205; Summary pricing #47932659198; variant fidelity #47932659106; app build purity #47932659212; CSS-00 #47932659170; NAV-005 #47932659255; Access #47932659177; Viewer price #47932659127. This exact-head proof covers local/synthetic contracts only. CMP-008 remains partial pending hosted visual confirmation and broader asset/fallback scope; the screenshot's Configurator cause is still unknown."
+        },
+        {
+          "source": "app/core/ui-theme.js + tests/ui-theme-contract.cjs, candidate based on Product development f5c563023b39b087514e08ad938447aa375268f8",
+          "sha": "8223915098429005d9c25085dc3dd5d301c3c60a",
+          "detail": "The Configurator route remains light-only in app/styles.css; core/ui-theme.js keeps its brand image on the dark-ink logo even when OS preference resolves to dark, while preserving dynamic variants for other themed shells. A regression test exercises the shared theme runtime with a Configurator header. Exact-head gates are pending; preview, runtime screenshot approval and publication are not claimed."
+        },
+        {
+          "source": "Product PR #919 candidate c3daa88549b7d475a655a98744a7dff56d9e5f25 + Deploy Preview 6b177a15b30fe4d65886c7c5",
+          "sha": "51afcffbe0bad70442366cfdecfa4427bb3b7e67",
+          "detail": "Ajuste mantém a marca do Configurador no ativo claro mesmo com preferência escura do sistema; demais shells continuam selecionando variante por tema. Teste estático do contrato e WebKit hospedado de navegação pública passaram em SHA anterior de código; após o gate mobile repetir duas vezes o mesmo bloqueio ao aguardar decode de imagens ocultas, o teste foi ajustado para decodificar apenas logos visíveis, com timeout de 5s. O MD-002 agora aponta para o blob final tests/ui-theme-browser.cjs 191644b5f05d8c07bf15a65fb200320cfe1c36d3. O gate browser da nova versão ainda precisa concluir; CMP-008 segue parcial até evidência hospedada/revisão visual e restante do escopo de ativos/fallback."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
