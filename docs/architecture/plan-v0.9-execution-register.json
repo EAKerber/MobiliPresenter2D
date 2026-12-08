@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T01:27:20Z",
+  "updatedAt": "2026-12-08T01:44:23Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1383,9 +1383,14 @@
           "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
           "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
           "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue os mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para os três defaults comerciais; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
+      "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
     },
     {
       "order": 21,
@@ -2353,9 +2358,14 @@
           "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
           "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
           "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue as obrigações de outros campos/rotas Admin, compatibilidade e famílias de consumidores. A PR #920 acrescenta prova exata Admin save/readback → Buyer DTO → seleção renderizada para acabamento, puxador e pedra. Identity/Blob hospedados, concessão/sessão Buyer positiva, compatibilidade e demais consumidores continuam abertos."
+      "nextAction": "Continue outras obrigações de campos/rotas Admin, compatibilidade e famílias de consumidores. A PR #920 prova Admin save/readback → Buyer DTO → renderização dos defaults de acabamento, puxador e pedra e da preferência de serviço. Identity/Blob hospedados, concessão/sessão Buyer positiva, compatibilidade e demais consumidores continuam abertos."
     },
     {
       "order": 36,
@@ -3741,9 +3751,14 @@
           "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
           "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
           "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue as famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova a persistência e o consumo Buyer de uma família de defaults comerciais; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
+      "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
     },
     {
       "order": 80,
@@ -4338,9 +4353,14 @@
           "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
           "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
           "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue as famílias de controles por semântica. A PR #920 cobre os defaults iniciais de acabamento, puxador e pedra até o Buyer renderizado; preserve distinção entre preferência inicial, disponibilidade e elegibilidade. Outros controles e aprovações permanecem em aberto."
+      "nextAction": "Continue as famílias de controles por semântica. A PR #920 cobre preferência inicial de serviço e defaults de acabamento, puxador e pedra até o Buyer renderizado; preserve a distinção entre preferência inicial, disponibilidade da etapa e elegibilidade. Outros controles e aprovações permanecem em aberto."
     },
     {
       "order": 92,
