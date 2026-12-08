@@ -374,3 +374,78 @@ jobs:
           pathlib.Path(sys.argv[2]).write_text("\n".join(lines), encoding="utf-8")
           print("\n".join(lines))
           PY
+
+      - name: Observe Actions health (advisory, read-only)
+        id: actions_health
+        continue-on-error: true
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const captureStartedAt = new Date().toISOString();
+            const scope = {owner: context.repo.owner, repo: context.repo.repo, per_page: 100};
+            const runs = new Map();
+            const coverage = {activeComplete: true, jobsComplete: true, completedSampleLimit: 100, errors: []};
+            const fields = r => ({
+              id: r.id, workflow_id: r.workflow_id, status: r.status, conclusion: r.conclusion,
+              created_at: r.created_at, updated_at: r.updated_at, run_attempt: r.run_attempt,
+              head_sha: r.head_sha
+            });
+            for (const status of ['queued', 'pending', 'in_progress', 'waiting', 'requested', 'completed']) {
+              try {
+                const result = await github.rest.actions.listWorkflowRunsForRepo({...scope, status});
+                if (status !== 'completed' && result.data.total_count > result.data.workflow_runs.length) {
+                  coverage.activeComplete = false;
+                }
+                for (const r of result.data.workflow_runs) {
+                  if (runs.has(r.id) && JSON.stringify(runs.get(r.id)) !== JSON.stringify(fields(r))) {
+                    coverage.activeComplete = false;
+                  }
+                  runs.set(r.id, fields(r));
+                }
+              } catch (_) {
+                coverage.errors.push('run_list_' + status);
+                if (status !== 'completed') coverage.activeComplete = false;
+              }
+            }
+            const observedAt = new Date().toISOString();
+            const targets = [...runs.values()].filter(r =>
+              (r.status !== 'completed' && Date.parse(observedAt) - Date.parse(r.updated_at) >= 30 * 60000)
+              || r.conclusion === 'startup_failure');
+            if (targets.length > 30) coverage.jobsComplete = false;
+            for (const r of targets.slice(0, 30)) {
+              try {
+                const result = await github.rest.actions.listJobsForWorkflowRun({...scope, run_id: r.id, filter: 'latest'});
+                const after = await github.rest.actions.getWorkflowRun({owner: scope.owner, repo: scope.repo, run_id: r.id});
+                r.jobsComplete = result.data.total_count === result.data.jobs.length &&
+                  r.run_attempt === after.data.run_attempt && r.status === after.data.status &&
+                  r.updated_at === after.data.updated_at;
+                r.jobs = result.data.jobs.map(j => ({status: j.status, conclusion: j.conclusion}));
+                if (!r.jobsComplete) coverage.jobsComplete = false;
+              } catch (_) {
+                coverage.jobsComplete = false;
+                coverage.errors.push('jobs_' + r.id);
+              }
+            }
+            fs.writeFileSync(path.join(process.env.RUNNER_TEMP, 'm2d-actions-observation.json'), JSON.stringify({
+              schema: 'M2DActionsObservation/1', repository: context.repo.owner + '/' + context.repo.repo,
+              captureStartedAt, observedAt, coverage, runs: [...runs.values()]
+            }));
+      - name: Report Actions health without changing gates
+        if: always()
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          observation="$RUNNER_TEMP/m2d-actions-observation.json"
+          if [ ! -f "$observation" ]; then
+            echo '## Actions health: UNKNOWN (observation unavailable)' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if ! python tools/m2d_ops/ops.py actions-health "$observation" > "$RUNNER_TEMP/m2d-actions-health.json"; then
+            echo '## Actions health: UNKNOWN (invalid observation)' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/m2d-actions-health.json"
+          python tools/m2d_ops/ops.py actions-health "$observation" --format markdown >> "$GITHUB_STEP_SUMMARY"

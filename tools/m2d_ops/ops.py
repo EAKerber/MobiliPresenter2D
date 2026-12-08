@@ -12,6 +12,7 @@ import re
 import subprocess
 import sys
 import execution
+import actions_health
 
 REGISTER = 'docs/architecture/plan-v0.9-execution-register.json'
 PLAN = 'docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md'
@@ -421,8 +422,12 @@ def cli(argv=None):
         if name=='candidates': a.add_argument('--objective',action='store_true',help='only objective candidates')
         if name=='reconcile': a.add_argument('--bundle',help='approximate impact bundle filter')
         if name=='handover': a.add_argument('--format',choices=('json','markdown'),default='markdown')
+    health=sub.add_parser('actions-health'); health.add_argument('observation'); health.add_argument('--stale-minutes',type=int,default=30); health.add_argument('--format',choices=('json','markdown'),default='json')
     a=p.parse_args(argv)
     if a.cmd=='snapshot': result=seal(snapshot(a.repo,a.main,a.development,a.ds_repo,a.ds_ref))
+    elif a.cmd=='actions-health':
+        result=actions_health.diagnose(load(a.observation),a.stale_minutes)
+        if a.format=='markdown': print(actions_health.markdown(result),end=''); return 0
     elif a.cmd=='execution' and not a.observation:
         if not a.issues or a.notes:
             raise ValueError('execution without observation requires --issues and no scoped notes')
