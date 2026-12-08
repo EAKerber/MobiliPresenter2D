@@ -1,0 +1,193 @@
+{
+  "schema": "CSS04.ViewerHint.RuntimeReconciliation/1",
+  "createdAt": "2026-12-02",
+  "authority": {
+    "planRepository": "EAKerber/MobiliPresenter2D_DesignSystem",
+    "planCommit": "9613116b85c6db560659bc3c396c3e6c0ac7a76c",
+    "planBlob": "59bb530b14172eb9772b9f89bb62272173f4381c",
+    "criterion": "CSS-04"
+  },
+  "product": {
+    "main": "7ed8afca55270793ba2e1efc1e29226c86624706",
+    "development": "f000b062f5e7761923f38c239661450107e8962f"
+  },
+  "sources": {
+    "main": {
+      "app/styles.css": "02c82a1a925c5b672a2e625b861b4a79f2630f43",
+      "app/ui-theme.css": "2a4f7029637b76f97b2df24ff747ecdaa499a838",
+      "app/config/index.html": "981b1be97ce6086ce97f63642b8e3c1f07bfcf19"
+    },
+    "development": {
+      "app/styles.css": "95c0f6e0b4819244fc588ba69c22f80199cfd293",
+      "app/ui-theme.css": "4fe3fb02fff44cc38e55ce6bee2569bdf48b4d15",
+      "app/config/index.html": "612db51043e915bf22bd6522fd9940c245071b24",
+      "app/app.js": "0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d"
+    },
+    "captureNote": "Runtime app files in the local checkout were compared with the development tree and match these exact blobs; the checkout commit itself was older. Git checkout line-ending conversion means raw working-tree CSS hash is separately identified by the full-report digest."
+  },
+  "method": {
+    "route": "/config/",
+    "browser": "Chromium headless, local loopback only",
+    "fixture": "real Configurator HTML/CSS/JS with synthetic buyer projection from versioned local defaults; no remote database",
+    "runnerSha256": "a023aa48220e403aded245868eeb7aa2529865f0950f4c1cef5f8ac316fbb642",
+    "fullReportSha256": "0b9f5839d4a51d88af6db865da58598e217b26c1c4fd683a5f8f8e69aeaef161"
+  },
+  "reconciliation": {
+    "normalRule": "Both branches declare .viewer-card__footer color:var(--muted); .layer-status overrides that inherited color with var(--text), leaving #viewerHint as the only footer text consumer of the muted color. No direct #viewerHint selector override exists.",
+    "themeValues": "Light --muted is #706c66 and dark --muted is rgba(255,255,255,.48) in both branches.",
+    "unrelatedCandidate": "rgba(255,255,255,.42) occurs as the background of .module-detail__collapse, not as #viewerHint foreground; it is not a hint style candidate.",
+    "selection": "app/app.js has default and selected copy for #viewerHint. The selected copy is rendered in both themes with the same foreground, background and contrast as the default state."
+  },
+  "measurements": {
+    "threshold": 4.5,
+    "normal": [
+      {
+        "width": 320,
+        "theme": "light",
+        "visible": true,
+        "contrast": 5.22,
+        "flags": []
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "visible": true,
+        "contrast": 4.88,
+        "flags": []
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "visible": true,
+        "contrast": 5.22,
+        "flags": []
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "visible": true,
+        "contrast": 4.88,
+        "flags": []
+      },
+      {
+        "width": 768,
+        "theme": "light",
+        "visible": true,
+        "contrast": 5.22,
+        "flags": []
+      },
+      {
+        "width": 768,
+        "theme": "dark",
+        "visible": true,
+        "contrast": 4.88,
+        "flags": []
+      },
+      {
+        "width": 1366,
+        "theme": "light",
+        "visible": true,
+        "contrast": 5.22,
+        "flags": []
+      },
+      {
+        "width": 1366,
+        "theme": "dark",
+        "visible": true,
+        "contrast": 4.88,
+        "flags": []
+      }
+    ],
+    "selected": [
+      {
+        "width": 1366,
+        "theme": "light",
+        "copy": "Ficha selecionada: Inferior da pia",
+        "visible": true,
+        "contrast": 5.22,
+        "flags": []
+      },
+      {
+        "width": 1366,
+        "theme": "dark",
+        "copy": "Ficha selecionada: Inferior da pia",
+        "visible": true,
+        "contrast": 4.88,
+        "flags": []
+      }
+    ],
+    "mobileSceneTransparent": [
+      {
+        "width": 390,
+        "layout": "compact",
+        "theme": "light",
+        "pinned": true,
+        "transparent": true,
+        "footerDisplay": "none",
+        "footerBox": [
+          0,
+          0
+        ],
+        "hintBox": [
+          0,
+          0
+        ]
+      },
+      {
+        "width": 390,
+        "layout": "compact",
+        "theme": "dark",
+        "pinned": true,
+        "transparent": true,
+        "footerDisplay": "none",
+        "footerBox": [
+          0,
+          0
+        ],
+        "hintBox": [
+          0,
+          0
+        ]
+      },
+      {
+        "width": 1050,
+        "layout": "stacked",
+        "theme": "light",
+        "pinned": true,
+        "transparent": true,
+        "footerDisplay": "none",
+        "footerBox": [
+          0,
+          0
+        ],
+        "hintBox": [
+          0,
+          0
+        ]
+      },
+      {
+        "width": 1050,
+        "layout": "stacked",
+        "theme": "dark",
+        "pinned": true,
+        "transparent": true,
+        "footerDisplay": "none",
+        "footerBox": [
+          0,
+          0
+        ],
+        "hintBox": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "conclusion": "No CSS change is needed: main and development use the same hint color contract and theme values, both rendered hint copy states meet the calculated threshold, and the footer is absent from pinned transparent PiP. The prior branch difference is reconciled for this consumer.",
+  "limits": [
+    "Local synthetic fixture, not a hosted or production test.",
+    "Admin/Access authentication is outside CSS-04.",
+    "The transparent PiP hides the entire footer; no contrast claim is made for the zero-sized hint in that state.",
+    "No CSS change or Product main promotion is included."
+  ]
+}

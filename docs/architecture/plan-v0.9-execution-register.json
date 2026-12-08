@@ -1131,6 +1131,11 @@
           "source": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
           "sha": "690178860c8f926783c8db881104a9a01e018ee7",
           "detail": "Crosswalk TST-001/TST-004 assets and variants at current main/development refs. candidate-assets and variant-fidelity workflow blobs are pinned separately. Development PR #562 head a8b1240 ran both current workflow blobs successfully (asset run 46085244975; variant run 46085245041) with retained artifacts/digests; main PR #638 and #507 exercised the current respective workflow blobs. Both workflows repeat only manifest generation and variant rendering; their domain assertions and review artifacts differ. Current dev HEAD did not touch the selected paths, so no current-head run is expected; no status was inferred beyond these exact workflow versions."
+        },
+        {
+          "source": "TST-001 exact-ref workflow run #45894653957; artifact #15152847796; preserved exact historical snapshot docs/architecture/historical/tst-001-pr521-workflow-inventory-2026-11-26.json",
+          "sha": "e2602338adfca0ac9c9bf5c9dddb3f80457cfe04",
+          "detail": "The plan and inventory jobs passed. The artifact pins main@279622acb090c53f86e8263d6ce90d7bc5e92492 (tree 286045e14060794b7da1ba9e814cfb72b6928a9a), development@0d077dc2b19595236b76a569cb1860ac2eb54093 (tree 3b5f229793b942ef2cb93d0d4fbd14ec9acf4144), and candidate PR #521 at e2602338 (tree cd89ac7a67585884489e2c7008ac67ac1d98962a). Inventory: 28 main workflows, 67 development workflows, 26 shared, 2 main-only, 41 development-only, 69 names, 88 distinct definitions across refs, 0 parser warnings, 6 write-signal paths. The later c5ab776 commit changed only the inventory and execution register; it has no separate run receipt. Preserve this as exact event evidence, not as a gate on c5ab776. The snapshot is historical and not the current inventory; it is retained byte-for-byte at blob efa19240784f5ec866d0dd7ca8864247b69bd636. All 45 added functional blocks from the residual workflow, generator and tests occur in the current files; no old code is reinstated. No status change."
         }
       ],
       "nextAction": "Continue the command→assertion→contract/risks crosswalk for remaining critical workflow families, using current exact refs and preserving scope-specific gate status."
