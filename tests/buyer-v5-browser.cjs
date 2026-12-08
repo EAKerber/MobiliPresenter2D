@@ -418,6 +418,82 @@ async function main() {
       return { moduleId: "module-01", authoredBaseCents: 123456, renderedBaseAmount: true };
     });
 
+    // Admin-saved global defaults must survive the public DTO and real Buyer renderer.
+    const commercialDefaultsFixturePath = process.env.ADMIN_AUTHORED_V5_COMMERCIAL_DEFAULTS_FIXTURE;
+    if (commercialDefaultsFixturePath) {
+      const authoredCommercialDefaults = JSON.parse(fs.readFileSync(commercialDefaultsFixturePath, "utf8"));
+      assert.equal(authoredCommercialDefaults.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredCommercialDefaults, configuration, catalog, priceBook, scene), []);
+      const expectedDefaults = {
+        finishId: authoredCommercialDefaults.initialState.finishId,
+        handleId: authoredCommercialDefaults.initialState.handleId,
+        stonePackageId: authoredCommercialDefaults.initialState.stonePackageId
+      };
+      for (const [name, value] of Object.entries(expectedDefaults)) {
+        assert.equal(typeof value, "string", "Admin readback fixture includes " + name);
+        assert.notEqual(value, "", "Admin readback fixture does not leave " + name + " blank");
+      }
+      const projectedDefaults = toPublishedBuyerPayload(authoredCommercialDefaults).displaySettings.initialState;
+      assert.deepEqual({
+        finishId: projectedDefaults.finishId,
+        handleId: projectedDefaults.handleId,
+        stonePackageId: projectedDefaults.stonePackageId
+      }, expectedDefaults, "Buyer DTO preserves the three Admin-saved initial material choices");
+      const selectedHandle = authoredCommercialDefaults.handleProducts.find(handle =>
+        handle.priceEntryId === expectedDefaults.handleId
+      );
+      assert.ok(selectedHandle, "Admin-saved initial handle resolves to its Buyer control");
+
+      await openFixture("adminCommercialDefaults", authoredCommercialDefaults, async page => {
+        const renderedDefaults = await page.evaluate(ids => {
+          const pressed = (attribute, value) => Array.from(document.querySelectorAll("[" + attribute + "]"))
+            .some(element => element.getAttribute(attribute) === value && element.getAttribute("aria-pressed") === "true");
+          return {
+            finish: pressed("data-finish-id", ids.finishId),
+            handle: pressed("data-handle-id", ids.handleId),
+            stonePackage: pressed("data-stone-package-id", ids.stonePackageId)
+          };
+        }, {
+          finishId: expectedDefaults.finishId,
+          handleId: selectedHandle.id,
+          stonePackageId: expectedDefaults.stonePackageId
+        });
+        assert.deepEqual(renderedDefaults, { finish: true, handle: true, stonePackage: true },
+          "Buyer renders each Admin-saved initial material choice as selected");
+
+        const servicePanelId = await page.evaluate(() => {
+          const checklist = document.getElementById("servicesChecklist");
+          const owner = Array.from(document.querySelectorAll(".flow-nav [data-step]")).find(button =>
+            document.getElementById(button.getAttribute("aria-controls"))?.contains(checklist)
+          );
+          return owner?.getAttribute("aria-controls") || null;
+        });
+        assert.ok(servicePanelId, "Buyer flow maps the service checklist to its owning step");
+        await page.locator(".flow-nav [data-step]").evaluateAll((buttons, panelId) => {
+          const owner = buttons.find(button => button.getAttribute("aria-controls") === panelId);
+          if (!owner) throw new Error("Buyer service step disappeared before navigation");
+          owner.click();
+        }, servicePanelId);
+        const serviceControls = page.locator("#servicesChecklist [data-global-service-id]");
+        assert.ok(await serviceControls.first().isVisible(), "Buyer navigation exposes the initial service controls");
+        const renderedServiceStates = await serviceControls.evaluateAll(inputs =>
+          inputs.map(input => ({ id: input.dataset.globalServiceId, checked: input.checked }))
+        );
+        assert.ok(renderedServiceStates.length > 0, "Buyer renders the Admin-configured service choices");
+        const expectedServiceIds = new Set(authoredCommercialDefaults.initialState.services || []);
+        for (const control of renderedServiceStates) {
+          assert.equal(control.checked, expectedServiceIds.has(control.id),
+            "Buyer service " + control.id + " follows Admin-saved initialState.services");
+        }
+        const stoneSkirting = page.locator("#stoneSkirtingToggle");
+        assert.equal(await stoneSkirting.isChecked(), expectedServiceIds.has("stone-skirting"),
+          "the dedicated stone-skirting control reflects the same saved service preference");
+        console.log("M2D_BUYER_ADMIN_COMMERCIAL_DEFAULTS PASS");
+        console.log("M2D_BUYER_ADMIN_INITIAL_SERVICES PASS");
+        return { defaults: expectedDefaults, buyerControlsSelected: true, servicePreferencesRead: true };
+      });
+    }
+
     // Server publication is authoritative: malformed V5 must return 422 and
     // buyer UI MUST fail closed rather than render a fallback authoring payload.
     const bad = structuredClone(v5);

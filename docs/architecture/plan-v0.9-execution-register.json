@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T00:50:52",
+  "updatedAt": "2026-12-08T02:10:33.629Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1378,9 +1378,19 @@
           "source": "Product PR #918 exact-head Admin-saved nominal dimensions to Buyer DTO and rendered facts",
           "sha": "2e4b308fef0fdcce44c46fd66662cdf50e6b7475",
           "detail": "At exact candidate head 2e4b308fef0fdcce44c46fd66662cdf50e6b7475, tests/buyer-v5-browser.cjs blob d828a4aef90685347a78a0638e3aae6ab904f36d consumes the same synthetic native-V5 Admin save/readback fixture produced by the Flow workflow. It asserts that the Buyer projection preserves module-01 width/height/depth and that the rendered technical facts show those exact saved values. Flow layout browser run #47923280884 passed, including Admin save/readback, Buyer consumer assertions, V3/V5 parity/fail-closed behavior, responsive navigation, and review artifact. The endpoint boundary run #47923280712 passed; test-impact plan/inventory #47923280958 passed, including MD-002 pin validation and the existing buyer consumer bundle. Still local synthetic/loopback evidence: no hosted Identity/Blob, real Buyer grant/session, production state, or publication. PR #918 is draft and not integrated."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
+          "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
+          "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue remaining Admin field/route, compatibility, session and consumer-family assertion maps. Candidate PR #918 adds a same-fixture Admin save/readback → Buyer DTO → rendered nominal dimensions path; keep TST-002 partial for the broader matrix, hosted Identity/Blob and visual approval."
+      "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
     },
     {
       "order": 21,
@@ -2343,9 +2353,19 @@
           "source": "Product PR #918 exact-head Admin-saved nominal dimensions to Buyer DTO and rendered facts",
           "sha": "2e4b308fef0fdcce44c46fd66662cdf50e6b7475",
           "detail": "At exact candidate head 2e4b308fef0fdcce44c46fd66662cdf50e6b7475, tests/buyer-v5-browser.cjs blob d828a4aef90685347a78a0638e3aae6ab904f36d consumes the same synthetic native-V5 Admin save/readback fixture produced by the Flow workflow. It asserts that the Buyer projection preserves module-01 width/height/depth and that the rendered technical facts show those exact saved values. Flow layout browser run #47923280884 passed, including Admin save/readback, Buyer consumer assertions, V3/V5 parity/fail-closed behavior, responsive navigation, and review artifact. The endpoint boundary run #47923280712 passed; test-impact plan/inventory #47923280958 passed, including MD-002 pin validation and the existing buyer consumer bundle. Still local synthetic/loopback evidence: no hosted Identity/Blob, real Buyer grant/session, production state, or publication. PR #918 is draft and not integrated."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
+          "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
+          "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue other Admin field/route, compatibility, and consumer-family obligations. Nominal width/height/depth now have exact local Admin save/readback → Buyer DTO → rendered-facts evidence in candidate PR #918. Hosted Identity/Blob, positive Buyer grant/session, compatibility and remaining consumers stay separate and open."
+      "nextAction": "Continue outras obrigações de campos/rotas Admin, compatibilidade e famílias de consumidores. A PR #920 prova Admin save/readback → Buyer DTO → renderização dos defaults de acabamento, puxador e pedra e da preferência de serviço. Identity/Blob hospedados, concessão/sessão Buyer positiva, compatibilidade e demais consumidores continuam abertos."
     },
     {
       "order": 36,
@@ -3165,6 +3185,11 @@
           "source": "Product CMP-008 Admin brand fallback and theme-shell contract candidate",
           "sha": "7179c89cf016122767a1a506a78f6af428dd3c5e",
           "detail": "From exact Product development base 19cfa518b7536b4728b86ec66c2d0d77ce98e241: app/admin.html blob 37f7a7a32b28a9f879516df063fd8d779f4aa774 changes the initial brand source from logo-dark to logo-light, matching its declared light-theme asset. The theme contract blob 7179c89cf016122767a1a506a78f6af428dd3c5e is extended to assert every theme-aware shell initially uses its approved light asset before theme bootstrap. This is a bounded Admin fallback candidate; the Configurator HTML in both main and development already names logo-light, so this does not explain the pale logo in the supplied Configurator screenshot. On exact candidate commit 24f3acd03a8f5b4d196863686b72d2cc6aaeb64a, 14 relevant CI runs passed: ARC-13 #47932659153; test-impact/MD-002 #47932659324; assets #47932659187; Admin hierarchy #47932659157; Flow #47932659145; Stone #47932659152; Mobile #47932659205; Summary pricing #47932659198; variant fidelity #47932659106; app build purity #47932659212; CSS-00 #47932659170; NAV-005 #47932659255; Access #47932659177; Viewer price #47932659127. This exact-head proof covers local/synthetic contracts only. CMP-008 remains partial pending hosted visual confirmation and broader asset/fallback scope; the screenshot's Configurator cause is still unknown."
+        },
+        {
+          "source": "app/config/index.html + tests/ui-theme-contract.cjs, candidate based on Product development f5c563023b39b087514e08ad938447aa375268f8",
+          "sha": "8961839aef820d3fc3d047abab27c3287eaf8703",
+          "detail": "The Configurator route's styles remain light and do not map data-theme=dark, while core/ui-theme.js switches theme-aware logos from the OS preference. This candidate keeps its dark-ink logo static and adds a contract assertion so OS dark preference cannot render the white mark on the light surface. Exact-head gates are pending; runtime pixel confirmation, preview, approval and publication are not claimed."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
@@ -3731,9 +3756,19 @@
           "source": "Product PR #918 exact-head Admin-saved nominal dimensions to Buyer DTO and rendered facts",
           "sha": "2e4b308fef0fdcce44c46fd66662cdf50e6b7475",
           "detail": "At exact candidate head 2e4b308fef0fdcce44c46fd66662cdf50e6b7475, tests/buyer-v5-browser.cjs blob d828a4aef90685347a78a0638e3aae6ab904f36d consumes the same synthetic native-V5 Admin save/readback fixture produced by the Flow workflow. It asserts that the Buyer projection preserves module-01 width/height/depth and that the rendered technical facts show those exact saved values. Flow layout browser run #47923280884 passed, including Admin save/readback, Buyer consumer assertions, V3/V5 parity/fail-closed behavior, responsive navigation, and review artifact. The endpoint boundary run #47923280712 passed; test-impact plan/inventory #47923280958 passed, including MD-002 pin validation and the existing buyer consumer bundle. Still local synthetic/loopback evidence: no hosted Identity/Blob, real Buyer grant/session, production state, or publication. PR #918 is draft and not integrated."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
+          "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
+          "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue remaining authored field families, validation, and provider-backed consumer paths. Candidate PR #918 now proves the saved nominal dimensions and existing authored copy in local Admin/Buyer fixtures; keep hosted Identity/Blob and the complete authoring inventory open."
+      "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
     },
     {
       "order": 80,
@@ -4323,9 +4358,19 @@
           "source": "Product PR #908 Admin browser, Flow layout browser, and test-impact gates",
           "sha": "604b7c2a1aed4cfd52d58e095cf84614948f7bcd",
           "detail": "Assertion ID M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION maps tests/admin-v5-save-browser.cjs blob 6a1055f04a227491387c30a101dc3cd8a22415e0 to the Admin object-description draft. Run #47739151673 passed and emitted the tab-preservation and existing save-recovery markers; Flow layout run #47739151681 and impact-plan run #47739151708 also passed at this exact head. Switching to Stages and back causes no PUT, keeps the authored text, and leaves persisted V5 unchanged until explicit Save; the existing failure/retry/readback/reload path remains in the same test. This is local synthetic Identity/storage evidence only, not hosted Identity/Blob, Buyer lifecycle, screen-reader, or complete objective closure."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin commercial defaults to Buyer controls",
+          "sha": "874f7a6a9f94c856f4a84ff768dd981f8e967cbd",
+          "detail": "No head exato 874f7a6a9f94c856f4a84ff768dd981f8e967cbd, o gate Admin hierarchy browser #47962142790 passou com o ciclo de save/readback dos três defaults comerciais; o Flow layout browser #47962142923 passou incluindo a exportação do fixture pós-readback, sua projeção Buyer e os três controles renderizados com aria-pressed=true; o gate de impacto/inventário #47962142773 passou e validou os pins MD-002. A prova usa fixture V5 sintético e browser local/loopback. Não comprova Identity/Blob hospedados, concessão/sessão Buyer real, publicação nem aprovação visual. A PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
+          "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
+          "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
         }
       ],
-      "nextAction": "Continue remaining Admin control families by semantic owner; retain distinct controls for preference, availability and eligibility. This exact slice covers authored draft preservation across tab switches, not all control families."
+      "nextAction": "Continue as famílias de controles por semântica. A PR #920 cobre preferência inicial de serviço e defaults de acabamento, puxador e pedra até o Buyer renderizado; preserve a distinção entre preferência inicial, disponibilidade da etapa e elegibilidade. Outros controles e aprovações permanecem em aberto."
     },
     {
       "order": 92,

@@ -296,21 +296,36 @@ for (const file of shells) {
   if (file === "app/access/index.html") continue;
   assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
-  assert(html.includes("data-brand-variant"), file + " proper brand logo");
-  assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
   const brandImages = [...html.matchAll(/<img\b[^>]*\bdata-brand-variant\b[^>]*>/gi)];
-  assert(brandImages.length > 0, file + " has a theme-aware brand image");
-  for (const [index, [tag]] of brandImages.entries()) {
-    const lightSource = tag.match(/\bdata-src-light="([^"]+)"/i)?.[1];
-    const initialSource = tag.match(/\bsrc="([^"]+)"/i)?.[1];
-    assert.ok(lightSource, file + " brand image " + index + " has an approved light asset");
-    assert.equal(initialSource, lightSource,
-      file + " brand image " + index + " initially matches the light palette before theme bootstrap");
+  if (file === "app/config/index.html") {
+    const brandTag = html.match(/<img class="brand__logo"[^>]*>/)?.[0];
+    assert.ok(brandTag, file + " has a brand image");
+    assert.match(brandTag, /\bsrc="\/branding\/logo-light-380\.png"/,
+      "Configurator stays on the dark-ink logo while its surface remains light");
+    assert.doesNotMatch(brandTag, /\bdata-brand-variant\b|\bdata-src-dark=/,
+      "system dark preference must not switch the light-only Configurator to a white logo");
+    assert.equal(brandImages.length, 0, "Configurator does not expose a theme-switched logo");
+  } else {
+    assert(html.includes("data-brand-variant"), file + " proper brand logo");
+  }
+  assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
+  if (file !== "app/config/index.html") {
+    for (const [index, [tag]] of brandImages.entries()) {
+      const lightSource = tag.match(/\bdata-src-light="([^"]+)"/i)?.[1];
+      const initialSource = tag.match(/\bsrc="([^"]+)"/i)?.[1];
+      assert.ok(lightSource, file + " brand image " + index + " has an approved light asset");
+      assert.equal(initialSource, lightSource,
+        file + " brand image " + index + " initially matches the light palette before theme bootstrap");
+    }
   }
 }
 const configShell = read("app/config/index.html");
-assert(configShell.includes('data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png"'),
-  "Configurator starts with the light-theme logo fallback");
+const configBrandTag = configShell.match(/<img class="brand__logo"[^>]*>/)?.[0];
+assert.ok(configBrandTag, "Configurator brand image exists");
+assert.match(configBrandTag, /\bsrc="\/branding\/logo-light-380\.png"/,
+  "Configurator keeps the dark-ink mark because its surface does not implement dark mode");
+assert.doesNotMatch(configBrandTag, /\bdata-brand-variant\b|\bdata-src-dark=/,
+  "Configurator logo is not switched by OS dark preference while the page remains light");
 const themeCSS = read("app/ui-theme.css");
 const adminCSS = read("app/admin/admin.css");
 const configCSS = read("app/styles.css");
