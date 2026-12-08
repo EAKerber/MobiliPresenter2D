@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-07 22:23:24",
+  "updatedAt": "2026-12-08T00:50:52",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1368,9 +1368,19 @@
           "source": "Product PR #915 exact-head Buyer initial-state consumer gates",
           "sha": "dc4519810bbdf4ed926edfe1a4437f774deec605",
           "detail": "At exact PR #915 head dc4519810bbdf4ed926edfe1a4437f774deec605, all 14 Development workflows passed, including Flow layout browser run #47887266082 and test-impact plan run #47887266623. The saved Admin V5 fixture distinguishes initialState.entities[module-01] from viewerEntities[module-01]; the Buyer initializes its module inclusion control from the saved Configurator value. Local selector tests passed 28/28 and MD-002 matrix validation passed 1/1 after refreshing the Buyer test blob pins. This is a bounded local fixture/browser proof only. DOM-001 and TST-002 remain partial; remaining fields/routes, compatibility inventory, hosted Identity/Blob and other consumer families remain open."
+        },
+        {
+          "source": "Product PR #918 exact-head nominal module-dimensions DTO proof",
+          "sha": "46086e381e564d8ac47e7b72f4f27ed11b5256c2",
+          "detail": "Draft PR #918 exact head 46086e381e564d8ac47e7b72f4f27ed11b5256c2 carries endpoint-test blob 402e61b74fdecd3c8116006c829c45e1f1453dc8 and refreshed MD-002 blob 94ed6cdf596f94915b3a6e1f1bea49e96eaa0353. The valid V5 fixture assigns module-01 nominal width 1333.3, height 888.8 and depth 444.4; the authorized Buyer endpoint returns all three exact values and exposes only those dimension keys. Configuration endpoint authorization/boundary run #47921483587 passed at the exact head; test-impact plan and inventory run #47921483545 passed, including MD-002 validation. Scope is synthetic V5 record → Buyer endpoint DTO only: not one Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence, Buyer grant/session, or publication. PR remains draft and is not integrated."
+        },
+        {
+          "source": "Product PR #918 exact-head Admin-saved nominal dimensions to Buyer DTO and rendered facts",
+          "sha": "2e4b308fef0fdcce44c46fd66662cdf50e6b7475",
+          "detail": "At exact candidate head 2e4b308fef0fdcce44c46fd66662cdf50e6b7475, tests/buyer-v5-browser.cjs blob d828a4aef90685347a78a0638e3aae6ab904f36d consumes the same synthetic native-V5 Admin save/readback fixture produced by the Flow workflow. It asserts that the Buyer projection preserves module-01 width/height/depth and that the rendered technical facts show those exact saved values. Flow layout browser run #47923280884 passed, including Admin save/readback, Buyer consumer assertions, V3/V5 parity/fail-closed behavior, responsive navigation, and review artifact. The endpoint boundary run #47923280712 passed; test-impact plan/inventory #47923280958 passed, including MD-002 pin validation and the existing buyer consumer bundle. Still local synthetic/loopback evidence: no hosted Identity/Blob, real Buyer grant/session, production state, or publication. PR #918 is draft and not integrated."
         }
       ],
-      "nextAction": "Continue Admin field/route, compatibility, session and uncovered consumer-family obligations. The Admin initial Configurator-state to Buyer consumer slice has bounded exact-head evidence from its earlier candidate; rerun all applicable browser gates on the synchronized head before relying on it. The historical stone replay is integrated on development and does not close the wider TST-002 matrix. Hosted Identity/Blob proof and visual asset approval remain separate; keep TST-002 partial."
+      "nextAction": "Continue remaining Admin field/route, compatibility, session and consumer-family assertion maps. Candidate PR #918 adds a same-fixture Admin save/readback → Buyer DTO → rendered nominal dimensions path; keep TST-002 partial for the broader matrix, hosted Identity/Blob and visual approval."
     },
     {
       "order": 21,
@@ -2323,9 +2333,19 @@
           "source": "Product Buyer authored-copy endpoint DTO slice",
           "sha": "c40268200900fdad5373657cc0662e3645475eb4",
           "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial. Exact PR head 66b2e5c66b5794adae54eb6029409ac8627913fe passed the Configuration endpoint authorization boundaries run #47890350280 and Development test-impact plan/inventory run #47890350376."
+        },
+        {
+          "source": "Product PR #918 exact-head nominal module-dimensions DTO proof",
+          "sha": "46086e381e564d8ac47e7b72f4f27ed11b5256c2",
+          "detail": "Draft PR #918 exact head 46086e381e564d8ac47e7b72f4f27ed11b5256c2 carries endpoint-test blob 402e61b74fdecd3c8116006c829c45e1f1453dc8 and refreshed MD-002 blob 94ed6cdf596f94915b3a6e1f1bea49e96eaa0353. The valid V5 fixture assigns module-01 nominal width 1333.3, height 888.8 and depth 444.4; the authorized Buyer endpoint returns all three exact values and exposes only those dimension keys. Configuration endpoint authorization/boundary run #47921483587 passed at the exact head; test-impact plan and inventory run #47921483545 passed, including MD-002 validation. Scope is synthetic V5 record → Buyer endpoint DTO only: not one Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence, Buyer grant/session, or publication. PR remains draft and is not integrated."
+        },
+        {
+          "source": "Product PR #918 exact-head Admin-saved nominal dimensions to Buyer DTO and rendered facts",
+          "sha": "2e4b308fef0fdcce44c46fd66662cdf50e6b7475",
+          "detail": "At exact candidate head 2e4b308fef0fdcce44c46fd66662cdf50e6b7475, tests/buyer-v5-browser.cjs blob d828a4aef90685347a78a0638e3aae6ab904f36d consumes the same synthetic native-V5 Admin save/readback fixture produced by the Flow workflow. It asserts that the Buyer projection preserves module-01 width/height/depth and that the rendered technical facts show those exact saved values. Flow layout browser run #47923280884 passed, including Admin save/readback, Buyer consumer assertions, V3/V5 parity/fail-closed behavior, responsive navigation, and review artifact. The endpoint boundary run #47923280712 passed; test-impact plan/inventory #47923280958 passed, including MD-002 pin validation and the existing buyer consumer bundle. Still local synthetic/loopback evidence: no hosted Identity/Blob, real Buyer grant/session, production state, or publication. PR #918 is draft and not integrated."
         }
       ],
-      "nextAction": "Continue the remaining Admin field/route, compatibility, and uncovered consumer-family obligations. The initial Configurator selection to Buyer consumer slice now has exact-head Flow and impact gate evidence, but the wider objective remains partial; plan hosted Buyer Identity/Blob proof separately."
+      "nextAction": "Continue other Admin field/route, compatibility, and consumer-family obligations. Nominal width/height/depth now have exact local Admin save/readback → Buyer DTO → rendered-facts evidence in candidate PR #918. Hosted Identity/Blob, positive Buyer grant/session, compatibility and remaining consumers stay separate and open."
     },
     {
       "order": 36,
@@ -3701,9 +3721,19 @@
           "source": "Product Buyer authored-copy endpoint DTO slice",
           "sha": "c40268200900fdad5373657cc0662e3645475eb4",
           "detail": "The focused endpoint fixture now supplies a valid published V5 record whose module-01 title, description, benefits, components and requirements are distinct authored values plus a private admin-only sentinel. The authorized Buyer endpoint response is asserted to preserve exactly the five public fields and exclude the sentinel. Local verification passed: combined Buyer endpoint and impact-selector suite (28/28); published configuration, V5 normal-save, endpoint-safety and projection commands; local Buyer server contract (1/1 with permitted loopback). The two MD-002 source pins were refreshed to endpoint-test blob d788771c1f7d5bbe4755d1aea60e9083048c75c0, and the matrix check passed 1/1. M2D Operations maps this assertion to the existing buyer-configuration-boundary workflow. This is a synthetic record-to-DTO proof, not a single Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence or publication. The wider objectives remain partial. Exact PR head 66b2e5c66b5794adae54eb6029409ac8627913fe passed the Configuration endpoint authorization boundaries run #47890350280 and Development test-impact plan/inventory run #47890350376."
+        },
+        {
+          "source": "Product PR #918 exact-head nominal module-dimensions DTO proof",
+          "sha": "46086e381e564d8ac47e7b72f4f27ed11b5256c2",
+          "detail": "Draft PR #918 exact head 46086e381e564d8ac47e7b72f4f27ed11b5256c2 carries endpoint-test blob 402e61b74fdecd3c8116006c829c45e1f1453dc8 and refreshed MD-002 blob 94ed6cdf596f94915b3a6e1f1bea49e96eaa0353. The valid V5 fixture assigns module-01 nominal width 1333.3, height 888.8 and depth 444.4; the authorized Buyer endpoint returns all three exact values and exposes only those dimension keys. Configuration endpoint authorization/boundary run #47921483587 passed at the exact head; test-impact plan and inventory run #47921483545 passed, including MD-002 validation. Scope is synthetic V5 record → Buyer endpoint DTO only: not one Admin-save-to-Buyer transaction, rendered Buyer DOM, hosted Identity/Blob persistence, Buyer grant/session, or publication. PR remains draft and is not integrated."
+        },
+        {
+          "source": "Product PR #918 exact-head Admin-saved nominal dimensions to Buyer DTO and rendered facts",
+          "sha": "2e4b308fef0fdcce44c46fd66662cdf50e6b7475",
+          "detail": "At exact candidate head 2e4b308fef0fdcce44c46fd66662cdf50e6b7475, tests/buyer-v5-browser.cjs blob d828a4aef90685347a78a0638e3aae6ab904f36d consumes the same synthetic native-V5 Admin save/readback fixture produced by the Flow workflow. It asserts that the Buyer projection preserves module-01 width/height/depth and that the rendered technical facts show those exact saved values. Flow layout browser run #47923280884 passed, including Admin save/readback, Buyer consumer assertions, V3/V5 parity/fail-closed behavior, responsive navigation, and review artifact. The endpoint boundary run #47923280712 passed; test-impact plan/inventory #47923280958 passed, including MD-002 pin validation and the existing buyer consumer bundle. Still local synthetic/loopback evidence: no hosted Identity/Blob, real Buyer grant/session, production state, or publication. PR #918 is draft and not integrated."
         }
       ],
-      "nextAction": "Continue remaining authored fields, validation and consumer gaps; keep positive hosted Identity/Blob and Buyer lifecycle proof separate."
+      "nextAction": "Continue remaining authored field families, validation, and provider-backed consumer paths. Candidate PR #918 now proves the saved nominal dimensions and existing authored copy in local Admin/Buyer fixtures; keep hosted Identity/Blob and the complete authoring inventory open."
     },
     {
       "order": 80,

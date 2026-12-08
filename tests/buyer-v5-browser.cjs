@@ -381,6 +381,11 @@ async function main() {
       assert.notEqual(authoredPricing.initialState.entities["module-01"],
         authoredPricing.initialState.viewerEntities["module-01"],
         "Admin readback fixture deliberately separates Configurator inclusion from Viewer visibility");
+      const authoredNominalDimensions = authoredPricing.moduleDimensions?.["module-01"];
+      assert.ok(authoredNominalDimensions, "Admin readback fixture includes saved nominal module dimensions");
+      assert.deepEqual(toPublishedBuyerPayload(authoredPricing).displaySettings.moduleDimensions?.["module-01"],
+        authoredNominalDimensions, "Buyer projection preserves the saved nominal width, height and depth");
+      console.log("M2D_BUYER_ADMIN_V5_NOMINAL_DIMENSIONS_SOURCE PASS");
       console.log("M2D_BUYER_ADMIN_V5_FIXTURE_SOURCE PASS");
     } else {
       authoredPricing.pricing.roles.itemBase["module-01"] = { type: "amount", cents: 123456 };
@@ -392,6 +397,19 @@ async function main() {
           "Buyer initial inclusion follows Admin-saved Configurator state, not Viewer visibility");
       }
       await page.locator('#moduleList [data-select-entity="module-01"]').click();
+      if (adminAuthoredFixturePath) {
+        const expectedDimensions = authoredPricing.moduleDimensions["module-01"];
+        const renderedDimensions = await page.locator("#moduleDetail .module-detail__technical dl > div").evaluateAll(
+          nodes => nodes.map(node => [node.querySelector("dt")?.textContent, node.querySelector("dd")?.textContent])
+        );
+        const formatMm = value => new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 1 }).format(value) + " mm";
+        assert.deepEqual(renderedDimensions, [
+          ["Largura", formatMm(expectedDimensions.width)],
+          ["Altura", formatMm(expectedDimensions.height)],
+          ["Profundidade", formatMm(expectedDimensions.depth)]
+        ], "Buyer renders the exact nominal width, height and depth saved in the Admin fixture");
+        console.log("M2D_BUYER_ADMIN_V5_NOMINAL_DIMENSIONS_RENDER PASS");
+      }
       const renderedBaseAmount = page.locator(".module-detail__price-breakdown dd strong").first();
       await renderedBaseAmount.waitFor({ state: "visible" });
       assert.match(await renderedBaseAmount.textContent(), /1\.234,56/,
