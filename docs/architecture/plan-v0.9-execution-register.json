@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T02:10:33.629Z",
+  "updatedAt": "2026-12-08T02:15:40.995Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3187,9 +3187,9 @@
           "detail": "From exact Product development base 19cfa518b7536b4728b86ec66c2d0d77ce98e241: app/admin.html blob 37f7a7a32b28a9f879516df063fd8d779f4aa774 changes the initial brand source from logo-dark to logo-light, matching its declared light-theme asset. The theme contract blob 7179c89cf016122767a1a506a78f6af428dd3c5e is extended to assert every theme-aware shell initially uses its approved light asset before theme bootstrap. This is a bounded Admin fallback candidate; the Configurator HTML in both main and development already names logo-light, so this does not explain the pale logo in the supplied Configurator screenshot. On exact candidate commit 24f3acd03a8f5b4d196863686b72d2cc6aaeb64a, 14 relevant CI runs passed: ARC-13 #47932659153; test-impact/MD-002 #47932659324; assets #47932659187; Admin hierarchy #47932659157; Flow #47932659145; Stone #47932659152; Mobile #47932659205; Summary pricing #47932659198; variant fidelity #47932659106; app build purity #47932659212; CSS-00 #47932659170; NAV-005 #47932659255; Access #47932659177; Viewer price #47932659127. This exact-head proof covers local/synthetic contracts only. CMP-008 remains partial pending hosted visual confirmation and broader asset/fallback scope; the screenshot's Configurator cause is still unknown."
         },
         {
-          "source": "app/config/index.html + tests/ui-theme-contract.cjs, candidate based on Product development f5c563023b39b087514e08ad938447aa375268f8",
-          "sha": "8961839aef820d3fc3d047abab27c3287eaf8703",
-          "detail": "The Configurator route's styles remain light and do not map data-theme=dark, while core/ui-theme.js switches theme-aware logos from the OS preference. This candidate keeps its dark-ink logo static and adds a contract assertion so OS dark preference cannot render the white mark on the light surface. Exact-head gates are pending; runtime pixel confirmation, preview, approval and publication are not claimed."
+          "source": "app/core/ui-theme.js + tests/ui-theme-contract.cjs, candidate based on Product development f5c563023b39b087514e08ad938447aa375268f8",
+          "sha": "6ccb90fcdca00519f6116b6daf178422cb2acc27",
+          "detail": "The Configurator route remains light-only in app/styles.css; core/ui-theme.js keeps its brand image on the dark-ink logo even when OS preference resolves to dark, while preserving dynamic variants for other themed shells. A regression test exercises the shared theme runtime with a Configurator header. Exact-head gates are pending; preview, runtime screenshot approval and publication are not claimed."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."

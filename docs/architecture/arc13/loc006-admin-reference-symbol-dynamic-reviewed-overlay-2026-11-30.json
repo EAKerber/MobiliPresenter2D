@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "37f7a7a32b28a9f879516df063fd8d779f4aa774",
-      "sha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716"
+      "gitBlob": "067656ac04037de849ad64b813775edbf6bb2dfc",
+      "sha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794"
     },
     "app/admin/admin.js": {
       "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
@@ -56,7 +56,7 @@
       "id": "ff6bef0e24842a23",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -76,7 +76,7 @@
       "id": "31841ccf46a2a89c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 40,
         "column": 13,
         "sink": "attribute:for",
@@ -96,7 +96,7 @@
       "id": "fe36632025cec163",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -116,7 +116,7 @@
       "id": "622833e234728bb4",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 51,
         "column": 13,
         "sink": "attribute:for",
@@ -136,7 +136,7 @@
       "id": "856d910364d6c4b6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -658,5 +658,5 @@
       }
     }
   ],
-  "provenanceCorrection": "The approved keyboard module was added as a single script include. The selected HTML text expressions and locations are unchanged; only the whole-file HTML source digest was refreshed. Revalidated against the exact package diff: app/admin.html changed only the img src asset from logo-dark to logo-light (blob 067656ac04037de849ad64b813775edbf6bb2dfc to 37f7a7a32b28a9f879516df063fd8d779f4aa774); selected expressions, locations, sinks and reviewed classifications remain unchanged."
+  "provenanceCorrection": "The approved keyboard module was added as a single script include. The selected HTML text expressions and locations are unchanged; only the whole-file HTML source digest was refreshed."
 }

@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "37f7a7a32b28a9f879516df063fd8d779f4aa774",
-      "sha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716"
+      "gitBlob": "067656ac04037de849ad64b813775edbf6bb2dfc",
+      "sha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794"
     },
     "app/admin/admin.js": {
       "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "654a2ec851f333c415af2f8301c7b112e40651dfa421c9d4e39b5d1c12168794",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -397,5 +397,5 @@
       }
     }
   ],
-  "provenanceCorrection": "The approved keyboard module was added as a single script include. The selected HTML text expressions and locations are unchanged; only the whole-file HTML source digest was refreshed. Revalidated against the exact package diff: app/admin.html changed only the img src asset from logo-dark to logo-light (blob 067656ac04037de849ad64b813775edbf6bb2dfc to 37f7a7a32b28a9f879516df063fd8d779f4aa774); selected expressions, locations, sinks and reviewed classifications remain unchanged."
+  "provenanceCorrection": "The approved keyboard module was added as a single script include. The selected HTML text expressions and locations are unchanged; only the whole-file HTML source digest was refreshed."
 }
