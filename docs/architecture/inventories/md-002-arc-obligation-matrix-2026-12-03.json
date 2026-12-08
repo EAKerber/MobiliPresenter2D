@@ -122,8 +122,8 @@
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
-          "blobSha": "a4fde27aef1b035a867933ff05f734a3b15680fb",
-          "scope": "Cross-browser public Viewer consumer tests, including representative fail-closed API handling; not hosted publication or complete ARC-01 coverage."
+          "blobSha": "8c11650b8eb116ddb71a9087b07969a54a69daff",
+          "scope": "Cross-browser public Viewer consumer tests, including six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
         }
       ],
       "workflows": [
@@ -228,8 +228,8 @@
             },
             {
               "path": "tests/viewer-base-price-browser-gate.mjs",
-              "blobSha": "a4fde27aef1b035a867933ff05f734a3b15680fb",
-              "scope": "Chromium and WebKit: HTTP 503 and unknown-schema DTO responses show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
+              "blobSha": "8c11650b8eb116ddb71a9087b07969a54a69daff",
+              "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
         }
