@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T03:23:58.216Z",
+  "updatedAt": "2026-12-08T03:33:27.046Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3192,9 +3192,9 @@
           "detail": "The Configurator route remains light-only in app/styles.css; core/ui-theme.js keeps its brand image on the dark-ink logo even when OS preference resolves to dark, while preserving dynamic variants for other themed shells. A regression test exercises the shared theme runtime with a Configurator header. Exact-head gates are pending; preview, runtime screenshot approval and publication are not claimed."
         },
         {
-          "source": "Product PR #919 exact candidate 51afcffbe0bad70442366cfdecfa4427bb3b7e67 + Deploy Preview 6b1774d80674329acc80280f",
+          "source": "Product PR #919 candidate c3daa88549b7d475a655a98744a7dff56d9e5f25 + Deploy Preview 6b177a15b30fe4d65886c7c5",
           "sha": "51afcffbe0bad70442366cfdecfa4427bb3b7e67",
-          "detail": "Ajuste mantém a marca do Configurador no ativo claro mesmo com preferência escura do sistema; demais shells continuam selecionando variante por tema. Teste estático do contrato passou e o WebKit hospedado da navegação pública passou no preview exato. O novo teste browser por shell/variante foi adicionado (tests/ui-theme-browser.cjs blob 1665029164b54c840ae7218b4848a797d0ea2764), mas o run mobile foi cancelado antes dessa validação completar. O gate de impacto detectou pin ARC-08 desatualizado, corrigido junto a este pacote; ambos os gates precisam repetir no novo head. Preview visual do Admin ainda não revisado; CMP-008 segue parcial."
+          "detail": "Ajuste mantém a marca do Configurador no ativo claro mesmo com preferência escura do sistema; demais shells continuam selecionando variante por tema. Teste estático do contrato e WebKit hospedado de navegação pública passaram em SHA anterior de código; após o gate mobile repetir duas vezes o mesmo bloqueio ao aguardar decode de imagens ocultas, o teste foi ajustado para decodificar apenas logos visíveis, com timeout de 5s. O MD-002 agora aponta para o blob final tests/ui-theme-browser.cjs 191644b5f05d8c07bf15a65fb200320cfe1c36d3. O gate browser da nova versão ainda precisa concluir; CMP-008 segue parcial até evidência hospedada/revisão visual e restante do escopo de ativos/fallback."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
