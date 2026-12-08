@@ -829,6 +829,60 @@
         "originalHead": "d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1"
       },
       "note": "Exact SHA archival retention before leased deletion; candidate only until fresh audit and explicit approval. No whole-tree integration claim."
+    },
+    {
+      "branch": "codex/dom010-preview-v5-fixture-20261129",
+      "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452",
+      "reason": "superseded-dom010-fixture-exact-history",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/dom010-preview-v5-fixture-d8695cfc",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "successorPullRequests": [
+          798,
+          900,
+          922
+        ],
+        "originalHead": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452"
+      },
+      "note": "Owner authorized exact batch B subject to fresh audit, archival retention and leased readback. No whole-tree integration claim."
+    },
+    {
+      "branch": "codex/md002-admin-buyer-obligation-audit-20261130",
+      "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb",
+      "reason": "superseded-md003-audit-exact-history",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/md002-admin-buyer-obligation-audit-98de8cb4",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "successorPullRequests": [
+          819,
+          897,
+          922
+        ],
+        "originalHead": "98de8cb46b867078b0ec65b6ef32ea9a501405cb"
+      },
+      "note": "Owner authorized exact batch B subject to fresh audit, archival retention and leased readback. No whole-tree integration claim."
+    },
+    {
+      "branch": "codex/tst001-exact-ref-inventory-20261126",
+      "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7",
+      "reason": "superseded-tst001-historical-snapshot-preserved",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/tst001-exact-ref-inventory-797bc7e5",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "successorPullRequests": [
+          516,
+          862,
+          922
+        ],
+        "originalHead": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7"
+      },
+      "note": "Owner authorized exact batch B subject to fresh audit, archival retention and leased readback. No whole-tree integration claim."
     }
   ]
 }

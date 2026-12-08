@@ -1,20 +1,20 @@
 {
   "schemaVersion": "BranchHygieneBatch 0.1",
   "repository": "EAKerber/MobiliPresenter2D",
-  "wave": "V09-RESIDUAL-ARCHIVE-20261208-A",
-  "purpose": "Retire three semantically reconciled residual heads only after exact archive retention and explicit owner approval",
+  "wave": "V09-RESIDUAL-ARCHIVE-20261208-B",
+  "purpose": "Retire three historically reconciled residual heads after verified archival retention and fresh exact audit",
   "branches": [
     {
-      "branch": "codex/css04-viewerhint-final-20261202",
-      "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b"
+      "branch": "codex/dom010-preview-v5-fixture-20261129",
+      "sha": "d8695cfc14514c9e4f4a1edd8d2134bf4fbf3452"
     },
     {
-      "branch": "codex/css04-viewerhint-complete-20261202",
-      "sha": "04565c8123c1e10382be738a6e1cdc273352ad04"
+      "branch": "codex/md002-admin-buyer-obligation-audit-20261130",
+      "sha": "98de8cb46b867078b0ec65b6ef32ea9a501405cb"
     },
     {
-      "branch": "codex/dom012-viewer-invalid-dto-20261207b",
-      "sha": "d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1"
+      "branch": "codex/tst001-exact-ref-inventory-20261126",
+      "sha": "797bc7e51fe4d30d17bd5fc2fd2d8108848c26d7"
     }
   ]
 }
