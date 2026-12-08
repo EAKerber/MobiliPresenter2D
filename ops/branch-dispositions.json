@@ -777,6 +777,58 @@
         ]
       },
       "note": "Exact archival commit preserved by verified tag before source branch retirement. No integration or loss of historical trees."
+    },
+    {
+      "branch": "codex/css04-viewerhint-final-20261202",
+      "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b",
+      "reason": "superseded-css04-exact-history",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/css04-viewerhint-final-83bde82c",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "successorPullRequests": [
+          785,
+          789
+        ],
+        "originalHead": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b"
+      },
+      "note": "Exact SHA archival retention before leased deletion; candidate only until fresh audit and explicit approval. No whole-tree integration claim."
+    },
+    {
+      "branch": "codex/css04-viewerhint-complete-20261202",
+      "sha": "04565c8123c1e10382be738a6e1cdc273352ad04",
+      "reason": "historical-css04-exact-report-preserved",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/css04-viewerhint-complete-04565c81",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "successorPullRequests": [
+          785,
+          789,
+          922
+        ],
+        "originalHead": "04565c8123c1e10382be738a6e1cdc273352ad04"
+      },
+      "note": "Exact SHA archival retention before leased deletion; candidate only until fresh audit and explicit approval. No whole-tree integration claim."
+    },
+    {
+      "branch": "codex/dom012-viewer-invalid-dto-20261207b",
+      "sha": "d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1",
+      "reason": "residual-tests-reconciled-exact-history",
+      "allowDelete": true,
+      "archiveTag": "archive/m2d/dom012-viewer-invalid-dto-d22504bd",
+      "evidence": {
+        "reconciliationPullRequest": 922,
+        "reconciliationCommit": "321140dcc79922f3103d5fe244a469fad2389112",
+        "successorPullRequests": [
+          921,
+          922
+        ],
+        "originalHead": "d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1"
+      },
+      "note": "Exact SHA archival retention before leased deletion; candidate only until fresh audit and explicit approval. No whole-tree integration claim."
     }
   ]
 }
