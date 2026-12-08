@@ -238,7 +238,17 @@ async function main() {
             // The theme service changes only the palette, not focus.
             await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
             const brandReadback = await page.locator("img[data-brand-variant]").evaluateAll(async (images) => {
-              await Promise.all(images.map(image => image.decode()));
+              const visibleImages = images.filter(image => {
+                const rect = image.getBoundingClientRect();
+                return rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
+              });
+              await Promise.all(visibleImages.map(image => new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error("Visible brand image decode timed out")), 5000);
+                image.decode().then(() => { clearTimeout(timer); resolve(); }, error => {
+                  clearTimeout(timer);
+                  reject(error);
+                });
+              })));
               const theme = document.documentElement.dataset.theme;
               return images.map(image => {
                 const lightOnlyConfigBrand = Boolean(image.closest(".private-header--config"));
