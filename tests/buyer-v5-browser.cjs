@@ -418,6 +418,53 @@ async function main() {
       return { moduleId: "module-01", authoredBaseCents: 123456, renderedBaseAmount: true };
     });
 
+    // Admin-saved global defaults must survive the public DTO and real Buyer renderer.
+    const commercialDefaultsFixturePath = process.env.ADMIN_AUTHORED_V5_COMMERCIAL_DEFAULTS_FIXTURE;
+    if (commercialDefaultsFixturePath) {
+      const authoredCommercialDefaults = JSON.parse(fs.readFileSync(commercialDefaultsFixturePath, "utf8"));
+      assert.equal(authoredCommercialDefaults.schemaVersion, administrationV5.SCHEMA);
+      assert.deepEqual(administrationV5.validate(authoredCommercialDefaults, configuration, catalog, priceBook, scene), []);
+      const expectedDefaults = {
+        finishId: authoredCommercialDefaults.initialState.finishId,
+        handleId: authoredCommercialDefaults.initialState.handleId,
+        stonePackageId: authoredCommercialDefaults.initialState.stonePackageId
+      };
+      for (const [name, value] of Object.entries(expectedDefaults)) {
+        assert.equal(typeof value, "string", "Admin readback fixture includes " + name);
+        assert.notEqual(value, "", "Admin readback fixture does not leave " + name + " blank");
+      }
+      const projectedDefaults = toPublishedBuyerPayload(authoredCommercialDefaults).displaySettings.initialState;
+      assert.deepEqual({
+        finishId: projectedDefaults.finishId,
+        handleId: projectedDefaults.handleId,
+        stonePackageId: projectedDefaults.stonePackageId
+      }, expectedDefaults, "Buyer DTO preserves the three Admin-saved initial material choices");
+      const selectedHandle = authoredCommercialDefaults.handleProducts.find(handle =>
+        handle.priceEntryId === expectedDefaults.handleId
+      );
+      assert.ok(selectedHandle, "Admin-saved initial handle resolves to its Buyer control");
+
+      await openFixture("adminCommercialDefaults", authoredCommercialDefaults, async page => {
+        const renderedDefaults = await page.evaluate(ids => {
+          const pressed = (attribute, value) => Array.from(document.querySelectorAll("[" + attribute + "]"))
+            .some(element => element.getAttribute(attribute) === value && element.getAttribute("aria-pressed") === "true");
+          return {
+            finish: pressed("data-finish-id", ids.finishId),
+            handle: pressed("data-handle-id", ids.handleId),
+            stonePackage: pressed("data-stone-package-id", ids.stonePackageId)
+          };
+        }, {
+          finishId: expectedDefaults.finishId,
+          handleId: selectedHandle.id,
+          stonePackageId: expectedDefaults.stonePackageId
+        });
+        assert.deepEqual(renderedDefaults, { finish: true, handle: true, stonePackage: true },
+          "Buyer renders each Admin-saved initial material choice as selected");
+        console.log("M2D_BUYER_ADMIN_COMMERCIAL_DEFAULTS PASS");
+        return { defaults: expectedDefaults, buyerControlsSelected: true };
+      });
+    }
+
     // Server publication is authoritative: malformed V5 must return 422 and
     // buyer UI MUST fail closed rather than render a fallback authoring payload.
     const bad = structuredClone(v5);
