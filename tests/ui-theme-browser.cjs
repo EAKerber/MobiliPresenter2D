@@ -232,10 +232,36 @@ async function main() {
           assert(activated.label.includes("Ativar Escuro"), shell.path + " announces the next mode");
 
           const focusMeasurements = [];
+          const brandMeasurements = [];
           for (const palette of ["light", "dark"]) {
             // Preserve keyboard modality from the real Tab/Enter interaction.
             // The theme service changes only the palette, not focus.
             await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
+            const brandReadback = await page.locator("img[data-brand-variant]").evaluateAll(async (images) => {
+              await Promise.all(images.map(image => image.decode()));
+              const theme = document.documentElement.dataset.theme;
+              return images.map(image => {
+                const lightOnlyConfigBrand = Boolean(image.closest(".private-header--config"));
+                const expectedVariant = lightOnlyConfigBrand ? "light" : theme;
+                const rect = image.getBoundingClientRect();
+                return {
+                  src: image.getAttribute("src"),
+                  expectedSrc: image.getAttribute("data-src-" + expectedVariant),
+                  lightOnlyConfigBrand,
+                  visible: rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight,
+                  complete: image.complete,
+                  naturalWidth: image.naturalWidth
+                };
+              });
+            });
+            assert(brandReadback.length > 0, shell.path + " exposes a themed brand image");
+            assert(brandReadback.every(image => image.src && image.src === image.expectedSrc),
+              shell.path + " brand asset follows its surface contract in " + palette + " mode");
+            const visibleBrandImages = brandReadback.filter(image => image.visible);
+            assert(visibleBrandImages.length > 0, shell.path + " has a visible brand image in " + palette + " mode");
+            assert(visibleBrandImages.every(image => image.complete && image.naturalWidth > 0),
+              shell.path + " visible brand asset is loaded in " + palette + " mode");
+            brandMeasurements.push({ theme: palette, images: brandReadback });
             await control.focus();
             const themeFocus = await compareFocusAlias(control, palette, "theme");
             assert.notEqual(themeFocus.computed.style, "none", shell.path + " theme outline remains visible");
@@ -269,6 +295,7 @@ async function main() {
             measuredHeightCssPx: measured.height,
             keyboardFocusVisible: focusVisible,
             keyboardActivation: activated.mode,
+            brandReadbacks: brandMeasurements,
             focusMeasurements
           });
         } finally {
