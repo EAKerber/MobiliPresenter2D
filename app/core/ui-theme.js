@@ -53,9 +53,7 @@
   function refreshBrandImages() {
     var desired = resolved();
     doc.querySelectorAll("img[data-brand-variant]").forEach(function (image) {
-      /* Configurator still has a light-only surface; OS preference must not swap in its white mark. */
-      var fixedLightSurface = image.closest && image.closest(".private-header--config");
-      var target = image.getAttribute("data-src-" + (fixedLightSurface ? "light" : desired));
+      var target = image.getAttribute("data-src-" + (image.closest && image.closest(".private-header--config") ? "light" : desired));
       if (target && image.getAttribute("src") !== target) image.setAttribute("src", target);
     });
   }
