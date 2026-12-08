@@ -1,16 +1,20 @@
 {
   "schemaVersion": "BranchHygieneBatch 0.1",
   "repository": "EAKerber/MobiliPresenter2D",
-  "wave": "VNEXT-DELTA-PRESERVED-MAIN-20261128",
-  "purpose": "Retire exact merged main head after disjoint-tree proof",
+  "wave": "V09-RESIDUAL-ARCHIVE-20261208-A",
+  "purpose": "Retire three semantically reconciled residual heads only after exact archive retention and explicit owner approval",
   "branches": [
     {
-      "branch": "codex/v09-main-current-pointer-20261126",
-      "sha": "294e4bd031d44f3e6974164d9fe3947387b539f4",
-      "squashMerge": {
-        "pullRequest": 508,
-        "mergeCommit": "9f422ffe2112c06efd296425adb84dcb607bb563"
-      }
+      "branch": "codex/css04-viewerhint-final-20261202",
+      "sha": "83bde82c8ed7ae5c8e513a792f58f4965e7f404b"
+    },
+    {
+      "branch": "codex/css04-viewerhint-complete-20261202",
+      "sha": "04565c8123c1e10382be738a6e1cdc273352ad04"
+    },
+    {
+      "branch": "codex/dom012-viewer-invalid-dto-20261207b",
+      "sha": "d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1"
     }
   ]
 }
