@@ -460,8 +460,37 @@ async function main() {
         });
         assert.deepEqual(renderedDefaults, { finish: true, handle: true, stonePackage: true },
           "Buyer renders each Admin-saved initial material choice as selected");
+
+        const servicePanelId = await page.evaluate(() => {
+          const checklist = document.getElementById("servicesChecklist");
+          const owner = Array.from(document.querySelectorAll(".flow-nav [data-step]")).find(button =>
+            document.getElementById(button.getAttribute("aria-controls"))?.contains(checklist)
+          );
+          return owner?.getAttribute("aria-controls") || null;
+        });
+        assert.ok(servicePanelId, "Buyer flow maps the service checklist to its owning step");
+        await page.locator(".flow-nav [data-step]").evaluateAll((buttons, panelId) => {
+          const owner = buttons.find(button => button.getAttribute("aria-controls") === panelId);
+          if (!owner) throw new Error("Buyer service step disappeared before navigation");
+          owner.click();
+        }, servicePanelId);
+        const serviceControls = page.locator("#servicesChecklist [data-global-service-id]");
+        assert.ok(await serviceControls.first().isVisible(), "Buyer navigation exposes the initial service controls");
+        const renderedServiceStates = await serviceControls.evaluateAll(inputs =>
+          inputs.map(input => ({ id: input.dataset.globalServiceId, checked: input.checked }))
+        );
+        assert.ok(renderedServiceStates.length > 0, "Buyer renders the Admin-configured service choices");
+        const expectedServiceIds = new Set(authoredCommercialDefaults.initialState.services || []);
+        for (const control of renderedServiceStates) {
+          assert.equal(control.checked, expectedServiceIds.has(control.id),
+            "Buyer service " + control.id + " follows Admin-saved initialState.services");
+        }
+        const stoneSkirting = page.locator("#stoneSkirtingToggle");
+        assert.equal(await stoneSkirting.isChecked(), expectedServiceIds.has("stone-skirting"),
+          "the dedicated stone-skirting control reflects the same saved service preference");
         console.log("M2D_BUYER_ADMIN_COMMERCIAL_DEFAULTS PASS");
-        return { defaults: expectedDefaults, buyerControlsSelected: true };
+        console.log("M2D_BUYER_ADMIN_INITIAL_SERVICES PASS");
+        return { defaults: expectedDefaults, buyerControlsSelected: true, servicePreferencesRead: true };
       });
     }
 
