@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T02:17:07.164Z",
+  "updatedAt": "2026-12-08T03:23:58.216Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3190,6 +3190,11 @@
           "source": "app/core/ui-theme.js + tests/ui-theme-contract.cjs, candidate based on Product development f5c563023b39b087514e08ad938447aa375268f8",
           "sha": "8223915098429005d9c25085dc3dd5d301c3c60a",
           "detail": "The Configurator route remains light-only in app/styles.css; core/ui-theme.js keeps its brand image on the dark-ink logo even when OS preference resolves to dark, while preserving dynamic variants for other themed shells. A regression test exercises the shared theme runtime with a Configurator header. Exact-head gates are pending; preview, runtime screenshot approval and publication are not claimed."
+        },
+        {
+          "source": "Product PR #919 exact candidate 51afcffbe0bad70442366cfdecfa4427bb3b7e67 + Deploy Preview 6b1774d80674329acc80280f",
+          "sha": "51afcffbe0bad70442366cfdecfa4427bb3b7e67",
+          "detail": "Ajuste mantém a marca do Configurador no ativo claro mesmo com preferência escura do sistema; demais shells continuam selecionando variante por tema. Teste estático do contrato passou e o WebKit hospedado da navegação pública passou no preview exato. O novo teste browser por shell/variante foi adicionado (tests/ui-theme-browser.cjs blob 1665029164b54c840ae7218b4848a797d0ea2764), mas o run mobile foi cancelado antes dessa validação completar. O gate de impacto detectou pin ARC-08 desatualizado, corrigido junto a este pacote; ambos os gates precisam repetir no novo head. Preview visual do Admin ainda não revisado; CMP-008 segue parcial."
         }
       ],
       "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
