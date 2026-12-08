@@ -206,6 +206,32 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    body:JSON.stringify({schemaVersion:"PRIVATE_FIXTURE_SECRET",modules:[],publicState:{entities:{}}}),
    sentinel:"PRIVATE_FIXTURE_SECRET"
   });
+  const legacyPrice=JSON.parse(JSON.stringify(on));
+  legacyPrice.schemaVersion="PublicModulePresentation2D 0.1";
+  legacyPrice.modules[0].description="PRIVATE_FIXTURE_SECRET";
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Schema 0.1 rejects schema 0.2 base price",status:200,contentType:"application/json",
+   body:JSON.stringify(legacyPrice),sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
+  const privateField=JSON.parse(JSON.stringify(on));
+  privateField.modules[0].unrecognizedField="PRIVATE_FIXTURE_SECRET";
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Unrecognized additional module field",status:200,contentType:"application/json",
+   body:JSON.stringify(privateField),sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
+  const invalidDimensions=JSON.parse(JSON.stringify(on));
+  invalidDimensions.modules[0].nominalDimensionsMm.width=5001;
+  invalidDimensions.modules[0].description="PRIVATE_FIXTURE_SECRET";
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Out-of-contract public dimensions",status:200,contentType:"application/json",
+   body:JSON.stringify(invalidDimensions),sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
+  const invalidFinish=JSON.parse(JSON.stringify(on));
+  invalidFinish.publicState.finishId="PRIVATE_FIXTURE_SECRET";
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Unavailable selected finish",status:200,contentType:"application/json",
+   body:JSON.stringify(invalidFinish),sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
  }finally{await browser.close();}
 }
 console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:24}));
@@ -216,5 +242,5 @@ console.log("VIEWER_HIDDEN_DEEPLINK_RESULT",JSON.stringify({passed:hiddenDeepLin
 assert.equal(hiddenDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to a hidden module");
 console.log("VIEWER_UNPUBLISHED_DEEPLINK_RESULT",JSON.stringify({passed:unpublishedDeepLinkScenarios,expected:2}));
 assert.equal(unpublishedDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to an unpublished module ID");
-console.log("VIEWER_PUBLIC_FAILURE_RESULT",JSON.stringify({passed:publicFailureScenarios,expected:4}));
-assert.equal(publicFailureScenarios,4,"Chromium and WebKit must fail closed for HTTP errors and invalid DTO schemas");
+console.log("VIEWER_PUBLIC_FAILURE_RESULT",JSON.stringify({passed:publicFailureScenarios,expected:12}));
+assert.equal(publicFailureScenarios,12,"Chromium and WebKit must fail closed for HTTP errors and invalid public DTO contracts");
