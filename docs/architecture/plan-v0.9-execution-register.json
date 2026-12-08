@@ -3589,14 +3589,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
       "development": "unknown",
       "main": "unknown",
       "technicalValidation": "unknown",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Development source audit: V3/V4 compatibility boundary and retained recovery contract",
+          "sha": "150b723fdd506c99aaf8fc1f82cf2e10303477d1",
+          "detail": "Reviewed netlify/functions/configuration.mjs, app/core/published-configuration.js, app/core/v5-normal-save.js, app/core/legacy-stage-repair.js and historical CP-SD-06L1c decision. Current reader accepts valid V3 or V5 only; missing/invalid V3 Admin fallback is read-only, stored V4 is unsupported. V3 writes and handles-only repair are conditional on a valid V3 source; V5 normal save cannot be a downgrade or migration. The remote preflight and migration operation remain retired; offline inspection/replay and legacy recovery tools are retained. The candidate adds explicit V4 schema-discriminator probes (not historical V4 fixtures), full-document preservation and V3 recovery readback in the existing injected endpoint test. Candidate gates, main equivalence, actual hosted recovery and full offline/import inventory remain unproven."
+        }
+      ],
+      "nextAction": "Validate the exact candidate endpoint gate, retain historical recovery tooling, inventory offline migration/inspection consumers and distinguish supported V3 recovery from retired V4 and remote migration. Keep DOM-005 partial until all applicable criteria and main evidence are reconciled. No production read or write."
     },
     {
       "order": 76,
