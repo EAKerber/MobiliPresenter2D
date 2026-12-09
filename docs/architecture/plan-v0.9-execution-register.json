@@ -3637,14 +3637,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "done",
+      "main": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
+          "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
+          "detail": "O contrato presentation-contract.js declara componentes/behaviors, perfis, projeções inline/side-panel/replace e relações; flow-layout.js valida fontes, perfis e bindings, e app/app.js consome o plano normalizado. Inline é vocabulário permitido, não uma projeção distinta configurada no perfil atual. O gate Flow já verifica bindings, seleção, visibilidade de painéis, foco/scroll, dock, controles únicos, V3/V5 e rejeição de V5 inválido; a cobertura cross-browser confirma 700/701 e 1050/1051. #928 acrescenta snapshots de escolhas globais/locais, seleção, visibilidade efetiva, elegibilidade (inclusive item ausente) e valor comercial real na fixture local, antes/depois das transições side-rail → stacked → compact/replace → retorno. Mobile acrescenta invariância de estado/visibilidade/estimativa em pin/unpin, drag, resize, transparência, auto-pin, interação touch e reduced-motion. Os três gates passaram no head de código citado. O destino main já contém os mesmos blobs de presentation-contract.js, flow-layout.js e testes unitários, mas app.js e os dois testes browser divergem; não inferir integração equivalente nem persistência hospedada."
+        }
+      ],
+      "nextAction": "DoD satisfeito no destino development com a integração deste pacote e readback. Preservar a invariância de domínio no fluxo V5 e repetir os gates quando projeções, consumidores ou regras relacionadas mudarem. A promoção seletiva para main, validação hospedada e publicação não estão provadas por este recorte."
     },
     {
       "order": 78,
@@ -4190,14 +4196,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "partial",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
+          "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
+          "detail": "Contrato de apresentação, plano de layout normalizado, bindings DOM, seleção, projeções, controles únicos, foco/scroll e invariância das escolhas/visibilidade/elegibilidade/preço já possuem cobertura de contrato e browser no recorte responsivo de #928. Gate Mobile cobre PiP e preservação do estado. O head passou 3/3 workflows; isto não prova o mapeamento integral de todos os componentes/estados/CSS nem equivalência CSSOM de todos os contextos. Main tem contrato/layout base e versões anteriores dos testes, com consumidor app.js diferente. Mantido parcial, sem promoção de publicação."
+        }
+      ],
+      "nextAction": "Mapear componentes de apresentação restantes por contrato, DOM, estado e CSS, com ênfase em swatches globais/locais, estados/fallbacks e equivalência CSSOM contextual. Reutilizar Flow/Mobile e testes de contrato; não mover regra de negócio para a camada visual. Confirmar DoD integral antes de marcar done e comparar main separadamente."
     },
     {
       "order": 90,
@@ -4457,10 +4469,10 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
       "development": "done",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -4468,9 +4480,14 @@
           "source": "GitHub Actions: flow-layout-browser run #555 (47018321007), mobile-browser run #1133 (47018380630); exact development comparison after PR #851",
           "sha": "78964f2e26dabde5066863891e728339049a9e96",
           "detail": "Os dois gates terminaram com sucesso no mesmo SHA development@78964f2. Artifacts preservados: flow-layout-browser-47018321007 (SHA-256 26eca1647de26d445f7d315da0b3bccc060a752903246d78b7224d62da9161c3) e mobile-browser-47018380630 (SHA-256 a4ec0c5ce4fabecde917435b9fafcb25e2f629ba63ad11f9aef622a6c1b571da). A comparação exata 78964f2...8881173 mostrou que o único commit posterior à execução alterou tests/keyboard-browser.cjs e este registro; nenhum teste, workflow ou consumidor responsivo/PiP mudou. Isso sustenta a validação atual em development para o escopo coberto, não em main."
+        },
+        {
+          "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
+          "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
+          "detail": "Flow e Mobile passaram integralmente no mesmo head: Chromium/WebKit e breakpoints relevantes, projeções e retorno, foco e scroll, dock, geometria, pin/unpin, arraste, resize, transparência, gesto touch e reduced motion. Novas asserções com estimativa não vazia em loopback evitam prova de preço vacuamente indisponível e confirmam que a mudança de layout/PiP não muda estado ou significado. Também passaram Admin save/readback e invariantes V5, temas, hero mobile e oclusão de vidro. A matriz de risco existente foi ampliada sem criar workflow ou duplicar a fixture. Nenhum preview hospedado foi solicitado; main conserva versões anteriores dos dois arquivos."
         }
       ],
-      "nextAction": "Manter a cobertura nos marcos de integração e repetir apenas quando um teste, breakpoint, perfil ou interação de risco do layout responsivo/PiP mudar; a evidência em main continua desconhecida e não autoriza promoção."
+      "nextAction": "DoD de cobertura dos breakpoints e interações de risco satisfeito no destino development com integração deste pacote e readback. Reutilizar os dois gates atuais; repetir apenas diante de alterações nos inputs relevantes. Main tem versões anteriores dos testes; a promoção e execução em main não estão provadas. Não se aplica publicação a este recorte de testes."
     },
     {
       "order": 95,

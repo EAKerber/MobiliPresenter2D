@@ -111,6 +111,33 @@ const flatV3 = configuration.createDefaultAdministration(
       activeClose: Boolean(document.activeElement?.matches?.("[data-close-module-detail]"))
     };
   });
+  // Layout topology must not change the authored choices, effective visibility,
+  // eligibility or commercial estimate. Compare the live consumer, not a
+  // second pricing implementation or a recreated presentation fixture.
+  const layoutDomainSnapshot = () => page.evaluate(() => {
+    const debug = window.CASA_EM_MODULOS_DEBUG;
+    const state = debug.getState();
+    const flow = debug.getNormalizedFlow();
+    const ids = [...new Set(flow.stages.flatMap(stage =>
+      stage.groups.flatMap(group => group.sections.flatMap(section => section.itemIds))
+    ))].sort();
+    return {
+      state: {
+        selectedEntityId: state.selectedEntityId,
+        visibilityByEntity: state.visibilityByEntity,
+        globalSelections: state.globalSelections,
+        localSelections: state.localSelections
+      },
+      effectiveVisibility: debug.getVisibility(),
+      availability: Object.fromEntries(ids.map(id => [id, debug.itemAvailable(id)])),
+      absentItemAvailable: debug.itemAvailable("__layout-invariance-absent-item__"),
+      estimate: document.querySelector("#configurationValue strong")?.textContent?.trim() || null
+    };
+  });
+  const assertDomainInvariant = async (before, transition) => {
+    assert.deepEqual(await layoutDomainSnapshot(), before,
+      transition + ": responsive projection must preserve choices, effective visibility, eligibility and estimate");
+  };
   const bottomDockState = () => page.evaluate(() => {
     const dock = document.querySelector(".flow-actions");
     const dockRect = dock.getBoundingClientRect();
@@ -390,9 +417,18 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.ok(stone.top >= cabinet.bottom - 2, "while controls are beside the scene, Acabamentos remains one column");
   assert.equal(await noOverflow("#finishesStagePanel"), true, "desktop side-panel Acabamentos does not overflow horizontally");
 
+  const domainBeforeStacked = await layoutDomainSnapshot();
+  assert.ok(domainBeforeStacked.state.selectedEntityId, "layout invariance fixture has an inspected module");
+  assert.ok(Object.values(domainBeforeStacked.availability).some(Boolean), "fixture contains eligible items");
+  assert.equal(domainBeforeStacked.absentItemAvailable, false, "unknown item remains ineligible");
+  assert.ok(domainBeforeStacked.estimate, "persistent commercial estimate has a rendered value or unavailable state");
+  if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname)) {
+    assert.match(domainBeforeStacked.estimate, /R\$/, "local V5 fixture exercises an actual priced estimate");
+  }
   await page.setViewportSize({ width: 1050, height: 900 });
   await page.waitForTimeout(80);
   assert.equal(await page.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getLayoutProfile()), "stacked", "1050px resolves to stacked");
+  await assertDomainInvariant(domainBeforeStacked, "side-rail -> stacked");
   assert.equal((await modulesViewContract()).detail.projection, "side-panel", "stacked profile updates Modules companion projection marker from policy");
   assert.equal((await modulesViewContract()).selectedEntityId, selectedModuleBeforeProfileChanges, "selected module survives side-rail -> stacked profile marker update");
   assert.equal(await page.evaluate(() => document.documentElement.dataset.layoutProfile), "stacked", "stacked profile marker follows viewport");
@@ -438,6 +474,7 @@ const flatV3 = configuration.createDefaultAdministration(
   });
   await page.locator('#moduleList .module-card.is-selected [data-select-entity]').evaluate((element) => element.focus({ preventScroll: true }));
   assert.equal((await modulePaneState()).activeView, "modules-list", "stacked focus hazard fixture starts inside the primary list pane");
+  const domainBeforeReplace = await layoutDomainSnapshot();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForFunction(() =>
     document.documentElement.dataset.layoutProfile === "compact"
@@ -445,6 +482,7 @@ const flatV3 = configuration.createDefaultAdministration(
     && !document.querySelector('[data-stage-view-id="modules-detail"]').hidden
   );
   await page.waitForTimeout(30);
+  await assertDomainInvariant(domainBeforeReplace, "stacked -> compact with detail open");
   const compactFocusedReplace = await modulePaneState();
   assert.equal(compactFocusedReplace.listHidden, true, "compact replace hides the primary list while detail is open");
   assert.equal(compactFocusedReplace.detailHidden, false, "compact replace keeps the companion detail visible while detail is open");
@@ -456,6 +494,7 @@ const flatV3 = configuration.createDefaultAdministration(
     && !document.querySelector('[data-stage-view-id="modules-detail"]').hidden
   );
   await page.waitForTimeout(30);
+  await assertDomainInvariant(domainBeforeReplace, "compact -> stacked with detail open");
   const stackedAfterReplaceRoundTrip = await modulePaneState();
   assert.equal(stackedAfterReplaceRoundTrip.listScrollTop, paneScrollBeforeReplace.list, "stacked return restores the remembered primary pane scroll position");
   assert.equal(stackedAfterReplaceRoundTrip.detailScrollTop, paneScrollBeforeReplace.detail, "stacked return restores the remembered companion pane scroll position");
@@ -466,6 +505,7 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.equal(await page.evaluate(() => document.documentElement.dataset.layoutProfile), "side-rail", "stacked -> side-rail resize restores the canonical profile marker");
   assert.equal((await modulesViewContract()).detail.projection, "side-panel", "stacked -> side-rail resize restores the policy projection marker");
   assert.equal((await modulesViewContract()).selectedEntityId, selectedModuleBeforeProfileChanges, "selected module survives stacked -> side-rail topology transition");
+  await assertDomainInvariant(domainBeforeReplace, "stacked -> side-rail with detail open");
   assert.deepEqual(await page.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getFlowLayoutErrors()), [], "finish layout has no renderer invariant errors");
   await page.screenshot({ path: path.join(output, "finishes-desktop.png"), fullPage: true });
 
