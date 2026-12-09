@@ -4,7 +4,8 @@ import {access,copyFile,mkdtemp,mkdir,readFile,rm,writeFile} from "node:fs/promi
 import {dirname,join,resolve} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
-import {spawnSync} from "node:child_process";
+import {execFile} from "node:child_process";
+import {performance} from "node:perf_hooks";
 import {escapeHtml,projectPages} from "../scripts/compile-primary-pages.mjs";
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const normalizeNewlines=value=>value.replace(/\r\n/g,"\n");
@@ -27,25 +28,40 @@ const ISOLATED_INPUTS=[
  "app/how-it-works/index.html",
  "app/viewer/index.html"
 ];
-const gate=(mode="--check",root=ROOT)=>spawnSync(
- process.execPath,[join(root,"scripts/compile-primary-pages.mjs"),mode],
- {cwd:root,encoding:"utf8",timeout:20000}
-);
+const gate=(mode="--check",root=ROOT)=>new Promise((done,reject)=>{
+ execFile(process.execPath,[join(root,"scripts/compile-primary-pages.mjs"),mode],
+  {cwd:root,encoding:"utf8",timeout:20000},(error,stdout,stderr)=>{
+   // A timeout, signal or process-launch failure is not evidence of rejected drift.
+   if(error&&(typeof error.code!=="number"||error.killed||error.signal))return reject(error);
+   done({status:error?.code??0,stdout,stderr});
+  });
+});
+const snapshot=async(root,paths)=>Promise.all(paths.map(file=>readFile(join(root,file))));
 async function runIsolatedMutation(path,mutate,mode="--check",inputs=ISOLATED_INPUTS) {
  const root=await mkdtemp(join(tmpdir(),"m2d-arc03-source-authority-"));
  try {
-  const liveBefore=await readFile(join(ROOT,path),"utf8");
+  const liveBefore=await snapshot(ROOT,ISOLATED_INPUTS);
+  const copyStart=performance.now();
   for(const file of inputs) {
    const destination=join(root,file);
    await mkdir(dirname(destination),{recursive:true});
    await copyFile(join(ROOT,file),destination);
   }
+  const copyMs=performance.now()-copyStart;
+  const copyBytes=liveBefore.reduce((sum,bytes,index)=>sum+(inputs.includes(ISOLATED_INPUTS[index])?bytes.length:0),0);
   const target=join(root,path),before=await readFile(target,"utf8");
   await mutate(target,before);
   const mutation=await readFile(target,"utf8");
-  const result=gate(mode,root),after=await readFile(target,"utf8");
-  const liveAfter=await readFile(join(ROOT,path),"utf8");
-  return {root,mutation,after,liveBefore,liveAfter,...result};
+  const fixtureBefore=await snapshot(root,inputs);
+  const result=await gate(mode,root),after=await readFile(target,"utf8");
+  assert.deepEqual(await snapshot(ROOT,ISOLATED_INPUTS),liveBefore,
+   "all active source, generated HTML and manifest inputs must remain byte-identical");
+  assert.deepEqual(await snapshot(root,inputs),fixtureBefore,
+   "the negative compiler run must leave every copied input unchanged");
+  for(const file of ISOLATED_INPUTS.filter(file=>!inputs.includes(file)))
+   await assert.rejects(access(join(root,file)),{code:"ENOENT"},"negative source must not create "+file);
+  return {root,mutation,after,liveBefore:liveBefore[ISOLATED_INPUTS.indexOf(path)].toString("utf8"),
+   liveAfter:await readFile(join(ROOT,path),"utf8"),copyMs,copyBytes,...result};
  } finally {
   await rm(root,{recursive:true,force:true});
  }
@@ -77,7 +93,7 @@ test("generated public pages and provenance manifest match authoritative source"
   assert.deepEqual(actualPagePointers,expectedPagePointers,
    "every page-copy placeholder, including Viewer, must retain catalog provenance");
  }
- const x=gate();assert.equal(x.status,0,x.stderr);
+ const x=await gate();assert.equal(x.status,0,x.stderr);
 });
 test("public copy is catalog-backed and remains static in generated HTML",async()=>{
  const r=await projectPages(),expected=[
@@ -192,20 +208,24 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
 test("catalog text escapes HTML-sensitive characters",()=>{
  assert.equal(escapeHtml(`&<>"'`),"&amp;&lt;&gt;&quot;&#39;");
 });
-test("generated-page drift fails closed in isolated fixtures",async()=>{
+test("generated-page drift fails closed in independent parallel isolated fixtures",async(t)=>{
  const htmlPath="app/about/index.html",htmlBefore=await readFile(join(ROOT,htmlPath),"utf8");
- const html=await runIsolatedMutation(htmlPath,
-  (target,before)=>writeFile(target,before+"\n<!-- MANUAL_DRIFT -->\n"),"--build");
+ const manifestPath="architecture/generated/primary-pages.manifest.json";
+ const manifestBefore=await readFile(join(ROOT,manifestPath),"utf8");
+ const [html,manifest]=await Promise.all([
+  runIsolatedMutation(htmlPath,
+   (target,before)=>writeFile(target,before+"\n<!-- MANUAL_DRIFT -->\n"),"--build"),
+  runIsolatedMutation(manifestPath,
+   (target,before)=>writeFile(target,before+" \n"))
+ ]);
+ assert.notEqual(html.root,manifest.root,"parallel negative proofs must not share a worktree");
  assert.notEqual(html.status,0);
  assert.match(html.stderr,/Generated HTML drift/);
  assert.equal(html.after,html.mutation,"the compiler must not overwrite the negative fixture");
  assert.equal(html.liveAfter,htmlBefore,"the active checkout must remain unchanged");
  await assert.rejects(access(html.root),{code:"ENOENT"},"the temporary fixture must be removed");
-
- const manifestPath="architecture/generated/primary-pages.manifest.json";
- const manifestBefore=await readFile(join(ROOT,manifestPath),"utf8");
- const manifest=await runIsolatedMutation(manifestPath,
-  (target,before)=>writeFile(target,before+" \n"));
+ for(const [label,result] of [["html",html],["manifest",manifest]])
+  t.diagnostic(label+" isolated copy: "+result.copyBytes+" bytes in "+result.copyMs.toFixed(1)+" ms");
  assert.notEqual(manifest.status,0);
  assert.match(manifest.stderr,/Generated manifest drift/);
  assert.equal(manifest.after,manifest.mutation,"the check must leave the negative fixture unchanged");
@@ -282,7 +302,7 @@ test("public compilation leaves private route shells untouched",async()=>{
    await copyFile(join(ROOT,file),destination);
   }
   const before=await Promise.all(privatePaths.map(file=>readFile(join(root,file))));
-  const result=gate("--build",root);
+  const result=await gate("--build",root);
   assert.equal(result.status,0,result.stderr);
   for(let i=0;i<privatePaths.length;i++)assert.deepEqual(await readFile(join(root,privatePaths[i])),before[i],privatePaths[i]+" is not a compiler output");
  } finally {await rm(root,{recursive:true,force:true});}
