@@ -4218,14 +4218,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "development": "done",
+      "main": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Product PR #930; exact-head Viewer base-price contract 48205275857 and development impact/inventory 48205275979; prior NAV005 #905",
+          "sha": "70cf4a5fc7e61f04fb8a6565a1d64cbd7bc4ad75",
+          "detail": "O carregador valida exclusivamente /api/public-modules e o adapter combina projeção pública allowlisted com geometria/catálogo físico; viewer.js conserva quatro renderers locais, paginação e seleção, technical-views usa primitivas compartilhadas de desenho e scene-adapters usa a cena compartilhada. Sem dependência do Admin ou app.js, sem cálculo comercial local. Chromium/WebKit: 24/24 composições responsivas e preço, 2/2 consumidores, 2/2 deep links ocultos, 2/2 não publicados, 12/12 rejeições públicas, 2/2 navegações móveis e 4/4 estados de visibilidade. Cobertura nova inclui CSSOM das quatro áreas, teclado, scroll com reduced motion, reinício de paginação, conteúdo autoral, seleção inicial por dados e projeção válida sem módulos visíveis; requisições de API limitadas ao endpoint público. Provas complementares NAV005 em 77f501b89a01d106997e0394bdc79c52fae37284 (47727594339/47731883580): 27 de 28 inputs idênticos no development base; diferença em ui-theme.js é restrita ao header privado Configurator. Main tem contrato e primitivas parciais, mas adapter, shell, renderer, CSS e gates divergem. Sem mudança de runtime, sem prova hospedada ou homologação visual integral."
+        }
+      ],
+      "nextAction": "DoD satisfeito no destino development mediante integração e readback do pacote #930; manter responsabilidades dos renderers em app/viewer/INTEGRATION.md e repetir os gates pertinentes quando os consumidores mudarem. Promoção seletiva para main e validação hospedada permanecem separadas."
     },
     {
       "order": 91,

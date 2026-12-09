@@ -1,5 +1,21 @@
 # Viewer público: fronteira e migração
 
+
+## 2026-12-08 — CMP-016: responsabilidades atuais do Viewer
+
+| Responsabilidade | Entrada, autoridade e saída |
+|---|---|
+| `public-data.js` | GET de `/api/public-modules`; valida a projeção pública 0.1/0.2 (allowlist, dimensões, visibilidade e preço escalar autorizado). Falha fechada; não substitui DTO inválido por catálogo de demonstração. |
+| `scene-adapters.js` | `PublicSceneAdapter 0.5`: junta módulos/estado publicados com catálogo físico e geometria, mantém seleção e visibilidade locais, usa o componente de cena compartilhado. Não persiste nem autoriza publicação. |
+| `data.js` | Declara composição, tipos de vista e descritores de detalhes; não é registro universal de produtos. |
+| `viewer.js`: overview e cena | Overview apresenta dados autorais, dimensões e formata apenas o preço base autorizado pelo servidor. Cena monta o adapter, legenda e reação à seleção. |
+| `viewer.js` + `technical-views.js` | Vistas recebem dimensões e geometria normalizadas e usam `CasaTechnicalDrawings`; o controlador local governa paginação, contador, navegação e reduced motion. |
+| `viewer.js`: detalhes | Renderiza os campos de componentes e requisitos pelos descritores locais, como texto. |
+
+O shell `architecture/pages/viewer.page.html` gera `app/viewer/index.html`, com cabeçalho próprio. `viewer.css` governa as quatro áreas e a apresentação responsiva; geometria, primitivas de cena, desenho técnico, CSS estrutural da cena e tema são compartilhados. Não importar `app.js`, Admin ou motor comercial para fundir os consumidores. O estado válido sem módulos visíveis tem mensagem própria; indisponibilidade ou DTO inválido têm alerta genérico sem conteúdo privado.
+
+Evidência #930 no head `70cf4a5f`: Viewer base-price contract 48205275857 e impact/inventory 48205275979 aprovados; Chromium/WebKit: 24 composições, 2 navegações móveis, 4 estados de visibilidade e regressões de preço/DTO/deep links. Prova local em runner, não homologação visual integral, Identity/Blob hospedado ou publicação em main. As seções anteriores abaixo preservam o histórico, não substituem esta descrição atual.
+
 ## 2026-12-01 — estado atual do renderer compartilhado
 
 Na árvore atual, `app/core/scene-component.js` é consumido pelo Configurator e pelo Viewer. O Configurator o chama de `app/app.js`; o Viewer o recebe pelo adapter de `app/viewer/scene-adapters.js`. `scene-geometry.js` é consumido diretamente pelo componente comum. O shell-fonte `architecture/pages/viewer.page.html` é compilado para `app/viewer/index.html`, não uma terceira rota em runtime.
