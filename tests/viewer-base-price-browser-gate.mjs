@@ -311,13 +311,15 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
      "pointer selection remains synchronized after keyboard activation");
     consumerScenarios++;
    }
-   if(width===390&&theme==="light"&&permission==="on"){
-    await assertMobileNavigation(page,fixture);
-    mobileNavigationScenarios++;
-   }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow");
    assert.deepEqual(errors,[]);
    if(width===390)await page.locator(".block-overview").screenshot({path:`artifacts/viewer-base-price/${name}-${width}-${theme}-${permission}.png`,animations:"disabled"});
+   if(width===390&&theme==="light"&&permission==="on"){
+    await assertMobileNavigation(page,fixture);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow after navigation");
+    assert.deepEqual(errors,[]);
+    mobileNavigationScenarios++;
+   }
    await context.close();total++;
   }
   visibilityStateScenarios+=await assertPublishedVisibilityStates(browser);
