@@ -11,6 +11,17 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   const targetUrl = requireConfiguratorTarget(process.env.MOBILE_INTERACTIONS_URL, "MOBILE_INTERACTIONS_URL");
   const browser = await chromium.launch({ headless: true });
 
+  // PiP is an alternate presentation of the existing scene. Its controls
+  // must not modify the configuration or the commercial value.
+  const pipDomain = (target) => target.evaluate(() => {
+    const debug = window.CASA_EM_MODULOS_DEBUG;
+    return {
+      state: debug.getState(),
+      effectiveVisibility: debug.getVisibility(),
+      estimate: document.querySelector("#configurationValue strong")?.textContent?.trim() || null
+    };
+  });
+
   const stackedContext = await browser.newContext({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, 
     viewport: { width: 1050, height: 900 },
     deviceScaleFactor: 1
@@ -64,6 +75,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.equal(await stackedPage.evaluate(() => document.body.classList.contains("is-mobile-scene-pinned")), false,
     "stacked manual PiP does not auto-open after the scene anchor is passed");
 
+  const stackedDomainBeforePin = await pipDomain(stackedPage);
+  assert.ok(stackedDomainBeforePin.estimate, "manual PiP fixture has a commercial estimate or explicit unavailable state");
   const stackedLauncher = stackedPage.locator("#mobileSceneRepin");
   assert.equal(await stackedLauncher.isVisible(), true,
     "stacked manual PiP exposes the existing Fixar cena launcher while closed");
@@ -125,6 +138,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     "transparency status matches the catalog");
   assert.equal(await stackedPage.evaluate(() => document.body.classList.contains("is-mobile-scene-transparent")), true,
     "stacked PiP reuses the transparency state");
+  assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
+    "manual pin, resize, drag and transparency preserve the configuration and estimate");
 
   await stackedPage.locator('[data-select-scene-entity="module-03"]').click();
   await stackedPage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === "module-03");
@@ -146,6 +161,13 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     && document.activeElement?.id === "mobileSceneRepin"
   );
 
+  assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
+    "inspection close and manual unpin leave the original configuration unchanged");
+
+  // Keep the normal-motion interaction path above; exercise the layout
+  // round trip with reduced motion without multiplying the browser matrix.
+  await stackedPage.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await stackedPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
   await stackedLauncher.click();
   await stackedPage.waitForFunction(() =>
     document.body.classList.contains("is-mobile-scene-pinned")
@@ -174,6 +196,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     && !document.body.classList.contains("is-mobile-scene-pinned")
     && !document.getElementById("mobileSceneRepin").hidden
   );
+  assert.deepEqual(await pipDomain(stackedPage), stackedDomainBeforePin,
+    "reduced-motion PiP profile round trip preserves configuration and estimate");
   await stackedPage.screenshot({ path: path.join(output, "stacked-pip.png"), fullPage: true, animations: "disabled" });
   assert.deepEqual(stackedErrors, []);
   await stackedContext.close();
@@ -202,6 +226,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.equal(await page.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getPresentationPolicy().scene.pip.activationByProfile.compact), "auto-after-anchor",
     "current compact PiP behavior is represented by the presentation policy");
 
+  const compactDomainBeforePin = await pipDomain(page);
+  assert.ok(compactDomainBeforePin.estimate, "automatic PiP fixture has a commercial estimate or explicit unavailable state");
   await page.evaluate(() => {
     const sentinel = document.getElementById("viewerPinSentinel");
     window.scrollTo(0, sentinel.getBoundingClientRect().top + window.scrollY + 180);
@@ -233,6 +259,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.equal(afterControlSelection, beforeControlSelection, "PiP control must not select a module behind it");
   assert(await page.evaluate(() => document.body.classList.contains("is-mobile-scene-transparent")),
     "transparency control must still perform its own action");
+  assert.deepEqual(await pipDomain(page), compactDomainBeforePin,
+    "compact automatic pin and transparency preserve configuration and estimate");
 
   await page.locator('[data-select-scene-entity="module-03"]').tap();
   await page.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG.getState().selectedEntityId === "module-03");
@@ -246,6 +274,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.equal(await page.locator("[data-close-module-detail]").evaluate((element) => element === document.activeElement), true,
     "pinned-scene detail opening focuses the visible close action");
 
+  const compactDomainWithDetail = await pipDomain(page);
   const card = page.locator("#viewerCard");
   const resize = page.locator("#mobileSceneResizeHandle");
   const beforeResize = await card.boundingBox();
@@ -330,6 +359,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     "the configurator renders a shared technical drawing with its accessible dimensions");
   assert(await page.evaluate(() => document.body.classList.contains("is-mobile-scene-pinned")),
     "PiP must remain pinned after navigating the module detail");
+  assert.deepEqual(await pipDomain(page), compactDomainWithDetail,
+    "touch resize, drag and detail carousel preserve the inspected module and configuration");
 
   await page.screenshot({ path: path.join(output, "mobile-interactions.png"), fullPage: true, animations: "disabled" });
   assert.deepEqual(errors, []);
