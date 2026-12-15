@@ -76,3 +76,28 @@ not preserved; member names and bytes are preserved.
   anchors, durable mutation journal, independent review and action guards.
   The three stale runs are not modified by this phase. The Design System is
   not migrated in this phase because its storage is negligible.
+
+## Remote cleanup review (phase 2A)
+
+The separate **Evidence cleanup review (read-only)** workflow automatically
+runs on a scoped main promotion of its implementation and can be dispatched
+manually. No Actions write permission, no deletion, no evidence upload to
+GitHub. It shares the migration single-writer concurrency group and uses the
+same verified dedicated Drive. It hydrates and checks the archive, requires
+complete inventory, and scans all live branch trees and discussions in both
+public repositories, protecting current heads/open PRs, seven-day evidence,
+nonconventional names, unclear/operational references and the known stalled
+incident. The three stalled run exceptions are rechecked; its own run is
+excluded. The exact observed hosted migration receipts are reconciled to the
+manifest hashes; digest aliases require the same original digest, byte count
+and exact member map. Older manifests without source proof are held. The
+review identifies a conservative candidate diff, ordered by bytes. It does
+not yet authorize deletion: per-run status checks, review of external
+consumers, fresh readback and a protected apply stage remain mandatory.
+
+The full private plan, including held IDs and reference fingerprints, is
+published immutably at `maintenance-v1/cleanup-plans/<run>-<attempt>-<sha256>.json`
+and read back by SHA-256. Public logs contain aggregate counts/bytes and the
+plan digest. The review does not itself mutate branches, artifacts or Drive
+archive files. Keep all writers and producers paused. Do not treat the
+estimated candidate volume as released storage. No automatic deletion.
