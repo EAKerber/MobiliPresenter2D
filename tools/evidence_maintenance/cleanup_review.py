@@ -1,0 +1,279 @@
+#!/usr/bin/env python3
+"""Read-only GitHub cleanup diff, immutable private review plan. No DELETE."""
+import argparse
+import collections
+import datetime as dt
+import json
+import os
+import pathlib
+import re
+import stat
+import subprocess
+import sys
+import tempfile
+import time
+import zipfile
+
+import runner as r
+import m2d_evidence_migrate as m
+
+P = pathlib.Path
+REPOS = (r.REPO, m.DESIGN)
+SCHEMA = 'm2d-cleanup-review/1'
+HISTORY_DAYS = 7
+RESTORE_SCOPE = 'Exact member names and bytes; not original ZIP envelope, order of directories, timestamps or metadata.'
+# These are the observed runs/batches whose publication receipts were verified.
+RECEIPTS = {49452103597:1,49456874303:4,49525731156:4,49541524816:4,49566462048:2}
+STALLED = {47899716814,47899717081,47899703635}
+TOKEN = re.compile(r'(?<![A-Za-z0-9_])(?:[a-fA-F0-9]{40}|[0-9]{8,})(?![A-Za-z0-9_])')
+LEGACY = re.compile(r'[0-9]{8,}|[a-fA-F0-9]{40}')
+NAME = re.compile(r'(?<![\w-])[A-Za-z][A-Za-z0-9_-]*-[0-9]+(?![\w-])')
+OP = re.compile(r'\b(download-artifact|gh\s+run\s+download|gh\s+api|curl|wget|rclone|fetch|hydrate|required|requires|must|obrigat[oó]ri[oa]|depend[eê]ncia|consumer|consumidor|workflow_dispatch|restore|recover|recuperar|baixar|reutilizar|pendente|pending|todo|fixme)\b',re.I)
+CUE = re.compile(r'artifact|artefato|\.zip\b|screenshot|captura|visual|diagn[oó]stic|download|image|imagem|proof|evid[eê]ncia|evidence|receipt|recibo',re.I)
+PAST = re.compile(r'\b(merged|validated|passed|completed|closed|historical|archived|retired|superseded|observed|conclu[ií]d[oa]|validado|aprovado|integrado|hist[oó]ric[oa]|encerrado)\b',re.I)
+ARCHIVAL = re.compile(r'(^|/)(archive|archives|historical|history|handover|handovers|receipts)(/|$)|(^|/)HANDOVER[_-]',re.I)
+DOC = {'.md','.mdx','.rst','.txt'}
+
+def need(ok,msg):
+    r.require(ok,msg)
+
+def date(s):
+    x = dt.datetime.fromisoformat(s.replace('Z','+00:00'))
+    need(x.tzinfo is not None,'timestamp lacks timezone')
+    return x
+
+def call(*args, ok=(0,)):
+    p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                       text=True, encoding='utf-8', errors='strict', timeout=300)
+    need(p.returncode in ok,'read-only subprocess failed')
+    return p.stdout
+
+def gh(repo,path,paginated=False):
+    need(repo in REPOS,'unexpected repository')
+    # Explicit allowlist: all endpoints are GET; no user-supplied arguments.
+    need(re.fullmatch(r'(?:branches|pulls|issues|issues/comments|pulls/comments)\?(?:state=all&|state=open&)?per_page=100|actions/runs\?status=(?:queued|in_progress|requested|waiting|pending)&per_page=100|actions/runs/[1-9][0-9]*(?:/(?:jobs\?filter=all&per_page=1|artifacts\?per_page=1))?',path),'unexpected API endpoint')
+    args = ['gh','api','--method','GET']
+    if paginated: args += ['--paginate','--slurp']
+    data=json.loads(call(*args,'repos/'+repo+'/'+path))
+    if paginated:
+        need(isinstance(data,list) and all(isinstance(p,list) for p in data),'bad pagination')
+        return [x for p in data for x in p]
+    return data
+
+def refs():
+    result={}
+    for repo in REPOS:
+        branches=gh(repo,'branches?per_page=100',True)
+        prs=gh(repo,'pulls?state=open&per_page=100',True)
+        result[repo]={'branches':{b['name']:b['commit']['sha'] for b in branches},
+                      'open_prs':sorted([p['number'],p['head']['ref'],p['head']['sha'],p['updated_at']] for p in prs)}
+        need(len(result[repo]['branches'])==len(branches) and 'main' in result[repo]['branches'],'incomplete refs')
+        need(all(re.fullmatch(r'[0-9a-f]{40}',s) for s in result[repo]['branches'].values()),'bad ref SHA')
+    return result
+
+def quiet():
+    result={}
+    own=int(os.environ['GITHUB_RUN_ID'])
+    for repo in REPOS:
+        for status in ('queued','in_progress','requested','waiting','pending'):
+            data=gh(repo,'actions/runs?status='+status+'&per_page=100')
+            rows=data['workflow_runs']
+            need(data['total_count']==len(rows),'incomplete run listing')
+            for run in rows:
+                rid=run['id']
+                if repo==r.REPO and rid==own:
+                    continue
+                need(repo==r.REPO and status=='queued' and rid in STALLED,'other active workflow')
+                detail=gh(repo,'actions/runs/'+str(rid))
+                need(detail['status']=='queued' and detail['conclusion'] is None and detail['run_attempt']==1 and detail['event'] in ('push','pull_request','pull_request_target') and date(detail['updated_at']) < dt.datetime.now(dt.timezone.utc)-dt.timedelta(days=3),'stale incident changed')
+                for endpoint,key in [('jobs?filter=all&per_page=1','jobs'),('artifacts?per_page=1','artifacts')]:
+                    d=gh(repo,'actions/runs/'+str(rid)+'/'+endpoint)
+                    need(d['total_count']==0 and d[key]==[],'stalled run now has output')
+                result[str(rid)]={k:detail[k] for k in ('id','status','head_sha','head_branch','updated_at','run_attempt')}
+    return result
+
+def artifact_tokens(i):
+    return (i['id'],i['name'].lower(),i['run_id'],i['head_sha'])
+
+class References:
+    def __init__(self, identities):
+        self.keys={k for i in identities for k in artifact_tokens(i)}
+        self.hits=collections.defaultdict(list)
+        self.legacy=set()
+    def add(self,source,txt,file=None,closed=False):
+        doc=file is not None and P(file).suffix.lower() in DOC
+        for n,line in enumerate((txt or '').splitlines(),1):
+            self.legacy.update(x.lower() for x in LEGACY.findall(line) if x.lower() in self.keys)
+            keys={x.group().lower() for pattern in (TOKEN,NAME) for x in pattern.finditer(line)} & self.keys
+            historical=not OP.search(line) and (closed or (doc and (ARCHIVAL.search(file) or PAST.search(line))))
+            neutral=not OP.search(line) and not CUE.search(line) and (doc or (file=='ops/branch-dispositions.json' and re.match(r'\s*"(?:mergedMainSha|mergedDevelopmentSha)"\s*:',line)))
+            for k in keys:
+                self.hits[k].append({'source':source,'line':n,'historical':bool(historical),'neutral_sha':bool(neutral),'sha256':m.sha_bytes(line.encode())})
+    def classify(self,i):
+        tokens=artifact_tokens(i)
+        if any(k in self.legacy and k not in self.hits for k in tokens):
+            return 'legacy_token_mismatch'
+        hits=[(k,h) for k in tokens for h in self.hits.get(k,[])]
+        if any(not (h['historical'] or (k==tokens[-1] and h['neutral_sha'])) for k,h in hits):
+            return 'operational_or_unclear_reference'
+        return None
+    def proof(self,i):
+        return {k:sorted(self.hits.get(k,[]),key=lambda h:(h['source'],h['line'],h['sha256'])) for k in artifact_tokens(i)}
+
+def scan(root,state,identities):
+    index=References(identities)
+    for repo,snap in state.items():
+        work=root/repo.split('/')[1]
+        work.mkdir()
+        call('git','-C',str(work),'init','-q')
+        call('git','-C',str(work),'remote','add','origin','https://github.com/'+repo+'.git')
+        # No checkout/execution of the other branch contents.
+        call('git','-C',str(work),'fetch','--depth=1','--no-tags','origin',*['refs/heads/'+b for b in snap['branches']])
+        for sha in sorted(set(snap['branches'].values())):
+            call('git','-C',str(work),'cat-file','-e',sha+'^{commit}')
+            lines=call('git','-C',str(work),'grep','-I','-n','-E','[0-9]{8,}|[a-fA-F0-9]{40}|[A-Za-z][A-Za-z0-9_-]*-[0-9]+',sha,ok=(0,1))
+            for line in lines.splitlines():
+                hit=re.match(r'^[^:]+:(.*?):([0-9]+):(.*)$',line)
+                need(hit,'unexpected git grep output')
+                file,num,txt=hit.groups()
+                index.add(repo+'@'+sha+':'+file+':'+num,txt,file=file)
+        closed=set()
+        for endpoint in ('pulls','issues'):
+            for obj in gh(repo,endpoint+'?state=all&per_page=100',True):
+                if endpoint=='issues' and 'pull_request' in obj:continue
+                isclosed=obj['state']=='closed'
+                if isclosed:closed.add(obj['number'])
+                txt=(obj.get('title') or '')+'\n'+(obj.get('body') or '')
+                index.add(repo+'/'+endpoint+'/'+str(obj['number']),txt,closed=isclosed and not OP.search(txt))
+        for endpoint in ('issues/comments','pulls/comments'):
+            for obj in gh(repo,endpoint+'?per_page=100',True):
+                source=obj['html_url'];txt=obj.get('body') or ''
+                match=re.search(r'/(?:pull|issues)/(\d+)(?:[/#]|$)',source)
+                index.add(source,txt,closed=bool(match and int(match[1]) in closed and not OP.search(txt)))
+    need(refs()==state,'refs changed during scan')
+    return index
+
+def member_map(manifest):
+    return {e['path']:(e['sha256'],e['size']) for e in manifest['members']}
+
+def check_original(path,i,manifest):
+    need(path.stat().st_size==i['bytes'] and m.sha(path)==i['sha256'],'original digest mismatch')
+    seen={}
+    with zipfile.ZipFile(path) as z:
+        infos=z.infolist()
+        need(len(infos)<=m.MAX_ENTRIES and sum(x.file_size for x in infos)<=m.MAX_EXPANDED,'ZIP exceeds limits')
+        for x in infos:
+            if x.is_dir():continue
+            m.safe_name(x.filename)
+            need(x.filename not in seen and not stat.S_ISLNK(x.external_attr>>16) and not x.flag_bits&1 and x.file_size<=m.MAX_MEMBER,'unsafe ZIP member')
+            data=m.get_member(z,x)
+            seen[x.filename]=(m.sha_bytes(data),len(data))
+    need(seen and seen==member_map(manifest),'original/manifest members differ')
+
+def receipt_proofs(root,drive):
+    proofs={}
+    for rid,count in RECEIPTS.items():
+        for batch in range(1,count+1):
+            rel=f'maintenance-v1/runs/{rid}-1/batch-{batch}.json'
+            raw=drive.cmd('cat',r.REMOTE+rel);receipt=json.loads(raw)
+            need(receipt['schema']=='m2d-hosted-migration-receipt/1' and receipt['run_id']==str(rid) and receipt['attempt']=='1' and receipt['batch']==batch and receipt['deletion_authorized'] is False,'invalid receipt identity')
+            pub=receipt['publication'];need(pub['status']=='published_verified','publication not verified')
+            for item in receipt['newly_verified_originals']:
+                i=item['artifact'];need(i['repo']==r.REPO,'receipt outside product')
+                p=m.manifestfile(root,i);manifest=m.read_manifest(p)
+                name=p.relative_to(root/'archive').as_posix()
+                need(r.same_source(i,manifest['artifact']) and m.sha(p)==item['manifest_sha256']==pub['files_sha256'][name],'receipt manifest mismatch')
+                proofs[i['id']]={'kind':'hosted_receipt','receipt':rel,'receipt_sha256':m.sha_bytes(raw),'manifest_sha256':m.sha(p)}
+    return proofs
+
+def hold_reason(i,row,state,stalled,index,cutoff):
+    if date(i['created_at'])>=cutoff:return 'recent'
+    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
+    for snap in state.values():
+        if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
+    if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
+    return index.classify(i)
+
+def prepare(root,drive,api):
+    start=dt.datetime.now(dt.timezone.utc);cutoff=start-dt.timedelta(days=HISTORY_DAYS)
+    state=refs();stalled=quiet()
+    declared,rows,complete=r.inventory(api)
+    need(complete,'incomplete inventory')
+    todo,archived,unsupported=r.candidates(root,rows)
+    need(not todo and not unsupported,'migration not complete for live inventory')
+    live=[(r.identity(a),a) for a in rows if not a.get('expired')]
+    r.emit('inventory',count=len(live),bytes=sum(i['bytes'] for i,_ in live))
+    index=r.private_call(scan,root,state,[i for i,_ in live])
+    r.emit('references_scanned',branches=sum(len(x['branches']) for x in state.values()))
+    proofs=r.private_call(receipt_proofs,root,drive)
+    r.emit('hosted_proofs',count=len(proofs))
+    aliases={}
+    # Receipt-backed source equivalence is valid only with identical digest, size
+    # and exact member map; never use a bare historical manifest as proof.
+    for aid in proofs:
+        p=m.manifestfile(root,{'repo':r.REPO,'id':aid})
+        manifest=m.read_manifest(p);i=manifest['artifact']
+        aliases.setdefault((i['sha256'],i['bytes']),[]).append((manifest,aid))
+    candidates=[];held=[];held_totals=collections.Counter();held_bytes=collections.Counter()
+    for i,a in sorted(live,key=lambda x:(-x[0]['bytes'],int(x[0]['id']))):
+        reason=hold_reason(i,a,state,stalled,index,cutoff)
+        p=m.manifestfile(root,i);manifest=m.read_manifest(p)
+        need(manifest['restore_scope']==RESTORE_SCOPE and r.same_source(i,manifest['artifact']),'unexpected restore contract')
+        proof=proofs.get(i['id'])
+        if not reason and not proof:
+            for other,aid in aliases.get((i['sha256'],i['bytes']),[]):
+                if member_map(other)==member_map(manifest):
+                    proof={'kind':'receipt_digest_alias','receipt_artifact_id':aid,'source':proofs[aid]}
+                    break
+        # Do not claim a historical manifest is original-byte proof. Report the
+        # exact still-unproven set; a separate read-only verification pass can
+        # download only these distinct originals before a deletion plan.
+        if not reason and not proof:reason='needs_original_source_proof'
+        if reason:
+            held.append({'artifact':i,'reason':reason,'references':index.proof(i)})
+            held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
+        candidates.append({'artifact':i,'manifest_sha256':m.sha(p),'source_proof':proof,'references':index.proof(i),'run_state':'requires_fresh_completed_automatic_run_check'})
+    need(refs()==state and quiet()==stalled,'state changed while preparing plan')
+    total=sum(i['bytes'] for i,_ in live);size=sum(x['artifact']['bytes'] for x in candidates)
+    plan={'schema':SCHEMA,'state':'review_only','deletion_authorized':False,'repo':r.REPO,
+          'main_sha':os.environ['GITHUB_SHA'],'created_at':start.isoformat(),'refs':state,'stalled_incidents':stalled,
+          'inventory_complete':True,'live_count':len(live),'live_bytes':total,
+          'inventory_sha256':m.sha_bytes(m.canonical([i for i,_ in sorted(live,key=lambda x:int(x[0]['id']))])),
+          'candidate_count':len(candidates),'candidate_bytes':size,'held_count':len(held),'held_bytes':dict(held_bytes),
+          'held_reasons':dict(held_totals),'candidates':candidates,'held':held,
+          'limitations':['Review candidates only; completed automatic run, current source identity and fresh remote proof must be checked before DELETE.',
+                         'External, implicit and binary consumers and original ZIP envelope requirements need owner review.',
+                         'Historical unproven sources are held, not silently released.']}
+    return plan
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument('--store',required=True,type=P);args=p.parse_args()
+    root=args.store;root.mkdir(parents=True,exist_ok=True)
+    need(os.environ.get('GITHUB_REPOSITORY')==r.REPO and os.environ.get('GITHUB_REF')=='refs/heads/main','wrong ref')
+    rid=os.environ['GITHUB_RUN_ID'];attempt=os.environ['GITHUB_RUN_ATTEMPT']
+    need(re.fullmatch(r'[1-9][0-9]*',rid) and re.fullmatch(r'[1-9][0-9]*',attempt),'invalid run identity')
+    api=r.ReadOnlyAPI(os.environ['GH_TOKEN'],time.time()+r.WORK_SECONDS)
+    try:
+        m.FOLDER=r.private_call(r.discover_folder,P(os.environ['RCLONE_CONFIG']))
+        drive=m.Drive(r.REMOTE)
+        n,size=r.private_call(r.hydrate,root,drive)
+        r.emit('archive_verified',manifests=n,archive_bytes=size)
+        plan=prepare(root,drive,api)
+        raw=m.canonical(plan);digest=m.sha_bytes(raw)
+        dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
+        def publish():
+            path=root/'cleanup-review.json';m.atomic(path,raw)
+            need(drive.used()+len(raw)+1000000<=m.CAP,'plan quota')
+            drive.cmd('copyto',str(path),r.REMOTE+dest,'--immutable','--checksum')
+            need(m.sha_bytes(drive.cmd('cat',r.REMOTE+dest))==digest,'plan readback mismatch')
+        r.private_call(publish)
+        r.emit('prepared_review',plan_sha256=digest,live_count=plan['live_count'],live_bytes=plan['live_bytes'],
+               candidate_count=plan['candidate_count'],candidate_bytes=plan['candidate_bytes'],held_count=plan['held_count'],
+               held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],deletion_authorized=False)
+    except Exception as e:
+        r.emit('stopped',error_type=type(e).__name__)
+        return 1
+    finally:api.close()
+    return 0
+
+if __name__=='__main__':sys.exit(main())

@@ -1,0 +1,62 @@
+name: Evidence cleanup review (read-only)
+on:
+  pull_request:
+    paths:
+      - 'tools/evidence_maintenance/cleanup_review.py'
+      - 'tools/evidence_maintenance/test_cleanup_review.py'
+      - '.github/workflows/evidence-cleanup-review.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/evidence_maintenance/cleanup_review.py'
+      - 'tools/evidence_maintenance/test_cleanup_review.py'
+      - '.github/workflows/evidence-cleanup-review.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  issues: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('evidence-review-pr-{0}', github.ref) || 'evidence-maintenance-single-writer' }}
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test review and existing archive contracts
+        working-directory: tools/evidence_maintenance
+        run: python3 -m unittest discover -v
+  prepare:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D'
+    needs: validate
+    environment: evidence-migration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 288
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+      - name: Prepare immutable review-only diff
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_CONFIG_SECRET"
+          export RCLONE_CONFIG="$RUNNER_TEMP/evidence-rclone.conf"
+          trap 'rm -f -- "$RCLONE_CONFIG"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_SECRET
+          python3 tools/evidence_maintenance/cleanup_review.py --store "$RUNNER_TEMP/evidence-review"
