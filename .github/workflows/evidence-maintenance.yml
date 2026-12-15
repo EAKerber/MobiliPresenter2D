@@ -19,10 +19,26 @@ on:
         type: choice
         default: '4'
         options: ['1', '2', '3', '4']
+      auto_continue:
+        description: 'Continue migrate mode automatically after verified progress'
+        type: boolean
+        default: true
+      remaining_runs:
+        description: 'Maximum total remaining campaign runs, including this one (1-8)'
+        type: number
+        default: 8
+      campaign_sha:
+        description: 'Internal continuation pin; leave empty when starting a campaign'
+        type: string
+        default: ''
 
 permissions:
   contents: read
   actions: read
+
+concurrency:
+  group: evidence-maintenance-${{ github.event_name == 'workflow_dispatch' && 'single-writer' || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -32,6 +48,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+      - name: Validate dispatch campaign bounds and exact SHA
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          CAMPAIGN_SHA: ${{ inputs.campaign_sha }}
+          RUNS_LEFT: ${{ inputs.remaining_runs }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNS_LEFT" =~ ^[1-8]$ ]]
+          [[ -z "$CAMPAIGN_SHA" || "$CAMPAIGN_SHA" == "$GITHUB_SHA" ]]
       - name: Test offline archive compatibility and hosted guards
         working-directory: tools/evidence_maintenance
         run: python3 -m unittest discover -v
@@ -40,11 +65,10 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D'
     needs: validate
     runs-on: ubuntu-24.04
-    environment: evidence-maintenance
+    environment: evidence-migration
     timeout-minutes: 288
-    concurrency:
-      group: evidence-maintenance-single-writer
-      cancel-in-progress: false
+    outputs:
+      continue_campaign: ${{ steps.migration.outputs.continue_campaign }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
@@ -55,6 +79,7 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends rclone
       - name: Recover and verify archive; migrate requested batch
+        id: migration
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
@@ -70,3 +95,46 @@ jobs:
           printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG"
           unset RCLONE_CONFIG_SECRET
           python3 tools/evidence_maintenance/runner.py --mode "$MODE" --max-batches "$MAX_BATCHES" --store "$RUNNER_TEMP/evidence-store"
+
+  continue-campaign:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D' && github.run_attempt == 1 && inputs.mode == 'migrate' && inputs.auto_continue && inputs.remaining_runs > 1 && needs.migrate.outputs.continue_campaign == 'true'
+    needs: migrate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: write
+    # No checkout, Drive secret, environment, or deletion commands in this job.
+    steps:
+      - name: Dispatch the next bounded campaign run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUNS_LEFT: ${{ inputs.remaining_runs }}
+          MAX_BATCHES: ${{ inputs.max_batches }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$RUNS_LEFT" =~ ^[2-8]$ ]]
+          [[ "$MAX_BATCHES" =~ ^[1-4]$ ]]
+          # Rate-limit endpoint is exempt from the primary quota. Leave enough
+          # budget for two full inventory passes and migration after restart.
+          read -r limit remaining reset < <(gh api rate_limit --jq '.resources.core | [.limit,.remaining,.reset] | @tsv')
+          [[ "$limit" =~ ^[0-9]+$ && "$remaining" =~ ^[0-9]+$ && "$reset" =~ ^[0-9]+$ ]]
+          if (( remaining <= limit / 5 + 160 )); then
+            delay=$(( reset - $(date +%s) + 2 ))
+            (( delay >= 0 && delay <= 3605 ))
+            echo "Waiting for the primary API window: $delay seconds"
+            sleep "$delay"
+          fi
+          read -r limit remaining < <(gh api rate_limit --jq '.resources.core | [.limit,.remaining] | @tsv')
+          [[ "$limit" =~ ^[0-9]+$ && "$remaining" =~ ^[0-9]+$ ]]
+          (( remaining > limit / 5 + 160 ))
+          current="$(gh api repos/EAKerber/MobiliPresenter2D/git/ref/heads/main --jq .object.sha)"
+          if [[ "$current" != "$GITHUB_SHA" ]]; then
+            echo "Campaign stopped: main changed; review before restarting."
+            exit 1
+          fi
+          jq -n --arg sha "$GITHUB_SHA" --arg batches "$MAX_BATCHES" --argjson runs "$((RUNS_LEFT - 1))" \
+            '{ref:"main",inputs:{mode:"migrate",max_batches:$batches,auto_continue:true,remaining_runs:$runs,campaign_sha:$sha}}' |
+            gh api --method POST repos/EAKerber/MobiliPresenter2D/actions/workflows/evidence-maintenance.yml/dispatches --input - >/dev/null
+          echo "Next campaign run dispatched; remaining run budget: $((RUNS_LEFT - 1))"
