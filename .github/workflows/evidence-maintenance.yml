@@ -25,8 +25,9 @@ on:
         default: true
       remaining_runs:
         description: 'Maximum total remaining campaign runs, including this one (1-8)'
-        type: number
-        default: 8
+        type: choice
+        default: '8'
+        options: ['1', '2', '3', '4', '5', '6', '7', '8']
       campaign_sha:
         description: 'Internal continuation pin; leave empty when starting a campaign'
         type: string
@@ -97,7 +98,7 @@ jobs:
           python3 tools/evidence_maintenance/runner.py --mode "$MODE" --max-batches "$MAX_BATCHES" --store "$RUNNER_TEMP/evidence-store"
 
   continue-campaign:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D' && github.run_attempt == 1 && inputs.mode == 'migrate' && inputs.auto_continue && inputs.remaining_runs > 1 && needs.migrate.outputs.continue_campaign == 'true'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D' && github.run_attempt == 1 && inputs.mode == 'migrate' && inputs.auto_continue && inputs.remaining_runs != '1' && needs.migrate.outputs.continue_campaign == 'true'
     needs: migrate
     runs-on: ubuntu-24.04
     timeout-minutes: 65
@@ -134,7 +135,7 @@ jobs:
             echo "Campaign stopped: main changed; review before restarting."
             exit 1
           fi
-          jq -n --arg sha "$GITHUB_SHA" --arg batches "$MAX_BATCHES" --argjson runs "$((RUNS_LEFT - 1))" \
-            '{ref:"main",inputs:{mode:"migrate",max_batches:$batches,auto_continue:true,remaining_runs:$runs,campaign_sha:$sha}}' |
+          jq -n --arg sha "$GITHUB_SHA" --arg batches "$MAX_BATCHES" --arg runs "$((RUNS_LEFT - 1))" \
+            '{ref:"main",inputs:{mode:"migrate",max_batches:$batches,auto_continue:"true",remaining_runs:$runs,campaign_sha:$sha}}' |
             gh api --method POST repos/EAKerber/MobiliPresenter2D/actions/workflows/evidence-maintenance.yml/dispatches --input - >/dev/null
           echo "Next campaign run dispatched; remaining run budget: $((RUNS_LEFT - 1))"

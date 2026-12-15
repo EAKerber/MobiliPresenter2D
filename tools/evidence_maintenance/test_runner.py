@@ -75,3 +75,24 @@ class CampaignTests(unittest.TestCase):
                 r.write_continuation(True)
                 r.write_continuation(False)
             self.assertEqual(output.read_text(),'continue_campaign=true\ncontinue_campaign=false\n')
+
+class DispatchWireTests(unittest.TestCase):
+    def test_actual_dispatch_payload_uses_string_inputs(self):
+        import re
+        import subprocess
+        workflow = (pathlib.Path(__file__).resolve().parents[2] / '.github/workflows/evidence-maintenance.yml').read_text()
+        self.assertIn("options: ['1', '2', '3', '4', '5', '6', '7', '8']", workflow)
+        self.assertIn("inputs.remaining_runs != '1'", workflow)
+        command = re.search(r"^          (jq -n .+?\n\s+'.+?') \|$", workflow, re.M)
+        self.assertIsNotNone(command)
+        sha = 'a' * 40
+        for left in range(2, 9):
+            for batches in range(1, 5):
+                with self.subTest(left=left, batches=batches):
+                    raw = subprocess.check_output(['bash', '-euc', command.group(1)],
+                        env={**__import__('os').environ, 'GITHUB_SHA':sha,
+                             'MAX_BATCHES':str(batches), 'RUNS_LEFT':str(left)})
+                    self.assertEqual(json.loads(raw), {'ref':'main','inputs':{
+                        'mode':'migrate', 'max_batches':str(batches),
+                        'auto_continue':'true', 'remaining_runs':str(left-1),
+                        'campaign_sha':sha}})
