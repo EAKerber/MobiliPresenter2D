@@ -1,4 +1,4 @@
-# Evidence storage maintenance — hosted migration (phase 1)
+# Evidence storage maintenance — bounded autonomous migration
 
 This manual workflow recovers the existing private V0.3 deduplicated archive,
 checks the exact source ZIP SHA-256 and size, and publishes immutable packs and
@@ -15,21 +15,29 @@ not preserved; member names and bytes are preserved.
 1. Keep local archive writers stopped. Pause product workers/producer activity
    during the closure campaign. GitHub concurrency serializes hosted writers
    but cannot exclude an independent local writer.
-2. The `evidence-maintenance` environment must restrict deployments to `main`,
-   require the owner as reviewer and disallow administrative bypass. Store the
-   dedicated rclone remote configuration as the environment-only
-   `RCLONE_CONFIG` secret. Never commit or paste its value. A one-minute wait
-   timer is acceptable. The remote `m2d-evidence:` must point to the dedicated
+2. The `evidence-migration` environment must restrict deployments to `main`,
+   with no required reviewers or wait timer. Store the dedicated rclone remote
+   configuration as the environment-only `RCLONE_CONFIG` secret. Never commit
+   or paste its value. Keep the separate `evidence-maintenance` environment
+   protected by the owner's review, main-only branch policy and no admin bypass
+   for future deletion operations. The remote `m2d-evidence:` must point to the dedicated
    account. The runner resolves the existing folder by configured root or exact
    folder name and verifies the historical sentinel hash before archive access.
 3. After review and integration into `main`, select **Evidence storage
    maintenance** in Actions, Run workflow, branch `main`, mode `survey` for
-   a read-only proof of hydration and inventory. Approve only the expected job
-   and reviewed commit. Then use `pilot` (up to five ZIPs and 100 MB of source)
+   a read-only proof of hydration and inventory. Confirm the reviewed commit
+   before dispatch. Then use `pilot` (up to five ZIPs and 100 MB of source)
    and review the `published_verified` event. Use `migrate` only after pilot
    success. Each job can process up to four batches of 450 ZIPs / 1.5 GB source
-   each, subject to rate and time limits; it does not automatically enqueue
-   another run. Resume by starting a new run; existing manifests are skipped.
+   each. With `auto_continue=true` (default), a successful invocation with
+   verified publication progress and remaining eligible candidates dispatches
+   the next run automatically, up to eight total runs by default. Set
+   `remaining_runs` to 1–8, leave `campaign_sha` empty at the start. The next
+   run pins the exact main SHA and decrements the budget. No auto-continuation
+   on failure, no progress, no fitting candidates, a rerun, or an exhausted
+   budget. Existing manifests are skipped. A main change stops the campaign.
+   Do not manually dispatch competing campaigns; cancel any queued successor
+   as well as the running workflow if stopping manually.
 4. A reproducible shortfall after two identical full scans is explicitly
    reported as `complete: false`. No missing ID is fabricated. Unsupported
    identities or ZIPs remain untouched; coverage is not claimed for these.
@@ -55,7 +63,12 @@ not preserved; member names and bytes are preserved.
   overrun the reserve; prior published batches remain durable. Drive quota cap
   10 GB account-wide; no remote delete, overwrite, move or sync.
 - No secret or migration on PR; CI runs only offline tests. No schedule or
-  unattended deletion. The local V3.2.4 cleanup remains separate until a second
+  unattended deletion. The migration job has read-only Actions permission.
+  A separate successor-dispatch job has Actions write permission (required by
+  GitHub for dispatch), no checkout or Drive secret, and only invokes the
+  fixed workflow dispatch endpoint after a quota and main-SHA check. This
+  permission is broader than dispatch at the platform level; the job itself
+  contains no deletion commands. All campaign runs share workflow concurrency. The local V3.2.4 cleanup remains separate until a second
   review implements hosted cleanup with frozen plans, historical evidence
   anchors, durable mutation journal, independent review and action guards.
   The three stale runs are not modified by this phase. The Design System is
