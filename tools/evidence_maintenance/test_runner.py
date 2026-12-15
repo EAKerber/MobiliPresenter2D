@@ -1,0 +1,60 @@
+import json
+import pathlib
+import tempfile
+import unittest
+from unittest.mock import patch
+import runner as r
+import m2d_evidence_migrate as m
+
+class API:
+    def __init__(self, pages): self.pages=pages;self.calls=0
+    def page(self,n): self.calls+=1;return self.pages[n-1]
+
+def rows(n,offset=0):return [dict(id=i+offset+1,size_in_bytes=1) for i in range(n)]
+
+def pages(total,records):return [dict(total_count=total,artifacts=records[i:i+100]) for i in range(0,len(records),100)]+[dict(total_count=total,artifacts=[])]
+
+class RunnerTests(unittest.TestCase):
+    def test_complete(self):
+        a=API(pages(101,rows(101)));self.assertEqual(r.inventory(a)[::2],(101,True));self.assertEqual(a.calls,3)
+    def test_three_missing_twice(self):
+        a=API(pages(103,rows(100)));n,rs,c=r.inventory(a);self.assertEqual((n,len(rs),c),(103,100,False));self.assertEqual(a.calls,4)
+    def test_duplicates_fail(self):
+        a=API(pages(101,rows(100)+[dict(id=1,size_in_bytes=1)]))
+        with self.assertRaises(RuntimeError):r.inventory(a)
+    def test_changed_counts_fail(self):
+        a=API([dict(total_count=101,artifacts=rows(100)),dict(total_count=100,artifacts=[])])
+        with self.assertRaises(RuntimeError):r.inventory(a)
+    def test_no_mutation_or_other_repo_path(self):
+        a=r.ReadOnlyAPI('token',9999999999)
+        for suffix in ['/../runs/1','/1/delete','?per_page=100&page=0','/1?foo=bar','https://example.com']:
+            with self.assertRaises(RuntimeError):a.get(suffix)
+    def test_primary_reserve(self):
+        a=r.ReadOnlyAPI('token',1000,clock=lambda:10);a.limit=1000;a.remaining=200;a.reset=100
+        with self.assertRaises(r.QuotaStop):a.budget()
+    def test_deadline(self):
+        a=r.ReadOnlyAPI('token',10,clock=lambda:10)
+        with self.assertRaises(r.QuotaStop):a.budget()
+    def test_select_batch(self):
+        self.assertEqual(r.select_batch([{'bytes':9},{'bytes':5},{'bytes':1}],2,10),[{'bytes':9},{'bytes':1}])
+    def test_same_source_family_is_metadata(self):
+        self.assertTrue(r.same_source({'id':'1','family':'x'},{'id':'1','family':'y'}));self.assertFalse(r.same_source({'id':'1'},{'id':'2'}))
+    def test_resolve_configured_folder(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=pathlib.Path(t)/'config';p.write_text('[m2d-evidence]\ntype=drive\nroot_folder_id=example-id\n');self.assertEqual(r.discover_folder(p),'example-id')
+    def test_folder_discovery_ambiguous(self):
+        with tempfile.TemporaryDirectory() as t:
+            p=pathlib.Path(t)/'config';p.write_text('[m2d-evidence]\ntype=drive\n')
+            record={'Name':r.FOLDER_NAME,'ID':'test-id','IsDir':True}
+            with patch.object(m,'run',return_value=json.dumps([record,record]).encode()):
+                with self.assertRaises(RuntimeError):r.discover_folder(p)
+    def test_no_deletion_in_receipt(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=pathlib.Path(t);receipt={'status':'published_verified','files_sha256':{}};(root/'last-publish-receipt.json').write_text(json.dumps(receipt));data={}
+            class Drive:
+                def used(self):return 0
+                def cmd(self,*args):
+                    if args[0]=='copyto':data['body']=pathlib.Path(args[1]).read_bytes();return b''
+                    return data['body']
+            r.persist_receipt(root,Drive(),[],[], '1','1',1)
+            self.assertFalse(json.loads(data['body'])['deletion_authorized'])
