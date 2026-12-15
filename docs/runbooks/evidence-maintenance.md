@@ -33,7 +33,10 @@ not preserved; member names and bytes are preserved.
    verified publication progress and remaining eligible candidates dispatches
    the next run automatically, up to eight total runs by default. Set
    `remaining_runs` to 1–8, leave `campaign_sha` empty at the start. The next
-   run pins the exact main SHA and decrements the budget. No auto-continuation
+   run pins the exact main SHA and decrements the budget. Dispatch inputs are
+   encoded as strings, including the bounded choice counter and boolean flag;
+   the actual jq payload is tested in CI (the earlier JSON number was rejected
+   with HTTP 422 after four successful batches). No auto-continuation
    on failure, no progress, no fitting candidates, a rerun, or an exhausted
    budget. Existing manifests are skipped. A main change stops the campaign.
    Do not manually dispatch competing campaigns; cancel any queued successor
