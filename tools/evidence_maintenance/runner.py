@@ -355,6 +355,18 @@ def persist_receipt(root,drive,done,held,run_id,attempt,batch_number):
     return len(new)
 
 
+def continuation_allowed(mode, verified_count, todo):
+    """Continue only when a durable publication advanced this run and more fit."""
+    return mode == 'migrate' and verified_count > 0 and bool(select_batch(todo, MAX_BATCH, SOURCE_CAP))
+
+
+def write_continuation(value):
+    output = os.environ.get('GITHUB_OUTPUT')
+    if output:
+        with open(output, 'a', encoding='utf-8') as stream:
+            stream.write('continue_campaign=' + ('true' if value else 'false') + '\n')
+
+
 def run(args):
     root=P(args.store);root.mkdir(parents=True,exist_ok=True)
     config=P(os.environ['RCLONE_CONFIG']);token=os.environ.get('GH_TOKEN','')
@@ -375,7 +387,7 @@ def run(args):
         emit('survey',declared=declared,enumerated=len(rows),complete=complete,live_bytes=sum(a['size_in_bytes'] for a in rows if not a.get('expired')),unarchived=len(todo),unarchived_bytes=sum(i['bytes'] for i in todo),already_archived=existing,unsupported=unsupported)
         if args.mode=='survey':return
         max_batches=1 if args.mode=='pilot' else args.max_batches
-        total_held=0
+        total_held=0; total_verified=0
         for b in range(1,max_batches+1):
             if time.time()>=deadline or not todo:break
             chosen=select_batch(todo,PILOT_COUNT if args.mode=='pilot' else MAX_BATCH,PILOT_CAP if args.mode=='pilot' else SOURCE_CAP)
@@ -387,6 +399,7 @@ def run(args):
                 emit('publish_start',batch=b,verified_originals=len(done))
                 publication=private_call(m.publish,root,drive,True)
                 n=private_call(persist_receipt,root,drive,done,held,rid,attempt,b)
+                total_verified+=n
                 emit('published_verified',batch=b,newly_verified=n,archive_bytes=m.usage(root),publication_files=publication['files'])
             excluded={i['id'] for i in done}|set(held)
             todo=[i for i in todo if i['id'] not in excluded]
@@ -399,7 +412,9 @@ def run(args):
                 if time.time()+wait+900>=deadline:break
                 emit('primary_window_wait',seconds=round(wait))
                 time.sleep(wait)
-        emit('complete',remaining_in_enumerated_subset=len(todo)+total_held,held=total_held,unsupported=unsupported,inventory_complete=complete,migration_complete=complete and not todo and not total_held and not unsupported,deletion_authorized=False)
+        continue_campaign=continuation_allowed(args.mode,total_verified,todo)
+        emit('complete',remaining_in_enumerated_subset=len(todo)+total_held,held=total_held,unsupported=unsupported,inventory_complete=complete,migration_complete=complete and not todo and not total_held and not unsupported,deletion_authorized=False,verified_this_run=total_verified,continue_campaign=continue_campaign)
+        write_continuation(continue_campaign)
     finally:
         api.close()
 
