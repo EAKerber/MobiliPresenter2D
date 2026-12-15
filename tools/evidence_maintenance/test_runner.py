@@ -58,3 +58,20 @@ class RunnerTests(unittest.TestCase):
                     return data['body']
             r.persist_receipt(root,Drive(),[],[], '1','1',1)
             self.assertFalse(json.loads(data['body'])['deletion_authorized'])
+
+class CampaignTests(unittest.TestCase):
+    def test_progress_and_remaining_required(self):
+        self.assertTrue(r.continuation_allowed('migrate',1,[{'bytes':1}]))
+        self.assertFalse(r.continuation_allowed('migrate',0,[{'bytes':1}]))
+        self.assertFalse(r.continuation_allowed('migrate',1,[]))
+        self.assertFalse(r.continuation_allowed('migrate',1,[{'bytes':r.SOURCE_CAP+1}]))
+        self.assertFalse(r.continuation_allowed('pilot',1,[{'bytes':1}]))
+        self.assertFalse(r.continuation_allowed('survey',1,[{'bytes':1}]))
+
+    def test_output_contains_only_boolean(self):
+        with tempfile.TemporaryDirectory() as temp:
+            output=pathlib.Path(temp)/'output'
+            with patch.dict('os.environ',{'GITHUB_OUTPUT':str(output)}):
+                r.write_continuation(True)
+                r.write_continuation(False)
+            self.assertEqual(output.read_text(),'continue_campaign=true\ncontinue_campaign=false\n')
