@@ -101,3 +101,5 @@ and read back by SHA-256. Public logs contain aggregate counts/bytes and the
 plan digest. The review does not itself mutate branches, artifacts or Drive
 archive files. Keep all writers and producers paused. Do not treat the
 estimated candidate volume as released storage. No automatic deletion.
+
+Newly generated unarchived artifacts are explicitly held, never candidates. A complete live inventory and supported identities are still required. Aggregate stage diagnostics distinguish reference, quiet, inventory, coverage and final guard failures without exposing private evidence.
