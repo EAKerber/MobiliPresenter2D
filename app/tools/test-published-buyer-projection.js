@@ -89,6 +89,12 @@ assert.throws(() => prepare(mismatchedView, runtime), /view component behavior m
 assert.throws(() => buyerProjection.project(mismatchedView, runtime), /view component behavior mismatch/,
   "the Buyer projection rejects the mismatched authored policy");
 
+const invalidViewRole = structuredClone(v5);
+invalidViewRole.presentationPolicy.stageViews.modules.views[1].role = "primary";
+assert.throws(() => prepare(invalidViewRole, runtime), /Modules requires one primary and one companion/,
+  "invalid Modules view ownership cannot reach the Buyer");
+assert.throws(() => buyerProjection.project(invalidViewRole, runtime), /Modules requires one primary and one companion/);
+
 const brokenHierarchy = structuredClone(v5);
 brokenHierarchy.stages[0].groups[0].sections[0].itemIds = [];
 assert.throws(() => prepare(brokenHierarchy, runtime));

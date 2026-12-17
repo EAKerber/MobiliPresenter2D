@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T09:44:12Z",
+  "updatedAt": "2026-12-17T10:54:14Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2388,9 +2388,14 @@
           "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
           "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
           "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "app/core/presentation-contract.js",
+          "sha": "6b7ff5550faa27b13639966e287996a431891183",
+          "detail": "V5 validation rejects an incomplete or contradictory Modules view topology before persistence or Buyer projection. The local contract and projection tests cover invalid roles and missing profile projection. Hosted provider and other schema obligations remain separate."
         }
       ],
-      "nextAction": "Continue outras obrigações de campos/rotas Admin, compatibilidade e famílias de consumidores. A PR #920 prova Admin save/readback → Buyer DTO → renderização dos defaults de acabamento, puxador e pedra e da preferência de serviço. Identity/Blob hospedados, concessão/sessão Buyer positiva, compatibilidade e demais consumidores continuam abertos."
+      "nextAction": "Continue remaining schema, default, price and compatibility obligations. The Modules view topology is validated before V5 acceptance and Buyer projection; hosted Identity/Blob and other consumers remain separate."
     },
     {
       "order": 36,
@@ -4514,9 +4519,14 @@
           "source": "tests/buyer-v5-browser.cjs",
           "sha": "793a360ee6dffeb8175425aae1460b5dfcdccfa8",
           "detail": "Global and module-local finish swatches retain distinct accessible names and selection ownership. The V5 browser fixture verifies local selection stays with its module, the global choice is unchanged, and selected swatches share computed visual properties. Broader component and profile coverage remains open."
+        },
+        {
+          "source": "app/core/presentation-contract.js",
+          "sha": "6b7ff5550faa27b13639966e287996a431891183",
+          "detail": "The Modules presentation contract now requires the single primary list and companion detail pair used by the renderer, with shared section ownership, a correct relation and an explicit projection for every layout profile. Contract, V5 validation and Buyer projection tests reject missing or contradictory topology. The default policy remains valid; this is a bounded component contract, not complete visual approval."
         }
       ],
-      "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts; preserve the global/local finish boundary."
+      "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts. Modules list/detail topology and per-profile projections now fail closed at the V5 boundary; preserve the global/local finish boundary."
     },
     {
       "order": 90,

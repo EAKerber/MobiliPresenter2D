@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "3ec69587af0679780fa34a226747ea73d920aed0",
-      "sha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc"
+      "gitBlob": "d9f2e160349211d759ffa3daaf0096a30f337139",
+      "sha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8"
     },
     "app/admin/admin.js": {
       "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
@@ -46,7 +46,7 @@
       "id": "121b66f20dd44186",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 13,
         "column": 50,
         "sink": "text:title",
@@ -66,7 +66,7 @@
       "id": "9bb955cdc74a49f3",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 34,
         "column": 69,
         "sink": "text:p",
@@ -86,7 +86,7 @@
       "id": "6492c15b9b697b4f",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 35,
         "column": 49,
         "sink": "text:h1",
@@ -106,7 +106,7 @@
       "id": "86df395a6ca2a62a",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 36,
         "column": 60,
         "sink": "text:p",
@@ -126,7 +126,7 @@
       "id": "257b96de64e695e2",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 38,
         "column": 58,
         "sink": "text:span",
@@ -146,7 +146,7 @@
       "id": "fdd7a6055eb31d9e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 40,
         "column": 77,
         "sink": "text:label",
@@ -166,7 +166,7 @@
       "id": "51e59854977e6938",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-label",
@@ -186,7 +186,7 @@
       "id": "8dd2ba689b9f0a3d",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 43,
         "column": 15,
         "sink": "attribute:title",
@@ -206,7 +206,7 @@
       "id": "7ff6e3714c19176d",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 43,
         "column": 198,
         "sink": "text:button",
@@ -226,7 +226,7 @@
       "id": "a4babf2c9d9be61d",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 46,
         "column": 125,
         "sink": "text:button",
@@ -246,7 +246,7 @@
       "id": "b1bcbcc6da11bc36",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 46,
         "column": 241,
         "sink": "text:button",
@@ -266,7 +266,7 @@
       "id": "065724dc4c4cadd9",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 51,
         "column": 83,
         "sink": "text:label",
@@ -286,7 +286,7 @@
       "id": "28c821213a5c5783",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-label",
@@ -306,7 +306,7 @@
       "id": "3404cb761cc7cdaa",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 54,
         "column": 15,
         "sink": "attribute:title",
@@ -326,7 +326,7 @@
       "id": "4ea8fdc97ee5d75c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 54,
         "column": 204,
         "sink": "text:button",
@@ -346,7 +346,7 @@
       "id": "cb1d2463746c5248",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 57,
         "column": 126,
         "sink": "text:button",
@@ -366,7 +366,7 @@
       "id": "61439eaffa56cf4e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 63,
         "column": 69,
         "sink": "text:p",
@@ -386,7 +386,7 @@
       "id": "caf90233c46427bf",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 63,
         "column": 129,
         "sink": "text:h1",
@@ -406,7 +406,7 @@
       "id": "7a667b5ef8cebf6c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 64,
         "column": 73,
         "sink": "text:span",
@@ -426,7 +426,7 @@
       "id": "6b7078ab752dcf80",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 64,
         "column": 189,
         "sink": "text:span",
@@ -2738,6 +2738,19 @@
       },
       "selectedCount": 20,
       "scope": "A script-disabled notice was appended after the existing Admin content. Selected expressions, locations, sinks, owners and route consumers are unchanged."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "3ec69587af0679780fa34a226747ea73d920aed0",
+        "sha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc"
+      },
+      "current": {
+        "gitBlob": "d9f2e160349211d759ffa3daaf0096a30f337139",
+        "sha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8"
+      },
+      "selectedCount": 20,
+      "scope": "Only the presentation script cache revision changed. All selected expressions, locations, sinks, owners and route consumers match the regenerated inventory."
     }
   ]
 }
