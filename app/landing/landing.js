@@ -71,6 +71,7 @@
 
     let apiPromise = null;
     let playerRequested = false;
+    let playerAttempt = 0;
 
     function loadYouTubeIframeApi() {
       if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
@@ -81,13 +82,16 @@
         script.id = "casaYouTubeIframeApi";
         script.src = "https://www.youtube.com/iframe_api";
         script.async = true;
-        window.onYouTubeIframeAPIReady = () => {
+        const onReady = () => {
           if (typeof previousReady === "function") {
             try { previousReady(); } catch (_) {}
           }
           resolve(window.YT);
         };
+        window.onYouTubeIframeAPIReady = onReady;
         script.addEventListener("error", () => {
+          script.remove();
+          if (window.onYouTubeIframeAPIReady === onReady) window.onYouTubeIframeAPIReady = previousReady;
           apiPromise = null;
           reject(new Error("Não foi possível carregar o player do YouTube."));
         }, { once: true });
@@ -109,16 +113,11 @@
       media.classList.remove("is-playing");
     }
 
-    function handlePlayerError(event) {
-      if (media.classList.contains("is-playing")) return;
-      restorePoster();
-      const iframe = event && event.target && event.target.getIframe ? event.target.getIframe() : media.querySelector("iframe");
-      if (iframe) iframe.remove();
-    }
-
     poster.addEventListener("click", () => {
       if (playerRequested) return;
       playerRequested = true;
+      const attempt = ++playerAttempt;
+      const isCurrent = () => playerRequested && playerAttempt === attempt;
       poster.disabled = true;
 
       const iframe = document.createElement("iframe");
@@ -140,21 +139,26 @@
       iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?" + params.toString();
       media.append(iframe);
 
+      function failPlayer(event) {
+        if (!isCurrent()) return;
+        restorePoster();
+        const target = event && event.target;
+        try { if (target && typeof target.destroy === "function") target.destroy(); } catch (_) {}
+        iframe.remove();
+      }
+
       loadYouTubeIframeApi().then((YT) => {
+        if (!isCurrent()) return;
         new YT.Player(iframe, {
           events: {
-            onReady: (event) => event.target.playVideo(),
+            onReady: (event) => { if (isCurrent()) event.target.playVideo(); },
             onStateChange: (event) => {
-              if (event.data === YT.PlayerState.PLAYING) revealPlayingVideo();
+              if (isCurrent() && event.data === YT.PlayerState.PLAYING) revealPlayingVideo();
             },
-            onError: handlePlayerError
+            onError: failPlayer
           }
         });
-      }).catch(() => {
-        const activeIframe = media.querySelector("iframe");
-        if (activeIframe) activeIframe.remove();
-        restorePoster();
-      });
+      }).catch(failPlayer);
     });
 
     const fullscreen = document.getElementById("heroPhoneFullscreen");
