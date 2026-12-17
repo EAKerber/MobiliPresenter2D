@@ -25,6 +25,7 @@ on:
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/keyboard-browser.cjs'
+      - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
@@ -55,6 +56,7 @@ on:
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/keyboard-browser.cjs'
+      - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
@@ -98,12 +100,19 @@ jobs:
         env:
           NODE_PATH: /tmp/keyboard-browser-tools/node_modules
         run: node tests/keyboard-browser.cjs /tmp/keyboard-browser-review
+      - name: Verify local V5 geometry and focus
+        if: github.event_name != 'workflow_dispatch' || !inputs.target_url
+        env:
+          NODE_PATH: /tmp/keyboard-browser-tools/node_modules
+        run: FLOW_LAYOUT_URL="$KEYBOARD_BROWSER_URL" node tests/ci/ux04-geometry-focus-v5.cjs /tmp/ux04-geometry-focus
       - name: Save keyboard review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: keyboard-browser-${{ github.run_id }}
-          path: /tmp/keyboard-browser-review
+          path: |
+            /tmp/keyboard-browser-review
+            /tmp/ux04-geometry-focus
           if-no-files-found: ignore
 
       - name: Stop local Buyer V5 fixture
