@@ -53,7 +53,7 @@
   function refreshBrandImages() {
     var desired = resolved();
     doc.querySelectorAll("img[data-brand-variant]").forEach(function (image) {
-      var target = image.getAttribute("data-src-" + desired);
+      var target = image.getAttribute("data-src-" + (image.closest && image.closest(".private-header--config") ? "light" : desired));
       if (target && image.getAttribute("src") !== target) image.setAttribute("src", target);
     });
   }

@@ -236,6 +236,8 @@ async function main() {
           for (const palette of ["light", "dark"]) {
             // Preserve keyboard modality from the real Tab/Enter interaction.
             // The theme service changes only the palette, not focus.
+            if (shell.path === "/config/" && palette === "light")
+              await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
             await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
             const brandReadback = await page.locator("img[data-brand-variant]").evaluateAll(async (images) => {
               const visibleImages = images.filter(image => {
@@ -252,11 +254,14 @@ async function main() {
               const theme = document.documentElement.dataset.theme;
               return images.map(image => {
                 const configHeader = image.closest(".private-header--config");
-                const expectedVariant = theme;
+                const lightOnlyConfigBrand = Boolean(configHeader);
+                const expectedVariant = lightOnlyConfigBrand ? "light" : theme;
                 const rect = image.getBoundingClientRect();
                 return {
                   src: image.getAttribute("src"),
                   expectedSrc: image.getAttribute("data-src-" + expectedVariant),
+                  lightOnlyConfigBrand,
+                  theme,
                   configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
                   visible: rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight,
                   complete: image.complete,
@@ -265,11 +270,13 @@ async function main() {
               });
             });
             assert(brandReadback.length > 0, shell.path + " exposes a themed brand image");
-            if (shell.path === "/config/") {
-              const header = brandReadback.find(image => image.configHeaderBackground);
+            assert(brandReadback.every(image => image.theme === palette), shell.path + " resolves " + palette);
+            if (shell.path === "/config/" && palette === "light") {
+              const header = brandReadback.find(image => image.lightOnlyConfigBrand);
               assert(header, "Configurator exposes its header brand");
-              assert.equal(header.configHeaderBackground, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)",
-                "Configurator header surface matches the selected palette");
+              assert.equal(header.configHeaderBackground, "rgb(255, 255, 255)", "Configurator light header is white");
+              assert.equal(header.src, "/branding/logo-light-380.png", "Light header uses dark-ink logo with dark OS preference");
+              await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
             }
             assert(brandReadback.every(image => image.src && image.src === image.expectedSrc),
               shell.path + " brand asset follows its surface contract in " + palette + " mode");

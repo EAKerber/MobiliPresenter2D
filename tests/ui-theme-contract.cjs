@@ -643,7 +643,7 @@ assert.equal(darkDefault.themeLabels.full.textContent, "Escuro");
 assert.equal(darkDefault.themeLabels.short.textContent, "Escuro");
 darkDefault.window.CASA_UI_THEME.setMode("light");
 assert.equal(attributes.src, "/branding/logo-light-380.png");
-const configLogoTheme = harness(false, "light");
+const configLogoTheme = harness(true, "light");
 const configLogoAttributes = {
   "data-src-light": "/branding/logo-light-380.png",
   "data-src-dark": "/branding/logo-dark-380.png",
@@ -654,10 +654,10 @@ configLogoTheme.images.push({
   setAttribute(k, v) { configLogoAttributes[k] = v; },
   closest(selector) { return selector === ".private-header--config"; }
 });
-configLogoTheme.window.CASA_UI_THEME.setMode("dark");
-assert.equal(configLogoAttributes.src, "/branding/logo-dark-380.png",
-  "Configurator uses the light-ink logo on its dark header");
 configLogoTheme.window.CASA_UI_THEME.setMode("light");
 assert.equal(configLogoAttributes.src, "/branding/logo-light-380.png",
-  "Configurator uses the dark-ink logo on its light header");
+  "Explicit light mode keeps the dark-ink Configurator logo with a dark OS preference");
+configLogoTheme.window.CASA_UI_THEME.setMode("dark");
+assert.equal(configLogoAttributes.src, "/branding/logo-light-380.png",
+  "Configurator remains on dark-ink logo because its page surface does not implement dark mode");
 console.log("DS-01 asset hashes, eight shells, catalog-backed theme labels, theme auto/explicit/sync and image switching: PASS");

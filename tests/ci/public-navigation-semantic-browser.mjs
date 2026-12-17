@@ -39,6 +39,118 @@ const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name)
 const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
 let passed=0;
 
+// Exercise the existing carousel controller with deliberately reordered image work.
+// Run once per engine/target, alongside the existing mobile pagination check.
+async function verifyCarouselOrdering(page,id){
+  let releaseSlow;
+  const slowRelease=new Promise(resolve=>{releaseSlow=resolve;});
+  const slowPath="/landing/assets/icons/large/escritorio.webp";
+  const failedPath="/landing/assets/icons/large/lavanderia.webp";
+  const matches=(request,pathname)=>new URL(request.url()).pathname===pathname;
+  await page.route("**"+slowPath,async route=>{
+    await slowRelease;
+    try { await route.abort("failed"); }
+    catch(error){ if(!page.isClosed()) throw error; }
+  });
+  await page.route("**"+failedPath,route=>route.abort("failed"));
+  await page.evaluate(()=>{
+    const original=HTMLImageElement.prototype.decode;
+    const pending=Object.create(null);
+    window.__m2dCmp012={original,pending};
+    HTMLImageElement.prototype.decode=function(){
+      const pathname=new URL(this.src,location.href).pathname;
+      const match=this.id==="featureImage"&&
+        /^\/landing\/assets\/icons\/large\/(sala|quarto)\.webp$/.exec(pathname);
+      if(!match) return original?original.call(this):Promise.resolve();
+      return new Promise((resolve,reject)=>{pending[match[1]]={resolve,reject};});
+    };
+  });
+  const select=environment=>page.locator('[data-environment-id="'+environment+'"]').evaluate(card=>card.click());
+  const waitDecode=environment=>page.waitForFunction(name=>Boolean(window.__m2dCmp012.pending[name]),environment,{timeout:8000});
+  const settle=(environment,failed=false)=>page.evaluate(({environment,failed})=>{
+    const pending=window.__m2dCmp012.pending;
+    const job=pending[environment];
+    if(!job) throw new Error("Missing controlled decode: "+environment);
+    delete pending[environment];
+    if(failed) job.reject(new Error("Controlled decode failure"));
+    else job.resolve();
+  },{environment,failed});
+  const waitTitle=title=>page.waitForFunction(name=>{
+    const feature=document.querySelector("#environmentFeature");
+    return document.querySelector("#featureTitle").textContent===name&&!feature.hasAttribute("aria-busy");
+  },title,{timeout:8000});
+  const flush=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  const state=()=>page.evaluate(()=>{
+    const feature=document.querySelector("#environmentFeature");
+    const image=document.querySelector("#featureImage");
+    const action=document.querySelector("#featureAction");
+    return {title:document.querySelector("#featureTitle").textContent,
+      selected:[...document.querySelectorAll('#environmentTrack [aria-pressed="true"]')].map(card=>card.dataset.environmentId),
+      busy:feature.getAttribute("aria-busy"),imageHidden:image.hidden,alt:image.alt,
+      fallbackHidden:document.querySelector("#featureImageFallback").hidden,
+      error:feature.classList.contains("has-image-error"),actionHidden:action.hidden,
+      href:action.getAttribute("href"),availabilityHidden:document.querySelector("#featureAvailability").hidden};
+  });
+  const assertAvailable=async label=>{
+    const s=await state();
+    assert.equal(s.title,"Cozinha",label);
+    assert.deepEqual(s.selected,["cozinha"],label);
+    assert.equal(s.busy,null,label);
+    assert.equal(s.imageHidden,false,label);
+    assert.equal(s.fallbackHidden,true,label);
+    assert.equal(s.error,false,label);
+    assert.equal(s.actionHidden,false,label);
+    assert.equal(s.href,"/viewer/",label);
+    assert.equal(s.availabilityHidden,true,label);
+  };
+  try{
+    await waitTitle("Cozinha");
+    await select("sala"); await waitDecode("sala");
+    await select("quarto"); await waitDecode("quarto");
+    const loading=await state();
+    assert.deepEqual(loading.selected,["quarto"],id+" latest card owns selection");
+    assert.equal(loading.busy,"true",id+" feature remains busy while decoding");
+    assert.equal(loading.title,"Cozinha",id+" content remains synchronized until commit");
+    await settle("quarto"); await waitTitle("Quarto");
+    const latest=await state();
+    assert.equal(latest.alt,"Quarto modular",id+" latest image commits");
+    assert.equal(latest.actionHidden,true,id+" unavailable destination hides the CTA");
+    assert.equal(latest.href,null,id+" unavailable destination clears the old link");
+    assert.equal(latest.availabilityHidden,false,id+" unavailable state is shown");
+    await settle("sala",true); await flush();
+    assert.deepEqual(await state(),latest,id+" stale rejected decode cannot overwrite the latest selection");
+
+    const requested=page.waitForRequest(request=>matches(request,slowPath),{timeout:8000});
+    await select("escritorio"); await requested;
+    await select("cozinha"); await waitTitle("Cozinha");
+    const failed=page.waitForEvent("requestfailed",{predicate:request=>matches(request,slowPath),timeout:8000});
+    releaseSlow(); await failed; await flush();
+    await assertAvailable(id+" stale image failure cannot replace the current CTA");
+
+    await select("lavanderia"); await waitTitle("Lavanderia");
+    const fallback=await state();
+    assert.deepEqual(fallback.selected,["lavanderia"],id+" failed image keeps the selected card");
+    assert.equal(fallback.imageHidden,true,id+" failed image is hidden");
+    assert.equal(fallback.fallbackHidden,false,id+" latest image failure shows the fallback");
+    assert.equal(fallback.error,true,id+" failure is reflected in the feature state");
+    assert.equal(fallback.actionHidden,true,id+" failed unavailable destination has no CTA");
+    assert.equal(fallback.href,null,id+" failure clears the previous link");
+    assert.equal(fallback.availabilityHidden,false,id+" availability remains explicit");
+    await select("cozinha"); await waitTitle("Cozinha");
+    await assertAvailable(id+" a later selection recovers from the fallback");
+  } finally {
+    releaseSlow();
+    if(!page.isClosed()) await page.evaluate(()=>{
+      const control=window.__m2dCmp012;
+      if(!control) return;
+      for(const job of Object.values(control.pending)) job.resolve();
+      HTMLImageElement.prototype.decode=control.original;
+      delete window.__m2dCmp012;
+    });
+  }
+}
+
+
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
@@ -418,6 +530,7 @@ for(const [engineName,engine] of ENGINES){
             assert.deepEqual(await dots.evaluateAll(items=>items.map(dot=>dot.getAttribute("aria-current"))),
               ["true","false"],id+" carousel returns to the initial page");
             assert.equal(await toggle.getAttribute("aria-expanded"),"false",id+" carousel leaves the public menu closed");
+            await verifyCarouselOrdering(page,id);
           }
           if(path==="/about/"){
             assert.equal(await page.locator('a.about-skip[href="#main"]').count(),1,
