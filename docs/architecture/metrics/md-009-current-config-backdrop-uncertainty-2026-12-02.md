@@ -50,3 +50,11 @@ O JSON CSSOM salvo neste repositório (`docs/architecture/css-00-runtime-cssom-2
 O runner versionado `docs/design-system/review-lab/tools/theme_cssom_v2.cjs` (blob `231b7598a88bc82739fdfc839a22fb6710280760`) e sua auditoria `docs/design-system/review-lab/audits/DS04-cssom-v2.md` (blob `a2c75e6bebd7edbe8e0f130d89824f7b70baed6d`) são distintos. A v2 injeta CSS em HTML estático/fixtures sem executar o JavaScript da aplicação; ela emite path textual, texto e flags de ancestrais e escreve CSV no próprio cenário, mas não salva retângulos nem a cadeia completa dos ancestrais. Portanto, não é a origem do resumo runtime nem evidencia os estados reais da política do dock.
 
 Os pins de fonte da aplicação continuam iguais em `development@65efdfc3c03c1c2aab52fe2a1e2dc5102890c644`: `app/styles.css` `95c0f6e0b4819244fc588ba69c22f80199cfd293`, `app/app.js` `0d363f1e3d5e0dbb7cb57d1f439171ab89fa334d` e `app/config/index.html` `612db51043e915bf22bd6522fd9940c245071b24`. A incerteza é a proveniência/reexecução do runner de captura, não uma mudança confirmada nessas fontes.
+
+## Runtime candidate capture — 2026-12-17
+
+The local Chromium capture at 2e2c825fda53ded745036c4cb559e2142df998b2 records 72 states across compact, stacked and side-rail profiles, light/dark themes, modules/services, three scroll positions, and default or synthetic dock-disabled policies. The 744 candidate occurrences are not unique text elements. The retained gzip JSON includes each path, text, bounds, complete ancestor styles and bounds, dock slots and scroll state.
+
+Evidence: md-009-config-runtime-candidates-2026-12-17.json.gz; SHA-256 623e4b7e96c47e2a71895bcbdebb27e130091e4f41c3c3645d214cb154618f12. Reproduce with node tests/ci/config-runtime-backdrop-capture.cjs <output.json.gz> and Playwright Chromium. The capture is local and computed-style only. Painted contrast, authenticated states and production approval remain unverified.
+
+The disabled-policy case exposed that the dock was synchronized before the asynchronous V5 policy loaded. The runtime now synchronizes after applying the validated payload. The capture asserts both enabled and disabled policies after the validated status. Pixel review remains necessary for the visible backdrop surfaces.
