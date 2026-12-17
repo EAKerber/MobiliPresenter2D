@@ -44,6 +44,15 @@ test("only the exact approved preview branch, PR and site may seed", () => {
   assert.equal(previewTarget(env({ REVIEW_ID: String(Number(reviewId) + 1) }), approved), null);
   assert.equal(previewTarget(env({ HEAD: "codex/other" }), approved), null);
   assert.equal(previewTarget(env({ CONTEXT: "production" }), approved), null);
+  for (const context of ["production", "branch-deploy", "dev", ""]) {
+    assert.equal(previewTarget(env({ CONTEXT: context }), APPROVED_TARGETS), null);
+  }
+  assert.deepEqual(previewTarget(env({ HEAD: "codex/dom010-hosted-lifecycle-20261217", REVIEW_ID: "996" })), {
+    branch: "codex/dom010-hosted-lifecycle-20261217", reviewId: "996", siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
+  });
+  for (const target of Object.keys(APPROVED_TARGETS)) {
+    assert.equal(previewTarget(env({ HEAD: target, REVIEW_ID: "0" }), APPROVED_TARGETS), null);
+  }
   assert.deepEqual(previewTarget(env(), APPROVED_TARGETS), {
     branch, reviewId, siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
   });
