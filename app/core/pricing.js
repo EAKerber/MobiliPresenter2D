@@ -1,9 +1,22 @@
 (function registerPricingCore(global) {
   "use strict";
 
+  function validAmount(rule) {
+    const max = global.CasaModulesPricingContract?.AMOUNT_MAX_CENTS;
+    return rule?.type === "amount" && Number.isSafeInteger(rule.cents)
+      && Number.isSafeInteger(max) && rule.cents >= 0 && rule.cents <= max;
+  }
+
+  function validFinish(rule) {
+    const max = global.CasaModulesPricingContract?.PERCENTAGE_MAX_BPS;
+    return validAmount(rule) || (rule?.type === "percentage"
+      && rule.basis === "eligible-module-base" && Number.isSafeInteger(rule.bps)
+      && Number.isSafeInteger(max) && rule.bps >= 0 && rule.bps <= max);
+  }
+
   function amountRule(rules, role, id) {
     const rule = rules?.roles?.[role]?.[id];
-    return rule?.type === "amount" && Number.isSafeInteger(rule.cents) ? rule : null;
+    return validAmount(rule) ? rule : null;
   }
 
   function amountCents(rules, role, id) {
@@ -52,11 +65,20 @@
 
     const baseCents = baseRule.cents;
     const finishId = state.localSelections?.finishByEntityId?.[item.entityId] || globalFinishId(state);
-    const finishRule = item.commercial?.finishEligible
-      ? pricingRules?.roles?.frontFinishAdjustment?.[finishId]
-      : null;
-    const finish = finishAdjustment(finishRule, baseCents);
+    const finishEligible = Boolean(item.commercial?.finishEligible);
+    const finishRule = finishEligible ? pricingRules?.roles?.frontFinishAdjustment?.[finishId] : null;
     const localIds = item.commercial?.mandatoryLocalChargeIds || [];
+    const missingPriceIds = [];
+    if (finishEligible && !validFinish(finishRule)) missingPriceIds.push("frontFinishAdjustment:" + finishId);
+    for (const id of localIds) {
+      const key = item.entityId + ":" + id;
+      if (!amountRule(pricingRules, "localAdjustment", key)) missingPriceIds.push("localAdjustment:" + key);
+    }
+    if (missingPriceIds.length) {
+      return Object.freeze({ status: "unavailable", totalCents: null, baseCents: null,
+        handleCents: 0, finishCents: 0, localCents: 0, missingPriceIds: Object.freeze(missingPriceIds) });
+    }
+    const finish = finishAdjustment(finishRule, baseCents);
     const localCents = localIds.reduce(
       (total, id) => total + amountCents(pricingRules, "localAdjustment", item.entityId + ":" + id),
       0
@@ -128,8 +150,20 @@
       .map((item) => ({ item, estimate: itemEstimate(item, catalog, state, pricingRules) }));
     const missingPriceIds = moduleEntries
       .filter(({ estimate }) => estimate.status === "unavailable")
-      .map(({ item }) => item.entityId);
-    if (missingPriceIds.length) return Object.freeze({ status: "unavailable", totalCents: null, missingPriceIds });
+      .flatMap(({ item, estimate }) => estimate.missingPriceIds || [item.entityId]);
+    const selected = state.globalSelections || {};
+    const requireAmount = (role, id) => {
+      if (!amountRule(pricingRules, role, id)) missingPriceIds.push(role + ":" + id);
+    };
+    requireAmount("globalAdjustment", selected.stonePackageId || "stone-existing");
+    (selected.serviceIds || []).forEach(id => requireAmount("globalAdjustment", id));
+    if (resolvedVisibility?.["lighting-08"]?.visible) requireAmount("itemBase", "lighting-08");
+    if (moduleEntries.some(({ item }) => item.commercial?.handleEligible && item.commercial?.handleFrontCount > 0)) {
+      requireAmount("handleChoiceTotal", globalHandleId(state));
+    }
+    if (missingPriceIds.length) return Object.freeze({
+      status: "unavailable", totalCents: null, missingPriceIds: Object.freeze([...new Set(missingPriceIds)])
+    });
 
     const global = globalAdjustments(
       state,
