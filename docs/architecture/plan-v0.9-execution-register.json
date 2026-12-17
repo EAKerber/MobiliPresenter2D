@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T12:03:04Z",
+  "updatedAt": "2026-12-17T12:19:08Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3240,9 +3240,19 @@
           "source": "app/core/public-video-fullscreen.js",
           "sha": "7c151ddb72f493d1dd5adfb288e307291f5d91ea",
           "detail": "Shared fullscreen binding is idempotent, releases its listeners on disposal or non-cached page exit, and resynchronizes after back/forward cache restoration. Unit tests cover rebind, disposal, prefixed APIs and the unsupported fallback. Local Chromium verifies entry/exit labels on Home and How it works; real provider playback remains separate."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b",
+          "detail": "A cena libera o listener global de teclado e o listener de erro do elemento ao desmontar, limpa o DOM de sua propriedade e permite remontagem com seleção preservada. O Viewer desmonta ao entrar no cache de navegação."
+        },
+        {
+          "source": "app/viewer/scene-adapters.test.mjs",
+          "sha": "6626d15be157ff83d8f1938750b8038ae68b35e1",
+          "detail": "Teste do renderer real verifica descarte idempotente, ausência de listeners antigos e apenas um listener após remontagem."
         }
       ],
-      "nextAction": "Preserve the shared fullscreen lifecycle and continue remaining controller initialization, update and disposal review. Hosted identity and real video playback remain separate."
+      "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
     },
     {
       "order": 59,
@@ -4547,6 +4557,11 @@
           "source": "Product PR #763 exact-head CI: Stone browser and ARC-13, 2026-12-01",
           "sha": "065c551c648f7819c1576dd6c257ee14c471db8b",
           "detail": "Head exato do PR #763. Stone browser com um 404 injetado na imagem base passou: alerta acessível visível, cena completa, hotspots, seleção e grade ocultos, sem exceções da aplicação. ARC-13 regenerou e reproduziu o inventário (1041 candidatos, todos ainda não revisados); seus nove overlays bounded também validaram no runner Linux. Todos os 19 workflows associados ao PR terminaram sem falhas; 2 gates condicionais foram skipped. Este resultado verifica o contrato de navegador local V5 com asset externo em falta, não o Deploy Preview hospedado. CMP-014 continua parcial."
+        },
+        {
+          "source": "tests/viewer-base-price-history-cases.mjs",
+          "sha": "82ef1bc52a6e4cd127667382f484b8234479c35b",
+          "detail": "A restauração do Viewer descarta a cena antes de revalidar a publicação. O teste de navegador confirma que a cena descartada não captura setas globais. Fallbacks externos e demais critérios permanecem abertos."
         }
       ],
       "nextAction": "Revisar um Deploy Preview se ele estiver disponível; continuar estados contextuais e fallbacks externos restantes, reconciliar lifecycle/ownership sem teardown artificial e comparar main separadamente. Manter CMP-014 parcial até fechar o DoD."
@@ -5976,9 +5991,19 @@
           "source": "ADR 0003; branch-hygiene-merged-pr-cleanup.yml; durable #669/#671 receipts",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Accepted policy separates candidate discovery (no authorization) from leased deletion; protects controls/open PRs, preserves uncertainty, requires archive proof when divergent and readback. Current workflow checks same-repo merged head on trusted main, excludes control/archive refs. #669 exact-tree deletion PASS and #671 overlap preserved prove bounded application. Complete cross-repository policy and residual ruleset/tag protections not independently established. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/47698294937",
+          "sha": "8414e4d1df309dcbc481a46bef2d37ace187d58e",
+          "detail": "A execução histórica de 2026-12-06 terminou em startup_failure, sem jobs ou check runs. O GitHub não forneceu diagnóstico de inicialização. A causa exata permanece desconhecida."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50045313945",
+          "sha": "742e2fa3356bd86e2c07fbc682e8520f88fd14a2",
+          "detail": "A execução pós-merge da PR #979 terminou com SQUASH_TREE_IDENTICAL, exclusão autorizada da cabeça exata e readback PASS. Na leitura de 2026-12-17, os últimos 100 runs incluíam 75 sucessos e 22 falhas históricas de inicialização, com a última falha em 2026-12-06. A origem das falhas antigas não foi demonstrada."
         }
       ],
-      "nextAction": "Retain existing policy and exact receipts; verify outstanding protection/archive cases with GIT-020/021 and applicable Design System evidence, without deleting refs just to meet cap."
+      "nextAction": "Monitorar recibos pós-merge e preservar referências fora do executor autorizado. A higiene da #979 executou e confirmou a exclusão exata; a causa das falhas históricas de inicialização permanece desconhecida."
     },
     {
       "order": 119,

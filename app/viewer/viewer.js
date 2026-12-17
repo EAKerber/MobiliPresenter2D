@@ -231,6 +231,7 @@
       try { window.history.replaceState({ ...window.history.state, m2dViewerModuleId: moduleId }, ""); }
       catch { /* Selection is optional when history is unavailable. */ }
     }
+    currentAdapter?.unmount();
     currentAdapter = null;
     root.replaceChildren();
   });

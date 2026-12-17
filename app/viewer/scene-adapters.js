@@ -38,7 +38,7 @@
     const listeners = new Set();
     const stateListeners = new Set();
     let stage = null;
-    let keyboardBound = false;
+    let releaseKeyboard = null;
     let sceneImageErrorHandler = null;
     const failedSceneAssetUrls = new Set();
     const renderScene = options.scene || scene;
@@ -186,10 +186,23 @@
         if (stage && stage !== target) throw new Error("Viewer scene already mounted on another element");
         stage = target;
         renderSurface();
-        if (!keyboardBound && visibleModules().length) {
-          sceneComponent.bindKeyboard(stage, visibleModules(), () => selectedId, select);
-          keyboardBound = true;
+        if (!releaseKeyboard && visibleModules().length) {
+          releaseKeyboard = sceneComponent.bindKeyboard(stage, visibleModules(), () => selectedId, select);
         }
+      },
+      unmount() {
+        if (!stage) return;
+        releaseKeyboard?.();
+        releaseKeyboard = null;
+        if (sceneImageErrorHandler) stage.removeEventListener("error", sceneImageErrorHandler, true);
+        sceneImageErrorHandler = null;
+        stage.replaceChildren();
+        delete stage.dataset.keyboardGlobal;
+        delete stage.dataset.sceneImageUnavailable;
+        stage.removeAttribute("aria-label");
+        stage.tabIndex = -1;
+        stage = null;
+        failedSceneAssetUrls.clear();
       },
       select,
       getSelectedModule() { return modules.find((module) => module.id === selectedId) || null; },
