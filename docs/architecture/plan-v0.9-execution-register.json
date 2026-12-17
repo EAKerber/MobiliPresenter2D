@@ -800,8 +800,8 @@
         },
         {
           "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
-          "sha": "0a0f99c668c23c67acac8f0892a226ca0aaac14d",
-          "detail": "Local Chromium runtime capture at 0a0f99c668c23c67acac8f0892a226ca0aaac14d covers 72 states and 744 candidate occurrences across three profiles, themes, stages, scroll and dock policies. Full ancestor/bounds/slot evidence is retained in the gzip JSON, SHA-256 7905b0599885b2b7fb9a59c864f22553508a2252208a21d66bca2361fd70ce72. This does not establish painted contrast or hosted approval."
+          "sha": "2e2c825fda53ded745036c4cb559e2142df998b2",
+          "detail": "Local Chromium runtime capture at 2e2c825fda53ded745036c4cb559e2142df998b2 covers 72 states and 744 candidate occurrences across three profiles, themes, stages, scroll and dock policies. Full ancestor/bounds/slot evidence is retained in the gzip JSON, SHA-256 623e4b7e96c47e2a71895bcbdebb27e130091e4f41c3c3645d214cb154618f12. This does not establish painted contrast or hosted approval."
         }
       ],
       "nextAction": "Review painted pixels for the captured navigation and dock candidates, with their exact profile, theme, scroll and policy state. Preserve the local-only evidence boundary."
@@ -4752,7 +4752,7 @@
         },
         {
           "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
-          "sha": "0a0f99c668c23c67acac8f0892a226ca0aaac14d",
+          "sha": "2e2c825fda53ded745036c4cb559e2142df998b2",
           "detail": "A validated V5 presentation policy now re-synchronizes the bottom dock after asynchronous load. The local browser capture checks both the default and synthetic disabled policies across profiles; other presentation components remain separate."
         }
       ],
@@ -5112,7 +5112,7 @@
         },
         {
           "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
-          "sha": "0a0f99c668c23c67acac8f0892a226ca0aaac14d",
+          "sha": "2e2c825fda53ded745036c4cb559e2142df998b2",
           "detail": "The runtime capture exercises default and disabled dock policies after V5 validation across three responsive profiles, themes, two stages and scroll states. This is bounded local evidence and does not replace existing layout or PiP gates."
         }
       ],
