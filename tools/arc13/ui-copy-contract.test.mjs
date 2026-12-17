@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { createRequire } from "node:module";
 import { parse } from "acorn";
 
@@ -237,4 +238,189 @@ test("parameter signature checks reject missing, extra and duplicate arguments",
   assert.throws(() => assertSignature(template, ["current", "current"], "theme"), /exactly match/);
   assert.doesNotThrow(() => assertSignature(template, ["next", "current"], "theme"));
   assert.deepEqual(replaceParameters(parse('/\\{(next|current)\\}/g', options).body[0].expression), ["current", "next"]);
+});
+
+
+// Verify statically named lookups and catalog references in authored app sources.
+// Dynamic keys and generated bundles remain outside this bounded check.
+function catalogReference(node, aliases) {
+  const path = memberPath(node);
+  if (!path) return null;
+  const parts = path.split(".");
+  if (["window", "win", "global"].includes(parts[0]) && parts[1] === "CASA_UI_COPY")
+    return parts.slice(2).join(".");
+  if (parts[0] === "CASA_UI_COPY") return parts.slice(1).join(".");
+  if (!aliases.has(parts[0])) return null;
+  return [aliases.get(parts[0]), ...parts.slice(1)].filter(Boolean).join(".");
+}
+function catalogValue(catalog, key, context, leaf, allowStringMethod = false) {
+  let value = catalog;
+  for (const part of key.split(".").filter(Boolean)) {
+    if (allowStringMethod && typeof value === "string" && typeof String.prototype[part] === "function")
+      return undefined;
+    assert(value && typeof value === "object" && Object.hasOwn(value, part),
+      context + ": missing catalog key " + key);
+    value = value[part];
+  }
+  if (leaf) assert(typeof value === "string" && value.trim(), context + ": expected text at " + key);
+  return value;
+}
+function lookupHelpers(ast) {
+  const helpers = new Map();
+  for (const node of ast) {
+    let name, fn;
+    if (node.type === "FunctionDeclaration") { name = node.id?.name; fn = node; }
+    if (node.type === "VariableDeclarator" &&
+        ["ArrowFunctionExpression", "FunctionExpression"].includes(node.init?.type)) {
+      name = node.id.name; fn = node.init;
+    }
+    if (!name || fn?.params?.[0]?.type !== "Identifier") continue;
+    const parameter = fn.params[0].name;
+    for (const call of nodes(fn)) {
+      if (call.type !== "CallExpression" ||
+          !(call.callee.name === "getCopy" || call.callee.property?.name === "getCopy")) continue;
+      const arg = call.arguments[0];
+      let prefix = null;
+      if (arg?.type === "Identifier" && arg.name === parameter) prefix = "";
+      if (arg?.type === "BinaryExpression" && arg.operator === "+" &&
+          typeof arg.left.value === "string" && arg.right.name === parameter) prefix = arg.left.value;
+      if (prefix === null) continue;
+      if (!helpers.has(name)) helpers.set(name, new Set());
+      helpers.get(name).add(prefix);
+    }
+  }
+  return helpers;
+}
+
+// Expand only finite, source-declared choices. Runtime expressions stay unverified.
+function finiteCopyKeys(node, arrays) {
+  if (typeof node?.value === "string") return [node.value];
+  if (node?.type === "ConditionalExpression") {
+    const left = finiteCopyKeys(node.consequent, arrays), right = finiteCopyKeys(node.alternate, arrays);
+    return left && right ? [...left, ...right] : null;
+  }
+  if (node?.type !== "TemplateLiteral") return null;
+  let keys = [node.quasis[0].value.cooked];
+  for (let index = 0; index < node.expressions.length; index++) {
+    const part = node.expressions[index];
+    if (part.type !== "MemberExpression" || !part.computed || part.object.type !== "Identifier") return null;
+    const choices = arrays.get(part.object.name);
+    if (!choices) return null;
+    keys = keys.flatMap(key => choices.map(choice => key + choice + node.quasis[index + 1].value.cooked));
+  }
+  return keys;
+}
+function literalKeyArrays(ast) {
+  const arrays = new Map();
+  const declarations = ast.filter(node => node.type === "VariableDeclarator" && node.id.type === "Identifier");
+  for (const node of declarations) {
+    if (node.init?.type !== "ArrayExpression" || !node.init.elements.every(item => typeof item?.value === "string")) continue;
+    if (declarations.filter(other => other.id.name === node.id.name).length !== 1) continue;
+    const mutated = ast.some(other =>
+      (other.type === "AssignmentExpression" && (other.left.name === node.id.name || other.left.object?.name === node.id.name)) ||
+      (other.type === "CallExpression" && other.callee.type === "MemberExpression" &&
+        other.callee.object.name === node.id.name &&
+        ["push", "pop", "shift", "unshift", "splice", "sort", "reverse", "fill", "copyWithin"].includes(other.callee.property.name)));
+    if (!mutated) arrays.set(node.id.name, node.init.elements.map(item => item.value));
+  }
+  return arrays;
+}
+
+test("named UI copy lookups and direct catalog references resolve in authored consumers", () => {
+  const catalog = require("../../app/core/ui-copy.js");
+  const files = execFileSync("git", ["ls-files", "--", "app/**/*.js", "app/*.js"], { encoding: "utf8" })
+    .trim().split(/\r?\n/).filter(path => path && !path.endsWith(".bundle.js"));
+  let lookups = 0, references = 0, dynamic = 0;
+  const namedPaths = new Set(), referencePaths = new Set();
+  for (const path of files) {
+    const source = readFileSync(new URL("../../" + path, import.meta.url), "utf8");
+    const ast = [...nodes(parse(source, { ecmaVersion: "latest", sourceType: "module", locations: true }))];
+    const aliases = new Map();
+    const reassigned = new Set(ast.filter(node => node.type === "AssignmentExpression" && node.left.type === "Identifier")
+      .map(node => node.left.name));
+    for (const node of ast) {
+      if (node.type !== "VariableDeclarator" || node.id.type !== "Identifier" || reassigned.has(node.id.name)) continue;
+      const key = catalogReference(node.init, aliases);
+      if (key === null) continue;
+      catalogValue(catalog, key, path + ":" + node.loc.start.line, false);
+      aliases.set(node.id.name, key);
+    }
+    const helpers = lookupHelpers(ast);
+    const arrays = literalKeyArrays(ast);
+    for (const node of ast) {
+      const location = path + ":" + node.loc.start.line;
+      if (node.type === "MemberExpression") {
+        const key = catalogReference(node, aliases);
+        if (key) {
+          catalogValue(catalog, key, location, false, true);
+          referencePaths.add(path + "|" + key);
+          references++;
+        }
+      }
+      if (node.type !== "CallExpression") continue;
+      const direct = node.callee.name === "getCopy" || node.callee.property?.name === "getCopy";
+      const prefixes = helpers.get(node.callee.name);
+      if (!direct && prefixes?.size !== 1) continue;
+      const choices = finiteCopyKeys(node.arguments[0], arrays);
+      if (!choices) { dynamic++; continue; }
+      for (const choice of choices) {
+        const key = (direct ? "" : [...prefixes][0]) + choice;
+        const value = catalogValue(catalog, key, location, true);
+        const fallback = node.arguments[1]?.value;
+        if (typeof fallback === "string") assertSignature({ params: placeholderNames(value) }, placeholderNames(fallback), location + " " + key);
+        namedPaths.add(path + "|" + key);
+        lookups++;
+      }
+    }
+  }
+  for (const key of ["app/core/ui-theme.js|theme.mode.light", "app/viewer/viewer.js|viewer.overview.basePrice",
+    "app/core/private-navigation.js|navigation.logout", "app/app.js|configurator.miniScene.status.size.large",
+    "app/app.js|configurator.miniScene.pin.release"]) assert(namedPaths.has(key), "missing named consumer " + key);
+  for (const key of ["app/landing/landing.js|video.presentationTitle",
+    "app/admin/admin.js|admin.loadState.revisionPending"]) assert(referencePaths.has(key), "missing direct consumer " + key);
+  console.log("M2D_UI_COPY_NAMED_CONSUMERS " + JSON.stringify({ files: files.length, lookups, references, dynamic }));
+});
+
+test("named copy validation rejects missing, unsafe and non-text keys", () => {
+  const catalog = { navigation: { label: "Menu" } };
+  assert.equal(catalogValue(catalog, "navigation.label", "fixture", true), "Menu");
+  assert.throws(() => catalogValue(catalog, "navigation.missing", "fixture", true), /missing catalog key/);
+  assert.throws(() => catalogValue(catalog, "navigation.constructor", "fixture", true), /missing catalog key/);
+  assert.throws(() => catalogValue(catalog, "navigation", "fixture", true), /expected text/);
+  assert.equal(catalogValue(catalog, "navigation.label.replace", "fixture", false, true), undefined);
+});
+
+test("finite copy choices stay bounded to declared immutable values", () => {
+  const ast = source => [...nodes(parse(source, options))];
+  const expression = source => parse(source, options).body[0].expression;
+  const template = value => "`size.${" + value + "}`";
+  const arrays = literalKeyArrays(ast('const sizes = ["small", "large"];'));
+  assert.deepEqual(finiteCopyKeys(expression('key ? "on" : "off"'), arrays), ["on", "off"]);
+  assert.deepEqual(finiteCopyKeys(expression(template("sizes[index]")), arrays), ["size.small", "size.large"]);
+  assert.equal(finiteCopyKeys(expression(template("dynamic()")), arrays), null);
+  assert.equal(literalKeyArrays(ast('const sizes = ["small"]; sizes.push("large");')).has("sizes"), false);
+});
+
+test("configurator compact stage keys match the normalized stage-kind contract", () => {
+  const catalog = require("../../app/core/ui-copy.js");
+  const { STAGE_KINDS } = require("../../app/core/item-capabilities.js");
+  const matches = readSource("app/app.js").filter(node => {
+    const condition = node.test, call = node.alternate;
+    return node.type === "ConditionalExpression" && condition?.type === "BinaryExpression" &&
+      condition.operator === "===" && condition.left.type === "CallExpression" &&
+      condition.left.callee.name === "stageKind" && condition.right.value === "custom" &&
+      call?.type === "CallExpression" && call.callee.name === "uiCopy" &&
+      call.arguments[0]?.type === "TemplateLiteral";
+  });
+  assert.equal(matches.length, 1, "custom stages keep their authored label");
+  const { test: condition, alternate: call } = matches[0], key = call.arguments[0];
+  assert.equal(key.quasis[0].value.cooked, "configurator.stageNavigation.compactLabels.");
+  assert.equal(key.expressions.length, 1);
+  assert.equal(key.expressions[0].type, "CallExpression");
+  assert.equal(key.expressions[0].callee.name, "stageKind");
+  assert.equal(key.expressions[0].arguments[0].name, condition.left.arguments[0].name);
+  assert.equal(key.quasis[1].value.cooked, "");
+  const localizedKinds = STAGE_KINDS.filter(kind => kind !== "custom");
+  assert.deepEqual(Object.keys(catalog.configurator.stageNavigation.compactLabels).sort(), [...localizedKinds].sort());
+  for (const kind of localizedKinds) catalogValue(catalog, "configurator.stageNavigation.compactLabels." + kind, "stage", true);
 });
