@@ -26,6 +26,12 @@ export async function assertPublicHistoryRestoration(browser, venue, on, off) {
       await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
       assert.equal(await page.locator(".overview-base-price, .overview-title").count(), 0,
         "the cached page does not retain published data in its DOM");
+      const consumed = await page.evaluate(() => {
+        const event = new KeyboardEvent("keydown", { key: "ArrowRight", bubbles: true, cancelable: true });
+        document.body.dispatchEvent(event);
+        return event.defaultPrevented;
+      });
+      assert.equal(consumed, false, "the disposed scene no longer consumes global keyboard events");
       await Promise.all([
         page.waitForNavigation({ waitUntil: "domcontentloaded" }),
         page.evaluate(() => { setTimeout(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })), 0); })

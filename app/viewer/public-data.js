@@ -58,7 +58,8 @@
         || typeof finish.textureAsset !== "string"
         || (finish.textureAsset && (!/^assets\/[A-Za-z0-9_./-]+\.(png|webp|jpe?g)$/i.test(finish.textureAsset)
           || finish.textureAsset.includes("..")))
-        || typeof finish.textureSize !== "string") {
+        || typeof finish.textureSize !== "string"
+        || !["cover", "contain"].includes(finish.textureSize) && !/^\d{2,3}px \d{2,3}px$/.test(finish.textureSize)) {
         throw new TypeError("invalid_public_finish");
       }
     }
@@ -73,6 +74,7 @@
       }
       if (Object.hasOwn(module, "basePriceCents") && (
         payload.schemaVersion !== "PublicModulePresentation2D 0.2"
+        || visibility[module.id] !== true
         || !Number.isSafeInteger(module.basePriceCents)
         || module.basePriceCents <= 0 || module.basePriceCents > 100000000
       )) throw new TypeError("invalid_public_base_price");
