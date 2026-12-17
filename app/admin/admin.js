@@ -226,7 +226,7 @@ function hierarchyErrors(candidate) {
 
 function commitHierarchy(candidate, successMessage = "") {
   if (candidate === model) return false;
-  const errors = hierarchyErrors(candidate);
+  const errors = hierarchyErrors(hierarchyStructureValidationCandidate(candidate));
   if (errors.length) {
     setMessage(saveMessage, errors[0], "error");
     return false;
@@ -896,21 +896,21 @@ function renderObjectAssets(id, label) {
   const hasSceneEntity = scene.entities.some((entity) => entity.id === id);
   const noteId = `object-asset-policy-${id}`;
   [["imageAsset", "sceneImage", assetChoices("imageAsset")], ["detailImageAsset", "detailImage", assetChoices("imageAsset")], ["maskAsset", "finishMask", assetChoices("maskAsset")]].forEach(([field, copyKey, choices]) => {
-    const title = objectAssetsCopy.fields[copyKey];
-    const labelNode = document.createElement("label"); labelNode.className = "data-field"; labelNode.append(document.createTextNode(title));
-    const select = document.createElement("select"); select.dataset.objectAsset = field;
+    const title = objectAssetsCopy.fields[copyKey]; const fieldNode = document.createElement("div"); fieldNode.className = "data-field";
+    const controlId = `object-asset-${id}-${field}`; const labelNode = document.createElement("label"); labelNode.htmlFor = controlId; labelNode.textContent = title; fieldNode.append(labelNode);
+    const select = document.createElement("select"); select.id = controlId; select.dataset.objectAsset = field;
     const empty = document.createElement("option"); empty.value = ""; empty.textContent = objectAssetsCopy.defaultSelection; select.append(empty);
     choices.forEach((path) => { const option = document.createElement("option"); option.value = path; option.textContent = path; select.append(option); });
     select.value = assets[field] || ""; select.disabled = !hasSceneEntity;
     if (select.disabled) select.setAttribute("aria-describedby", noteId);
-    labelNode.append(select);
+    fieldNode.append(select);
     const previewPath = assets[field] || (field !== "maskAsset" ? scene.entities.find((entity) => entity.id === id)?.asset || "" : "");
     const preview = document.createElement("div"); preview.className = `asset-preview${field === "maskAsset" ? " asset-preview--mask" : ""}`;
     if (previewPath) {
       const image = document.createElement("img"); image.src = previewPath; image.alt = formatAdminCopy(objectAssetsCopy.previewAlt, { asset: title, item: label }); image.loading = "lazy"; image.decoding = "async";
       image.addEventListener("error", () => { preview.textContent = objectAssetsCopy.previewUnavailable; }, { once: true }); preview.append(image);
     } else { const empty = document.createElement("span"); empty.textContent = objectAssetsCopy.emptyPreview; preview.append(empty); }
-    labelNode.append(preview); card.append(labelNode);
+    fieldNode.append(preview); card.append(fieldNode);
   });
   const note = document.createElement("p"); note.className = "admin-note"; note.id = noteId;
   note.textContent = hasSceneEntity ? objectAssetsCopy.sceneEntityPolicy : objectAssetsCopy.nonSceneEntityPolicy;
@@ -1268,6 +1268,46 @@ function priceLabel(section, id) {
   return id;
 }
 
+function pricingInputError(input) {
+  if (!input.value || !input.validity.valid) {
+    return input.dataset.priceType === "percentage"
+      ? pricingEditorCopy.invalidPercentageValue
+      : pricingEditorCopy.invalidAmountValue;
+  }
+  return "";
+}
+
+function applyPricingInput(input) {
+  const error = pricingInputError(input);
+  if (error) {
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", saveMessage.id);
+    return error;
+  }
+
+  input.removeAttribute("aria-invalid");
+  if (input.getAttribute("aria-describedby") === saveMessage.id) input.removeAttribute("aria-describedby");
+  const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
+  if (!rule) return input.dataset.priceType === "percentage"
+    ? pricingEditorCopy.invalidPercentageValue
+    : pricingEditorCopy.invalidAmountValue;
+  const storedValue = Math.round(input.valueAsNumber * 100);
+  if (rule.type === "percentage") rule.bps = storedValue;
+  else rule.cents = storedValue;
+  return "";
+}
+
+function validatePricingInputs() {
+  for (const input of pricingList.querySelectorAll("input[data-price-role]")) {
+    const error = applyPricingInput(input);
+    if (!error) continue;
+    setMessage(saveMessage, error, "error");
+    input.focus();
+    return false;
+  }
+  return true;
+}
+
 function renderPricing() {
   pricingList.replaceChildren();
   // The switch changes a draft only; publication requires the existing
@@ -1330,7 +1370,9 @@ function renderPricing() {
       const input = document.createElement("input");
       input.type = "number";
       input.min = "0";
+      input.max = String((percentage ? pricingContract.PERCENTAGE_MAX_BPS : pricingContract.AMOUNT_MAX_CENTS) / 100);
       input.step = "0.01";
+      input.required = true;
       input.value = (storedValue / 100).toFixed(2);
       input.dataset.priceRole = role;
       input.dataset.priceId = id;
@@ -1482,22 +1524,40 @@ document.querySelectorAll("[data-object-tab]").forEach((button) => button.addEve
 
 finishesList.addEventListener("change", (event) => {
   const input = event.target;
-  if (input.matches("[data-finish-enabled]")) {
-    const finish = model.finishes.find((item) => item.id === input.dataset.finishEnabled);
-    if (finish) finish.enabled = input.checked;
-  } else if (input.matches("[data-finish-scope]")) {
-    const finish = model.finishes.find((item) => item.id === input.dataset.finishScope);
-    if (finish) finish.scope = input.value;
-    renderFinishes();
-  } else if (input.matches("[data-finish-module]")) {
-    const [finishId, moduleId] = input.dataset.finishModule.split(":");
+  const field = ["data-finish-enabled", "data-finish-scope", "data-finish-module"]
+    .find((attribute) => input.hasAttribute(attribute));
+  if (!field || input.disabled) return;
+  const value = input.getAttribute(field);
+  const restoreFocus = document.activeElement === input;
+  if (field === "data-finish-enabled") {
+    const finish = model.finishes.find((item) => item.id === value);
+    if (!finish) return;
+    finish.enabled = input.checked;
+  } else if (field === "data-finish-scope") {
+    const finish = model.finishes.find((item) => item.id === value);
+    if (!finish) return;
+    finish.scope = input.value;
+  } else {
+    const [finishId, moduleId] = value.split(":");
     const finish = model.finishes.find((item) => item.id === finishId);
     if (!finish) return;
     finish.moduleIds = input.checked ? [...new Set([...finish.moduleIds, moduleId])] : finish.moduleIds.filter((id) => id !== moduleId);
   }
   const previousFinish = model.initialState.finishId;
   reconcileInitialMaterials();
-  if (previousFinish !== model.initialState.finishId) renderMaterialGroups();
+  // All availability edits may change which controls are protected. Reuse
+  // the renderer's policy rather than maintaining a second set of guards.
+  renderFinishes();
+  if (restoreFocus) {
+    const replacement = [...finishesList.querySelectorAll(`[${field}]`)]
+      .find((control) => control.getAttribute(field) === value);
+    if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+  }
+  // The eligible options can change without changing the selected default.
+  if (previousFinish !== model.initialState.finishId ||
+      (selectedMaterialTarget === "fronts-all" && field !== "data-finish-module")) {
+    renderMaterialGroups();
+  }
 });
 
 materialsList.addEventListener("input", (event) => {
@@ -1658,13 +1718,17 @@ pricingList.addEventListener("change", (event) => {
 
   const input = event.target.closest("input[data-price-role]");
   if (!input) return;
-  const amount = Number(input.value);
-  if (!Number.isFinite(amount) || amount < 0) return;
-  const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
-  if (!rule) return;
-  const storedValue = Math.round(amount * 100);
-  if (rule.type === "percentage") rule.bps = storedValue;
-  else rule.cents = storedValue;
+  const error = applyPricingInput(input);
+  if (error) {
+    setMessage(saveMessage, error, "error");
+    return;
+  }
+  if (
+    !pricingList.querySelector('input[data-price-role][aria-invalid="true"]') &&
+    [pricingEditorCopy.invalidAmountValue, pricingEditorCopy.invalidPercentageValue].includes(saveMessage.textContent)
+  ) {
+    setMessage(saveMessage, "");
+  }
 });
 
 async function showUser(user) {
@@ -1804,32 +1868,38 @@ stagesList.addEventListener("input", (event) => {
 stagesList.addEventListener("change", (event) => {
   const enabled = event.target.closest("[data-stage-enabled]");
   if (enabled) {
-    const candidate = structuredClone(model);
-    const stage = candidate.stages.find((item) => item.id === enabled.dataset.stageEnabled);
-    if (stage) stage.enabled = enabled.checked;
-    commitHierarchy(candidate);
+    const stage = model.stages.find((item) => item.id === enabled.dataset.stageEnabled);
+    const required = stage && ["modules", "summary"].includes(stage.kind || stage.id);
+    if (!stage || (required && !enabled.checked) || (enabled.checked && !stageItemIds(stage).length)) {
+      if (stage) enabled.checked = stage.enabled;
+      return;
+    }
+    stage.enabled = enabled.checked;
     renderAdminTabs();
     return;
   }
 
+  // Keep scalar selections in the draft even while another label is being
+  // edited. The complete hierarchy is validated before publication.
   const groupSpan = event.target.closest("[data-group-span]");
   if (groupSpan) {
     const [stageId, groupId] = groupSpan.dataset.groupSpan.split("|");
-    const candidate = structuredClone(model);
-    const group = candidate.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
-    if (group) group.columnSpan = Number(groupSpan.value);
-    commitHierarchy(candidate);
+    const group = model.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
+    const span = Number(groupSpan.value);
+    if (group && hierarchyCore.COLUMN_SPANS.includes(span)) group.columnSpan = span;
+    else if (group) groupSpan.value = String(group.columnSpan);
     return;
   }
 
   const sectionComponent = event.target.closest("[data-section-component]");
   if (sectionComponent) {
     const [stageId, groupId, sectionId] = sectionComponent.dataset.sectionComponent.split("|");
-    const candidate = structuredClone(model);
-    const group = candidate.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
+    const group = model.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
     const section = group?.sections.find((entry) => entry.id === sectionId);
-    if (section) section.component = sectionComponent.value;
-    commitHierarchy(candidate);
+    const component = sectionComponent.value;
+    if (section && hierarchyCore.COMPONENTS.includes(component)
+      && presentationCore.componentSupportsBehavior(component, sectionBehavior(section))) section.component = component;
+    else if (section) sectionComponent.value = section.component;
     return;
   }
 
@@ -2088,6 +2158,7 @@ persistHandlesButton.addEventListener("click", async () => {
 saveButton.addEventListener("click", async () => {
   if (editorPublicationState) return;
   try {
+    if (!validatePricingInputs()) return;
     const hierarchyValidation = hierarchyErrors(model);
     if (hierarchyValidation.length) throw new Error(hierarchyValidation[0]);
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
@@ -2249,3 +2320,20 @@ function unlockEditorAfterPublication() {
 }
 
 void initializeAdminAccess();
+
+// Structural edits can continue while a label is being replaced. Publication
+// still validates the original draft, including every label.
+function hierarchyStructureValidationCandidate(candidate) {
+  const validation = structuredClone(candidate);
+  const allowEmptyDraftLabel = (entry) => {
+    if (typeof entry.label === "string" && !entry.label.trim()) entry.label = "Rascunho";
+  };
+  for (const stage of validation.stages) {
+    allowEmptyDraftLabel(stage);
+    for (const group of stage.groups) {
+      allowEmptyDraftLabel(group);
+      for (const section of group.sections) allowEmptyDraftLabel(section);
+    }
+  }
+  return validation;
+}

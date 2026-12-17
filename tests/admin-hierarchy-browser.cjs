@@ -479,10 +479,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await visualObjectAssets.locator("h2").textContent(),
     objectAssetsCopy.heading.replace("{item}", firstObjectLabel),
     "scene asset heading is catalog-backed while the object name remains authored data");
-  assert.deepEqual(await visualObjectAssets.locator("label.data-field").evaluateAll((labels) =>
-    labels.map((label) => label.firstChild?.textContent)),
+  assert.deepEqual(await visualObjectAssets.locator(".data-field > label").evaluateAll((labels) =>
+    labels.map((label) => label.textContent)),
   [objectAssetsCopy.fields.sceneImage, objectAssetsCopy.fields.detailImage, objectAssetsCopy.fields.finishMask],
   "scene asset labels come from the shared catalog");
+  assert.deepEqual(await visualObjectAssets.locator(".data-field > label").evaluateAll((labels) =>
+    labels.map((label) => label.control?.dataset.objectAsset)),
+  ["imageAsset", "detailImageAsset", "maskAsset"], "scene asset labels are associated with their controls");
   assert.equal(await visualObjectAssets.locator("#object-asset-policy-" + catalog.modules[0].entityId).textContent(),
     "A lista contém apenas arquivos já presentes na cena. O painel não carrega arquivos novos nem permite caminhos externos.",
     "scene-backed asset selectors explain their bounded file list");

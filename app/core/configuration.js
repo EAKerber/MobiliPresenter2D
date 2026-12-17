@@ -197,12 +197,21 @@
   function migrateCurrentHandleModel(value, catalog, priceBook, scene) {
     if (!value) return value;
     const moduleIds = catalog.modules.map((item) => item.entityId);
+    const mergeObjectAssets = (baseAssets, providedAssets) => {
+      const merged = { ...baseAssets, ...(providedAssets || {}) };
+      Object.entries(merged).forEach(([id, assets]) => {
+        if (Object.hasOwn(baseAssets, id) && assets && typeof assets === "object" && !Array.isArray(assets)) {
+          merged[id] = { ...baseAssets[id], ...assets };
+        }
+      });
+      return merged;
+    };
     if (value.schemaVersion === SCHEMA) {
       const base = createDefaultAdministration({ stages: value.stages || [] }, catalog, priceBook, scene);
       return {
         ...value,
         objects: { ...base.objects, ...(value.objects || {}) },
-        objectAssets: { ...base.objectAssets, ...(value.objectAssets || {}) },
+        objectAssets: mergeObjectAssets(base.objectAssets, value.objectAssets),
         initialState: {
           ...base.initialState, ...(value.initialState || {}),
           entities: { ...base.initialState.entities, ...(value.initialState?.entities || {}) },
@@ -252,7 +261,7 @@
     return {
       ...base, ...value, schemaVersion: SCHEMA,
       stages: (value.stages || base.stages).map((stage) => ({ ...stage, kind: stage.kind || stage.id })),
-      objects: { ...base.objects, ...(value.objects || {}) }, objectAssets: { ...base.objectAssets, ...(value.objectAssets || {}) },
+      objects: { ...base.objects, ...(value.objects || {}) }, objectAssets: mergeObjectAssets(base.objectAssets, value.objectAssets),
       materials, materialGroups, handleProducts,
       initialState: {
         ...base.initialState, ...(value.initialState || {}),
