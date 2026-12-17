@@ -239,6 +239,13 @@ async function main() {
             if (shell.path === "/config/" && palette === "light")
               await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
             await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), palette);
+            // Reduced-motion styles still apply a short transition. Read the settled surface.
+            if (shell.path === "/config/") {
+              await page.waitForFunction(expected => {
+                const header = document.querySelector(".private-header--config");
+                return header && getComputedStyle(header).backgroundColor === expected;
+              }, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)", { timeout: 3000 });
+            }
             const brandReadback = await page.locator("img[data-brand-variant]").evaluateAll(async (images) => {
               const visibleImages = images.filter(image => {
                 const rect = image.getBoundingClientRect();

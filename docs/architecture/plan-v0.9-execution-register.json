@@ -3213,7 +3213,7 @@
         },
         {
           "source": "Configurator header CSS and logo readback; candidate browser contract",
-          "sha": "26db5aa98f59a810aa522b2ade12355c28963258",
+          "sha": "d5a486c3aeba10bfea1eaef2e71f8ea83a2805f6",
           "detail": "A hipótese anterior de superfície exclusivamente clara foi refutada com CSS e HTML reais. O cabeçalho é branco no tema claro e #171816 no escuro. A seleção acompanha o tema, preservando tinta escura no claro e tinta clara no escuro. O teste de navegador verifica fundo e ativo nos dois temas, incluindo preferência escura do sistema com tema claro explícito. O JavaScript e CSS públicos da main coincidem com a fonte verificada. A captura autenticada original ainda não foi reproduzida."
         }
       ],
