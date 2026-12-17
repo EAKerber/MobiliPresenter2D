@@ -83,6 +83,7 @@ PRIMARY_PAGE_COPY_KEYS = {
         "copy.footer.tagline",
     },
     "architecture/pages/how-it-works.page.html": {
+        "copy.video.presentationTitle",
         "copy.video.youtubeLink",
         "copy.footer.homeLink",
         "copy.brand.logoAlt",

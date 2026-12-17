@@ -294,11 +294,11 @@
         },
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "59a0d33848e37af3e215383665ddd063c8889249"
+          "blobSha": "c9eb3e15225a184c0a5001145447945db8cdd9b2"
         },
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "c438e9b14ddf1692ddf2b86916e99f98f2887266"
+          "blobSha": "8e869e7e0928649ca7b5d06a016b02af47980d44"
         },
         {
           "path": "architecture/pages/about.page.html",
@@ -306,7 +306,7 @@
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69"
+          "blobSha": "ffd4cc9f7f07441831afdba23655b88eb2a23f14"
         },
         {
           "path": "architecture/pages/viewer.page.html",
@@ -314,7 +314,7 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -322,7 +322,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -332,7 +332,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -340,7 +340,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -350,7 +350,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "50bad1884f4c977fb446ff7a17abe986950d50d7"
+          "blobSha": "15d7407371515654031f39041436c9492ac3f324"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -387,7 +387,7 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -395,13 +395,13 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         }
       ],
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -409,7 +409,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         }
       ],
       "tests": [
@@ -542,7 +542,7 @@
       "sources": [
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "c438e9b14ddf1692ddf2b86916e99f98f2887266"
+          "blobSha": "8e869e7e0928649ca7b5d06a016b02af47980d44"
         },
         {
           "path": "architecture/pages/about.page.html",
@@ -550,7 +550,7 @@
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "c1bb3ac8bf87a9da30c44535c54a079c600a0d69"
+          "blobSha": "ffd4cc9f7f07441831afdba23655b88eb2a23f14"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -576,7 +576,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -584,7 +584,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -598,7 +598,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "50bad1884f4c977fb446ff7a17abe986950d50d7"
+          "blobSha": "15d7407371515654031f39041436c9492ac3f324"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -645,7 +645,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -653,7 +653,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -704,7 +704,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "1ba5a91cc52558b709fb95f7e7d92feec20dbfff"
+          "blobSha": "f1182e2d572675aa0e80516f9240dc695bee7a8c"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -712,7 +712,7 @@
         },
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "59a0d33848e37af3e215383665ddd063c8889249"
+          "blobSha": "c9eb3e15225a184c0a5001145447945db8cdd9b2"
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
@@ -722,7 +722,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -730,7 +730,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -754,7 +754,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+          "blobSha": "1e22d54f4a7cde56b510f79d735ba2eb9a30db79"
         }
       ],
       "state": "unknown",
@@ -769,11 +769,11 @@
       "sources": [
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "59a0d33848e37af3e215383665ddd063c8889249"
+          "blobSha": "c9eb3e15225a184c0a5001145447945db8cdd9b2"
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "6daa7827bd7eae338831853789188fd537663a2b"
+          "blobSha": "486fdf1d028f6d4c68acfe49cbebc1f8cccf3cd2"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -795,7 +795,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -803,7 +803,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -817,7 +817,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "50bad1884f4c977fb446ff7a17abe986950d50d7"
+          "blobSha": "15d7407371515654031f39041436c9492ac3f324"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -1198,7 +1198,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "1ba5a91cc52558b709fb95f7e7d92feec20dbfff"
+          "blobSha": "f1182e2d572675aa0e80516f9240dc695bee7a8c"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1206,11 +1206,11 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "2bdeb2138ef9be449414c531dc63517d983287b0"
+          "blobSha": "dd8968cf05bf1659308dbd81a2004f844865332c"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
-          "blobSha": "42295f24d4fcde4da8098252337ccc2763fca8a4"
+          "blobSha": "ecd8d79e26e89fd10850917b8ed2c0145cc2f7a9"
         },
         {
           "path": "tools/arc13/validate-reviewed-dispositions.py",
@@ -1228,7 +1228,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "a31beed14383005a2fc88514c002c95c931f316d"
+          "blobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25"
         },
         {
           "path": "app/about/index.html",
@@ -1236,7 +1236,7 @@
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "b4eb9711c5369f41c87ea96b64e2677aa7fe544e"
+          "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
         },
         {
           "path": "app/viewer/index.html",
@@ -1262,13 +1262,13 @@
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "50bad1884f4c977fb446ff7a17abe986950d50d7"
+          "blobSha": "15d7407371515654031f39041436c9492ac3f324"
         }
       ],
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+          "blobSha": "1e22d54f4a7cde56b510f79d735ba2eb9a30db79"
         }
       ],
       "state": "partial",
@@ -1360,7 +1360,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+          "blobSha": "1e22d54f4a7cde56b510f79d735ba2eb9a30db79"
         }
       ],
       "consumers": [
@@ -1378,7 +1378,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "1ba5a91cc52558b709fb95f7e7d92feec20dbfff"
+          "blobSha": "f1182e2d572675aa0e80516f9240dc695bee7a8c"
         },
         {
           "path": "app/core/scene-component.js",
@@ -1418,7 +1418,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "1d26666f0aaa887a8c241efbe089cfad817652cc"
+          "blobSha": "1e22d54f4a7cde56b510f79d735ba2eb9a30db79"
         }
       ],
       "state": "partial",

@@ -393,6 +393,15 @@ async function main() {
         await page.locator(".hero-art").screenshot({
           path: path.join(reportDir, "home-hero-phone-" + width + ".png")
         });
+        if (width === 390) {
+          const title = await page.evaluate(() => {
+            window.YT = { Player: function () {}, PlayerState: { PLAYING: 1 } };
+            return window.CASA_UI_COPY.video.presentationTitle;
+          });
+          await page.locator("#heroPhonePoster").click();
+          assert.equal(await page.locator(".hero-phone-media__iframe").getAttribute("title"), title,
+            "Home video iframe uses the shared accessible title");
+        }
         results.push({ width, ...measured });
         console.log("HOME_HERO_PHONE_GEOMETRY_CASE " + JSON.stringify({ width, actual: measured.actual }));
       } finally {
@@ -408,6 +417,9 @@ async function main() {
       const response = await howPage.goto(origin + "/how-it-works/", { waitUntil: "domcontentloaded", timeout: 30000 });
       assert.equal(response?.status(), 200, "How it works fullscreen labels HTTP");
       await howPage.locator("#howVideoFullscreen").waitFor({ state: "attached" });
+      const videoTitle = await howPage.evaluate(() => window.CASA_UI_COPY.video.presentationTitle);
+      assert.equal(await howPage.locator("#howVideoPlayer").getAttribute("title"), videoTitle,
+        "How it works video iframe uses the same shared accessible title");
       const fullscreenLabels = await fullscreenCopyTransition(howPage, "#howVideoFullscreen", ".video-embed");
       assert.deepEqual(fullscreenLabels.open, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, "How it works open fullscreen label");
       assert.deepEqual(fullscreenLabels.close, { label: fullscreenLabels.copy.close, title: fullscreenLabels.copy.close, pressed: "true" }, "How it works close fullscreen label");
