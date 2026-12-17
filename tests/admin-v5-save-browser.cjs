@@ -164,6 +164,48 @@ async function main() {
       "native v5 settings announce the validated published state");
 
     await page.locator('[data-admin-tab="stages"]').click();
+    // Read computed pairs from the actual V5 editor in both supported themes.
+    const initialTheme = await page.evaluate(() => window.CASA_UI_THEME.getMode());
+    try {
+      for (const theme of ["light", "dark"]) {
+        await page.evaluate((mode) => window.CASA_UI_THEME.setMode(mode), theme);
+        await page.waitForFunction((mode) => document.documentElement.dataset.theme === mode, theme);
+        const pairs = await page.evaluate(() => {
+          const parse = (value) => {
+            const numbers = value.match(/[\d.]+/g)?.map(Number);
+            return numbers && numbers.length >= 3 ? [numbers[0], numbers[1], numbers[2], numbers[3] ?? 1] : null;
+          };
+          const blend = (fg, bg) => bg.map((v, i) => fg[i] * fg[3] + v * (1 - fg[3]));
+          const luminance = (rgb) => {
+            const c = rgb.map((v) => { const n = v / 255; return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; });
+            return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+          };
+          return [".stage-card__number", ".hierarchy-name", ".hierarchy-choice-options summary"].map((selector) => {
+            const el = [...document.querySelectorAll(selector)].find((node) => {
+              const s = getComputedStyle(node), b = node.getBoundingClientRect();
+              return s.visibility === "visible" && b.width > 0 && b.height > 0;
+            });
+            if (!el) return { selector, missing: true };
+            const chain = [];
+            for (let n = el; n; n = n.parentElement) chain.unshift(getComputedStyle(n));
+            let bg = [255, 255, 255];
+            const uncertain = chain.some((s) => s.backgroundImage !== "none" || s.opacity !== "1" || s.filter !== "none" || s.mixBlendMode !== "normal");
+            for (const style of chain) { const c = parse(style.backgroundColor); if (c) bg = blend(c, bg); }
+            const fg = parse(getComputedStyle(el).color);
+            if (!fg) return { selector, missing: true };
+            const a = luminance(bg), b = luminance(blend(fg, bg));
+            return { selector, uncertain, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
+          });
+        });
+        for (const pair of pairs) {
+          assert.ok(!pair.missing && !pair.uncertain, theme + " " + pair.selector + " has a measurable solid surface");
+          assert.ok(pair.ratio >= 4.5, theme + " " + pair.selector + " contrast " + pair.ratio);
+        }
+      }
+    } finally {
+      await page.evaluate((mode) => window.CASA_UI_THEME.setMode(mode), initialTheme);
+    }
+
     const requiredStagePolicy = await page.evaluate(() =>
       window.CASA_UI_COPY.admin.stages.requiredAvailabilityPolicy
     );
