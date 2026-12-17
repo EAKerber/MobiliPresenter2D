@@ -53,7 +53,8 @@ for (const file of shells) {
   const themeStylesheet = html.match(themeStylesheetPattern);
   assert(themeScript, file + " theme bootstrap");
   const copyRevision = file === "app/admin.html" ? "admin-draft-copy-v1" :
-    file === "app/config/index.html" ? "configurator-finish-copy-1" : "shared-technical-copy-1";
+    file === "app/config/index.html" ? "configurator-finish-copy-1" :
+    file === "app/index.html" ? "public-video-title-v2" : "shared-technical-copy-1";
   assert(html.includes(`src="/core/ui-copy.js?v=${copyRevision}"`), file + " shared copy catalog");
   assert(html.indexOf("ui-copy.js") < themeScript.index, file + " catalog loads before the theme");
   assert(themeScript[0].includes("shared-copy-v1"), file + " refreshes the theme bootstrap");
