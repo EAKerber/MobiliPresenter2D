@@ -26,6 +26,8 @@ const v3 = configuration.normalizeConfiguratorSettings(
 );
 assert.deepEqual(legacyAdminFallback.objectAssets["module-01"], v3.objectAssets["module-01"]);
 const v5 = administrationV5.upgrade(v3, configuration, flow, catalog, priceBook, scene, hierarchyDefaults);
+// A schema-discriminator probe, not a claim to reconstruct an authentic V4 document.
+const v4Probe = { ...structuredClone(v3), schemaVersion: "ConfiguratorAdministration2D 4.0" };
 
 function makeStore(initial) {
   let value = initial == null ? null : structuredClone(initial);
@@ -214,6 +216,12 @@ async function main() {
     const prematureV5 = await invoke("PUT", "/api/configuration", v5);
     assert.notEqual(prematureV5.status, 200, "ordinary PUT cannot create v5 while stored v3");
     assert.equal(previewStore.writes, 0);
+    const beforeV4 = previewStore.value;
+    const prematureV4 = await invoke("PUT", "/api/configuration", v4Probe);
+    assert.equal(prematureV4.status, 422, "stored V3 cannot be replaced through a V4 publication");
+    assert.equal(prematureV4.body.error, "hierarchy_publication_required");
+    assert.equal(previewStore.writes, 0);
+    assert.deepEqual(previewStore.value, beforeV4, "the valid V3 recovery source is retained");
 
     const legacyWriteStore = makeStore(v3);
     const sparseLegacyPayload = structuredClone(v3);
@@ -240,6 +248,13 @@ async function main() {
     }, "legacy V3 saves restore omitted scene-owned object assets");
     assert.deepEqual(legacyWriteBody.objectAssets["module-02"], v3.objectAssets["module-02"],
       "legacy V3 saves retain scene defaults for omitted object records");
+    assert.equal(legacyWriteStore.writes, 1);
+    assert.equal(legacyWriteBody.revision, v3.revision + 1, "legacy recovery advances only the V3 revision");
+    const recoveredV3 = await legacyWriteEndpoint.default(
+      new Request("https://unit-test.invalid/api/configuration", { method: "GET" }), previewContext
+    );
+    assert.equal(recoveredV3.status, 200);
+    assert.deepEqual(await recoveredV3.json(), legacyWriteBody, "the retained V3 recovery path reads back the saved document");
     assert.equal(legacyWriteStore.writes, 1);
     globalThis.__v5ReadinessHarness = {
       ...globalThis.__v5ReadinessHarness,
@@ -287,16 +302,22 @@ async function main() {
     const downgrade = await sendV5("PUT", v3);
     assert.equal(downgrade.status, 409);
     assert.equal(nativeV5Store.writes, 1, "v3 downgrade cannot overwrite stored v5");
+    const v4Downgrade = await sendV5("PUT", v4Probe);
+    assert.deepEqual(v4Downgrade, { status: 409, body: { error: "schema_downgrade_forbidden" } });
+    assert.equal(nativeV5Store.writes, 1, "V4 cannot overwrite stored V5");
+    assert.deepEqual(nativeV5Store.value, saved.body, "V4 rejection preserves the entire V5 document");
     // Historic v3-only operations must be unable to mutate a v5 store.
     const handleRepair = await sendV5("PUT", v3, "persist-handles-all");
     assert.equal(handleRepair.status, 422);
     assert.equal(handleRepair.body.error, "unsupported_configuration_operation");
     assert.equal(nativeV5Store.writes, 1, "legacy handles repair cannot write stored v5");
 
+    const readsBeforeRetiredMigration = nativeV5Store.reads;
     const oldMigration = await sendV5("PUT", v3, "publish-v5-migration");
     assert.equal(oldMigration.status, 410);
     assert.equal(oldMigration.body.error, "v5_migration_retired");
     assert.equal(nativeV5Store.writes, 1, "retired migration operation cannot write stored v5");
+    assert.equal(nativeV5Store.reads, readsBeforeRetiredMigration, "retired migration does not read stored V5");
 
     const afterLegacyAttempts = await sendV5("GET");
     assert.deepEqual(afterLegacyAttempts.body, saved.body, "v5 document must remain identical after all rejected legacy operations");
@@ -386,6 +407,14 @@ async function main() {
       { status: 422, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } },
       { status: 409, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } }
     );
+
+    const v4Store = makeStore(v4Probe);
+    await assertStoredState(
+      v4Store, "unsupported-v4",
+      { status: 422, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } },
+      { status: 409, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } }
+    );
+    assert.deepEqual(v4Store.value, v4Probe, "unsupported V4 is not silently normalized or replaced");
 
     const invalidV3 = structuredClone(v3);
     invalidV3.stages = null;
