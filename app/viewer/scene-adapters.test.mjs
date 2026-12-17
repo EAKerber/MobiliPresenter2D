@@ -331,6 +331,7 @@ class SceneFallbackTestElement {
     if (name === "class") this.className = String(value);
   }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
+  removeAttribute(name) { this.attributes.delete(name); }
   addEventListener(type, listener, capture = false) {
     const items = this.listeners.get(type) || [];
     items.push({ listener, capture });
@@ -382,6 +383,9 @@ test("viewer mounts the real shared scene renderer and keeps selection accessibl
       const items = this.listeners.get(type) || [];
       items.push(listener);
       this.listeners.set(type, items);
+    },
+    removeEventListener(type, listener) {
+      this.listeners.set(type, (this.listeners.get(type) || []).filter((item) => item !== listener));
     }
   };
   fixture.document = document;
@@ -417,6 +421,19 @@ test("viewer mounts the real shared scene renderer and keeps selection accessibl
       .find((button) => button.dataset.entityId === "module-03");
     assert.equal(third.getAttribute("aria-pressed"), "true");
     assert.equal(document.activeElement, third);
+
+    adapter.unmount();
+    assert.equal(document.listeners.get("keydown").length, 0, "unmount releases the global keyboard listener");
+    assert.equal((stage.listeners.get("error") || []).length, 0, "unmount releases the stage error listener");
+    assert.equal(stage.children.length, 0, "unmount removes the owned scene");
+    assert.equal(stage.dataset.keyboardGlobal, undefined);
+    const nextStage = new SceneFallbackTestElement("section");
+    adapter.mount(nextStage);
+    assert.equal(document.listeners.get("keydown").length, 1, "remount binds one listener");
+    assert.equal(adapter.getState().selectedEntityId, "module-03", "remount preserves selection");
+    adapter.unmount();
+    adapter.unmount();
+    assert.equal(document.listeners.get("keydown").length, 0, "repeated unmount is safe");
   } finally {
     if (previousDocument === undefined) delete fixture.document;
     else fixture.document = previousDocument;

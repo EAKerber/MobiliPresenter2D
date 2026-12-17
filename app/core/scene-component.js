@@ -97,7 +97,7 @@
   }
   function bindKeyboard(target, modules, getSelectedId, select) {
     const ids = modules.map((module) => module.entityId || module.id);
-    document.addEventListener("keydown", (event) => {
+    const onKeydown = (event) => {
       const activeElement = document.activeElement;
       const editable = event.target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName);
       const viewerIdle = target.dataset.keyboardGlobal === "true" && (!activeElement || activeElement === document.body || activeElement === document.documentElement);
@@ -118,7 +118,10 @@
           if (button.dataset.entityId === destination && !button.disabled) button.focus({ preventScroll: true });
         });
       }
-    });
+    };
+    const ownerDocument = document;
+    ownerDocument.addEventListener("keydown", onKeydown);
+    return () => ownerDocument.removeEventListener("keydown", onKeydown);
   }
   function createSelectionFrame() {
     const frame = document.createElement("div"); frame.className = "selection-frame"; frame.setAttribute("aria-hidden", "true"); return frame;
