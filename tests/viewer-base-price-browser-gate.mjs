@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPublicHistoryRestoration } from "./viewer-base-price-history-cases.mjs";
 import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -197,9 +198,11 @@ let unpublishedDeepLinkScenarios=0;
 let publicFailureScenarios=0;
 let mobileNavigationScenarios=0;
 let visibilityStateScenarios=0;
+let historyScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
+  historyScenarios+=await assertPublicHistoryRestoration(browser,venue,on,off);
   for(const width of [320,390,1366])for(const theme of ["light","dark"])for(const [permission,fixture] of [["on",on],["off",off]]){
    const context=await browser.newContext({viewport:{width,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:theme,reducedMotion:"reduce"});
    await context.addInitScript(x=>localStorage.setItem("casa-ui-theme-mode-v1",x),theme);
@@ -377,3 +380,6 @@ assert.equal(publicFailureScenarios,12,"Chromium and WebKit must fail closed for
 console.log("VIEWER_COMPONENT_COMPOSITION_RESULT",JSON.stringify({composition:total,expectedComposition:24,mobileNavigation:mobileNavigationScenarios,expectedMobileNavigation:2,visibilityStates:visibilityStateScenarios,expectedVisibilityStates:4}));
 assert.equal(mobileNavigationScenarios,2,"both engines exercise keyboard pagination, reduced motion and module reset");
 assert.equal(visibilityStateScenarios,4,"both engines prove data-derived initial selection and the valid all-hidden state");
+
+console.log("VIEWER_PUBLIC_HISTORY_RESULT",JSON.stringify({passed:historyScenarios,expected:2}));
+assert.equal(historyScenarios,2,"both engines revalidate public data after a persisted page restoration");

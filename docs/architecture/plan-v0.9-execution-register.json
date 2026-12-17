@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T07:10:17.852Z",
+  "updatedAt": "2026-12-17T07:51:02.415Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4080,9 +4080,14 @@
           "source": "Product PR #845 integrada em main; gate exato, pós-merge e produção",
           "sha": "03245cd333ec74a261bdc234dc3af2113514a559",
           "detail": "PR #845 foi squash-integrada em main no commit 03245cd em 2026-12-03. Alterou somente três arquivos de teste do contrato público de preço (allowlist do DTO/projeção e layout de 320 px), sem código runtime. O gate Viewer base-price publication contract passou no head exato 680626216e9cd20bd57095c007959960a7187f45; Deploy Preview 6b10ba7987df06d60616404c ficou READY no mesmo head. Pós-merge, Production Netlify 6b10e7c2c5ba5d73e261945f ficou READY no commit de merge, com runtime inalterado. No pós-merge, Supabase Preview falhou por timeout de conexão ao Postgres; nenhum arquivo Supabase mudou na PR, então isso não invalida o gate de preço, mas a falha é registrada e não foi reexecutada. Isso acrescenta cobertura e evidência de publicação em main, mas TST-011 continua parcial: os contratos de dados persistidos e fluxos protegidos Buyer/session/grant ainda exigem fechamento próprio; a prévia #845 não os cobre."
+        },
+        {
+          "source": "tests/viewer-base-price-history-cases.mjs; local Chromium, 2026-12-17; source blob",
+          "sha": "e068b432159bb1eeee2c461361c2b35fa1814cdb",
+          "detail": "A simulação de pagehide/pageshow persistidos verifica remoção imediata dos dados, nova leitura da projeção, preservação apenas de seleção ainda visível, retirada de preço revogado e falha fechada quando a API retorna 503. O Chromium local passou. O teste não comprova elegibilidade real do navegador para BFCache, publicação hospedada, Identity/Blob ou execução WebKit; o gate exato da PR deve validar ambos os motores."
         }
       ],
-      "nextAction": "Preservar cobertura de publicação/preço no main (PR #845) e manter TST-011 parcial até fechar as obrigações de leitura pública e downstream persistido; validar separadamente Buyer/session/grants e não atribuir a falha Supabase Preview a mudanças inexistentes na PR."
+      "nextAction": "Preservar cobertura de publicação/preço no main (PR #845) e manter TST-011 parcial até fechar as obrigações de leitura pública e downstream persistido; validar separadamente Buyer/session/grants e não atribuir a falha Supabase Preview a mudanças inexistentes na PR. Preservar também o teste de revalidação da projeção ao restaurar a página; confirmar os dois motores no gate do head exato."
     },
     {
       "order": 82,
@@ -4211,9 +4216,14 @@
           "source": "app/viewer/scene-adapters.js",
           "sha": "9aa49d1b552a75ea6cb1a8b90a71cd8377e6173f",
           "detail": "The public Viewer adapter no longer reads a base price from the physical catalog. The projection remains the sole price source, and the existing wire and adapter tests cover absent, invalid and authorized values. Hosted exact-head proof remains separate."
+        },
+        {
+          "source": "tests/viewer-base-price-history-cases.mjs; local Chromium, 2026-12-17; source blob",
+          "sha": "e068b432159bb1eeee2c461361c2b35fa1814cdb",
+          "detail": "A simulação de pagehide/pageshow persistidos verifica remoção imediata dos dados, nova leitura da projeção, preservação apenas de seleção ainda visível, retirada de preço revogado e falha fechada quando a API retorna 503. O Chromium local passou. O teste não comprova elegibilidade real do navegador para BFCache, publicação hospedada, Identity/Blob ou execução WebKit; o gate exato da PR deve validar ambos os motores."
         }
       ],
-      "nextAction": "Continue the full Viewer consumer inventory and DOM-012 DoD. Exact-candidate Chromium/WebKit assertions now cover valid consumer rendering, hidden/unpublished links, HTTP failure, and unsupported DTO schema in loopback fixtures. Remaining hosted/public-consumer conditions where required, main reconciliation, and the rest of the contract/variant scope remain open; do not infer Production behavior. The four additional malformed DTO consumer cases are recovered as a candidate; verify the exact integration head before claiming current coverage."
+      "nextAction": "Validar o gate de restauração da projeção pública no head exato e reconciliar os consumidores restantes com o DoD completo. As condições hospedadas e a promoção a main permanecem separadas; não inferir comportamento de produção a partir das fixtures locais."
     },
     {
       "order": 85,
