@@ -934,7 +934,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "e2056d3145e10a1ed77247f9891075cc98012cf6"
+          "blobSha": "1d87d5330f18266f557701f641247b2d09887aa6"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -1007,7 +1007,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "e2056d3145e10a1ed77247f9891075cc98012cf6",
+              "blobSha": "1d87d5330f18266f557701f641247b2d09887aa6",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1114,7 +1114,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "e2056d3145e10a1ed77247f9891075cc98012cf6",
+          "blobSha": "1d87d5330f18266f557701f641247b2d09887aa6",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1188,7 +1188,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "e2056d3145e10a1ed77247f9891075cc98012cf6",
+              "blobSha": "1d87d5330f18266f557701f641247b2d09887aa6",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
