@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T17:48:47.225Z",
+  "updatedAt": "2026-12-17T18:00:32.220Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4603,7 +4603,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "not_present",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -4611,9 +4611,19 @@
           "source": "Product PR #426; exact PR and post-merge authorization gates",
           "sha": "4506fe5860b55a7ad482f55dd0fbf15072ada145",
           "detail": "PR #426 head bd75b0baf79b799418452379247e9d9f55d9dd1f integrou em development como squash 4506fe5860b55a7ad482f55dd0fbf15072ada145. No head exato, o run de PR #45613294609 passou nos jobs authorization-contract e access-session-browser; após o merge, o run push-only #45613520369 passou nos mesmos dois jobs. O advisory #45613520505 também passou. O pacote cobre configuração/bootstrap Admin, concessão e logs, endpoints de sessão temporária, gate de rotas, estados da navegação privada e exposição do token de convite; não altera runtime do produto. O teste Playwright usa token sintético e sessão local. Não há prova de sessão hospedada real: validar a integração real de Identity/cookie no preview exige uma conta de teste não produtiva e grant sintético, sem dados de usuário; falhas de Identity, Blob e sessão permanecem simuladas."
+        },
+        {
+          "source": "Product #1005 authorization-contract and access-session-browser; source comparison to main #1007",
+          "sha": "402f96200ba29997421a8a974e541b9c98bcce8b",
+          "detail": "Os gates de autorização e sessão passaram em #1005. Políticas, endpoints, navegação privada e testes mantêm os mesmos conteúdos publicados em #1007. A sessão temporária é filtrada por escopo e validade no banco; a interface representa a decisão. Evidência de sessão real hospedada continua separada."
+        },
+        {
+          "source": "netlify/access/identity-policy.mjs; app/tools/test-access-policy.mjs; tests/buyer-configuration-endpoint.test.mjs",
+          "sha": "6f883ba6423c051ea57acf1e7dbfdda3998ff333",
+          "detail": "Em development, a política também exige explicitamente o escopo config retornado pela sessão. Testes locais cobrem escopo ausente ou incorreto, autorização anterior à leitura e ciclo sintético de acesso. A validação hospedada de Identity e banco permanece independente."
         }
       ],
-      "nextAction": "DoD DOM-013 concluído em development: a autorização foi verificada nas fronteiras de backend e rotas; a navegação apenas representa a sessão conhecida. Runtime de produção não foi alterado. Prosseguir para o próximo P0 conforme a sequência do plano."
+      "nextAction": "Contrato e cobertura comportamental validados no código publicado. Promover a verificação adicional de escopo após os gates do pacote; preservar a distinção entre mocks e sessão hospedada."
     },
     {
       "order": 86,
@@ -4625,7 +4635,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "not_present",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -4638,9 +4648,19 @@
           "source": "Product PR #426; exact PR and post-merge authorization gates",
           "sha": "4506fe5860b55a7ad482f55dd0fbf15072ada145",
           "detail": "PR #426 head bd75b0baf79b799418452379247e9d9f55d9dd1f integrou em development como squash 4506fe5860b55a7ad482f55dd0fbf15072ada145. No head exato, o run de PR #45613294609 passou nos jobs authorization-contract e access-session-browser; após o merge, o run push-only #45613520369 passou nos mesmos dois jobs. O advisory #45613520505 também passou. O pacote cobre configuração/bootstrap Admin, concessão e logs, endpoints de sessão temporária, gate de rotas, estados da navegação privada e exposição do token de convite; não altera runtime do produto. O teste Playwright usa token sintético e sessão local. Não há prova de sessão hospedada real: validar a integração real de Identity/cookie no preview exige uma conta de teste não produtiva e grant sintético, sem dados de usuário; falhas de Identity, Blob e sessão permanecem simuladas."
+        },
+        {
+          "source": "Product #1005 authorization-contract and access-session-browser; source comparison to main #1007",
+          "sha": "402f96200ba29997421a8a974e541b9c98bcce8b",
+          "detail": "Os gates de autorização e sessão passaram em #1005. Políticas, endpoints, navegação privada e testes mantêm os mesmos conteúdos publicados em #1007. A sessão temporária é filtrada por escopo e validade no banco; a interface representa a decisão. Evidência de sessão real hospedada continua separada."
+        },
+        {
+          "source": "netlify/access/identity-policy.mjs; app/tools/test-access-policy.mjs; tests/buyer-configuration-endpoint.test.mjs",
+          "sha": "6f883ba6423c051ea57acf1e7dbfdda3998ff333",
+          "detail": "Em development, a política também exige explicitamente o escopo config retornado pela sessão. Testes locais cobrem escopo ausente ou incorreto, autorização anterior à leitura e ciclo sintético de acesso. A validação hospedada de Identity e banco permanece independente."
         }
       ],
-      "nextAction": "DoD TST-010 concluído em development. Cobertura sintética local e gate de navegador passaram no PR e após integração. Manter como limite documentado: validação real de Identity/cookie requer preview não produtivo com conta de teste autorizada; não foi executada neste pacote."
+      "nextAction": "Contrato e cobertura comportamental validados no código publicado. Promover a verificação adicional de escopo após os gates do pacote; preservar a distinção entre mocks e sessão hospedada."
     },
     {
       "order": 87,
@@ -4652,7 +4672,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4685,9 +4705,14 @@
           "source": "Product PR #984; main production readback",
           "sha": "9454299559011ec7534185dfaa1b533a2035c331",
           "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
+        },
+        {
+          "source": "Product #1005 authorization-contract and access-session-browser; source comparison to main #1007",
+          "sha": "402f96200ba29997421a8a974e541b9c98bcce8b",
+          "detail": "Os gates de autorização e sessão passaram em #1005. Políticas, endpoints, navegação privada e testes mantêm os mesmos conteúdos publicados em #1007. A sessão temporária é filtrada por escopo e validade no banco; a interface representa a decisão. Evidência de sessão real hospedada continua separada."
         }
       ],
-      "nextAction": "CMP-006 conclui o contrato do header privado em development após o gate e a integração deste pacote. Preservar a fronteira de autorização no servidor e avaliar promoção a main separadamente. Reabrir somente se o contrato ou os consumidores mudarem."
+      "nextAction": "Contrato do header privado validado em development e main. Revalidar os três consumidores quando a sessão ou navegação mudar."
     },
     {
       "order": 88,

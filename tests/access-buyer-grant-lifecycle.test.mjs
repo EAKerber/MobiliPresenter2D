@@ -78,6 +78,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
       this.sessions.set(sessionToken, {
         id: "temporary-session-1",
         grant_id: "synthetic-admin-grant-1",
+        scope: "config",
         recipient_email: grant.recipientEmail,
         expires_at: expiresAt.toISOString(),
         revoked: false,
