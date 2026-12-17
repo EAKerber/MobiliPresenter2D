@@ -812,7 +812,7 @@
       const description = document.createElement("small");
       const value = amountPricingCents("handleChoiceTotal", handle.id);
       const fronts = handleFrontTotal();
-      const perFront = value && fronts ? formatCurrency(Math.round(value / fronts)) : "";
+      const perFront = value && fronts ? [...new Set(pricing.distributeCents(value, fronts))].sort((a, b) => a - b).map(formatCurrency).join(" – ") : "";
       description.textContent = value
         ? handle.description + " · " + perFront + " por frente; " + formatCurrency(value) + " no conjunto completo."
         : handle.description;
