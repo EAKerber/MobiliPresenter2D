@@ -16,7 +16,7 @@
   let selectionVersion = 0;
   const featureImageCache = new Map();
   let page = 0;
-  let hintTimer;
+  let hintTimer, hintStartTimer;
   let hintStopped = false;
 
   function layoutHeroPhoneScreen() {
@@ -327,7 +327,7 @@
     const visible = mobileMode() ? [...track.children].filter((card) => { const r = card.getBoundingClientRect(); const v = windowEl.getBoundingClientRect(); return r.left < v.right && r.right > v.left; }) : [...track.children];
     visible.forEach((card, index) => { card.style.animationDelay = `${index * 110}ms`; card.classList.add("wave"); });
   }
-  function stopHint() { hintStopped = true; window.clearInterval(hintTimer); track.querySelectorAll(".wave").forEach((card) => card.classList.remove("wave")); }
+  function stopHint() { hintStopped = true; window.clearTimeout(hintStartTimer); window.clearInterval(hintTimer); track.querySelectorAll(".wave").forEach((card) => card.classList.remove("wave")); }
 
   renderBenefits(); renderCards(); initHeroPhoneScreen();
   document.getElementById("previousPage").addEventListener("click", () => goToPage(0));
@@ -336,5 +336,5 @@
   window.addEventListener("resize", applyResponsive);
   document.addEventListener("pointerdown", stopHint, { once: true }); document.addEventListener("keydown", stopHint, { once: true });
   applyResponsive(); select(data.environments.find((item) => item.id === selectedId));
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { window.setTimeout(() => { runHint(); hintTimer = window.setInterval(runHint, 10000); }, 700); }
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hintStartTimer = window.setTimeout(() => { if (hintStopped) return; runHint(); hintTimer = window.setInterval(runHint, 10000); }, 700); }
 })();
