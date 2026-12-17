@@ -5473,6 +5473,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/access/manage.js",
+          "sha": "3395ff4eb1d64331227c1fa340ea0d06ae60482a",
+          "detail": "Access management fixed states, error statuses and date templates use the shared pt-BR catalog. Recipient data remains data-backed; authorization, request ownership and stale-response guards are unchanged. Local session tests cover catalog resolution and revoke failure."
+        },
+        {
           "source": "app/access/access.js",
           "sha": "45e32e1674ddb2865625eeabeaf372149ed4ced4",
           "detail": "Invitation confirmation now resolves five fixed status messages through the shared pt-BR catalog with unchanged fallbacks. Local boundary tests cover missing token, success, failure and URL cleanup; this is one consumer family, with no change to token handling or hosted approval."
@@ -5514,6 +5519,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/access/manage.js",
+          "sha": "3395ff4eb1d64331227c1fa340ea0d06ae60482a",
+          "detail": "Access management fixed states, error statuses and date templates use the shared pt-BR catalog. Recipient data remains data-backed; authorization, request ownership and stale-response guards are unchanged. Local session tests cover catalog resolution and revoke failure."
+        },
         {
           "source": "app/access/access.js",
           "sha": "45e32e1674ddb2865625eeabeaf372149ed4ced4",
