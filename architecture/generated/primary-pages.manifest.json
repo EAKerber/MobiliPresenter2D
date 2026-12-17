@@ -4377,8 +4377,8 @@
       "route": "/viewer/",
       "source": "architecture/pages/viewer.page.html",
       "output": "app/viewer/index.html",
-      "sourceGitBlobSha": "005fdb361a08f1c68255cb9379c922d14c1a3568",
-      "outputGitBlobSha": "14a0a7724dfdd6d484446b84b600a2233a8e97fb",
+      "sourceGitBlobSha": "a6f4b1a87e304281989a66c3006de4a054907635",
+      "outputGitBlobSha": "3240366daa88c8355c44f7ea554e6695ffdd4042",
       "sourceMap": {
         "segments": [
           {
@@ -4962,7 +4962,7 @@
           {
             "output": {
               "start": 2453,
-              "end": 3487
+              "end": 3485
             },
             "transform": "copy",
             "origin": {
@@ -4970,7 +4970,7 @@
               "path": "architecture/pages/viewer.page.html",
               "range": {
                 "start": 2582,
-                "end": 3616
+                "end": 3614
               }
             }
           }

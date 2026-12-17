@@ -59,15 +59,15 @@
       target.append(highlights);
     }
     if (module.description) target.append(element("p", "overview-summary", module.description));
-    // Only a server-allowlisted scalar may reach this UI; no local pricebook,
-    // URL flag, option pricing or fallback from the configurator is permitted.
-    const basePriceCents = Number.isSafeInteger(module.basePriceCents)
-      && module.basePriceCents > 0 && module.basePriceCents <= 100000000
-      ? module.basePriceCents : null;
-    if (module.dimensionLabel || basePriceCents !== null) {
+    // The adapter supplies only a validated public scalar.
+    // Local pricebooks, URL flags and option pricing cannot authorize it.
+    const basePriceCents = module.basePriceCents ?? null;
+    const hasBasePrice = basePriceCents !== null;
+
+    if (module.dimensionLabel || hasBasePrice) {
       const footer = element("div", "overview-footer");
       if (module.dimensionLabel) footer.append(element("p", "dimension-pill", module.dimensionLabel));
-      if (basePriceCents !== null) {
+      if (hasBasePrice) {
         const amount = element("div", "overview-base-price");
         amount.append(element("span", "overview-base-price__label", viewerText("overview.basePrice", "Valor base do módulo")));
         amount.append(element("strong", "overview-base-price__amount",
