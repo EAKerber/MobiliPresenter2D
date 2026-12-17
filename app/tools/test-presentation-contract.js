@@ -99,6 +99,45 @@ assert.ok(
   "unknown view components fail closed"
 );
 
+const mismatchedView = structuredClone(presentationPolicy);
+mismatchedView.stageViews.modules.views[0].component = "toggle-list";
+assert.ok(
+  presentation.validatePolicy(mismatchedView, layoutProfiles.PROFILES, flow)
+    .some((error) => error.code === "view-component-behavior-mismatch"),
+  "a primary view must preserve its source section behavior"
+);
+
+const missingModulesPolicy = structuredClone(presentationPolicy);
+delete missingModulesPolicy.stageViews.modules;
+assert.ok(presentation.validatePolicy(missingModulesPolicy, layoutProfiles.PROFILES, flow)
+  .some((error) => error.code === "invalid-module-view-topology"), "missing Modules policy fails closed");
+
+const splitModulesFlow = structuredClone(flow);
+const moduleStage = splitModulesFlow.stages.find((stage) => stage.id === "modules");
+moduleStage.groups[0].sections.push({ ...moduleStage.groups[0].sections[0], id: "other-section" });
+assert.ok(presentation.validatePolicy(presentationPolicy, layoutProfiles.PROFILES, splitModulesFlow)
+  .some((error) => error.code === "invalid-module-view-topology"), "Modules cannot bind multiple semantic sections");
+
+const invalidTopologies = [
+  ["missing role", (views) => { delete views[0].role; }],
+  ["duplicate primary", (views) => { views[1].role = "primary"; }],
+  ["detail as primary", (views) => { views[0].component = "detail-panel"; }],
+  ["missing companion relation", (views) => { delete views[1].relation; }],
+  ["wrong companion target", (views) => { views[1].relation.of = views[1].id; }],
+  ["different source", (views) => { views[1].sourceSectionId = "other-section"; }],
+  ["missing profile projection", (views) => { delete views[1].projectionByProfile.compact; }],
+  ["unsupported Modules projection", (views) => { views[1].projectionByProfile.compact = "inline"; }],
+  ["unbound adapter id", (views) => { views[0].id = "other-list"; views[1].relation.of = "other-list"; }],
+  ["extra adapter", (views) => { views.push({ ...structuredClone(views[1]), id: "extra-detail" }); }]
+];
+invalidTopologies.forEach(([label, change]) => {
+  const candidate = structuredClone(presentationPolicy);
+  change(candidate.stageViews.modules.views);
+  assert.ok(presentation.validatePolicy(candidate, layoutProfiles.PROFILES, flow)
+    .some((error) => error.code === "invalid-module-view-topology"
+      || error.code === "missing-module-view-projection"), label + " fails at the contract boundary");
+});
+
 const brokenRelation = structuredClone(presentationPolicy);
 brokenRelation.stageViews.modules.views[1].relation.of = "missing-list";
 assert.ok(
