@@ -110,6 +110,10 @@
     }
 
     const stageViews = policy.stageViews && typeof policy.stageViews === "object" ? policy.stageViews : {};
+    if (flow?.stages?.some((stage) => stage.id === "modules") && !stageViews.modules) {
+      errors.push(policyError("invalid-module-view-topology", "stageViews.modules",
+        "Modules requires one primary and one companion view"));
+    }
     Object.entries(stageViews).forEach(([stageId, stagePolicy]) => {
       const views = Array.isArray(stagePolicy?.views) ? stagePolicy.views : [];
       if (!views.length) {
@@ -146,6 +150,33 @@
         if (view.relation.of === view.id) errors.push(policyError("cyclic-view-relation", path, `view cannot relate to itself: ${view.id}`));
       });
 
+      // The Modules renderer has one list and one detail adapter. Their roles,
+      // relation and profile projections must describe that same pair.
+      if (stageId === "modules") {
+        const primary = views.filter((view) => view?.role === "primary");
+        const companion = views.filter((view) => view?.role === "companion");
+        if (views.length !== 2 || primary.length !== 1 || companion.length !== 1 ||
+            primary[0]?.id !== "modules-list" ||
+            primary[0]?.component !== "selection-list" || primary[0]?.relation ||
+            companion[0]?.id !== "modules-detail" ||
+            companion[0]?.component !== "detail-panel" ||
+            companion[0]?.relation?.kind !== "companion" ||
+            companion[0]?.relation?.of !== primary[0]?.id ||
+            companion[0]?.sourceSectionId !== primary[0]?.sourceSectionId) {
+          errors.push(policyError("invalid-module-view-topology", "stageViews.modules",
+            "Modules requires one primary and one companion view of the same section"));
+        }
+        if (companion.length === 1) {
+          profileSet.forEach((profile) => {
+            if (!["side-panel", "replace"].includes(companion[0].projectionByProfile?.[profile])) {
+              errors.push(policyError("missing-module-view-projection",
+                "stageViews.modules.views." + companion[0].id + ".projectionByProfile." + profile,
+                "Modules companion projection is required and must be supported for profile: " + profile));
+            }
+          });
+        }
+      }
+
       const visiting = new Set();
       const visited = new Set();
       function hasCycle(id) {
@@ -167,10 +198,20 @@
         if (!stage) {
           errors.push(policyError("unknown-view-stage", `stageViews.${stageId}`, `presentation stage is missing from flow: ${stageId}`));
         } else {
-          const sectionIds = new Set(stage.groups.flatMap((group) => group.sections.map((section) => section.id)));
+          const sections = new Map(stage.groups.flatMap((group) => group.sections.map((section) => [section.id, section])));
+          if (stageId === "modules" && sections.size !== 1) {
+            errors.push(policyError("invalid-module-view-topology", "stageViews.modules",
+              "Modules requires one semantic section for its list and detail views"));
+          }
           views.forEach((view) => {
-            if (view?.sourceSectionId && !sectionIds.has(view.sourceSectionId)) {
+            const source = sections.get(view?.sourceSectionId);
+            if (view?.sourceSectionId && !source) {
               errors.push(policyError("unknown-view-source", `stageViews.${stageId}.views.${view.id}`, `presentation source section is missing: ${stageId}/${view.sourceSectionId}`));
+            }
+            if (source?.behavior && COMPONENT_SET.has(view?.component) &&
+                !componentSupportsBehavior(view.component, source.behavior)) {
+              errors.push(policyError("view-component-behavior-mismatch", `stageViews.${stageId}.views.${view.id}`,
+                `view component behavior mismatch: ${stageId}/${view.id}`));
             }
           });
         }

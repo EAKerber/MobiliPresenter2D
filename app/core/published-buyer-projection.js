@@ -109,7 +109,7 @@
     return {
       stages: pickItems(value.stages, ["id", "kind", "label", "enabled", "items"]),
       dependencies: pickItems(value.dependencies, ["id", "dependentId", "requires"]),
-      events: pickItems(value.events, ["id", "triggerId", "when", "action", "targetId", "enabled", "valueMm"]),
+      events: pickItems(value.events, ["id", "triggerId", "when", "action", "targetId", "enabled", "dimension", "valueMm"]),
       objectAssets: pickRecords(value.objectAssets, ["imageAsset", "detailImageAsset", "maskAsset"]),
       objects: pickRecords(value.objects, ["title", "description", "benefits", "components", "requirements"]),
       initialState: pick(value.initialState, [
