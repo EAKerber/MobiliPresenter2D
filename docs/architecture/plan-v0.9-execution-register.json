@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T12:42:26Z",
+  "updatedAt": "2026-12-17T14:16:19Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1428,6 +1428,11 @@
           "source": "Product PR #984; main production readback",
           "sha": "9454299559011ec7534185dfaa1b533a2035c331",
           "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
+        },
+        {
+          "source": "Product PR #989, main production readback",
+          "sha": "75df33520d70c05a927a06772beda972bdd903d4",
+          "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover the scoped behavior; remaining contextual and hosted evidence stays separate."
         }
       ],
       "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
@@ -3280,6 +3285,11 @@
           "source": "Product PR #983; main production readback",
           "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
           "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
+        },
+        {
+          "source": "Product PR #989, main production readback",
+          "sha": "75df33520d70c05a927a06772beda972bdd903d4",
+          "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover the scoped behavior; remaining contextual and hosted evidence stays separate."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -4584,7 +4594,7 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4622,9 +4632,14 @@
           "source": "tests/viewer-base-price-history-cases.mjs",
           "sha": "82ef1bc52a6e4cd127667382f484b8234479c35b",
           "detail": "A restauração do Viewer descarta a cena antes de revalidar a publicação. O teste de navegador confirma que a cena descartada não captura setas globais. Fallbacks externos e demais critérios permanecem abertos."
+        },
+        {
+          "source": "Product PR #989, main production readback",
+          "sha": "75df33520d70c05a927a06772beda972bdd903d4",
+          "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover the scoped behavior; remaining contextual and hosted evidence stays separate."
         }
       ],
-      "nextAction": "Revisar um Deploy Preview se ele estiver disponível; continuar estados contextuais e fallbacks externos restantes, reconciliar lifecycle/ownership sem teardown artificial e comparar main separadamente. Manter CMP-014 parcial até fechar o DoD."
+      "nextAction": "Preserve shared scene geometry, fallback and lifecycle coverage promoted to main. Continue contextual states and external fallback evidence."
     },
     {
       "order": 89,
@@ -4664,6 +4679,11 @@
           "source": "app/core/presentation-contract.js",
           "sha": "6b7ff5550faa27b13639966e287996a431891183",
           "detail": "The Modules presentation contract now requires the single primary list and companion detail pair used by the renderer, with shared section ownership, a correct relation and an explicit projection for every layout profile. Contract, V5 validation and Buyer projection tests reject missing or contradictory topology. The default policy remains valid; this is a bounded component contract, not complete visual approval."
+        },
+        {
+          "source": "Product PR #989, main production readback",
+          "sha": "75df33520d70c05a927a06772beda972bdd903d4",
+          "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover the scoped behavior; remaining contextual and hosted evidence stays separate."
         }
       ],
       "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts. Modules list/detail topology and per-profile projections now fail closed at the V5 boundary; preserve the global/local finish boundary."
