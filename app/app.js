@@ -2638,7 +2638,7 @@
         throw new Error("published configuration unavailable or unauthorized");
       })
       .then((settings) => {
-        applyConfiguratorSettings(settings);
+        applyConfiguratorSettings(settings); syncBottomDockUi();
         document.documentElement.dataset.publishedConfigurationStatus = "validated";
       })
       .catch(failClosedPublishedConfiguration);
