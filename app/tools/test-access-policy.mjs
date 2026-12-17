@@ -29,7 +29,9 @@ assert.equal(canUseInternalPages(staff), true);
 assert.equal(canUseInternalPages(buyer), false);
 assert.equal(canUseConfigurator({ user: staff }), true);
 assert.equal(canUseConfigurator({ user: buyer }), false);
-assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future" } }), true);
+assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future", scope: "config" } }), true);
+assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future" } }), false);
+assert.equal(canUseConfigurator({ temporarySession: { id: "s1", grant_id: "g1", expires_at: "future", scope: "other" } }), false);
 
 const token = createOpaqueToken();
 assert.match(token, /^[A-Za-z0-9_-]{43}$/);

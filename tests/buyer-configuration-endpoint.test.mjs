@@ -174,7 +174,7 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
   assert.equal(counts.reads,0);
   identityUnavailable=false;
 
-  activeSession={id:"temporary-session-1",grant_id:"grant-1",expires_at:"2099-12-31T23:59:59.000Z"};
+  activeSession={id:"temporary-session-1",grant_id:"grant-1",scope:"config",expires_at:"2099-12-31T23:59:59.000Z"};
   result=await invoke("buyer-fixture-token");
   assert.equal(result.status,200,"a valid temporary session may read the buyer projection");
   assertBuyerPayload(result.body);

@@ -73,11 +73,15 @@ export default async (request, context) => {
     if (!canManageAdministration(user)) {
       return respond({ error: user ? "forbidden" : "unauthorized" }, user ? 403 : 401);
     }
-    const store = getConfigurationStore(context);
-    const published = await readPublished(store);
-    return published.kind === "invalid"
-      ? respond({ error: "stored_configuration_invalid", code: published.code }, 422)
-      : respond(published.value);
+    try {
+      const store = getConfigurationStore(context);
+      const published = await readPublished(store);
+      return published.kind === "invalid"
+        ? respond({ error: "stored_configuration_invalid", code: published.code }, 422)
+        : respond(published.value);
+    } catch {
+      return respond({ error: "published_configuration_unavailable" }, 503);
+    }
   }
 
   let user;
@@ -108,8 +112,13 @@ export default async (request, context) => {
     return respond({ error: "v5_migration_retired" }, 410);
   }
 
-  const store = getConfigurationStore(context);
-  const currentRead = await readPublished(store);
+  let store, currentRead;
+  try {
+    store = getConfigurationStore(context);
+    currentRead = await readPublished(store);
+  } catch {
+    return respond({ error: "published_configuration_unavailable" }, 503);
+  }
   if (currentRead.kind === "fallback") {
     return currentRead.code === "published_configuration_missing"
       ? respond({ error: "published_configuration_missing" }, 409)
@@ -122,10 +131,15 @@ export default async (request, context) => {
   // conditional storage; this does not enable an initial v3->v5 migration.
   if (currentRead.schema === administrationV5.SCHEMA) {
     if (operation) return respond({ error: "unsupported_configuration_operation" }, 422);
-    const saved = await v5NormalSave.savePublishedV5({
-      store, payload,
-      runtime: { configuration: configCore, v5Core: administrationV5, catalog, priceBook, scene }
-    });
+    let saved;
+    try {
+      saved = await v5NormalSave.savePublishedV5({
+        store, payload,
+        runtime: { configuration: configCore, v5Core: administrationV5, catalog, priceBook, scene }
+      });
+    } catch {
+      return respond({ error: "publication_outcome_unknown" }, 503);
+    }
     if (!saved.ok) return respond({ error: saved.code }, saved.status);
     return respond(saved.value);
   }
@@ -163,10 +177,20 @@ export default async (request, context) => {
 
   // A legacy request may race a migration or another editor. The raw source
   // ETag is the authority for this write, including across schema changes.
-  const write = await store.setJSON("published", normalized, { onlyIfMatch: currentRead.etag });
+  let write;
+  try {
+    write = await store.setJSON("published", normalized, { onlyIfMatch: currentRead.etag });
+  } catch {
+    return respond({ error: "publication_outcome_unknown" }, 503);
+  }
   if (write?.modified !== true) return respond({ error: "source_etag_conflict" }, 409);
   if (typeof write.etag !== "string" || !write.etag) return respond({ error: "write_etag_missing" }, 502);
-  const readback = await publishedReader.readRawPublished(store);
+  let readback;
+  try {
+    readback = await publishedReader.readRawPublished(store);
+  } catch {
+    return respond({ error: "publication_outcome_unknown" }, 503);
+  }
   if (readback.kind !== "stored") return respond({ error: "readback_missing_or_invalid" }, 502);
   if (readback.etag !== write.etag) return respond({ error: "readback_etag_mismatch" }, 409);
   if (publicationPreflight.digestJson(readback.value) !== publicationPreflight.digestJson(normalized)) {
