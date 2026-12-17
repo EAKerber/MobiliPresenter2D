@@ -110,3 +110,27 @@ complete alternate listing that contains the primary records unchanged can recov
 the preflight. A persistent discrepancy stops the review without publishing a plan.
 The final guard also rechecks the inventory and stops if it changed. Diagnostics
 contain aggregate counts only. No deletion is authorized by this workflow.
+
+## Pinned cleanup application
+
+The separate apply workflow is restricted to the explicitly approved plan
+`49951891457-1-853452612aa71fa99e88d30869c761f9793d981f7fb16d1cdc9eaa66157b36e1`.
+It starts only when the workflow is first added to main or by a pinned
+continuation. Pull requests run offline tests only. A pilot confirms one
+deletion and its journal before continuing in bounded batches.
+
+Each candidate is checked against the current identity, completed automatic
+run, current references and branch state. The original ZIP is copied to the
+dedicated private Drive and read back by SHA-256 before deletion. This adds
+up to the candidate ZIP volume to Drive usage. The immutable intent and
+confirmed result are stored under `maintenance-v1/cleanup-apply/` and the
+originals under `maintenance-v1/original-zips/`. GitHub artifact IDs and URLs
+cannot be restored by uploading a ZIP again.
+
+The workflow stops on changed state, quota, uncertain mutation outcomes or
+failed verification. A lost response may leave an intent without a confirmed
+result. Reconcile that journal before restarting; never assume the deletion
+failed. Continuations pin the main SHA and have a maximum of 64 runs.
+Direct references in tracked binary files are also held. External consumers
+and references hidden inside compressed or encoded data remain a limitation
+of the scan.
