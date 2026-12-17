@@ -6,12 +6,12 @@
     "offsetUnit": "unicode-codepoints",
     "generator": {
       "path": "scripts/compile-primary-pages.mjs",
-      "gitBlobSha": "a6f3d298064e47206e7c3bb92e3779c0f2f5782f"
+      "gitBlobSha": "ec723df31d1109db32eb110ac3628d03cce65458"
     }
   },
   "copyCatalog": {
     "path": "app/core/ui-copy.js",
-    "gitBlobSha": "7a3d19e3baa06a35a6dfb94f3f20a91b4a36515e",
+    "gitBlobSha": "6d77b459835f59c03cbf04f16cbe50676dfcbe0a",
     "schema": "M2DUIStringCatalog/1",
     "locale": "pt-BR"
   },
@@ -28,14 +28,14 @@
       "route": "/",
       "source": "architecture/pages/root.page.html",
       "output": "app/index.html",
-      "sourceGitBlobSha": "e5fa4026117f332539a665f5eaa769059bf8d663",
+      "sourceGitBlobSha": "402d9a75f1f070d16975a9745e29f3c0347e7c6a",
       "outputGitBlobSha": "f7445a7383165c6c98fc0abc2659e9b64e065b25",
       "sourceMap": {
         "segments": [
           {
             "output": {
               "start": 0,
-              "end": 1615
+              "end": 716
             },
             "transform": "copy",
             "origin": {
@@ -43,7 +43,177 @@
               "path": "architecture/pages/root.page.html",
               "range": {
                 "start": 0,
-                "end": 1615
+                "end": 716
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 716,
+              "end": 759
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/home/description",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 716,
+                  "end": 753
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 759,
+              "end": 771
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 753,
+                "end": 765
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 771,
+              "end": 786
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/home/title",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 765,
+                  "end": 796
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 786,
+              "end": 1165
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 796,
+                "end": 1175
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 1165,
+              "end": 1180
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/home/introLabel",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1175,
+                  "end": 1211
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 1180,
+              "end": 1424
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1211,
+                "end": 1455
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 1424,
+              "end": 1439
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/brand/logoAlt",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1455,
+                  "end": 1477
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 1439,
+              "end": 1489
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1477,
+                "end": 1527
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 1489,
+              "end": 1531
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/home/introWords",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 1527,
+                  "end": 1563
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 1531,
+              "end": 1615
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 1563,
+                "end": 1647
               }
             }
           },
@@ -624,8 +794,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 1644,
-                "end": 1767
+                "start": 1676,
+                "end": 1799
               }
             }
           },
@@ -642,8 +812,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 1767,
-                  "end": 1793
+                  "start": 1799,
+                  "end": 1825
                 }
               }
             }
@@ -658,8 +828,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 1793,
-                "end": 1825
+                "start": 1825,
+                "end": 1857
               }
             }
           },
@@ -676,8 +846,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 1825,
-                  "end": 1860
+                  "start": 1857,
+                  "end": 1892
                 }
               }
             }
@@ -692,8 +862,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 1860,
-                "end": 1864
+                "start": 1892,
+                "end": 1896
               }
             }
           },
@@ -710,8 +880,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 1864,
-                  "end": 1897
+                  "start": 1896,
+                  "end": 1929
                 }
               }
             }
@@ -726,8 +896,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 1897,
-                "end": 1905
+                "start": 1929,
+                "end": 1937
               }
             }
           },
@@ -744,8 +914,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 1905,
-                  "end": 1937
+                  "start": 1937,
+                  "end": 1969
                 }
               }
             }
@@ -760,8 +930,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 1937,
-                "end": 1977
+                "start": 1969,
+                "end": 2009
               }
             }
           },
@@ -778,8 +948,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 1977,
-                  "end": 2000
+                  "start": 2009,
+                  "end": 2032
                 }
               }
             }
@@ -794,8 +964,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2000,
-                "end": 2041
+                "start": 2032,
+                "end": 2073
               }
             }
           },
@@ -812,8 +982,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 2041,
-                  "end": 2071
+                  "start": 2073,
+                  "end": 2103
                 }
               }
             }
@@ -828,8 +998,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2071,
-                "end": 2141
+                "start": 2103,
+                "end": 2173
               }
             }
           },
@@ -846,8 +1016,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 2141,
-                  "end": 2173
+                  "start": 2173,
+                  "end": 2205
                 }
               }
             }
@@ -862,8 +1032,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2173,
-                "end": 2239
+                "start": 2205,
+                "end": 2271
               }
             }
           },
@@ -880,8 +1050,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 2239,
-                  "end": 2275
+                  "start": 2271,
+                  "end": 2307
                 }
               }
             }
@@ -889,6 +1059,40 @@
           {
             "output": {
               "start": 3207,
+              "end": 3313
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/root.page.html",
+              "range": {
+                "start": 2307,
+                "end": 2413
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3313,
+              "end": 3329
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/home/moreInformationLabel",
+              "template": {
+                "path": "architecture/pages/root.page.html",
+                "range": {
+                  "start": 2413,
+                  "end": 2459
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3329,
               "end": 3360
             },
             "transform": "copy",
@@ -896,8 +1100,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2275,
-                "end": 2428
+                "start": 2459,
+                "end": 2490
               }
             }
           },
@@ -914,8 +1118,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 2428,
-                  "end": 2456
+                  "start": 2490,
+                  "end": 2518
                 }
               }
             }
@@ -930,8 +1134,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2456,
-                "end": 2566
+                "start": 2518,
+                "end": 2628
               }
             }
           },
@@ -948,8 +1152,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 2566,
-                  "end": 2592
+                  "start": 2628,
+                  "end": 2654
                 }
               }
             }
@@ -964,8 +1168,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2592,
-                "end": 2837
+                "start": 2654,
+                "end": 2899
               }
             }
           },
@@ -982,8 +1186,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 2837,
-                  "end": 2866
+                  "start": 2899,
+                  "end": 2928
                 }
               }
             }
@@ -998,8 +1202,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 2866,
-                "end": 3050
+                "start": 2928,
+                "end": 3112
               }
             }
           },
@@ -1016,8 +1220,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 3050,
-                  "end": 3085
+                  "start": 3112,
+                  "end": 3147
                 }
               }
             }
@@ -1032,8 +1236,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 3085,
-                "end": 3329
+                "start": 3147,
+                "end": 3391
               }
             }
           },
@@ -1050,8 +1254,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 3329,
-                  "end": 3363
+                  "start": 3391,
+                  "end": 3425
                 }
               }
             }
@@ -1066,8 +1270,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 3363,
-                "end": 3883
+                "start": 3425,
+                "end": 3945
               }
             }
           },
@@ -1084,8 +1288,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 3883,
-                  "end": 3913
+                  "start": 3945,
+                  "end": 3975
                 }
               }
             }
@@ -1100,8 +1304,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 3913,
-                "end": 3922
+                "start": 3975,
+                "end": 3984
               }
             }
           },
@@ -1118,8 +1322,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 3922,
-                  "end": 3952
+                  "start": 3984,
+                  "end": 4014
                 }
               }
             }
@@ -1134,8 +1338,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 3952,
-                "end": 4323
+                "start": 4014,
+                "end": 4385
               }
             }
           },
@@ -1152,8 +1356,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 4323,
-                  "end": 4356
+                  "start": 4385,
+                  "end": 4418
                 }
               }
             }
@@ -1168,8 +1372,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 4356,
-                "end": 4564
+                "start": 4418,
+                "end": 4626
               }
             }
           },
@@ -1186,8 +1390,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 4564,
-                  "end": 4598
+                  "start": 4626,
+                  "end": 4660
                 }
               }
             }
@@ -1202,8 +1406,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 4598,
-                "end": 4629
+                "start": 4660,
+                "end": 4691
               }
             }
           },
@@ -1220,8 +1424,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 4629,
-                  "end": 4663
+                  "start": 4691,
+                  "end": 4725
                 }
               }
             }
@@ -1236,8 +1440,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 4663,
-                "end": 4999
+                "start": 4725,
+                "end": 5061
               }
             }
           },
@@ -1254,8 +1458,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 4999,
-                  "end": 5043
+                  "start": 5061,
+                  "end": 5105
                 }
               }
             }
@@ -1270,8 +1474,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 5043,
-                "end": 5107
+                "start": 5105,
+                "end": 5169
               }
             }
           },
@@ -1288,8 +1492,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 5107,
-                  "end": 5147
+                  "start": 5169,
+                  "end": 5209
                 }
               }
             }
@@ -1304,8 +1508,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 5147,
-                "end": 5203
+                "start": 5209,
+                "end": 5265
               }
             }
           },
@@ -1322,8 +1526,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 5203,
-                  "end": 5243
+                  "start": 5265,
+                  "end": 5305
                 }
               }
             }
@@ -1338,8 +1542,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 5243,
-                "end": 6120
+                "start": 5305,
+                "end": 6182
               }
             }
           },
@@ -1356,8 +1560,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6120,
-                  "end": 6147
+                  "start": 6182,
+                  "end": 6209
                 }
               }
             }
@@ -1372,8 +1576,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6147,
-                "end": 6155
+                "start": 6209,
+                "end": 6217
               }
             }
           },
@@ -1390,8 +1594,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6155,
-                  "end": 6182
+                  "start": 6217,
+                  "end": 6244
                 }
               }
             }
@@ -1406,8 +1610,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6182,
-                "end": 6190
+                "start": 6244,
+                "end": 6252
               }
             }
           },
@@ -1424,8 +1628,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6190,
-                  "end": 6221
+                  "start": 6252,
+                  "end": 6283
                 }
               }
             }
@@ -1440,8 +1644,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6221,
-                "end": 6247
+                "start": 6283,
+                "end": 6309
               }
             }
           },
@@ -1458,8 +1662,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6247,
-                  "end": 6273
+                  "start": 6309,
+                  "end": 6335
                 }
               }
             }
@@ -1474,8 +1678,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6273,
-                "end": 6556
+                "start": 6335,
+                "end": 6618
               }
             }
           },
@@ -1492,8 +1696,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6556,
-                  "end": 6578
+                  "start": 6618,
+                  "end": 6640
                 }
               }
             }
@@ -1508,8 +1712,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6578,
-                "end": 6586
+                "start": 6640,
+                "end": 6648
               }
             }
           },
@@ -1526,8 +1730,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6586,
-                  "end": 6609
+                  "start": 6648,
+                  "end": 6671
                 }
               }
             }
@@ -1542,8 +1746,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6609,
-                "end": 6638
+                "start": 6671,
+                "end": 6700
               }
             }
           },
@@ -1560,8 +1764,8 @@
               "template": {
                 "path": "architecture/pages/root.page.html",
                 "range": {
-                  "start": 6638,
-                  "end": 6675
+                  "start": 6700,
+                  "end": 6737
                 }
               }
             }
@@ -1576,8 +1780,8 @@
               "kind": "page",
               "path": "architecture/pages/root.page.html",
               "range": {
-                "start": 6675,
-                "end": 7068
+                "start": 6737,
+                "end": 7130
               }
             }
           }
@@ -1588,14 +1792,14 @@
       "route": "/about/",
       "source": "architecture/pages/about.page.html",
       "output": "app/about/index.html",
-      "sourceGitBlobSha": "97dd83730754e9a6bb2a3dc30252595fda5540f2",
+      "sourceGitBlobSha": "6082aa3e96240caa00c1ba7c0f298ca8e6f4844e",
       "outputGitBlobSha": "78f644b7a6c4e2d6d6507fbbfe602e6217ae9085",
       "sourceMap": {
         "segments": [
           {
             "output": {
               "start": 0,
-              "end": 1226
+              "end": 652
             },
             "transform": "copy",
             "origin": {
@@ -1603,7 +1807,75 @@
               "path": "architecture/pages/about.page.html",
               "range": {
                 "start": 0,
-                "end": 1226
+                "end": 652
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 652,
+              "end": 754
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/about/description",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 652,
+                  "end": 690
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 754,
+              "end": 763
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 690,
+                "end": 699
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 763,
+              "end": 791
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/about/title",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 699,
+                  "end": 731
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 791,
+              "end": 1226
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 731,
+                "end": 1166
               }
             }
           },
@@ -2152,6 +2424,40 @@
           {
             "output": {
               "start": 2156,
+              "end": 2717
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/about.page.html",
+              "range": {
+                "start": 1195,
+                "end": 1756
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2717,
+              "end": 2740
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/about/productionExperienceLabel",
+              "template": {
+                "path": "architecture/pages/about.page.html",
+                "range": {
+                  "start": 1756,
+                  "end": 1808
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2740,
               "end": 6358
             },
             "transform": "copy",
@@ -2159,8 +2465,8 @@
               "kind": "page",
               "path": "architecture/pages/about.page.html",
               "range": {
-                "start": 1255,
-                "end": 5457
+                "start": 1808,
+                "end": 5426
               }
             }
           },
@@ -2177,8 +2483,8 @@
               "template": {
                 "path": "architecture/pages/about.page.html",
                 "range": {
-                  "start": 5457,
-                  "end": 5493
+                  "start": 5426,
+                  "end": 5462
                 }
               }
             }
@@ -2193,8 +2499,8 @@
               "kind": "page",
               "path": "architecture/pages/about.page.html",
               "range": {
-                "start": 5493,
-                "end": 5729
+                "start": 5462,
+                "end": 5698
               }
             }
           },
@@ -2211,8 +2517,8 @@
               "template": {
                 "path": "architecture/pages/about.page.html",
                 "range": {
-                  "start": 5729,
-                  "end": 5751
+                  "start": 5698,
+                  "end": 5720
                 }
               }
             }
@@ -2227,8 +2533,8 @@
               "kind": "page",
               "path": "architecture/pages/about.page.html",
               "range": {
-                "start": 5751,
-                "end": 5759
+                "start": 5720,
+                "end": 5728
               }
             }
           },
@@ -2245,8 +2551,8 @@
               "template": {
                 "path": "architecture/pages/about.page.html",
                 "range": {
-                  "start": 5759,
-                  "end": 5782
+                  "start": 5728,
+                  "end": 5751
                 }
               }
             }
@@ -2261,8 +2567,8 @@
               "kind": "page",
               "path": "architecture/pages/about.page.html",
               "range": {
-                "start": 5782,
-                "end": 5801
+                "start": 5751,
+                "end": 5770
               }
             }
           },
@@ -2279,8 +2585,8 @@
               "template": {
                 "path": "architecture/pages/about.page.html",
                 "range": {
-                  "start": 5801,
-                  "end": 5825
+                  "start": 5770,
+                  "end": 5794
                 }
               }
             }
@@ -2295,8 +2601,8 @@
               "kind": "page",
               "path": "architecture/pages/about.page.html",
               "range": {
-                "start": 5825,
-                "end": 5854
+                "start": 5794,
+                "end": 5823
               }
             }
           }
@@ -2307,14 +2613,14 @@
       "route": "/how-it-works/",
       "source": "architecture/pages/how-it-works.page.html",
       "output": "app/how-it-works/index.html",
-      "sourceGitBlobSha": "4a43c4e87019b4056a76da1e37bd5b8d34efdad6",
+      "sourceGitBlobSha": "31d8ba27fba9e36295b65acfb25f0270a3517bfa",
       "outputGitBlobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23",
       "sourceMap": {
         "segments": [
           {
             "output": {
               "start": 0,
-              "end": 1279
+              "end": 716
             },
             "transform": "copy",
             "origin": {
@@ -2322,7 +2628,75 @@
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
                 "start": 0,
-                "end": 1279
+                "end": 716
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 716,
+              "end": 809
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/description",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 716,
+                  "end": 759
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 809,
+              "end": 821
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 759,
+                "end": 771
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 821,
+              "end": 852
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/title",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 771,
+                  "end": 808
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 852,
+              "end": 1279
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 808,
+                "end": 1235
               }
             }
           },
@@ -2896,6 +3270,40 @@
           {
             "output": {
               "start": 2222,
+              "end": 2967
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 1264,
+                "end": 2009
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2967,
+              "end": 3050
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/openingRoom",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 2009,
+                  "end": 2059
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 3050,
               "end": 3550
             },
             "transform": "copy",
@@ -2903,8 +3311,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 1308,
-                "end": 2636
+                "start": 2059,
+                "end": 2559
               }
             }
           },
@@ -2921,8 +3329,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 2636,
-                  "end": 2662
+                  "start": 2559,
+                  "end": 2585
                 }
               }
             }
@@ -2937,8 +3345,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 2662,
-                "end": 2844
+                "start": 2585,
+                "end": 2767
               }
             }
           },
@@ -2955,8 +3363,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 2844,
-                  "end": 2876
+                  "start": 2767,
+                  "end": 2799
                 }
               }
             }
@@ -2964,6 +3372,74 @@
           {
             "output": {
               "start": 3797,
+              "end": 4096
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 2799,
+                "end": 3098
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4096,
+              "end": 4121
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/video/fullscreen/open",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 3098,
+                  "end": 3128
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4121,
+              "end": 4130
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 3128,
+                "end": 3137
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4130,
+              "end": 4155
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/video/fullscreen/open",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 3137,
+                  "end": 3167
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 4155,
               "end": 8240
             },
             "transform": "copy",
@@ -2971,8 +3447,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 2876,
-                "end": 7319
+                "start": 3167,
+                "end": 7252
               }
             }
           },
@@ -2989,8 +3465,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7319,
-                  "end": 7354
+                  "start": 7252,
+                  "end": 7287
                 }
               }
             }
@@ -3005,8 +3481,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 7354,
-                "end": 7482
+                "start": 7287,
+                "end": 7415
               }
             }
           },
@@ -3023,8 +3499,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7482,
-                  "end": 7519
+                  "start": 7415,
+                  "end": 7452
                 }
               }
             }
@@ -3039,8 +3515,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 7519,
-                "end": 7528
+                "start": 7452,
+                "end": 7461
               }
             }
           },
@@ -3057,8 +3533,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7528,
-                  "end": 7576
+                  "start": 7461,
+                  "end": 7509
                 }
               }
             }
@@ -3073,8 +3549,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 7576,
-                "end": 7695
+                "start": 7509,
+                "end": 7628
               }
             }
           },
@@ -3091,8 +3567,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7695,
-                  "end": 7729
+                  "start": 7628,
+                  "end": 7662
                 }
               }
             }
@@ -3107,8 +3583,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 7729,
-                "end": 7738
+                "start": 7662,
+                "end": 7671
               }
             }
           },
@@ -3125,8 +3601,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7738,
-                  "end": 7783
+                  "start": 7671,
+                  "end": 7716
                 }
               }
             }
@@ -3141,8 +3617,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 7783,
-                "end": 7902
+                "start": 7716,
+                "end": 7835
               }
             }
           },
@@ -3159,8 +3635,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7902,
-                  "end": 7944
+                  "start": 7835,
+                  "end": 7877
                 }
               }
             }
@@ -3175,8 +3651,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 7944,
-                "end": 7953
+                "start": 7877,
+                "end": 7886
               }
             }
           },
@@ -3193,8 +3669,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 7953,
-                  "end": 8006
+                  "start": 7886,
+                  "end": 7939
                 }
               }
             }
@@ -3209,8 +3685,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8006,
-                "end": 8125
+                "start": 7939,
+                "end": 8058
               }
             }
           },
@@ -3227,8 +3703,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 8125,
-                  "end": 8156
+                  "start": 8058,
+                  "end": 8089
                 }
               }
             }
@@ -3243,8 +3719,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8156,
-                "end": 8165
+                "start": 8089,
+                "end": 8098
               }
             }
           },
@@ -3261,8 +3737,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 8165,
-                  "end": 8207
+                  "start": 8098,
+                  "end": 8140
                 }
               }
             }
@@ -3277,8 +3753,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8207,
-                "end": 8326
+                "start": 8140,
+                "end": 8259
               }
             }
           },
@@ -3295,8 +3771,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 8326,
-                  "end": 8367
+                  "start": 8259,
+                  "end": 8300
                 }
               }
             }
@@ -3311,8 +3787,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8367,
-                "end": 8376
+                "start": 8300,
+                "end": 8309
               }
             }
           },
@@ -3329,8 +3805,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 8376,
-                  "end": 8428
+                  "start": 8309,
+                  "end": 8361
                 }
               }
             }
@@ -3345,8 +3821,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8428,
-                "end": 8547
+                "start": 8361,
+                "end": 8480
               }
             }
           },
@@ -3363,8 +3839,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 8547,
-                  "end": 8584
+                  "start": 8480,
+                  "end": 8517
                 }
               }
             }
@@ -3379,8 +3855,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8584,
-                "end": 8593
+                "start": 8517,
+                "end": 8526
               }
             }
           },
@@ -3397,8 +3873,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 8593,
-                  "end": 8641
+                  "start": 8526,
+                  "end": 8574
                 }
               }
             }
@@ -3406,6 +3882,40 @@
           {
             "output": {
               "start": 9305,
+              "end": 9566
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 8574,
+                "end": 8835
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9566,
+              "end": 9663
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/moduleDimensions",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 8835,
+                  "end": 8890
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 9663,
               "end": 9701
             },
             "transform": "copy",
@@ -3413,8 +3923,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 8641,
-                "end": 9037
+                "start": 8890,
+                "end": 8928
               }
             }
           },
@@ -3431,8 +3941,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9037,
-                  "end": 9074
+                  "start": 8928,
+                  "end": 8965
                 }
               }
             }
@@ -3447,8 +3957,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9074,
-                "end": 9202
+                "start": 8965,
+                "end": 9093
               }
             }
           },
@@ -3465,8 +3975,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9202,
-                  "end": 9239
+                  "start": 9093,
+                  "end": 9130
                 }
               }
             }
@@ -3481,8 +3991,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9239,
-                "end": 9248
+                "start": 9130,
+                "end": 9139
               }
             }
           },
@@ -3499,8 +4009,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9248,
-                  "end": 9298
+                  "start": 9139,
+                  "end": 9189
                 }
               }
             }
@@ -3515,8 +4025,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9298,
-                "end": 9417
+                "start": 9189,
+                "end": 9308
               }
             }
           },
@@ -3533,8 +4043,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9417,
-                  "end": 9451
+                  "start": 9308,
+                  "end": 9342
                 }
               }
             }
@@ -3549,8 +4059,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9451,
-                "end": 9460
+                "start": 9342,
+                "end": 9351
               }
             }
           },
@@ -3567,8 +4077,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9460,
-                  "end": 9507
+                  "start": 9351,
+                  "end": 9398
                 }
               }
             }
@@ -3583,8 +4093,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9507,
-                "end": 9626
+                "start": 9398,
+                "end": 9517
               }
             }
           },
@@ -3601,8 +4111,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9626,
-                  "end": 9668
+                  "start": 9517,
+                  "end": 9559
                 }
               }
             }
@@ -3617,8 +4127,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9668,
-                "end": 9677
+                "start": 9559,
+                "end": 9568
               }
             }
           },
@@ -3635,8 +4145,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9677,
-                  "end": 9732
+                  "start": 9568,
+                  "end": 9623
                 }
               }
             }
@@ -3651,8 +4161,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9732,
-                "end": 9851
+                "start": 9623,
+                "end": 9742
               }
             }
           },
@@ -3669,8 +4179,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9851,
-                  "end": 9882
+                  "start": 9742,
+                  "end": 9773
                 }
               }
             }
@@ -3685,8 +4195,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9882,
-                "end": 9891
+                "start": 9773,
+                "end": 9782
               }
             }
           },
@@ -3703,8 +4213,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 9891,
-                  "end": 9935
+                  "start": 9782,
+                  "end": 9826
                 }
               }
             }
@@ -3719,8 +4229,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 9935,
-                "end": 10054
+                "start": 9826,
+                "end": 9945
               }
             }
           },
@@ -3737,8 +4247,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10054,
-                  "end": 10095
+                  "start": 9945,
+                  "end": 9986
                 }
               }
             }
@@ -3753,8 +4263,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 10095,
-                "end": 10104
+                "start": 9986,
+                "end": 9995
               }
             }
           },
@@ -3771,8 +4281,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10104,
-                  "end": 10158
+                  "start": 9995,
+                  "end": 10049
                 }
               }
             }
@@ -3787,8 +4297,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 10158,
-                "end": 10277
+                "start": 10049,
+                "end": 10168
               }
             }
           },
@@ -3805,8 +4315,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10277,
-                  "end": 10314
+                  "start": 10168,
+                  "end": 10205
                 }
               }
             }
@@ -3821,8 +4331,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 10314,
-                "end": 10323
+                "start": 10205,
+                "end": 10214
               }
             }
           },
@@ -3839,8 +4349,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10323,
-                  "end": 10373
+                  "start": 10214,
+                  "end": 10264
                 }
               }
             }
@@ -3855,8 +4365,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 10373,
-                "end": 10774
+                "start": 10264,
+                "end": 10665
               }
             }
           },
@@ -3873,8 +4383,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10774,
-                  "end": 10807
+                  "start": 10665,
+                  "end": 10698
                 }
               }
             }
@@ -3889,8 +4399,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 10807,
-                "end": 10935
+                "start": 10698,
+                "end": 10826
               }
             }
           },
@@ -3907,8 +4417,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10935,
-                  "end": 10972
+                  "start": 10826,
+                  "end": 10863
                 }
               }
             }
@@ -3923,8 +4433,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 10972,
-                "end": 10981
+                "start": 10863,
+                "end": 10872
               }
             }
           },
@@ -3941,8 +4451,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 10981,
-                  "end": 11027
+                  "start": 10872,
+                  "end": 10918
                 }
               }
             }
@@ -3957,8 +4467,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11027,
-                "end": 11146
+                "start": 10918,
+                "end": 11037
               }
             }
           },
@@ -3975,8 +4485,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11146,
-                  "end": 11180
+                  "start": 11037,
+                  "end": 11071
                 }
               }
             }
@@ -3991,8 +4501,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11180,
-                "end": 11189
+                "start": 11071,
+                "end": 11080
               }
             }
           },
@@ -4009,8 +4519,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11189,
-                  "end": 11232
+                  "start": 11080,
+                  "end": 11123
                 }
               }
             }
@@ -4025,8 +4535,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11232,
-                "end": 11351
+                "start": 11123,
+                "end": 11242
               }
             }
           },
@@ -4043,8 +4553,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11351,
-                  "end": 11393
+                  "start": 11242,
+                  "end": 11284
                 }
               }
             }
@@ -4059,8 +4569,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11393,
-                "end": 11402
+                "start": 11284,
+                "end": 11293
               }
             }
           },
@@ -4077,8 +4587,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11402,
-                  "end": 11453
+                  "start": 11293,
+                  "end": 11344
                 }
               }
             }
@@ -4093,8 +4603,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11453,
-                "end": 11572
+                "start": 11344,
+                "end": 11463
               }
             }
           },
@@ -4111,8 +4621,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11572,
-                  "end": 11603
+                  "start": 11463,
+                  "end": 11494
                 }
               }
             }
@@ -4127,8 +4637,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11603,
-                "end": 11612
+                "start": 11494,
+                "end": 11503
               }
             }
           },
@@ -4145,8 +4655,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11612,
-                  "end": 11652
+                  "start": 11503,
+                  "end": 11543
                 }
               }
             }
@@ -4161,8 +4671,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11652,
-                "end": 11771
+                "start": 11543,
+                "end": 11662
               }
             }
           },
@@ -4179,8 +4689,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11771,
-                  "end": 11812
+                  "start": 11662,
+                  "end": 11703
                 }
               }
             }
@@ -4195,8 +4705,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11812,
-                "end": 11821
+                "start": 11703,
+                "end": 11712
               }
             }
           },
@@ -4213,8 +4723,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11821,
-                  "end": 11871
+                  "start": 11712,
+                  "end": 11762
                 }
               }
             }
@@ -4229,8 +4739,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 11871,
-                "end": 11990
+                "start": 11762,
+                "end": 11881
               }
             }
           },
@@ -4247,8 +4757,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 11990,
-                  "end": 12027
+                  "start": 11881,
+                  "end": 11918
                 }
               }
             }
@@ -4263,8 +4773,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 12027,
-                "end": 12036
+                "start": 11918,
+                "end": 11927
               }
             }
           },
@@ -4281,8 +4791,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 12036,
-                  "end": 12082
+                  "start": 11927,
+                  "end": 11973
                 }
               }
             }
@@ -4290,6 +4800,686 @@
           {
             "output": {
               "start": 12364,
+              "end": 13391
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 11973,
+                "end": 13000
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 13391,
+              "end": 13462
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/floorPlan",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 13000,
+                  "end": 13048
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 13462,
+              "end": 13602
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 13048,
+                "end": 13188
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 13602,
+              "end": 13631
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/studyAspects",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 13188,
+                  "end": 13232
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 13631,
+              "end": 15175
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 13232,
+                "end": 14776
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 15175,
+              "end": 15241
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/wallCabinet",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 14776,
+                  "end": 14826
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 15241,
+              "end": 15486
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 14826,
+                "end": 15071
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 15486,
+              "end": 15536
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/tallUnit",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 15071,
+                  "end": 15118
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 15536,
+              "end": 15760
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 15118,
+                "end": 15342
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 15760,
+              "end": 15838
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/sinkBase",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 15342,
+                  "end": 15389
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 15838,
+              "end": 16073
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 15389,
+                "end": 15624
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 16073,
+              "end": 16134
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/twoDoorCabinet",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 15624,
+                  "end": 15677
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 16134,
+              "end": 16385
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 15677,
+                "end": 15928
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 16385,
+              "end": 16465
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/moduleComposition",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 15928,
+                  "end": 15984
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 16465,
+              "end": 17468
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 15984,
+                "end": 16987
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 17468,
+              "end": 17519
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/panels",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 16987,
+                  "end": 17032
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 17519,
+              "end": 17972
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 17032,
+                "end": 17485
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 17972,
+              "end": 18042
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/platform",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 17485,
+                  "end": 17532
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 18042,
+              "end": 18494
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 17532,
+                "end": 17984
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 18494,
+              "end": 18553
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/repeatedModules",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 17984,
+                  "end": 18038
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 18553,
+              "end": 18990
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 18038,
+                "end": 18475
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 18990,
+              "end": 19056
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/sheetCutting",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 18475,
+                  "end": 18526
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 19056,
+              "end": 19550
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 18526,
+                "end": 19020
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 19550,
+              "end": 19610
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/spaceStudy",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 19020,
+                  "end": 19069
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 19610,
+              "end": 20075
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 19069,
+                "end": 19534
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 20075,
+              "end": 20138
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/inspection",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 19534,
+                  "end": 19583
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 20138,
+              "end": 22599
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 19583,
+                "end": 22044
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 22599,
+              "end": 22677
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/finishSamples",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 22044,
+                  "end": 22096
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 22677,
+              "end": 22895
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 22096,
+                "end": 22314
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 22895,
+              "end": 22965
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/linearHandles",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 22314,
+                  "end": 22366
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 22965,
+              "end": 23179
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 22366,
+                "end": 22580
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 23179,
+              "end": 23255
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/knobHandles",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 22580,
+                  "end": 22630
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 23255,
+              "end": 28819
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 22630,
+                "end": 28194
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 28819,
+              "end": 28852
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/receivingOptions",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 28194,
+                  "end": 28242
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 28852,
+              "end": 30267
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 28242,
+                "end": 29657
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 30267,
+              "end": 30336
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/images/closingRoom",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 29657,
+                  "end": 29707
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 30336,
+              "end": 30898
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 29707,
+                "end": 30269
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 30898,
+              "end": 30942
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/launchNotice",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 30269,
+                  "end": 30313
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 30942,
+              "end": 31055
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/how-it-works.page.html",
+              "range": {
+                "start": 30313,
+                "end": 30426
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 31055,
+              "end": 31087
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/publicPages/howItWorks/launchDuration",
+              "template": {
+                "path": "architecture/pages/how-it-works.page.html",
+                "range": {
+                  "start": 30426,
+                  "end": 30472
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 31087,
               "end": 32361
             },
             "transform": "copy",
@@ -4297,8 +5487,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 12082,
-                "end": 32079
+                "start": 30472,
+                "end": 31746
               }
             }
           },
@@ -4315,8 +5505,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 32079,
-                  "end": 32101
+                  "start": 31746,
+                  "end": 31768
                 }
               }
             }
@@ -4331,8 +5521,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 32101,
-                "end": 32109
+                "start": 31768,
+                "end": 31776
               }
             }
           },
@@ -4349,8 +5539,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 32109,
-                  "end": 32132
+                  "start": 31776,
+                  "end": 31799
                 }
               }
             }
@@ -4365,8 +5555,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 32132,
-                "end": 32153
+                "start": 31799,
+                "end": 31820
               }
             }
           },
@@ -4383,8 +5573,8 @@
               "template": {
                 "path": "architecture/pages/how-it-works.page.html",
                 "range": {
-                  "start": 32153,
-                  "end": 32177
+                  "start": 31820,
+                  "end": 31844
                 }
               }
             }
@@ -4399,8 +5589,8 @@
               "kind": "page",
               "path": "architecture/pages/how-it-works.page.html",
               "range": {
-                "start": 32177,
-                "end": 32515
+                "start": 31844,
+                "end": 32182
               }
             }
           }

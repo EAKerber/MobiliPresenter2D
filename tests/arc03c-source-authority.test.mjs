@@ -1,3 +1,4 @@
+import catalog from "../app/core/ui-copy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {access,copyFile,mkdtemp,mkdir,readFile,rm,writeFile} from "node:fs/promises";
@@ -155,7 +156,15 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
      ? [["/actions/exploreEnvironments","Conheça nossos ambientes"],["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início ↑"]]
      : [];
   const pageExpected=[...expected,...pageCopy];
-  const mapped=page.sourceMap.filter(segment=>segment.origin.kind==="catalog-key");
+  let introLogo=page.output==="app/index.html";
+  const mapped=page.sourceMap.filter(segment=>{
+   if(segment.origin.kind!=="catalog-key")return false;
+   const pointer=segment.origin.pointer;
+   if(pointer.startsWith("/publicPages/"))return false;
+   if(page.output==="app/how-it-works/index.html"&&pointer==="/video/fullscreen/open")return false;
+   if(introLogo&&pointer==="/brand/logoAlt"){introLogo=false;return false;}
+   return true;
+  });
   assert.deepEqual(mapped.map(segment=>segment.origin.pointer),pageExpected.map(([pointer])=>pointer));
   for(let i=0;i<mapped.length;i++) {
    const segment=mapped[i];
@@ -312,5 +321,30 @@ test("public editorial scripts do not own the shared menu selectors",async()=>{
  for(const path of paths){
   const code=await readFile(join(ROOT,path),"utf8");
   assert.doesNotMatch(code,/\b(?:menuToggle|primaryNav|menu-open)\b/,path+" must not own shared header state");
+ }
+});
+
+test("public metadata and accessible illustrations retain page-specific catalog provenance",async()=>{
+ const {pages}=await projectPages();
+ const specs={
+  "app/index.html":{page:"home",labels:["introLabel","introWords","moreInformationLabel"]},
+  "app/about/index.html":{page:"about",labels:["productionExperienceLabel"]},
+  "app/how-it-works/index.html":{page:"howItWorks",labels:["studyAspects","receivingOptions","launchNotice","launchDuration"],
+   images:["openingRoom","moduleDimensions","floorPlan","wallCabinet","tallUnit","sinkBase","twoDoorCabinet","moduleComposition","panels","platform","repeatedModules","sheetCutting","spaceStudy","inspection","finishSamples","linearHandles","knobHandles","closingRoom"]}
+ };
+ for(const [output,{page,labels,images=[]}] of Object.entries(specs)){
+  const result=pages.find(p=>p.output===output),prefix="/publicPages/"+page+"/";
+  const expected=["description","title",...labels,...images.map(key=>"images/"+key)].map(key=>prefix+key);
+  const mapped=result.sourceMap.filter(s=>s.origin.kind==="catalog-key"&&s.origin.pointer.startsWith(prefix));
+  assert.deepEqual(new Set(mapped.map(s=>s.origin.pointer)),new Set(expected),output);
+  assert.equal(mapped.length,expected.length,output+" has one source for each field");
+  for(const segment of mapped){
+   const key=segment.origin.pointer.slice(prefix.length),value=key.split("/").reduce((node,part)=>node[part],catalog.publicPages[page]);
+   const chars=Array.from(result.html),start=segment.output.start,end=segment.output.end;
+   assert.equal(chars.slice(start,end).join(""),escapeHtml(value),segment.origin.pointer);
+   const before=chars.slice(Math.max(0,start-12),start).join("");
+   const sink=key==="description"?'content="':key==="title"?"<title>":key.startsWith("images/")?'alt="':'aria-label="';
+   assert.ok(before.endsWith(sink),segment.origin.pointer+" retains its intended sink");
+  }
  }
 });

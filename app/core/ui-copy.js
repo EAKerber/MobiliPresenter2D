@@ -40,6 +40,48 @@
       contactAriaLabel: "Fale conosco pelo WhatsApp",
       contact: "Fale conosco"
     }),
+    publicPages: Object.freeze({
+      home: Object.freeze({
+        description: "Móveis modulares pensados para a vida real.",
+        title: "Casa em Módulos",
+        introLabel: "Casa em Módulos",
+        introWords: "Moderno, inteligente, inovador e econômico",
+        moreInformationLabel: "Mais informações",
+      }),
+      about: Object.freeze({
+        description: "Conheça a trajetória de Volmir e a experiência em produção moveleira que deu origem à Casa em Módulos.",
+        title: "Quem somos | Casa em Módulos",
+        productionExperienceLabel: "Experiência de produção",
+      }),
+      howItWorks: Object.freeze({
+        description: "Entenda como os módulos são planejados, combinados, produzidos e entregues para o seu espaço.",
+        title: "Como funciona | Casa em Módulos",
+        studyAspects: "Aspectos analisados no estudo",
+        receivingOptions: "Duas formas de receber os módulos",
+        launchNotice: "Condição de lançamento e aviso sobre imagens",
+        launchDuration: "Condição especial por três meses",
+        images: Object.freeze({
+          openingRoom: "Render ilustrativo de sala integrada à cozinha, em tons de madeira e luz acolhedora",
+          moduleDimensions: "Ilustração conceitual de módulo inferior para pia e módulo aéreo, com cotas sem medidas numéricas",
+          floorPlan: "Ilustração conceitual de uma planta com medidas e circulação analisadas",
+          wallCabinet: "Render ilustrativo de módulo aéreo cinza com portas e nicho aberto",
+          tallUnit: "Render ilustrativo de uma torre modular cinza alta",
+          sinkBase: "Render ilustrativo de módulo inferior cinza com gavetas, portas, bancada e pia",
+          twoDoorCabinet: "Render ilustrativo de um armário modular cinza de duas portas",
+          moduleComposition: "Ilustração de um módulo individual conectado a uma composição com outros módulos",
+          panels: "Ilustração de chapas concentradas em uma composição",
+          platform: "Ilustração de diferentes composições conectadas a uma plataforma comum",
+          repeatedModules: "Ilustração de módulos repetidos em uma sequência organizada",
+          sheetCutting: "Ilustração de peças organizadas sobre uma chapa, com sobra visível",
+          spaceStudy: "Ilustração de um espaço estudado antes de definir os módulos",
+          inspection: "Ilustração de módulos acompanhados por uma lista de conferência",
+          finishSamples: "Render conceitual de quatro amostras de acabamento em tons claros e madeirados",
+          linearHandles: "Puxadores lineares em diferentes acabamentos: preto, dourado e cromado",
+          knobHandles: "Render conceitual de puxadores tipo botão em preto, cromado, dourado e cobre",
+          closingRoom: "Render ilustrativo de sala integrada à cozinha, com iluminação quente",
+        }),
+      }),
+    }),
     home: Object.freeze({
       hero: Object.freeze({
         eyebrow: "Casa em Módulos",

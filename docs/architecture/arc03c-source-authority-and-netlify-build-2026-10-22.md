@@ -57,3 +57,9 @@ A fonte de cada rota e o comportamento sem JavaScript seguem os limites abaixo. 
 | `/access/manage.html` | `app/access/manage.html` autoral, gestão autorizada no runtime | Aviso de requisito, sem formulário de login |
 
 O teste de autoridade protege as saídas privadas contra alterações do compilador. O gate de navegação verifica as páginas públicas e os avisos das rotas interativas sem scripts em servidor local. A autenticação e os provedores continuam sujeitos aos gates próprios.
+
+### Metadados e alternativas das páginas públicas
+
+Os títulos e descrições de Home, Sobre e Como funciona, os nomes acessíveis de suas regiões e as 18 alternativas das imagens de Como funciona usam o catálogo pt-BR. O compilador grava os valores no HTML e registra a origem por ocorrência. O texto editorial longo continua nas páginas autorais. O Viewer mantém a composição independente.
+
+O teste de autoridade verifica os elementos de destino, os valores escapados e a proveniência. A migração conserva o HTML publicado dessas páginas.
