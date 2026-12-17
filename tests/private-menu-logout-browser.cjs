@@ -22,9 +22,69 @@ const shells = [
 const deferredIdentity = 'let seq=0; const pending=new Map(); let callback;'
   + 'window.__identityFixture={pending:()=>[...pending.keys()],resolve(id,user){const fn=pending.get(id);if(!fn)throw Error("unknown lookup");pending.delete(id);fn(user)},emit(event,user){callback(event,user)}};'
   + 'export function getUser(){return new Promise(resolve=>pending.set(++seq,resolve))} export async function logout(){} export function onAuthChange(listener){callback=listener;return()=>{}}';
+// Build the real private page controllers against a deterministic Identity
+// provider. The browser loads the authored pages and shared menu together.
+const ownershipIdentity = `
+export async function getUser() { return { email: "admin@example.test", roles: ["admin"] }; }
+export function onAuthChange() { return () => {}; }
+export async function logout() {
+  if (++window.__ownership.identityCalls === 1) throw Error("identity unavailable");
+}
+export async function login() {}
+export async function handleAuthCallback() { return null; }
+export async function requestPasswordRecovery() {}
+export async function recoverPassword() {}
+export async function acceptInvite() {}
+export async function updateUser() {}
+`;
+const ownershipBundles = new Map();
+async function buildOwnershipBundles() {
+  const { build } = require("esbuild");
+  for (const [url, entry] of [
+    ["/core/private-navigation.bundle.js", "core/private-navigation.js"],
+    ["/admin/admin.bundle.js", "admin/admin.js"],
+    ["/access/manage.bundle.js", "access/manage.js"],
+  ]) {
+    const result = await build({
+      entryPoints: [path.join(appRoot, entry)], bundle: true, format: "esm",
+      write: false, platform: "browser",
+      plugins: [{ name: "identity-fixture", setup(builder) {
+        builder.onResolve({ filter: /^@netlify\/identity$/ }, () => ({ path: "identity", namespace: "fixture" }));
+        builder.onLoad({ filter: /.*/, namespace: "fixture" }, () => ({ contents: ownershipIdentity, loader: "js" }));
+      } }],
+    });
+    ownershipBundles.set(url, result.outputFiles[0].text);
+  }
+}
+function serveOwnership(request, response, target) {
+  if (target.searchParams.has("ownership") && ["/admin.html", "/access/manage.html"].includes(target.pathname)) {
+    const file = target.pathname === "/admin.html" ? "admin.html" : "access/manage.html";
+    response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+    response.end(fs.readFileSync(path.join(appRoot, file)));
+    return true;
+  }
+  if (ownershipBundles.has(target.pathname)) {
+    response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" });
+    response.end(ownershipBundles.get(target.pathname));
+    return true;
+  }
+  if (["/api/configuration", "/api/access/grants"].includes(target.pathname)) {
+    response.writeHead(503, { "Content-Type": "application/json" });
+    response.end('{"error":"fixture unavailable"}');
+    return true;
+  }
+  if (target.pathname.endsWith(".html")) return false;
+  const filename = path.resolve(appRoot, "." + target.pathname);
+  if (!filename.startsWith(appRoot + path.sep) || !fs.existsSync(filename) || !fs.statSync(filename).isFile()) return false;
+  const types = { ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".png": "image/png", ".ico": "image/x-icon", ".svg": "image/svg+xml" };
+  response.writeHead(200, { "Content-Type": types[path.extname(filename)] || "application/octet-stream" });
+  fs.createReadStream(filename).pipe(response);
+  return true;
+}
 let logoutRequests = 0;
 const server = http.createServer((request, response) => {
   const target = new URL(request.url, "http://127.0.0.1");
+  if (serveOwnership(request, response, target)) return;
   const shell = shells.find(item => item.route === target.pathname);
   if (shell) {
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
@@ -225,7 +285,42 @@ async function verifyHeaderSessions(browser, origin) {
   }
 }
 
+async function verifyPageLogoutOwnership(browser, origin) {
+  for (const route of ["/admin.html", "/access/manage.html"]) {
+    const context = await browser.newContext();
+    await context.addInitScript(() => { window.__ownership = { identityCalls: 0 }; });
+    const page = await context.newPage();
+    let requests = 0;
+    await page.route("**/api/access/session/logout", async request => {
+      requests += 1;
+      await request.fulfill({ status: requests === 1 ? 503 : 200, contentType: "application/json", body: "{}" });
+    });
+    await page.goto(origin + route + "?ownership=1", { waitUntil: "networkidle" });
+    await page.locator("[data-private-menu-toggle]").click();
+    const button = page.locator("#logoutButton");
+    const status = page.locator("[data-private-account] [role=status]");
+    await button.waitFor({ state: "visible" });
+    await button.click();
+    await status.waitFor({ state: "visible" });
+    assert.equal(requests, 1, route + " one owner on session failure");
+    assert.equal(await page.evaluate(() => window.__ownership.identityCalls), 0);
+    assert.equal(new URL(page.url()).pathname, route);
+    await button.click();
+    await page.waitForFunction(() => window.__ownership.identityCalls === 1);
+    await status.waitFor({ state: "visible" });
+    assert.equal(requests, 2, route + " one request per retry");
+    assert.equal(new URL(page.url()).pathname, route);
+    await button.click();
+    const destination = route === "/admin.html" ? origin + "/" : origin + "/admin.html?returnTo=%2Faccess%2Fmanage.html";
+    await page.waitForURL(destination);
+    assert.equal(requests, 3, route + " no duplicate session revocation");
+    await context.close();
+    console.log(route + " shared logout ownership: PASS");
+  }
+}
+
 async function main() {
+  await buildOwnershipBundles();
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const origin = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch({ headless: true });
@@ -269,6 +364,7 @@ async function main() {
     await identityContext.close();
     console.log("private Identity logout recovery browser: PASS");
     await verifyHeaderSessions(browser, origin);
+    await verifyPageLogoutOwnership(browser, origin);
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

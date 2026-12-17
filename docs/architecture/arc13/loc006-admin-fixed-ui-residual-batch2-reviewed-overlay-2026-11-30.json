@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
-      "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+      "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
     }
   },
   "taxonomy": [
@@ -37,11 +37,11 @@
   },
   "items": [
     {
-      "id": "f66d7959a31c1518",
+      "id": "9e36b61583d02567",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 152,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 150,
         "column": 3,
         "sink": "property:textContent",
         "expression": "message",
@@ -57,11 +57,11 @@
       }
     },
     {
-      "id": "dcda24dc17164439",
+      "id": "8d41be42056450de",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 237,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 235,
         "column": 23,
         "sink": "helper:setMessage",
         "expression": "successMessage",
@@ -77,11 +77,11 @@
       }
     },
     {
-      "id": "ea789e2a7d62b035",
+      "id": "4477a4280f6cc151",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 354,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 352,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "formatAdminCopy(nominalDimensionsCopy.axisAriaLabel, { module: label, axis: axisLabel })",
@@ -97,11 +97,11 @@
       }
     },
     {
-      "id": "3d66ab842b6fd153",
+      "id": "8edce7f42279d341",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 367,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 365,
         "column": 3,
         "sink": "property:title",
         "expression": "hierarchyEditorCopy.moveUpAriaLabel.replace(\"{item}\", () => label)",
@@ -117,11 +117,11 @@
       }
     },
     {
-      "id": "a0c64b1b2ec74d34",
+      "id": "68fea6c7af9bcfdd",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 368,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 366,
         "column": 3,
         "sink": "call:setAttribute",
         "expression": "up.title",
@@ -137,11 +137,11 @@
       }
     },
     {
-      "id": "5d93a68100052390",
+      "id": "27561fd6ff8f9ed5",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 374,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 372,
         "column": 3,
         "sink": "property:title",
         "expression": "hierarchyEditorCopy.moveDownAriaLabel.replace(\"{item}\", () => label)",
@@ -157,11 +157,11 @@
       }
     },
     {
-      "id": "d54b492d9dbef6ab",
+      "id": "bb11541ccec5e520",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 375,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 373,
         "column": 3,
         "sink": "call:setAttribute",
         "expression": "down.title",
@@ -177,11 +177,11 @@
       }
     },
     {
-      "id": "a638a757036e15b0",
+      "id": "4d6c8360de115bff",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 438,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 436,
         "column": 3,
         "sink": "property:textContent",
         "expression": "hierarchyEditorCopy.choiceOptionsSummary.replace(\"{count}\", String(availableCount))",
@@ -197,11 +197,11 @@
       }
     },
     {
-      "id": "25003b65625b4ef0",
+      "id": "d49253c6969c24c7",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 552,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 550,
         "column": 5,
         "sink": "property:textContent",
         "expression": "value",
@@ -217,11 +217,11 @@
       }
     },
     {
-      "id": "c65cfb04ca7d2863",
+      "id": "9f05f0edb58b1d95",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 896,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 894,
         "column": 49,
         "sink": "property:textContent",
         "expression": "formatAdminCopy(objectAssetsCopy.heading, { item: label })",
@@ -237,11 +237,11 @@
       }
     },
     {
-      "id": "03ff8f208be451ae",
+      "id": "81bdb5989a1d6439",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 912,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 910,
         "column": 77,
         "sink": "property:alt",
         "expression": "formatAdminCopy(objectAssetsCopy.previewAlt, { asset: title, item: label })",
@@ -257,11 +257,11 @@
       }
     },
     {
-      "id": "91b3c4b7b2b34eed",
+      "id": "5007addb4c0e39f8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 948,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 946,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "formatAdminCopy(finishAvailabilityCopy.customerAvailabilityAriaLabel, { finish: source.label })",
@@ -277,11 +277,11 @@
       }
     },
     {
-      "id": "aa8e47fe2d52b482",
+      "id": "ded5dc7f9a6390eb",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 956,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 954,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "formatAdminCopy(finishAvailabilityCopy.scopeAriaLabel, { finish: source.label })",
@@ -297,11 +297,11 @@
       }
     },
     {
-      "id": "7665dd90df7d9788",
+      "id": "09c2f2c29e22457d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 976,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 974,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatAdminCopy(finishAvailabilityCopy.moduleOptionsAriaLabel, { finish: source.label })",
@@ -317,11 +317,11 @@
       }
     },
     {
-      "id": "1453c4b4e7b9ba5c",
+      "id": "5be5a645cfa1b2f0",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1054,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1052,
         "column": 105,
         "sink": "property:textContent",
         "expression": "text",
@@ -337,11 +337,11 @@
       }
     },
     {
-      "id": "7ec4533f432fea28",
+      "id": "16ee6788514a3edd",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1092,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1090,
         "column": 160,
         "sink": "property:alt",
         "expression": "materialAvailabilityCopy.texturePreviewAlt.replace(\"{material}\", () => material.label)",
@@ -357,11 +357,11 @@
       }
     },
     {
-      "id": "0f13fb7d490f6bc5",
+      "id": "b195153ce6f83d35",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1351,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1349,
         "column": 7,
         "sink": "property:textContent",
         "expression": "publicLabel",
@@ -377,11 +377,11 @@
       }
     },
     {
-      "id": "f8c063020bd899b7",
+      "id": "8af4a1c210b2db53",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1359,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1357,
         "column": 9,
         "sink": "call:setAttribute",
         "expression": "formatAdminCopy(pricingEditorCopy.typeAriaLabel, { label: publicLabel })",
@@ -397,11 +397,11 @@
       }
     },
     {
-      "id": "7b473786a2c09e49",
+      "id": "c219c42a84b9773d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1382,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1380,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatAdminCopy(pricingEditorCopy.valueAriaLabel, { label: publicLabel })",
@@ -417,11 +417,11 @@
       }
     },
     {
-      "id": "22ea74ea1a7da515",
+      "id": "31619feba5792349",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1392,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1390,
         "column": 9,
         "sink": "property:textContent",
         "expression": "pricingBasisLabels[rule.basis] || `Base: ${rule.basis}`",
@@ -437,11 +437,11 @@
       }
     },
     {
-      "id": "b6192ba31783575d",
+      "id": "c2bee1b258013b0c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1753,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1750,
         "column": 3,
         "sink": "property:textContent",
         "expression": "user.email || adminShellCopy.header.userFallback",
@@ -468,5 +468,106 @@
       "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
     },
     "scope": "Selected text expressions, owners and routes were revalidated against the regenerated inventory. One initialization error message moved with the identity guard; its reviewed disposition is unchanged. Older configuration and identity responses cannot reopen or overwrite the editor."
-  }
+  },
+  "sourceRevalidations": [
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+        "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      },
+      "current": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "selectedCount": 21,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines.",
+      "selectedIdChanges": [
+        {
+          "previous": "f66d7959a31c1518",
+          "current": "9e36b61583d02567"
+        },
+        {
+          "previous": "dcda24dc17164439",
+          "current": "8d41be42056450de"
+        },
+        {
+          "previous": "ea789e2a7d62b035",
+          "current": "4477a4280f6cc151"
+        },
+        {
+          "previous": "3d66ab842b6fd153",
+          "current": "8edce7f42279d341"
+        },
+        {
+          "previous": "a0c64b1b2ec74d34",
+          "current": "68fea6c7af9bcfdd"
+        },
+        {
+          "previous": "5d93a68100052390",
+          "current": "27561fd6ff8f9ed5"
+        },
+        {
+          "previous": "d54b492d9dbef6ab",
+          "current": "bb11541ccec5e520"
+        },
+        {
+          "previous": "a638a757036e15b0",
+          "current": "4d6c8360de115bff"
+        },
+        {
+          "previous": "25003b65625b4ef0",
+          "current": "d49253c6969c24c7"
+        },
+        {
+          "previous": "c65cfb04ca7d2863",
+          "current": "9f05f0edb58b1d95"
+        },
+        {
+          "previous": "03ff8f208be451ae",
+          "current": "81bdb5989a1d6439"
+        },
+        {
+          "previous": "91b3c4b7b2b34eed",
+          "current": "5007addb4c0e39f8"
+        },
+        {
+          "previous": "aa8e47fe2d52b482",
+          "current": "ded5dc7f9a6390eb"
+        },
+        {
+          "previous": "7665dd90df7d9788",
+          "current": "09c2f2c29e22457d"
+        },
+        {
+          "previous": "1453c4b4e7b9ba5c",
+          "current": "5be5a645cfa1b2f0"
+        },
+        {
+          "previous": "7ec4533f432fea28",
+          "current": "16ee6788514a3edd"
+        },
+        {
+          "previous": "0f13fb7d490f6bc5",
+          "current": "b195153ce6f83d35"
+        },
+        {
+          "previous": "f8c063020bd899b7",
+          "current": "8af4a1c210b2db53"
+        },
+        {
+          "previous": "7b473786a2c09e49",
+          "current": "c219c42a84b9773d"
+        },
+        {
+          "previous": "22ea74ea1a7da515",
+          "current": "31619feba5792349"
+        },
+        {
+          "previous": "b6192ba31783575d",
+          "current": "c2bee1b258013b0c"
+        }
+      ]
+    }
+  ]
 }

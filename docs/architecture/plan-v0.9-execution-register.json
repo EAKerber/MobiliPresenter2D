@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T11:13:27Z",
+  "updatedAt": "2026-12-17T11:23:34Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1403,6 +1403,11 @@
           "source": "Residual DOM-012 browser candidate; historical exact workflow_dispatch runs #47764980942 and #47765406275",
           "sha": "c819c03d04ffd8c5db45491ccf0a8288ee2d066c",
           "detail": "Historical candidate test blob 8c11650b8eb116ddb71a9087b07969a54a69daff is identical at residual branch head d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1. GitHub Actions runs completed successfully at their exact historical heads; crosswalk records 12/12 public-failure cases, including legacy schema price, unknown module key, width above 5000 mm, and unavailable selected finish. The same blob is proposed on development base e399806ba249f67bfa3e0e2d82c38a1bc73dca39. This is candidate preservation and historical browser evidence, not a newly validated integration; require exact-head gates. No runtime, hosted Identity/Blob, Production or status change."
+        },
+        {
+          "source": "app/core/private-navigation.js",
+          "sha": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
+          "detail": "Local real-page browser assertions cover Admin and Access shared logout ownership, one scoped-session revocation per attempt, provider failure and retry, and destination allowlist. Synthetic Identity and loopback responses do not prove hosted behavior."
         }
       ],
       "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
@@ -2430,9 +2435,14 @@
           "source": "app/core/private-navigation.js",
           "sha": "8a5c6ba64046508dac25eff584053b9f86b57f8d",
           "detail": "Private logout now waits for scoped-session revocation and Identity logout, reports failures without redirecting, and coalesces repeated clicks. Local fake-provider and browser tests cover failure, retry and successful navigation. Hosted Identity remains unverified."
+        },
+        {
+          "source": "app/core/private-navigation.js",
+          "sha": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
+          "detail": "Private logout is a shared navigation responsibility across Config, Admin and Access; page controllers no longer independently mutate the logout control or issue revocation. Real-page browser tests cover session failure, provider failure and retry without duplicate requests. Hosted Identity remains unverified."
         }
       ],
-      "nextAction": "Continue remaining private header ownership and hosted session validation. Local shared logout failure, retry and duplicate-click behavior are covered; page-owned controls remain separate."
+      "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
     },
     {
       "order": 37,
@@ -4450,9 +4460,14 @@
           "source": "app/core/private-navigation.js",
           "sha": "8a5c6ba64046508dac25eff584053b9f86b57f8d",
           "detail": "Private logout now waits for scoped-session revocation and Identity logout, reports failures without redirecting, and coalesces repeated clicks. Local fake-provider and browser tests cover failure, retry and successful navigation. Hosted Identity remains unverified."
+        },
+        {
+          "source": "app/core/private-navigation.js",
+          "sha": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
+          "detail": "Shared private navigation owns the logout control on Config, Admin and Access. Page controllers no longer bypass session or Identity failure handling. Real authored Admin and Access pages with bundled controllers and a synthetic Identity provider verify one revocation per attempt, retry and the allowed redirect; shared header and temporary-session tests remain separate from hosted Identity."
         }
       ],
-      "nextAction": "Continue remaining private header ownership and hosted session validation. Local shared logout failure, retry and duplicate-click behavior are covered; page-owned controls remain separate."
+      "nextAction": "Preserve shared private header and logout ownership across the three private routes. Continue hosted Identity and any page-owned controls separately."
     },
     {
       "order": 88,
