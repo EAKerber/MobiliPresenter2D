@@ -68,12 +68,17 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
    await context.close();
   }
   const paths=["app/styles.css","app/app.js","app/config/index.html","app/data/presentation-policy-defaults.js","app/core/presentation-contract.js","app/core/published-buyer-projection.js","tests/ci/local-buyer-config-server.mjs"];
-  const git=(...args)=>execFileSync("git",args,{encoding:"utf8"}).trim();
+  const git=(...args)=>execFileSync("git",["-c","safe.directory="+process.cwd(),...args],{encoding:"utf8"}).trim();
   const report={source:{commit:git("rev-parse","HEAD"),blobs:Object.fromEntries(paths.map(p=>[p,git("rev-parse","HEAD:"+p)]))},scope:"Local Chromium synthetic published configuration; sampled painted backdrop under text bounding rectangles, 2px grid. Text fill hidden for backdrop capture. Conservative geometric samples, not WCAG certification.",states};
   const path=process.argv[2]; if(!path)throw Error("Pass a .json.gz output path");
   require("node:fs").writeFileSync(path,require("node:zlib").gzipSync(Buffer.from(JSON.stringify(report)+"\n")));
   const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,step:s.step,scroll:s.scroll})));
   if(!rows.length || states.length!==24)throw Error("Incomplete painted sample");
+  for(const theme of ["light","dark"])for(const surface of ["navigation","dock"]){
+   if(!rows.some(r=>r.theme===theme&&r.surface===surface&&r.samples>0))throw Error("Missing painted coverage: "+theme+"/"+surface);
+  }
+  const failures=rows.filter(r=>!r.samples||!Number.isFinite(r.min)||r.min<r.threshold);
+  if(failures.length)throw Error("Painted backdrop contrast below threshold: "+JSON.stringify(failures.slice(0,8)));
   console.log(JSON.stringify({states:states.length,rows:rows.length,below:rows.filter(x=>x.min<x.threshold).length,worst:rows.sort((a,b)=>a.min-b.min).slice(0,8).map(({text,min,max,threshold,width,theme,surface})=>({text,min,max,threshold,width,theme,surface})),path}));
  }finally{if(browser)await browser.close();server.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});

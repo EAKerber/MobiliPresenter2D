@@ -385,6 +385,7 @@ html[data-layout-profile="compact"] .viewer-card__footer { align-items: flex-sta
   font-size: 12px; font-weight: 650; overflow: hidden;
 }
 .flow-step > span:first-child { display: inline-grid; place-items: center; width: 20px; height: 20px; margin-right: 6px; border-radius: 50%; border: 1px solid currentColor; font-size: 11px; }
+html:not([data-theme="light"]) .flow-step:not(.is-active) > span:first-child { color: var(--accent-strong); }
 .flow-step__label { display: inline-block; min-width: 0; max-width: calc(100% - 32px); overflow: hidden; vertical-align: middle; white-space: nowrap; text-overflow: ellipsis; }
 .flow-step.is-active { border-color: rgba(203, 188, 170, .7); background: rgba(203, 188, 170, .14); color: var(--text); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
