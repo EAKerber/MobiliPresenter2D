@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T05:39:08.304Z",
+  "updatedAt": "2026-12-17T05:56:00.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3190,9 +3190,9 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "approvalPublication": "partial",
       "evidence": [
         {
           "source": "tests/ui-theme-contract.cjs + tests/ui-theme-browser.cjs, Configurator light logo regression candidate",
@@ -3230,9 +3230,14 @@
           "source": "Shared theme brand loading guard and browser regression candidate",
           "sha": "07853c8300347c389b8e3bf5a776427834287587",
           "detail": "A troca de tema ocultava o risco de o navegador conservar a imagem anterior sobre o novo fundo enquanto o ativo carregava. O candidato oculta temporariamente a imagem anterior até carregar a variante correta, cancela trocas superadas e usa o texto alternativo em falha. Simulação local de carregamento lento, troca rápida e erro passou. O gate de navegador testa o atraso no Configurador. A captura original autenticada ainda não foi reproduzida."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/951",
+          "sha": "47eac41e960aef7243c65b7e542a88a878149813",
+          "detail": "Selective main promotion of the shared brand loading guard and theme tests passed exact-head gates. Production deploy 6b23786eeebaaea92d57a104 published main at 6914cc6; the public ui-theme.js blob matches 07853c8. The original authenticated screenshot was not reproduced. Slot-specific geometry remains independent."
         }
       ],
-      "nextAction": "Confirmar o gate de navegador da troca lenta e preservar as dimensões específicas de cada slot. A origem da captura autenticada permanece sem confirmação. Avaliar a promoção pontual à main pelos critérios de publicação."
+      "nextAction": "The shared theme fix is published. Retain contextual slot geometry and obtain any remaining visual approval for the original authenticated capture before closing the full ID."
     },
     {
       "order": 62,
@@ -3344,11 +3349,11 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "unknown",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -3357,9 +3362,14 @@
           "detail": [
             "PR #839 adicionou estados, conteúdo, fechamento, teclado/foco e reposicionamento ao gate existente; Chromium/WebKit passaram no SHA exato e squash 2a8aa7b integrou em development. Cobertura focada em 768px/tema claro mais resize para 390px; faltam outros contextos e estabilidade visual."
           ]
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "7098b7a7cd3f11e285e3d937bafbeece637d270c",
+          "detail": "The existing browser gate covers light and dark at mobile, tablet and desktop. It checks one panel, active card and heading, row placement and bounds, keyboard focus, close and resize round trips. The PR must pass exact-head local and hosted gates before integration."
         }
       ],
-      "nextAction": "Completar o DoD com os demais contextos de viewport/tema necessários e estabilidade visual, sem criar outro workflow."
+      "nextAction": "Preserve the existing single-panel behavior. Assess selective main promotion against its own test baseline and retain the exact browser evidence."
     },
     {
       "order": 67,
@@ -3700,7 +3710,7 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3728,9 +3738,14 @@
           "source": "Published pricing rules and selected-price fail-closed candidate",
           "sha": "a8aa890dfc19b2bc82722a855afe9faa7441c128",
           "detail": "O cálculo rejeita preços selecionados ausentes ou inválidos em bases, acabamentos, puxadores, ajustes locais e globais. O renderer deixa de inserir preço zero para puxadores ausentes. As assertions do core foram executadas localmente com dados reais e casos sintéticos. Valores zero explícitos continuam válidos. O scanner ARC-13 confirmou os mesmos sinks. O gate exato do candidato ainda precisa concluir."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/953",
+          "sha": "6914cc62781e70027dc886ed451d9f4e3f0c9c65",
+          "detail": "Selective main promotion of #949/#952 passed exact-head gates. Missing or invalid selected price rules return unavailable, explicit zero remains valid, and handle display delegates exact cent allocation to the core. Production deploy 6b23786eeebaaea92d57a104 and public pricing source were verified. This does not close the broader consumer and storage boundaries."
         }
       ],
-      "nextAction": "Confirmar os gates do candidato e os consumidores de preço restantes. Manter separados o contrato de cálculo, a projeção pública e a prova hospedada de publicação."
+      "nextAction": "Retain the validated price-rule and cent-allocation boundaries. Continue the remaining consumer and compatibility obligations separately, including hosted publication/storage where applicable."
     },
     {
       "order": 79,
@@ -4468,7 +4483,7 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4481,9 +4496,14 @@
           "source": "Published pricing rules and selected-price fail-closed candidate",
           "sha": "a8aa890dfc19b2bc82722a855afe9faa7441c128",
           "detail": "O cálculo rejeita preços selecionados ausentes ou inválidos em bases, acabamentos, puxadores, ajustes locais e globais. O renderer deixa de inserir preço zero para puxadores ausentes. As assertions do core foram executadas localmente com dados reais e casos sintéticos. Valores zero explícitos continuam válidos. O scanner ARC-13 confirmou os mesmos sinks. O gate exato do candidato ainda precisa concluir."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/953",
+          "sha": "6914cc62781e70027dc886ed451d9f4e3f0c9c65",
+          "detail": "Selective main promotion of #949/#952 passed exact-head gates. Missing or invalid selected price rules return unavailable, explicit zero remains valid, and handle display delegates exact cent allocation to the core. Production deploy 6b23786eeebaaea92d57a104 and public pricing source were verified. This does not close the broader consumer and storage boundaries."
         }
       ],
-      "nextAction": "Confirmar a integração da fronteira de preço e continuar verificando os demais renderers de apresentação e consumidores."
+      "nextAction": "Retain the validated price-rule and cent-allocation boundaries. Continue the remaining consumer and compatibility obligations separately, including hosted publication/storage where applicable."
     },
     {
       "order": 93,
@@ -5391,14 +5411,20 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/950",
+          "sha": "c957fe9f44084f1ed8aeb9379b8e9e77cb90699e",
+          "detail": "At 9e9e235, jobs 154070056655, 154070055409 and 154070054622 failed on a missing style fixture (fixture_failure). At 5a7caf8, job 154071125919 correctly rejected the stale ui-theme reviewed blob (test_bug in candidate provenance). The final c957fe9 head passed. The failures had distinct causes and were corrected; no same-SHA intermittent failure is established."
+        }
+      ],
+      "nextAction": "Use exact-head logs to classify recurring failures. The #950 fixture and stale reviewed-source pin were corrected on the same PR; extend classification only where recurring evidence remains."
     },
     {
       "order": 115,
