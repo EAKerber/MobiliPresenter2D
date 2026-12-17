@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-08T03:33:27.046Z",
+  "updatedAt": "2026-12-17T03:16:08.672Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3301,9 +3301,16 @@
           "detail": [
             "Token de versão protege seleção contra carga antiga; gate atual não cobre corrida de seleção, falha/decode fora de ordem ou CTA indisponível."
           ]
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "625627d01fcbc15d5a07ea2540677fe115b08675",
+          "detail": [
+            "Candidato amplia o gate existente com decodes reordenados, falha tardia, fallback e disponibilidade do CTA. A execução nos navegadores e a integração ainda exigem readback no head exato."
+          ]
         }
       ],
-      "nextAction": "Adicionar ao gate atual uma prova representativa para seleção rápida e falha/decode fora de ordem, preservando o token de versão."
+      "nextAction": "Confirmar os gates de navegador no head candidato e a integração em development; reconciliar o DoD restante e main separadamente."
     },
     {
       "order": 66,
