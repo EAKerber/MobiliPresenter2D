@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
-      "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+      "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "sourceSha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "sourceSha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "sourceSha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -143,6 +143,19 @@
           "current": "2f8b0162f07702b6"
         }
       ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "current": {
+        "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+        "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      },
+      "selectedCount": 3,
+      "scope": "Selected source lines, text expressions, owners and routes remain identical. Only draft handling for hierarchy width and component changed outside the reviewed text sinks."
     }
   ]
 }

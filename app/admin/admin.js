@@ -1876,24 +1876,27 @@ stagesList.addEventListener("change", (event) => {
     return;
   }
 
+  // Keep scalar selections in the draft even while another label is being
+  // edited. The complete hierarchy is validated before publication.
   const groupSpan = event.target.closest("[data-group-span]");
   if (groupSpan) {
     const [stageId, groupId] = groupSpan.dataset.groupSpan.split("|");
-    const candidate = structuredClone(model);
-    const group = candidate.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
-    if (group) group.columnSpan = Number(groupSpan.value);
-    commitHierarchy(candidate);
+    const group = model.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
+    const span = Number(groupSpan.value);
+    if (group && hierarchyCore.COLUMN_SPANS.includes(span)) group.columnSpan = span;
+    else if (group) groupSpan.value = String(group.columnSpan);
     return;
   }
 
   const sectionComponent = event.target.closest("[data-section-component]");
   if (sectionComponent) {
     const [stageId, groupId, sectionId] = sectionComponent.dataset.sectionComponent.split("|");
-    const candidate = structuredClone(model);
-    const group = candidate.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
+    const group = model.stages.find((stage) => stage.id === stageId)?.groups.find((entry) => entry.id === groupId);
     const section = group?.sections.find((entry) => entry.id === sectionId);
-    if (section) section.component = sectionComponent.value;
-    commitHierarchy(candidate);
+    const component = sectionComponent.value;
+    if (section && hierarchyCore.COMPONENTS.includes(component)
+      && presentationCore.componentSupportsBehavior(component, sectionBehavior(section))) section.component = component;
+    else if (section) sectionComponent.value = section.component;
     return;
   }
 

@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T12:29:51Z",
+  "updatedAt": "2026-12-17T12:34:23Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1411,8 +1411,13 @@
         },
         {
           "source": "tests/admin-v5-save-browser.cjs",
-          "sha": "28afcd9b42316a1b0d86b7582c196c413199b837",
-          "detail": "The native Admin browser suite now asserts the complete V5 candidate and readback for authored stage, group and section labels, group span, section component and group order. Draft edits perform no write; a single explicit save survives reload. Hosted identity and the broader assertion matrix remain separate."
+          "sha": "3fb7a8fa76dafc5eb2a8a807d1c4b3e05137a12e",
+          "detail": "The native Admin browser suite now asserts the complete V5 candidate and readback for authored stage, group and section labels, group span, section component and group order. Draft edits perform no write; a single explicit save survives reload. Hosted identity and the broader assertion matrix remain separate. A regression first reproduced lost width and component choices when another label was temporarily invalid. Scalar selections now remain in the draft and complete validation still runs before publication."
+        },
+        {
+          "source": "app/admin/admin.js",
+          "sha": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+          "detail": "Admin hierarchy width and component selections now update the draft while another label is incomplete. Allowed spans and component behavior remain constrained; complete V5 validation remains required at save. The browser regression verifies the corrected full-document readback."
         }
       ],
       "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
@@ -4097,8 +4102,13 @@
         },
         {
           "source": "tests/admin-v5-save-browser.cjs",
-          "sha": "28afcd9b42316a1b0d86b7582c196c413199b837",
-          "detail": "Local Chromium native V5 fixture verifies stage, group and section labels, group width, compatible section component and group ordering. Changes remain draft-only through re-rendering; one explicit save and full-document readback plus reload preserve the authored hierarchy and unrelated fields. Hosted Identity, Blob persistence and remaining authoring families remain open."
+          "sha": "3fb7a8fa76dafc5eb2a8a807d1c4b3e05137a12e",
+          "detail": "Local Chromium native V5 fixture verifies stage, group and section labels, group width, compatible section component and group ordering. Changes remain draft-only through re-rendering; one explicit save and full-document readback plus reload preserve the authored hierarchy and unrelated fields. Hosted Identity, Blob persistence and remaining authoring families remain open. A regression first reproduced lost width and component choices when another label was temporarily invalid. Scalar selections now remain in the draft and complete validation still runs before publication."
+        },
+        {
+          "source": "app/admin/admin.js",
+          "sha": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+          "detail": "Admin hierarchy width and component selections now update the draft while another label is incomplete. Allowed spans and component behavior remain constrained; complete V5 validation remains required at save. The browser regression verifies the corrected full-document readback."
         }
       ],
       "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
@@ -4816,8 +4826,13 @@
         },
         {
           "source": "tests/admin-v5-save-browser.cjs",
-          "sha": "28afcd9b42316a1b0d86b7582c196c413199b837",
-          "detail": "Local Admin browser proof covers the distinct hierarchy controls for labels, group width, section component and order through native V5 save and reload, preserving unrelated data. Hosted provider behavior and other control families remain open."
+          "sha": "3fb7a8fa76dafc5eb2a8a807d1c4b3e05137a12e",
+          "detail": "Local Admin browser proof covers the distinct hierarchy controls for labels, group width, section component and order through native V5 save and reload, preserving unrelated data. Hosted provider behavior and other control families remain open. A regression first reproduced lost width and component choices when another label was temporarily invalid. Scalar selections now remain in the draft and complete validation still runs before publication."
+        },
+        {
+          "source": "app/admin/admin.js",
+          "sha": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+          "detail": "Admin hierarchy width and component selections now update the draft while another label is incomplete. Allowed spans and component behavior remain constrained; complete V5 validation remains required at save. The browser regression verifies the corrected full-document readback."
         }
       ],
       "nextAction": "Continue as famílias de controles por semântica. A PR #920 cobre preferência inicial de serviço e defaults de acabamento, puxador e pedra até o Buyer renderizado; preserve a distinção entre preferência inicial, disponibilidade da etapa e elegibilidade. Outros controles e aprovações permanecem em aberto."

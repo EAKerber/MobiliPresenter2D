@@ -1609,11 +1609,12 @@ async function main() {
     const nextComponent = authoredSection.component === "choice-cards" ? "choice-grid" : "choice-cards";
     const nextSpan = authoredGroup.columnSpan === 1 ? 2 : 1;
     await page.locator('[data-admin-tab="stages"]').click();
-    await page.locator('[data-stage-label="finishes"]').fill("Acabamentos autorais");
+    await page.locator('[data-stage-label="finishes"]').fill("");
     await page.locator('[data-group-label="finishes|stone"]').fill("Grupo de pedra");
     await page.locator('[data-section-label="finishes|stone|stone-packages"]').fill("Pacotes de pedra");
     await page.locator('[data-section-component="finishes|stone|stone-packages"]').selectOption(nextComponent);
     await page.locator('[data-group-span="finishes|stone"]').selectOption(String(nextSpan));
+    await page.locator('[data-stage-label="finishes"]').fill("Acabamentos autorais");
     await page.locator('[data-move-hierarchy-group="finishes|stone|1"]').click();
     assert.equal(putCount, hierarchyWriteCount, "hierarchy edits remain in the draft");
     assert.deepEqual(current, beforeHierarchyAuthoring, "hierarchy edits cannot mutate stored V5");
