@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T03:16:08.672Z",
+  "updatedAt": "2026-12-17T04:10:29.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3184,6 +3184,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/ui-theme-contract.cjs + tests/ui-theme-browser.cjs, Configurator light logo regression candidate",
+          "sha": "c9bc1aad126eb0eca722a467f32f1927ab9ad9d2",
+          "detail": "O relato identifica a variante de fundo escuro no cabeçalho claro. O ativo público claro foi conferido pelo hash. A correção #919 já está em development e mantém a marca de tinta escura no Configurador. O teste adicional cobre tema claro explícito com preferência escura do sistema e verifica o fundo e o ativo visíveis. A main ainda usa o seletor genérico; a reprodução autenticada em produção permanece sem verificação. CMP-008 segue parcial e a publicação não foi realizada."
+        },
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
           "sha": "8746a750aba39e0e802179a1603610c651f9f022",
