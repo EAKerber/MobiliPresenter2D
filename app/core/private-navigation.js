@@ -60,6 +60,7 @@ if (header) {
     logoutStatus.hidden = true;
     account.append(logoutStatus);
     let activeUser = null;
+    let logoutPending = false;
     const showLogoutFailure = () => {
       logoutStatus.textContent = copy("navigation.logoutFailure", "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
       logoutStatus.hidden = false;
@@ -69,32 +70,29 @@ if (header) {
       logoutButton.classList.add("private-menu__logout");
     } else {
       logoutButton.addEventListener("click", async () => {
-        const temporarySession = activeUser?.temporarySession === true;
-        if (temporarySession) logoutButton.disabled = true;
+        if (logoutPending) return;
+        logoutPending = true;
+        logoutButton.disabled = true;
         logoutStatus.hidden = true;
         logoutStatus.textContent = "";
-        let response = null;
         try {
-          response = await fetch("/api/access/session/logout", {
+          const response = await fetch("/api/access/session/logout", {
             method: "POST",
             credentials: "same-origin",
             cache: "no-store",
             headers: { "Content-Type": "application/json" },
             body: "{}",
           });
+          // Both the scoped session and Identity must finish before redirecting.
+          if (!response.ok) throw new Error("session_revocation_failed");
+          await logout();
+          window.location.assign("/");
         } catch {
-          if (temporarySession) {
-            showLogoutFailure();
-            return;
-          }
-        }
-        // A non-success response cannot establish that the session was revoked.
-        if (temporarySession && response && !response.ok) {
           showLogoutFailure();
-          return;
+        } finally {
+          logoutPending = false;
+          logoutButton.disabled = false;
         }
-        await logout();
-        window.location.assign("/");
       });
     }
 

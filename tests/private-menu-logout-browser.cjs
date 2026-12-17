@@ -57,7 +57,9 @@ const server = http.createServer((request, response) => {
   }
   if (target.pathname === "/identity.js") {
     response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
-    response.end('export async function getUser(){return null} export async function logout(){} export function onAuthChange(){}');
+    response.end('export async function getUser(){return window.__identityLogoutFixture ? {email:"admin@example.test",roles:["admin"]} : null}'
+      + ' export async function logout(){const fixture=window.__identityLogoutFixture;if(fixture && ++fixture.calls===1)throw Error("provider unavailable")}'
+      + ' export function onAuthChange(){}');
     return;
   }
   if (target.pathname === "/private-navigation.js") {
@@ -248,6 +250,24 @@ async function main() {
     assert.equal(logoutRequests, 2);
     await context.close();
     console.log("private temporary logout browser: PASS");
+    const identityContext = await browser.newContext();
+    await identityContext.addInitScript(() => { window.__identityLogoutFixture = { calls: 0 }; });
+    const identityPage = await identityContext.newPage();
+    const identityErrors = [];
+    identityPage.on("pageerror", error => identityErrors.push(error.message));
+    await identityPage.goto(origin + "/access/", { waitUntil: "networkidle" });
+    await identityPage.locator("[data-private-menu-toggle]").click();
+    const identityButton = identityPage.locator("#logoutButton");
+    await identityButton.click();
+    await identityPage.getByRole("status").waitFor({ state: "visible" });
+    assert.equal(new URL(identityPage.url()).pathname, "/access/", "Identity failure does not redirect");
+    assert.equal(await identityButton.isEnabled(), true, "Identity failure can be retried");
+    assert.equal(await identityPage.getByRole("status").textContent(), "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
+    await identityButton.click();
+    await identityPage.waitForURL(origin + "/");
+    assert.deepEqual(identityErrors, [], "provider failure is handled");
+    await identityContext.close();
+    console.log("private Identity logout recovery browser: PASS");
     await verifyHeaderSessions(browser, origin);
   } finally {
     await browser.close();

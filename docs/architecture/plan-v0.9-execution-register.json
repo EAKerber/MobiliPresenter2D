@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T11:06:03Z",
+  "updatedAt": "2026-12-17T11:13:27Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2425,9 +2425,14 @@
           "source": "app/app.js",
           "sha": "ae2abd18416aa75d9351d74ea894fe73d5de7568",
           "detail": "The Buyer validates the complete presentation policy before mutating local configuration state. A browser regression intercepts a structurally valid payload with contradictory Modules roles and verifies the prior policy remains active while the workspace fails closed. This is a local transport-boundary test."
+        },
+        {
+          "source": "app/core/private-navigation.js",
+          "sha": "8a5c6ba64046508dac25eff584053b9f86b57f8d",
+          "detail": "Private logout now waits for scoped-session revocation and Identity logout, reports failures without redirecting, and coalesces repeated clicks. Local fake-provider and browser tests cover failure, retry and successful navigation. Hosted Identity remains unverified."
         }
       ],
-      "nextAction": "Continue remaining runtime consumers and hosted boundaries. The Buyer rejects an invalid presentation policy before changing local state; hosted authorization and publication remain separate."
+      "nextAction": "Continue remaining private header ownership and hosted session validation. Local shared logout failure, retry and duplicate-click behavior are covered; page-owned controls remain separate."
     },
     {
       "order": 37,
@@ -4440,9 +4445,14 @@
           "source": "Exact integrated development readback and candidate assertion map",
           "sha": "061cbba5e16a3bc210d999ed7d45f28c8cc6acfb",
           "detail": "PR #619 exact head 65d6ca74646a9b0821036e48c9d3484ef41114fc passed impact 46228604750 and access 46228604752 (authorization job 141239127925; browser job 141239127710). Three authored header subtrees, seven states each, both stale result races, exact role links, theme independence, Escape focus/outside close and temporary logout retry passed. Integrated development 061cbba5e16a3bc210d999ed7d45f28c8cc6acfb, identical tree 772999a8818ea08fd1bb1b8162f0558612c5d116, cleanup 46228680595 success and branch absent."
+        },
+        {
+          "source": "app/core/private-navigation.js",
+          "sha": "8a5c6ba64046508dac25eff584053b9f86b57f8d",
+          "detail": "Private logout now waits for scoped-session revocation and Identity logout, reports failures without redirecting, and coalesces repeated clicks. Local fake-provider and browser tests cover failure, retry and successful navigation. Hosted Identity remains unverified."
         }
       ],
-      "nextAction": "Review page-owned Admin/Access logout and full-shell boundary separately; no hosted or visual approval inferred."
+      "nextAction": "Continue remaining private header ownership and hosted session validation. Local shared logout failure, retry and duplicate-click behavior are covered; page-owned controls remain separate."
     },
     {
       "order": 88,
