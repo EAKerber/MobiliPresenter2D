@@ -493,3 +493,15 @@ test("configurator module detail copy preserves every catalog fallback", () => {
     assert.equal(call.arguments[1]?.value, catalog[key], key + " preserves its pt-BR fallback");
   }
 });
+
+test("configurator selection, summary and custom stage copy preserve catalog fallbacks", () => {
+  const catalog = require("../../app/core/ui-copy.js").configurator;
+  const scopes = ["selectionState", "summary", "customStage"];
+  const lookups = readSource("app/app.js").filter(node => node.type === "CallExpression" && node.callee.name === "uiCopy");
+  for (const scope of scopes) {
+    const prefix = "configurator." + scope + ".";
+    const calls = lookups.filter(call => call.arguments[0]?.value?.startsWith(prefix));
+    assert.deepEqual([...new Set(calls.map(call => call.arguments[0].value.slice(prefix.length)))].sort(), Object.keys(catalog[scope]).sort());
+    for (const call of calls) assert.equal(call.arguments[1]?.value, catalog[scope][call.arguments[0].value.slice(prefix.length)]);
+  }
+});

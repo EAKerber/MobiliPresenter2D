@@ -169,6 +169,34 @@
         globalStatus: "Cor das frentes atualizada para o conjunto.",
         localStatus: "Acabamento aplicado somente ao módulo selecionado."
       }),
+      selectionState: Object.freeze({
+        eventControlled: "Controlado por um evento da configuração.",
+        blocked: "Requer suporte incluído",
+        included: "Incluído",
+        excluded: "Não incluído"
+      }),
+      summary: Object.freeze({
+        finishAddition: "acabamento +",
+        handleAddition: "puxador rateado +",
+        stoneAddition: "pedra de cooktop +",
+        empty: "Nenhum módulo incluído.",
+        note: "As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.",
+        modules: "Módulos",
+        includedSuffix: " incluído(s).",
+        globalColor: "Cor global",
+        globalColorDetail: " aplicada aos módulos elegíveis.",
+        globalHandle: "Puxador global",
+        globalHandleDetail: " rateado nas frentes dos módulos incluídos.",
+        cooktopStone: "Pedra cooktop",
+        cooktopDetail: "Inclusa no Módulo 02.",
+        globalImpact: "Impacto global aplicado uma única vez à composição."
+      }),
+      customStage: Object.freeze({
+        description: "Escolha os itens desta etapa.",
+        module: "Módulo",
+        optional: "Item opcional",
+        empty: "Inclua itens na administração para preencher esta etapa."
+      }),
       moduleDetail: Object.freeze({
         emptyScene: "Selecione um módulo na cena para abrir sua ficha.",
         selected: "Ficha selecionada: {title}",

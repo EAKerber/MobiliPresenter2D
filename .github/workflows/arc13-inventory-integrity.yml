@@ -185,7 +185,7 @@ jobs:
             assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/admin']);
           }
           const moduleDetailSources = inventory.sourceEntries.filter((entry) =>
-            entry.source === 'app/core/ui-copy.js' && entry.sourceRole === 'fixed-configurator-copy');
+            entry.source === 'app/core/ui-copy.js' && entry.sourceRole === 'fixed-configurator-copy' && entry.valuePath.startsWith('configurator.moduleDetail.'));
           assert.deepEqual(
             moduleDetailSources.map((entry) => entry.valuePath).sort(),
             Object.keys(require('./app/core/ui-copy.js').configurator.moduleDetail)
@@ -195,6 +195,17 @@ jobs:
             assert.equal(source.consumerRefs?.length, 1, source.valuePath + ' has one indexed consumer');
             assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-config-module-detail');
             assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
+          }
+          for (const group of ['selectionState', 'summary', 'customStage']) {
+            const prefix = 'configurator.' + group + '.';
+            const sources = inventory.sourceEntries.filter(entry => entry.source === 'app/core/ui-copy.js' && entry.valuePath?.startsWith(prefix));
+            assert.deepEqual(sources.map(entry => entry.valuePath).sort(),
+              Object.keys(require('./app/core/ui-copy.js').configurator[group]).map(key => prefix + key).sort());
+            for (const source of sources) {
+              assert.equal(source.consumerRefs?.length, 1, source.valuePath + ' has one indexed consumer');
+              assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-config-selection-summary');
+              assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
+            }
           }
           const viewerDetailHeadingSources = inventory.sourceEntries.filter((entry) =>
             entry.source === 'app/core/ui-copy.js'

@@ -310,6 +310,35 @@ const knownCatalogSourcePaths = new Map([
     },
     })),
     ...[
+      ["selectionState","eventControlled",1601,"property:title","override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\""],
+      ["selectionState","blocked",1614,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
+      ["selectionState","included",1614,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
+      ["selectionState","excluded",1614,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
+      ["summary","finishAddition",1700,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
+      ["summary","handleAddition",1700,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
+      ["summary","stoneAddition",1700,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
+      ["summary","empty",1705,"property:textContent","uiCopy(\"configurator.summary.empty\", \"Nenhum módulo incluído.\")"],
+      ["summary","note",1711,"property:textContent","uiCopy(\"configurator.summary.note\", \"As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.\")"],
+      ["summary","modules",983,"property:textContent","label"],
+      ["summary","includedSuffix",990,"property:textContent","detail"],
+      ["summary","globalColor",983,"property:textContent","label"],
+      ["summary","globalColorDetail",990,"property:textContent","detail"],
+      ["summary","globalHandle",983,"property:textContent","label"],
+      ["summary","globalHandleDetail",990,"property:textContent","detail"],
+      ["summary","cooktopStone",983,"property:textContent","label"],
+      ["summary","cooktopDetail",990,"property:textContent","detail"],
+      ["summary","globalImpact",990,"property:textContent","detail"],
+      ["customStage","description",1750,"property:textContent","uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")"],
+      ["customStage","module",1767,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
+      ["customStage","optional",1767,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
+      ["customStage","empty",1770,"property:textContent","uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")"]
+].map(([group, key, line, sink, expression]) => ({
+      path: ["configurator", group, key], role: "fixed-configurator-copy",
+      binding: "uiCopy.configurator." + group,
+      evidence: "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed.",
+      target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-selection-summary" },
+    })),
+    ...[
       ["openPrevious",1381,"call:setAttribute","formatDetailCopy(label, { title: targetProduct.title })"],
       ["openNext",1381,"call:setAttribute","formatDetailCopy(label, { title: targetProduct.title })"],
       ["previousTitle",1382,"property:title","formatDetailCopy(title, { reference: targetProduct.referenceLabel })"],
@@ -657,7 +686,7 @@ function visitSources(node, file) {
             : config.role === "technical-drawing-copy"
               ? ["accessible-technical-drawing-copy", "catalog-copy-to-shared-renderer"]
               : config.role === "fixed-configurator-copy"
-                ? ["user-visible-configurator-copy", "catalog-copy-to-config-module-detail"]
+                ? ["user-visible-configurator-copy", config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : "catalog-copy-to-config-selection-summary"]
                 : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
       });
     }

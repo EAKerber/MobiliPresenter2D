@@ -101,6 +101,15 @@ async function main() {
       assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
       await detail.locator(".module-detail__close").click();
       assert.equal(await page.locator("#viewerHint").textContent(), copy.emptyScene);
+      const copyState = await page.evaluate(() => ({ selection: window.CASA_UI_COPY.configurator.selectionState, summary: window.CASA_UI_COPY.configurator.summary }));
+      const statuses = await page.locator(".module-card__status").allTextContents();
+      assert.ok(statuses.length > 0 && statuses.every(text => [copyState.selection.blocked, copyState.selection.included, copyState.selection.excluded].includes(text)));
+      const summaryStep = page.locator('.flow-nav [data-step="summary"]');
+      await summaryStep.click();
+      assert.equal(await page.locator("#summaryContent .summary-note").textContent(), copyState.summary.note);
+      assert.equal(await page.locator("#summaryContent .price-state__breakdown dt").first().textContent(), copyState.summary.modules);
+      await page.locator('.flow-nav [data-step="modules"]').click();
+      console.log("M2D_BUYER_SELECTION_SUMMARY_CATALOG PASS");
       console.log("M2D_BUYER_MODULE_DETAIL_CATALOG PASS");
       return true;
     });
