@@ -99,6 +99,14 @@ assert.ok(
   "unknown view components fail closed"
 );
 
+const mismatchedView = structuredClone(presentationPolicy);
+mismatchedView.stageViews.modules.views[0].component = "toggle-list";
+assert.ok(
+  presentation.validatePolicy(mismatchedView, layoutProfiles.PROFILES, flow)
+    .some((error) => error.code === "view-component-behavior-mismatch"),
+  "a primary view must preserve its source section behavior"
+);
+
 const brokenRelation = structuredClone(presentationPolicy);
 brokenRelation.stageViews.modules.views[1].relation.of = "missing-list";
 assert.ok(

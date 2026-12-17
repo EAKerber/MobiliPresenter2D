@@ -167,10 +167,16 @@
         if (!stage) {
           errors.push(policyError("unknown-view-stage", `stageViews.${stageId}`, `presentation stage is missing from flow: ${stageId}`));
         } else {
-          const sectionIds = new Set(stage.groups.flatMap((group) => group.sections.map((section) => section.id)));
+          const sections = new Map(stage.groups.flatMap((group) => group.sections.map((section) => [section.id, section])));
           views.forEach((view) => {
-            if (view?.sourceSectionId && !sectionIds.has(view.sourceSectionId)) {
+            const source = sections.get(view?.sourceSectionId);
+            if (view?.sourceSectionId && !source) {
               errors.push(policyError("unknown-view-source", `stageViews.${stageId}.views.${view.id}`, `presentation source section is missing: ${stageId}/${view.sourceSectionId}`));
+            }
+            if (source?.behavior && COMPONENT_SET.has(view?.component) &&
+                !componentSupportsBehavior(view.component, source.behavior)) {
+              errors.push(policyError("view-component-behavior-mismatch", `stageViews.${stageId}.views.${view.id}`,
+                `view component behavior mismatch: ${stageId}/${view.id}`));
             }
           });
         }

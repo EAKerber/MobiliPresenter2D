@@ -132,7 +132,7 @@
         id: stage.id,
         groups: (stage.groups || []).map((group) => ({
           id: group.id,
-          sections: (group.sections || []).map((section) => ({ id: section.id }))
+          sections: (group.sections || []).map((section) => ({ id: section.id, behavior: section.behavior }))
         }))
       }))
     };

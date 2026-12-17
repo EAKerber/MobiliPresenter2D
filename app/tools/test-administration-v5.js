@@ -164,6 +164,14 @@ assert.ok(
   "invalid presentation policy fails closed"
 );
 
+const mismatchedView = structuredClone(v5);
+mismatchedView.presentationPolicy.stageViews.modules.views[0].component = "toggle-list";
+assert.ok(
+  v5Core.validate(mismatchedView, configuration, catalog, priceBook, scene)
+    .some((error) => error.includes("view component behavior mismatch")),
+  "a view cannot change the behavior of its source section"
+);
+
 const duplicateOwner = structuredClone(v5);
 duplicateOwner.stages.find((stage) => stage.id === "services").groups[0].sections[0].itemIds.push("move-stone");
 assert.ok(

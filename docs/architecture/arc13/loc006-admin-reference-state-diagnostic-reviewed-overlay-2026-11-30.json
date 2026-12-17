@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "37f7a7a32b28a9f879516df063fd8d779f4aa774",
-      "sha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716"
+      "gitBlob": "c9f1c22a84a9466a345893146afb913257f583b3",
+      "sha256": "07d9bea886f0344c51b6625d1ca4010e10f1e8e449494ac9d7a50757af7ef832"
     },
     "app/admin/admin.js": {
       "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "07d9bea886f0344c51b6625d1ca4010e10f1e8e449494ac9d7a50757af7ef832",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "07d9bea886f0344c51b6625d1ca4010e10f1e8e449494ac9d7a50757af7ef832",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "07d9bea886f0344c51b6625d1ca4010e10f1e8e449494ac9d7a50757af7ef832",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716",
+        "sourceSha256": "07d9bea886f0344c51b6625d1ca4010e10f1e8e449494ac9d7a50757af7ef832",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -409,5 +409,20 @@
       "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
     },
     "scope": "Selected text expressions, owners and routes were revalidated against the regenerated inventory. One initialization error message moved with the identity guard; its reviewed disposition is unchanged. Older configuration and identity responses cannot reopen or overwrite the editor."
-  }
+  },
+  "sourceRevalidations": [
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "37f7a7a32b28a9f879516df063fd8d779f4aa774",
+        "sha256": "6e4c2bb4b1e94f8ff1f326d2a1302d17028712a8f93920576e46ad9aea945716"
+      },
+      "current": {
+        "gitBlob": "c9f1c22a84a9466a345893146afb913257f583b3",
+        "sha256": "07d9bea886f0344c51b6625d1ca4010e10f1e8e449494ac9d7a50757af7ef832"
+      },
+      "selectedCount": 4,
+      "scope": "Only two JavaScript cache query values changed. All selected expressions, locations, sinks, owners and route consumers match the regenerated inventory; reviewed dispositions are unchanged."
+    }
+  ]
 }

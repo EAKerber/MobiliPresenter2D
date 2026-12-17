@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T09:36:28Z",
+  "updatedAt": "2026-12-17T09:44:12Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3769,6 +3769,16 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "7dfa8a2f97330f7bb10e09bc3b492cca7f4db87c",
           "detail": "A local Chromium test holds the V5 PUT, verifies that price inputs and the editor are busy, releases the request, and verifies editing is restored. Existing rejection, conflict, draft recovery and reload scenarios also passed. Hosted Identity/Blob behavior remains separate."
+        },
+        {
+          "source": "app/core/presentation-contract.js",
+          "sha": "389a28197159f2e26c2ea3b1ff4640b99dd7e939",
+          "detail": "The presentation policy now rejects a view whose component behavior conflicts with its source section. The V5 validation boundary supplies the source behavior; companion detail panels remain supported. A formerly accepted selection-to-toggle mismatch is rejected before Buyer projection."
+        },
+        {
+          "source": "app/tools/test-published-buyer-projection.js",
+          "sha": "326cacfc3ef24b04bfad1249fe5e80c0a8b58309",
+          "detail": "Local contract, V5 validation and Buyer projection tests cover the mismatched-view rejection. Existing valid defaults and the separate detail companion pass. Cache revisions for the two script consumers are refreshed. Hosted gates remain separate."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
@@ -4479,6 +4489,16 @@
           "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
           "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
           "detail": "Contrato de apresentação, plano de layout normalizado, bindings DOM, seleção, projeções, controles únicos, foco/scroll e invariância das escolhas/visibilidade/elegibilidade/preço já possuem cobertura de contrato e browser no recorte responsivo de #928. Gate Mobile cobre PiP e preservação do estado. O head passou 3/3 workflows; isto não prova o mapeamento integral de todos os componentes/estados/CSS nem equivalência CSSOM de todos os contextos. Main tem contrato/layout base e versões anteriores dos testes, com consumidor app.js diferente. Mantido parcial, sem promoção de publicação."
+        },
+        {
+          "source": "app/core/presentation-contract.js",
+          "sha": "389a28197159f2e26c2ea3b1ff4640b99dd7e939",
+          "detail": "The presentation policy now rejects a view whose component behavior conflicts with its source section. The V5 validation boundary supplies the source behavior; companion detail panels remain supported. A formerly accepted selection-to-toggle mismatch is rejected before Buyer projection."
+        },
+        {
+          "source": "app/tools/test-published-buyer-projection.js",
+          "sha": "326cacfc3ef24b04bfad1249fe5e80c0a8b58309",
+          "detail": "Local contract, V5 validation and Buyer projection tests cover the mismatched-view rejection. Existing valid defaults and the separate detail companion pass. Cache revisions for the two script consumers are refreshed. Hosted gates remain separate."
         }
       ],
       "nextAction": "Mapear componentes de apresentação restantes por contrato, DOM, estado e CSS, com ênfase em swatches globais/locais, estados/fallbacks e equivalência CSSOM contextual. Reutilizar Flow/Mobile e testes de contrato; não mover regra de negócio para a camada visual. Confirmar DoD integral antes de marcar done e comparar main separadamente."
@@ -4730,6 +4750,16 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
           "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
           "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
+        },
+        {
+          "source": "app/core/presentation-contract.js",
+          "sha": "389a28197159f2e26c2ea3b1ff4640b99dd7e939",
+          "detail": "The presentation policy now rejects a view whose component behavior conflicts with its source section. The V5 validation boundary supplies the source behavior; companion detail panels remain supported. A formerly accepted selection-to-toggle mismatch is rejected before Buyer projection."
+        },
+        {
+          "source": "app/tools/test-published-buyer-projection.js",
+          "sha": "326cacfc3ef24b04bfad1249fe5e80c0a8b58309",
+          "detail": "Local contract, V5 validation and Buyer projection tests cover the mismatched-view rejection. Existing valid defaults and the separate detail companion pass. Cache revisions for the two script consumers are refreshed. Hosted gates remain separate."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
@@ -5486,11 +5516,11 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -5542,9 +5572,14 @@
           "source": "tools/arc13/ui-copy-contract.test.mjs",
           "sha": "f15b9511e82f86874e5544c26572765105a00f57",
           "detail": "The existing catalog suite checks literal and finite source-declared lookups, helper prefixes, literal fallback placeholder signatures and direct catalog references. Local tests checked 90 choices and 304 reference expressions across 79 authored files. A separate test ties compact stage labels to the normalized stage-kind contract, with custom labels preserved. The 12 dynamic or delegated lookups are reported separately; existing navigation tests cover menu states. Negative fixtures reject missing, unsafe and non-text keys and mutable choice arrays. This does not establish exhaustive visual localization coverage."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/972",
+          "sha": "c181a4982e9e94b439212c49c8a20c916a7f7d56",
+          "detail": "Development integrated the existing catalog gate extension. All exact-head checks and post-merge ARC-13 passed. Literal and finite lookups, direct references, stage-kind keys and placeholder signatures are checked; generic delegations remain explicitly bounded. Post-merge hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS. Main and production promotion are separate."
         }
       ],
-      "nextAction": "Preserve named-key and parameter-signature checks. Reconcile dynamic lookups and unused keys by consumer and semantic ownership before closing the full localization obligation."
+      "nextAction": "Preserve the catalog and named-consumer checks on development. Revalidate new dynamic consumers when introduced; continue semantic coverage under LOC-008 and TST-020. Selective main promotion remains separate."
     },
     {
       "order": 109,
