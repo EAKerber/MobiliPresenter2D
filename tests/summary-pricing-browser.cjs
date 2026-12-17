@@ -90,6 +90,26 @@ function parseBrl(text) {
 
   // The skirting service is the cleanest global-charge probe: its entire impact must occur once.
   await go('finishes');
+  if (['127.0.0.1', 'localhost'].includes(new URL(targetUrl).hostname)) {
+    const handleHelp = await page.locator('#handleHelp').textContent() || '';
+    const frontCount = Number(handleHelp.match(/(\d+)\s+frentes/)?.[1]);
+    assert.ok(Number.isSafeInteger(frontCount) && frontCount > 0, 'handle help exposes the applicable front count');
+    const handleDescriptions = await page.locator('#handleOptions [data-handle-id] small').allTextContents();
+    const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+    let pricedHandles = 0, unevenHandles = 0;
+    for (const description of handleDescriptions) {
+      const amounts = description.match(/R\$\s*[\d.]+,\d{2}/g) || [];
+      if (!amounts.length) continue;
+      const total = parseBrl(amounts[amounts.length - 1]);
+      const low = Math.floor(total / frontCount), high = Math.ceil(total / frontCount);
+      const shares = [...new Set([low, high])].map(cents => currency.format(cents / 100));
+      assert.ok(description.includes(shares.join(' – ') + ' por frente;'), 'handle display shows the exact allocated cent values');
+      pricedHandles += 1;
+      if (low !== high) unevenHandles += 1;
+    }
+    assert.ok(pricedHandles > 0, 'the fixture includes priced handle options');
+    assert.ok(unevenHandles > 0, 'the local fixture exercises a non-divisible handle total');
+  }
   const skirting = page.locator('#stoneSkirtingToggle');
   await skirting.waitFor({ state: 'visible' });
   const initiallyChecked = await skirting.isChecked();

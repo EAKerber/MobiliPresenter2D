@@ -777,7 +777,7 @@
       const description = document.createElement("small");
       const value = amountPricingCents("handleChoiceTotal", handle.id);
       const fronts = handleFrontTotal();
-      const perFront = value && fronts ? formatCurrency(Math.round(value / fronts)) : "";
+      const perFront = value && fronts ? [...new Set(pricing.distributeCents(value, fronts))].sort((a, b) => a - b).map(formatCurrency).join(" – ") : "";
       description.textContent = value
         ? handle.description + " · " + perFront + " por frente; " + formatCurrency(value) + " no conjunto completo."
         : handle.description;
@@ -1742,7 +1742,7 @@
     });
     catalog.options.handles = [{ ...(previousHandles.get("none") || { id: "none", label: "Definir depois", description: "Sem adicional na simulação.", isAbsence: true }), isAbsence: true, validMaterialIds: [], validMaterials: [] }, ...handles.materialIds.map((id) => {
       const product = handleProducts.get(id); const old = previousHandles.get(product.priceEntryId);
-      if (!pricingRules.roles.handleChoiceTotal[product.priceEntryId]) pricingRules.roles.handleChoiceTotal[product.priceEntryId] = { type: "amount", cents: 0 };
+      // Missing published prices remain unavailable to the calculator.
       return { ...old, id: product.priceEntryId, label: product.label, description: product.description || old?.description || "Puxador selecionável.", isAbsence: false, validMaterialIds: [...product.materialIds], validMaterials: product.materialIds.map((materialId) => materials.get(materialId)).filter(Boolean).map((material) => ({ ...material })) };
     })];
     catalog.options.stonePackages = stone.materialIds.map((id) => {
