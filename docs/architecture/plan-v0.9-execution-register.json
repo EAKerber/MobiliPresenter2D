@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T09:12:33Z",
+  "updatedAt": "2026-12-17T09:23:27Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2887,6 +2887,11 @@
           "source": "tests/home-hero-phone-geometry-browser.cjs",
           "sha": "9a1b7c5f15d3dcdcfb527d508540d65a9bc73b70",
           "detail": "The prior CSS failed the local hover check after entrance. Chromium now verifies resting/hover/resting transform in light and dark with normal and reduced motion; existing phone geometry and fullscreen checks also pass."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/970",
+          "sha": "90ba4b7e7a20746bd877a1487473f2fc2a5f34ef",
+          "detail": "Development integration of the scoped Home CTA hover fix. All 12 exact-head checks passed; the hosted preview confirmed light and dark hover. This does not establish global visual approval or a main promotion."
         }
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
@@ -2914,6 +2919,11 @@
           "source": "tests/home-hero-phone-geometry-browser.cjs",
           "sha": "9a1b7c5f15d3dcdcfb527d508540d65a9bc73b70",
           "detail": "The prior CSS failed the local hover check after entrance. Chromium now verifies resting/hover/resting transform in light and dark with normal and reduced motion; existing phone geometry and fullscreen checks also pass."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/970",
+          "sha": "90ba4b7e7a20746bd877a1487473f2fc2a5f34ef",
+          "detail": "Development integration of the scoped Home CTA hover fix. All 12 exact-head checks passed; the hosted preview confirmed light and dark hover. This does not establish global visual approval or a main promotion."
         }
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
@@ -3185,6 +3195,16 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/966",
           "sha": "100620fb9cd554bac7e1e725238a48ac79987cb2",
           "detail": "Development integration of the Admin session and configuration load race guards, with deterministic local browser regression. This does not close the remaining controller lifecycle or hosted identity review."
+        },
+        {
+          "source": "app/landing/landing.js",
+          "sha": "d83dc41e043e8db8fed3509b5382d626e19ff7ef",
+          "detail": "The Home video controller restores the poster after a player error even after playback starts, destroys the failed player and ignores stale callbacks after retry. Failed API script loads can be retried. Other controllers and hosted playback remain open."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "d88d5054e092fb3fab8c644ca3c837e67f8434e2",
+          "detail": "Local Chromium with a deterministic YouTube API fixture verifies failure after playing, disposal, retry, stale callbacks and a failed initial API load. The existing geometry, fullscreen and hover cases pass. Real hosted YouTube playback was not verified."
         }
       ],
       "nextAction": "Validate the exact head and continue the remaining controller initialization, update and disposal review. Keep hosted identity lifecycle separate from local fixture evidence."
@@ -3618,6 +3638,11 @@
           "source": "Product PR #907 Admin hierarchy browser run 47736612877; source test blob tests/admin-v5-save-browser.cjs",
           "sha": "53ca906d8cb11a9bd0fc0a61892066a262253353",
           "detail": "Browser/DOM evidence now covers live-region error feedback and recovery for one Admin authored-field save. This does not prove screen-reader announcement quality or other prioritized TST-021 contexts; assistive-technology review remains open."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "d88d5054e092fb3fab8c644ca3c837e67f8434e2",
+          "detail": "The local Home video interaction fixture covers recovery and retry after a playback error and initial API load failure, including stale callbacks. Hosted player behavior and other interactions remain separate."
         }
       ],
       "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."

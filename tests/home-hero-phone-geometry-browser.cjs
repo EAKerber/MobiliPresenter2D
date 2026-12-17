@@ -265,12 +265,79 @@ async function verifyHeroActionHover(browser, origin) {
   console.log("HOME_HERO_ACTION_HOVER_PASS", JSON.stringify({ themes: ["light", "dark"], motion: ["normal", "reduced"] }));
 }
 
+// Model the external API locally so a playback error and late callbacks are deterministic.
+async function verifyHeroVideoRecovery(browser, origin) {
+  const mockApi = `window.__m2dHeroPlayers = [];
+    window.YT = { PlayerState: { PLAYING: 1 }, Player: function(frame, options) {
+      const record = { frame, events: options.events, destroyed: false };
+      record.target = { getIframe: () => frame, playVideo: () => {},
+        destroy: () => { record.destroyed = true; frame.remove(); } };
+      window.__m2dHeroPlayers.push(record);
+    }}; window.onYouTubeIframeAPIReady();`;
+  for (const failFirstLoad of [false, true]) {
+    const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+    let apiLoads = 0;
+    try {
+      await page.route("**/*", async route => {
+        const url = new URL(route.request().url());
+        if (url.origin === origin) return route.continue();
+        if (url.origin === "https://www.youtube.com" && url.pathname === "/iframe_api") {
+          apiLoads++;
+          return failFirstLoad && apiLoads === 1 ? route.abort("failed")
+            : route.fulfill({ contentType: "application/javascript", body: mockApi });
+        }
+        if (url.origin === "https://www.youtube-nocookie.com" && url.pathname.startsWith("/embed/"))
+          return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Test player</title>" });
+        return route.abort();
+      });
+      await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+      const poster = page.locator("#heroPhonePoster");
+      await poster.click();
+      if (failFirstLoad) {
+        await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+        assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "failed API script is removed");
+        await poster.click();
+      }
+      await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 1);
+      await page.evaluate(() => {
+        const player = window.__m2dHeroPlayers[0];
+        player.events.onReady({ target: player.target });
+        player.events.onStateChange({ target: player.target, data: 1 });
+      });
+      assert.equal(await page.locator("#heroPhoneMedia.is-playing").count(), 1, "playback is visible");
+      await page.evaluate(() => {
+        const player = window.__m2dHeroPlayers[0];
+        player.events.onError({ target: player.target, data: 100 });
+      });
+      assert.deepEqual(await page.evaluate(() => {
+        const media = document.querySelector("#heroPhoneMedia"), poster = document.querySelector("#heroPhonePoster");
+        return { playing: media.classList.contains("is-playing"), frames: media.querySelectorAll("iframe").length,
+          disabled: poster.disabled, hidden: poster.getAttribute("aria-hidden"), destroyed: window.__m2dHeroPlayers[0].destroyed };
+      }), { playing: false, frames: 0, disabled: false, hidden: null, destroyed: true }, "failed playback restores the retry control");
+      await poster.click();
+      await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 2);
+      await page.evaluate(() => {
+        const [oldPlayer, newPlayer] = window.__m2dHeroPlayers;
+        newPlayer.events.onStateChange({ target: newPlayer.target, data: 1 });
+        oldPlayer.events.onError({ target: oldPlayer.target, data: 100 });
+        oldPlayer.events.onStateChange({ target: oldPlayer.target, data: 1 });
+      });
+      assert.equal(await page.locator("#heroPhoneMedia.is-playing iframe").count(), 1, "late callbacks cannot alter the retry");
+      assert.equal(apiLoads, failFirstLoad ? 2 : 1, "the API is loaded only as needed");
+    } finally {
+      await page.close();
+    }
+  }
+  console.log("HOME_HERO_VIDEO_RECOVERY_PASS");
+}
+
 async function main() {
   await fs.promises.mkdir(reportDir, { recursive: true });
   const origin = await startServer();
   const browser = await chromium.launch({ headless: true });
   const results = [];
   try {
+    await verifyHeroVideoRecovery(browser, origin);
     await verifyHeroActionHover(browser, origin);
     for (const width of [390, 516, 1024, 1366]) {
       const page = await browser.newPage({
