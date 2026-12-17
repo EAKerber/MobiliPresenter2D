@@ -152,6 +152,7 @@ test("every current parameterized catalog leaf matches actual consumer argument 
   };
   const files = [
     { path: "app/admin/admin.js", format: "formatAdminCopy" },
+    { path: "app/access/manage.js", lookup: { accessCopy: "accessManagement." } },
     { path: "app/viewer/viewer.js", lookup: { viewerText: "viewer.", viewerViewCopy: "viewer.views.", viewerSceneCopy: "viewer.scene." } },
     { path: "app/viewer/technical-views.js", lookup: { copy: "viewer.technical." } },
     { path: "app/core/technical-drawings.js", lookup: { copy: "technicalDrawings." }, format: "format" },

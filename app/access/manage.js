@@ -59,7 +59,7 @@ async function refreshGrants() {
     if (!isCurrent()) return;
     if (!grants.length) {
       const empty = document.createElement("li");
-      empty.textContent = accessCopy("accessManagement.empty", "Nenhum acesso registrado.");
+      empty.textContent = accessCopy("empty", "Nenhum acesso registrado.");
       grantList.append(empty);
       return;
     }
@@ -72,19 +72,19 @@ async function refreshGrants() {
       const state = document.createElement("p");
       const expired = new Date(grant.expires_at).getTime() <= Date.now();
       state.textContent = grant.revoked_at
-        ? accessCopy("accessManagement.revoked", "Revogado")
+        ? accessCopy("revoked", "Revogado")
         : expired
-          ? accessCopy("accessManagement.expired", "Expirado")
+          ? accessCopy("expired", "Expirado")
         : grant.redeemed_at
-          ? accessCopy("accessManagement.redeemed", "Resgatado · expira {expires}").replace("{expires}", new Date(grant.expires_at).toLocaleString("pt-BR"))
-          : accessCopy("accessManagement.pending", "Pendente · expira {expires}").replace("{expires}", new Date(grant.expires_at).toLocaleString("pt-BR"));
+          ? accessCopy("redeemed", "Resgatado · expira {expires}").replace("{expires}", new Date(grant.expires_at).toLocaleString("pt-BR"))
+          : accessCopy("pending", "Pendente · expira {expires}").replace("{expires}", new Date(grant.expires_at).toLocaleString("pt-BR"));
       details.append(recipient, state);
       item.append(details);
       if (!grant.revoked_at && new Date(grant.expires_at).getTime() > Date.now()) {
         const revoke = document.createElement("button");
         revoke.className = "secondary";
         revoke.type = "button";
-        revoke.textContent = accessCopy("accessManagement.revoke", "Revogar");
+        revoke.textContent = accessCopy("revoke", "Revogar");
         revoke.addEventListener("click", async () => {
           const session = authRevision;
           revoke.disabled = true;
@@ -96,7 +96,7 @@ async function refreshGrants() {
             if (session === authRevision) await refreshGrants();
           } catch {
             if (session !== authRevision) return;
-            managerStatus.textContent = accessCopy("accessManagement.revokeFailed", "Não foi possível revogar agora. Tente novamente.");
+            managerStatus.textContent = accessCopy("revokeFailed", "Não foi possível revogar agora. Tente novamente.");
             revoke.disabled = false;
           }
         });
@@ -106,14 +106,14 @@ async function refreshGrants() {
     });
   } catch {
     if (!isCurrent()) return;
-    managerStatus.textContent = accessCopy("accessManagement.loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
+    managerStatus.textContent = accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
   }
 }
 
 byId("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const session = authRevision;
-  loginStatus.textContent = accessCopy("accessManagement.signingIn", "Entrando…");
+  loginStatus.textContent = accessCopy("signingIn", "Entrando…");
   try {
     await login(byId("email").value.trim(), byId("password").value);
     if (session !== authRevision) return;
@@ -121,7 +121,7 @@ byId("loginForm").addEventListener("submit", async (event) => {
     if (session === authRevision) await renderUser(user);
   } catch {
     if (session !== authRevision) return;
-    loginStatus.textContent = accessCopy("accessManagement.loginFailed", "Não foi possível entrar. Confira seus dados e tente novamente.");
+    loginStatus.textContent = accessCopy("loginFailed", "Não foi possível entrar. Confira seus dados e tente novamente.");
   }
 });
 
@@ -130,7 +130,7 @@ byId("grantForm").addEventListener("submit", async (event) => {
   const session = authRevision;
   const button = byId("sendButton");
   button.disabled = true;
-  managerStatus.textContent = accessCopy("accessManagement.sending", "Enviando…");
+  managerStatus.textContent = accessCopy("sending", "Enviando…");
   try {
     await api("/api/access/grants", {
       method: "POST",
@@ -138,13 +138,13 @@ byId("grantForm").addEventListener("submit", async (event) => {
     });
     if (session !== authRevision) return;
     byId("grantForm").reset();
-    managerStatus.textContent = accessCopy("accessManagement.sent", "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.");
+    managerStatus.textContent = accessCopy("sent", "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.");
     await refreshGrants();
   } catch (error) {
     if (session !== authRevision) return;
     managerStatus.textContent = error.message === "access_service_not_configured"
-      ? accessCopy("accessManagement.unavailable", "O envio ainda não está configurado neste ambiente.")
-      : accessCopy("accessManagement.sendFailed", "Não foi possível enviar o link. Verifique o email e tente novamente.");
+      ? accessCopy("unavailable", "O envio ainda não está configurado neste ambiente.")
+      : accessCopy("sendFailed", "Não foi possível enviar o link. Verifique o email e tente novamente.");
   } finally {
     if (session === authRevision) button.disabled = false;
   }
@@ -163,4 +163,4 @@ async function initializeAccessManager() {
 }
 void initializeAccessManager();
 
-function accessCopy(path, fallback) { return window.CASA_UI_THEME?.getCopy(path, fallback) ?? fallback; }
+function accessCopy(key, fallback) { return window.CASA_UI_THEME?.getCopy("accessManagement." + key, fallback) ?? fallback; }

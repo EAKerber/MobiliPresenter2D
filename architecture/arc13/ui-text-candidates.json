@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "34744c9ba8d3760e160d0e0847d030c4e475376f937df3a4b0f0b5cae9a535ed"
+      "sha256": "ada36d12b88dd56170a0be570abafb0eaf860f5a4a03d2a920ee73bf3a46ec28"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -318,7 +318,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4"
     },
     {
       "source": "app/access/manage.js",
@@ -331,7 +331,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4"
     },
     {
       "source": "app/admin/admin.js",
@@ -4186,10 +4186,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.empty\", \"Nenhum acesso registrado.\")",
+      "expression": "accessCopy(\"empty\", \"Nenhum acesso registrado.\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.empty",
+        "empty",
         "Nenhum acesso registrado."
       ],
       "constantCandidates": [],
@@ -4201,8 +4201,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "dcb6ca209f75be62"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "9af76041e7951465"
     },
     {
       "source": "app/access/manage.js",
@@ -4223,7 +4223,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
       "id": "d9a586320a016199"
     },
     {
@@ -4233,18 +4233,18 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "grant.revoked_at\n        ? accessCopy(\"accessManagement.revoked\", \"Revogado\")\n        : expired\n          ? accessCopy(\"accessManagement.expired\", \"Expirado\")\n        : grant.redeemed_at\n          ? accessCopy(\"accessManagement.redeemed\", \"Resgatado · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))\n          : accessCopy(\"accessManagement.pending\", \"Pendente · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))",
+      "expression": "grant.revoked_at\n        ? accessCopy(\"revoked\", \"Revogado\")\n        : expired\n          ? accessCopy(\"expired\", \"Expirado\")\n        : grant.redeemed_at\n          ? accessCopy(\"redeemed\", \"Resgatado · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))\n          : accessCopy(\"pending\", \"Pendente · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))",
       "value": null,
       "literalSegments": [
-        "accessManagement.revoked",
+        "revoked",
         "Revogado",
-        "accessManagement.expired",
+        "expired",
         "Expirado",
-        "accessManagement.redeemed",
+        "redeemed",
         "Resgatado · expira {expires}",
         "{expires}",
         "pt-BR",
-        "accessManagement.pending",
+        "pending",
         "Pendente · expira {expires}"
       ],
       "constantCandidates": [],
@@ -4256,8 +4256,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "89af5baf618f050a"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "b8cd7260d0daca40"
     },
     {
       "source": "app/access/manage.js",
@@ -4266,10 +4266,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.revoke\", \"Revogar\")",
+      "expression": "accessCopy(\"revoke\", \"Revogar\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.revoke",
+        "revoke",
         "Revogar"
       ],
       "constantCandidates": [],
@@ -4281,8 +4281,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "b31f907c9a246f02"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "20a195efe3b0149f"
     },
     {
       "source": "app/access/manage.js",
@@ -4291,10 +4291,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.revokeFailed\", \"Não foi possível revogar agora. Tente novamente.\")",
+      "expression": "accessCopy(\"revokeFailed\", \"Não foi possível revogar agora. Tente novamente.\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.revokeFailed",
+        "revokeFailed",
         "Não foi possível revogar agora. Tente novamente."
       ],
       "constantCandidates": [],
@@ -4306,8 +4306,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "a853c01747bd94b3"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "cca3b55b68fc91f6"
     },
     {
       "source": "app/access/manage.js",
@@ -4316,10 +4316,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+      "expression": "accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.loadFailed",
+        "loadFailed",
         "Não foi possível carregar os acessos. Verifique a configuração do serviço."
       ],
       "constantCandidates": [],
@@ -4331,8 +4331,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "fbebb589fb6c00c7"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "7bc4cd0a949fa4a6"
     },
     {
       "source": "app/access/manage.js",
@@ -4341,10 +4341,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.signingIn\", \"Entrando…\")",
+      "expression": "accessCopy(\"signingIn\", \"Entrando…\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.signingIn",
+        "signingIn",
         "Entrando…"
       ],
       "constantCandidates": [],
@@ -4356,8 +4356,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "90c259771f83294a"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "4853b4c784eee463"
     },
     {
       "source": "app/access/manage.js",
@@ -4366,10 +4366,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.loginFailed\", \"Não foi possível entrar. Confira seus dados e tente novamente.\")",
+      "expression": "accessCopy(\"loginFailed\", \"Não foi possível entrar. Confira seus dados e tente novamente.\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.loginFailed",
+        "loginFailed",
         "Não foi possível entrar. Confira seus dados e tente novamente."
       ],
       "constantCandidates": [],
@@ -4381,8 +4381,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "a3b98215ca5fa8b1"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "68f94dda4b83f6d9"
     },
     {
       "source": "app/access/manage.js",
@@ -4391,10 +4391,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.sending\", \"Enviando…\")",
+      "expression": "accessCopy(\"sending\", \"Enviando…\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.sending",
+        "sending",
         "Enviando…"
       ],
       "constantCandidates": [],
@@ -4406,8 +4406,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "7e143e10e11bd4da"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "bcaf1256941c1a8d"
     },
     {
       "source": "app/access/manage.js",
@@ -4416,10 +4416,10 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "accessCopy(\"accessManagement.sent\", \"Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.\")",
+      "expression": "accessCopy(\"sent\", \"Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.\")",
       "value": null,
       "literalSegments": [
-        "accessManagement.sent",
+        "sent",
         "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez."
       ],
       "constantCandidates": [],
@@ -4431,8 +4431,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "9b1340aa9f3cd7ff"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "41514e123e63b238"
     },
     {
       "source": "app/access/manage.js",
@@ -4441,13 +4441,13 @@
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "error.message === \"access_service_not_configured\"\n      ? accessCopy(\"accessManagement.unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : accessCopy(\"accessManagement.sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")",
+      "expression": "error.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")",
       "value": null,
       "literalSegments": [
         "access_service_not_configured",
-        "accessManagement.unavailable",
+        "unavailable",
         "O envio ainda não está configurado neste ambiente.",
-        "accessManagement.sendFailed",
+        "sendFailed",
         "Não foi possível enviar o link. Verifique o email e tente novamente."
       ],
       "constantCandidates": [],
@@ -4460,8 +4460,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
-      "id": "985970cde0772cad"
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
+      "id": "bd8ba72e09dbeb93"
     },
     {
       "source": "app/admin.html",
@@ -34731,7 +34731,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e",
+      "sourceSha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4",
       "id": "8466dc7c784f0449"
     },
     {
@@ -45295,7 +45295,7 @@
     },
     {
       "path": "app/access/manage.js",
-      "sha256": "6766e0038a6a026ea29dd9439a24ec43fcbdc4351a9cc748c117bf6a3742f22e"
+      "sha256": "ccfeb12d5ea4dab0805282008de02f464d1c5034e8f6028ea906060b1adc7ef4"
     },
     {
       "path": "app/admin.html",
