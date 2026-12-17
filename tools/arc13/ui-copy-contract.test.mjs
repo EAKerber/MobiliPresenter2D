@@ -233,6 +233,27 @@ test("every current parameterized catalog leaf matches actual consumer argument 
     report("configurator.finishSwatches." + key.value, values ? objectKeys(values) : [],
       "app/app.js", fallback.value);
   }
+  // Module detail templates use explicit lookups, including conditional labels.
+  const detailSource = readSource("app/app.js");
+  const detailFormatter = detailSource.find(node => node.type === "FunctionDeclaration" && node.id?.name === "formatDetailCopy");
+  assert(detailFormatter && [...nodes(detailFormatter)].some(isReplace), "module detail formatter substitutes values");
+  function detailLookups(node) {
+    if (node?.type === "ConditionalExpression") return [...detailLookups(node.consequent), ...detailLookups(node.alternate)];
+    if (node?.type === "CallExpression" && node.callee.name === "uiCopy" &&
+        node.arguments[0]?.value?.startsWith("configurator.moduleDetail.")) return [node];
+    return [];
+  }
+  for (const call of detailSource.filter(node => node.type === "CallExpression" && node.callee.name === "formatDetailCopy")) {
+    const lookups = detailLookups(call.arguments[0]);
+    // Local variables in module navigation are checked below from their declarations.
+    if (!lookups.length && call.arguments[0]?.type === "Identifier") {
+      const declaration = detailSource.find(node => node.type === "VariableDeclarator" && node.id.name === call.arguments[0].name && detailLookups(node.init).length);
+      if (declaration) lookups.push(...detailLookups(declaration.init));
+    }
+    assert(lookups.length, "module detail formatter must use bounded catalog lookups");
+    const keys = objectKeys(call.arguments[1]);
+    for (const lookup of lookups) report(lookup.arguments[0].value, keys, "app/app.js", lookup.arguments[1]?.value);
+  }
   assert.deepEqual([...coverage.keys()].sort(), [...templates.keys()].sort(),
     "all parameterized catalog leaves must have a verified consumer signature; add a bounded resolver only when genuinely needed");
   console.log("M2D_UI_COPY_PARAMETER_CONTRACT " + JSON.stringify({

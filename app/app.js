@@ -6,6 +6,11 @@
     return theme && typeof theme.getCopy === "function" ? theme.getCopy(path, fallback) : fallback;
   }
 
+  function formatDetailCopy(template, values) {
+    return template.replace(/\{([A-Za-z][A-Za-z0-9]*)\}/g, (match, key) =>
+      Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match);
+  }
+
   function finishCopy(key, fallback, values = {}) {
     return uiCopy("configurator.finishSwatches." + key, fallback)
       .replace(/\{(finish|module)\}/g, (match, name) =>
@@ -1367,9 +1372,14 @@
     button.type = "button";
     button.className = "module-detail__navigation";
     button.dataset.navigateModule = String(direction);
-    const directionLabel = direction < 0 ? "anterior" : "próximo";
-    button.setAttribute("aria-label", `Abrir módulo ${directionLabel}: ${targetProduct.title}`);
-    button.title = `Módulo ${directionLabel}: ${targetProduct.referenceLabel}`;
+    const label = direction < 0
+      ? uiCopy("configurator.moduleDetail.openPrevious", "Abrir módulo anterior: {title}")
+      : uiCopy("configurator.moduleDetail.openNext", "Abrir módulo próximo: {title}");
+    const title = direction < 0
+      ? uiCopy("configurator.moduleDetail.previousTitle", "Módulo anterior: {reference}")
+      : uiCopy("configurator.moduleDetail.nextTitle", "Módulo próximo: {reference}");
+    button.setAttribute("aria-label", formatDetailCopy(label, { title: targetProduct.title }));
+    button.title = formatDetailCopy(title, { reference: targetProduct.referenceLabel });
     button.textContent = direction < 0 ? "‹" : "›";
     return button;
   }
@@ -1390,9 +1400,11 @@
     input.type = "checkbox";
     input.checked = isVisible;
     input.dataset.detailVisibility = entity.id;
-    input.setAttribute("aria-label", `${isVisible ? "Desselecionar" : "Selecionar"} ${entity.label}`);
+    input.setAttribute("aria-label", formatDetailCopy(isVisible
+      ? uiCopy("configurator.moduleDetail.deselectAria", "Desselecionar {label}")
+      : uiCopy("configurator.moduleDetail.selectAria", "Selecionar {label}"), { label: entity.label }));
     const copy = document.createElement("span");
-    copy.textContent = isVisible ? "Selecionado" : "Selecionar";
+    copy.textContent = isVisible ? uiCopy("configurator.moduleDetail.selectedLabel", "Selecionado") : uiCopy("configurator.moduleDetail.select", "Selecionar");
     control.append(input, copy);
     return control;
   }
@@ -1442,14 +1454,14 @@
       document.body.classList.remove("has-module-detail");
       moduleDetail.replaceChildren();
       if (moduleDetailPlaceholder) moduleDetailPlaceholder.hidden = false;
-      viewerHint.textContent = "Selecione um módulo na cena para abrir sua ficha.";
+      viewerHint.textContent = uiCopy("configurator.moduleDetail.emptyScene", "Selecione um módulo na cena para abrir sua ficha.");
       syncModuleViewProjection();
       return;
     }
 
     document.body.classList.add("has-module-detail");
     if (moduleDetailPlaceholder) moduleDetailPlaceholder.hidden = true;
-    viewerHint.textContent = `Ficha selecionada: ${product.title}`;
+    viewerHint.textContent = formatDetailCopy(uiCopy("configurator.moduleDetail.selected", "Ficha selecionada: {title}"), { title: product.title });
     moduleDetail.classList.toggle("is-unavailable", !isVisible);
     const detailHeader = document.createElement("header");
     detailHeader.className = "module-detail__header";
@@ -1476,7 +1488,7 @@
     close.type = "button";
     close.className = "module-detail__close";
     close.dataset.closeModuleDetail = "true";
-    close.setAttribute("aria-label", "Fechar detalhes do módulo");
+    close.setAttribute("aria-label", uiCopy("configurator.moduleDetail.close", "Fechar detalhes do módulo"));
     close.textContent = "×";
     headerActions.append(close);
     detailHeader.append(moduleNumber, headerCopy, headerActions, createModuleSelectionControl(entity, isVisible));
@@ -1487,26 +1499,26 @@
     const price = document.createElement("section");
     price.className = "module-detail__price";
     const priceLabel = document.createElement("span");
-    priceLabel.textContent = "Valor atual na simulação";
+    priceLabel.textContent = uiCopy("configurator.moduleDetail.priceLabel", "Valor atual na simulação");
     const priceValue = document.createElement("strong");
     const priceDescription = document.createElement("p");
     if (itemPricing.status === "ready") {
       priceValue.textContent = formatCurrency(itemPricing.totalCents);
       priceDescription.textContent = product.category === "Estrutural"
-        ? "Valor local do painel. Pedra e serviços aparecem uma única vez no resumo."
-        : "Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.";
+        ? uiCopy("configurator.moduleDetail.panelPrice", "Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.")
+        : uiCopy("configurator.moduleDetail.modulePrice", "Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.");
       price.append(priceLabel, priceValue, priceDescription, createCommercialItemPriceBreakdown(product, itemPricing));
     } else {
-      priceValue.textContent = "Em configuração";
-      priceDescription.textContent = "O valor aparece quando a tabela de trabalho estiver completa.";
+      priceValue.textContent = uiCopy("configurator.moduleDetail.pending", "Em configuração");
+      priceDescription.textContent = uiCopy("configurator.moduleDetail.pendingDescription", "O valor aparece quando a tabela de trabalho estiver completa.");
       price.append(priceLabel, priceValue, priceDescription);
     }
 
     const material = document.createElement("div");
     material.className = "module-detail__material";
     material.append(
-      createMaterialFact("Frentes", selectedFrontFinishLabel(product)),
-      createMaterialFact("Caixaria", "Base clara")
+      createMaterialFact(uiCopy("configurator.moduleDetail.fronts", "Frentes"), selectedFrontFinishLabel(product)),
+      createMaterialFact(uiCopy("configurator.moduleDetail.cabinetry", "Caixaria"), "Base clara")
     );
     const localFinishControl = createLocalFinishControl(product);
 
@@ -1518,7 +1530,7 @@
     const technical = document.createElement("section");
     technical.className = "module-detail__technical";
     const technicalHeading = document.createElement("h4");
-    technicalHeading.textContent = "Medidas nominais";
+    technicalHeading.textContent = uiCopy("configurator.moduleDetail.nominalDimensions", "Medidas nominais");
     const technicalGrid = document.createElement("dl");
     const dimensionsByName = detailDimensionFacts(product);
     dimensionsByName.forEach(([label, value]) => {
@@ -1537,20 +1549,20 @@
     const benefitsSection = document.createElement("section");
     benefitsSection.className = "module-detail__section";
     const benefitsHeading = document.createElement("h4");
-    benefitsHeading.textContent = "Destaques";
+    benefitsHeading.textContent = uiCopy("configurator.moduleDetail.highlights", "Destaques");
     benefitsSection.append(benefitsHeading, createDetailList(product.benefits, "module-detail__benefits"));
 
     const componentsSection = document.createElement("section");
     componentsSection.className = "module-detail__section";
     const componentsHeading = document.createElement("h4");
-    componentsHeading.textContent = "Componentes inclusos";
+    componentsHeading.textContent = uiCopy("configurator.moduleDetail.includedComponents", "Componentes inclusos");
     componentsSection.append(componentsHeading, createDetailList(product.components, "module-detail__components"));
 
     const requirements = document.createElement("p");
     requirements.className = "module-detail__requirements";
     const reason = resolved?.[entity.id]?.reason;
     if (reason === "requirement-hidden") {
-      requirements.textContent = "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.";
+      requirements.textContent = uiCopy("configurator.moduleDetail.requirementUnavailable", "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.");
     } else if (product.requirements.length) {
       requirements.textContent = product.requirements.join("\n");
     }
