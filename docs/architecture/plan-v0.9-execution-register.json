@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T08:50:34Z",
+  "updatedAt": "2026-12-17T09:02:03Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3460,6 +3460,11 @@
           "source": "app/core/ui-copy.js",
           "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
           "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/968",
+          "sha": "4f03144bbe5beab62b802e1eeb1d6bb66b451f15",
+          "detail": "Development integrated the shared institutional-video accessible title for Home runtime and How it works generated HTML. All 23 exact-head PR checks passed, with local browser and deterministic inventory evidence. Full localization and route coverage remain open; no main or production promotion is claimed."
         }
       ],
       "nextAction": "Preserve the scoped video title contract and local checks. Continue route and migrated-consumer coverage against the specific plan criteria; hosted and other route evidence remain separate."
@@ -5052,6 +5057,11 @@
           "source": "app/core/ui-copy.js",
           "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
           "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/968",
+          "sha": "4f03144bbe5beab62b802e1eeb1d6bb66b451f15",
+          "detail": "Development integrated the shared institutional-video accessible title for Home runtime and How it works generated HTML. All 23 exact-head PR checks passed, with local browser and deterministic inventory evidence. Full localization and route coverage remain open; no main or production promotion is claimed."
         }
       ],
       "nextAction": "Complete semantic review of remaining static literal/accessible text, reconcile cache-version policies with generated output and inventory, preserve independent Viewer header. Do not repeat the already promoted public copy families."
@@ -5398,6 +5408,11 @@
           "source": "app/core/ui-copy.js",
           "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
           "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/968",
+          "sha": "4f03144bbe5beab62b802e1eeb1d6bb66b451f15",
+          "detail": "Development integrated the shared institutional-video accessible title for Home runtime and How it works generated HTML. All 23 exact-head PR checks passed, with local browser and deterministic inventory evidence. Full localization and route coverage remain open; no main or production promotion is claimed."
         }
       ],
       "nextAction": "Preserve the scoped video title contract and local checks. Continue route and migrated-consumer coverage against the specific plan criteria; hosted and other route evidence remain separate."
@@ -5455,6 +5470,11 @@
           "source": "app/core/ui-copy.js",
           "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
           "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/968",
+          "sha": "4f03144bbe5beab62b802e1eeb1d6bb66b451f15",
+          "detail": "Development integrated the shared institutional-video accessible title for Home runtime and How it works generated HTML. All 23 exact-head PR checks passed, with local browser and deterministic inventory evidence. Full localization and route coverage remain open; no main or production promotion is claimed."
         }
       ],
       "nextAction": "Review dynamic/non-parameterized consumers, unused keys and semantic classification separately."
@@ -5578,14 +5598,25 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": ".github/actions/setup-headless-chromium/action.yml",
+          "sha": "28c995ff7fa9de9227723481306c3238d4f4d2f2",
+          "detail": "Four existing browser workflows reuse one pinned isolated Playwright setup with system dependencies and Chromium headless shell. Original #967 push setup steps took approximately 18.0s, 22.2s and 20.6s in three independent jobs (runs 50012329639, 50012329754 and 50012329730). These are individual durations, not wall-clock savings. Seven local consumer browser tests passed with a cache containing only the headless shell. Exact CI timings and the fourth development-only gate remain to be measured."
+        },
+        {
+          "source": "tests/ci/browser-setup-contract.test.cjs",
+          "sha": "8f88f4d28f0a819269805410a1671d5868cd7be4",
+          "detail": "Five contract assertions protect the pinned setup, isolated module path, consumer workflow references and path triggers. Existing browser assertions and separate workflow statuses are preserved."
+        }
+      ],
+      "nextAction": "Measure the candidate shared headless setup in the exact PR checks and compare against the previous setup. Retain all status and consumer checks; extend only when savings and maintenance cost justify it."
     },
     {
       "order": 114,
