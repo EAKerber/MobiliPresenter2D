@@ -12,6 +12,25 @@ Before changing or publishing behavior, read the current state pointer and confi
 
 For local development, open `app/index.html`. The application test suite is run with `cd app && npm test`.
 
+## Route composition
+
+| Route | Authoritative composition | Without JavaScript |
+| --- | --- | --- |
+| `/` | Generated editorial HTML and shared public header; landing controller owns interactive content | Editorial HTML and navigation remain available |
+| `/about/` | Generated editorial HTML and shared public header; local editorial controller | Editorial HTML and navigation remain available |
+| `/how-it-works/` | Generated editorial HTML and shared public header; local accordion and video controller | Editorial HTML and navigation remain available |
+| `/viewer/` | Independently authored header and compiled static shell; specialized Viewer renders public projection | Static shell and explicit JavaScript notice |
+| `/config/` | Authored private shell; V5 configurator renders authorized data | Explicit JavaScript notice |
+| `/admin.html` | Authored private shell; domain editor and Identity own runtime state | Explicit JavaScript notice |
+| `/access/` | Authored private shell; access controller confirms the session | Explicit JavaScript notice |
+| `/access/manage.html` | Authored private shell; access administration controller owns grants | Explicit JavaScript notice |
+
+The shared theme controller enhances all surfaces. The private navigation controller
+uses the server session; access decisions remain server-side. The public compiler
+writes only its four declared outputs. Private shells and runtime domain data stay
+outside its write scope. The checked route contract is covered by the existing
+ARC-03C source-authority test and private script-free browser checks.
+
 ## Public source and UI-copy maintenance
 
 - Edit primary public pages in `architecture/pages/` and their shared header in `architecture/fragments/`. The Viewer has a separate authored page and header; it shares copy compilation, not the primary header fragment. Private shells are not compiler outputs.

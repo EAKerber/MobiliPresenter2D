@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T14:29:08Z",
+  "updatedAt": "2026-12-17T16:05:39Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3614,7 +3614,7 @@
       "reconciliation": "done",
       "local": "partial",
       "development": "done",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3632,9 +3632,19 @@
           "source": "tests/ci/public-navigation-semantic-browser.mjs",
           "sha": "4422c79fa8fcc38b2ac53cc37bd995dbfe498ba0",
           "detail": "The route composition contract covers all eight authored or generated HTML shells. Local Chromium verifies static headings and navigation without scripts, explicit interactive-route notices and hidden unusable controls. Compiler isolation protects private shells; Viewer retains its own header and public projection. Cross-engine CI remains a separate exact-head gate."
+        },
+        {
+          "source": "README.md",
+          "sha": "57ce81c50fb251b7b8841ee951a02882dbb7a973",
+          "detail": "Route composition is now explicitly declared for all eight HTML shells and checked against actual compiler outputs and script-free boundaries in tests/arc03c-source-authority.test.mjs. The three editorial pages, independently authored Viewer header, and four private shells retain distinct ownership. This declaration is a development candidate until integration."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/994",
+          "sha": "48560fd36d823d7025b504f05e93a20d9317f1de",
+          "detail": "Private route script-free boundaries published in production deploy 6b23f3e74c8af7ceb4e0cd6c; local browser covered Admin/access/manage. No new authorization or provider behavior is claimed."
         }
       ],
-      "nextAction": "Preserve route ownership and script-free fallbacks. Confirm the exact-head cross-engine gate and reconcile any selective main promotion against its current source tree."
+      "nextAction": "Integrate the explicit route composition contract and its source-authority check in development; reconcile the permanent declaration with main independently of runtime and hosted authentication."
     },
     {
       "order": 68,
@@ -5419,9 +5429,14 @@
           "source": "tests/arc03c-source-authority.test.mjs",
           "sha": "a000a4dac05468b17ed3cfb9dd4541bfcf0d35aa",
           "detail": "Page-specific pt-BR catalog now supplies the three public page titles/descriptions, accessible region labels and 18 How-it-works image alternatives. The compiled HTML remains unchanged. Long-form editorial copy retains page ownership; remaining static UI families and selective main promotion remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/995",
+          "sha": "7b6242fdc3683350c1a0d629cb25d585b5f35733",
+          "detail": "Production deploy 6b24068851697b1f76764834 ready. Public metadata and accessible image alternatives resolve to page-specific pt-BR catalog keys; all 439 generated-page occurrences map to source. Viewer module 03 selection and details verified in preview. Remaining static editorial ownership and dynamic localization are separate."
         }
       ],
-      "nextAction": "Preserve page-specific metadata and accessible alternatives. Review the remaining static UI by semantic ownership; keep long-form editorial source and selective main promotion separate."
+      "nextAction": "Preserve published public metadata and image alternatives; review remaining static UI by semantic ownership. Keep long-form editorial source and dynamic localization separate."
     },
     {
       "order": 105,
