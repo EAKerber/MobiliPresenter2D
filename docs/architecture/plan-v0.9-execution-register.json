@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T18:36:25.601Z",
+  "updatedAt": "2026-12-17T18:48:46.393Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2778,7 +2778,7 @@
         },
         {
           "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
-          "sha": "eb08ef1f7058048d5de11f7d060b8085e7d1cec0",
+          "sha": "b7ef5f1f08ee14e3a66922dac2144e2ccc3f6966",
           "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
@@ -2921,7 +2921,7 @@
         },
         {
           "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
-          "sha": "eb08ef1f7058048d5de11f7d060b8085e7d1cec0",
+          "sha": "b7ef5f1f08ee14e3a66922dac2144e2ccc3f6966",
           "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
@@ -5252,7 +5252,7 @@
         },
         {
           "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
-          "sha": "eb08ef1f7058048d5de11f7d060b8085e7d1cec0",
+          "sha": "b7ef5f1f08ee14e3a66922dac2144e2ccc3f6966",
           "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
