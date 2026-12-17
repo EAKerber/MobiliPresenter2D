@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T09:02:03Z",
+  "updatedAt": "2026-12-17T09:12:33Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2871,14 +2871,25 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "app/landing/landing.css",
+          "sha": "9bf2bf06a7a6117e40e57c5ca6b985caa761cec2",
+          "detail": "Scoped public Home CTA: the entrance animation now releases transform after completion so the existing declared hover translation applies. No shared state rules, colors or layout were redesigned. Historical G3 identified the collision; this is not universal visual approval."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "9a1b7c5f15d3dcdcfb527d508540d65a9bc73b70",
+          "detail": "The prior CSS failed the local hover check after entrance. Chromium now verifies resting/hover/resting transform in light and dark with normal and reduced motion; existing phone geometry and fullscreen checks also pass."
+        }
+      ],
+      "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
       "order": 50,
@@ -2887,14 +2898,25 @@
       "chapter": "III",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "app/landing/landing.css",
+          "sha": "9bf2bf06a7a6117e40e57c5ca6b985caa761cec2",
+          "detail": "Scoped public Home CTA: the entrance animation now releases transform after completion so the existing declared hover translation applies. No shared state rules, colors or layout were redesigned. Historical G3 identified the collision; this is not universal visual approval."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "9a1b7c5f15d3dcdcfb527d508540d65a9bc73b70",
+          "detail": "The prior CSS failed the local hover check after entrance. Chromium now verifies resting/hover/resting transform in light and dark with normal and reduced motion; existing phone geometry and fullscreen checks also pass."
+        }
+      ],
+      "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
       "order": 51,
@@ -5614,9 +5636,14 @@
           "source": "tests/ci/browser-setup-contract.test.cjs",
           "sha": "8f88f4d28f0a819269805410a1671d5868cd7be4",
           "detail": "Five contract assertions protect the pinned setup, isolated module path, consumer workflow references and path triggers. Existing browser assertions and separate workflow statuses are preserved."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/969",
+          "sha": "e9a295a23830a480afc6d5eee285e54db0d1a6ac",
+          "detail": "Development integration: three PR browser gates passed and the development-only CP-PUBLIC browser job also passed after merge (run 50016711421). Compared with #967, setup durations for stone/summary/mobile were approximately 21.1/15.5/18.1s versus 18.0/22.2/20.6s. Single-run measurements vary; no wall-clock guarantee. The full Chromium download was removed, while system dependencies and separate checks remain."
         }
       ],
-      "nextAction": "Measure the candidate shared headless setup in the exact PR checks and compare against the previous setup. Retain all status and consumer checks; extend only when savings and maintenance cost justify it."
+      "nextAction": "Retain the shared setup after four consumer gates passed; measure additional runs before attributing stable savings. Preserve separate check statuses and evaluate further consolidation only when justified."
     },
     {
       "order": 114,
