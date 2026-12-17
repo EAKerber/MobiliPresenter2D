@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T06:03:00.000Z",
+  "updatedAt": "2026-12-17T06:36:29.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3128,6 +3128,11 @@
           "source": "tests/ci/access-manager-session.test.mjs",
           "sha": "da75d5f5f62818ebecd3eb831e1bcdaef199b5f7",
           "detail": "Local session tests and existing access/DTO/first-login tests passed (25 tests). The existing access workflow now runs the new test. Hosted exact-head validation remains separate."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/957",
+          "sha": "f8d2022536dea75b6ce94ebd0510deb9e61387ee",
+          "detail": "The access manager stale-session fix passed all 16 exact-head checks and was integrated in development. This closes the scoped access-manager race; main and hosted positive identity lifecycle remain separate."
         }
       ],
       "nextAction": "Continue the remaining priority-controller lifecycle audit, including supported remounts. The access manager now rejects obsolete auth and grant responses; preserve localized ownership and verify exact-head gates."
@@ -4161,6 +4166,11 @@
           "source": "Residual DOM-012 browser candidate; historical exact workflow_dispatch runs #47764980942 and #47765406275",
           "sha": "c819c03d04ffd8c5db45491ccf0a8288ee2d066c",
           "detail": "Historical candidate test blob 8c11650b8eb116ddb71a9087b07969a54a69daff is identical at residual branch head d22504bd02fb32c61f8a9d8a63ebccc2028bb6e1. GitHub Actions runs completed successfully at their exact historical heads; crosswalk records 12/12 public-failure cases, including legacy schema price, unknown module key, width above 5000 mm, and unavailable selected finish. The same blob is proposed on development base e399806ba249f67bfa3e0e2d82c38a1bc73dca39. This is candidate preservation and historical browser evidence, not a newly validated integration; require exact-head gates. No runtime, hosted Identity/Blob, Production or status change."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "9aa49d1b552a75ea6cb1a8b90a71cd8377e6173f",
+          "detail": "The public Viewer adapter no longer reads a base price from the physical catalog. The projection remains the sole price source, and the existing wire and adapter tests cover absent, invalid and authorized values. Hosted exact-head proof remains separate."
         }
       ],
       "nextAction": "Continue the full Viewer consumer inventory and DOM-012 DoD. Exact-candidate Chromium/WebKit assertions now cover valid consumer rendering, hidden/unpublished links, HTTP failure, and unsupported DTO schema in loopback fixtures. Remaining hosted/public-consumer conditions where required, main reconciliation, and the rest of the contract/variant scope remain open; do not infer Production behavior. The four additional malformed DTO consumer cases are recovered as a candidate; verify the exact integration head before claiming current coverage."
@@ -4537,9 +4547,19 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/953",
           "sha": "6914cc62781e70027dc886ed451d9f4e3f0c9c65",
           "detail": "Selective main promotion of #949/#952 passed exact-head gates. Missing or invalid selected price rules return unavailable, explicit zero remains valid, and handle display delegates exact cent allocation to the core. Production deploy 6b23786eeebaaea92d57a104 and public pricing source were verified. This does not close the broader consumer and storage boundaries."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "9aa49d1b552a75ea6cb1a8b90a71cd8377e6173f",
+          "detail": "The Viewer adapter now takes base price exclusively from the public projection by entity ID. A synthetic physical catalog price previously leaked into the standalone and unpriced/invalid public paths. The renderer formats the adapter output without repeating price validation."
+        },
+        {
+          "source": "app/viewer/scene-adapters.test.mjs",
+          "sha": "0eaeab684ce7a10ea4e9bef8138d078353f38165",
+          "detail": "The adapter regression test covers a physical-catalog price, absent/invalid public prices and authorized boundary values. The existing Viewer price gate runs it alongside wire and projection tests. 37 local tests and the build passed; hosted exact-head checks remain separate."
         }
       ],
-      "nextAction": "Retain the validated price-rule and cent-allocation boundaries. Continue the remaining consumer and compatibility obligations separately, including hosted publication/storage where applicable."
+      "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
     },
     {
       "order": 93,
