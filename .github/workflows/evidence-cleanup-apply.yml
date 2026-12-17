@@ -1,0 +1,174 @@
+name: Evidence cleanup apply (pinned plan)
+
+on:
+  pull_request:
+    paths:
+      - 'tools/evidence_maintenance/cleanup_apply.py'
+      - 'tools/evidence_maintenance/test_cleanup_apply.py'
+      - '.github/workflows/evidence-cleanup-apply.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'tools/evidence_maintenance/cleanup_apply.py'
+      - 'tools/evidence_maintenance/test_cleanup_apply.py'
+      - '.github/workflows/evidence-cleanup-apply.yml'
+  workflow_dispatch:
+    inputs:
+      cursor:
+        type: string
+        required: true
+      remaining:
+        type: string
+        required: true
+      campaign_sha:
+        type: string
+        required: true
+      pilot:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('evidence-apply-pr-{0}', github.ref) || 'evidence-maintenance-single-writer' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test cleanup contracts
+        working-directory: tools/evidence_maintenance
+        run: python3 -m unittest discover -v
+
+  gate:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D' && github.run_attempt == 1
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      enabled: ${{ steps.gate.outputs.enabled }}
+      cursor: ${{ steps.gate.outputs.cursor }}
+      remaining: ${{ steps.gate.outputs.remaining }}
+      pilot: ${{ steps.gate.outputs.pilot }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Require a new workflow or a pinned continuation
+        id: gate
+        env:
+          BEFORE: ${{ github.event.before }}
+          CURSOR: ${{ inputs.cursor }}
+          REMAINING: ${{ inputs.remaining }}
+          CAMPAIGN_SHA: ${{ inputs.campaign_sha }}
+          PILOT: ${{ inputs.pilot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            change="$(git diff --name-status "$BEFORE" "$GITHUB_SHA" -- .github/workflows/evidence-cleanup-apply.yml)"
+            if [[ "$change" != $'A\t.github/workflows/evidence-cleanup-apply.yml' ]]; then
+              echo enabled=false >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            cursor=0
+            remaining=64
+            pilot=true
+          else
+            [[ "$CAMPAIGN_SHA" == "$GITHUB_SHA" ]]
+            [[ "$CURSOR" =~ ^[0-9]{1,4}$ && "$REMAINING" =~ ^[1-9][0-9]?$ ]]
+            [[ "$PILOT" == true || "$PILOT" == false ]]
+            cursor=$((10#$CURSOR))
+            remaining=$((10#$REMAINING))
+            pilot="$PILOT"
+            (( cursor >= 0 && cursor < 3187 && remaining >= 1 && remaining <= 64 ))
+          fi
+          printf 'enabled=true\ncursor=%s\nremaining=%s\npilot=%s\n' "$cursor" "$remaining" "$pilot" >> "$GITHUB_OUTPUT"
+
+  apply:
+    if: needs.gate.outputs.enabled == 'true'
+    needs: gate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 288
+    environment: evidence-migration
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: read
+      issues: read
+    outputs:
+      next_cursor: ${{ steps.apply.outputs.next_cursor }}
+      pilot: ${{ steps.apply.outputs.pilot }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+      - name: Revalidate, back up and apply one bounded batch
+        id: apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+          CURSOR: ${{ needs.gate.outputs.cursor }}
+          PILOT: ${{ needs.gate.outputs.pilot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_CONFIG_SECRET"
+          export RCLONE_CONFIG="$RUNNER_TEMP/evidence-rclone.conf"
+          trap 'rm -f -- "$RCLONE_CONFIG"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_SECRET
+          python3 tools/evidence_maintenance/cleanup_apply.py --cursor "$CURSOR" --pilot "$PILOT"
+
+  continue:
+    if: needs.apply.outputs.next_cursor != '' && needs.apply.outputs.next_cursor != '3187' && github.run_attempt == 1
+    needs: [gate, apply]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Dispatch the next pinned batch after quota recovery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NEXT: ${{ needs.apply.outputs.next_cursor }}
+          REMAINING: ${{ needs.gate.outputs.remaining }}
+          PILOT: ${{ needs.apply.outputs.pilot }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$NEXT" =~ ^[0-9]{1,4}$ && "$REMAINING" =~ ^[1-9][0-9]?$ ]]
+          [[ "$PILOT" == true || "$PILOT" == false ]]
+          next=$((10#$NEXT))
+          remaining=$((10#$REMAINING))
+          (( next > 0 && next < 3187 && remaining > 1 && remaining <= 64 ))
+          read -r limit available reset < <(gh api rate_limit --jq '.resources.core | [.limit,.remaining,.reset] | @tsv')
+          [[ "$limit" =~ ^[0-9]+$ && "$available" =~ ^[0-9]+$ && "$reset" =~ ^[0-9]+$ ]]
+          if (( available <= limit / 5 + 700 )); then
+            delay=$((reset - $(date +%s) + 2))
+            (( delay >= 0 && delay <= 3605 ))
+            sleep "$delay"
+          fi
+          read -r limit available < <(gh api rate_limit --jq '.resources.core | [.limit,.remaining] | @tsv')
+          (( available > limit / 5 + 700 ))
+          current="$(gh api repos/EAKerber/MobiliPresenter2D/git/ref/heads/main --jq .object.sha)"
+          [[ "$current" == "$GITHUB_SHA" ]]
+          jq -n --arg cursor "$next" --arg remaining "$((remaining-1))" --arg sha "$GITHUB_SHA" --arg pilot "$PILOT" \
+            '{ref:"main",inputs:{cursor:$cursor,remaining:$remaining,campaign_sha:$sha,pilot:$pilot}}' |
+            gh api --method POST repos/EAKerber/MobiliPresenter2D/actions/workflows/evidence-cleanup-apply.yml/dispatches --input -
