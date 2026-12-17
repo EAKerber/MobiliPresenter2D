@@ -5453,6 +5453,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/access/access.js",
+          "sha": "45e32e1674ddb2865625eeabeaf372149ed4ced4",
+          "detail": "Invitation confirmation now resolves five fixed status messages through the shared pt-BR catalog with unchanged fallbacks. Local boundary tests cover missing token, success, failure and URL cleanup; this is one consumer family, with no change to token handling or hosted approval."
+        },
+        {
           "source": "Product PR #575 exact-head checks and development readback",
           "sha": "9b1fdced48a2d7e5b7c33933e0ecffa92b7e0169",
           "detail": "Viewer overview, section headings and technical-view fixed copy use the pt-BR catalog with fallbacks; product values stay data-backed. Literal replacement characters in module titles are preserved. The exact PR head 9687b3155bffc3511a7548e833a5350e947e5c8b passed 14 applicable workflows, including the Viewer cross-engine browser, price contract and inventory. The Viewer-specific internal SVG label flows through a shared sink; its configurator consumer does not use that Viewer catalog entry. Integrated into development at this SHA. Viewer static HTML and other JS consumers remain for reconciliation; no full-family or main completion is claimed."
@@ -5489,6 +5494,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/access/access.js",
+          "sha": "45e32e1674ddb2865625eeabeaf372149ed4ced4",
+          "detail": "Invitation confirmation now resolves five fixed status messages through the shared pt-BR catalog with unchanged fallbacks. Local boundary tests cover missing token, success, failure and URL cleanup; this is one consumer family, with no change to token handling or hosted approval."
+        },
         {
           "source": "Product PR #578 exact-head checks and production readback",
           "sha": "4428db4910e8fc3200de5ba103e2186295cdab49",

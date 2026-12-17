@@ -691,3 +691,43 @@ test("invitation token leaves the URL before UI interaction and never appears in
   assert.deepEqual(fetchBody, { token }, "token is sent only to the redemption endpoint after URL cleanup");
   assert.equal(location.assigned, "/config/");
 });
+
+test("confirmation status uses the shared catalog while preserving token and fallback boundaries", async () => {
+  const source = await readFile(resolve(ROOT, "app/access/access.js"), "utf8");
+  const catalog = new Function("module", "window", (await readFile(resolve(ROOT, "app/core/ui-copy.js"), "utf8")) + "; return module.exports;")({ exports: {} }, {});
+  const keys = ["invalid", "found", "validating", "confirmed", "failed"];
+  for (const key of keys) assert.equal(typeof catalog.accessConfirmation[key], "string");
+  async function run(hash, ok, withTheme) {
+    const status = { textContent: "" };
+    const button = { hidden: true, disabled: false, addEventListener(_name, handler) { this.click = handler; } };
+    const seen = [];
+    const location = { hash, pathname: "/access/", search: "", assign(path) { this.assigned = path; } };
+    const window = { location };
+    if (withTheme) window.CASA_UI_THEME = { getCopy(path) {
+      const key = path.split(".").at(-1); seen.push(key); return catalog.accessConfirmation[key];
+    } };
+    let body;
+    new Function("document", "window", "history", "fetch", source)(
+      { getElementById(id) { return id === "confirmAccess" ? button : status; } }, window,
+      { replaceState() { location.hash = ""; } },
+      async (_url, options) => { body = JSON.parse(options.body); return { ok, json: async () => ({ ok }) }; }
+    );
+    const initial = status.textContent;
+    if (button.click) await button.click();
+    return { initial, final: status.textContent, seen, button, location, body };
+  }
+  const invalid = await run("", false, true);
+  assert.equal(invalid.initial, catalog.accessConfirmation.invalid);
+  assert.equal(invalid.body, undefined);
+  const success = await run("#token=synthetic", true, true);
+  assert.deepEqual(success.seen, ["found", "validating", "confirmed"]);
+  assert.deepEqual(success.body, { token: "synthetic" });
+  assert.equal(success.location.hash, "");
+  assert.equal(success.location.assigned, "/config/");
+  const failure = await run("#token=synthetic", false, true);
+  assert.deepEqual(failure.seen, ["found", "validating", "failed"]);
+  assert.equal(failure.button.hidden, true);
+  assert.equal(failure.location.assigned, undefined);
+  const fallback = await run("", false, false);
+  assert.equal(fallback.initial, catalog.accessConfirmation.invalid);
+});
