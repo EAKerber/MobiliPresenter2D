@@ -358,6 +358,19 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    label:"Out-of-contract public dimensions",status:200,contentType:"application/json",
    body:JSON.stringify(invalidDimensions),sentinel:"PRIVATE_FIXTURE_SECRET"
   });
+  const hiddenPrice=JSON.parse(JSON.stringify(on));
+  hiddenPrice.publicState.viewerEntities[hiddenPrice.modules[0].id]=false;
+  hiddenPrice.modules[0].description="PRIVATE_FIXTURE_SECRET";
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Hidden module cannot carry a price",status:200,contentType:"application/json",
+   body:JSON.stringify(hiddenPrice),sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
+  const invalidTextureSize=JSON.parse(JSON.stringify(on));
+  invalidTextureSize.publicState.availableFinishes[0].textureSize="PRIVATE_FIXTURE_SECRET";
+  publicFailureScenarios+=await assertPublicDataFailure(browser,{
+   label:"Invalid authored texture size",status:200,contentType:"application/json",
+   body:JSON.stringify(invalidTextureSize),sentinel:"PRIVATE_FIXTURE_SECRET"
+  });
   const invalidFinish=JSON.parse(JSON.stringify(on));
   invalidFinish.publicState.finishId="PRIVATE_FIXTURE_SECRET";
   publicFailureScenarios+=await assertPublicDataFailure(browser,{
@@ -374,8 +387,8 @@ console.log("VIEWER_HIDDEN_DEEPLINK_RESULT",JSON.stringify({passed:hiddenDeepLin
 assert.equal(hiddenDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to a hidden module");
 console.log("VIEWER_UNPUBLISHED_DEEPLINK_RESULT",JSON.stringify({passed:unpublishedDeepLinkScenarios,expected:2}));
 assert.equal(unpublishedDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to an unpublished module ID");
-console.log("VIEWER_PUBLIC_FAILURE_RESULT",JSON.stringify({passed:publicFailureScenarios,expected:12}));
-assert.equal(publicFailureScenarios,12,"Chromium and WebKit must fail closed for HTTP errors and invalid public DTO contracts");
+console.log("VIEWER_PUBLIC_FAILURE_RESULT",JSON.stringify({passed:publicFailureScenarios,expected:16}));
+assert.equal(publicFailureScenarios,16,"Chromium and WebKit must fail closed for HTTP errors and invalid public DTO contracts");
 
 console.log("VIEWER_COMPONENT_COMPOSITION_RESULT",JSON.stringify({composition:total,expectedComposition:24,mobileNavigation:mobileNavigationScenarios,expectedMobileNavigation:2,visibilityStates:visibilityStateScenarios,expectedVisibilityStates:4}));
 assert.equal(mobileNavigationScenarios,2,"both engines exercise keyboard pagination, reduced motion and module reset");

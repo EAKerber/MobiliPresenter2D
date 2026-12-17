@@ -89,8 +89,8 @@ function isPublicProjection(value) {
   for (const finish of state.availableFinishes) {
     if (!onlyKeys(finish, finishKeys) || typeof finish.id !== "string" || !finish.id
       || typeof finish.label !== "string" || !finish.label.trim()
-      || typeof finish.textureAsset !== "string"
-      || typeof finish.textureSize !== "string"
+      || !isPublicTextureAsset(finish.textureAsset)
+      || !isPublicTextureSize(finish.textureSize)
       || !(finish.color === null || typeof finish.color === "string"
         && /^#[0-9a-fA-F]{6}$/.test(finish.color))) return false;
     finishIds.push(finish.id);
@@ -156,3 +156,14 @@ export default async (request, context) => {
     return respond({ error: "public_modules_unavailable" }, 503);
   }
 };
+
+// The preview fallback is an independent trust boundary for the primary DTO.
+function isPublicTextureAsset(value) {
+  return typeof value === "string" && (value === "" ||
+    (/^assets\/[A-Za-z0-9_./-]+\.(png|webp|jpe?g)$/i.test(value) && !value.includes("..")));
+}
+
+function isPublicTextureSize(value) {
+  return typeof value === "string" &&
+    (["cover", "contain"].includes(value) || /^\d{2,3}px \d{2,3}px$/.test(value));
+}
