@@ -185,7 +185,7 @@ html[data-theme="dark"] .environment-art::after { background-image: url("/landin
   .menu-open .site-header nav { position: absolute; top: 100%; left: 0; right: 0; display: grid; gap: 0; padding: 7px 20px 12px; border-bottom: 1px solid var(--public-line); background: rgb(255 255 255 / 98%); box-shadow: 0 12px 24px rgb(45 36 28 / 9%); }
   .menu-open .site-header nav a { padding: 13px 2px; border-bottom: 1px solid var(--public-line); }
   .menu-open .site-header nav a:last-child { border-bottom: 0; }
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .hero-copy { padding: 40px 28px 34px; }
   .hero h1 { font-size: clamp(4rem, 12vw, 6rem); }
   .hero-art { min-height: clamp(340px, 56vw, 500px); }
@@ -270,4 +270,8 @@ html[data-theme="light"] .hero-description,
 html[data-theme="light"] .environment-feature .feature-copy > p:not(.eyebrow):not(.feature-availability),
 html[data-theme="light"] .story-section > p:not(.eyebrow) {
   color: var(--ds-vis002c-long-copy-light);
+}
+
+@media (max-width: 320px) {
+  .hero h1 { font-size: clamp(2.75rem, 15vw, 3.7rem); }
 }
