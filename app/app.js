@@ -6,6 +6,12 @@
     return theme && typeof theme.getCopy === "function" ? theme.getCopy(path, fallback) : fallback;
   }
 
+  function finishCopy(key, fallback, values = {}) {
+    return uiCopy("configurator.finishSwatches." + key, fallback)
+      .replace(/\{(finish|module)\}/g, (match, name) =>
+        Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
+  }
+
   let scene = structuredClone(global.CASA_EM_MODULOS_SCENE);
   const inlineMasks = global.CASA_EM_MODULOS_MASK_DATA;
   const core = global.CasaModulesCore;
@@ -82,6 +88,8 @@
 
   const sceneBase = document.getElementById("sceneBase");
   const sceneLayers = document.getElementById("sceneLayers");
+  const sceneViewer = document.getElementById("viewer");
+  const sceneImageFallback = document.getElementById("sceneImageFallback");
   const sceneHotspots = document.getElementById("sceneHotspots");
   const moduleList = document.getElementById("moduleList");
   const finishSwatches = document.getElementById("finishSwatches");
@@ -97,6 +105,39 @@
   const frontFinishPanel = document.getElementById("frontFinishPanel");
   const stonePanel = document.getElementById("stonePanel");
   const servicesPanel = document.getElementById("servicesPanel");
+
+  if (sceneImageFallback) {
+    const status = sceneImageFallback.querySelector(".scene-image-fallback__status");
+    const description = sceneImageFallback.querySelector(".scene-image-fallback__description");
+    if (status) status.textContent = uiCopy("viewer.scene.fallbackStatus", "Imagem indisponível");
+    if (description) description.textContent = uiCopy("viewer.scene.fallbackDescription", "A composição completa da cozinha não pôde ser exibida.");
+  }
+
+  function coverSceneForUnavailableImage() {
+    if (!sceneViewer || !sceneImageFallback || !sceneImageFallback.hidden) return;
+    sceneViewer.querySelectorAll(".scene-layer, #sceneLayers, #sceneHotspots, #alignmentGrid, #selectionFrame")
+      .forEach((element) => { element.hidden = true; });
+    sceneImageFallback.hidden = false;
+    sceneViewer.dataset.sceneImageUnavailable = "true";
+    sceneViewer.setAttribute("aria-label", uiCopy(
+      "viewer.scene.fallbackAccessibleLabel",
+      "Cena da cozinha indisponível. A composição completa não pôde ser exibida."
+    ));
+  }
+
+  function handleSceneImageError(event) {
+    const image = event.target;
+    if (!image || image.tagName !== "IMG") return;
+    if (image === sceneBase) {
+      coverSceneForUnavailableImage();
+      return;
+    }
+    const layerGroup = image.closest(".layer-group");
+    if (!layerGroup || layerGroup.hidden || layerGroup.classList.contains("is-hidden")) return;
+    coverSceneForUnavailableImage();
+  }
+
+  sceneViewer?.addEventListener("error", handleSceneImageError, true);
   const summaryPanel = document.getElementById("summaryPanel");
   const lightingToggle = document.getElementById("lightingToggle");
   const configurationAnnouncement = document.getElementById("configurationAnnouncement");
@@ -431,12 +472,12 @@
 
       const ordered = [];
       group.sections.forEach((section) => {
-        const candidateSections = allSectionElements.filter((element) => {
-          if (!grid.contains(element)) return false;
-          const owner = element.closest("[data-flow-group-shell]");
-          return owner === shell || owner == null;
-        });
-        let matches = candidateSections.filter((element) => element.dataset.keyboardSection === section.id);
+        // Authored V5 hierarchy can move a semantic section between groups.
+        // Resolve its unique DOM owner across the stage, then append it to the
+        // destination shell below so its interactive adapters move with it.
+        let matches = allSectionElements.filter((element) =>
+          grid.contains(element) && element.dataset.keyboardSection === section.id
+        );
         if (!matches.length) {
           const generated = createSectionShell(section);
           if (generated.element) matches = [generated.element];
@@ -732,7 +773,7 @@
       button.style.setProperty("--swatch-texture", materialBackground(finish));
       button.style.setProperty("--swatch-size", finish.textureSize || "cover");
       button.title = finish.publicLabel;
-      button.setAttribute("aria-label", "Aplicar " + finish.publicLabel + " ao conjunto");
+      button.setAttribute("aria-label", finishCopy("globalAria", "Aplicar {finish} ao conjunto", { finish: finish.publicLabel }));
       const selected = core.globalFinishId(state) === finish.id;
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
@@ -740,7 +781,7 @@
     });
     if (selectedFinishDescription) {
       const finish = catalog.options.finishes.find((item) => item.id === core.globalFinishId(state));
-      selectedFinishDescription.textContent = finish ? "Selecionada: " + finish.publicLabel + "." : "";
+      selectedFinishDescription.textContent = finish ? finishCopy("selected", "Selecionada: {finish}.", { finish: finish.publicLabel }) : "";
     }
   }
 
@@ -1365,7 +1406,7 @@
     const fieldset = document.createElement("fieldset");
     fieldset.className = "module-detail__local-finish";
     const legend = document.createElement("legend");
-    legend.textContent = "Acabamento deste módulo";
+    legend.textContent = finishCopy("localLegend", "Acabamento deste módulo");
     const choices = document.createElement("div");
     choices.className = "module-detail__local-finish-options";
     options.forEach((finish) => {
@@ -1378,7 +1419,9 @@
       button.style.setProperty("--swatch-texture", materialBackground(finish));
       button.style.setProperty("--swatch-size", finish.textureSize || "cover");
       button.title = finish.publicLabel;
-      button.setAttribute("aria-label", `Aplicar ${finish.publicLabel} somente em ${product.title}`);
+      button.setAttribute("aria-label", finishCopy("localAria", "Aplicar {finish} somente em {module}", {
+        finish: finish.publicLabel, module: product.title
+      }));
       const selected = selectedModuleFinish(product.entityId) === finish.id;
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
@@ -1509,7 +1552,7 @@
     if (reason === "requirement-hidden") {
       requirements.textContent = "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.";
     } else if (product.requirements.length) {
-      requirements.textContent = product.requirements[0];
+      requirements.textContent = product.requirements.join("\n");
     }
     title.id = "moduleDetailTitle";
     moduleDetail.setAttribute("aria-labelledby", title.id);
@@ -1782,6 +1825,8 @@
 
   function applyConfiguratorSettings(value) {
     const prepared = buyerProjection.consume(value);
+    // Validate the complete presentation contract before mutating local state.
+    presentationCore.assertValidPolicy(prepared.presentationPolicy, layoutProfiles.PROFILES, prepared.flow);
     const normalized = prepared.displaySettings;
     configuratorSettings = normalized;
     dynamicDependencies = normalized.dependencies;
@@ -1803,7 +1848,6 @@
     finishSettings = new Map(normalized.finishes.map((item) => [item.id, item]));
     applyMaterialLibrary(normalized);
     normalizedFlow = prepared.flow;
-    presentationCore.assertValidPolicy(presentationPolicy, layoutProfiles.PROFILES, normalizedFlow);
     global.CASA_NORMALIZED_FLOW = normalizedFlow;
     global.CASA_KEYBOARD_SHORTCUTS?.setFlow?.(normalizedFlow);
     scene.entities.forEach((entity) => {
@@ -2267,6 +2311,13 @@
     renderCurrentValue(resolved);
     syncStep(resolved);
     syncPinnedSceneUi();
+    const visibleImages = [
+      sceneBase,
+      ...Array.from(sceneLayers.querySelectorAll(".layer-group:not(.is-hidden):not([hidden]) img"))
+    ].filter(Boolean);
+    if (visibleImages.some((image) => (image.currentSrc || image.src) && image.complete && image.naturalWidth === 0)) {
+      coverSceneForUnavailableImage();
+    }
   }
 
   function setEntityVisibility(entityId, isVisible) {
@@ -2361,7 +2412,7 @@
     if (!button) return;
     core.setGlobalSelection(state, { finishId: button.dataset.finishId });
     syncLayerVisibility();
-    announce("Cor das frentes atualizada para o conjunto.");
+    announce(finishCopy("globalStatus", "Cor das frentes atualizada para o conjunto."));
   });
 
   moduleDetail.addEventListener("click", (event) => {
@@ -2371,7 +2422,7 @@
     if (!settings?.enabled || settings.scope !== "local" || !settings.moduleIds.includes(button.dataset.localFinishModule)) return;
     core.setLocalFinish(state, button.dataset.localFinishModule, button.dataset.localFinishId);
     syncLayerVisibility();
-    announce("Acabamento aplicado somente ao módulo selecionado.");
+    announce(finishCopy("localStatus", "Acabamento aplicado somente ao módulo selecionado."));
   });
 
   moduleList.addEventListener("click", (event) => {
