@@ -184,6 +184,18 @@ jobs:
             assert.equal(source.consumerRefs[0].flow, 'bounded-custom-error-to-admin-status');
             assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/admin']);
           }
+          const moduleDetailSources = inventory.sourceEntries.filter((entry) =>
+            entry.source === 'app/core/ui-copy.js' && entry.sourceRole === 'fixed-configurator-copy');
+          assert.deepEqual(
+            moduleDetailSources.map((entry) => entry.valuePath).sort(),
+            Object.keys(require('./app/core/ui-copy.js').configurator.moduleDetail)
+              .map((key) => 'configurator.moduleDetail.' + key).sort()
+          );
+          for (const source of moduleDetailSources) {
+            assert.equal(source.consumerRefs?.length, 1, source.valuePath + ' has one indexed consumer');
+            assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-config-module-detail');
+            assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
+          }
           const viewerDetailHeadingSources = inventory.sourceEntries.filter((entry) =>
             entry.source === 'app/core/ui-copy.js'
             && entry.sourceRole === 'detail-heading'

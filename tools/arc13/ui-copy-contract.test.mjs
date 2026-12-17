@@ -480,3 +480,16 @@ test("configurator finish copy matches its catalog, fallbacks and parameter name
     assert(params.every(name => supported.includes(name)), key.value + " formatter supports its parameters");
   }
 });
+
+test("configurator module detail copy preserves every catalog fallback", () => {
+  const catalog = require("../../app/core/ui-copy.js").configurator.moduleDetail;
+  const lookups = readSource("app/app.js").filter(node =>
+    node.type === "CallExpression" && node.callee.name === "uiCopy" &&
+    node.arguments[0]?.value?.startsWith("configurator.moduleDetail."));
+  const keys = lookups.map(call => call.arguments[0].value.slice("configurator.moduleDetail.".length));
+  assert.deepEqual([...new Set(keys)].sort(), Object.keys(catalog).sort());
+  for (const call of lookups) {
+    const key = call.arguments[0].value.split(".").at(-1);
+    assert.equal(call.arguments[1]?.value, catalog[key], key + " preserves its pt-BR fallback");
+  }
+});
