@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T08:23:00.303Z",
+  "updatedAt": "2026-12-17T08:50:34Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3153,6 +3153,16 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "e2e6a5486b7fe42ac90e10e0030fa6f8658c959d",
           "detail": "Synthetic browser regressions hold the initial identity or an earlier configuration GET across sign-out and sign-in. The stale identity cannot reopen the editor and the stale configuration cannot overwrite a newer draft. No hosted identity or production writes are involved."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/967",
+          "sha": "8370c0a673ceb8323c307baeabd27d0b4b04a1d4",
+          "detail": "Selective main promotion of Admin current-session initialization and settings-read race guards. Exact-head gates passed; Netlify production deploy 6b239fd8fd0718c08f2f9a3e is READY at the merge SHA. Hosted identity/persistence and provider atomicity remain unverified. Automatic branch hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/966",
+          "sha": "100620fb9cd554bac7e1e725238a48ac79987cb2",
+          "detail": "Development integration of the Admin session and configuration load race guards, with deterministic local browser regression. This does not close the remaining controller lifecycle or hosted identity review."
         }
       ],
       "nextAction": "Validate the exact head and continue the remaining controller initialization, update and disposal review. Keep hosted identity lifecycle separate from local fixture evidence."
@@ -3439,14 +3449,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "app/core/ui-copy.js",
+          "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
+          "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
+        }
+      ],
+      "nextAction": "Preserve the scoped video title contract and local checks. Continue route and migrated-consumer coverage against the specific plan criteria; hosted and other route evidence remain separate."
     },
     {
       "order": 68,
@@ -3951,6 +3967,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
           "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
           "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/967",
+          "sha": "8370c0a673ceb8323c307baeabd27d0b4b04a1d4",
+          "detail": "Selective main promotion of Admin current-session initialization and settings-read race guards. Exact-head gates passed; Netlify production deploy 6b239fd8fd0718c08f2f9a3e is READY at the merge SHA. Hosted identity/persistence and provider atomicity remain unverified. Automatic branch hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS."
         }
       ],
       "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
@@ -5026,6 +5047,11 @@
           "source": "Product PRs #605/#606 merged on main; exact main/development authoring comparison",
           "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
           "detail": "PR #605 squash 04e5e56b9f3e9444edd59cdc496076babd520eef connects nine shared header keys and runtime menu label; #606 squash a9903f45551d49ff8d67468640a4aa99a35977a9 connects previously cataloged Home/About/How-it-works copy. Both exact heads have successful CI and Netlify preview statuses. The two destinations have the same distinct placeholder keys in the shared header (9), Home (27), About (4), How-it-works (31), and Viewer (16); normalized sources differ in script version URLs, not the migrated copy. Production deploy of #606 was not verified. Remaining literal/editorial classification is not complete."
+        },
+        {
+          "source": "app/core/ui-copy.js",
+          "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
+          "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
         }
       ],
       "nextAction": "Complete semantic review of remaining static literal/accessible text, reconcile cache-version policies with generated output and inventory, preserve independent Viewer header. Do not repeat the already promoted public copy families."
@@ -5361,14 +5387,20 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "app/core/ui-copy.js",
+          "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
+          "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
+        }
+      ],
+      "nextAction": "Preserve the scoped video title contract and local checks. Continue route and migrated-consumer coverage against the specific plan criteria; hosted and other route evidence remain separate."
     },
     {
       "order": 108,
@@ -5418,6 +5450,11 @@
           "source": "Exact development source audit and candidate assertion map, with previously verified CI",
           "sha": "6790034021cdbae31dece3a7d436e9a8b1f35c12",
           "detail": "PR #615 exact head 63ff73e76ae851b1b802c83e3968dca2aa1ebab0 passed ARC13 46226618302 (job 141233009189) and impact 46226618222. 34/34 parameterized leaves match actual consumer signatures across five JS sources; negative missing/extra/duplicate signatures pass. Integrated development 6790034021cdbae31dece3a7d436e9a8b1f35c12, identical tree 080e6834796aa4994b4e434f7be796bec4ea682d. No catalog content changed."
+        },
+        {
+          "source": "app/core/ui-copy.js",
+          "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
+          "detail": "The institutional video iframe name is owned by the pt-BR catalog. Home reads the catalog at runtime and How it works emits the same escaped value at build time. The compiler, source mapping, inventory and local browser assertions cover these two consumers only; full consumer coverage and other routes remain open."
         }
       ],
       "nextAction": "Review dynamic/non-parameterized consumers, unused keys and semantic classification separately."
