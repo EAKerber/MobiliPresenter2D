@@ -129,7 +129,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
-          "blobSha": "9ccea2891007ffbc3be5653a79e31d3b1cc958f9"
+          "blobSha": "974b86e0be25f93627325dad5be2b3e4b2f598a3"
         },
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
@@ -478,7 +478,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
-          "blobSha": "9ccea2891007ffbc3be5653a79e31d3b1cc958f9"
+          "blobSha": "974b86e0be25f93627325dad5be2b3e4b2f598a3"
         },
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
@@ -1361,6 +1361,10 @@
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
           "blobSha": "1e22d54f4a7cde56b510f79d735ba2eb9a30db79"
+        },
+        {
+          "path": ".github/actions/setup-headless-chromium/action.yml",
+          "blobSha": "28c995ff7fa9de9227723481306c3238d4f4d2f2"
         }
       ],
       "consumers": [
@@ -1401,6 +1405,10 @@
         {
           "path": "app/viewer/scene-adapters.test.mjs",
           "blobSha": "0eaeab684ce7a10ea4e9bef8138d078353f38165"
+        },
+        {
+          "path": "tests/ci/browser-setup-contract.test.cjs",
+          "blobSha": "8f88f4d28f0a819269805410a1671d5868cd7be4"
         }
       ],
       "workflows": [
@@ -1419,6 +1427,22 @@
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
           "blobSha": "1e22d54f4a7cde56b510f79d735ba2eb9a30db79"
+        },
+        {
+          "path": ".github/workflows/stone-browser.yml",
+          "blobSha": "d5a104ab1887ab6521ad8557fbbf5fb2ee45db6d"
+        },
+        {
+          "path": ".github/workflows/mobile-browser.yml",
+          "blobSha": "c393465d345aeea37714c4e74cf5fe483d7ba84a"
+        },
+        {
+          "path": ".github/workflows/summary-pricing-browser.yml",
+          "blobSha": "08dac812e44afa702954e3bba15e912880f82e80"
+        },
+        {
+          "path": ".github/workflows/development-cp-public-dto-parity.yml",
+          "blobSha": "974b86e0be25f93627325dad5be2b3e4b2f598a3"
         }
       ],
       "state": "partial",

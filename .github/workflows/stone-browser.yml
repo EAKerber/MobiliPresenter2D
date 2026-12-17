@@ -9,6 +9,8 @@ on:
       - 'tests/stone-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/stone-browser.yml'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
       - 'package.json'
@@ -22,6 +24,8 @@ on:
       - 'tests/stone-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/stone-browser.yml'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
       - 'package.json'
@@ -56,13 +60,11 @@ jobs:
           else
             bash tests/ci/prepare-local-v5-browser.sh STONE_BROWSER_URL
           fi
-      - name: Install isolated browser test tooling
-        run: |
-          npm install --prefix /tmp/stone-browser-tools --no-audit --no-fund playwright@1.62.1
-          /tmp/stone-browser-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Set up shared headless Chromium
+        uses: ./.github/actions/setup-headless-chromium
       - name: Test current stone and skirting controls
         env:
-          NODE_PATH: /tmp/stone-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/stone-browser.cjs /tmp/stone-browser-review
       - name: Save interface review
         if: always()
