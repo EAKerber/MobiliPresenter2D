@@ -505,3 +505,20 @@ test("resolved finish masks must exist in the inline bundle before a finish is a
     finishApi: { resolveMaskAsset() { return "assets/kitchen/masks/missing-variant.png"; } }
   }), (error) => error.name === "SceneAssetUnavailableError" && /missing-variant/.test(error.message));
 });
+
+test("only the public projection can supply a displayed base price", () => {
+  const localCatalog = structuredClone(catalog);
+  const product = localCatalog.modules[0];
+  product.basePriceCents = 123456; // A physical catalog must never authorize a public price.
+  const deps = { ...dependencies, catalog: localCatalog };
+  const priceOf = (publicModules) => factory.createRepositoryAdapter({ ...deps, publicModules }).modules[0].basePriceCents;
+  const published = { id: product.entityId, title: product.title };
+  assert.equal(priceOf(null), undefined, "standalone physical fallback has no public price");
+  assert.equal(priceOf([published]), undefined, "an omitted public price cannot fall back to the catalog");
+  for (const cents of [0, -1, 100000001, 1.5, "45200", NaN, null]) {
+    assert.equal(priceOf([{ ...published, basePriceCents: cents }]), undefined, "invalid public price is omitted");
+  }
+  for (const cents of [1, 45200, 100000000]) {
+    assert.equal(priceOf([{ ...published, basePriceCents: cents }]), cents, "authorized price is preserved");
+  }
+});
