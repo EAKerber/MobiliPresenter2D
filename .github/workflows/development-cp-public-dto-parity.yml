@@ -9,6 +9,8 @@ on:
       - 'app/core/published-buyer-projection.js'
       - 'docs/work/DEVELOPMENT_CP_PUBLIC_DTO_PARITY_2026-10-28.md'
       - '.github/workflows/development-cp-public-dto-parity.yml'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -46,13 +48,11 @@ jobs:
           node-version: '22'
       - name: Prepare compiled V5 on localhost, never deploy
         run: bash tests/ci/prepare-local-v5-browser.sh FLOW_LAYOUT_URL
-      - name: Install chromium for private buyer contract tests
-        run: |
-          npm install --prefix /tmp/cp-public-browser-tools --no-audit --no-fund playwright@1.62.1
-          /tmp/cp-public-browser-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Set up shared headless Chromium
+        uses: ./.github/actions/setup-headless-chromium
       - name: Browser V5 buyer payload and invalid publication fail-closed
         env:
-          NODE_PATH: /tmp/cp-public-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/buyer-v5-browser.cjs /tmp/cp-public-buyer-v5
 
       - name: Stop local Buyer V5 fixture
