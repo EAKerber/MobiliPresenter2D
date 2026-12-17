@@ -241,14 +241,38 @@ assert.equal(lightSaved.attrs["data-theme"], "light", "explicit wins over OS");
 lightSaved.media.matches = false;
 lightSaved.hooks["media:change"]();
 assert.equal(lightSaved.window.CASA_UI_THEME.getMode(), "light");
+function makeBrandImage(attributes) {
+  const listeners = {};
+  return {
+    style: { visibility: "" }, currentSrc: attributes.src, complete: true, naturalWidth: 380,
+    get src() { return attributes.src || ""; },
+    getAttribute(name) { return attributes[name] ?? null; },
+    setAttribute(name, value) { attributes[name] = value; if (name === "src") this.complete = false; },
+    removeAttribute(name) { delete attributes[name]; },
+    addEventListener(name, listener) { (listeners[name] ||= new Set()).add(listener); },
+    removeEventListener(name, listener) { listeners[name]?.delete(listener); },
+    load() {
+      this.currentSrc = this.src;
+      this.complete = true;
+      this.naturalWidth = 380;
+      for (const listener of [...(listeners.load || [])]) listener();
+    }
+  };
+}
 const attributes = {
   "data-src-light": "/branding/logo-light-380.png",
   "data-src-dark": "/branding/logo-dark-380.png",
   src: "/branding/logo-light-380.png"
 };
-darkDefault.images.push({getAttribute(k) {return attributes[k];},setAttribute(k,v) {attributes[k]=v;}});
+const defaultBrand = makeBrandImage(attributes);
+darkDefault.images.push(defaultBrand);
 darkDefault.window.CASA_UI_THEME.setMode("dark");
 assert.equal(attributes.src, "/branding/logo-dark-380.png");
+assert.equal(defaultBrand.style.visibility, "hidden");
+defaultBrand.load();
+assert.equal(defaultBrand.style.visibility, "");
 darkDefault.window.CASA_UI_THEME.setMode("light");
 assert.equal(attributes.src, "/branding/logo-light-380.png");
+defaultBrand.load();
+assert.equal(defaultBrand.style.visibility, "");
 console.log("DS-01 asset hashes, eight shells, theme auto/explicit/sync and image switching: PASS");
