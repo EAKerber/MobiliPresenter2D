@@ -80,24 +80,146 @@ async function assertPublicDataFailure(browser,{label,status,contentType,body,se
  await context.close();
  return 1;
 }
+
+async function assertComposition(page,width){
+ const layout=await page.evaluate(()=>{
+  const root=document.querySelector("#viewerLayout"),rect=root.getBoundingClientRect();
+  const blocks=Array.from(root.children).map(node=>{
+   const css=getComputedStyle(node),box=node.getBoundingClientRect();
+   return {id:node.id,area:css.gridRowStart,inside:box.width>0&&box.height>0&&box.left>=rect.left-1&&box.right<=rect.right+1};
+  });
+  const stage=root.querySelector(".view-stage"),nav=root.querySelector(".mobile-view-nav");
+  return {blocks,display:getComputedStyle(root).display,stageDisplay:getComputedStyle(stage).display,
+   stageOverflow:getComputedStyle(stage).overflowX,navDisplay:getComputedStyle(nav).display,
+   panels:stage.querySelectorAll(".technical-view").length,dots:nav.querySelectorAll("button").length,
+   currentPanels:stage.querySelectorAll('.technical-view.is-current[aria-current="true"]').length,
+   currentDots:nav.querySelectorAll('button[aria-current="true"]').length,
+   counter:root.querySelector(".view-counter").textContent,
+   selectedHotspots:root.querySelectorAll('#sceneStage [data-select-scene-entity][aria-pressed="true"]').length};
+ });
+ assert.equal(layout.display,"grid","Viewer owns a responsive four-block layout");
+ assert.deepEqual(layout.blocks,["overview","scene","views","details"].map(id=>({id:"block-"+id,area:id,inside:true})),
+  "each renderer has one named, bounded CSS grid area in canonical order");
+ assert.equal(layout.stageDisplay,width<=700?"flex":"grid","technical views switch from pagination to grid");
+ assert.equal(layout.navDisplay,width<=700?"flex":"none","mobile dots appear only in the paginated presentation");
+ if(width<=700)assert.equal(layout.stageOverflow,"auto","technical views scroll locally rather than overflowing the page");
+ assert.ok(layout.panels>=3,"the published module has a real technical-view family");
+ assert.equal(layout.dots,layout.panels,"each technical view has one navigation control");
+ assert.equal(layout.currentPanels,1);assert.equal(layout.currentDots,1);
+ assert.equal(layout.counter,"1 / "+layout.panels);
+ assert.equal(layout.selectedHotspots,1,"scene selection is unique");
+}
+async function assertMobileNavigation(page,fixture){
+ const panels=page.locator("#block-views .technical-view"),dots=page.locator(".mobile-view-nav button"),counter=page.locator(".view-counter");
+ const count=await panels.count();
+ async function assertView(index,behavior){
+  assert.equal(await panels.nth(index).getAttribute("aria-current"),"true");
+  assert.equal(await dots.nth(index).getAttribute("aria-current"),"true");
+  assert.equal(await page.locator('.technical-view[aria-current="true"]').count(),1);
+  assert.equal(await counter.textContent(),(index+1)+" / "+count);
+  assert.deepEqual(await page.evaluate(()=>window.__viewerViewScrolls.at(-1)),{behavior,current:true},
+   "scrollIntoView honors the motion preference for the selected technical view");
+ }
+ const frameDuration=await page.locator("#sceneStage .selection-frame").evaluate(node=>getComputedStyle(node).transitionDuration);
+ assert.ok(frameDuration.split(",").every(value=>{
+  const duration=parseFloat(value);return Number.isFinite(duration)&&(value.trim().endsWith("ms")?duration:duration*1000)<=1;
+ }),"reduced motion removes the scene selection transition");
+ await page.locator("[data-view-next]").press("Enter");
+ await assertView(1,"auto");
+ await page.emulateMedia({reducedMotion:"no-preference"});
+ await page.locator("[data-view-previous]").press("Enter");
+ await assertView(0,"smooth");
+ await page.emulateMedia({reducedMotion:"reduce"});
+ await dots.nth(2).press("Enter");
+ await assertView(2,"auto");
+ const next=fixture.modules.find(module=>module.id==="module-02");
+ assert.ok(next);
+ await page.locator('#sceneStage [data-select-scene-entity="module-02"]').press("Enter");
+ assert.equal(await page.locator(".overview-title").textContent(),next.title);
+ assert.equal(await page.locator(".dimension-pill").textContent(),next.dimensionLabel);
+ assert.equal(await panels.nth(0).getAttribute("aria-current"),"true","module change resets the technical view");
+ assert.equal(await dots.nth(0).getAttribute("aria-current"),"true");
+ assert.equal(await counter.textContent(),"1 / "+await panels.count());
+}
+async function assertPublishedVisibilityStates(browser){
+ const selectedId="module-03";
+ const authored={...base.objects[selectedId],title:"Viewer authored selection fixture",description:"Published overview fixture",
+  benefits:["Published benefit fixture"],components:["Published component fixture"],requirements:["Published requirement fixture"]};
+ const singleVisible=project({...base,objects:{...base.objects,[selectedId]:authored},viewerPricePublication:{enabled:true},
+  initialState:{...base.initialState,viewerEntities:Object.fromEntries(ids.map(id=>[id,id===selectedId]))}},catalog,scene);
+ const noneVisible=project({...base,initialState:{...base.initialState,viewerEntities:Object.fromEntries(ids.map(id=>[id,false]))}},catalog,scene);
+ for(const [label,fixture,route] of [["data-selected",singleVisible,"/viewer/"],["all-hidden",noneVisible,"/viewer/?module=module-01"]]){
+  const context=await browser.newContext({viewport:{width:390,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:"light",reducedMotion:"reduce"});
+  try{
+   await context.route("**/api/public-modules",request=>request.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
+   const page=await context.newPage(),errors=[],apiRequests=[];
+   page.on("pageerror",error=>errors.push(error.message));
+   page.on("request",request=>{const url=new URL(request.url());if(url.pathname.startsWith("/api/"))apiRequests.push(url.pathname);});
+   const response=await page.goto(venue+route,{waitUntil:"domcontentloaded",timeout:30000});
+   assert.equal(response?.status(),200);
+   if(label==="data-selected"){
+    const expected=fixture.modules.find(module=>module.id===selectedId);
+    assert.ok(expected&&expected.basePriceCents>0,"non-vacuous authorized price fixture");
+    await page.locator(".overview-title").waitFor({state:"visible",timeout:12000});
+    await assertComposition(page,390);
+    assert.equal(await page.locator(".overview-title").textContent(),authored.title);
+    assert.equal(await page.locator(".overview-summary").textContent(),authored.description);
+    assert.deepEqual(await page.locator(".overview-highlights li").allTextContents(),authored.benefits);
+    assert.deepEqual(await page.locator(".detail-panel--components .detail-row span").allTextContents(),authored.components);
+    assert.deepEqual(await page.locator(".detail-panel--requirements .detail-row span").allTextContents(),authored.requirements);
+    assert.equal(await page.locator(".dimension-pill").textContent(),expected.dimensionLabel);
+    assert.equal(await page.locator(".overview-base-price__amount").textContent(),new Intl.NumberFormat("pt-BR",{style:"currency",currency:"BRL"}).format(expected.basePriceCents/100));
+    assert.equal(await page.locator('#sceneStage [aria-pressed="true"]').getAttribute("data-select-scene-entity"),selectedId,
+     "without a deep link only the visible published module may be selected");
+    assert.ok((await page.locator("#sceneSelection").textContent()).includes(authored.title));
+    assert.equal(await page.locator('#sceneStage [data-select-scene-entity]:not([hidden])').count(),1);
+    assert.equal(await page.locator('#sceneStage [data-select-scene-entity][hidden]').count(),ids.length-1);
+   }else{
+    const empty=page.locator("#viewerLayout .viewer-empty-state");
+    await empty.waitFor({state:"visible",timeout:12000});
+    assert.equal(await empty.getAttribute("role"),"status","a valid empty publication is not an error");
+    assert.equal(await empty.textContent(),"Nenhum módulo está visível no viewer neste momento.");
+    assert.equal(await page.locator("#viewerLayout .viewer-block, #viewerLayout [role='alert'], #viewerLayout .overview-base-price, #viewerLayout [data-select-scene-entity]").count(),0,
+     "an all-hidden public state renders no module, price or scene controls even with a deep link");
+   }
+   assert.deepEqual(apiRequests,["/api/public-modules"],"Viewer does not request private configuration");
+   assert.deepEqual(errors,[]);
+  }finally{await context.close();}
+ }
+ return 2;
+}
+
 await mkdir("artifacts/viewer-base-price",{recursive:true});
 let total=0;
 let consumerScenarios=0;
 let hiddenDeepLinkScenarios=0;
 let unpublishedDeepLinkScenarios=0;
 let publicFailureScenarios=0;
+let mobileNavigationScenarios=0;
+let visibilityStateScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
   for(const width of [320,390,1366])for(const theme of ["light","dark"])for(const [permission,fixture] of [["on",on],["off",off]]){
    const context=await browser.newContext({viewport:{width,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:theme,reducedMotion:"reduce"});
    await context.addInitScript(x=>localStorage.setItem("casa-ui-theme-mode-v1",x),theme);
+   if(width===390&&theme==="light"&&permission==="on"){
+    await context.addInitScript(()=>{
+     const original=Element.prototype.scrollIntoView;
+     window.__viewerViewScrolls=[];
+     Element.prototype.scrollIntoView=function(options){
+      if(this.classList.contains("technical-view"))window.__viewerViewScrolls.push({behavior:options?.behavior,current:this.classList.contains("is-current")});
+      return original.call(this,options);
+     };
+    });
+   }
    await context.route("**/api/public-modules",route=>route.fulfill({status:200,contentType:"application/json",body:JSON.stringify(fixture)}));
    const page=await context.newPage(),errors=[];
    page.on("pageerror",e=>errors.push(e.message));
    const response=await page.goto(venue+"/viewer/?module=module-01",{waitUntil:"domcontentloaded",timeout:30000});
    assert.equal(response?.status(),200);
    await page.locator(".overview-title").waitFor({state:"visible",timeout:12000});
+   await assertComposition(page,width);
    const footer=page.locator(".overview-footer");
    const price=page.locator(".overview-base-price");
    const dimension=page.locator(".dimension-pill");
@@ -192,8 +314,15 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow");
    assert.deepEqual(errors,[]);
    if(width===390)await page.locator(".block-overview").screenshot({path:`artifacts/viewer-base-price/${name}-${width}-${theme}-${permission}.png`,animations:"disabled"});
+   if(width===390&&theme==="light"&&permission==="on"){
+    await assertMobileNavigation(page,fixture);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow after navigation");
+    assert.deepEqual(errors,[]);
+    mobileNavigationScenarios++;
+   }
    await context.close();total++;
   }
+  visibilityStateScenarios+=await assertPublishedVisibilityStates(browser);
   hiddenDeepLinkScenarios+=await assertUnavailableDeepLink(browser,hiddenDeepLink,"module-01","module-02",true);
   unpublishedDeepLinkScenarios+=await assertUnavailableDeepLink(browser,unpublishedDeepLink,"module-01","module-02",false);
   publicFailureScenarios+=await assertPublicDataFailure(browser,{
@@ -244,3 +373,7 @@ console.log("VIEWER_UNPUBLISHED_DEEPLINK_RESULT",JSON.stringify({passed:unpublis
 assert.equal(unpublishedDeepLinkScenarios,2,"Chromium and WebKit must reject a deep link to an unpublished module ID");
 console.log("VIEWER_PUBLIC_FAILURE_RESULT",JSON.stringify({passed:publicFailureScenarios,expected:12}));
 assert.equal(publicFailureScenarios,12,"Chromium and WebKit must fail closed for HTTP errors and invalid public DTO contracts");
+
+console.log("VIEWER_COMPONENT_COMPOSITION_RESULT",JSON.stringify({composition:total,expectedComposition:24,mobileNavigation:mobileNavigationScenarios,expectedMobileNavigation:2,visibilityStates:visibilityStateScenarios,expectedVisibilityStates:4}));
+assert.equal(mobileNavigationScenarios,2,"both engines exercise keyboard pagination, reduced motion and module reset");
+assert.equal(visibilityStateScenarios,4,"both engines prove data-derived initial selection and the valid all-hidden state");

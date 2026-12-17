@@ -122,8 +122,8 @@
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
-          "blobSha": "8c11650b8eb116ddb71a9087b07969a54a69daff",
-          "scope": "Cross-browser public Viewer consumer tests, including six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
+          "blobSha": "419ec163d2886fefff1ca9042193560f49fd909c",
+          "scope": "Cross-browser public Viewer consumer tests: four-block composition, responsive CSSOM, data-derived initial selection, all-hidden status, mobile keyboard/motion, and six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
         }
       ],
       "workflows": [
@@ -228,8 +228,8 @@
             },
             {
               "path": "tests/viewer-base-price-browser-gate.mjs",
-              "blobSha": "8c11650b8eb116ddb71a9087b07969a54a69daff",
-              "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
+              "blobSha": "419ec163d2886fefff1ca9042193560f49fd909c",
+              "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Also verifies the distinct valid all-hidden state and data-derived selection, the four renderer blocks, mobile pagination and reduced motion. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
         }
@@ -358,7 +358,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "b16f5e9c7c4a8356e404bf04627856799d34243c"
+          "blobSha": "625627d01fcbc15d5a07ea2540677fe115b08675"
         }
       ],
       "workflows": [
@@ -419,7 +419,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "b16f5e9c7c4a8356e404bf04627856799d34243c"
+          "blobSha": "625627d01fcbc15d5a07ea2540677fe115b08675"
         }
       ],
       "workflows": [
@@ -671,11 +671,11 @@
       "tests": [
         {
           "path": "tests/ui-theme-browser.cjs",
-          "blobSha": "191644b5f05d8c07bf15a65fb200320cfe1c36d3"
+          "blobSha": "fe9c4c7eb31cbbd2a7c6e01bc25a92d9df6c0fd7"
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "f19677d3262d2d8b0b4bb32e8b6555c425801fa4"
+          "blobSha": "c9bc1aad126eb0eca722a467f32f1927ab9ad9d2"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -748,7 +748,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "f19677d3262d2d8b0b4bb32e8b6555c425801fa4"
+          "blobSha": "c9bc1aad126eb0eca722a467f32f1927ab9ad9d2"
         }
       ],
       "workflows": [
@@ -930,7 +930,7 @@
         },
         {
           "path": "tests/flow-layout-browser.cjs",
-          "blobSha": "4e1bbb3cb4fc4e482794d4219780be6a70781517"
+          "blobSha": "b1dab0cbafedfdf2077a0044cb1f835617723eb8"
         }
       ],
       "workflows": [
@@ -1006,7 +1006,7 @@
             },
             {
               "path": "tests/flow-layout-browser.cjs",
-              "blobSha": "4e1bbb3cb4fc4e482794d4219780be6a70781517",
+              "blobSha": "b1dab0cbafedfdf2077a0044cb1f835617723eb8",
               "scope": "Browser workflow inputs are mapped; this row does not claim a current-head execution."
             }
           ],
@@ -1388,7 +1388,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "b16f5e9c7c4a8356e404bf04627856799d34243c"
+          "blobSha": "625627d01fcbc15d5a07ea2540677fe115b08675"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
