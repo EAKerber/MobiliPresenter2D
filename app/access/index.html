@@ -40,7 +40,8 @@
     <h1>Confirmar acesso ao configurador</h1>
     <p>O link recebido por email vale por 3 horas e pode ser usado uma única vez. Confirme abaixo para abrir o configurador.</p>
     <button id="confirmAccess" type="button" hidden>Confirmar e continuar</button>
-    <p id="accessStatus" role="status" aria-live="polite">Verificando o link…</p>
+    <p id="accessStatus" role="status" aria-live="polite">Aguardando confirmação do link.</p>
+    <noscript><style>#accessStatus { display: none !important; }</style><p>Ative o JavaScript para confirmar este acesso.</p></noscript>
     <a class="back" href="/">Voltar ao início</a>
   </main>
   <script type="module" src="/core/private-navigation.bundle.js?v=private-logout-recovery-v2"></script>
