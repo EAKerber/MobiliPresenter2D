@@ -274,6 +274,15 @@ const drawingTargets = {
 };
 const knownCatalogSourcePaths = new Map([
   ["app/core/ui-copy.js", [
+    {
+      path: ["video", "presentationTitle"], role: "video-title", binding: "uiCopy.video",
+      evidence: "The fixed title names the institutional video iframe on Home and in the compiled How it works page.",
+      target: {
+        source: "app/landing/landing.js", line: 126, sink: "property:title",
+        expression: "window.CASA_UI_COPY.video.presentationTitle",
+        flow: "bounded-catalog-copy-to-video-iframe-title",
+      },
+    },
     ...[
       ["side", ["elevation"]], ["front", ["elevation"]],
       ["elevationAria", ["elevation"]], ["isometric", ["isometric"]],

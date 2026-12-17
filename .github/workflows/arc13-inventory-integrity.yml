@@ -162,6 +162,11 @@ jobs:
           assert.equal(summary.unreviewedOccurrences, inventory.entries.length,
             'generated candidates remain unreviewed');
           assert(inventory.entries.every((entry) => entry.classification === 'unreviewed'));
+          const videoTitle = inventory.sourceEntries.filter((entry) =>
+            entry.source === 'app/core/ui-copy.js' && entry.valuePath === 'video.presentationTitle');
+          assert.equal(videoTitle.length, 1, 'the shared video title has one catalog source');
+          assert.equal(videoTitle[0].consumerRefs?.length, 1, 'the Home iframe consumes the shared title');
+          assert.equal(videoTitle[0].consumerRefs[0].flow, 'bounded-catalog-copy-to-video-iframe-title');
           const bootstrapFailureSources = inventory.sourceEntries.filter((entry) =>
             entry.source === 'app/core/ui-copy.js'
             && entry.sourceRole === 'error-message-source'

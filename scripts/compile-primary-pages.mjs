@@ -89,6 +89,7 @@ const PAGE_COPY_POINTERS={
   "copy.footer.tagline":"/footer/tagline"
  },
  "architecture/pages/how-it-works.page.html":{
+  "copy.video.presentationTitle":"/video/presentationTitle",
   "copy.video.youtubeLink":"/video/youtubeLink",
   "copy.footer.homeLink":"/footer/homeLink",
   "copy.brand.logoAlt":"/brand/logoAlt",

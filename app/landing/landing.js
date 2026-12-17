@@ -123,7 +123,7 @@
 
       const iframe = document.createElement("iframe");
       iframe.className = "hero-phone-media__iframe";
-      iframe.title = "Casa em Módulos — apresentação institucional";
+      iframe.title = window.CASA_UI_COPY.video.presentationTitle;
       iframe.loading = "eager";
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen";
