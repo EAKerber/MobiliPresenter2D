@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T06:36:29.000Z",
+  "updatedAt": "2026-12-17T06:55:01.575Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2154,6 +2154,11 @@
           "source": "ADR 0002; #512 main readback; #280 main readback; #777 read-only workflow",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Actual target ancestry/readback exists for #280/#291/#512; M2D read-only snapshot job 46826469925 passed and no longer commits derived metrics. Snapshot itself is not a substitute for product/semantic/deploy proof of each merge. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "app/viewer/viewer.js",
+          "sha": "5714401e3a3c24d2a78a10f2fd817ac704117f77",
+          "detail": "PR #959 squash 267cb122 passed its 19 head checks. Netlify production 6b23856f644c99706a7ea9f2 was ready. Independent unauthenticated HTTP readback matched main blobs for access/manage.js, viewer/scene-adapters.js and viewer/viewer.js. Hosted authenticated behavior remains separate."
         }
       ],
       "nextAction": "Use destination-specific source and consumer checks already applicable; reconcile exceptions only in normal delivery. Keep release/deploy evidence distinct."
@@ -3110,7 +3115,7 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3133,6 +3138,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/957",
           "sha": "f8d2022536dea75b6ce94ebd0510deb9e61387ee",
           "detail": "The access manager stale-session fix passed all 16 exact-head checks and was integrated in development. This closes the scoped access-manager race; main and hosted positive identity lifecycle remain separate."
+        },
+        {
+          "source": "app/access/manage.js",
+          "sha": "ce20acddc7ca83a4d60893ac8a61583840ea524f",
+          "detail": "PR #959 integrated the scoped stale-session response guard into main at 267cb122. Netlify production deploy 6b23856f644c99706a7ea9f2 was ready; the publicly served source matched this blob. Positive hosted Identity lifecycle remains unverified."
         }
       ],
       "nextAction": "Continue the remaining priority-controller lifecycle audit, including supported remounts. The access manager now rejects obsolete auth and grant responses; preserve localized ownership and verify exact-head gates."
@@ -3614,6 +3624,11 @@
           "source": "Product main PR #522 and PR #523 exact-head gates; live source/blob comparison",
           "sha": "7ebacc86018c60e54df4d0e15c95ecd3eed46a77",
           "detail": "At current main@7ebacc8, the shared reader, V5 inspection, and conditional-save core blobs match development exactly (published-configuration.js 7b5d13d; v5-publication-inspection.js 0da45108; v5-normal-save.js e9da3059). Endpoint/Admin/test/workflow blobs differ. Main endpoint tests and authorization-boundary gate passed all 9 PR #522 checks at head 46e8a21; PR #523 added configuration.mjs to app-build-purity trigger paths and run #45898340031 passed. Main app-build-purity blob is 39a2511; development is 3debb0f. This validates the bounded source/test/gate slice, not hosted Identity behavior or real Netlify Blob atomicity."
+        },
+        {
+          "source": "tests/viewer-price-v5-save.test.cjs",
+          "sha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7",
+          "detail": "The local V5 save fixture also proves forward recovery by a new validated revision, public readback after restoration, and rejection of an intervening ETag change or stale revision. Provider atomicity and hosted persistence remain separate."
         }
       ],
       "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
@@ -3673,19 +3688,29 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
-      "development": "unknown",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "Development source audit: V3/V4 compatibility boundary and retained recovery contract",
           "sha": "150b723fdd506c99aaf8fc1f82cf2e10303477d1",
           "detail": "Reviewed netlify/functions/configuration.mjs, app/core/published-configuration.js, app/core/v5-normal-save.js, app/core/legacy-stage-repair.js and historical CP-SD-06L1c decision. Current reader accepts valid V3 or V5 only; missing/invalid V3 Admin fallback is read-only, stored V4 is unsupported. V3 writes and handles-only repair are conditional on a valid V3 source; V5 normal save cannot be a downgrade or migration. The remote preflight and migration operation remain retired; offline inspection/replay and legacy recovery tools are retained. The candidate adds explicit V4 schema-discriminator probes (not historical V4 fixtures), full-document preservation and V3 recovery readback in the existing injected endpoint test. Candidate gates, main equivalence, actual hosted recovery and full offline/import inventory remain unproven."
+        },
+        {
+          "source": "netlify/functions/configuration.mjs",
+          "sha": "2e8d8ef41f45973c70a59418bf2ddc8203a0d8ac",
+          "detail": "A legacy V3 PUT previously performed an unconditional write after reading V3. A migration to V5 between read and write could be overwritten. The legacy path now compares the original ETag, rejects conflicts, and verifies write ETag and exact readback. V5 remains authoritative after a concurrent migration."
+        },
+        {
+          "source": "app/tools/test-v5-endpoint-safety.js",
+          "sha": "1a02ff7d9a36cccbd0608da3fd29837d58cc1f0a",
+          "detail": "The local endpoint harness reproduces the V3-to-V5 race, verifies the V5 document survives, and covers missing write ETag, changed readback ETag and altered readback body without automatic retries. The existing authorization-boundary gate executes this harness. Hosted provider behavior remains separate."
         }
       ],
-      "nextAction": "Validate the exact candidate endpoint gate, retain historical recovery tooling, inventory offline migration/inspection consumers and distinguish supported V3 recovery from retired V4 and remote migration. Keep DOM-005 partial until all applicable criteria and main evidence are reconciled. No production read or write."
+      "nextAction": "Retain the legacy recovery path with conditional writes. Verify the exact-head gate and preserve the remaining hosted/provider and compatibility evidence boundaries; never run a migration or repair against production as a test."
     },
     {
       "order": 76,
@@ -4557,6 +4582,11 @@
           "source": "app/viewer/scene-adapters.test.mjs",
           "sha": "0eaeab684ce7a10ea4e9bef8138d078353f38165",
           "detail": "The adapter regression test covers a physical-catalog price, absent/invalid public prices and authorized boundary values. The existing Viewer price gate runs it alongside wire and projection tests. 37 local tests and the build passed; hosted exact-head checks remain separate."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "3fac2bc05f25e8dad306a6f22e2990f9aea42f88",
+          "detail": "PR #959 integrated the public-projection price authority into main at 267cb122. All 19 head checks finished successfully or with expected skips/neutral results; Netlify production deploy 6b23856f644c99706a7ea9f2 was ready and public source matched. No authenticated production mutation was performed."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
@@ -5707,9 +5737,19 @@
           "source": ".github/PULL_REQUEST_TEMPLATE.md",
           "sha": "d26c27970d997fb8b8b2e038dd1371d5a6fcd03d",
           "detail": "PR template now asks v0.9 packages to identify affected layers, the rollback action for code/configuration/data/external effects, and post-rollback verification. This improves capture only; GIT-024 remains partial until representative integrated packages demonstrate viable class-specific rollback and readback, including persistent effects."
+        },
+        {
+          "source": "tests/viewer-price-v5-save.test.cjs",
+          "sha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7",
+          "detail": "Local synthetic V5 recovery exercises a prior publication captured before an edit, restores it through a new validated conditional revision, and verifies the public projection. An interleaved writer wins an ETag race; stale restoration is rejected without overwriting it. Turning off public prices cannot recall a response already delivered. The existing Viewer price workflow runs these cases. No hosted or production data was changed."
+        },
+        {
+          "source": "app/tools/test-v5-endpoint-safety.js",
+          "sha": "1a02ff7d9a36cccbd0608da3fd29837d58cc1f0a",
+          "detail": "Legacy recovery now also rejects a concurrent V5 migration and unverified writes. The endpoint fixture verifies that uncertain writes are not retried. Recovery after a confirmed write requires a fresh read and a new authorized revision."
         }
       ],
-      "nextAction": "Apply and verify a concrete rollback/readback on an integrated package with persistent configuration or data effects; preserve forward-safe recovery where Git revert alone is insufficient."
+      "nextAction": "Use the verified V5 recovery procedure for configuration changes and retain class-specific rollback and readback in each integration package. Review remaining representative classes and external effects; do not treat code reverts as data recovery."
     },
     {
       "order": 122,

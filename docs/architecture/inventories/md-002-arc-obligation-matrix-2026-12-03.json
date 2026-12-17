@@ -1042,7 +1042,7 @@
         },
         {
           "path": "netlify/functions/configuration.mjs",
-          "blobSha": "db1ac92e24824b3ac1510e1fcd90bff21a240de6"
+          "blobSha": "2e8d8ef41f45973c70a59418bf2ddc8203a0d8ac"
         },
         {
           "path": "netlify/functions/access-grants.mjs",
@@ -1094,7 +1094,7 @@
         },
         {
           "path": "app/tools/test-v5-endpoint-safety.js",
-          "blobSha": "25ee10d78d5c900f920d53619037384d91cec46f"
+          "blobSha": "1a02ff7d9a36cccbd0608da3fd29837d58cc1f0a"
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
@@ -1136,7 +1136,7 @@
       "gap": "The local Admin V5 save/readback produces a distinct fixture after commercial defaults are persisted; the Flow Browser gate consumes it and asserts the three material choices in the Buyer DTO and rendered controls plus initial service preferences in their separate controls. Hosted Identity/Blob persistence, positive Buyer grant/session, compatibility and other authored-field families remain unproven.",
       "next": "Run the existing Flow Browser and impact/inventory gates on the exact candidate head; preserve this as synthetic local browser evidence. Keep hosted Identity/Blob persistence and Buyer grant/session as separate gaps.",
       "implementationStatus": "local_admin_to_buyer_initial_commercial_defaults_and_service_preferences_proof_pending_exact_candidate_gates",
-      "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred",
+      "legacyDisposition": "Legacy V3 recovery is retained with ETag compare-and-set and readback; a simulated concurrent V5 migration is protected. Other legacy dispositions and hosted provider behavior remain separately scoped.",
       "obligationSlices": [
         {
           "id": "ARC-12-admin-v5-save-readback",
