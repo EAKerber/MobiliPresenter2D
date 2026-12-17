@@ -254,13 +254,13 @@ async function main() {
               const theme = document.documentElement.dataset.theme;
               return images.map(image => {
                 const configHeader = image.closest(".private-header--config");
-                const lightOnlyConfigBrand = Boolean(configHeader);
-                const expectedVariant = lightOnlyConfigBrand ? "light" : theme;
+                const configBrand = Boolean(configHeader);
+                const expectedVariant = theme;
                 const rect = image.getBoundingClientRect();
                 return {
                   src: image.getAttribute("src"),
                   expectedSrc: image.getAttribute("data-src-" + expectedVariant),
-                  lightOnlyConfigBrand,
+                  configBrand,
                   theme,
                   configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
                   visible: rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight,
@@ -271,12 +271,14 @@ async function main() {
             });
             assert(brandReadback.length > 0, shell.path + " exposes a themed brand image");
             assert(brandReadback.every(image => image.theme === palette), shell.path + " resolves " + palette);
-            if (shell.path === "/config/" && palette === "light") {
-              const header = brandReadback.find(image => image.lightOnlyConfigBrand);
+            if (shell.path === "/config/") {
+              const header = brandReadback.find(image => image.configBrand);
               assert(header, "Configurator exposes its header brand");
-              assert.equal(header.configHeaderBackground, "rgb(255, 255, 255)", "Configurator light header is white");
-              assert.equal(header.src, "/branding/logo-light-380.png", "Light header uses dark-ink logo with dark OS preference");
-              await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+              assert.equal(header.configHeaderBackground, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)",
+                "Configurator header background follows the selected palette");
+              assert.equal(header.src, palette === "light" ? "/branding/logo-light-380.png" : "/branding/logo-dark-380.png",
+                "Configurator uses the logo with contrast against its actual background");
+              if (palette === "light") await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
             }
             assert(brandReadback.every(image => image.src && image.src === image.expectedSrc),
               shell.path + " brand asset follows its surface contract in " + palette + " mode");
