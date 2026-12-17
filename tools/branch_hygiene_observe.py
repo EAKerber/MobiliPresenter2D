@@ -11,6 +11,7 @@ import argparse
 import hashlib
 import json
 import os
+import sys
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -205,6 +206,19 @@ def discover_merged_heads(observation: dict[str, Any], token: str) -> dict[str, 
                       for name, items in sorted(facts.items())}}
 
 
+def observe_with_merged_evidence(repository: str, control: str, token: str) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Retry only a changed inventory, using a completely fresh read-only observation."""
+    for attempt in range(3):
+        payload = observe(repository, control, token)
+        try:
+            return payload, discover_merged_heads(payload, token)
+        except RuntimeError as error:
+            if str(error) != "DISCOVERY_INVENTORY_DRIFT" or attempt == 2:
+                raise
+            print("Inventory changed during discovery; collecting a fresh observation.", file=sys.stderr)
+    raise RuntimeError("DISCOVERY_INVENTORY_DRIFT")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repository", default=os.environ.get("GITHUB_REPOSITORY"))
@@ -216,10 +230,12 @@ def main() -> int:
     token = os.environ.get("GITHUB_TOKEN")
     if not args.repository or not token:
         raise SystemExit("GITHUB_REPOSITORY and GITHUB_TOKEN are required")
-    payload = observe(args.repository, args.control, token)
+    if args.merged_head_evidence:
+        payload, evidence = observe_with_merged_evidence(args.repository, args.control, token)
+    else:
+        payload = observe(args.repository, args.control, token)
     args.output.write_text(json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     if args.merged_head_evidence:
-        evidence = discover_merged_heads(payload, token)
         args.merged_head_evidence.write_text(json.dumps(evidence, indent=2, ensure_ascii=False, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({
         "status": "PASS",
