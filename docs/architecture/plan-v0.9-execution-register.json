@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T10:54:14Z",
+  "updatedAt": "2026-12-17T11:06:03Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2420,9 +2420,14 @@
           "source": "Product PR #767 exact-head Stone browser and Development impact plan",
           "sha": "6fb713843aa7e65b76cfa12aae1ab34d6bb27014",
           "detail": "No head exato, Stone browser run #46775496301 passou (fixture V5 loopback validada) e Development test impact run #46775496215 passou nos jobs inventory e plan. A asserção confirma que escolhas de módulo/acabamento/serviço não enviam mutações a /api/configuration ou /api/buyer-configuration; sessão nova retorna aos defaults V5 publicados sem escrita. Artefato #15554777217, sha256:076e97757948ecb082c193d396ffe07f669680af13965d8069dd172e07b968da. Escopo local V5; não prova Identity/Blob hospedados, autorização real ou produção. PR #767 foi squash-integrada em development no commit e4b9b1d07e6d3d3aa1f8ffe1c5948f8b366c1bbc."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "ae2abd18416aa75d9351d74ea894fe73d5de7568",
+          "detail": "The Buyer validates the complete presentation policy before mutating local configuration state. A browser regression intercepts a structurally valid payload with contradictory Modules roles and verifies the prior policy remains active while the workspace fails closed. This is a local transport-boundary test."
         }
       ],
-      "nextAction": "Continuar a reconciliação dos consumidores runtime e das fronteiras hospedadas, preservando a distinção entre estado local, autorização hospedada e produção. DOM-002 permanece parcial: há evidência local de sessão transitória e da fronteira Viewer, sem fechamento completo nem prova de produção."
+      "nextAction": "Continue remaining runtime consumers and hosted boundaries. The Buyer rejects an invalid presentation policy before changing local state; hosted authorization and publication remain separate."
     },
     {
       "order": 37,

@@ -1825,6 +1825,8 @@
 
   function applyConfiguratorSettings(value) {
     const prepared = buyerProjection.consume(value);
+    // Validate the complete presentation contract before mutating local state.
+    presentationCore.assertValidPolicy(prepared.presentationPolicy, layoutProfiles.PROFILES, prepared.flow);
     const normalized = prepared.displaySettings;
     configuratorSettings = normalized;
     dynamicDependencies = normalized.dependencies;
@@ -1846,7 +1848,6 @@
     finishSettings = new Map(normalized.finishes.map((item) => [item.id, item]));
     applyMaterialLibrary(normalized);
     normalizedFlow = prepared.flow;
-    presentationCore.assertValidPolicy(presentationPolicy, layoutProfiles.PROFILES, normalizedFlow);
     global.CASA_NORMALIZED_FLOW = normalizedFlow;
     global.CASA_KEYBOARD_SHORTCUTS?.setFlow?.(normalizedFlow);
     scene.entities.forEach((entity) => {
