@@ -89,7 +89,7 @@
   ],
   "summary": {
     "htmlFilesScanned": 8,
-    "htmlOccurrences": 584,
+    "htmlOccurrences": 585,
     "excludedHtmlOccurrences": 12,
     "javascriptFilesScanned": 60,
     "inlineJavaScriptBlocksScanned": 3,
@@ -156,17 +156,17 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 438,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1044,
+    "unreviewedOccurrences": 1045,
     "htmlReferenceOccurrences": 48,
-    "altTextOccurrences": 38,
+    "altTextOccurrences": 39,
     "distinctExactExpressions": 821,
     "exactExpressionDuplicateGroups": 85,
-    "exactExpressionDuplicateOccurrences": 308,
-    "exactExpressionOccurrencesBeyondFirst": 223,
+    "exactExpressionDuplicateOccurrences": 309,
+    "exactExpressionOccurrencesBeyondFirst": 224,
     "distinctExactStaticValues": 478,
     "exactStaticValueDuplicateGroups": 58,
-    "exactStaticValueDuplicateOccurrences": 225,
-    "exactStaticValueOccurrencesBeyondFirst": 167
+    "exactStaticValueDuplicateOccurrences": 226,
+    "exactStaticValueOccurrencesBeyondFirst": 168
   },
   "primaryPageAuthoringProvenance": {
     "manifest": "architecture/generated/primary-pages.manifest.json",
@@ -13469,7 +13469,7 @@
       "classificationHints": [
         "marketing-or-seo-copy"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
       "id": "946cdaee2a2cdeac"
     },
     {
@@ -13494,12 +13494,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
       "id": "74408301be7ae582"
     },
     {
       "source": "app/config/index.html",
-      "line": 48,
+      "line": 51,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13519,12 +13519,37 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "2bbf9dcb20ca627c"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "32857bad9f232e29"
     },
     {
       "source": "app/config/index.html",
-      "line": 50,
+      "line": 52,
+      "column": 11,
+      "routeConsumers": [
+        "/config/"
+      ],
+      "owner": "config",
+      "kind": "html-attribute",
+      "sink": "attribute:alt",
+      "attribute": "alt",
+      "elementTag": null,
+      "metadataField": null,
+      "expression": "Casa em Módulos",
+      "value": "Casa em Módulos",
+      "literalSegments": [
+        "Casa em Módulos"
+      ],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "6dd331ca6509265f"
+    },
+    {
+      "source": "app/config/index.html",
+      "line": 54,
       "column": 41,
       "routeConsumers": [
         "/config/"
@@ -13544,12 +13569,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "d8d93049224d3045"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "9d663e3db8de55c1"
     },
     {
       "source": "app/config/index.html",
-      "line": 51,
+      "line": 55,
       "column": 50,
       "routeConsumers": [
         "/config/"
@@ -13569,12 +13594,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "28e56b6161f96432"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "ffb80872e67ad58b"
     },
     {
       "source": "app/config/index.html",
-      "line": 56,
+      "line": 60,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13594,12 +13619,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "123f8b54ad517dcb"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "0ec30191426ff593"
     },
     {
       "source": "app/config/index.html",
-      "line": 57,
+      "line": 61,
       "column": 38,
       "routeConsumers": [
         "/config/"
@@ -13619,12 +13644,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "a4592ff3c8f9283c"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "2154c5da986226f6"
     },
     {
       "source": "app/config/index.html",
-      "line": 58,
+      "line": 62,
       "column": 46,
       "routeConsumers": [
         "/config/"
@@ -13644,12 +13669,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "f538e50e595869b2"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "4b62fd3e58601687"
     },
     {
       "source": "app/config/index.html",
-      "line": 60,
+      "line": 64,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13669,12 +13694,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "054bba54bd040d74"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "69313a5b7a7ca498"
     },
     {
       "source": "app/config/index.html",
-      "line": 60,
+      "line": 64,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13694,12 +13719,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "bac0ff35225cdce8"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "a8698879e2f95eb6"
     },
     {
       "source": "app/config/index.html",
-      "line": 61,
+      "line": 65,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13719,12 +13744,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "de5e0121e7271e9a"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "5c12baa1e23e97cb"
     },
     {
       "source": "app/config/index.html",
-      "line": 74,
+      "line": 78,
       "column": 7,
       "routeConsumers": [
         "/config/"
@@ -13744,12 +13769,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "3cc095860020b95e"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "caa914b214ca82d6"
     },
     {
       "source": "app/config/index.html",
-      "line": 75,
+      "line": 79,
       "column": 9,
       "routeConsumers": [
         "/config/"
@@ -13769,12 +13794,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "dbdf57cd596ae156"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "f925d68b13cec50a"
     },
     {
       "source": "app/config/index.html",
-      "line": 76,
+      "line": 80,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13794,12 +13819,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "0a78e8e6535d58c5"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "4a10b094c66a3bbf"
     },
     {
       "source": "app/config/index.html",
-      "line": 76,
+      "line": 80,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13819,12 +13844,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "09ceecfc5a52bd96"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "ed14594f2dbe3e2f"
     },
     {
       "source": "app/config/index.html",
-      "line": 76,
+      "line": 80,
       "column": 147,
       "routeConsumers": [
         "/config/"
@@ -13844,12 +13869,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "8b7a862bcc05fc12"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "4f56b82b7a52a19d"
     },
     {
       "source": "app/config/index.html",
-      "line": 77,
+      "line": 81,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13869,12 +13894,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "a536aed7277f168d"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "c893d828e9e7cac5"
     },
     {
       "source": "app/config/index.html",
-      "line": 77,
+      "line": 81,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13894,12 +13919,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "f9f3c4711e766457"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "a97f40ccb0fc6dc0"
     },
     {
       "source": "app/config/index.html",
-      "line": 77,
+      "line": 81,
       "column": 177,
       "routeConsumers": [
         "/config/"
@@ -13919,12 +13944,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "7073b37267ea2680"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "82f58c884422d954"
     },
     {
       "source": "app/config/index.html",
-      "line": 78,
+      "line": 82,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13944,12 +13969,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "e91b49b72c59074f"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "93dd1b3c75b24458"
     },
     {
       "source": "app/config/index.html",
-      "line": 78,
+      "line": 82,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -13969,12 +13994,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "d69bb7e07c7f7d4f"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "e52be0c85ef42be6"
     },
     {
       "source": "app/config/index.html",
-      "line": 78,
+      "line": 82,
       "column": 149,
       "routeConsumers": [
         "/config/"
@@ -13994,12 +14019,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "32ae46ad8376e251"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "c21e3bd6de82dc04"
     },
     {
       "source": "app/config/index.html",
-      "line": 82,
+      "line": 86,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -14019,12 +14044,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "38b7df83407906e7"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "ba38e88602899db4"
     },
     {
       "source": "app/config/index.html",
-      "line": 93,
+      "line": 97,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -14044,12 +14069,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "6117f6493aeb8a2e"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "61f4feb96b315795"
     },
     {
       "source": "app/config/index.html",
-      "line": 97,
+      "line": 101,
       "column": 73,
       "routeConsumers": [
         "/config/"
@@ -14069,12 +14094,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "02ec2ec4683bc8c6"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "069ad1efbef26a69"
     },
     {
       "source": "app/config/index.html",
-      "line": 98,
+      "line": 102,
       "column": 56,
       "routeConsumers": [
         "/config/"
@@ -14094,12 +14119,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "335876e050bdd17c"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "f7bd20d2c7ce8b71"
     },
     {
       "source": "app/config/index.html",
-      "line": 99,
+      "line": 103,
       "column": 61,
       "routeConsumers": [
         "/config/"
@@ -14119,12 +14144,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "460020ba49836810"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "374542271ea68beb"
     },
     {
       "source": "app/config/index.html",
-      "line": 106,
+      "line": 110,
       "column": 39,
       "routeConsumers": [
         "/config/"
@@ -14144,12 +14169,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "c4281f1809f9eb50"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "fb03fadafcbe834d"
     },
     {
       "source": "app/config/index.html",
-      "line": 106,
+      "line": 110,
       "column": 49,
       "routeConsumers": [
         "/config/"
@@ -14169,12 +14194,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "fa3879e3ac38324c"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "2ee5f462c335c676"
     },
     {
       "source": "app/config/index.html",
-      "line": 106,
+      "line": 110,
       "column": 75,
       "routeConsumers": [
         "/config/"
@@ -14194,12 +14219,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "cee86767bded299d"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "92bac74a90c7974f"
     },
     {
       "source": "app/config/index.html",
-      "line": 106,
+      "line": 110,
       "column": 83,
       "routeConsumers": [
         "/config/"
@@ -14219,12 +14244,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "2d8ce691a17d149f"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "142f050d67036fe1"
     },
     {
       "source": "app/config/index.html",
-      "line": 108,
+      "line": 112,
       "column": 30,
       "routeConsumers": [
         "/config/"
@@ -14244,12 +14269,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "a1168ff04c3d7b27"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "eaa676e08a3dacd3"
     },
     {
       "source": "app/config/index.html",
-      "line": 115,
+      "line": 119,
       "column": 9,
       "routeConsumers": [
         "/config/"
@@ -14269,12 +14294,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "e8fd5f711261b9d4"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "79cf200903f840f9"
     },
     {
       "source": "app/config/index.html",
-      "line": 116,
+      "line": 120,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -14294,12 +14319,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "c0732c9844c24d85"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "d1a22696b7624b57"
     },
     {
       "source": "app/config/index.html",
-      "line": 116,
+      "line": 120,
       "column": 137,
       "routeConsumers": [
         "/config/"
@@ -14319,12 +14344,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "5576c1547fa97c75"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "b43446dad5d7a9b4"
     },
     {
       "source": "app/config/index.html",
-      "line": 119,
+      "line": 123,
       "column": 9,
       "routeConsumers": [
         "/config/"
@@ -14344,12 +14369,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "fe797bef00b7aff9"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "bb088ac5fc6f5a86"
     },
     {
       "source": "app/config/index.html",
-      "line": 122,
+      "line": 126,
       "column": 53,
       "routeConsumers": [
         "/config/"
@@ -14369,12 +14394,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "f5db50f55e5e75fe"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "8424ad70f826a591"
     },
     {
       "source": "app/config/index.html",
-      "line": 123,
+      "line": 127,
       "column": 18,
       "routeConsumers": [
         "/config/"
@@ -14394,12 +14419,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "f42f0ded4256ec31"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "c61f5a549cf82d24"
     },
     {
       "source": "app/config/index.html",
-      "line": 128,
+      "line": 132,
       "column": 13,
       "routeConsumers": [
         "/config/"
@@ -14419,12 +14444,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "9ea3c2236931b628"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "c30bea019d5b6661"
     },
     {
       "source": "app/config/index.html",
-      "line": 130,
+      "line": 134,
       "column": 25,
       "routeConsumers": [
         "/config/"
@@ -14444,12 +14469,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "20fca25eb4e082b2"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "5607fcc20045d1e4"
     },
     {
       "source": "app/config/index.html",
-      "line": 131,
+      "line": 135,
       "column": 20,
       "routeConsumers": [
         "/config/"
@@ -14469,12 +14494,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "1a248e10a8a6252a"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "4c89a231ab71f8e0"
     },
     {
       "source": "app/config/index.html",
-      "line": 133,
+      "line": 137,
       "column": 15,
       "routeConsumers": [
         "/config/"
@@ -14494,12 +14519,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "29f4bf11232b6c8d"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "4025d4e8bd06d1f3"
     },
     {
       "source": "app/config/index.html",
-      "line": 135,
+      "line": 139,
       "column": 13,
       "routeConsumers": [
         "/config/"
@@ -14519,12 +14544,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "7e0669194021d20b"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "b91c197e0be1f898"
     },
     {
       "source": "app/config/index.html",
-      "line": 141,
+      "line": 145,
       "column": 9,
       "routeConsumers": [
         "/config/"
@@ -14544,12 +14569,12 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "8f011bae490541e3"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "892341284a837494"
     },
     {
       "source": "app/config/index.html",
-      "line": 143,
+      "line": 147,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -14569,12 +14594,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "b0308f8c1a831729"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "896caf836ed21afc"
     },
     {
       "source": "app/config/index.html",
-      "line": 145,
+      "line": 149,
       "column": 40,
       "routeConsumers": [
         "/config/"
@@ -14594,12 +14619,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "40fbb13177324b67"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "c1b33d41f181f888"
     },
     {
       "source": "app/config/index.html",
-      "line": 148,
+      "line": 152,
       "column": 20,
       "routeConsumers": [
         "/config/"
@@ -14619,12 +14644,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "2cb50c7c074f3f59"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "084af90014a5ccfe"
     },
     {
       "source": "app/config/index.html",
-      "line": 162,
+      "line": 166,
       "column": 58,
       "routeConsumers": [
         "/config/"
@@ -14644,12 +14669,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "d5b99f48eda1af8d"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "67513736f6ab6a8a"
     },
     {
       "source": "app/config/index.html",
-      "line": 168,
+      "line": 172,
       "column": 11,
       "routeConsumers": [
         "/config/"
@@ -14669,12 +14694,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "dccaac6295f0f0f6"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "af5e3c6d8c03c4a7"
     },
     {
       "source": "app/config/index.html",
-      "line": 169,
+      "line": 173,
       "column": 115,
       "routeConsumers": [
         "/config/"
@@ -14694,12 +14719,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "0624c25f109b4b22"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "b198fb5c876accd4"
     },
     {
       "source": "app/config/index.html",
-      "line": 178,
+      "line": 182,
       "column": 19,
       "routeConsumers": [
         "/config/"
@@ -14719,12 +14744,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "3e182e0cfd0a6da3"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "007ff0a26e7e320b"
     },
     {
       "source": "app/config/index.html",
-      "line": 180,
+      "line": 184,
       "column": 35,
       "routeConsumers": [
         "/config/"
@@ -14744,12 +14769,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "af991c8b843f2386"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "512d3efab68f0e21"
     },
     {
       "source": "app/config/index.html",
-      "line": 180,
+      "line": 184,
       "column": 66,
       "routeConsumers": [
         "/config/"
@@ -14769,12 +14794,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "7b6917eea3169db3"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "7e6a3e03d47db7d1"
     },
     {
       "source": "app/config/index.html",
-      "line": 189,
+      "line": 193,
       "column": 9,
       "routeConsumers": [
         "/config/"
@@ -14794,12 +14819,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "80d45206fcaeffa6"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "bfc369f4e8534dbc"
     },
     {
       "source": "app/config/index.html",
-      "line": 191,
+      "line": 195,
       "column": 38,
       "routeConsumers": [
         "/config/"
@@ -14819,12 +14844,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "cd321cb13e33d685"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "56ab9eb8d55cffa9"
     },
     {
       "source": "app/config/index.html",
-      "line": 192,
+      "line": 196,
       "column": 57,
       "routeConsumers": [
         "/config/"
@@ -14844,12 +14869,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "f9286628c46ad0f5"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "feab91136380304a"
     },
     {
       "source": "app/config/index.html",
-      "line": 192,
+      "line": 196,
       "column": 73,
       "routeConsumers": [
         "/config/"
@@ -14869,12 +14894,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "ed319f44f627f951"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "ce400a142cb86bfa"
     },
     {
       "source": "app/config/index.html",
-      "line": 196,
+      "line": 200,
       "column": 15,
       "routeConsumers": [
         "/config/"
@@ -14894,12 +14919,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "d449d4e77806956e"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "18696a702141dc8e"
     },
     {
       "source": "app/config/index.html",
-      "line": 198,
+      "line": 202,
       "column": 31,
       "routeConsumers": [
         "/config/"
@@ -14919,12 +14944,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "3859bda62bc35c53"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "6fe3986021e5264f"
     },
     {
       "source": "app/config/index.html",
-      "line": 198,
+      "line": 202,
       "column": 66,
       "routeConsumers": [
         "/config/"
@@ -14944,12 +14969,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "4ef56a4fa10544a5"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "651c214d54f18e2a"
     },
     {
       "source": "app/config/index.html",
-      "line": 205,
+      "line": 209,
       "column": 9,
       "routeConsumers": [
         "/config/"
@@ -14969,12 +14994,12 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "d4215774505a2a48"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "2374a4e2f0b8f2aa"
     },
     {
       "source": "app/config/index.html",
-      "line": 207,
+      "line": 211,
       "column": 38,
       "routeConsumers": [
         "/config/"
@@ -14994,12 +15019,12 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "b47015f44d45a46a"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "66be10bd4e1a9660"
     },
     {
       "source": "app/config/index.html",
-      "line": 208,
+      "line": 212,
       "column": 56,
       "routeConsumers": [
         "/config/"
@@ -15019,12 +15044,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "04baf71a3f1285a1"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "74e24bd4d20b80db"
     },
     {
       "source": "app/config/index.html",
-      "line": 208,
+      "line": 212,
       "column": 78,
       "routeConsumers": [
         "/config/"
@@ -15044,12 +15069,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "ac2de30d0d23f492"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "ffaf48b346d6fe24"
     },
     {
       "source": "app/config/index.html",
-      "line": 219,
+      "line": 223,
       "column": 84,
       "routeConsumers": [
         "/config/"
@@ -15069,8 +15094,8 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174",
-      "id": "70ae234fd5e75276"
+      "sourceSha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f",
+      "id": "540bbec32e6ebc96"
     },
     {
       "source": "app/core/browser-compat.js",
@@ -44888,7 +44913,7 @@
     },
     {
       "path": "app/config/index.html",
-      "sha256": "86008736d10d0f9b934af94b4c12d368859bf17c614200ae65f0b79476987174"
+      "sha256": "dffd9abb5a3942a79a39c6ce8c6853733947a013cf84295014807faad4561b2f"
     },
     {
       "path": "app/core/admin-bootstrap-retry.mjs",
