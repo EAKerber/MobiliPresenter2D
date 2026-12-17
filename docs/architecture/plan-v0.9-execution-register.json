@@ -3210,9 +3210,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/971",
           "sha": "1bf5d0b322f857d48e439d1d9f5b6cf8e14fe008",
           "detail": "Development integrated the Home video error recovery and retry guard. All exact-head checks passed, including hosted public WebKit. Local deterministic player fixtures cover failure after playback and stale callbacks. Real YouTube playback remains unverified. Post-merge hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS."
+        },
+        {
+          "source": "app/core/public-video-fullscreen.js",
+          "sha": "7c151ddb72f493d1dd5adfb288e307291f5d91ea",
+          "detail": "Shared fullscreen binding is idempotent, releases its listeners on disposal or non-cached page exit, and resynchronizes after back/forward cache restoration. Unit tests cover rebind, disposal, prefixed APIs and the unsupported fallback. Local Chromium verifies entry/exit labels on Home and How it works; real provider playback remains separate."
         }
       ],
-      "nextAction": "Validate the exact head and continue the remaining controller initialization, update and disposal review. Keep hosted identity lifecycle separate from local fixture evidence."
+      "nextAction": "Preserve the shared fullscreen lifecycle and continue remaining controller initialization, update and disposal review. Hosted identity and real video playback remain separate."
     },
     {
       "order": 59,
