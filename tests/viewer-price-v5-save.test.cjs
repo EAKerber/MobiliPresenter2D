@@ -71,3 +71,56 @@ test("invalid flag cannot be saved with an otherwise-valid V5 document",async()=
  assert.equal(result.code,"invalid_v5_configuration");
  assert.equal(s.writes,0);
 });
+
+test("V5 rollback restores the previous publication through a new conditional revision", async () => {
+  const initial = original(), s = store(initial);
+  const moduleId = initial.stages.find(stage => stage.kind === "modules")
+    .groups[0].sections[0].itemIds[0];
+  const edited = structuredClone(initial);
+  edited.objects[moduleId].title += " revisado";
+  edited.viewerPricePublication = { enabled: true };
+  const saved = await savePublishedV5({ store: s, payload: edited, runtime });
+  assert.equal(saved.ok, true, JSON.stringify(saved));
+  const exposed = publicProjection.project(s.current, catalog, scene);
+  assert.equal(exposed.schemaVersion, publicProjection.PRICED_SCHEMA);
+  assert.notEqual(exposed.modules.find(m => m.id === moduleId).title, initial.objects[moduleId].title);
+
+  // Restore the captured content using the current revision and normal validation.
+  const restoration = { ...structuredClone(initial), revision: s.current.revision };
+  const restored = await savePublishedV5({ store: s, payload: restoration, runtime });
+  assert.equal(restored.ok, true, JSON.stringify(restored));
+  assert.equal(s.writes, 2);
+  assert.equal(restored.value.revision, initial.revision + 2);
+  assert.deepEqual({ ...restored.value, revision: initial.revision }, v5Core.normalize(initial));
+  assert.deepEqual(publicProjection.project(s.current, catalog, scene),
+    publicProjection.project(initial, catalog, scene));
+  // A previously delivered public response cannot be recalled by restoring storage.
+  assert.equal(exposed.schemaVersion, publicProjection.PRICED_SCHEMA);
+  assert.ok(exposed.modules.some(module => Number.isSafeInteger(module.basePriceCents)));
+});
+
+test("V5 rollback preserves an intervening edit and refuses an ETag race", async () => {
+  const initial = original(), s = store(initial);
+  const enabled = await savePublishedV5({
+    store: s, payload: { ...structuredClone(initial), viewerPricePublication: { enabled: true } }, runtime
+  });
+  assert.equal(enabled.ok, true);
+  const stale = { ...structuredClone(initial), revision: s.current.revision };
+  const competing = { ...structuredClone(s.current), viewerPricePublication: { enabled: false } };
+  const racingStore = {
+    getWithMetadata: () => s.getWithMetadata(),
+    async setJSON() {
+      const result = await savePublishedV5({ store: s, payload: competing, runtime });
+      assert.equal(result.ok, true);
+      return { modified: false };
+    }
+  };
+  const rejected = await savePublishedV5({ store: racingStore, payload: stale, runtime });
+  assert.equal(rejected.code, "source_etag_conflict");
+  assert.equal(s.writes, 2);
+  assert.equal(s.current.viewerPricePublication.enabled, false);
+  assert.equal(s.current.revision, initial.revision + 2);
+  const staleRetry = await savePublishedV5({ store: s, payload: stale, runtime });
+  assert.equal(staleRetry.code, "revision_conflict");
+  assert.equal(s.writes, 2);
+});

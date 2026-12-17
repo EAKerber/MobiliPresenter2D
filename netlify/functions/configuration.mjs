@@ -6,6 +6,7 @@ import administrationV5 from "../../app/core/administration-v5.js";
 import publishedReader from "../../app/core/published-configuration.js";
 import v5NormalSave from "../../app/core/v5-normal-save.js";
 import legacyStageRepair from "../../app/core/legacy-stage-repair.js";
+import publicationPreflight from "../../app/tools/v5-publication-preflight.js";
 import defaults from "../../app/data/configurator-settings.js";
 import catalog from "../../app/data/catalog-data.js";
 import priceBook from "../../app/data/mock-price-book.js";
@@ -151,12 +152,25 @@ export default async (request, context) => {
     }, 422);
   }
 
+  let normalized;
   try {
-    const normalized = configCore.normalizeConfiguratorSettings(payload, catalog, priceBook, scene);
+    normalized = configCore.normalizeConfiguratorSettings(payload, catalog, priceBook, scene);
     normalized.revision = current.revision + 1;
-    await store.setJSON("published", normalized);
-    return respond(normalized);
+    if (!Number.isSafeInteger(normalized.revision)) return respond({ error: "revision_overflow" }, 409);
   } catch (error) {
     return respond({ error: "invalid_configuration", message: error instanceof TypeError ? error.message : "Invalid configuration" }, 422);
   }
+
+  // A legacy request may race a migration or another editor. The raw source
+  // ETag is the authority for this write, including across schema changes.
+  const write = await store.setJSON("published", normalized, { onlyIfMatch: currentRead.etag });
+  if (write?.modified !== true) return respond({ error: "source_etag_conflict" }, 409);
+  if (typeof write.etag !== "string" || !write.etag) return respond({ error: "write_etag_missing" }, 502);
+  const readback = await publishedReader.readRawPublished(store);
+  if (readback.kind !== "stored") return respond({ error: "readback_missing_or_invalid" }, 502);
+  if (readback.etag !== write.etag) return respond({ error: "readback_etag_mismatch" }, 409);
+  if (publicationPreflight.digestJson(readback.value) !== publicationPreflight.digestJson(normalized)) {
+    return respond({ error: "readback_digest_mismatch" }, 502);
+  }
+  return respond(normalized);
 };
