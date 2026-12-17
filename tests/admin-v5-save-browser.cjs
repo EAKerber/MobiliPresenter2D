@@ -34,11 +34,11 @@ let tamperNextReadback = false;
 let configurationGetStatus = null;
 const stub = [
   'const admin = { email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] } };',
-  'export async function getUser() { return admin; }',
+  'export async function getUser() { if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
   'export async function handleAuthCallback() { return null; }',
   'export async function login() { return admin; }',
   'export async function logout() { return null; }',
-  'export function onAuthChange() { return () => {}; }',
+  'export function onAuthChange(callback) { window.__adminAuthChange = callback; return () => {}; }',
   'export async function requestPasswordRecovery() { return null; }',
   'export async function recoverPassword() { return admin; }',
   'export async function acceptInvite() { return admin; }',
@@ -1619,6 +1619,65 @@ async function main() {
       "the disabled empty-stage control describes how to make it available");
     assert.equal(putCount, emptyStageWriteCount, "adding a stage remains a draft and does not persist");
     assert.deepEqual(current, beforeEmptyStage, "the empty-stage draft does not mutate stored V5");
+
+    // CMP-018: an older configuration response cannot overwrite a later session's draft.
+    const racePage = await browser.newPage();
+    let releaseOldLoad, sawOldLoad;
+    const holdOldLoad = new Promise(resolve => { releaseOldLoad = resolve; });
+    const oldLoadRequested = new Promise(resolve => { sawOldLoad = resolve; });
+    const oldSnapshot = structuredClone(current);
+    let configurationRequests = 0;
+    await racePage.route("**/api/configuration", async route => {
+      if (++configurationRequests !== 1) return route.continue();
+      sawOldLoad();
+      await holdOldLoad;
+      await route.fulfill({ json: oldSnapshot });
+    });
+    try {
+      await racePage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await oldLoadRequested;
+      await racePage.evaluate(() => {
+        window.__adminAuthChange("SIGNED_OUT", null);
+        window.__adminAuthChange("SIGNED_IN", {
+          email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] }
+        });
+      });
+      await racePage.locator('[data-admin-tab="pricing"]').click();
+      const racePrice = racePage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
+      await racePrice.fill("777.77");
+      await racePrice.press("Tab");
+      const oldResponse = racePage.waitForResponse(response => response.url().endsWith("/api/configuration"));
+      releaseOldLoad();
+      await (await oldResponse).finished();
+      await racePage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await racePrice.inputValue(), "777.77", "obsolete settings cannot overwrite a newer session's draft");
+      assert.equal(configurationRequests, 2, "each session requested settings once");
+      console.log("M2D_ADMIN_AUTH_LOAD_RACE PASS");
+    } finally {
+      releaseOldLoad();
+      await racePage.close();
+    }
+
+    const identityPage = await browser.newPage();
+    let identityConfigurationRequests = 0;
+    await identityPage.addInitScript(() => { window.__holdInitialAdminUser = true; });
+    identityPage.on("request", request => {
+      if (request.url().endsWith("/api/configuration")) identityConfigurationRequests++;
+    });
+    try {
+      await identityPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await identityPage.waitForFunction(() => window.__initialUserRequested);
+      await identityPage.evaluate(() => {
+        window.__adminAuthChange("SIGNED_OUT", null);
+        window.__releaseInitialAdminUser();
+      });
+      await identityPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await identityPage.locator("#editorPanel").isHidden(), true, "a stale initial identity cannot reopen the editor");
+      assert.equal(identityConfigurationRequests, 0, "a stale initial identity cannot request configuration");
+      console.log("M2D_ADMIN_INITIAL_IDENTITY_RACE PASS");
+    } finally {
+      await identityPage.close();
+    }
 
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();

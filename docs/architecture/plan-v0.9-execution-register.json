@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T07:51:02.415Z",
+  "updatedAt": "2026-12-17T08:23:00.303Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3143,9 +3143,19 @@
           "source": "app/access/manage.js",
           "sha": "ce20acddc7ca83a4d60893ac8a61583840ea524f",
           "detail": "PR #959 integrated the scoped stale-session response guard into main at 267cb122. Netlify production deploy 6b23856f644c99706a7ea9f2 was ready; the publicly served source matched this blob. Positive hosted Identity lifecycle remains unverified."
+        },
+        {
+          "source": "app/admin/admin.js",
+          "sha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+          "detail": "The Admin ignores obsolete identity and configuration responses after auth changes and exposes the editor only after the current settings load. Local Chromium fixtures cover both delayed initial identity and delayed settings; hosted identity lifecycle and remaining controller remounts remain open."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "e2e6a5486b7fe42ac90e10e0030fa6f8658c959d",
+          "detail": "Synthetic browser regressions hold the initial identity or an earlier configuration GET across sign-out and sign-in. The stale identity cannot reopen the editor and the stale configuration cannot overwrite a newer draft. No hosted identity or production writes are involved."
         }
       ],
-      "nextAction": "Continue the remaining priority-controller lifecycle audit, including supported remounts. The access manager now rejects obsolete auth and grant responses; preserve localized ownership and verify exact-head gates."
+      "nextAction": "Validate the exact head and continue the remaining controller initialization, update and disposal review. Keep hosted identity lifecycle separate from local fixture evidence."
     },
     {
       "order": 59,
@@ -3718,6 +3728,11 @@
           "source": "netlify/functions/configuration.mjs",
           "sha": "2e8d8ef41f45973c70a59418bf2ddc8203a0d8ac",
           "detail": "PR #960 was integrated into development as 2da06bdc after all 13 head checks. The legacy write now uses its source ETag and verifies readback; the simulated V5 migration survives. Hosted provider atomicity is still unproven."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
+          "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
+          "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
         }
       ],
       "nextAction": "Retain the legacy recovery path with conditional writes. Verify the exact-head gate and preserve the remaining hosted/provider and compatibility evidence boundaries; never run a migration or repair against production as a test."
@@ -3931,6 +3946,11 @@
           "source": "app/admin/admin.js",
           "sha": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
           "detail": "The Admin now locks editable controls during publication and legacy handles recovery, preventing edits made during an in-flight response from being discarded by readback. Previously disabled controls remain disabled; the editor unlocks after success or failure."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
+          "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
+          "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
         }
       ],
       "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
@@ -4085,6 +4105,11 @@
           "source": "tests/viewer-base-price-history-cases.mjs; local Chromium, 2026-12-17; source blob",
           "sha": "e068b432159bb1eeee2c461361c2b35fa1814cdb",
           "detail": "A simulação de pagehide/pageshow persistidos verifica remoção imediata dos dados, nova leitura da projeção, preservação apenas de seleção ainda visível, retirada de preço revogado e falha fechada quando a API retorna 503. O Chromium local passou. O teste não comprova elegibilidade real do navegador para BFCache, publicação hospedada, Identity/Blob ou execução WebKit; o gate exato da PR deve validar ambos os motores."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
+          "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
+          "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
         }
       ],
       "nextAction": "Preservar cobertura de publicação/preço no main (PR #845) e manter TST-011 parcial até fechar as obrigações de leitura pública e downstream persistido; validar separadamente Buyer/session/grants e não atribuir a falha Supabase Preview a mudanças inexistentes na PR. Preservar também o teste de revalidação da projeção ao restaurar a página; confirmar os dois motores no gate do head exato."
@@ -4221,6 +4246,11 @@
           "source": "tests/viewer-base-price-history-cases.mjs; local Chromium, 2026-12-17; source blob",
           "sha": "e068b432159bb1eeee2c461361c2b35fa1814cdb",
           "detail": "A simulação de pagehide/pageshow persistidos verifica remoção imediata dos dados, nova leitura da projeção, preservação apenas de seleção ainda visível, retirada de preço revogado e falha fechada quando a API retorna 503. O Chromium local passou. O teste não comprova elegibilidade real do navegador para BFCache, publicação hospedada, Identity/Blob ou execução WebKit; o gate exato da PR deve validar ambos os motores."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
+          "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
+          "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
         }
       ],
       "nextAction": "Validar o gate de restauração da projeção pública no head exato e reconciliar os consumidores restantes com o DoD completo. As condições hospedadas e a promoção a main permanecem separadas; não inferir comportamento de produção a partir das fixtures locais."
@@ -4612,6 +4642,11 @@
           "source": "app/viewer/scene-adapters.js",
           "sha": "3fac2bc05f25e8dad306a6f22e2990f9aea42f88",
           "detail": "PR #959 integrated the public-projection price authority into main at 267cb122. All 19 head checks finished successfully or with expected skips/neutral results; Netlify production deploy 6b23856f644c99706a7ea9f2 was ready and public source matched. No authenticated production mutation was performed."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
+          "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
+          "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."

@@ -1456,15 +1456,15 @@ function refreshHandlesRepairState() {
   return plan;
 }
 
-async function loadSettings() {
-  let response;
-  try {
-    response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
-  } catch {
+async function loadSettings(runId) {
+  const response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" }).catch(() => {
     throw new Error(adminLoadCopy.configurationLoadFailure);
-  }
+  });
   if (!response.ok) throw new Error(response.status === 404 ? adminLoadCopy.configurationNotPublished : adminLoadCopy.configurationLoadFailure);
+
   const published = await response.json();
+  if (runId !== adminViewRun) return;
+
   publishedSource = structuredClone(published);
   model = baselineHierarchyFor(published);
   setAdminRevisionLabel(model.revision);
@@ -1754,9 +1754,9 @@ async function showUser(user) {
   try {
     await ensureAdminData();
     if (runId !== adminViewRun) return;
-    editorPanel.hidden = false;
-    await loadSettings();
+    await loadSettings(runId);
     if (runId !== adminViewRun) return;
+    editorPanel.hidden = false;
   } catch (error) {
     if (runId !== adminViewRun) return;
     adminServiceError.hidden = false;
@@ -2285,18 +2285,26 @@ logoutButton.addEventListener("click", async () => {
 onAuthChange((_event, user) => { void showUser(user); });
 
 async function initializeAdminAccess() {
+  const session = adminViewRun;
   try {
     const hash = new URLSearchParams(window.location.hash.slice(1));
     const recovery = hash.get("recovery_token");
     if (recovery) showPasswordAction("recovery", recovery);
     else {
       const callback = await handleAuthCallback();
+      if (session !== adminViewRun) return;
       if (callback?.type === "invite") showPasswordAction(callback.type, callback.token);
-      else await showUser(await getUser());
+      else {
+        const user = await getUser();
+        if (session === adminViewRun) await showUser(user);
+      }
     }
   } catch (error) {
+    if (session !== adminViewRun) return;
     setMessage(loginMessage, error.message || authenticationCopy.accessInitializationFallback, "error");
-    await showUser(await getUser());
+    let user = null;
+    try { user = await getUser(); } catch { /* Session remains signed out. */ }
+    if (session === adminViewRun) await showUser(user);
   }
 }
 
