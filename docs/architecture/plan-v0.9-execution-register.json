@@ -3496,9 +3496,9 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "partial",
-      "development": "partial",
+      "development": "done",
       "main": "unknown",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
@@ -3512,9 +3512,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/968",
           "sha": "4f03144bbe5beab62b802e1eeb1d6bb66b451f15",
           "detail": "Development integrated the shared institutional-video accessible title for Home runtime and How it works generated HTML. All 23 exact-head PR checks passed, with local browser and deterministic inventory evidence. Full localization and route coverage remain open; no main or production promotion is claimed."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "4422c79fa8fcc38b2ac53cc37bd995dbfe498ba0",
+          "detail": "The route composition contract covers all eight authored or generated HTML shells. Local Chromium verifies static headings and navigation without scripts, explicit interactive-route notices and hidden unusable controls. Compiler isolation protects private shells; Viewer retains its own header and public projection. Cross-engine CI remains a separate exact-head gate."
         }
       ],
-      "nextAction": "Preserve the scoped video title contract and local checks. Continue route and migrated-consumer coverage against the specific plan criteria; hosted and other route evidence remain separate."
+      "nextAction": "Preserve route ownership and script-free fallbacks. Confirm the exact-head cross-engine gate and reconcile any selective main promotion against its current source tree."
     },
     {
       "order": 68,

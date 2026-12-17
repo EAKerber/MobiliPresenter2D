@@ -192,11 +192,48 @@ async function verifyLandingHintLifecycle(browser,engineName){
   }
 }
 
+// Static public content remains usable without scripts. Private routes only
+// expose their shell and explain the interactive requirement in this local check.
+async function verifyScriptFreeComposition(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:1366,height:900}});
+  await context.route("**/*",route=>{
+    const url=new URL(route.request().url());
+    return url.origin===BASE ? route.continue() : route.abort("blockedbyclient");
+  });
+  try{
+    const page=await context.newPage();
+    for(const path of ["/","/about/","/how-it-works/"]){
+      const response=await page.goto(BASE+path,{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" "+path+" loads without scripts");
+      assert.equal(await page.locator("main h1").isVisible(),true,path+" retains its heading");
+      assert.equal(await page.locator("header nav a").count()>0,true,path+" retains static navigation");
+    }
+    const interactive=[
+      ["/viewer/","visualizar os módulos",null],
+      ["/config/","usar o Configurador",".workspace"],
+      ["/admin.html","acessar o painel administrativo","#loginForm"],
+      ["/access/","confirmar este acesso","#accessStatus"],
+      ["/access/manage.html","gerenciar os acessos","#loginForm"]
+    ];
+    for(const [path,copy,hidden] of interactive){
+      const response=await page.goto(BASE+path,{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" "+path+" shell loads locally");
+      const notice=page.locator("noscript p");
+      assert.equal(await notice.isVisible(),true,path+" explains the script requirement");
+      assert.ok((await notice.textContent()).includes(copy),path+" explains the specific function");
+      if(hidden)assert.equal(await page.locator(hidden).isVisible(),false,path+" hides unusable controls");
+    }
+    console.log("M2D_SCRIPT_FREE_COMPOSITION_PASS "+engineName);
+  }finally{await context.close();}
+}
+
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
   const browser=await engine.launch(options);
   try{
+    await verifyScriptFreeComposition(browser,engineName);
     await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){

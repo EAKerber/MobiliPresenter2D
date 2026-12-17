@@ -40,3 +40,20 @@ ARC-03B permanece um checkpoint verificável na branch original e no Design Syst
 - Revisão dos workflows `mobile-browser.yml` e `public-routing-before-clerk.yml`: ambos podem executar sobre `/config/` sem autenticação; o segundo aguarda explicitamente HTML `class="workspace"` na rota privada. Isso conflita com o redirecionamento legitimamente documentado em [issue #232](https://github.com/EAKerber/MobiliPresenter2D/issues/232). **Não reduzir autenticação, não desativar ou falsificar resultado de teste**. Classificar eventuais falhas desses gates por evidência e manter HOLD para merge.
 - `app-build-purity.yml` valida o build próprio de `app/`; `public-routing-before-clerk.yml` valida outras invariantes públicas. Diferenciar essas verificações das provas 60/60 ARC-03C.
 - Próximo passo: **uma única PR draft** de integração para executar os checks reais e eventual preview justificável. Não é autorização de merge ou release, e o checkpoint será atualizado com os resultados exatos quando conhecidos.
+
+## Composição das rotas e limites de execução
+
+A fonte de cada rota e o comportamento sem JavaScript seguem os limites abaixo. O compilador publica somente as quatro saídas declaradas em seu mapa. A configuração de navegação primária continua limitada às três páginas públicas.
+
+| Rota | Autoria e composição | Sem JavaScript |
+| --- | --- | --- |
+| `/` | `architecture/pages/root.page.html`, header compartilhado no build; carrossel e vídeo no runtime | Conteúdo e links estáticos |
+| `/about/` | `architecture/pages/about.page.html`, header compartilhado no build; controles locais no runtime | Conteúdo e links estáticos |
+| `/how-it-works/` | `architecture/pages/how-it-works.page.html`, header compartilhado no build; vídeo e interações no runtime | Conteúdo e links estáticos |
+| `/viewer/` | `architecture/pages/viewer.page.html`, header próprio no build; projeção pública no runtime | Introdução, navegação e aviso sobre a visualização |
+| `/config/` | `app/config/index.html` autoral, V5 e autorização no runtime | Aviso de requisito, sem controles de configuração |
+| `/admin` | `app/admin.html` autoral, editor e sessão no runtime | Aviso de requisito, sem formulário de login |
+| `/access/` | `app/access/index.html` autoral, confirmação de token no runtime | Aviso de requisito, sem confirmação |
+| `/access/manage.html` | `app/access/manage.html` autoral, gestão autorizada no runtime | Aviso de requisito, sem formulário de login |
+
+O teste de autoridade protege as saídas privadas contra alterações do compilador. O gate de navegação verifica as páginas públicas e os avisos das rotas interativas sem scripts em servidor local. A autenticação e os provedores continuam sujeitos aos gates próprios.

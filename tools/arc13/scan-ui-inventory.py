@@ -45,6 +45,7 @@ PRIMARY_PAGE_COPY_KEYS = {
         "copy.navigation.howItWorks", "copy.navigation.about",
         "copy.navigation.contactAriaLabel", "copy.navigation.contact",
         "copy.viewer.shell.eyebrow", "copy.viewer.shell.heading", "copy.viewer.shell.instruction",
+        "copy.viewer.state.javascriptRequired",
         "copy.home.footer.environmentsLink",
     },
     "architecture/pages/root.page.html": {

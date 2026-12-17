@@ -525,6 +525,7 @@
         requirements: "Requisitos"
       }),
       state: Object.freeze({
+        javascriptRequired: "Ative o JavaScript para visualizar os módulos e suas vistas técnicas.",
         empty: "Nenhum módulo está visível no viewer neste momento.",
         loading: "Carregando informações publicadas…",
         unavailable: "Informações temporariamente indisponíveis. Tente novamente mais tarde."
