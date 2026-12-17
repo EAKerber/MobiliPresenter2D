@@ -3,7 +3,6 @@ import {
   getUser,
   handleAuthCallback,
   login,
-  logout,
   onAuthChange,
   requestPasswordRecovery,
   recoverPassword,
@@ -73,7 +72,6 @@ const eventsList = byId("eventsList");
 const saveButton = byId("saveButton");
 const persistHandlesButton = byId("persistHandlesButton");
 const saveMessage = byId("saveMessage");
-const logoutButton = byId("logoutButton");
 let model = null;
 let publishedSource = null;
 let inviteToken = null;
@@ -1736,7 +1734,6 @@ pricingList.addEventListener("change", (event) => {
 async function showUser(user) {
   const runId = ++adminViewRun;
   loginPanel.hidden = Boolean(user);
-  logoutButton.hidden = !user;
   deniedPanel.hidden = true;
   adminServiceError.hidden = true;
   editorPanel.hidden = true;
@@ -2264,22 +2261,6 @@ saveButton.addEventListener("click", async () => {
   } finally {
     unlockEditorAfterPublication();
   }
-});
-
-logoutButton.addEventListener("click", async () => {
-  try {
-    await fetch("/api/access/session/logout", {
-      method: "POST",
-      credentials: "same-origin",
-      cache: "no-store",
-      headers: { "Content-Type": "application/json" },
-      body: "{}",
-    });
-  } catch {
-    // Identity logout must still proceed if temporary-session cleanup is unavailable.
-  }
-  await logout();
-  window.location.replace("/");
 });
 
 onAuthChange((_event, user) => { void showUser(user); });

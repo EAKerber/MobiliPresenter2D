@@ -14,20 +14,20 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "d9f2e160349211d759ffa3daaf0096a30f337139",
-      "sha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8"
+      "gitBlob": "e72ef5a76a9aa9ca60bf138b3ecadca3b31863e4",
+      "sha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231"
     },
     "app/admin/admin.js": {
-      "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
-      "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+      "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
     },
     "app/core/browser-compat.js": {
       "gitBlob": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
       "sha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926"
     },
     "app/core/private-navigation.js": {
-      "gitBlob": "4338f018bfd94ce61bc8750b6667e77215c37dae",
-      "sha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
+      "gitBlob": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
+      "sha256": "34bbf89ac05eaa29b1528cc4a4ca04062eff843220bb5965b2a83dc7ac9d7d23"
     }
   },
   "taxonomy": [
@@ -56,7 +56,7 @@
       "id": "ff6bef0e24842a23",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
+        "sourceSha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -76,7 +76,7 @@
       "id": "31841ccf46a2a89c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
+        "sourceSha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231",
         "line": 40,
         "column": 13,
         "sink": "attribute:for",
@@ -96,7 +96,7 @@
       "id": "fe36632025cec163",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
+        "sourceSha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -116,7 +116,7 @@
       "id": "622833e234728bb4",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
+        "sourceSha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231",
         "line": 51,
         "column": 13,
         "sink": "attribute:for",
@@ -136,7 +136,7 @@
       "id": "856d910364d6c4b6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
+        "sourceSha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -153,11 +153,11 @@
       }
     },
     {
-      "id": "1edd6f3b51b4567d",
+      "id": "3ba5e25f6dc858b2",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 366,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 364,
         "column": 3,
         "sink": "property:textContent",
         "expression": "\"↑\"",
@@ -173,11 +173,11 @@
       }
     },
     {
-      "id": "000ced9bad7b8bdc",
+      "id": "e02fee2a5b81ecc5",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 373,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 371,
         "column": 3,
         "sink": "property:textContent",
         "expression": "\"↓\"",
@@ -193,11 +193,11 @@
       }
     },
     {
-      "id": "2f3f56759f99a403",
+      "id": "ef74829b5033122c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 453,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 451,
         "column": 5,
         "sink": "property:textContent",
         "expression": "choice.label",
@@ -213,11 +213,11 @@
       }
     },
     {
-      "id": "011b19e4f06730a0",
+      "id": "930a6ec481488a93",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 497,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 495,
         "column": 5,
         "sink": "property:textContent",
         "expression": "destination.label",
@@ -233,11 +233,11 @@
       }
     },
     {
-      "id": "231efa4b27ff474e",
+      "id": "b3946a8f88c01ea0",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 577,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 575,
         "column": 7,
         "sink": "property:textContent",
         "expression": "candidate.label",
@@ -253,11 +253,11 @@
       }
     },
     {
-      "id": "87df394bc356e048",
+      "id": "27346667a48344d3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 702,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 700,
         "column": 7,
         "sink": "property:textContent",
         "expression": "destination.label",
@@ -273,11 +273,11 @@
       }
     },
     {
-      "id": "ae62c2806aa1ce7c",
+      "id": "82ceade150cb9771",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 769,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 767,
         "column": 44,
         "sink": "call:setAttribute",
         "expression": "disabledReasonId",
@@ -293,11 +293,11 @@
       }
     },
     {
-      "id": "0f18a2fbe2836236",
+      "id": "36344fda70ebd62e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 780,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 778,
         "column": 50,
         "sink": "call:setAttribute",
         "expression": "disabledReasonId",
@@ -313,11 +313,11 @@
       }
     },
     {
-      "id": "22a3bbbf052e3fc0",
+      "id": "4547a85fafe22683",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 872,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 870,
         "column": 49,
         "sink": "property:textContent",
         "expression": "label",
@@ -333,11 +333,11 @@
       }
     },
     {
-      "id": "ec6c771fff37ccde",
+      "id": "ec2436c36f2f2db3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 907,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 905,
         "column": 26,
         "sink": "call:setAttribute",
         "expression": "noteId",
@@ -353,11 +353,11 @@
       }
     },
     {
-      "id": "025446b5987c545a",
+      "id": "f9e446f8b50e50cb",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 934,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 932,
         "column": 5,
         "sink": "property:textContent",
         "expression": "source.label",
@@ -373,11 +373,11 @@
       }
     },
     {
-      "id": "6cd0e5c8dc1dd944",
+      "id": "a998d94e05b95d2c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 949,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 947,
         "column": 27,
         "sink": "call:setAttribute",
         "expression": "globalPolicyId",
@@ -393,11 +393,11 @@
       }
     },
     {
-      "id": "f53e8dc8edfc73c6",
+      "id": "590f9a20cd3b40fd",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 959,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 957,
         "column": 78,
         "sink": "property:textContent",
         "expression": "label",
@@ -413,11 +413,11 @@
       }
     },
     {
-      "id": "63b02153a49c8cfa",
+      "id": "41c51beeec9ada7b",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 962,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 960,
         "column": 25,
         "sink": "call:setAttribute",
         "expression": "globalPolicyId",
@@ -433,11 +433,11 @@
       }
     },
     {
-      "id": "8aa9eb21970465e3",
+      "id": "b83417b9007eccdb",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 988,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 986,
         "column": 29,
         "sink": "call:setAttribute",
         "expression": "modulePolicyId",
@@ -453,11 +453,11 @@
       }
     },
     {
-      "id": "3051b5a373fe4c5b",
+      "id": "a85839e359462d3c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1011,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1009,
         "column": 50,
         "sink": "property:textContent",
         "expression": "`${index + 1} / ${pages}`",
@@ -473,11 +473,11 @@
       }
     },
     {
-      "id": "f4b7d6c2dee366db",
+      "id": "8bb170db397515f6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1066,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1064,
         "column": 49,
         "sink": "property:textContent",
         "expression": "material.label",
@@ -493,11 +493,11 @@
       }
     },
     {
-      "id": "167036fad0c93022",
+      "id": "ba56a07dbef7758e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1073,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1071,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "colorReason.id",
@@ -513,11 +513,11 @@
       }
     },
     {
-      "id": "5be3c87b3f16c2c7",
+      "id": "8eee0efa1c472cca",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1080,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1078,
         "column": 225,
         "sink": "property:textContent",
         "expression": "text",
@@ -533,11 +533,11 @@
       }
     },
     {
-      "id": "91e9c3d3815dd42f",
+      "id": "3601cc686e8685f3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1085,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1083,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "noColorReason.id",
@@ -553,11 +553,11 @@
       }
     },
     {
-      "id": "62f3502464e4f3a7",
+      "id": "7ea6d31c7900cd58",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1159,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1157,
         "column": 50,
         "sink": "property:textContent",
         "expression": "material.label",
@@ -573,11 +573,11 @@
       }
     },
     {
-      "id": "575d8bffd164c60a",
+      "id": "fbca3bbd3d1a1b6b",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1331,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1329,
         "column": 3,
         "sink": "call:setAttribute",
         "expression": "publicationNote.id",
@@ -593,11 +593,11 @@
       }
     },
     {
-      "id": "a9ec321377a5d217",
+      "id": "680b513b27ddde70",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1499,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1497,
         "column": 45,
         "sink": "property:title",
         "expression": "input.value",
@@ -635,11 +635,11 @@
       }
     },
     {
-      "id": "4ce3af6833776ec2",
+      "id": "4f9bafcaf66b87cc",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9",
-        "line": 110,
+        "sourceSha256": "34bbf89ac05eaa29b1528cc4a4ca04062eff843220bb5965b2a83dc7ac9d7d23",
+        "line": 108,
         "column": 7,
         "sink": "property:textContent",
         "expression": "user?.email || \"\"",
@@ -710,6 +710,171 @@
       },
       "selectedCount": 5,
       "scope": "Only the presentation script cache revision changed. All selected expressions, locations, sinks, owners and route consumers match the regenerated inventory."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "d9f2e160349211d759ffa3daaf0096a30f337139",
+        "sha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8"
+      },
+      "current": {
+        "gitBlob": "9daa8b99dedc2857f84ba0d12d0d4c9502b258db",
+        "sha256": "d20c36022725a9767cc743cd25fc3c46bf0237a1737e1da5f32fef0aaed49b0d"
+      },
+      "selectedCount": 5,
+      "scope": "Selected source lines are unchanged and map uniquely to the regenerated inventory; expressions, sinks, owners and routes remain identical. The logout handler and cache revision changed outside those lines."
+    },
+    {
+      "source": "app/core/private-navigation.js",
+      "previous": {
+        "gitBlob": "4338f018bfd94ce61bc8750b6667e77215c37dae",
+        "sha256": "12e1df1fe3282f7622e6171f5cb9508e3d929e1fd11965f97a380b924615cce9"
+      },
+      "current": {
+        "gitBlob": "8a5c6ba64046508dac25eff584053b9f86b57f8d",
+        "sha256": "62340c9d230ac5d8b857c60bd889474ed6637d68ccc1df5f05fef5befe79a652"
+      },
+      "selectedCount": 1,
+      "scope": "Selected source lines are unchanged and map uniquely to the regenerated inventory; expressions, sinks, owners and routes remain identical. The logout handler and cache revision changed outside those lines.",
+      "selectedIdChanges": [
+        {
+          "previous": "4ce3af6833776ec2",
+          "current": "4f9bafcaf66b87cc"
+        }
+      ]
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "9daa8b99dedc2857f84ba0d12d0d4c9502b258db",
+        "sha256": "d20c36022725a9767cc743cd25fc3c46bf0237a1737e1da5f32fef0aaed49b0d"
+      },
+      "current": {
+        "gitBlob": "e72ef5a76a9aa9ca60bf138b3ecadca3b31863e4",
+        "sha256": "73e0299d3f3c340373f5fdc700f769352986ccabcf7405b341fd9e3c7aa05231"
+      },
+      "selectedCount": 5,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+        "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      },
+      "current": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "selectedCount": 23,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines.",
+      "selectedIdChanges": [
+        {
+          "previous": "1edd6f3b51b4567d",
+          "current": "3ba5e25f6dc858b2"
+        },
+        {
+          "previous": "000ced9bad7b8bdc",
+          "current": "e02fee2a5b81ecc5"
+        },
+        {
+          "previous": "2f3f56759f99a403",
+          "current": "ef74829b5033122c"
+        },
+        {
+          "previous": "011b19e4f06730a0",
+          "current": "930a6ec481488a93"
+        },
+        {
+          "previous": "231efa4b27ff474e",
+          "current": "b3946a8f88c01ea0"
+        },
+        {
+          "previous": "87df394bc356e048",
+          "current": "27346667a48344d3"
+        },
+        {
+          "previous": "ae62c2806aa1ce7c",
+          "current": "82ceade150cb9771"
+        },
+        {
+          "previous": "0f18a2fbe2836236",
+          "current": "36344fda70ebd62e"
+        },
+        {
+          "previous": "22a3bbbf052e3fc0",
+          "current": "4547a85fafe22683"
+        },
+        {
+          "previous": "ec6c771fff37ccde",
+          "current": "ec2436c36f2f2db3"
+        },
+        {
+          "previous": "025446b5987c545a",
+          "current": "f9e446f8b50e50cb"
+        },
+        {
+          "previous": "6cd0e5c8dc1dd944",
+          "current": "a998d94e05b95d2c"
+        },
+        {
+          "previous": "f53e8dc8edfc73c6",
+          "current": "590f9a20cd3b40fd"
+        },
+        {
+          "previous": "63b02153a49c8cfa",
+          "current": "41c51beeec9ada7b"
+        },
+        {
+          "previous": "8aa9eb21970465e3",
+          "current": "b83417b9007eccdb"
+        },
+        {
+          "previous": "3051b5a373fe4c5b",
+          "current": "a85839e359462d3c"
+        },
+        {
+          "previous": "f4b7d6c2dee366db",
+          "current": "8bb170db397515f6"
+        },
+        {
+          "previous": "167036fad0c93022",
+          "current": "ba56a07dbef7758e"
+        },
+        {
+          "previous": "5be3c87b3f16c2c7",
+          "current": "8eee0efa1c472cca"
+        },
+        {
+          "previous": "91e9c3d3815dd42f",
+          "current": "3601cc686e8685f3"
+        },
+        {
+          "previous": "62f3502464e4f3a7",
+          "current": "7ea6d31c7900cd58"
+        },
+        {
+          "previous": "575d8bffd164c60a",
+          "current": "fbca3bbd3d1a1b6b"
+        },
+        {
+          "previous": "a9ec321377a5d217",
+          "current": "680b513b27ddde70"
+        }
+      ]
+    },
+    {
+      "source": "app/core/private-navigation.js",
+      "previous": {
+        "gitBlob": "8a5c6ba64046508dac25eff584053b9f86b57f8d",
+        "sha256": "62340c9d230ac5d8b857c60bd889474ed6637d68ccc1df5f05fef5befe79a652"
+      },
+      "current": {
+        "gitBlob": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
+        "sha256": "34bbf89ac05eaa29b1528cc4a4ca04062eff843220bb5965b2a83dc7ac9d7d23"
+      },
+      "selectedCount": 1,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines."
     }
   ]
 }

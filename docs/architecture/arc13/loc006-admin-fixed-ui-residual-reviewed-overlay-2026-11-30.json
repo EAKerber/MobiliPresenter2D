@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
-      "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+      "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
     }
   },
   "taxonomy": [
@@ -27,11 +27,11 @@
   },
   "items": [
     {
-      "id": "0495bbbcd7357a26",
+      "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 55,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 54,
         "column": 3,
         "sink": "property:textContent",
         "expression": "adminLoadCopy.revisionLabel.replace(\"{revision}\", String(revision || 1))",
@@ -47,11 +47,11 @@
       }
     },
     {
-      "id": "568567b4a7afc549",
+      "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 732,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 730,
         "column": 5,
         "sink": "property:textContent",
         "expression": "String(index + 1).padStart(2, \"0\")",
@@ -67,11 +67,11 @@
       }
     },
     {
-      "id": "24637d91b061c34a",
+      "id": "1af37a1476f44d67",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
-        "line": 1363,
+        "sourceSha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f",
+        "line": 1361,
         "column": 11,
         "sink": "property:textContent",
         "expression": "pricingTypeLabels[type] || type",
@@ -98,5 +98,34 @@
       "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
     },
     "scope": "Selected text expressions, owners and routes were revalidated against the regenerated inventory. One initialization error message moved with the identity guard; its reviewed disposition is unchanged. Older configuration and identity responses cannot reopen or overwrite the editor."
-  }
+  },
+  "sourceRevalidations": [
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+        "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      },
+      "current": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "selectedCount": 3,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines.",
+      "selectedIdChanges": [
+        {
+          "previous": "0495bbbcd7357a26",
+          "current": "6ebd15650057e2c3"
+        },
+        {
+          "previous": "568567b4a7afc549",
+          "current": "13e34990b59b0b2e"
+        },
+        {
+          "previous": "24637d91b061c34a",
+          "current": "1af37a1476f44d67"
+        }
+      ]
+    }
+  ]
 }

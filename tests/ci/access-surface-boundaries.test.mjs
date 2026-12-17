@@ -450,10 +450,17 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   let sessionResponse = { authenticated: false };
   let deferredSessionResolve = () => {};
   let logoutCalls = 0;
+  let logoutEndpointStatus = 200;
+  let releaseLogout = null;
+  let holdLogout = false;
+  let failIdentityLogout = true;
   const fetchCalls = [];
   const fetchImpl = async (url, options) => {
     fetchCalls.push({ url, options });
-    if (url === "/api/access/session/logout") return { ok: true, status: 200, json: async () => ({ ok: true }) };
+    if (url === "/api/access/session/logout") {
+      if (holdLogout) await new Promise((resolve) => { releaseLogout = resolve; });
+      return { ok: logoutEndpointStatus === 200, status: logoutEndpointStatus, json: async () => ({ ok: logoutEndpointStatus === 200 }) };
+    }
     const sessionResponseForRequest = () => ({
       ok: !failNextSessionLookup,
       status: failNextSessionLookup ? 503 : 200,
@@ -467,7 +474,7 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   assert.doesNotMatch(stripped, /^\s*import\s/m);
   new Function("getUser", "logout", "onAuthChange", "document", "window", "fetch", stripped)(
     async () => null,
-    async () => { logoutCalls += 1; },
+    async () => { logoutCalls += 1; if (failIdentityLogout) throw new Error("identity unavailable"); },
     (callback) => { authCallback = callback; },
     document,
     window,
@@ -556,9 +563,30 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
 
   const logoutButton = menu.buttons.find((button) => button.textContent === "Sair");
   assert.ok(copyLookups.some(([key, fallback]) => key === "navigation.logout" && fallback === "Sair"), "private logout uses the canonical copy key and safe fallback");
+  const logoutStatus = account.children.find((node) => node.getAttribute("role") === "status");
+  logoutEndpointStatus = 503;
   await logoutButton.dispatch("click");
-  assert.equal(fetchCalls.some((call) => call.url === "/api/access/session/logout"), true);
+  assert.equal(logoutCalls, 0, "a failed session revocation cannot claim logout");
+  assert.equal(location.assigned, undefined);
+  assert.equal(logoutStatus.hidden, false);
+  assert.equal(logoutButton.disabled, false);
+  logoutEndpointStatus = 200;
+  await logoutButton.dispatch("click");
   assert.equal(logoutCalls, 1);
+  assert.equal(location.assigned, undefined, "Identity failure does not redirect");
+  assert.equal(logoutStatus.textContent, "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
+  assert.equal(logoutButton.disabled, false);
+  failIdentityLogout = false;
+  holdLogout = true;
+  const before = fetchCalls.length;
+  const pendingLogout = logoutButton.dispatch("click");
+  assert.equal(logoutButton.disabled, true);
+  await logoutButton.dispatch("click");
+  assert.equal(fetchCalls.length, before + 1, "concurrent clicks issue one revocation");
+  releaseLogout();
+  await pendingLogout;
+  assert.equal(logoutCalls, 2);
+  assert.equal(logoutStatus.hidden, true);
   assert.equal(location.assigned, "/");
   assert.equal(listeners.length, 2, "document-level close handlers are installed once");
 });

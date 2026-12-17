@@ -104,7 +104,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         },
         {
           "path": "app/viewer/index.html",
@@ -150,7 +150,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+            "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -466,7 +466,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         },
         {
           "path": "app/viewer/index.html",
@@ -570,7 +570,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         },
         {
           "path": "app/app.js",
@@ -600,7 +600,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         }
       ],
       "tests": [
@@ -669,11 +669,11 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "d9f2e160349211d759ffa3daaf0096a30f337139"
+          "blobSha": "e72ef5a76a9aa9ca60bf138b3ecadca3b31863e4"
         }
       ],
       "tests": [
@@ -683,7 +683,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "3c26dbfd59c7f22c685463800d0aa4bf8b4d3037"
+          "blobSha": "e9f49c2652fed68979e136b4554f80ceee55d47f"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -746,7 +746,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         }
       ],
       "tests": [
@@ -756,7 +756,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "3c26dbfd59c7f22c685463800d0aa4bf8b4d3037"
+          "blobSha": "e9f49c2652fed68979e136b4554f80ceee55d47f"
         }
       ],
       "workflows": [
@@ -797,7 +797,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         }
       ],
       "consumers": [
@@ -819,7 +819,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         }
       ],
       "tests": [
@@ -894,7 +894,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00"
+          "blobSha": "78c710e3fe4a445b5e824ba655b1d5fe740caf61"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -908,7 +908,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         },
         {
           "path": "app/viewer/index.html",
@@ -916,7 +916,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "d9f2e160349211d759ffa3daaf0096a30f337139"
+          "blobSha": "e72ef5a76a9aa9ca60bf138b3ecadca3b31863e4"
         }
       ],
       "tests": [
@@ -981,7 +981,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00"
+              "blobSha": "78c710e3fe4a445b5e824ba655b1d5fe740caf61"
             },
             {
               "role": "Published projection contract",
@@ -1076,23 +1076,23 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "d9f2e160349211d759ffa3daaf0096a30f337139"
+          "blobSha": "e72ef5a76a9aa9ca60bf138b3ecadca3b31863e4"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00"
+          "blobSha": "78c710e3fe4a445b5e824ba655b1d5fe740caf61"
         },
         {
           "path": "app/access/index.html",
-          "blobSha": "5c95b8005d50fd6cd7146a6b1d92927bbe70db40"
+          "blobSha": "9f9afeba0371786b576eab51982a4c27c2a13668"
         },
         {
           "path": "app/access/manage.html",
-          "blobSha": "ef85f1eebb319ed4c99ddaf4866300d6740e502d"
+          "blobSha": "1dc62fbe44faae22496feeaa676301d19a4210c2"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         }
       ],
       "tests": [
@@ -1129,7 +1129,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "9ea4e2a6269525f6daba42c5c6aa3d9b143099fb"
+          "blobSha": "e07c89647378696fc70cac87a0cb1991eee2da88"
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
@@ -1167,7 +1167,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00"
+              "blobSha": "78c710e3fe4a445b5e824ba655b1d5fe740caf61"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1214,7 +1214,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "4747cfc16ce11b389490acc01dba8e2bdb8051e4"
+          "blobSha": "01de7fbbdd5efa2e26ecec87c165411efc54632e"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1252,15 +1252,15 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "7a0107869651621ce894f075ebfb483693d1738e"
+          "blobSha": "b9a31a49359c782ad308104e212c26bdf913571e"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "d9f2e160349211d759ffa3daaf0096a30f337139"
+          "blobSha": "e72ef5a76a9aa9ca60bf138b3ecadca3b31863e4"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00"
+          "blobSha": "78c710e3fe4a445b5e824ba655b1d5fe740caf61"
         }
       ],
       "tests": [
@@ -1360,7 +1360,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "9ea4e2a6269525f6daba42c5c6aa3d9b143099fb"
+          "blobSha": "e07c89647378696fc70cac87a0cb1991eee2da88"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -1378,7 +1378,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00"
+          "blobSha": "78c710e3fe4a445b5e824ba655b1d5fe740caf61"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1430,7 +1430,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "9ea4e2a6269525f6daba42c5c6aa3d9b143099fb"
+          "blobSha": "e07c89647378696fc70cac87a0cb1991eee2da88"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",

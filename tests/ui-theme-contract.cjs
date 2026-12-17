@@ -212,7 +212,13 @@ for (const [key, fallback] of [
 ]) {
   assert(privateMenuCode.includes(`copy("navigation.privateAccessState.${key}", "${fallback}")`), `private access state ${key} uses its catalog key and static fallback`);
 }
-assert(privateMenuCode.includes('if (logoutButton.hasAttribute("data-private-logout")) logoutButton.hidden = !user;'), "shared visibility does not override route-owned static logout controls");
+assert(privateMenuCode.includes('logoutButton.hidden = !user;') &&
+  privateMenuCode.includes('logoutButton.setAttribute("data-private-logout", "")') &&
+  privateMenuCode.includes('logoutButton.addEventListener("click"'), "shared navigation owns visibility and logout for every private route");
+for (const controller of ["app/admin/admin.js", "app/access/manage.js"]) {
+  const source = read(controller);
+  assert(!source.includes('"/api/access/session/logout"') && !source.includes('logoutButton").addEventListener'), controller + " leaves logout to the shared navigation");
+}
 assert(code.includes("function getCopy(path, fallback)") &&
   code.includes('COPY.schema !== COPY_SCHEMA') &&
   code.includes('typeof value === "string"'), "catalog resolver detects invalid schema and missing/non-string keys");
@@ -241,10 +247,12 @@ for (const file of ["app/access/index.html", "app/access/manage.html", "app/admi
 }
 assert.equal(privateNavigationRevisions.size, 1, "private pages use the same menu bundle revision");
 for (const file of ["app/access/index.html", "app/access/manage.html", "app/admin.html"]) {
-  const logoutMarkup = read(file);
-  assert(logoutMarkup.includes(`id="logoutButton" class="private-menu__logout" type="button" hidden${file === "app/access/index.html" ? ' data-private-logout=""' : ""}>${copy.navigation.logout}</button>`), file + " keeps the catalog-matched no-JavaScript logout fallback");
-  assert.equal(logoutMarkup.includes('id="logoutButton"') && logoutMarkup.includes('data-private-logout=""'), file === "app/access/index.html", file + " assigns the shared logout handler only to the /access/ static control");
+  const button = read(file).match(/<button\b[^>]*\bid="logoutButton"[^>]*>([^<]*)<\/button>/);
+  assert(button && button[0].includes('class="private-menu__logout"') &&
+    button[0].includes('type="button"') && /\bhidden\b/.test(button[0]) &&
+    button[1] === copy.navigation.logout, file + " keeps the catalog-matched hidden logout fallback");
 }
+
 for (const file of [
   "app/index.html", "app/about/index.html", "app/how-it-works/index.html", "app/viewer/index.html",
   "app/access/index.html", "app/access/manage.html", "app/admin.html", "app/config/index.html"
