@@ -6,6 +6,7 @@ import administrationV5 from "../../app/core/administration-v5.js";
 import publishedReader from "../../app/core/published-configuration.js";
 import v5NormalSave from "../../app/core/v5-normal-save.js";
 import legacyStageRepair from "../../app/core/legacy-stage-repair.js";
+import publicationPreflight from "../../app/tools/v5-publication-preflight.js";
 import defaults from "../../app/data/configurator-settings.js";
 import catalog from "../../app/data/catalog-data.js";
 import priceBook from "../../app/data/mock-price-book.js";
@@ -32,13 +33,13 @@ async function readPublished(store) {
     configuration: configCore, administrationV5, catalog, priceBook, scene
   });
   if (inspected.kind === "valid") return inspected;
-  // Preserve the pre-v5 missing/invalid-v3 resilience only. Never turn an
-  // unrecognized or invalid v5 blob into plausible default product data.
+  // Preserve the approved Admin-only fallback for missing/invalid legacy V3.
+  // Never turn unsupported or invalid V5 storage into plausible defaults.
   if (inspected.kind === "missing" || inspected.code === "invalid_v3") {
     return {
       kind: "fallback", schema: configCore.SCHEMA,
       code: inspected.kind === "missing" ? "published_configuration_missing" : inspected.code,
-      value: configCore.createDefaultAdministration(defaults, catalog, priceBook)
+      value: configCore.createDefaultAdministration(defaults, catalog, priceBook, scene)
     };
   }
   return { kind: "invalid", code: inspected.code };
@@ -88,8 +89,6 @@ export default async (request, context) => {
   if (!canManageAdministration(user)) {
     return respond({ error: user ? "forbidden" : "unauthorized" }, user ? 403 : 401);
   }
-  const store = getConfigurationStore(context);
-
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > 64 * 1024) return respond({ error: "payload_too_large" }, 413);
 
@@ -109,6 +108,7 @@ export default async (request, context) => {
     return respond({ error: "v5_migration_retired" }, 410);
   }
 
+  const store = getConfigurationStore(context);
   const currentRead = await readPublished(store);
   if (currentRead.kind === "fallback") {
     return currentRead.code === "published_configuration_missing"
@@ -152,12 +152,25 @@ export default async (request, context) => {
     }, 422);
   }
 
+  let normalized;
   try {
-    const normalized = configCore.normalizeConfiguratorSettings(payload, catalog, priceBook);
+    normalized = configCore.normalizeConfiguratorSettings(payload, catalog, priceBook, scene);
     normalized.revision = current.revision + 1;
-    await store.setJSON("published", normalized);
-    return respond(normalized);
+    if (!Number.isSafeInteger(normalized.revision)) return respond({ error: "revision_overflow" }, 409);
   } catch (error) {
     return respond({ error: "invalid_configuration", message: error instanceof TypeError ? error.message : "Invalid configuration" }, 422);
   }
+
+  // A legacy request may race a migration or another editor. The raw source
+  // ETag is the authority for this write, including across schema changes.
+  const write = await store.setJSON("published", normalized, { onlyIfMatch: currentRead.etag });
+  if (write?.modified !== true) return respond({ error: "source_etag_conflict" }, 409);
+  if (typeof write.etag !== "string" || !write.etag) return respond({ error: "write_etag_missing" }, 502);
+  const readback = await publishedReader.readRawPublished(store);
+  if (readback.kind !== "stored") return respond({ error: "readback_missing_or_invalid" }, 502);
+  if (readback.etag !== write.etag) return respond({ error: "readback_etag_mismatch" }, 409);
+  if (publicationPreflight.digestJson(readback.value) !== publicationPreflight.digestJson(normalized)) {
+    return respond({ error: "readback_digest_mismatch" }, 502);
+  }
+  return respond(normalized);
 };

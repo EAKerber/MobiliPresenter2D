@@ -11,13 +11,13 @@
     document.documentElement.dataset.technicalPalette = "neutral";
   }
   const integration = window.CASA_PUBLIC_VIEWER_INTEGRATION || {};
-  // Deep links override initial selection; otherwise the adapter derives it from visible data.
+  // Restore a visible selection when possible; otherwise use the deep link or adapter default.
   function start(publicData = null) {
     root.replaceChildren();
-    const adapter = window.CASA_PUBLIC_SCENE_ADAPTERS.create({
+    const adapter = currentAdapter = window.CASA_PUBLIC_SCENE_ADAPTERS.create({
       ...(integration.repository || {}),
       ...(publicData || {}),
-      initialSelectedId: requestedModuleId || undefined,
+      initialSelectedId: window.history.state?.m2dViewerModuleId || requestedModuleId || undefined,
       onSelectionChange: null
     });
     if (!adapter.getState().visibleModuleIds.length) {
@@ -180,8 +180,8 @@
   {
     root.textContent = viewerCopy("loading", "Carregando informações publicadas…");
     window.CASA_PUBLIC_VIEWER_DATA.load()
-      .then((projection) => start(projection))
-      .catch(() => {
+      .then((projection) => { if (!suspended) start(projection); })
+      .catch(() => { if (suspended) return;
         // Don't silently replace unavailable/invalid published data with
         // bundled static copy. Never show stack traces or raw API errors.
         root.replaceChildren();
@@ -220,4 +220,21 @@
       ? theme.getCopy("viewer.scene." + key, fallback)
       : fallback;
   }
+  let suspended = false;
+  let currentAdapter = null;
+  // A restored page must recheck publication, including revoked prices and visibility.
+  window.addEventListener("pagehide", (event) => {
+    if (!event.persisted) return;
+    suspended = true;
+    const moduleId = currentAdapter?.getSelection().moduleId;
+    if (moduleId) {
+      try { window.history.replaceState({ ...window.history.state, m2dViewerModuleId: moduleId }, ""); }
+      catch { /* Selection is optional when history is unavailable. */ }
+    }
+    currentAdapter = null;
+    root.replaceChildren();
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) window.location.reload();
+  });
 })();

@@ -150,8 +150,23 @@ async function main() {
     await type.selectOption("amount");
     await cocoa.fill("12.34");
     await cocoa.press("Tab");
+    let releasePut, sawPut;
+    const heldPut = new Promise(resolve => { releasePut = resolve; });
+    const requestedPut = new Promise(resolve => { sawPut = resolve; });
+    await page.route("**/api/configuration", async route => {
+      if (route.request().method() === "PUT") { sawPut(); await heldPut; }
+      await route.continue();
+    });
     await page.locator("#saveButton").click();
+    await requestedPut;
+    try {
+      assert.equal(await cocoa.isDisabled(), true, "draft inputs are disabled during publication");
+      assert.equal(await type.isDisabled(), true, "pricing type is disabled during publication");
+      assert.equal(await page.locator("#editorPanel").getAttribute("aria-busy"), "true");
+    } finally { releasePut(); }
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    await page.unroute("**/api/configuration");
+    assert.equal(await cocoa.isEnabled(), true, "draft inputs are restored after publication");
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "native v5 payload, never flattened");
     assert.equal(lastPut.pricing.roles.frontFinishAdjustment.cocoa.type, "amount");
     assert.equal(current.pricing.roles.frontFinishAdjustment.cocoa.cents, 1234);

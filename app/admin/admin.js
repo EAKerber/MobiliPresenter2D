@@ -1995,8 +1995,8 @@ stagesList.addEventListener("click", (event) => {
 });
 
 persistHandlesButton.addEventListener("click", async () => {
-  persistHandlesButton.disabled = true;
-  saveButton.disabled = true;
+  if (!lockEditorForPublication()) return;
+
   try {
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
     if (publishedSource.schemaVersion !== configurationCore.SCHEMA) throw new Error(publicationCopy.handlesRequireV3);
@@ -2083,18 +2083,18 @@ persistHandlesButton.addEventListener("click", async () => {
   } catch (error) {
     setMessage(saveMessage, error.message || publicationCopy.handlesFailureFallback, "error");
   } finally {
-    saveButton.disabled = false;
-    if (!persistHandlesButton.hidden) persistHandlesButton.disabled = false;
+    unlockEditorAfterPublication();
+
   }
 });
 
 saveButton.addEventListener("click", async () => {
-  saveButton.disabled = true;
+  if (editorPublicationState) return;
   try {
     const hierarchyValidation = hierarchyErrors(model);
     if (hierarchyValidation.length) throw new Error(hierarchyValidation[0]);
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
-
+    if (!lockEditorForPublication()) return;
     if (publishedSource.schemaVersion === hierarchyCore.SCHEMA) {
       if (model.revision !== publishedSource.revision) {
         throw new Error(publicationCopy.hierarchyRevisionMismatch);
@@ -2197,7 +2197,7 @@ saveButton.addEventListener("click", async () => {
   } catch (error) {
     setMessage(saveMessage, error.message || publicationCopy.publicationFailureFallback, "error");
   } finally {
-    saveButton.disabled = false;
+    unlockEditorAfterPublication();
   }
 });
 
@@ -2232,6 +2232,30 @@ async function initializeAdminAccess() {
   } catch (error) {
     setMessage(loginMessage, error.message || authenticationCopy.accessInitializationFallback, "error");
     await showUser(await getUser());
+  }
+}
+
+let editorPublicationState = null;
+
+function lockEditorForPublication() {
+  if (editorPublicationState) return false;
+  const focused = editorPanel.contains(document.activeElement) ? document.activeElement : null;
+  const enabled = [...editorPanel.querySelectorAll("button, input, select, textarea")]
+    .filter(control => !control.disabled);
+  editorPublicationState = { focused, enabled };
+  for (const control of enabled) control.disabled = true;
+  editorPanel.setAttribute("aria-busy", "true");
+  return true;
+}
+
+function unlockEditorAfterPublication() {
+  if (!editorPublicationState) return;
+  const { focused, enabled } = editorPublicationState;
+  for (const control of enabled) if (control.isConnected) control.disabled = false;
+  editorPanel.removeAttribute("aria-busy");
+  editorPublicationState = null;
+  if (focused?.isConnected && !focused.disabled && document.activeElement === document.body) {
+    focused.focus({ preventScroll: true });
   }
 }
 

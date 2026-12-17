@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { assertPublicHistoryRestoration } from "./viewer-base-price-history-cases.mjs";
 import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
@@ -25,9 +26,11 @@ const off=project({...base,viewerPricePublication:{enabled:false}},catalog,scene
 const venue="http://127.0.0.1:8123";
 await mkdir("artifacts/viewer-base-price",{recursive:true});
 let total=0;
+let historyScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
  try{
+  historyScenarios+=await assertPublicHistoryRestoration(browser,venue,on,off);
   for(const width of [320,390,1366])for(const theme of ["light","dark"])for(const [permission,fixture] of [["on",on],["off",off]]){
    const context=await browser.newContext({viewport:{width,height:820},deviceScaleFactor:1,locale:"pt-BR",colorScheme:theme,reducedMotion:"reduce"});
    await context.addInitScript(x=>localStorage.setItem("casa-ui-theme-mode-v1",x),theme);
@@ -78,3 +81,6 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
 }
 console.log("VIEWER_BASE_PRICE_BROWSER_RESULT",JSON.stringify({passed:total,expected:24}));
 assert.equal(total,24);
+
+console.log("VIEWER_PUBLIC_HISTORY_RESULT",JSON.stringify({passed:historyScenarios,expected:2}));
+assert.equal(historyScenarios,2);

@@ -14,12 +14,13 @@ const v5NormalSave = require("../core/v5-normal-save.js");
 const flow = require("../core/flow-model.js");
 const hierarchyDefaults = require("../data/hierarchy-defaults.js");
 const legacyStageRepair = require("../core/legacy-stage-repair.js");
+const publicationPreflight = require("./v5-publication-preflight.js");
 const defaults = require("../data/configurator-settings.js");
 const catalog = require("../data/catalog-data.js");
 const priceBook = require("../data/mock-price-book.js");
 const scene = require("../data/scene-data.js");
 
-const legacyAdminFallback = configuration.createDefaultAdministration(defaults, catalog, priceBook);
+const legacyAdminFallback = configuration.createDefaultAdministration(defaults, catalog, priceBook, scene);
 const v3 = configuration.normalizeConfiguratorSettings(
   configuration.createDefaultAdministration(defaults, catalog, priceBook, scene),
   catalog, priceBook, scene
@@ -79,7 +80,7 @@ async function main() {
   const harnessPrefix = `const {
     getStore, getDeployStore, getUser, configCore, administrationV5,
     publishedReader, v5Migration, v5Inspection, v5NormalSave,
-    flow, hierarchyDefaults, legacyStageRepair, defaults, catalog, priceBook, scene,
+    flow, hierarchyDefaults, legacyStageRepair, publicationPreflight, defaults, catalog, priceBook, scene,
     canManageAdministration
   } = globalThis.__v5ReadinessHarness;\n`;
 
@@ -105,7 +106,7 @@ async function main() {
       return viewer;
     },
     configCore: configuration, administrationV5, publishedReader, v5Migration,
-    v5Inspection, v5NormalSave, flow, hierarchyDefaults, legacyStageRepair,
+    v5Inspection, v5NormalSave, flow, hierarchyDefaults, legacyStageRepair, publicationPreflight,
     defaults, catalog, priceBook, scene,
     canManageAdministration: (user) => Boolean(user?.id && user?.roles?.includes("admin"))
   };
@@ -193,6 +194,77 @@ async function main() {
     const prematureV5 = await invoke("PUT", "/api/configuration", v5);
     assert.notEqual(prematureV5.status, 200, "ordinary PUT cannot create v5 while stored v3");
     assert.equal(previewStore.writes, 0);
+
+    // A migration may land after the legacy source was read and before its write.
+    // The old V3 editor must never replace the newer V5 document.
+    let racedDocument = structuredClone(v3), racedEtag = '"legacy-source"', racedWrites = 0;
+    const racingLegacyStore = {
+      async getWithMetadata() {
+        return { data: JSON.stringify(racedDocument), etag: racedEtag, metadata: {} };
+      },
+      async setJSON(key, value, options) {
+        assert.equal(key, "published");
+        racedDocument = structuredClone(v5);
+        racedEtag = '"migrated-v5"';
+        if (options?.onlyIfMatch && options.onlyIfMatch !== racedEtag) return { modified: false };
+        racedWrites++;
+        racedDocument = structuredClone(value);
+        return { modified: true, etag: '"legacy-overwrite"' };
+      }
+    };
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness, getDeployStore: () => racingLegacyStore
+    };
+    const racingEndpoint = await import("data:text/javascript;base64," +
+      Buffer.from(moduleSource + "\n// legacy-v3-migration-race").toString("base64"));
+    const racedResponse = await racingEndpoint.default(new Request("https://unit-test.invalid/api/configuration", {
+      method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v3)
+    }), previewContext);
+    assert.deepEqual({ status: racedResponse.status, body: await racedResponse.json() },
+      { status: 409, body: { error: "source_etag_conflict" } });
+    assert.equal(racedWrites, 0);
+    assert.deepEqual(racedDocument, v5, "the migrated V5 source survives the stale V3 save");
+    // A successful storage response alone cannot confirm a legacy save.
+    for (const [mode, expected] of [
+      ["missing-etag", [502, "write_etag_missing"]],
+      ["changed-etag", [409, "readback_etag_mismatch"]],
+      ["changed-body", [502, "readback_digest_mismatch"]]
+    ]) {
+      let value = structuredClone(v3), etag = '"source"', writes = 0;
+      const store = {
+        async getWithMetadata() {
+          const result = { data: JSON.stringify(value), etag, metadata: {} };
+          if (writes && mode === "changed-etag") result.etag = '"another-writer"';
+          if (writes && mode === "changed-body") {
+            const altered = structuredClone(value);
+            altered.revision++;
+            result.data = JSON.stringify(altered);
+          }
+          return result;
+        },
+        async setJSON(key, next, options) {
+          assert.equal(key, "published");
+          assert.deepEqual(options, { onlyIfMatch: etag });
+          writes++;
+          value = structuredClone(next);
+          etag = '"written"';
+          return mode === "missing-etag" ? { modified: true } : { modified: true, etag };
+        }
+      };
+      globalThis.__v5ReadinessHarness = {
+        ...globalThis.__v5ReadinessHarness, getDeployStore: () => store
+      };
+      const isolated = await import("data:text/javascript;base64," +
+        Buffer.from(moduleSource + "\n// legacy-readback-" + mode).toString("base64"));
+      const response = await isolated.default(new Request("https://unit-test.invalid/api/configuration", {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(v3)
+      }), previewContext);
+      assert.deepEqual([response.status, (await response.json()).error], expected);
+      assert.equal(writes, 1, "uncertain writes must never be retried automatically");
+    }
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness, getDeployStore: () => previewStore
+    };
 
     const currentAdmin = await invoke("GET", "/api/configuration", undefined, productionContext);
     assert.equal(currentAdmin.status, 200);
