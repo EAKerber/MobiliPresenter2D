@@ -78,7 +78,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1f0d3783e84a6a6ee503a43457498d921a68260a"
+          "blobSha": "5721d14c2a4f69d36813b567a886427e505b10cf"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -114,7 +114,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "006a3d6d97384df8003439821ff7c26472388246"
+          "blobSha": "4ea28966a112b5eefcb6d50ed794b8292d00f168"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -155,7 +155,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "1f0d3783e84a6a6ee503a43457498d921a68260a",
+            "blobSha": "5721d14c2a4f69d36813b567a886427e505b10cf",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -180,7 +180,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "006a3d6d97384df8003439821ff7c26472388246",
+              "blobSha": "4ea28966a112b5eefcb6d50ed794b8292d00f168",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -448,7 +448,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1f0d3783e84a6a6ee503a43457498d921a68260a"
+          "blobSha": "5721d14c2a4f69d36813b567a886427e505b10cf"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -468,7 +468,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "006a3d6d97384df8003439821ff7c26472388246"
+          "blobSha": "4ea28966a112b5eefcb6d50ed794b8292d00f168"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -566,7 +566,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1f0d3783e84a6a6ee503a43457498d921a68260a"
+          "blobSha": "5721d14c2a4f69d36813b567a886427e505b10cf"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -870,7 +870,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1f0d3783e84a6a6ee503a43457498d921a68260a"
+          "blobSha": "5721d14c2a4f69d36813b567a886427e505b10cf"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -891,6 +891,10 @@
         {
           "path": "netlify/functions/buyer-configuration.mjs",
           "blobSha": "aaace7bc2187aca4b1c484962f239ae00b20de80"
+        },
+        {
+          "path": "app/core/pricing.js",
+          "blobSha": "a8aa890dfc19b2bc82722a855afe9faa7441c128"
         }
       ],
       "consumers": [
@@ -931,6 +935,10 @@
         {
           "path": "tests/flow-layout-browser.cjs",
           "blobSha": "b1dab0cbafedfdf2077a0044cb1f835617723eb8"
+        },
+        {
+          "path": "app/tools/test-core.js",
+          "blobSha": "4ea28966a112b5eefcb6d50ed794b8292d00f168"
         }
       ],
       "workflows": [
@@ -1161,7 +1169,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "1f0d3783e84a6a6ee503a43457498d921a68260a"
+              "blobSha": "5721d14c2a4f69d36813b567a886427e505b10cf"
             }
           ],
           "assertions": [
