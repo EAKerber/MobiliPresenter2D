@@ -56,3 +56,18 @@ class CleanupReviewTests(unittest.TestCase):
         self.assertNotIn('pull_request_target',s)
         self.assertIn('environment: evidence-migration',s)
         self.assertIn('evidence-maintenance-single-writer',s)
+
+    def test_incomplete_preflight_never_reads_drive(self):
+        env={'GITHUB_REPOSITORY':c.r.REPO,'GITHUB_REF':'refs/heads/main',
+             'GITHUB_RUN_ID':'123','GITHUB_RUN_ATTEMPT':'1','GH_TOKEN':'test'}
+        with tempfile.TemporaryDirectory() as t, patch.dict('os.environ',env,clear=True), \
+             patch('sys.argv',['cleanup_review.py','--store',t]), \
+             patch.object(c.r,'ReadOnlyAPI') as api, \
+             patch.object(c.r,'audit_inventory',return_value=(2,[{'id':1}],False,
+                          {'status':'inventory_discrepancy'})), \
+             patch.object(c.r,'discover_folder') as folder, \
+             patch.object(c.r,'hydrate') as hydrate, patch.object(c.r,'emit'):
+            self.assertEqual(c.main(),1)
+            folder.assert_not_called()
+            hydrate.assert_not_called()
+            api.return_value.close.assert_called_once()
