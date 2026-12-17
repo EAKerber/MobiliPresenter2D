@@ -14,6 +14,7 @@ import time
 
 import cleanup_review as c
 import cleanup_apply_preflight as preflight
+import cleanup_apply_drive as drive_check
 import m2d_evidence_migrate as m
 import runner as r
 
@@ -266,7 +267,7 @@ def main():
     end = min(args.cursor + BATCH, COUNT)
     stage = 'discover_folder'
     try:
-        m.FOLDER = r.private_call(r.discover_folder, pathlib.Path(os.environ['RCLONE_CONFIG']))
+        m.FOLDER = r.private_call(drive_check.discover, pathlib.Path(os.environ['RCLONE_CONFIG']))
         drive = m.Drive(r.REMOTE)
         stage = 'drive_identity'
         r.private_call(drive.identity)
