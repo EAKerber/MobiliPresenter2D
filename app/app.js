@@ -1598,7 +1598,7 @@
         input.checked = Boolean(eventAdjustedState().visibilityByEntity[entity.id]);
         const override = eventOverrideForTarget(entity.id);
         input.disabled = Boolean(override);
-        input.title = override ? "Controlado por um evento da configuração." : "";
+        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
         input.setAttribute("aria-describedby", blocked ? `blocked-${entity.id}` : "");
       }
       const product = catalogByEntityId.get(entityId);
@@ -1611,7 +1611,7 @@
         status.id = `blocked-${entityId}`;
         card.querySelector(".module-card__copy")?.append(status);
       }
-      status.textContent = blocked ? "Requer suporte incluído" : isVisible ? "Incluído" : "Não incluído";
+      status.textContent = blocked ? uiCopy("configurator.selectionState.blocked", "Requer suporte incluído") : isVisible ? uiCopy("configurator.selectionState.included", "Incluído") : uiCopy("configurator.selectionState.excluded", "Não incluído");
     });
   }
 
@@ -1694,21 +1694,21 @@
     estimate.moduleEstimates?.forEach(({ item, estimate: itemEstimate }) => {
       const itemRow = document.createElement("li");
       const additions = [];
-      if (itemEstimate.finishCents) additions.push("acabamento +" + formatCurrency(itemEstimate.finishCents));
-      if (itemEstimate.handleCents) additions.push("puxador rateado +" + formatCurrency(itemEstimate.handleCents));
-      if (itemEstimate.localCents) additions.push("pedra de cooktop +" + formatCurrency(itemEstimate.localCents));
+      if (itemEstimate.finishCents) additions.push(uiCopy("configurator.summary.finishAddition", "acabamento +") + formatCurrency(itemEstimate.finishCents));
+      if (itemEstimate.handleCents) additions.push(uiCopy("configurator.summary.handleAddition", "puxador rateado +") + formatCurrency(itemEstimate.handleCents));
+      if (itemEstimate.localCents) additions.push(uiCopy("configurator.summary.stoneAddition", "pedra de cooktop +") + formatCurrency(itemEstimate.localCents));
       itemRow.textContent = item.referenceLabel + " · " + item.title + " — " + formatCurrency(itemEstimate.totalCents) + (additions.length ? " (" + additions.join(", ") + ")" : "");
       list.append(itemRow);
     });
     if (!estimate.moduleEstimates?.length) {
       const empty = document.createElement("li");
-      empty.textContent = "Nenhum módulo incluído.";
+      empty.textContent = uiCopy("configurator.summary.empty", "Nenhum módulo incluído.");
       list.append(empty);
     }
 
     const finish = document.createElement("p");
     finish.className = "summary-note";
-    finish.textContent = "As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.";
+    finish.textContent = uiCopy("configurator.summary.note", "As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.");
 
     const price = document.createElement("div");
     price.className = "price-state";
@@ -1719,12 +1719,12 @@
       total.textContent = formatCurrency(estimate.totalCents);
       const composition = document.createElement("dl");
       composition.className = "price-state__breakdown";
-      appendPriceBreakdownRow(composition, "Módulos", formatCurrency(estimate.breakdown.modulesCents), estimate.moduleEstimates.length + " incluído(s).");
-      if (estimate.breakdown.finishesCents) appendPriceBreakdownRow(composition, "Cor global", "+" + formatCurrency(estimate.breakdown.finishesCents), selectedFrontFinishLabel() + " aplicada aos módulos elegíveis.");
-      if (estimate.breakdown.handlesCents) appendPriceBreakdownRow(composition, "Puxador global", "+" + formatCurrency(estimate.breakdown.handlesCents), selectedHandle().label + " rateado nas frentes dos módulos incluídos.");
-      if (estimate.breakdown.localCents) appendPriceBreakdownRow(composition, "Pedra cooktop", "+" + formatCurrency(estimate.breakdown.localCents), "Inclusa no Módulo 02.");
+      appendPriceBreakdownRow(composition, uiCopy("configurator.summary.modules", "Módulos"), formatCurrency(estimate.breakdown.modulesCents), estimate.moduleEstimates.length + uiCopy("configurator.summary.includedSuffix", " incluído(s)."));
+      if (estimate.breakdown.finishesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalColor", "Cor global"), "+" + formatCurrency(estimate.breakdown.finishesCents), selectedFrontFinishLabel() + uiCopy("configurator.summary.globalColorDetail", " aplicada aos módulos elegíveis."));
+      if (estimate.breakdown.handlesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalHandle", "Puxador global"), "+" + formatCurrency(estimate.breakdown.handlesCents), selectedHandle().label + uiCopy("configurator.summary.globalHandleDetail", " rateado nas frentes dos módulos incluídos."));
+      if (estimate.breakdown.localCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.cooktopStone", "Pedra cooktop"), "+" + formatCurrency(estimate.breakdown.localCents), uiCopy("configurator.summary.cooktopDetail", "Inclusa no Módulo 02."));
       estimate.global.items.filter((item) => item.cents).forEach((item) => {
-        appendPriceBreakdownRow(composition, globalItemLabel(item.id), "+" + formatCurrency(item.cents), "Impacto global aplicado uma única vez à composição.");
+        appendPriceBreakdownRow(composition, globalItemLabel(item.id), "+" + formatCurrency(item.cents), uiCopy("configurator.summary.globalImpact", "Impacto global aplicado uma única vez à composição."));
       });
       const disclaimer = document.createElement("p");
       disclaimer.textContent = estimate.disclaimer;
@@ -1747,7 +1747,7 @@
     panel.replaceChildren();
     const heading = document.createElement("header"); heading.className = "finish-heading";
     const title = document.createElement("h2"); title.id = `${panel.id}-heading`; title.tabIndex = -1; title.textContent = stage.label;
-    const description = document.createElement("p"); description.textContent = "Escolha os itens desta etapa.";
+    const description = document.createElement("p"); description.textContent = uiCopy("configurator.customStage.description", "Escolha os itens desta etapa.");
     const copy = document.createElement("div"); copy.append(title, description); heading.append(copy);
     const list = document.createElement("div"); list.className = "custom-stage-options";
     list.dataset.keyboardSection = "items";
@@ -1762,12 +1762,12 @@
       else input.checked = Boolean(effective.globalSelections?.serviceIds?.includes(id));
       const override = eventOverrideForTarget(id);
       input.disabled = Boolean(override);
-      input.title = override ? "Controlado por um evento da configuração." : "";
+      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
       input.setAttribute("aria-label", customStageItemLabel(id));
-      const label = document.createElement("span"); const strong = document.createElement("strong"); strong.textContent = customStageItemLabel(id); const small = document.createElement("small"); small.textContent = catalog.modules.some((module) => module.entityId === id) ? "Módulo" : "Item opcional"; label.append(strong, small);
+      const label = document.createElement("span"); const strong = document.createElement("strong"); strong.textContent = customStageItemLabel(id); const small = document.createElement("small"); small.textContent = catalog.modules.some((module) => module.entityId === id) ? uiCopy("configurator.customStage.module", "Módulo") : uiCopy("configurator.customStage.optional", "Item opcional"); label.append(strong, small);
       item.append(input, label); list.append(item);
     });
-    if (!itemIds.length) { const note = document.createElement("p"); note.className = "admin-note"; note.textContent = "Inclua itens na administração para preencher esta etapa."; list.append(note); }
+    if (!itemIds.length) { const note = document.createElement("p"); note.className = "admin-note"; note.textContent = uiCopy("configurator.customStage.empty", "Inclua itens na administração para preencher esta etapa."); list.append(note); }
     panel.append(heading, list);
     if (!panel.dataset.eventsBound) {
       panel.addEventListener("change", (event) => {
