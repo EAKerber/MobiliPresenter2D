@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T12:19:08Z",
+  "updatedAt": "2026-12-17T12:29:51Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1408,6 +1408,11 @@
           "source": "app/core/private-navigation.js",
           "sha": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
           "detail": "Local real-page browser assertions cover Admin and Access shared logout ownership, one scoped-session revocation per attempt, provider failure and retry, and destination allowlist. Synthetic Identity and loopback responses do not prove hosted behavior."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "28afcd9b42316a1b0d86b7582c196c413199b837",
+          "detail": "The native Admin browser suite now asserts the complete V5 candidate and readback for authored stage, group and section labels, group span, section component and group order. Draft edits perform no write; a single explicit save survives reload. Hosted identity and the broader assertion matrix remain separate."
         }
       ],
       "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
@@ -4089,6 +4094,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/967",
           "sha": "8370c0a673ceb8323c307baeabd27d0b4b04a1d4",
           "detail": "Selective main promotion of Admin current-session initialization and settings-read race guards. Exact-head gates passed; Netlify production deploy 6b239fd8fd0718c08f2f9a3e is READY at the merge SHA. Hosted identity/persistence and provider atomicity remain unverified. Automatic branch hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "28afcd9b42316a1b0d86b7582c196c413199b837",
+          "detail": "Local Chromium native V5 fixture verifies stage, group and section labels, group width, compatible section component and group ordering. Changes remain draft-only through re-rendering; one explicit save and full-document readback plus reload preserve the authored hierarchy and unrelated fields. Hosted Identity, Blob persistence and remaining authoring families remain open."
         }
       ],
       "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
@@ -4803,6 +4813,11 @@
           "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
           "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
           "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "28afcd9b42316a1b0d86b7582c196c413199b837",
+          "detail": "Local Admin browser proof covers the distinct hierarchy controls for labels, group width, section component and order through native V5 save and reload, preserving unrelated data. Hosted provider behavior and other control families remain open."
         }
       ],
       "nextAction": "Continue as famílias de controles por semântica. A PR #920 cobre preferência inicial de serviço e defaults de acabamento, puxador e pedra até o Buyer renderizado; preserve a distinção entre preferência inicial, disponibilidade da etapa e elegibilidade. Outros controles e aprovações permanecem em aberto."
