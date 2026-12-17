@@ -103,3 +103,10 @@ archive files. Keep all writers and producers paused. Do not treat the
 estimated candidate volume as released storage. No automatic deletion.
 
 Newly generated unarchived artifacts are explicitly held, never candidates. A complete live inventory and supported identities are still required. Aggregate stage diagnostics distinguish reference, quiet, inventory, coverage and final guard failures without exposing private evidence.
+
+The cleanup review first checks the live inventory before hydrating the Drive archive.
+A short listing is cross-checked twice with a different page size. Only a stable,
+complete alternate listing that contains the primary records unchanged can recover
+the preflight. A persistent discrepancy stops the review without publishing a plan.
+The final guard also rechecks the inventory and stops if it changed. Diagnostics
+contain aggregate counts only. No deletion is authorized by this workflow.

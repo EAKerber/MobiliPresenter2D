@@ -199,8 +199,8 @@ def prepare(root,drive,api):
     r.emit('review_refs_start')
     state=refs();r.emit('review_quiet_start');stalled=quiet()
     r.emit('review_inventory_start')
-    declared,rows,complete=r.inventory(api)
-    r.emit('review_inventory_result',declared=declared,enumerated=len(rows),complete=complete)
+    declared,rows,complete,diagnostic=r.audit_inventory(api)
+    r.emit('review_inventory_result',**diagnostic)
     need(complete,'incomplete inventory')
     todo,archived,unsupported=r.candidates(root,rows)
     r.emit('review_archive_coverage',unarchived=len(todo),unsupported=unsupported)
@@ -243,6 +243,11 @@ def prepare(root,drive,api):
             held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
         candidates.append({'artifact':i,'manifest_sha256':m.sha(p),'source_proof':proof,'references':index.proof(i),'run_state':'requires_fresh_completed_automatic_run_check'})
     r.emit('review_final_guard_start')
+    final_total,final_rows,final_complete,diagnostic=r.audit_inventory(api)
+    r.emit('review_final_inventory',**diagnostic)
+    need(final_complete and final_total==declared and
+         {a['id']:a for a in final_rows}=={a['id']:a for a in rows},
+         'inventory changed while preparing plan')
     need(refs()==state and quiet()==stalled,'state changed while preparing plan')
     total=sum(i['bytes'] for i,_ in live);size=sum(x['artifact']['bytes'] for x in candidates)
     plan={'schema':SCHEMA,'state':'review_only','deletion_authorized':False,'repo':r.REPO,
@@ -264,6 +269,10 @@ def main():
     need(re.fullmatch(r'[1-9][0-9]*',rid) and re.fullmatch(r'[1-9][0-9]*',attempt),'invalid run identity')
     api=r.ReadOnlyAPI(os.environ['GH_TOKEN'],time.time()+r.WORK_SECONDS)
     try:
+        r.emit('preflight_inventory_start')
+        _,_,complete,diagnostic=r.audit_inventory(api)
+        r.emit('preflight_inventory_result',**diagnostic)
+        need(complete,'incomplete inventory')
         m.FOLDER=r.private_call(r.discover_folder,P(os.environ['RCLONE_CONFIG']))
         drive=m.Drive(r.REMOTE)
         n,size=r.private_call(r.hydrate,root,drive)

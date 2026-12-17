@@ -8,7 +8,7 @@ import m2d_evidence_migrate as m
 
 class API:
     def __init__(self, pages): self.pages=pages;self.calls=0
-    def page(self,n): self.calls+=1;return self.pages[n-1]
+    def page(self,n,per_page=100): self.calls+=1;return self.pages[n-1]
 
 def rows(n,offset=0):return [dict(id=i+offset+1,size_in_bytes=1) for i in range(n)]
 
@@ -58,6 +58,57 @@ class RunnerTests(unittest.TestCase):
                     return data['body']
             r.persist_receipt(root,Drive(),[],[], '1','1',1)
             self.assertFalse(json.loads(data['body'])['deletion_authorized'])
+
+
+class PagedAPI:
+    def __init__(self, primary, alternate):
+        self.data={100:primary,99:alternate}
+        self.rounds={100:0,99:0}
+    def page(self,n,per_page=100):
+        if n==1:self.rounds[per_page]+=1
+        rounds=self.data[per_page]
+        total,items=rounds[min(self.rounds[per_page]-1,len(rounds)-1)]
+        return {'total_count':total,'artifacts':items[(n-1)*per_page:n*per_page]}
+
+class InventoryAuditTests(unittest.TestCase):
+    def test_complete_primary_needs_no_alternate(self):
+        a=PagedAPI([(101,rows(101))],[(0,[])])
+        n,items,complete,d=r.audit_inventory(a)
+        self.assertEqual((n,len(items),complete,d['status']),(101,101,True,'complete'))
+        self.assertEqual(a.rounds[99],0)
+
+    def test_stable_shortfall_remains_blocked(self):
+        data=[(101,rows(100))]
+        n,items,complete,d=r.audit_inventory(PagedAPI(data,data))
+        self.assertEqual((n,len(items),complete),(101,100,False))
+        self.assertEqual((d['status'],d['alternate_stable'],d['alternate_enumerated']),
+                         ('inventory_discrepancy',True,100))
+
+    def test_only_stable_complete_superset_can_recover(self):
+        a=PagedAPI([(101,rows(100))],[(101,rows(101))])
+        n,items,complete,d=r.audit_inventory(a)
+        self.assertEqual((n,len(items),complete,d['status']),(101,101,True,'alternate_complete'))
+        self.assertEqual(a.rounds[99],2)
+
+    def test_conflict_or_missing_primary_id_blocks_recovery(self):
+        changed=rows(101);changed[0]['size_in_bytes']=2
+        for alternate in (changed,rows(101,offset=1)):
+            with self.subTest(alternate=alternate[0]):
+                _,_,complete,d=r.audit_inventory(PagedAPI([(101,rows(100))],[(101,alternate)]))
+                self.assertFalse(complete)
+                self.assertEqual(d['status'],'inventory_discrepancy')
+
+    def test_unstable_alternate_or_changed_total_blocks_recovery(self):
+        for alternate in ([(101,rows(101)),(101,rows(101,1))],[(102,rows(102))]):
+            with self.subTest(alternate=alternate[0][0]):
+                _,_,complete,d=r.audit_inventory(PagedAPI([(101,rows(100))],alternate))
+                self.assertFalse(complete)
+                self.assertIn(d['status'],('alternate_unstable','inventory_discrepancy'))
+
+    def test_readonly_api_allows_only_known_page_sizes(self):
+        a=r.ReadOnlyAPI('token',9999999999)
+        with self.assertRaises(RuntimeError):a.page(1,98)
+        with self.assertRaises(RuntimeError):a.page(0,99)
 
 class CampaignTests(unittest.TestCase):
     def test_progress_and_remaining_required(self):
