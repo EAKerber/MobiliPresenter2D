@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T18:00:32.220Z",
+  "updatedAt": "2026-12-17T18:16:09.914Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3850,6 +3850,11 @@
           "source": "netlify/functions/configuration.mjs; app/tools/test-v5-endpoint-safety.js",
           "sha": "f2b037beeb14d2ef477f1c0f1bda95b68161bc68",
           "detail": "Pacote de desenvolvimento: falhas de leitura do armazenamento retornam 503 estruturado antes de qualquer escrita. Exceções durante a gravação ou releitura retornam resultado incerto sem repetição automática. Teste simulado 0e08544611ff789ea640e532d61358e94552dbe4 cobre V3/V5 e escrita seguida de falha. A interface solicita releitura após confirmação incerta; a atomicidade do provedor hospedado permanece sem comprovação."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
         }
       ],
       "nextAction": "Keep DOM-003 partial for its broader configuration-read/consumer scope. The Buyer fail-closed cases are now tested on main; do not treat closure of this TST-009 slice as completion of the broader DOM-003 family."
@@ -3887,6 +3892,11 @@
           "source": "netlify/functions/configuration.mjs; app/tools/test-v5-endpoint-safety.js",
           "sha": "f2b037beeb14d2ef477f1c0f1bda95b68161bc68",
           "detail": "Pacote de desenvolvimento: falhas de leitura do armazenamento retornam 503 estruturado antes de qualquer escrita. Exceções durante a gravação ou releitura retornam resultado incerto sem repetição automática. Teste simulado 0e08544611ff789ea640e532d61358e94552dbe4 cobre V3/V5 e escrita seguida de falha. A interface solicita releitura após confirmação incerta; a atomicidade do provedor hospedado permanece sem comprovação."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
         }
       ],
       "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
@@ -3954,6 +3964,11 @@
           "source": "netlify/functions/configuration.mjs; app/tools/test-v5-endpoint-safety.js",
           "sha": "f2b037beeb14d2ef477f1c0f1bda95b68161bc68",
           "detail": "Pacote de desenvolvimento: falhas de leitura do armazenamento retornam 503 estruturado antes de qualquer escrita. Exceções durante a gravação ou releitura retornam resultado incerto sem repetição automática. Teste simulado 0e08544611ff789ea640e532d61358e94552dbe4 cobre V3/V5 e escrita seguida de falha. A interface solicita releitura após confirmação incerta; a atomicidade do provedor hospedado permanece sem comprovação."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
@@ -4621,6 +4636,11 @@
           "source": "netlify/access/identity-policy.mjs; app/tools/test-access-policy.mjs; tests/buyer-configuration-endpoint.test.mjs",
           "sha": "6f883ba6423c051ea57acf1e7dbfdda3998ff333",
           "detail": "Em development, a política também exige explicitamente o escopo config retornado pela sessão. Testes locais cobrem escopo ausente ou incorreto, autorização anterior à leitura e ciclo sintético de acesso. A validação hospedada de Identity e banco permanece independente."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
         }
       ],
       "nextAction": "Contrato e cobertura comportamental validados no código publicado. Promover a verificação adicional de escopo após os gates do pacote; preservar a distinção entre mocks e sessão hospedada."
@@ -4658,6 +4678,11 @@
           "source": "netlify/access/identity-policy.mjs; app/tools/test-access-policy.mjs; tests/buyer-configuration-endpoint.test.mjs",
           "sha": "6f883ba6423c051ea57acf1e7dbfdda3998ff333",
           "detail": "Em development, a política também exige explicitamente o escopo config retornado pela sessão. Testes locais cobrem escopo ausente ou incorreto, autorização anterior à leitura e ciclo sintético de acesso. A validação hospedada de Identity e banco permanece independente."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
         }
       ],
       "nextAction": "Contrato e cobertura comportamental validados no código publicado. Promover a verificação adicional de escopo após os gates do pacote; preservar a distinção entre mocks e sessão hospedada."
@@ -4710,6 +4735,11 @@
           "source": "Product #1005 authorization-contract and access-session-browser; source comparison to main #1007",
           "sha": "402f96200ba29997421a8a974e541b9c98bcce8b",
           "detail": "Os gates de autorização e sessão passaram em #1005. Políticas, endpoints, navegação privada e testes mantêm os mesmos conteúdos publicados em #1007. A sessão temporária é filtrada por escopo e validade no banco; a interface representa a decisão. Evidência de sessão real hospedada continua separada."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
         }
       ],
       "nextAction": "Contrato do header privado validado em development e main. Revalidar os três consumidores quando a sessão ou navegação mudar."
@@ -5152,9 +5182,14 @@
           "source": "Product GitHub Actions UX04 Development run #32 (47236149335), manual dispatch",
           "sha": "496166724dc22c645c117f50470924d02a191d8b",
           "detail": "Exact cumulative PR head passed the static authority check and local Buyer V5 browser gate. Responsive geometry and selected-handle focus restoration passed; full V5 keyboard navigation regression passed; local fixture cleanup succeeded. Artifact development-ux04-geometry-focus-47236149335 digest sha256:6d35c8a01a4bba14a9b987fad2eb95756663bc0ef3961749b8d9796f0afcaae8. Evidence is limited to the local isolated fixture; it does not prove hosted Admin authentication or main publication."
+        },
+        {
+          "source": ".github/workflows/keyboard-browser.yml; tests/ci/ux04-geometry-focus-v5.cjs",
+          "sha": "bdab87ff1f07e49a3062808c0fe42445dc8e3bd0",
+          "detail": "O gate de teclado existente passa a executar também a geometria e o foco UX04 na fixture V5 local. A prova local de geometria/foco e a regressão completa de teclado passaram. O alvo remoto opcional não executa a prova restrita a loopback. A promoção de main depende do gate do head exato."
         }
       ],
-      "nextAction": "Manter main estável. Após autorização explícita de promoção, reconciliar a suíte com um gate compatível com o head de main; não reutilizar o workflow Development-only como gate de main."
+      "nextAction": "Promover seletivamente a extensão do gate de teclado para main após a validação do head. Reutilizar a fixture V5 local e os testes existentes."
     },
     {
       "order": 94,
@@ -5184,9 +5219,14 @@
           "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
           "sha": "2e2c825fda53ded745036c4cb559e2142df998b2",
           "detail": "The runtime capture exercises default and disabled dock policies after V5 validation across three responsive profiles, themes, two stages and scroll states. This is bounded local evidence and does not replace existing layout or PiP gates."
+        },
+        {
+          "source": ".github/workflows/keyboard-browser.yml; tests/ci/ux04-geometry-focus-v5.cjs",
+          "sha": "bdab87ff1f07e49a3062808c0fe42445dc8e3bd0",
+          "detail": "O gate de teclado existente passa a executar também a geometria e o foco UX04 na fixture V5 local. A prova local de geometria/foco e a regressão completa de teclado passaram. O alvo remoto opcional não executa a prova restrita a loopback. A promoção de main depende do gate do head exato."
         }
       ],
-      "nextAction": "DoD de cobertura dos breakpoints e interações de risco satisfeito no destino development com integração deste pacote e readback. Reutilizar os dois gates atuais; repetir apenas diante de alterações nos inputs relevantes. Main tem versões anteriores dos testes; a promoção e execução em main não estão provadas. Não se aplica publicação a este recorte de testes."
+      "nextAction": "Promover seletivamente a extensão do gate de teclado para main após a validação do head. Reutilizar a fixture V5 local e os testes existentes."
     },
     {
       "order": 95,
