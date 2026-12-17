@@ -85,7 +85,7 @@ class ReadOnlyAPI:
             return
 
     def get(self, suffix):
-        require(re.fullmatch(r'\?per_page=100&page=[1-9][0-9]*|/[1-9][0-9]*(?:/zip)?', suffix), 'forbidden API path')
+        require(re.fullmatch(r'\?per_page=(?:100|99)&page=[1-9][0-9]*|/[1-9][0-9]*(?:/zip)?', suffix), 'forbidden API path')
         path = '/repos/' + REPO + '/actions/artifacts' + suffix
         for attempt in range(2):
             self.budget()
@@ -118,8 +118,9 @@ class ReadOnlyAPI:
             raise Gone('artifact unavailable')
         return code, headers, data
 
-    def page(self, n):
-        code, _, data = self.get(f'?per_page=100&page={n}')
+    def page(self, n, per_page=100):
+        require(per_page in (100, 99) and type(n) is int and n > 0, 'invalid inventory page')
+        code, _, data = self.get(f'?per_page={per_page}&page={n}')
         require(code == 200, 'inventory HTTP error')
         return json.loads(data)
 
@@ -131,11 +132,14 @@ class ReadOnlyAPI:
         return url
 
 
-def snapshot(api):
+def snapshot(api, per_page=100):
+    require(per_page in (100, 99), 'invalid inventory page size')
     rows = {}; total = None; n = 1
     while True:
-        page = api.page(n)
-        require(type(page['total_count']) is int and page['total_count'] >= 0 and isinstance(page['artifacts'],list), 'invalid inventory schema')
+        page = api.page(n, per_page)
+        require(type(page['total_count']) is int and page['total_count'] >= 0 and
+                isinstance(page['artifacts'], list) and len(page['artifacts']) <= per_page,
+                'invalid inventory schema')
         if total is None:
             total = page['total_count']
         if total != page['total_count']:
@@ -145,16 +149,14 @@ def snapshot(api):
             if aid in rows:
                 raise ValueError('duplicate inventory ID')
             rows[aid] = row
-        if len(page['artifacts']) < 100:
-            # Even a short final page must be followed by an empty page.
+        if len(page['artifacts']) < per_page:
             if page['artifacts']:
-                n += 1
-                tail = api.page(n)
+                tail = api.page(n + 1, per_page)
                 if tail['artifacts'] or tail['total_count'] != total:
                     raise ValueError('unstable inventory tail')
             break
         n += 1
-        if n > (total // 100)+2:
+        if n > (total // per_page) + 2:
             raise ValueError('inventory exceeds declared bound')
     if len(rows) > total:
         raise ValueError('inventory exceeds declared count')
@@ -174,12 +176,39 @@ def inventory(api):
         if len(rows) == total:
             return total, list(rows.values()), True
         # A repeated identical shortfall is a subset, not complete coverage.
-        # Migration never mutates GitHub; no inferred or omitted ID is processed.
         fingerprint = m.sha_bytes(m.canonical([rows[k] for k in sorted(rows)]))
         if previous == (total, len(rows), fingerprint):
             return total, list(rows.values()), False
         previous = (total, len(rows), fingerprint)
     raise RuntimeError('stable inventory subset not established')
+
+
+def audit_inventory(api):
+    """Cross-check a shortfall without treating a union of partial lists as complete."""
+    total, primary, complete = inventory(api)
+    diagnostic = dict(declared=total, enumerated=len(primary), complete=complete,
+                      status='complete' if complete else 'primary_shortfall')
+    if complete:
+        return total, primary, True, diagnostic
+    try:
+        alt_total, alternate = snapshot(api, 99)
+        repeat_total, repeat = snapshot(api, 99)
+    except ValueError:
+        diagnostic['status'] = 'alternate_unstable'
+        return total, primary, False, diagnostic
+    primary_map = {row['id']: row for row in primary}
+    shared = primary_map.keys() & alternate.keys()
+    conflicts = sum(primary_map[k] != alternate[k] for k in shared)
+    stable = alt_total == repeat_total and alternate == repeat
+    diagnostic.update(alternate_declared=alt_total, alternate_enumerated=len(alternate),
+                      alternate_stable=stable, primary_only=len(primary_map.keys()-alternate.keys()),
+                      alternate_only=len(alternate.keys()-primary_map.keys()), conflicting=conflicts)
+    if (stable and total == alt_total and len(alternate) == total and
+            primary_map.keys() <= alternate.keys() and conflicts == 0):
+        diagnostic.update(enumerated=len(alternate), complete=True, status='alternate_complete')
+        return total, list(alternate.values()), True, diagnostic
+    diagnostic['status'] = 'inventory_discrepancy' if stable else 'alternate_unstable'
+    return total, primary, False, diagnostic
 
 
 def identity(row):
