@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
-      "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
+      "gitBlob": "91a66fb6d586ea3186ef1e9a14bea47dcf0031d8",
+      "sha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "0495bbbcd7357a26",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
+        "sourceSha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d",
         "line": 55,
         "column": 3,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "568567b4a7afc549",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
+        "sourceSha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d",
         "line": 732,
         "column": 5,
         "sink": "property:textContent",
@@ -70,7 +70,7 @@
       "id": "24637d91b061c34a",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
+        "sourceSha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d",
         "line": 1363,
         "column": 11,
         "sink": "property:textContent",
@@ -90,13 +90,13 @@
   "sourceRevalidation": {
     "source": "app/admin/admin.js",
     "previous": {
-      "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
-      "sha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72"
-    },
-    "current": {
       "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
       "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
     },
-    "scope": "Selected occurrence IDs, source lines, expressions, owners and routes match the prior reviewed source. The change adds a temporary publication lock and leaves text producers and sinks unchanged. Original dispositions and review receipt remain unchanged."
+    "current": {
+      "gitBlob": "91a66fb6d586ea3186ef1e9a14bea47dcf0031d8",
+      "sha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d"
+    },
+    "scope": "All selected occurrence IDs, source lines, expressions, owners and routes match the reviewed source. The change guards obsolete configuration responses and delays displaying the editor until the current load completes. Original dispositions remain unchanged."
   }
 }

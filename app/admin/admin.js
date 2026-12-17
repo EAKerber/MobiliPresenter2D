@@ -1456,15 +1456,15 @@ function refreshHandlesRepairState() {
   return plan;
 }
 
-async function loadSettings() {
-  let response;
-  try {
-    response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
-  } catch {
+async function loadSettings(runId) {
+  const response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" }).catch(() => {
     throw new Error(adminLoadCopy.configurationLoadFailure);
-  }
+  });
   if (!response.ok) throw new Error(response.status === 404 ? adminLoadCopy.configurationNotPublished : adminLoadCopy.configurationLoadFailure);
+
   const published = await response.json();
+  if (runId !== adminViewRun) return;
+
   publishedSource = structuredClone(published);
   model = baselineHierarchyFor(published);
   setAdminRevisionLabel(model.revision);
@@ -1754,9 +1754,9 @@ async function showUser(user) {
   try {
     await ensureAdminData();
     if (runId !== adminViewRun) return;
-    editorPanel.hidden = false;
-    await loadSettings();
+    await loadSettings(runId);
     if (runId !== adminViewRun) return;
+    editorPanel.hidden = false;
   } catch (error) {
     if (runId !== adminViewRun) return;
     adminServiceError.hidden = false;
