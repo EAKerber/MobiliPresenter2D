@@ -293,12 +293,13 @@ def main():
         if args.pilot == 'false':
             r.private_call(confirm_pilot, drive, plan)
         r.emit('apply_plan_verified', candidates=COUNT, cursor=args.cursor, end=end)
+        stalled = wait_quiet()
         _, _, complete, diagnostic = r.audit_inventory(api)
         r.emit('apply_inventory', **diagnostic)
         c.need(complete, 'incomplete inventory')
         state = c.refs()
         c.need(state[r.REPO]['branches']['main'] == os.environ['GITHUB_SHA'], 'main changed')
-        stalled = wait_quiet()
+        c.need(c.quiet() == stalled, 'workflow state changed')
         entries = plan['candidates'][args.cursor:end]
         with tempfile.TemporaryDirectory(prefix='evidence-scan-') as t:
             index = r.private_call(c.scan, pathlib.Path(t), state, [x['artifact'] for x in entries])
