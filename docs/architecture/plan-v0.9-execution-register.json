@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T18:50:53.454Z",
+  "updatedAt": "2026-12-17T19:08:50.180Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2928,9 +2928,14 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "e2056d3145e10a1ed77247f9891075cc98012cf6",
           "detail": "A fixture V5 administrativa real verifica CSSOM de número de etapa, rótulo hierárquico e resumo de opções nos temas claro e escuro. Fundos sólidos compostos e cores de texto atingem 4,5:1 nos três elementos. A suíte local completa passou. Não cobre pintura, estados desabilitados ou todas as superfícies administrativas."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "1d87d5330f18266f557701f641247b2d09887aa6",
+          "detail": "The native V5 editor browser now opens a real hierarchy disclosure and measures solid CSSOM text pairs for active/inactive tabs, available option labels and their status, in light and dark. All seven representative selectors pass 4.5:1 in each theme; the minimum measured is 4.79:1. The fixture has no unavailable choices, so those and painted surfaces remain unverified."
         }
       ],
-      "nextAction": "Preservar as provas de navegação/dock e dos três componentes administrativos. Verificar os demais estados compostos aplicáveis e manter CSS-01 parcial para superfícies ainda sem prova de pintura."
+      "nextAction": "Preserve the navigation/dock and Admin CSSOM proofs. Review remaining composed and unavailable states only where applicable; CSS-01 remains partial for unmeasured painted surfaces."
     },
     {
       "order": 48,
