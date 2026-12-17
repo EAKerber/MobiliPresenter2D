@@ -50,7 +50,7 @@
         <div data-private-links></div>
         <div class="private-menu__account" data-private-account hidden>
           <p class="private-menu__email" data-private-email hidden></p>
-          <button id="logoutButton" class="private-menu__logout" type="button" hidden>Sair</button>
+          <button id="logoutButton" data-private-logout-return="access" class="private-menu__logout" type="button" hidden>Sair</button>
         </div>
       </nav>
       
@@ -80,7 +80,7 @@
     </section>
     <p id="loginStatus" role="status" aria-live="polite"></p>
   </main>
-  <script type="module" src="/core/private-navigation.bundle.js?v=private-logout-confirm-v1"></script>
-  <script type="module" src="/access/manage.bundle.js"></script>
+  <script type="module" src="/core/private-navigation.bundle.js?v=private-logout-recovery-v2"></script>
+  <script type="module" src="/access/manage.bundle.js?v=private-logout-ownership-v1"></script>
 </body>
 </html>

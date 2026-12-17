@@ -18,6 +18,14 @@ for (const file of ["app/access/index.html", "app/access/manage.html", "app/admi
 assert.equal(privateMenuVersions.size, 1, "private pages share the same menu bundle revision");
 assert.match(read("app/access/index.html"), /id="logoutButton"[^>]*data-private-logout=""/,
   "the access page delegates its existing logout control to the shared menu");
+const privateMenu = read("app/core/private-navigation.js");
+assert(privateMenu.includes('logoutButton.setAttribute("data-private-logout", "")') &&
+  privateMenu.includes('logoutButton.addEventListener("click"') &&
+  privateMenu.includes("logoutPending"), "shared navigation owns logout and prevents duplicate requests");
+for (const file of ["app/admin/admin.js", "app/access/manage.js"]) {
+  const source = read(file);
+  assert(!source.includes('"/api/access/session/logout"'), file + " delegates session revocation to shared navigation");
+}
 const adminFallback = read("app/admin.html");
 for (const key of ["restrictedEyebrow", "loginHeading", "loginIntro", "emailLabel", "passwordLabel", "submitLogin", "requestRecovery", "newPasswordLabel", "savePassword", "deniedHeading", "deniedIntroBefore", "deniedIntroAfter"]) {
   assert(adminFallback.includes(`data-admin-auth-copy="${key}">${copy.admin.authentication[key]}</`), `Admin retains the ${key} static login fallback`);

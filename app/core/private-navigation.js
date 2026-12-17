@@ -49,8 +49,9 @@ if (header) {
       logoutButton = document.createElement("button");
       logoutButton.type = "button";
       logoutButton.className = "button button--secondary private-menu__logout";
-      logoutButton.setAttribute("data-private-logout", "");
+      logoutButton.hidden = true;
     }
+    logoutButton.setAttribute("data-private-logout", "");
     logoutButton.textContent = copy("navigation.logout", "Sair");
     if (!account.contains(logoutButton)) account.append(logoutButton);
     const logoutStatus = document.createElement("p");
@@ -60,43 +61,40 @@ if (header) {
     logoutStatus.hidden = true;
     account.append(logoutStatus);
     let activeUser = null;
+    let logoutPending = false;
     const showLogoutFailure = () => {
       logoutStatus.textContent = copy("navigation.logoutFailure", "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
       logoutStatus.hidden = false;
       logoutButton.disabled = false;
     };
-    if (!logoutButton.hasAttribute("data-private-logout")) {
-      logoutButton.classList.add("private-menu__logout");
-    } else {
-      logoutButton.addEventListener("click", async () => {
-        const temporarySession = activeUser?.temporarySession === true;
-        if (temporarySession) logoutButton.disabled = true;
-        logoutStatus.hidden = true;
-        logoutStatus.textContent = "";
-        let response = null;
-        try {
-          response = await fetch("/api/access/session/logout", {
-            method: "POST",
-            credentials: "same-origin",
-            cache: "no-store",
-            headers: { "Content-Type": "application/json" },
-            body: "{}",
-          });
-        } catch {
-          if (temporarySession) {
-            showLogoutFailure();
-            return;
-          }
-        }
-        // A non-success response cannot establish that the session was revoked.
-        if (temporarySession && response && !response.ok) {
-          showLogoutFailure();
-          return;
-        }
+    logoutButton.classList.add("private-menu__logout");
+    logoutButton.addEventListener("click", async () => {
+      if (logoutPending) return;
+      logoutPending = true;
+      logoutButton.disabled = true;
+      logoutStatus.hidden = true;
+      logoutStatus.textContent = "";
+      try {
+        const response = await fetch("/api/access/session/logout", {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: "{}",
+        });
+        // Both the scoped session and Identity must finish before redirecting.
+        if (!response.ok) throw new Error("session_revocation_failed");
         await logout();
-        window.location.assign("/");
-      });
-    }
+        const destination = logoutButton.getAttribute("data-private-logout-return") === "access"
+          ? "/admin.html?returnTo=%2Faccess%2Fmanage.html" : "/";
+        window.location.assign(destination);
+      } catch {
+        showLogoutFailure();
+      } finally {
+        logoutPending = false;
+        logoutButton.disabled = false;
+      }
+    });
 
     function render(user, { loading = false, lookupFailed = false } = {}) {
       if (activeUser !== user) {
@@ -108,7 +106,7 @@ if (header) {
       account.hidden = !user;
       email.hidden = !user;
       email.textContent = user?.email || "";
-      if (logoutButton.hasAttribute("data-private-logout")) logoutButton.hidden = !user;
+      logoutButton.hidden = !user;
       const privateGroup = addGroup(copy("navigation.privateMenu.privatePages", "Páginas privadas"), privateLinks, "private-menu__links");
       const roles = rolesFor(user);
       if (roles.has("admin")) {
