@@ -2285,18 +2285,26 @@ logoutButton.addEventListener("click", async () => {
 onAuthChange((_event, user) => { void showUser(user); });
 
 async function initializeAdminAccess() {
+  const session = adminViewRun;
   try {
     const hash = new URLSearchParams(window.location.hash.slice(1));
     const recovery = hash.get("recovery_token");
     if (recovery) showPasswordAction("recovery", recovery);
     else {
       const callback = await handleAuthCallback();
+      if (session !== adminViewRun) return;
       if (callback?.type === "invite") showPasswordAction(callback.type, callback.token);
-      else await showUser(await getUser());
+      else {
+        const user = await getUser();
+        if (session === adminViewRun) await showUser(user);
+      }
     }
   } catch (error) {
+    if (session !== adminViewRun) return;
     setMessage(loginMessage, error.message || authenticationCopy.accessInitializationFallback, "error");
-    await showUser(await getUser());
+    let user = null;
+    try { user = await getUser(); } catch { /* Session remains signed out. */ }
+    if (session === adminViewRun) await showUser(user);
   }
 }
 

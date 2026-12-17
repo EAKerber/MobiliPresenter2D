@@ -3146,13 +3146,13 @@
         },
         {
           "source": "app/admin/admin.js",
-          "sha": "91a66fb6d586ea3186ef1e9a14bea47dcf0031d8",
-          "detail": "The Admin ignores obsolete configuration responses after an auth change and exposes the editor only after the current settings load. A local Chromium fixture reproduced the old overwrite and verifies the newer draft survives. Hosted identity lifecycle and remaining controller remounts remain open."
+          "sha": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+          "detail": "The Admin ignores obsolete identity and configuration responses after auth changes and exposes the editor only after the current settings load. Local Chromium fixtures cover both delayed initial identity and delayed settings; hosted identity lifecycle and remaining controller remounts remain open."
         },
         {
           "source": "tests/admin-v5-save-browser.cjs",
-          "sha": "13d25621f36b7f9572d2d7ebeb63e5ccdba4a6ba",
-          "detail": "The synthetic browser regression holds an earlier GET, changes auth sessions, edits the current draft and releases the old response. No hosted identity or production writes are involved."
+          "sha": "e2e6a5486b7fe42ac90e10e0030fa6f8658c959d",
+          "detail": "Synthetic browser regressions hold the initial identity or an earlier configuration GET across sign-out and sign-in. The stale identity cannot reopen the editor and the stale configuration cannot overwrite a newer draft. No hosted identity or production writes are involved."
         }
       ],
       "nextAction": "Validate the exact head and continue the remaining controller initialization, update and disposal review. Keep hosted identity lifecycle separate from local fixture evidence."

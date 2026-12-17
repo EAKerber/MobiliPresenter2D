@@ -34,7 +34,7 @@ let tamperNextReadback = false;
 let configurationGetStatus = null;
 const stub = [
   'const admin = { email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] } };',
-  'export async function getUser() { return admin; }',
+  'export async function getUser() { if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
   'export async function handleAuthCallback() { return null; }',
   'export async function login() { return admin; }',
   'export async function logout() { return null; }',
@@ -1656,6 +1656,27 @@ async function main() {
     } finally {
       releaseOldLoad();
       await racePage.close();
+    }
+
+    const identityPage = await browser.newPage();
+    let identityConfigurationRequests = 0;
+    await identityPage.addInitScript(() => { window.__holdInitialAdminUser = true; });
+    identityPage.on("request", request => {
+      if (request.url().endsWith("/api/configuration")) identityConfigurationRequests++;
+    });
+    try {
+      await identityPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await identityPage.waitForFunction(() => window.__initialUserRequested);
+      await identityPage.evaluate(() => {
+        window.__adminAuthChange("SIGNED_OUT", null);
+        window.__releaseInitialAdminUser();
+      });
+      await identityPage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await identityPage.locator("#editorPanel").isHidden(), true, "a stale initial identity cannot reopen the editor");
+      assert.equal(identityConfigurationRequests, 0, "a stale initial identity cannot request configuration");
+      console.log("M2D_ADMIN_INITIAL_IDENTITY_RACE PASS");
+    } finally {
+      await identityPage.close();
     }
 
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");

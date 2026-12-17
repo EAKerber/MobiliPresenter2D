@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "91a66fb6d586ea3186ef1e9a14bea47dcf0031d8",
-      "sha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d"
+      "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+      "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "90eefe884c8650c1",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d",
+        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
         "line": 1237,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "96627977c6a2d374",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d",
+        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
         "line": 1101,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "f8e1f285dd15ecaa",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d",
+        "sourceSha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246",
         "line": 1120,
         "column": 49,
         "sink": "property:textContent",
@@ -111,9 +111,9 @@
       "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
     },
     "current": {
-      "gitBlob": "91a66fb6d586ea3186ef1e9a14bea47dcf0031d8",
-      "sha256": "ec0e5fbb7116a80893630cd5e3740c70a18e724a19c8f766ed2af7e83727461d"
+      "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+      "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
     },
-    "scope": "All selected occurrence IDs, source lines, expressions, owners and routes match the reviewed source. The change guards obsolete configuration responses and delays displaying the editor until the current load completes. Original dispositions remain unchanged."
+    "scope": "Selected text expressions, owners and routes were revalidated against the regenerated inventory. One initialization error message moved with the identity guard; its reviewed disposition is unchanged. Older configuration and identity responses cannot reopen or overwrite the editor."
   }
 }
