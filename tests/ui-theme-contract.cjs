@@ -53,7 +53,17 @@ for (const file of shells) {
     assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
     assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
   }
-  assert(html.includes("data-brand-variant"), file + " proper brand logo");
+  if (file !== "app/config/index.html") {
+    assert(html.includes("data-brand-variant"), file + " proper brand logo");
+  } else {
+    assert(html.includes('class="brand__logo brand__logo--light" src="/branding/logo-light-380.png"') &&
+      html.includes('class="brand__logo brand__logo--dark" src="/branding/logo-dark-380.png"'),
+      "Configurator owns separate approved light and dark logo elements");
+    assert(html.includes('.private-header--config .brand__logo--dark { display: none; }') &&
+      html.includes('html[data-theme="dark"] .private-header--config .brand__logo--light { display: none; }') &&
+      html.includes('html[data-theme="dark"] .private-header--config .brand__logo--dark { display: block; }'),
+      "Configurator displays exactly the logo for its header theme");
+  }
   assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
 }
 const themeCSS = read("app/ui-theme.css");
@@ -165,8 +175,6 @@ assert(read("app/about/index.html").includes('aria-controls="primaryNav"'));
 assert(read("app/about/index.html").includes('header-menu.js'));
 assert(read("app/admin.html").includes('id="loginForm"'));
 assert(read("app/config/index.html").includes('id="restoreButton"'));
-const configBrandTag = read("app/config/index.html").match(/<img class="brand__logo"[^>]*>/)?.[0] || "";
-assert(configBrandTag.includes('data-src-light="/branding/logo-light-380.png"') && configBrandTag.includes('data-src-dark="/branding/logo-dark-380.png"') && configBrandTag.includes('src="/branding/logo-light-380.png"'), "Configurator starts with the approved light logo while retaining its dark-mode mapping");
 
 const expectedBlobs = {
   "app/branding/logo-light-380.png": "636b0e72187d6dc00d760dbce5f05d11c99cc5f4",

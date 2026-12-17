@@ -29,6 +29,9 @@
     </script>
     <link rel="stylesheet" href="styles.css?v=runtime-v43" />
     <style>
+      .private-header--config .brand__logo--dark { display: none; }
+      html[data-theme="dark"] .private-header--config .brand__logo--light { display: none; }
+      html[data-theme="dark"] .private-header--config .brand__logo--dark { display: block; }
       html:is([data-layout-profile="stacked"], [data-layout-profile="compact"]) body.is-mobile-scene-pinned.is-mobile-scene-transparent .viewer-card {
         background: transparent;
         box-shadow: none;
@@ -44,7 +47,8 @@
     <header class="topbar private-header private-header--config" data-private-header>
       <div class="topbar__inner">
         <div class="brand private-header__brand">
-          <img class="brand__logo" data-brand-variant data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png" width="380" height="136" alt="Casa em Módulos">
+          <img class="brand__logo brand__logo--light" src="/branding/logo-light-380.png" width="380" height="136" alt="Casa em Módulos">
+          <img class="brand__logo brand__logo--dark" src="/branding/logo-dark-380.png" width="380" height="136" alt="Casa em Módulos">
           <div>
             <h1 class="visually-hidden">Casa em Módulos</h1>
             <p class="private-header__page-name">Monte sua cozinha por módulos</p>
