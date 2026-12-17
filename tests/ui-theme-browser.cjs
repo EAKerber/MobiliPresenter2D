@@ -90,12 +90,61 @@ async function compareFocusAlias(locator, palette, label) {
   return { control: label, palette, computed: result.current, equivalent: true, referenceComparison };
 }
 
+async function assertBrandSwapDuringSlowLoad(browser, origin) {
+  const page = await browser.newPage({ colorScheme: "light", serviceWorkers: "block" });
+  let releaseLight;
+  const lightGate = new Promise(resolve => { releaseLight = resolve; });
+  let lightRequested;
+  const requested = new Promise(resolve => { lightRequested = resolve; });
+  try {
+    await page.addInitScript(() => localStorage.setItem("casa-ui-theme-mode-v1", "dark"));
+    await page.route("**/branding/logo-light-380.png", async route => {
+      lightRequested();
+      await lightGate;
+      try { await route.continue(); } catch (_) { /* The request may have been superseded. */ }
+    });
+    await page.goto(origin + "/config/", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => {
+      const image = document.querySelector(".private-header__brand img[data-brand-variant]");
+      return image && image.complete && image.naturalWidth > 0
+        && image.getAttribute("src") === "/branding/logo-dark-380.png";
+    });
+    const during = await page.evaluate(() => {
+      window.CASA_UI_THEME.setMode("light");
+      const image = document.querySelector(".private-header__brand img[data-brand-variant]");
+      return { theme: document.documentElement.dataset.theme, src: image.getAttribute("src"),
+        visibility: getComputedStyle(image).visibility };
+    });
+    assert.deepEqual(during, { theme: "light", src: "/branding/logo-light-380.png", visibility: "hidden" },
+      "the dark logo cannot remain visible on the light surface while the light asset loads");
+    await Promise.race([requested, new Promise((_, reject) =>
+      setTimeout(() => reject(new Error("Light logo request did not start")), 5000).unref())]);
+    await page.evaluate(() => window.CASA_UI_THEME.setMode("dark"));
+    await page.waitForFunction(() => {
+      const image = document.querySelector(".private-header__brand img[data-brand-variant]");
+      return image.complete && image.naturalWidth > 0 && getComputedStyle(image).visibility === "visible"
+        && image.getAttribute("src") === "/branding/logo-dark-380.png";
+    });
+    releaseLight();
+    await page.evaluate(() => window.CASA_UI_THEME.setMode("light"));
+    await page.waitForFunction(() => {
+      const image = document.querySelector(".private-header__brand img[data-brand-variant]");
+      return image.complete && image.naturalWidth > 0 && getComputedStyle(image).visibility === "visible"
+        && image.getAttribute("src") === "/branding/logo-light-380.png";
+    });
+  } finally {
+    releaseLight();
+    await page.close();
+  }
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   const results = [];
 
   try {
+    await assertBrandSwapDuringSlowLoad(browser, origin);
     for (const viewport of viewports) {
       for (const shell of shells) {
         const page = await browser.newPage({
