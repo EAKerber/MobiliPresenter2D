@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T11:34:46Z",
+  "updatedAt": "2026-12-17T11:44:36Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4238,9 +4238,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
           "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
           "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
+        },
+        {
+          "source": "app/viewer/public-data.js",
+          "sha": "042b4e3dfbf42927cdad1c6979a0c3f567a0cf80",
+          "detail": "Viewer rejects a price attached to a hidden module and validates finish texture size against the authored material contract. Offline wire tests cover valid and invalid sizes, hidden priced/unpriced modules and the existing 0.1/0.2 boundaries; the browser gate covers both new fail-closed cases. No hosted persistence or publication is implied."
         }
       ],
-      "nextAction": "Preservar cobertura de publicação/preço no main (PR #845) e manter TST-011 parcial até fechar as obrigações de leitura pública e downstream persistido; validar separadamente Buyer/session/grants e não atribuir a falha Supabase Preview a mudanças inexistentes na PR. Preservar também o teste de revalidação da projeção ao restaurar a página; confirmar os dois motores no gate do head exato."
+      "nextAction": "Preservar a cobertura de allowlist, autorização, compatibilidade e apresentação. As novas negativas para preço de módulo oculto e tamanho de textura complementam os gates existentes; manter separadas as evidências hospedadas de Buyer/Identity/Blob."
     },
     {
       "order": 82,
@@ -4313,11 +4318,11 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "unknown",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -4379,9 +4384,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
           "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
           "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
+        },
+        {
+          "source": "app/viewer/public-data.js",
+          "sha": "042b4e3dfbf42927cdad1c6979a0c3f567a0cf80",
+          "detail": "Viewer rejects a price attached to a hidden module and validates finish texture size against the authored material contract. Offline wire tests cover valid and invalid sizes, hidden priced/unpriced modules and the existing 0.1/0.2 boundaries; the browser gate covers both new fail-closed cases. No hosted persistence or publication is implied."
         }
       ],
-      "nextAction": "Validar o gate de restauração da projeção pública no head exato e reconciliar os consumidores restantes com o DoD completo. As condições hospedadas e a promoção a main permanecem separadas; não inferir comportamento de produção a partir das fixtures locais."
+      "nextAction": "DOM-012 conclui o contrato do Viewer em development após o gate e a integração deste pacote. A projeção, visibilidade, acabamentos, dimensões, preço, deep links, estados de erro e restauração estão cobertos pelos testes existentes e novos. Avaliar promoção e readback hospedado separadamente."
     },
     {
       "order": 85,

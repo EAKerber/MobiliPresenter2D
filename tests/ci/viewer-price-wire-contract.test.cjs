@@ -140,3 +140,28 @@ test("HTTP failure, network failure, unknown schema: no fallback to local catalo
   assert.match(error.message, /invalid_public_module_projection/);
 });
 
+
+test("hidden modules cannot carry a public base price", async () => {
+  const body = fixture(PRICED);
+  body.publicState.viewerEntities["module-01"] = false;
+  const denied = await invoke(body);
+  assert.equal(denied.result, undefined);
+  assert.match(denied.error.message, /invalid_public_base_price/);
+  delete body.modules[0].basePriceCents;
+  const allowed = await invoke(body);
+  assert.equal(allowed.error, undefined, "an unpriced hidden module is a valid projection");
+});
+test("finish texture sizes follow the authored material contract", async () => {
+  for (const size of ["cover", "contain", "120px 120px"]) {
+    const body = fixture();
+    body.publicState.availableFinishes[0].textureSize = size;
+    assert.equal((await invoke(body)).error, undefined, "valid size " + size);
+  }
+  for (const size of ["", "auto", "calc(100% + 1px)", null, 42]) {
+    const body = fixture();
+    body.publicState.availableFinishes[0].textureSize = size;
+    const denied = await invoke(body);
+    assert.equal(denied.result, undefined, "invalid size " + String(size));
+    assert.match(denied.error.message, /invalid_public_finish/);
+  }
+});
