@@ -310,6 +310,45 @@ const knownCatalogSourcePaths = new Map([
     },
     })),
     ...[
+      ["internal",1027,"property:textContent","uiCopy(\"configurator.moduleViews.internal\", \"Vista interna\")"],
+      ["side",1137,"property:textContent","isSide ? uiCopy(\"configurator.moduleViews.side\", \"Vista lateral\") : uiCopy(\"configurator.moduleViews.front\", \"Vista frontal\")"],
+      ["front",1137,"property:textContent","isSide ? uiCopy(\"configurator.moduleViews.side\", \"Vista lateral\") : uiCopy(\"configurator.moduleViews.front\", \"Vista frontal\")"],
+      ["isometric",1148,"property:textContent","uiCopy(\"configurator.moduleViews.isometric\", \"Projeção isométrica\")"],
+      ["panelFront",1046,"property:textContent","note"],
+      ["countFront",1046,"property:textContent","note"],
+      ["unconfirmedFront",1046,"property:textContent","note"],
+      ["panelSide",1046,"property:textContent","note"],
+      ["sideNote",1046,"property:textContent","note"],
+      ["region",1185,"call:setAttribute","uiCopy(\"configurator.moduleViews.region\", \"Visualizações do módulo\")"],
+      ["heading",1189,"property:textContent","uiCopy(\"configurator.moduleViews.heading\", \"Visualizações\")"],
+      ["intro",1197,"property:textContent","uiCopy(\"configurator.moduleViews.intro\", \"Navegue pelo foco do módulo e pelas vistas orientativas.\")"],
+      ["pages",1203,"call:setAttribute","uiCopy(\"configurator.moduleViews.pages\", \"Páginas de visualização\")"],
+      ["focus",1038,"property:textContent","label"],
+      ["focusShort",1274,"property:title","page.shortLabel"],
+      ["focusNote",1046,"property:textContent","note"],
+      ["frontShort",1274,"property:title","page.shortLabel"],
+      ["sideShort",1274,"property:title","page.shortLabel"],
+      ["internalShort",1274,"property:title","page.shortLabel"],
+      ["internalNote",1046,"property:textContent","note"],
+      ["isoShort",1274,"property:title","page.shortLabel"],
+      ["panelIso",1046,"property:textContent","note"],
+      ["isoNote",1046,"property:textContent","note"],
+      ["expand",1333,"call:setAttribute","isCollapsed ? uiCopy(\"configurator.moduleViews.expand\", \"Expandir visualizações\") : uiCopy(\"configurator.moduleViews.collapse\", \"Recolher visualizações\")"],
+      ["collapse",1333,"call:setAttribute","isCollapsed ? uiCopy(\"configurator.moduleViews.expand\", \"Expandir visualizações\") : uiCopy(\"configurator.moduleViews.collapse\", \"Recolher visualizações\")"],
+      ["show",1334,"property:textContent","isCollapsed ? uiCopy(\"configurator.moduleViews.show\", \"Mostrar\") : uiCopy(\"configurator.moduleViews.hide\", \"Recolher\")"],
+      ["hide",1334,"property:textContent","isCollapsed ? uiCopy(\"configurator.moduleViews.show\", \"Mostrar\") : uiCopy(\"configurator.moduleViews.hide\", \"Recolher\")"],
+      ["frontConfirmed",1046,"property:textContent","note"],
+      ["showLabel",1234,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.moduleViews.showLabel\", \"Mostrar {label}\"), { label: previousPage.label })"],
+      ["previous",1235,"property:title","formatDetailCopy(uiCopy(\"configurator.moduleViews.previous\", \"Anterior: {label}\"), { label: previousPage.shortLabel })"],
+      ["next",1237,"property:title","formatDetailCopy(uiCopy(\"configurator.moduleViews.next\", \"Próxima: {label}\"), { label: nextPage.shortLabel })"],
+      ["showPage",1273,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.moduleViews.showPage\", \"Mostrar {label}, página {index} de {count}\"), { label: page.label, index: index + 1, count: pages.length })"]
+].map(([key, line, sink, expression]) => ({
+      path: ["configurator", "moduleViews", key], role: "fixed-configurator-copy",
+      binding: "uiCopy.configurator.moduleViews",
+      evidence: "Module view labels and notes reach the carousel heading, note, control or caption; dimensions and authored content remain data-backed.",
+      target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-module-views" },
+    })),
+    ...[
       ["selectionState","eventControlled",1601,"property:title","override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\""],
       ["selectionState","blocked",1614,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
       ["selectionState","included",1614,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
@@ -686,7 +725,7 @@ function visitSources(node, file) {
             : config.role === "technical-drawing-copy"
               ? ["accessible-technical-drawing-copy", "catalog-copy-to-shared-renderer"]
               : config.role === "fixed-configurator-copy"
-                ? ["user-visible-configurator-copy", config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : "catalog-copy-to-config-selection-summary"]
+                ? ["user-visible-configurator-copy", config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : config.path[1] === "moduleViews" ? "catalog-copy-to-config-module-views" : "catalog-copy-to-config-selection-summary"]
                 : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
       });
     }
