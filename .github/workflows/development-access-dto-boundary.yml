@@ -106,8 +106,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Install Playwright Node package
-        run: npm install --prefix /tmp/access-session-tools --no-audit --no-fund playwright@1.62.1
+      - name: Install browser test tools
+        run: npm install --prefix /tmp/access-session-tools --no-audit --no-fund playwright@1.62.1 esbuild@0.28.2
       - name: Verify token-free invitation state and same-origin redemption
         env:
           NODE_PATH: /tmp/access-session-tools/node_modules
