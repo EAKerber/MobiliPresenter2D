@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T12:42:26Z",
+  "updatedAt": "2026-12-17T14:10:28Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1428,9 +1428,19 @@
           "source": "Product PR #984; main production readback",
           "sha": "9454299559011ec7534185dfaa1b533a2035c331",
           "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
+        },
+        {
+          "source": "Product PR #987, main production readback",
+          "sha": "145fc1e427421fe41241e37e1201be813b368a97",
+          "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
+        },
+        {
+          "source": "Product PR #988, main production readback",
+          "sha": "9d6b4dab8f4bb1336032885ad2d2c1d669a9d510",
+          "detail": "Admin roving-tab keyboard navigation and shared public video fullscreen listener lifecycle passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ebb64cb87804dbdd825d was ready at this squash. Synthetic browser and lifecycle tests cover the selected behavior; real hosted playback remains separate."
         }
       ],
-      "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
+      "nextAction": "Continue the assertion-to-contract and risk map for remaining Admin fields, compatibility, session and consumer families. The promoted Admin editing slice has native synthetic browser coverage."
     },
     {
       "order": 21,
@@ -2418,6 +2428,16 @@
           "source": "app/core/presentation-contract.js",
           "sha": "6b7ff5550faa27b13639966e287996a431891183",
           "detail": "V5 validation rejects an incomplete or contradictory Modules view topology before persistence or Buyer projection. The local contract and projection tests cover invalid roles and missing profile projection. Hosted provider and other schema obligations remain separate."
+        },
+        {
+          "source": "Product PR #986, main production readback",
+          "sha": "55e4e0b676b229a13cbc5568ef2b5131d8b98921",
+          "detail": "The selective Modules view topology and Buyer event-dimension projection promotion passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23e566e84068e97d71e86d was ready at this squash. Synthetic Buyer browser and contract tests cover the selected boundaries. Hosted provider and other component obligations remain open."
+        },
+        {
+          "source": "Product PR #987, main production readback",
+          "sha": "145fc1e427421fe41241e37e1201be813b368a97",
+          "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
         }
       ],
       "nextAction": "Continue remaining schema, default, price and compatibility obligations. The Modules view topology is validated before V5 acceptance and Buyer projection; hosted Identity/Blob and other consumers remain separate."
@@ -2465,6 +2485,16 @@
           "source": "Product PR #984; main production readback",
           "sha": "9454299559011ec7534185dfaa1b533a2035c331",
           "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
+        },
+        {
+          "source": "Product PR #986, main production readback",
+          "sha": "55e4e0b676b229a13cbc5568ef2b5131d8b98921",
+          "detail": "The selective Modules view topology and Buyer event-dimension projection promotion passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23e566e84068e97d71e86d was ready at this squash. Synthetic Buyer browser and contract tests cover the selected boundaries. Hosted provider and other component obligations remain open."
+        },
+        {
+          "source": "Product PR #987, main production readback",
+          "sha": "145fc1e427421fe41241e37e1201be813b368a97",
+          "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
@@ -3280,6 +3310,11 @@
           "source": "Product PR #983; main production readback",
           "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
           "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
+        },
+        {
+          "source": "Product PR #988, main production readback",
+          "sha": "9d6b4dab8f4bb1336032885ad2d2c1d669a9d510",
+          "detail": "Admin roving-tab keyboard navigation and shared public video fullscreen listener lifecycle passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ebb64cb87804dbdd825d was ready at this squash. Synthetic browser and lifecycle tests cover the selected behavior; real hosted playback remains separate."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -4011,7 +4046,7 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4134,9 +4169,14 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
           "detail": "Structural group reorder now validates a temporary copy with only empty hierarchy labels substituted. The authored draft is retained, all structural/domain checks still apply, and Save validates the original labels. The local native V5 browser regression proved rejection without a write, one corrected Save and fresh readback; exact-head CI remains required."
+        },
+        {
+          "source": "Product PR #987, main production readback",
+          "sha": "145fc1e427421fe41241e37e1201be813b368a97",
+          "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
         }
       ],
-      "nextAction": "Continue remaining authored fields and hosted provider paths. Preserve native V5 draft and explicit Save validation, including structural edits during incomplete labels."
+      "nextAction": "Preserve the promoted native V5 draft and explicit Save validation. Continue remaining authored fields and hosted provider paths with their own evidence."
     },
     {
       "order": 80,
@@ -4318,9 +4358,14 @@
           "source": "Product PR #983; main production readback",
           "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
           "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
+        },
+        {
+          "source": "Product PR #986, main production readback",
+          "sha": "55e4e0b676b229a13cbc5568ef2b5131d8b98921",
+          "detail": "The selective Modules view topology and Buyer event-dimension projection promotion passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23e566e84068e97d71e86d was ready at this squash. Synthetic Buyer browser and contract tests cover the selected boundaries. Hosted provider and other component obligations remain open."
         }
       ],
-      "nextAction": "Após a integração do pacote e aprovação dos gates no head exato, preservar a cobertura de autorização, allowlist, compatibilidade e apresentação. Avaliar promoção e readback hospedado separadamente."
+      "nextAction": "Preserve the promoted Buyer event-dimension and authorization projection coverage. Hosted readback and remaining price obligations require separate evidence."
     },
     {
       "order": 82,
@@ -4664,9 +4709,14 @@
           "source": "app/core/presentation-contract.js",
           "sha": "6b7ff5550faa27b13639966e287996a431891183",
           "detail": "The Modules presentation contract now requires the single primary list and companion detail pair used by the renderer, with shared section ownership, a correct relation and an explicit projection for every layout profile. Contract, V5 validation and Buyer projection tests reject missing or contradictory topology. The default policy remains valid; this is a bounded component contract, not complete visual approval."
+        },
+        {
+          "source": "Product PR #986, main production readback",
+          "sha": "55e4e0b676b229a13cbc5568ef2b5131d8b98921",
+          "detail": "The selective Modules view topology and Buyer event-dimension projection promotion passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23e566e84068e97d71e86d was ready at this squash. Synthetic Buyer browser and contract tests cover the selected boundaries. Hosted provider and other component obligations remain open."
         }
       ],
-      "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts. Modules list/detail topology and per-profile projections now fail closed at the V5 boundary; preserve the global/local finish boundary."
+      "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts. The Modules list/detail topology and per-profile projections are now promoted to main with exact-head evidence."
     },
     {
       "order": 90,
@@ -4700,7 +4750,7 @@
       "reconciliation": "done",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4878,9 +4928,19 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
           "detail": "Structural group reorder now validates a temporary copy with only empty hierarchy labels substituted. The authored draft is retained, all structural/domain checks still apply, and Save validates the original labels. The local native V5 browser regression proved rejection without a write, one corrected Save and fresh readback; exact-head CI remains required."
+        },
+        {
+          "source": "Product PR #987, main production readback",
+          "sha": "145fc1e427421fe41241e37e1201be813b368a97",
+          "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
+        },
+        {
+          "source": "Product PR #988, main production readback",
+          "sha": "9d6b4dab8f4bb1336032885ad2d2c1d669a9d510",
+          "detail": "Admin roving-tab keyboard navigation and shared public video fullscreen listener lifecycle passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ebb64cb87804dbdd825d was ready at this squash. Synthetic browser and lifecycle tests cover the selected behavior; real hosted playback remains separate."
         }
       ],
-      "nextAction": "Continue remaining Admin control families by semantic ownership. Hierarchy scalar and structural edits survive incomplete labels; Save validates the original V5 document."
+      "nextAction": "Continue remaining Admin control families by semantic ownership. Draft structure, price validation, availability focus and asset labels are covered by the promoted native browser slice."
     },
     {
       "order": 92,
