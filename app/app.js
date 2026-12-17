@@ -2639,6 +2639,7 @@
       })
       .then((settings) => {
         applyConfiguratorSettings(settings);
+        syncBottomDockUi();
         document.documentElement.dataset.publishedConfigurationStatus = "validated";
       })
       .catch(failClosedPublishedConfiguration);
