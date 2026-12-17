@@ -196,11 +196,16 @@ def hold_reason(i,row,state,stalled,index,cutoff):
 
 def prepare(root,drive,api):
     start=dt.datetime.now(dt.timezone.utc);cutoff=start-dt.timedelta(days=HISTORY_DAYS)
-    state=refs();stalled=quiet()
+    r.emit('review_refs_start')
+    state=refs();r.emit('review_quiet_start');stalled=quiet()
+    r.emit('review_inventory_start')
     declared,rows,complete=r.inventory(api)
+    r.emit('review_inventory_result',declared=declared,enumerated=len(rows),complete=complete)
     need(complete,'incomplete inventory')
     todo,archived,unsupported=r.candidates(root,rows)
-    need(not todo and not unsupported,'migration not complete for live inventory')
+    r.emit('review_archive_coverage',unarchived=len(todo),unsupported=unsupported)
+    need(not unsupported,'unsupported live identity')
+    unarchived={i['id'] for i in todo}
     live=[(r.identity(a),a) for a in rows if not a.get('expired')]
     r.emit('inventory',count=len(live),bytes=sum(i['bytes'] for i,_ in live))
     index=r.private_call(scan,root,state,[i for i,_ in live])
@@ -217,6 +222,10 @@ def prepare(root,drive,api):
     candidates=[];held=[];held_totals=collections.Counter();held_bytes=collections.Counter()
     for i,a in sorted(live,key=lambda x:(-x[0]['bytes'],int(x[0]['id']))):
         reason=hold_reason(i,a,state,stalled,index,cutoff)
+        if i['id'] in unarchived:
+            reason='not_archived'
+            held.append({'artifact':i,'reason':reason,'references':index.proof(i)})
+            held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
         p=m.manifestfile(root,i);manifest=m.read_manifest(p)
         need(manifest['restore_scope']==RESTORE_SCOPE and r.same_source(i,manifest['artifact']),'unexpected restore contract')
         proof=proofs.get(i['id'])
@@ -233,6 +242,7 @@ def prepare(root,drive,api):
             held.append({'artifact':i,'reason':reason,'references':index.proof(i)})
             held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
         candidates.append({'artifact':i,'manifest_sha256':m.sha(p),'source_proof':proof,'references':index.proof(i),'run_state':'requires_fresh_completed_automatic_run_check'})
+    r.emit('review_final_guard_start')
     need(refs()==state and quiet()==stalled,'state changed while preparing plan')
     total=sum(i['bytes'] for i,_ in live);size=sum(x['artifact']['bytes'] for x in candidates)
     plan={'schema':SCHEMA,'state':'review_only','deletion_authorized':False,'repo':r.REPO,
