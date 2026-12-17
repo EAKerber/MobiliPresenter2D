@@ -226,7 +226,7 @@ function hierarchyErrors(candidate) {
 
 function commitHierarchy(candidate, successMessage = "") {
   if (candidate === model) return false;
-  const errors = hierarchyErrors(candidate);
+  const errors = hierarchyErrors(hierarchyStructureValidationCandidate(candidate));
   if (errors.length) {
     setMessage(saveMessage, errors[0], "error");
     return false;
@@ -2320,3 +2320,20 @@ function unlockEditorAfterPublication() {
 }
 
 void initializeAdminAccess();
+
+// Structural edits can continue while a label is being replaced. Publication
+// still validates the original draft, including every label.
+function hierarchyStructureValidationCandidate(candidate) {
+  const validation = structuredClone(candidate);
+  const allowEmptyDraftLabel = (entry) => {
+    if (typeof entry.label === "string" && !entry.label.trim()) entry.label = "Rascunho";
+  };
+  for (const stage of validation.stages) {
+    allowEmptyDraftLabel(stage);
+    for (const group of stage.groups) {
+      allowEmptyDraftLabel(group);
+      for (const section of group.sections) allowEmptyDraftLabel(section);
+    }
+  }
+  return validation;
+}
