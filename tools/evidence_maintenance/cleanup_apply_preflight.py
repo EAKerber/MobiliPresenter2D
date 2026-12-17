@@ -5,10 +5,14 @@ import re
 import m2d_evidence_migrate as m
 
 
-class PlanError(RuntimeError):
+class SafeError(RuntimeError):
     def __init__(self, code):
         super().__init__(code)
         self.code = code
+
+
+class PlanError(SafeError):
+    pass
 
 
 def check(ok, code):
@@ -58,7 +62,7 @@ def validate_plan(raw, expected_sha, count, repo, schema):
 
 
 def safe_error_code(error):
-    if isinstance(error, PlanError):
+    if isinstance(error, SafeError):
         return error.code
     text = str(error)
     for prefix, code in (('rclone cat failed', 'drive_read'),
