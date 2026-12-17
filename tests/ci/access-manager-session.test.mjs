@@ -1,0 +1,118 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import test from "node:test";
+import { runInNewContext } from "node:vm";
+
+const source = (await readFile(new URL("../../app/access/manage.js", import.meta.url), "utf8"))
+  .replace(/^import[^\n]+\n/, "");
+const tick = () => new Promise((resolve) => setImmediate(resolve));
+function deferred() {
+  let resolve, reject;
+  const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+  return { promise, resolve, reject };
+}
+function harness() {
+  const elements = new Map();
+  function element() {
+    return {
+      hidden: false, disabled: false, textContent: "", children: [], listeners: {},
+      replaceChildren(...children) { this.children = children; },
+      append(...children) { this.children.push(...children); },
+      addEventListener(event, callback) { this.listeners[event] = callback; },
+      reset() {},
+    };
+  }
+  const byId = (id) => {
+    if (!elements.has(id)) elements.set(id, element());
+    return elements.get(id);
+  };
+  const initial = deferred();
+  const requests = [];
+  let authChanged;
+  runInNewContext(source, {
+    document: { getElementById: byId, createElement: element },
+    getUser: () => initial.promise,
+    onAuthChange: (callback) => { authChanged = callback; },
+    login: async () => {}, logout: async () => {},
+    fetch: (path, options) => {
+      const pending = deferred();
+      requests.push({ path, options, ...pending });
+      return pending.promise;
+    },
+    window: { location: { replace() {} } }, Date, Set,
+  });
+  return {
+    byId, initial, requests,
+    auth(user) { authChanged("change", user); },
+    respond(index, grants) { requests[index].resolve({ ok: true, json: async () => ({ grants }) }); },
+  };
+}
+const admin = { roles: ["admin"] };
+const grant = (email) => ({ id: email, recipient_email: email, expires_at: "2099-01-01T00:00:00Z" });
+function recipient(h) { return h.byId("grantList").children[0]?.children[0]?.children[0]?.textContent; }
+
+test("an obsolete initial identity cannot reopen the manager after logout", async () => {
+  const h = harness();
+  h.auth(null);
+  h.initial.resolve(admin);
+  await tick();
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(h.requests.length, 0);
+});
+
+test("a grant response and error from a signed-out session cannot update the panel", async () => {
+  const h = harness();
+  h.initial.resolve(admin);
+  await tick();
+  assert.equal(h.requests.length, 1);
+  h.auth(null);
+  h.respond(0, [grant("old@example.test")]);
+  await tick();
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(h.byId("grantList").children.length, 0);
+  assert.equal(h.byId("managerStatus").textContent, "");
+  h.auth(admin);
+  await tick();
+  h.auth(null);
+  h.requests[1].reject(new Error("offline"));
+  await tick();
+  assert.equal(h.byId("managerStatus").textContent, "");
+});
+
+test("only the latest session and latest refresh may render grants", async () => {
+  const h = harness();
+  h.initial.resolve(admin);
+  await tick();
+  h.auth({ roles: ["staff"] });
+  await tick();
+  h.respond(1, [grant("new@example.test")]);
+  await tick();
+  h.respond(0, [grant("old@example.test")]);
+  await tick();
+  assert.equal(recipient(h), "new@example.test");
+  void h.byId("refreshButton").listeners.click();
+  void h.byId("refreshButton").listeners.click();
+  h.respond(3, [grant("latest@example.test")]);
+  await tick();
+  h.respond(2, [grant("stale@example.test")]);
+  await tick();
+  assert.equal(recipient(h), "latest@example.test");
+});
+
+test("an old grant submission cannot reset or announce in a new session", async () => {
+  const h = harness();
+  h.initial.resolve(admin);
+  await tick();
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "recipient@example.test";
+  let resets = 0;
+  h.byId("grantForm").reset = () => { resets += 1; };
+  const pending = h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  h.auth(null);
+  h.requests[1].resolve({ ok: true, json: async () => ({}) });
+  await pending;
+  assert.equal(resets, 0);
+  assert.equal(h.byId("managerStatus").textContent, "");
+  assert.equal(h.byId("managerPanel").hidden, true);
+});

@@ -32,6 +32,7 @@ on:
       - 'tests/access-session-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
       - 'tests/ci/access-surface-boundaries.test.mjs'
+      - 'tests/ci/access-manager-session.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'netlify/access/identity-policy.mjs'
@@ -67,6 +68,7 @@ on:
       - 'tests/access-session-browser.cjs'
       - 'tests/private-menu-logout-browser.cjs'
       - 'tests/ci/access-surface-boundaries.test.mjs'
+      - 'tests/ci/access-manager-session.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'netlify/access/identity-policy.mjs'
@@ -100,6 +102,7 @@ jobs:
           node app/tools/test-v5-endpoint-safety.js
           node --test tests/ci/access-dto-boundary.test.mjs
           node --test tests/ci/access-surface-boundaries.test.mjs
+          node --test tests/ci/access-manager-session.test.mjs
           node app/tools/test-published-buyer-projection.js
           node --test tests/auth-first-login-recovery.test.mjs
 
