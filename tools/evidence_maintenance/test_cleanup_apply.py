@@ -1,5 +1,6 @@
 import datetime as dt
 import pathlib
+import json
 import subprocess
 import tempfile
 import unittest
@@ -54,6 +55,21 @@ class CleanupApplyTests(unittest.TestCase):
             a.preflight.validate_plan(raw, a.m.sha_bytes(raw), 1, a.r.REPO, a.c.SCHEMA)
         self.assertEqual(caught.exception.code, 'candidate_digest')
         self.assertNotIn(self.i['id'], str(caught.exception))
+
+    def test_drive_discovery_classifies_without_leaking(self):
+        self.assertEqual(a.drive_check.classify(b'invalid_grant secret'), ('drive_auth', False))
+        self.assertEqual(a.drive_check.classify(b'rateLimitExceeded secret'), ('drive_rate', True))
+        self.assertEqual(a.drive_check.classify(b'403 Forbidden secret'), ('drive_permission_or_quota', False))
+        with tempfile.TemporaryDirectory() as t:
+            config = pathlib.Path(t) / 'config'
+            config.write_text('[m2d-evidence]\ntype=drive\n', encoding='utf-8')
+            failed = subprocess.CompletedProcess([], 1, b'', b'error 503 secret')
+            ok = subprocess.CompletedProcess([], 0,
+                    json.dumps([{'Name': a.r.FOLDER_NAME, 'ID': 'folder-id', 'IsDir': True}]).encode(), b'')
+            with patch.object(a.drive_check.subprocess, 'run', side_effect=[failed, ok]), \
+                 patch.object(a.drive_check.time, 'sleep') as sleep:
+                self.assertEqual(a.drive_check.discover(config), 'folder-id')
+                sleep.assert_called_once()
 
     def test_api_rejects_other_endpoints(self):
         api = a.ApplyAPI('test', 9999999999)
