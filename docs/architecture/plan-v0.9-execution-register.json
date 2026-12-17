@@ -1418,6 +1418,16 @@
           "source": "app/admin/admin.js",
           "sha": "dfb9dc156049fef912d93d85feb95b079c47413e",
           "detail": "Admin hierarchy width and component selections now update the draft while another label is incomplete. Allowed spans and component behavior remain constrained; complete V5 validation remains required at save. The browser regression verifies the corrected full-document readback. The regression also covers optional stage availability while a label is temporarily incomplete."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+          "detail": "Structural group reorder now validates a temporary copy with only empty hierarchy labels substituted. The authored draft is retained, all structural/domain checks still apply, and Save validates the original labels. The local native V5 browser regression proved rejection without a write, one corrected Save and fresh readback; exact-head CI remains required."
+        },
+        {
+          "source": "Product PR #984; main production readback",
+          "sha": "9454299559011ec7534185dfaa1b533a2035c331",
+          "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
         }
       ],
       "nextAction": "Continue mapas de assertions de campos/rotas Admin, compatibilidade, sessão e famílias de consumidores. A PR #920 passou Admin, Flow Browser e impacto/inventário no head exato para defaults de material e serviço; a matriz ampla, Identity/Blob hospedados, sessão real e avaliação visual permanecem abertas."
@@ -2422,7 +2432,7 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -2450,6 +2460,11 @@
           "source": "app/core/private-navigation.js",
           "sha": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
           "detail": "Private logout is a shared navigation responsibility across Config, Admin and Access; page controllers no longer independently mutate the logout control or issue revocation. Real-page browser tests cover session failure, provider failure and retry without duplicate requests. Hosted Identity remains unverified."
+        },
+        {
+          "source": "Product PR #984; main production readback",
+          "sha": "9454299559011ec7534185dfaa1b533a2035c331",
+          "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
@@ -3260,6 +3275,11 @@
           "source": "app/viewer/scene-adapters.test.mjs",
           "sha": "6626d15be157ff83d8f1938750b8038ae68b35e1",
           "detail": "Teste do renderer real verifica descarte idempotente, ausência de listeners antigos e apenas um listener após remontagem."
+        },
+        {
+          "source": "Product PR #983; main production readback",
+          "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
+          "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -4109,9 +4129,14 @@
           "source": "app/admin/admin.js",
           "sha": "dfb9dc156049fef912d93d85feb95b079c47413e",
           "detail": "Admin hierarchy width and component selections now update the draft while another label is incomplete. Allowed spans and component behavior remain constrained; complete V5 validation remains required at save. The browser regression verifies the corrected full-document readback. The regression also covers optional stage availability while a label is temporarily incomplete."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+          "detail": "Structural group reorder now validates a temporary copy with only empty hierarchy labels substituted. The authored draft is retained, all structural/domain checks still apply, and Save validates the original labels. The local native V5 browser regression proved rejection without a write, one corrected Save and fresh readback; exact-head CI remains required."
         }
       ],
-      "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
+      "nextAction": "Continue remaining authored fields and hosted provider paths. Preserve native V5 draft and explicit Save validation, including structural edits during incomplete labels."
     },
     {
       "order": 80,
@@ -4288,6 +4313,11 @@
           "source": "tests/viewer-base-price-browser-gate.mjs",
           "sha": "c4e1a42d60317e45902ee0504d5d533a74736135",
           "detail": "O navegador cobre preço ON/OFF, seleção, dimensões, links indisponíveis, falhas e restauração com revogação. A validação local usa respostas sintéticas e o CI executa Chromium e WebKit no head exato."
+        },
+        {
+          "source": "Product PR #983; main production readback",
+          "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
+          "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
         }
       ],
       "nextAction": "Após a integração do pacote e aprovação dos gates no head exato, preservar a cobertura de autorização, allowlist, compatibilidade e apresentação. Avaliar promoção e readback hospedado separadamente."
@@ -4366,7 +4396,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4439,6 +4469,11 @@
           "source": "netlify/functions/public-modules.mjs",
           "sha": "9c5fc50fc1c1f3c609f956d1533c91188e7303f0",
           "detail": "O fallback público da prévia rejeita caminhos externos, travessia de diretórios e tamanhos de textura fora do contrato. O teste do endpoint verifica a recusa com 503."
+        },
+        {
+          "source": "Product PR #983; main production readback",
+          "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
+          "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
         }
       ],
       "nextAction": "DOM-012 conclui o contrato do Viewer em development após o gate e a integração deste pacote. A projeção, visibilidade, acabamentos, dimensões, preço, deep links, estados de erro e restauração estão cobertos pelos testes existentes e novos. Avaliar promoção e readback hospedado separadamente."
@@ -4502,7 +4537,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4530,6 +4565,11 @@
           "source": "tests/private-menu-logout-browser.cjs",
           "sha": "59d8ab9cde11ca5f5f1572c647fb02bd5b5790c9",
           "detail": "DoD do header privado coberto no pacote integrado: três consumidores e estados anônimo, carregamento, admin, staff, negado e temporário; respostas fora de ordem, links por papel, Escape/foco, clique fora e tema. Admin e Gerenciar acessos carregam os controladores reais com Identity sintético e verificam falha, nova tentativa e uma revogação por ação. Os testes locais de autorização verificam separadamente a fronteira do servidor. O gate exato da PR é exigido antes da integração em development; Identity hospedado e promoção a main permanecem independentes."
+        },
+        {
+          "source": "Product PR #984; main production readback",
+          "sha": "9454299559011ec7534185dfaa1b533a2035c331",
+          "detail": "Shared private logout recovery and ownership integrated into main. Exact-head access, inventory and browser gates passed; Netlify production deploy 6b23df9887b9dce2863617b3 was ready at this squash. Synthetic browser evidence covers revocation/provider failure and retry across private routes. Hosted Identity remains unverified."
         }
       ],
       "nextAction": "CMP-006 conclui o contrato do header privado em development após o gate e a integração deste pacote. Preservar a fronteira de autorização no servidor e avaliar promoção a main separadamente. Reabrir somente se o contrato ou os consumidores mudarem."
@@ -4833,9 +4873,14 @@
           "source": "app/admin/admin.js",
           "sha": "dfb9dc156049fef912d93d85feb95b079c47413e",
           "detail": "Admin hierarchy width and component selections now update the draft while another label is incomplete. Allowed spans and component behavior remain constrained; complete V5 validation remains required at save. The browser regression verifies the corrected full-document readback. The regression also covers optional stage availability while a label is temporarily incomplete."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+          "detail": "Structural group reorder now validates a temporary copy with only empty hierarchy labels substituted. The authored draft is retained, all structural/domain checks still apply, and Save validates the original labels. The local native V5 browser regression proved rejection without a write, one corrected Save and fresh readback; exact-head CI remains required."
         }
       ],
-      "nextAction": "Continue as famílias de controles por semântica. A PR #920 cobre preferência inicial de serviço e defaults de acabamento, puxador e pedra até o Buyer renderizado; preserve a distinção entre preferência inicial, disponibilidade da etapa e elegibilidade. Outros controles e aprovações permanecem em aberto."
+      "nextAction": "Continue remaining Admin control families by semantic ownership. Hierarchy scalar and structural edits survive incomplete labels; Save validates the original V5 document."
     },
     {
       "order": 92,

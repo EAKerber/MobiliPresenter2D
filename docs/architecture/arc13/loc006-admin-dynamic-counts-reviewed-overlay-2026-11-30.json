@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "dfb9dc156049fef912d93d85feb95b079c47413e",
-      "sha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406"
+      "gitBlob": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+      "sha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "982411aa0e0eb60d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406",
+        "sourceSha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "5499ac1b7694314c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406",
+        "sourceSha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",
@@ -123,8 +123,8 @@
         "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
       },
       "current": {
-        "gitBlob": "dfb9dc156049fef912d93d85feb95b079c47413e",
-        "sha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406"
+        "gitBlob": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+        "sha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d"
       },
       "selectedCount": 2,
       "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks."

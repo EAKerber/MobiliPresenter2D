@@ -1648,6 +1648,44 @@ async function main() {
     assert.equal(putCount, hierarchyWriteCount + 1, "fresh readback does not write");
     console.log("M2D_ADMIN_HIERARCHY_AUTHORING_ROUNDTRIP PASS");
 
+    // Structural edits remain in the draft while labels are temporarily empty.
+    const beforeStructuralDraft = structuredClone(current);
+    const structuralWriteCount = putCount;
+    const draftStage = beforeStructuralDraft.stages.find(stage => stage.id === "finishes");
+    const [firstGroup, secondGroup] = draftStage.groups;
+    assert.ok(firstGroup && secondGroup, "fixture has two groups to reorder");
+    const stageLabel = page.locator('[data-stage-label="finishes"]');
+    const groupLabel = page.locator(`[data-group-label="finishes|${secondGroup.id}"]`);
+    await stageLabel.fill("");
+    await groupLabel.fill(" ");
+    await page.locator(`[data-move-hierarchy-group="finishes|${firstGroup.id}|1"]`).click();
+    const expectedOrder = [...draftStage.groups.map(group => group.id)];
+    [expectedOrder[0], expectedOrder[1]] = [expectedOrder[1], expectedOrder[0]];
+    assert.deepEqual(await page.locator('[data-hierarchy-stage="finishes"] [data-hierarchy-group]').evaluateAll(
+      groups => groups.map(group => group.dataset.hierarchyGroup)
+    ), expectedOrder, "reordering succeeds while labels are being edited");
+    assert.equal(await stageLabel.inputValue(), "", "empty stage label remains in the draft");
+    assert.equal(await groupLabel.inputValue(), " ", "whitespace group label remains in the draft");
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.dataset.kind === "error");
+    assert.equal(putCount, structuralWriteCount, "invalid labels cannot be published");
+    assert.deepEqual(current, beforeStructuralDraft, "structural editing has not changed the stored document");
+    await stageLabel.fill(draftStage.label);
+    await groupLabel.fill(secondGroup.label);
+    const structuralSave = page.waitForResponse(response =>
+      response.url().endsWith("/api/configuration") && response.request().method() === "PUT");
+    await page.locator("#saveButton").click();
+    assert.equal((await structuralSave).ok(), true);
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, structuralWriteCount + 1, "corrected draft is published once");
+    assert.deepEqual(current.stages.find(stage => stage.id === "finishes").groups.map(group => group.id), expectedOrder);
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="stages"]').click();
+    assert.deepEqual(await page.locator('[data-hierarchy-stage="finishes"] [data-hierarchy-group]').evaluateAll(
+      groups => groups.map(group => group.dataset.hierarchyGroup)
+    ), expectedOrder, "structural draft is preserved after a fresh read");
+    console.log("M2D_ADMIN_STRUCTURAL_DRAFT PASS");
+
     // TST-021 / CMP-017: an empty optional stage stays disabled and explains why.
     await page.locator('[data-admin-tab="stages"]').click();
     const emptyAvailabilityPolicy = await page.evaluate(() =>
