@@ -196,6 +196,13 @@ jobs:
             assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-config-module-detail');
             assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
           }
+          const viewSources = inventory.sourceEntries.filter(entry => entry.source === 'app/core/ui-copy.js' && entry.valuePath?.startsWith('configurator.moduleViews.'));
+          assert.deepEqual(viewSources.map(entry => entry.valuePath).sort(), Object.keys(require('./app/core/ui-copy.js').configurator.moduleViews).map(key => 'configurator.moduleViews.' + key).sort());
+          for (const source of viewSources) {
+            assert.equal(source.consumerRefs?.length, 1, source.valuePath + ' has one indexed view consumer');
+            assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-config-module-views');
+            assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
+          }
           for (const group of ['selectionState', 'summary', 'customStage']) {
             const prefix = 'configurator.' + group + '.';
             const sources = inventory.sourceEntries.filter(entry => entry.source === 'app/core/ui-copy.js' && entry.valuePath?.startsWith(prefix));

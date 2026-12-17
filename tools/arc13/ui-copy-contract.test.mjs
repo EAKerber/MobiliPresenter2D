@@ -240,7 +240,7 @@ test("every current parameterized catalog leaf matches actual consumer argument 
   function detailLookups(node) {
     if (node?.type === "ConditionalExpression") return [...detailLookups(node.consequent), ...detailLookups(node.alternate)];
     if (node?.type === "CallExpression" && node.callee.name === "uiCopy" &&
-        node.arguments[0]?.value?.startsWith("configurator.moduleDetail.")) return [node];
+        (node.arguments[0]?.value?.startsWith("configurator.moduleDetail.") || node.arguments[0]?.value?.startsWith("configurator.moduleViews."))) return [node];
     return [];
   }
   for (const call of detailSource.filter(node => node.type === "CallExpression" && node.callee.name === "formatDetailCopy")) {
@@ -503,5 +503,20 @@ test("configurator selection, summary and custom stage copy preserve catalog fal
     const calls = lookups.filter(call => call.arguments[0]?.value?.startsWith(prefix));
     assert.deepEqual([...new Set(calls.map(call => call.arguments[0].value.slice(prefix.length)))].sort(), Object.keys(catalog[scope]).sort());
     for (const call of calls) assert.equal(call.arguments[1]?.value, catalog[scope][call.arguments[0].value.slice(prefix.length)]);
+  }
+});
+
+test("configurator module views preserve catalog copy and template parameters", () => {
+  const catalog = require("../../app/core/ui-copy.js").configurator.moduleViews;
+  const calls = readSource("app/app.js").filter(node => node.type === "CallExpression" &&
+    node.callee.name === "uiCopy" && node.arguments[0]?.value?.startsWith("configurator.moduleViews."));
+  const keyOf = call => call.arguments[0].value.split(".").at(-1);
+  assert.deepEqual([...new Set(calls.map(keyOf))].sort(), Object.keys(catalog).sort());
+  for (const call of calls) assert.equal(call.arguments[1]?.value, catalog[keyOf(call)], keyOf(call));
+  const formatted = readSource("app/app.js").filter(node => node.type === "CallExpression" &&
+    node.callee.name === "formatDetailCopy" && node.arguments[0]?.arguments?.[0]?.value?.startsWith("configurator.moduleViews."));
+  for (const call of formatted) {
+    const lookup = call.arguments[0], key = keyOf(lookup);
+    assert.deepEqual(objectKeys(call.arguments[1]), placeholderNames(catalog[key]), key + " parameters");
   }
 });

@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T19:42:19.348Z",
+  "updatedAt": "2026-12-17T19:58:05.032Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2938,6 +2938,11 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "1d87d5330f18266f557701f641247b2d09887aa6",
           "detail": "Development expands the real Admin CSSOM check to seven representative selectors in each theme, including active/inactive tabs and available options and status. Minimum measured 4.79:1. Unavailable options and painted surfaces remain unverified."
+        },
+        {
+          "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
+          "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
+          "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
       "nextAction": "Preserve the navigation/dock and Admin CSSOM proofs. Review remaining composed and unavailable states only where applicable; CSS-01 remains partial for unmeasured painted surfaces."
@@ -5508,6 +5513,16 @@
           "source": "app/app.js",
           "sha": "ff25d59ea36a13a803d7ece59357fe7848e10803",
           "detail": "Configurator selection status, summary breakdown and custom-stage fixed copy now use the shared pt-BR catalog. Existing commercial labels, values, authored stage names and event behavior remain data-backed. The local Buyer browser verifies selection status and summary; catalog and ARC-13 checks cover the fixed keys and exact sink links. Custom-stage hosted and full localization coverage remain unproven."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "d6c53b4b2ec23ba6edf1398112546be105d68738",
+          "detail": "The Configurator module visualization captions, explanatory notes, navigation labels and collapse controls now use the shared pt-BR catalog. Technical dimensions and authored data remain unchanged. The local Buyer browser verifies the region and collapse controls; the catalog and ARC-13 gates check all 32 keys and their bounded consumer paths. Other consumers and hosted evidence remain separate."
+        },
+        {
+          "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
+          "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
+          "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -5666,6 +5681,16 @@
           "source": "app/app.js",
           "sha": "ff25d59ea36a13a803d7ece59357fe7848e10803",
           "detail": "Configurator selection status, summary breakdown and custom-stage fixed copy now use the shared pt-BR catalog. Existing commercial labels, values, authored stage names and event behavior remain data-backed. The local Buyer browser verifies selection status and summary; catalog and ARC-13 checks cover the fixed keys and exact sink links. Custom-stage hosted and full localization coverage remain unproven."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "d6c53b4b2ec23ba6edf1398112546be105d68738",
+          "detail": "The Configurator module visualization captions, explanatory notes, navigation labels and collapse controls now use the shared pt-BR catalog. Technical dimensions and authored data remain unchanged. The local Buyer browser verifies the region and collapse controls; the catalog and ARC-13 gates check all 32 keys and their bounded consumer paths. Other consumers and hosted evidence remain separate."
+        },
+        {
+          "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
+          "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
+          "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
       "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
@@ -5978,6 +6003,16 @@
           "source": "app/app.js",
           "sha": "ff25d59ea36a13a803d7ece59357fe7848e10803",
           "detail": "Configurator selection status, summary breakdown and custom-stage fixed copy now use the shared pt-BR catalog. Existing commercial labels, values, authored stage names and event behavior remain data-backed. The local Buyer browser verifies selection status and summary; catalog and ARC-13 checks cover the fixed keys and exact sink links. Custom-stage hosted and full localization coverage remain unproven."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "d6c53b4b2ec23ba6edf1398112546be105d68738",
+          "detail": "The Configurator module visualization captions, explanatory notes, navigation labels and collapse controls now use the shared pt-BR catalog. Technical dimensions and authored data remain unchanged. The local Buyer browser verifies the region and collapse controls; the catalog and ARC-13 gates check all 32 keys and their bounded consumer paths. Other consumers and hosted evidence remain separate."
+        },
+        {
+          "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
+          "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
+          "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -6030,6 +6065,16 @@
           "source": "tests/buyer-v5-browser.cjs",
           "sha": "a6fabd8f475a8d1298139781f079b1a8637511c6",
           "detail": "The local Buyer browser checks the selection-state labels and summary note and module breakdown against the catalog. The catalog contract checks all 22 selection, summary and custom-stage keys and the inventory links them to indexed sinks. Other consumers remain separate."
+        },
+        {
+          "source": "tests/buyer-v5-browser.cjs",
+          "sha": "7f0d449d3f52c493c1cd1f91bdb14b1d17295589",
+          "detail": "The local Buyer browser verifies the module visualization region, heading, available page controls and both collapse states against the catalog. Catalog tests check the named template parameters and fallback text for the 32 keys."
+        },
+        {
+          "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
+          "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
+          "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
