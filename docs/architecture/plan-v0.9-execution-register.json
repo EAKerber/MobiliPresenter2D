@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T06:55:01.575Z",
+  "updatedAt": "2026-12-17T07:10:17.852Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3676,6 +3676,11 @@
           "source": "Product PR #780 app-build-purity trigger correction and exact-head checks",
           "sha": "aec16835de2a1526fac5c3380751e3b44a2ee29a",
           "detail": "Restores the development trigger path for netlify/functions/configuration.mjs on push and pull_request, matching main, and adds an inventory assertion for both event filters. The source/test head passed Development test impact plan and inventory run 46811489306 plus app build purity run 46811489345. This is trigger reachability evidence only; it does not close TST-009 or establish hosted Identity/Blob behavior."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "7dfa8a2f97330f7bb10e09bc3b492cca7f4db87c",
+          "detail": "A local Chromium test holds the V5 PUT, verifies that price inputs and the editor are busy, releases the request, and verifies editing is restored. Existing rejection, conflict, draft recovery and reload scenarios also passed. Hosted Identity/Blob behavior remains separate."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
@@ -3708,6 +3713,11 @@
           "source": "app/tools/test-v5-endpoint-safety.js",
           "sha": "1a02ff7d9a36cccbd0608da3fd29837d58cc1f0a",
           "detail": "The local endpoint harness reproduces the V3-to-V5 race, verifies the V5 document survives, and covers missing write ETag, changed readback ETag and altered readback body without automatic retries. The existing authorization-boundary gate executes this harness. Hosted provider behavior remains separate."
+        },
+        {
+          "source": "netlify/functions/configuration.mjs",
+          "sha": "2e8d8ef41f45973c70a59418bf2ddc8203a0d8ac",
+          "detail": "PR #960 was integrated into development as 2da06bdc after all 13 head checks. The legacy write now uses its source ETag and verifies readback; the simulated V5 migration survives. Hosted provider atomicity is still unproven."
         }
       ],
       "nextAction": "Retain the legacy recovery path with conditional writes. Verify the exact-head gate and preserve the remaining hosted/provider and compatibility evidence boundaries; never run a migration or repair against production as a test."
@@ -3916,6 +3926,11 @@
           "source": "Product PR #920 exact-head Admin initial choices to Buyer consumer gates",
           "sha": "7a42823e26107613ea0f1bf1731ee2f981fd08c3",
           "detail": "No head exato 7a42823e26107613ea0f1bf1731ee2f981fd08c3, o Admin hierarchy browser #47964572878, o Flow layout browser #47964572894 e o gate de impacto/inventário #47964572887 passaram. O fixture distinto é exportado após save/readback dos defaults comerciais. O Buyer mantém finishId, handleId e stonePackageId no DTO e renderiza os três como selecionados; a lista de checkboxes de serviço reflete initialState.services e o toggle dedicado de stone-skirting espelha a mesma preferência. O MD-002 valida todos os pins de caminho no head. Evidência sintética/local em loopback; não comprova Identity/Blob hospedados, concessão ou sessão Buyer reais, produção, publicação nem aprovação visual. PR #920 continua draft e não integrada."
+        },
+        {
+          "source": "app/admin/admin.js",
+          "sha": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
+          "detail": "The Admin now locks editable controls during publication and legacy handles recovery, preventing edits made during an in-flight response from being discarded by readback. Previously disabled controls remain disabled; the editor unlocks after success or failure."
         }
       ],
       "nextAction": "Continue famílias restantes de campos authored, validação e caminhos com provedores. A PR #920 prova uma família coesa de estado inicial Admin → Buyer, incluindo defaults de material e serviços; mantenha abertas Identity/Blob hospedados e o inventário completo de authoring."
