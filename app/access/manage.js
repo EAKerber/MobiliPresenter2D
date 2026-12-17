@@ -7,6 +7,8 @@ const managerPanel = byId("managerPanel");
 const loginStatus = byId("loginStatus");
 const managerStatus = byId("managerStatus");
 const grantList = byId("grantList");
+let authRevision = 0;
+let grantsRevision = 0;
 
 function rolesFor(user) {
   return new Set([
@@ -16,6 +18,11 @@ function rolesFor(user) {
 }
 
 async function renderUser(user) {
+  authRevision += 1;
+  grantsRevision += 1;
+  grantList.replaceChildren();
+  managerStatus.textContent = "";
+  byId("sendButton").disabled = false;
   loginStatus.textContent = "";
   byId("logoutButton").hidden = !user;
   loginPanel.hidden = Boolean(user);
@@ -43,9 +50,14 @@ async function api(path, options = {}) {
 }
 
 async function refreshGrants() {
+  if (managerPanel.hidden) return;
+  const session = authRevision;
+  const request = ++grantsRevision;
+  const isCurrent = () => session === authRevision && request === grantsRevision && !managerPanel.hidden;
   grantList.replaceChildren();
   try {
     const { grants } = await api("/api/access/grants");
+    if (!isCurrent()) return;
     if (!grants.length) {
       const empty = document.createElement("li");
       empty.textContent = "Nenhum acesso registrado.";
@@ -75,14 +87,16 @@ async function refreshGrants() {
         revoke.type = "button";
         revoke.textContent = "Revogar";
         revoke.addEventListener("click", async () => {
+          const session = authRevision;
           revoke.disabled = true;
           try {
             await api("/api/access/grants", {
               method: "DELETE",
               body: JSON.stringify({ grantId: grant.id }),
             });
-            await refreshGrants();
+            if (session === authRevision) await refreshGrants();
           } catch {
+            if (session !== authRevision) return;
             managerStatus.textContent = "Não foi possível revogar agora. Tente novamente.";
             revoke.disabled = false;
           }
@@ -92,23 +106,29 @@ async function refreshGrants() {
       grantList.append(item);
     });
   } catch {
+    if (!isCurrent()) return;
     managerStatus.textContent = "Não foi possível carregar os acessos. Verifique a configuração do serviço.";
   }
 }
 
 byId("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const session = authRevision;
   loginStatus.textContent = "Entrando…";
   try {
     await login(byId("email").value.trim(), byId("password").value);
-    await renderUser(await getUser());
+    if (session !== authRevision) return;
+    const user = await getUser();
+    if (session === authRevision) await renderUser(user);
   } catch {
+    if (session !== authRevision) return;
     loginStatus.textContent = "Não foi possível entrar. Confira seus dados e tente novamente.";
   }
 });
 
 byId("grantForm").addEventListener("submit", async (event) => {
   event.preventDefault();
+  const session = authRevision;
   const button = byId("sendButton");
   button.disabled = true;
   managerStatus.textContent = "Enviando…";
@@ -117,15 +137,17 @@ byId("grantForm").addEventListener("submit", async (event) => {
       method: "POST",
       body: JSON.stringify({ email: byId("recipient").value.trim() }),
     });
+    if (session !== authRevision) return;
     byId("grantForm").reset();
     managerStatus.textContent = "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.";
     await refreshGrants();
   } catch (error) {
+    if (session !== authRevision) return;
     managerStatus.textContent = error.message === "access_service_not_configured"
       ? "O envio ainda não está configurado neste ambiente."
       : "Não foi possível enviar o link. Verifique o email e tente novamente.";
   } finally {
-    button.disabled = false;
+    if (session === authRevision) button.disabled = false;
   }
 });
 
@@ -143,10 +165,17 @@ byId("logoutButton").addEventListener("click", async () => {
     // Identity logout must still proceed if temporary-session cleanup is unavailable.
   }
   await logout();
+  await renderUser(null);
   window.location.replace("/admin.html?returnTo=%2Faccess%2Fmanage.html");
 });
 onAuthChange((_event, user) => { void renderUser(user); });
 async function initializeAccessManager() {
-  await renderUser(await getUser());
+  const session = authRevision;
+  try {
+    const user = await getUser();
+    if (session === authRevision) await renderUser(user);
+  } catch {
+    if (session === authRevision) await renderUser(null);
+  }
 }
 void initializeAccessManager();

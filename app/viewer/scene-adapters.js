@@ -8,7 +8,7 @@
       : fallback;
   }
 
-  function normalizeModule(product, entity) {
+  function normalizeModule(product, entity, publicPrice) {
     const id = product.entityId || product.id;
     const number = String(product.referenceLabel || product.sku || id).match(/\d+/)?.[0] || id;
     // Destaques, Componentes e Requisitos são listas editáveis no ADM.
@@ -29,8 +29,8 @@
       internalLayout: product.internalLayout || product.technicalLayout?.internalFront?.segments || null,
       internalLayoutAxis: product.internalLayoutAxis || (product.technicalLayout?.internalFront ? "width" : null),
       views,
-      ...(Number.isSafeInteger(product.basePriceCents) && product.basePriceCents > 0
-        && product.basePriceCents <= 100000000 ? { basePriceCents: product.basePriceCents } : {})
+      ...(Number.isSafeInteger(publicPrice) && publicPrice > 0
+        && publicPrice <= 100000000 ? { basePriceCents: publicPrice } : {})
     };
   }
 
@@ -243,12 +243,12 @@
         display: entry.dimensionLabel || physical.dimensions.display
       } : physical.dimensions;
       return { ...physical, dimensions, title: entry.title, description: entry.description || "",
-        benefits: entry.benefits || [], components: entry.components || [], requirements: entry.requirements || [],
-        ...(Number.isSafeInteger(entry.basePriceCents) && entry.basePriceCents > 0
-          && entry.basePriceCents <= 100000000 ? { basePriceCents: entry.basePriceCents } : {}) };
+        benefits: entry.benefits || [], components: entry.components || [], requirements: entry.requirements || [] };
     }) : catalog.modules;
+    // Physical catalog fields cannot authorize publication of a price.
+    const publicPrices = new Map((publicModules || []).map((entry) => [entry.id, entry.basePriceCents]));
     const modules = sourceProducts.map((product) =>
-      normalizeModule(product, entityById.get(product.entityId))
+      normalizeModule(product, entityById.get(product.entityId), publicPrices.get(product.entityId))
     ).filter((module) => entityById.has(module.id));
     if (new Set(modules.map((module) => module.id)).size !== modules.length) {
       throw new TypeError("Duplicate published module");
