@@ -6,6 +6,12 @@
     return theme && typeof theme.getCopy === "function" ? theme.getCopy(path, fallback) : fallback;
   }
 
+  function finishCopy(key, fallback, values = {}) {
+    return uiCopy("configurator.finishSwatches." + key, fallback)
+      .replace(/\{(finish|module)\}/g, (match, name) =>
+        Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
+  }
+
   let scene = structuredClone(global.CASA_EM_MODULOS_SCENE);
   const inlineMasks = global.CASA_EM_MODULOS_MASK_DATA;
   const core = global.CasaModulesCore;
@@ -767,7 +773,7 @@
       button.style.setProperty("--swatch-texture", materialBackground(finish));
       button.style.setProperty("--swatch-size", finish.textureSize || "cover");
       button.title = finish.publicLabel;
-      button.setAttribute("aria-label", "Aplicar " + finish.publicLabel + " ao conjunto");
+      button.setAttribute("aria-label", finishCopy("globalAria", "Aplicar {finish} ao conjunto", { finish: finish.publicLabel }));
       const selected = core.globalFinishId(state) === finish.id;
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
@@ -775,7 +781,7 @@
     });
     if (selectedFinishDescription) {
       const finish = catalog.options.finishes.find((item) => item.id === core.globalFinishId(state));
-      selectedFinishDescription.textContent = finish ? "Selecionada: " + finish.publicLabel + "." : "";
+      selectedFinishDescription.textContent = finish ? finishCopy("selected", "Selecionada: {finish}.", { finish: finish.publicLabel }) : "";
     }
   }
 
@@ -1400,7 +1406,7 @@
     const fieldset = document.createElement("fieldset");
     fieldset.className = "module-detail__local-finish";
     const legend = document.createElement("legend");
-    legend.textContent = "Acabamento deste módulo";
+    legend.textContent = finishCopy("localLegend", "Acabamento deste módulo");
     const choices = document.createElement("div");
     choices.className = "module-detail__local-finish-options";
     options.forEach((finish) => {
@@ -1413,7 +1419,9 @@
       button.style.setProperty("--swatch-texture", materialBackground(finish));
       button.style.setProperty("--swatch-size", finish.textureSize || "cover");
       button.title = finish.publicLabel;
-      button.setAttribute("aria-label", `Aplicar ${finish.publicLabel} somente em ${product.title}`);
+      button.setAttribute("aria-label", finishCopy("localAria", "Aplicar {finish} somente em {module}", {
+        finish: finish.publicLabel, module: product.title
+      }));
       const selected = selectedModuleFinish(product.entityId) === finish.id;
       button.classList.toggle("is-selected", selected);
       button.setAttribute("aria-pressed", String(selected));
@@ -2403,7 +2411,7 @@
     if (!button) return;
     core.setGlobalSelection(state, { finishId: button.dataset.finishId });
     syncLayerVisibility();
-    announce("Cor das frentes atualizada para o conjunto.");
+    announce(finishCopy("globalStatus", "Cor das frentes atualizada para o conjunto."));
   });
 
   moduleDetail.addEventListener("click", (event) => {
@@ -2413,7 +2421,7 @@
     if (!settings?.enabled || settings.scope !== "local" || !settings.moduleIds.includes(button.dataset.localFinishModule)) return;
     core.setLocalFinish(state, button.dataset.localFinishModule, button.dataset.localFinishId);
     syncLayerVisibility();
-    announce("Acabamento aplicado somente ao módulo selecionado.");
+    announce(finishCopy("localStatus", "Acabamento aplicado somente ao módulo selecionado."));
   });
 
   moduleList.addEventListener("click", (event) => {

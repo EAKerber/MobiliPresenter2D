@@ -96,6 +96,14 @@
       homeLink: "Voltar ao início ↑"
     }),
     configurator: Object.freeze({
+      finishSwatches: Object.freeze({
+        globalAria: "Aplicar {finish} ao conjunto",
+        localAria: "Aplicar {finish} somente em {module}",
+        selected: "Selecionada: {finish}.",
+        localLegend: "Acabamento deste módulo",
+        globalStatus: "Cor das frentes atualizada para o conjunto.",
+        localStatus: "Acabamento aplicado somente ao módulo selecionado."
+      }),
       stageNavigation: Object.freeze({ compactLabels: Object.freeze({ modules: "Módulos", finishes: "Acab.", services: "Serv.", summary: "Resumo" }) }),
       miniScene: Object.freeze({
         viewerLabel: "Visualização da cozinha",

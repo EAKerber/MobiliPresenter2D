@@ -4499,9 +4499,14 @@
           "source": "app/tools/test-published-buyer-projection.js",
           "sha": "326cacfc3ef24b04bfad1249fe5e80c0a8b58309",
           "detail": "Local contract, V5 validation and Buyer projection tests cover the mismatched-view rejection. Existing valid defaults and the separate detail companion pass. Cache revisions for the two script consumers are refreshed. Hosted gates remain separate."
+        },
+        {
+          "source": "tests/buyer-v5-browser.cjs",
+          "sha": "793a360ee6dffeb8175425aae1460b5dfcdccfa8",
+          "detail": "Global and module-local finish swatches retain distinct accessible names and selection ownership. The V5 browser fixture verifies local selection stays with its module, the global choice is unchanged, and selected swatches share computed visual properties. Broader component and profile coverage remains open."
         }
       ],
-      "nextAction": "Mapear componentes de apresentação restantes por contrato, DOM, estado e CSS, com ênfase em swatches globais/locais, estados/fallbacks e equivalência CSSOM contextual. Reutilizar Flow/Mobile e testes de contrato; não mover regra de negócio para a camada visual. Confirmar DoD integral antes de marcar done e comparar main separadamente."
+      "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts; preserve the global/local finish boundary."
     },
     {
       "order": 90,
@@ -5181,9 +5186,14 @@
           "source": "Product PR #578 exact-head checks and production readback",
           "sha": "4428db4910e8fc3200de5ba103e2186295cdab49",
           "detail": "Viewer runtime copy and the shared technical-drawing descriptions were selectively promoted with the catalog and theme resolver. The exact head passed 16 workflows, including Chromium and WebKit Viewer checks and local V5 consumer tests. Netlify production deploy 6b0ae9c114836baa85a61fbf is ready on this SHA, and the public Viewer and modules endpoint returned 200. Other controllers and components remain to be reconciled; this is not full LOC-005 completion."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "a8215c2745312c755069da2628da5b944e0642a7",
+          "detail": "The Configurator global and local finish controls, selected description, legend and status messages now use bounded pt-BR catalog keys. Authored finish and module names remain data; text is assigned through text/ARIA APIs. This covers the swatch family only."
         }
       ],
-      "nextAction": "Reconciliar controladores e componentes restantes por consumidor, incluindo as demais famílias do Configurador. Preservar textos de produto e distinguir desenvolvimento de promoção para main."
+      "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
     },
     {
       "order": 106,
@@ -5505,9 +5515,14 @@
           "source": "tools/arc13/ui-copy-contract.test.mjs",
           "sha": "f15b9511e82f86874e5544c26572765105a00f57",
           "detail": "The existing catalog suite checks literal and finite source-declared lookups, helper prefixes, literal fallback placeholder signatures and direct catalog references. Local tests checked 90 choices and 304 reference expressions across 79 authored files. A separate test ties compact stage labels to the normalized stage-kind contract, with custom labels preserved. The 12 dynamic or delegated lookups are reported separately; existing navigation tests cover menu states. Negative fixtures reject missing, unsafe and non-text keys and mutable choice arrays. This does not establish exhaustive visual localization coverage."
+        },
+        {
+          "source": "tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "82e69473024ac90463fe9aacca801c19a0e22f79",
+          "detail": "The existing catalog gate verifies every finish-swatch key, fallback and named parameter signature. The V5 browser covers global/local accessible names, selection isolation, return to the module and selected CSSOM parity. No broader hosted or visual approval is inferred."
         }
       ],
-      "nextAction": "Preserve the scoped video title contract and local checks. Continue route and migrated-consumer coverage against the specific plan criteria; hosted and other route evidence remain separate."
+      "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
     },
     {
       "order": 108,
