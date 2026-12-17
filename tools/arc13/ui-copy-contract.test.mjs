@@ -240,7 +240,7 @@ test("every current parameterized catalog leaf matches actual consumer argument 
   function detailLookups(node) {
     if (node?.type === "ConditionalExpression") return [...detailLookups(node.consequent), ...detailLookups(node.alternate)];
     if (node?.type === "CallExpression" && node.callee.name === "uiCopy" &&
-        (node.arguments[0]?.value?.startsWith("configurator.moduleDetail.") || node.arguments[0]?.value?.startsWith("configurator.moduleViews."))) return [node];
+        (node.arguments[0]?.value?.startsWith("configurator.moduleDetail.") || node.arguments[0]?.value?.startsWith("configurator.moduleViews.") || node.arguments[0]?.value?.startsWith("configurator.controls.") || node.arguments[0]?.value?.startsWith("configurator.feedback.") || node.arguments[0]?.value?.startsWith("configurator.navigation."))) return [node];
     return [];
   }
   for (const call of detailSource.filter(node => node.type === "CallExpression" && node.callee.name === "formatDetailCopy")) {
@@ -494,9 +494,9 @@ test("configurator module detail copy preserves every catalog fallback", () => {
   }
 });
 
-test("configurator selection, summary and custom stage copy preserve catalog fallbacks", () => {
+test("configurator selection, controls and feedback preserve catalog fallbacks", () => {
   const catalog = require("../../app/core/ui-copy.js").configurator;
-  const scopes = ["selectionState", "summary", "customStage"];
+  const scopes = ["selectionState", "summary", "customStage", "controls", "feedback", "navigation", "valueState"];
   const lookups = readSource("app/app.js").filter(node => node.type === "CallExpression" && node.callee.name === "uiCopy");
   for (const scope of scopes) {
     const prefix = "configurator." + scope + ".";
