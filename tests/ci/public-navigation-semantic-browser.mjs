@@ -28,7 +28,8 @@ let passed=0;
 // The landing hint owns its startup timeout and repeating timer. Exercise both
 // interaction orders using the browser clock without waiting for real timers.
 async function verifyLandingHintLifecycle(browser,engineName){
-  for(const interactBeforeStart of [true,false]){
+  for(const stopReason of ["early-interaction","interaction","pagehide"]){
+    const interactBeforeStart=stopReason==="early-interaction";
     const context=await browser.newContext({viewport:{width:390,height:844},
       reducedMotion:"no-preference",serviceWorkers:"block"});
     try{
@@ -58,9 +59,18 @@ async function verifyLandingHintLifecycle(browser,engineName){
       await page.clock.runFor(800);
       assert.equal(await page.evaluate(()=>window.__hintIntervals.size),interactBeforeStart?0:1,
         engineName+" hint timer respects interaction before startup");
-      await page.evaluate(()=>document.dispatchEvent(new Event("pointerdown",{bubbles:true})));
+      await page.evaluate(reason=>reason==="pagehide"?window.dispatchEvent(new Event("pagehide")):document.dispatchEvent(new Event("pointerdown",{bubbles:true})),stopReason);
       assert.equal(await page.evaluate(()=>window.__hintIntervals.size),0,
-        engineName+" interaction stops the running hint timer");
+        engineName+" "+stopReason+" stops the running hint timer");
+      await page.emulateMedia({reducedMotion:"reduce"});
+      const motion=await page.evaluate(()=>{
+        const viewport=document.querySelector("#environmentWindow");
+        const calls=[]; viewport.scrollTo=options=>calls.push(options.behavior);
+        document.querySelector("#nextPage").click();
+        document.querySelector("#previousPage").click();
+        return calls;
+      });
+      assert.deepEqual(motion,["auto","auto"],engineName+" carousel respects reduced motion");
     }finally{await context.close();}
   }
 }
@@ -80,7 +90,7 @@ for(const [engineName,engine] of ENGINES){
         // Keep all network traffic on the localhost static fixture.
         await context.route("**/*",async route=>{
           const url=new URL(route.request().url());
-          if(url.protocol==="data:" || (url.hostname==="127.0.0.1" && url.port==="8123"))
+          if(url.protocol==="data:" || (url.protocol==="http:" && url.hostname==="127.0.0.1" && url.origin===new URL(BASE).origin))
             await route.continue();
           else await route.abort("blockedbyclient");
         });
