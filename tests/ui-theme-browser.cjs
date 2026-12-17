@@ -251,13 +251,13 @@ async function main() {
               })));
               const theme = document.documentElement.dataset.theme;
               return images.map(image => {
-                const lightOnlyConfigBrand = Boolean(image.closest(".private-header--config"));
-                const expectedVariant = lightOnlyConfigBrand ? "light" : theme;
+                const configHeader = image.closest(".private-header--config");
+                const expectedVariant = theme;
                 const rect = image.getBoundingClientRect();
                 return {
                   src: image.getAttribute("src"),
                   expectedSrc: image.getAttribute("data-src-" + expectedVariant),
-                  lightOnlyConfigBrand,
+                  configHeaderBackground: configHeader ? getComputedStyle(configHeader).backgroundColor : null,
                   visible: rect.width > 0 && rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight,
                   complete: image.complete,
                   naturalWidth: image.naturalWidth
@@ -265,6 +265,12 @@ async function main() {
               });
             });
             assert(brandReadback.length > 0, shell.path + " exposes a themed brand image");
+            if (shell.path === "/config/") {
+              const header = brandReadback.find(image => image.configHeaderBackground);
+              assert(header, "Configurator exposes its header brand");
+              assert.equal(header.configHeaderBackground, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)",
+                "Configurator header surface matches the selected palette");
+            }
             assert(brandReadback.every(image => image.src && image.src === image.expectedSrc),
               shell.path + " brand asset follows its surface contract in " + palette + " mode");
             const visibleBrandImages = brandReadback.filter(image => image.visible);
