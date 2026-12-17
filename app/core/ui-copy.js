@@ -13,6 +13,13 @@
       homeLinkAriaLabel: "Casa em Módulos, início",
       logoAlt: "Casa em Módulos"
     }),
+    accessConfirmation: Object.freeze({
+      invalid: "Este link não contém um token válido. Solicite um novo acesso à equipe.",
+      found: "Link encontrado. Confirme para resgatar o acesso.",
+      validating: "Validando o acesso…",
+      confirmed: "Acesso confirmado. Abrindo o configurador…",
+      failed: "Não foi possível validar este link. Solicite um novo acesso à equipe."
+    }),
     navigation: Object.freeze({
       menu: Object.freeze({
         open: "Abrir menu",
