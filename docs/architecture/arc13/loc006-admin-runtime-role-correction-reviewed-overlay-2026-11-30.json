@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
-      "sha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d"
+      "gitBlob": "78d23096e9a37f1e596c3ada76d37b0856f55465",
+      "sha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d",
+        "sourceSha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d",
+        "sourceSha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d",
+        "sourceSha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -170,5 +170,6 @@
       "selectedCount": 3,
       "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks."
     }
-  ]
+  ],
+  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache."
 }

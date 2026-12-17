@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T17:24:37Z",
+  "updatedAt": "2026-12-17T17:48:47.225Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3845,6 +3845,11 @@
           "source": "Live Buyer contract comparison at Product main@7ebacc8 and development@4bcfa26",
           "sha": "7ebacc86018c60e54df4d0e15c95ecd3eed46a77",
           "detail": "Buyer endpoint and projection source blobs are identical across current refs. However, main tests/buyer-configuration-endpoint.test.mjs at 3c342cfb lacks assertions for missing published configuration and invalid V5; the development test at f61eb8d6 covers both and asserts 503 without defaults. The source behavior exists but is not yet established by main's test evidence. Keep DOM-003/TST-009 main partial until these two assertions are ported and the main boundary gate passes."
+        },
+        {
+          "source": "netlify/functions/configuration.mjs; app/tools/test-v5-endpoint-safety.js",
+          "sha": "f2b037beeb14d2ef477f1c0f1bda95b68161bc68",
+          "detail": "Pacote de desenvolvimento: falhas de leitura do armazenamento retornam 503 estruturado antes de qualquer escrita. Exceções durante a gravação ou releitura retornam resultado incerto sem repetição automática. Teste simulado 0e08544611ff789ea640e532d61358e94552dbe4 cobre V3/V5 e escrita seguida de falha. A interface solicita releitura após confirmação incerta; a atomicidade do provedor hospedado permanece sem comprovação."
         }
       ],
       "nextAction": "Keep DOM-003 partial for its broader configuration-read/consumer scope. The Buyer fail-closed cases are now tested on main; do not treat closure of this TST-009 slice as completion of the broader DOM-003 family."
@@ -3877,6 +3882,11 @@
           "source": "tests/viewer-price-v5-save.test.cjs",
           "sha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7",
           "detail": "The local V5 save fixture also proves forward recovery by a new validated revision, public readback after restoration, and rejection of an intervening ETag change or stale revision. Provider atomicity and hosted persistence remain separate."
+        },
+        {
+          "source": "netlify/functions/configuration.mjs; app/tools/test-v5-endpoint-safety.js",
+          "sha": "f2b037beeb14d2ef477f1c0f1bda95b68161bc68",
+          "detail": "Pacote de desenvolvimento: falhas de leitura do armazenamento retornam 503 estruturado antes de qualquer escrita. Exceções durante a gravação ou releitura retornam resultado incerto sem repetição automática. Teste simulado 0e08544611ff789ea640e532d61358e94552dbe4 cobre V3/V5 e escrita seguida de falha. A interface solicita releitura após confirmação incerta; a atomicidade do provedor hospedado permanece sem comprovação."
         }
       ],
       "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
@@ -3939,6 +3949,11 @@
           "source": "app/tools/test-published-buyer-projection.js",
           "sha": "326cacfc3ef24b04bfad1249fe5e80c0a8b58309",
           "detail": "Local contract, V5 validation and Buyer projection tests cover the mismatched-view rejection. Existing valid defaults and the separate detail companion pass. Cache revisions for the two script consumers are refreshed. Hosted gates remain separate."
+        },
+        {
+          "source": "netlify/functions/configuration.mjs; app/tools/test-v5-endpoint-safety.js",
+          "sha": "f2b037beeb14d2ef477f1c0f1bda95b68161bc68",
+          "detail": "Pacote de desenvolvimento: falhas de leitura do armazenamento retornam 503 estruturado antes de qualquer escrita. Exceções durante a gravação ou releitura retornam resultado incerto sem repetição automática. Teste simulado 0e08544611ff789ea640e532d61358e94552dbe4 cobre V3/V5 e escrita seguida de falha. A interface solicita releitura após confirmação incerta; a atomicidade do provedor hospedado permanece sem comprovação."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
