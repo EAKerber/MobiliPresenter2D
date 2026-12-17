@@ -58,7 +58,7 @@ for (const [html, label] of [[canonicalHtml, "canonical root page"], [publishedH
   assert.doesNotMatch(html, /hero-phone-controls|heroPhonePlayToggle/, label + " must use native YouTube controls");
 }
 for (const [html, label] of [[canonicalHtml, "canonical home page"], [publishedHtml, "published home page"], [canonicalHowHtml, "canonical how-it-works page"], [publishedHowHtml, "published how-it-works page"]]) {
-  assert.match(html, /\/core\/public-video-fullscreen\.js\?v=public-video-fullscreen-v1/, label + " must load the shared fullscreen controller");
+  assert.match(html, /\/core\/public-video-fullscreen\.js\?v=public-video-fullscreen-v2/, label + " must load the shared fullscreen controller");
 }
 
 const landingJs = fs.readFileSync(path.join(appRoot, "landing", "landing.js"), "utf8");
