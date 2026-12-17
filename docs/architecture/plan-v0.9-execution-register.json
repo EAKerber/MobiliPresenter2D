@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T16:05:39Z",
+  "updatedAt": "2026-12-17T16:17:08Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -797,9 +797,14 @@
           "source": "MD-009 runtime CSSOM runner provenance correction; docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
           "sha": "02e026f6f50cbdfc4e4a141932a856da885e187d",
           "detail": "Corrected the earlier nextAction: the saved CSSOM summary records runnerSha256 4b51df1ee62cf0977e7c8265db9bcc8d1bd6c297ab0f62e86b9f6e784ddfe327 and only eight state summaries; it has no candidate rows. The checked-in DS04 v2 runner is a separate static HTML/fixture method that does not execute app JS, so it cannot replace the original runtime capture for the conditional dock. The source pin d73a0f08ef8cb83b640a991b0c13bdaa6ec32c1a returned 404 from the Git blob endpoint; this does not exclude other artifact/session copies. Exact current app source blobs remain unchanged. No visual or painted-contrast result is claimed."
+        },
+        {
+          "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
+          "sha": "0a0f99c668c23c67acac8f0892a226ca0aaac14d",
+          "detail": "Local Chromium runtime capture at 0a0f99c668c23c67acac8f0892a226ca0aaac14d covers 72 states and 744 candidate occurrences across three profiles, themes, stages, scroll and dock policies. Full ancestor/bounds/slot evidence is retained in the gzip JSON, SHA-256 7905b0599885b2b7fb9a59c864f22553508a2252208a21d66bca2361fd70ce72. This does not establish painted contrast or hosted approval."
         }
       ],
-      "nextAction": "Recover the runtime CSSOM runner identified by the saved digest or recreate an equivalent exact-head runtime capture; retain per-candidate path, text, bounds, full composing ancestors and dock/slot/scroll state. Keep the result as a candidate map until separate pixel evidence; do not substitute the static DS04 fixture runner."
+      "nextAction": "Review painted pixels for the captured navigation and dock candidates, with their exact profile, theme, scroll and policy state. Preserve the local-only evidence boundary."
     },
     {
       "order": 13,
@@ -4744,6 +4749,11 @@
           "source": "Product PR #989, main production readback",
           "sha": "75df33520d70c05a927a06772beda972bdd903d4",
           "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover scoped behavior; contextual and hosted evidence remain separate."
+        },
+        {
+          "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
+          "sha": "0a0f99c668c23c67acac8f0892a226ca0aaac14d",
+          "detail": "A validated V5 presentation policy now re-synchronizes the bottom dock after asynchronous load. The local browser capture checks both the default and synthetic disabled policies across profiles; other presentation components remain separate."
         }
       ],
       "nextAction": "Continue remaining presentation components and profile-specific CSSOM contracts. The Modules list/detail topology and per-profile projections are now promoted to main with exact-head evidence."
@@ -5099,6 +5109,11 @@
           "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
           "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
           "detail": "Flow e Mobile passaram integralmente no mesmo head: Chromium/WebKit e breakpoints relevantes, projeções e retorno, foco e scroll, dock, geometria, pin/unpin, arraste, resize, transparência, gesto touch e reduced motion. Novas asserções com estimativa não vazia em loopback evitam prova de preço vacuamente indisponível e confirmam que a mudança de layout/PiP não muda estado ou significado. Também passaram Admin save/readback e invariantes V5, temas, hero mobile e oclusão de vidro. A matriz de risco existente foi ampliada sem criar workflow ou duplicar a fixture. Nenhum preview hospedado foi solicitado; main conserva versões anteriores dos dois arquivos."
+        },
+        {
+          "source": "docs/architecture/metrics/md-009-config-runtime-candidates-2026-12-17.json.gz",
+          "sha": "0a0f99c668c23c67acac8f0892a226ca0aaac14d",
+          "detail": "The runtime capture exercises default and disabled dock policies after V5 validation across three responsive profiles, themes, two stages and scroll states. This is bounded local evidence and does not replace existing layout or PiP gates."
         }
       ],
       "nextAction": "DoD de cobertura dos breakpoints e interações de risco satisfeito no destino development com integração deste pacote e readback. Reutilizar os dois gates atuais; repetir apenas diante de alterações nos inputs relevantes. Main tem versões anteriores dos testes; a promoção e execução em main não estão provadas. Não se aplica publicação a este recorte de testes."
