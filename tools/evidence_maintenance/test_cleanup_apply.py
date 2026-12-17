@@ -44,6 +44,17 @@ class CleanupApplyTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 a.load_plan(drive)
 
+    def test_plan_diagnostics_do_not_expose_artifact_identity(self):
+        entry = {**self.entry, 'artifact': {**self.i, 'sha256': 'invalid'}}
+        plan = {'schema': a.c.SCHEMA, 'state': 'review_only', 'deletion_authorized': False,
+                'inventory_complete': True, 'repo': a.r.REPO, 'candidate_count': 1,
+                'candidate_bytes': 3, 'candidates': [entry]}
+        raw = a.m.canonical(plan)
+        with self.assertRaises(a.preflight.PlanError) as caught:
+            a.preflight.validate_plan(raw, a.m.sha_bytes(raw), 1, a.r.REPO, a.c.SCHEMA)
+        self.assertEqual(caught.exception.code, 'candidate_digest')
+        self.assertNotIn(self.i['id'], str(caught.exception))
+
     def test_api_rejects_other_endpoints(self):
         api = a.ApplyAPI('test', 9999999999)
         for method, suffix in [('DELETE', '/actions/runs/123'),
