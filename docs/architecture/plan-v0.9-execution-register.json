@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T11:23:34Z",
+  "updatedAt": "2026-12-17T11:34:46Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4439,11 +4439,11 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "unknown",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -4465,9 +4465,14 @@
           "source": "app/core/private-navigation.js",
           "sha": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
           "detail": "Shared private navigation owns the logout control on Config, Admin and Access. Page controllers no longer bypass session or Identity failure handling. Real authored Admin and Access pages with bundled controllers and a synthetic Identity provider verify one revocation per attempt, retry and the allowed redirect; shared header and temporary-session tests remain separate from hosted Identity."
+        },
+        {
+          "source": "tests/private-menu-logout-browser.cjs",
+          "sha": "59d8ab9cde11ca5f5f1572c647fb02bd5b5790c9",
+          "detail": "DoD do header privado coberto no pacote integrado: três consumidores e estados anônimo, carregamento, admin, staff, negado e temporário; respostas fora de ordem, links por papel, Escape/foco, clique fora e tema. Admin e Gerenciar acessos carregam os controladores reais com Identity sintético e verificam falha, nova tentativa e uma revogação por ação. Os testes locais de autorização verificam separadamente a fronteira do servidor. O gate exato da PR é exigido antes da integração em development; Identity hospedado e promoção a main permanecem independentes."
         }
       ],
-      "nextAction": "Preserve shared private header and logout ownership across the three private routes. Continue hosted Identity and any page-owned controls separately."
+      "nextAction": "CMP-006 conclui o contrato do header privado em development após o gate e a integração deste pacote. Preservar a fronteira de autorização no servidor e avaliar promoção a main separadamente. Reabrir somente se o contrato ou os consumidores mudarem."
     },
     {
       "order": 88,
