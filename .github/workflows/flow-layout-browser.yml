@@ -25,6 +25,7 @@ on:
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/flow-layout-browser.cjs'
+      - 'tests/ci/config-painted-backdrop.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -58,6 +59,7 @@ on:
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/flow-layout-browser.cjs'
+      - 'tests/ci/config-painted-backdrop.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -124,12 +126,18 @@ jobs:
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
         run: node tests/ci/nav-flow-responsive-crossbrowser.cjs
+      - name: Verify painted navigation and dock contrast (local V5)
+        if: ${{ !inputs.target_url }}
+        env:
+          NODE_PATH: /tmp/flow-layout-tools/node_modules
+        run: node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz
       - name: Save flow layout review
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: flow-layout-browser-${{ github.run_id }}
           path: |
+            /tmp/config-painted-backdrop.json.gz
             /tmp/flow-layout-review
             /tmp/buyer-v5-review
             /tmp/admin-authored-v5.json

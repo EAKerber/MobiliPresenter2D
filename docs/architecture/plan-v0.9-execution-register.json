@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T18:26:58.598Z",
+  "updatedAt": "2026-12-17T18:36:25.601Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2775,9 +2775,14 @@
           "source": "CSS-00 current recut integrity review",
           "sha": "69afa1f1cf67cf49cae65fc58ed09a79a45a4d1f",
           "detail": "The 2026-12-02 local Config recut reports 16/17 uncertain observations per theme at 320/390/768/1366 and zero computed ratio failures, all flagged backdrop-filter. Its source commit is 485e78c38eaff6a316b1f0c0cdb478c4ab3ef59f; workingTreeRawBlobSha1 differs from canonicalGitBlobSha1, so the recut is retained as a diagnostic lead, not proof for the exact current head."
+        },
+        {
+          "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
+          "sha": "eb08ef1f7058048d5de11f7d060b8085e7d1cec0",
+          "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
-      "nextAction": "A classificação documental dos 98 registros está completa: cada linha tem classe U3, estado, rota/componente, cadeia de fundo, estado de fonte, impacto explícito em pacotes e prova pendente. Para concluir CSS-01, obter repetição limpa em exact-head atual sem candidate patch e capturar pixels somente nas regiões flow-nav/dock com backdrop-filter; comparar CSSOM e pintura. Manter CSS-01 parcial até essa prova e revisar o impacto no mapa G2/G3/G4."
+      "nextAction": "Preservar o gate local de pintura de navegação e dock. Reconciliar os demais consumidores e provas necessárias por família antes do fechamento global."
     },
     {
       "order": 44,
@@ -2913,9 +2918,14 @@
           "source": "Product issue #208 current DS04-01…16 reconciliation; Product development source readback",
           "sha": "ec3da18bed2a5d21cde3c5d1ac8ff30022c9cb61",
           "detail": "Exact development-head readback confirms relevant Admin and How-it-works sheets match main; access, Config, shared theme, Viewer and Landing have different blobs and were inspected separately. Current development file fingerprints: access/index e57b4358; access/manage 642c0055; admin/admin.css a0649f7c; admin/admin.js daf18af3; styles.css 95c0f6e0; ui-theme.css 4fe3fb02; viewer.css d7e9c48b; landing.css d2ce868c; how-it-works.css 938fb698. DS04 dispositions are recorded in the issue; no active candidate PR for CSS-05/DS-04 was found."
+        },
+        {
+          "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
+          "sha": "eb08ef1f7058048d5de11f7d060b8085e7d1cec0",
+          "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
-      "nextAction": "CSS-05 está reconciliado por subitem e por branch, mas a validação técnica continua parcial: executar/produzir prova CSSOM no DOM atual dos consumidores Admin e Configurador em light/dark, fundos compostos e estados dinâmicos. CSS-01 ainda é dependência parcial e classifica as incertezas de pintura mais amplas; preservar essa dependência, manter #208 aberto e não criar correção de CSS sem defeito runtime atual comprovado."
+      "nextAction": "A prova de pintura do Configurador cobre navegação e dock. Continuar a prova CSSOM de Admin e demais estados compostos aplicáveis."
     },
     {
       "order": 48,
@@ -5239,9 +5249,14 @@
           "source": "tests/flow-layout-browser.cjs",
           "sha": "1518f6fd15633091a9a999c6247652be2ce8d72c",
           "detail": "A fixture V5 local comprova display, visibilidade, área e ausência de overflow horizontal do painel de acabamentos, amostras, puxadores, pacotes e toggle de rodapé nos perfis side-rail, stacked e compact. O teste existente preserva os contratos semânticos e de estado. A prova CSSOM é limitada à fixture local."
+        },
+        {
+          "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
+          "sha": "eb08ef1f7058048d5de11f7d060b8085e7d1cec0",
+          "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
-      "nextAction": "A extensão de geometria/foco foi promovida na #1012. Validar a prova CSSOM no head de development e promover seletivamente a main."
+      "nextAction": "Geometria e foco foram promovidos em #1012 e CSSOM de acabamentos em #1014. Validar o gate de pintura no head exato antes da promoção seletiva."
     },
     {
       "order": 95,

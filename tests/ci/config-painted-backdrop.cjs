@@ -74,6 +74,11 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
   require("node:fs").writeFileSync(path,require("node:zlib").gzipSync(Buffer.from(JSON.stringify(report)+"\n")));
   const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,step:s.step,scroll:s.scroll})));
   if(!rows.length || states.length!==24)throw Error("Incomplete painted sample");
+  for(const theme of ["light","dark"])for(const surface of ["navigation","dock"]){
+   if(!rows.some(r=>r.theme===theme&&r.surface===surface&&r.samples>0))throw Error("Missing painted coverage: "+theme+"/"+surface);
+  }
+  const failures=rows.filter(r=>!r.samples||!Number.isFinite(r.min)||r.min<r.threshold);
+  if(failures.length)throw Error("Painted backdrop contrast below threshold: "+JSON.stringify(failures.slice(0,8)));
   console.log(JSON.stringify({states:states.length,rows:rows.length,below:rows.filter(x=>x.min<x.threshold).length,worst:rows.sort((a,b)=>a.min-b.min).slice(0,8).map(({text,min,max,threshold,width,theme,surface})=>({text,min,max,threshold,width,theme,surface})),path}));
  }finally{if(browser)await browser.close();server.kill()}
 })().catch(e=>{console.error(e);process.exitCode=1});
