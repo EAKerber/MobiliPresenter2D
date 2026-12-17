@@ -147,7 +147,11 @@ const server = http.createServer(async (req, res) => {
 async function main() {
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   const base = "http://127.0.0.1:" + server.address().port;
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    ...(process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH
+      ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {})
+  });
   try {
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
     const errors = [];
@@ -199,8 +203,28 @@ async function main() {
     await cocoa.press("Tab");
     await itemBase.fill("1234.56");
     await itemBase.press("Tab");
+    let releasePut, sawPut;
+    const heldPut = new Promise(resolve => { releasePut = resolve; });
+    const requestedPut = new Promise(resolve => { sawPut = resolve; });
+    await page.route("**/api/configuration", async route => {
+      if (route.request().method() === "PUT") {
+        sawPut();
+        await heldPut;
+      }
+      await route.continue();
+    });
     await page.locator("#saveButton").click();
+    await requestedPut;
+    try {
+      assert.equal(await itemBase.isDisabled(), true, "draft inputs cannot change while publication is pending");
+      assert.equal(await type.isDisabled(), true, "pricing type cannot change while publication is pending");
+      assert.equal(await page.locator("#editorPanel").getAttribute("aria-busy"), "true");
+    } finally {
+      releasePut();
+    }
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    await page.unroute("**/api/configuration");
+    assert.equal(await itemBase.isEnabled(), true, "draft inputs are restored after publication");
     assert.equal(lastPut.schemaVersion, administrationV5.SCHEMA, "native v5 payload, never flattened");
     assert.equal(lastPut.pricing.roles.frontFinishAdjustment.cocoa.type, "amount");
     assert.equal(lastPut.pricing.roles.itemBase["module-01"].type, "amount");

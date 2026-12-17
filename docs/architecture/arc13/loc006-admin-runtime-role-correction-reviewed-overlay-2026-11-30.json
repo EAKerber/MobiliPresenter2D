@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
-      "sha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72"
+      "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
+      "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "90eefe884c8650c1",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
         "line": 1237,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "96627977c6a2d374",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
         "line": 1101,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "f8e1f285dd15ecaa",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
         "line": 1120,
         "column": 49,
         "sink": "property:textContent",
@@ -103,5 +103,17 @@
         "rationale": "This heading combines a fixed UI suffix and structural separator with title from materialTargetOptions, which may include a V5 handle name. This follows the role-only treatment used for other fixed summaries; title remains dynamic product data."
       }
     }
-  ]
+  ],
+  "sourceRevalidation": {
+    "source": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
+      "sha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72"
+    },
+    "current": {
+      "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
+      "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
+    },
+    "scope": "Selected occurrence IDs, source lines, expressions, owners and routes match the prior reviewed source. The change adds a temporary publication lock and leaves text producers and sinks unchanged. Original dispositions and review receipt remain unchanged."
+  }
 }

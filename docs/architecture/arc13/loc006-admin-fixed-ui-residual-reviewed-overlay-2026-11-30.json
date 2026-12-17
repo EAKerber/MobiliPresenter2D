@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
-      "sha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72"
+      "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
+      "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "0495bbbcd7357a26",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
         "line": 55,
         "column": 3,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "568567b4a7afc549",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
         "line": 732,
         "column": 5,
         "sink": "property:textContent",
@@ -70,7 +70,7 @@
       "id": "24637d91b061c34a",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72",
+        "sourceSha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea",
         "line": 1363,
         "column": 11,
         "sink": "property:textContent",
@@ -86,5 +86,17 @@
         "rationale": "The pinned pricing contract closes valid types to amount and percentage, and the pinned UI catalog labels both. The raw-value fallback is unreachable under this contract; re-review if the contract adds a type."
       }
     }
-  ]
+  ],
+  "sourceRevalidation": {
+    "source": "app/admin/admin.js",
+    "previous": {
+      "gitBlob": "f74a585dc3e29135bb66993edeeda3ed2addc339",
+      "sha256": "5c2734b3093d7f06f79d50268c45d125f420e94a7c8607e4d9a43bedc2ab1f72"
+    },
+    "current": {
+      "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
+      "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
+    },
+    "scope": "Selected occurrence IDs, source lines, expressions, owners and routes match the prior reviewed source. The change adds a temporary publication lock and leaves text producers and sinks unchanged. Original dispositions and review receipt remain unchanged."
+  }
 }
