@@ -4588,7 +4588,7 @@
         {
           "source": "Product PR #947 integrated at 6a2076723da57cfcf4b6fe68adc133d535c99d56; exact-source local readback",
           "sha": "50bad1884f4c977fb446ff7a17abe986950d50d7",
-          "detail": "A suíte prioritária executa drift negativo em cópias mínimas independentes, verifica bytes ativos e limpeza em finally. O gate de #947 passou no head exato. Em 17/12, os blobs exatos executaram localmente 13/13 testes em development e 6/6 na main. A revisão dos 131 arquivos de teste de development distinguiu saídas de relatórios e fixtures temporárias de escrita no código ativo. Interrupção abrupta pode deixar arquivos temporários, sem restaurar o checkout. A auditoria integral de escritores da main permanece aberta."
+          "detail": "A suíte prioritária executa drift negativo em cópias mínimas independentes, verifica bytes ativos e limpeza em finally. O gate de #947 passou no head exato. Em 17/12, os blobs exatos executaram localmente 13/13 testes em development e 6/6 na main. A revisão dos 131 arquivos de teste de development distinguiu saídas de relatórios e fixtures temporárias de escrita no código ativo. Interrupção abrupta pode deixar arquivos temporários, sem restaurar o checkout. Na main, a leitura estática dos 77 arquivos de teste não encontrou alteração direta de fontes ativas. Execuções indiretas e gates de publicação permanecem separados."
         }
       ],
       "nextAction": "Manter a prova negativa isolada em development e reabrir se surgirem novos escritores de fontes. Auditar separadamente os demais escritores da main antes de marcar esse destino concluído."
