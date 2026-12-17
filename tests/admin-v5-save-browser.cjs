@@ -1597,6 +1597,57 @@ async function main() {
     assert.deepEqual(current, expectedObjectSelectionReadback);
     console.log("M2D_ADMIN_OBJECT_SWITCH_DRAFT_PRESERVATION PASS");
 
+    // DOM-009 / CMP-017: authored hierarchy labels and presentation survive
+    // re-rendering, reordering, one explicit V5 save and a fresh readback.
+    const beforeHierarchyAuthoring = structuredClone(current);
+    const hierarchyWriteCount = putCount;
+    const expectedHierarchyAuthoring = structuredClone(beforeHierarchyAuthoring);
+    const authoredStage = expectedHierarchyAuthoring.stages.find(stage => stage.id === "finishes");
+    const authoredGroup = authoredStage.groups.find(group => group.id === "stone");
+    const authoredSection = authoredGroup.sections.find(section => section.id === "stone-packages");
+    assert.ok(authoredSection && authoredStage.groups.length > 1);
+    const nextComponent = authoredSection.component === "choice-cards" ? "choice-grid" : "choice-cards";
+    const nextSpan = authoredGroup.columnSpan === 1 ? 2 : 1;
+    await page.locator('[data-admin-tab="stages"]').click();
+    await page.locator('[data-stage-label="finishes"]').fill("");
+    await page.locator('[data-stage-enabled="finishes"]').setChecked(!authoredStage.enabled);
+    assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "", "stage availability preserves the incomplete label");
+    await page.locator('[data-group-label="finishes|stone"]').fill("Grupo de pedra");
+    await page.locator('[data-section-label="finishes|stone|stone-packages"]').fill("Pacotes de pedra");
+    await page.locator('[data-section-component="finishes|stone|stone-packages"]').selectOption(nextComponent);
+    await page.locator('[data-group-span="finishes|stone"]').selectOption(String(nextSpan));
+    await page.locator('[data-stage-label="finishes"]').fill("Acabamentos autorais");
+    await page.locator('[data-move-hierarchy-group="finishes|stone|1"]').click();
+    assert.equal(putCount, hierarchyWriteCount, "hierarchy edits remain in the draft");
+    assert.deepEqual(current, beforeHierarchyAuthoring, "hierarchy edits cannot mutate stored V5");
+    authoredStage.label = "Acabamentos autorais";
+    authoredStage.enabled = !authoredStage.enabled;
+    authoredGroup.label = "Grupo de pedra";
+    authoredGroup.columnSpan = nextSpan;
+    authoredSection.label = "Pacotes de pedra";
+    authoredSection.component = nextComponent;
+    const groupIndex = authoredStage.groups.indexOf(authoredGroup);
+    [authoredStage.groups[groupIndex], authoredStage.groups[groupIndex + 1]] =
+      [authoredStage.groups[groupIndex + 1], authoredStage.groups[groupIndex]];
+    const hierarchyCandidate = administrationV5.normalize(expectedHierarchyAuthoring);
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(putCount, hierarchyWriteCount + 1, "hierarchy authoring uses one explicit save");
+    assert.deepEqual(lastPut, hierarchyCandidate, "the V5 candidate preserves all unrelated fields");
+    assert.deepEqual(current, administrationV5.normalize({ ...hierarchyCandidate, revision: beforeHierarchyAuthoring.revision + 1 }));
+    await page.reload({ waitUntil: "networkidle" });
+    await page.locator('[data-admin-tab="stages"]').click();
+    assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "Acabamentos autorais");
+    assert.equal(await page.locator('[data-group-label="finishes|stone"]').inputValue(), "Grupo de pedra");
+    assert.equal(await page.locator('[data-section-label="finishes|stone|stone-packages"]').inputValue(), "Pacotes de pedra");
+    assert.equal(await page.locator('[data-section-component="finishes|stone|stone-packages"]').inputValue(), nextComponent);
+    assert.equal(await page.locator('[data-group-span="finishes|stone"]').inputValue(), String(nextSpan));
+    assert.deepEqual(await page.locator('[data-hierarchy-stage="finishes"] [data-hierarchy-group]').evaluateAll(
+      groups => groups.map(group => group.dataset.hierarchyGroup)
+    ), authoredStage.groups.map(group => group.id), "group order survives fresh readback");
+    assert.equal(putCount, hierarchyWriteCount + 1, "fresh readback does not write");
+    console.log("M2D_ADMIN_HIERARCHY_AUTHORING_ROUNDTRIP PASS");
+
     // TST-021 / CMP-017: an empty optional stage stays disabled and explains why.
     await page.locator('[data-admin-tab="stages"]').click();
     const emptyAvailabilityPolicy = await page.evaluate(() =>
