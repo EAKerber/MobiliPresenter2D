@@ -41,8 +41,15 @@ class LegacyUX04(unittest.TestCase):
         p=self.p
         old=assertions(Path("docs/reconciliation/ux04-main-authority/legacy/tests/flow-layout-browser.cjs").read_text(encoding="utf-8"))
         now=assertions(Path("tests/flow-layout-browser.cjs").read_text(encoding="utf-8"))
+        snapshot=p["observedDevelopmentFlowSnapshot"]
+        flow_path="tests/flow-layout-browser.cjs"
+        self.assertEqual(git("rev-parse",snapshot["sha"]+":"+flow_path),snapshot["blob"])
+        frozen=assertions(subprocess.check_output(["git","show",snapshot["sha"]+":"+flow_path],text=True,encoding="utf-8"))
+        self.assertEqual(len(frozen),snapshot["assertionCount"])
         missing=[x for x in old if x not in now]
-        self.assertEqual((len(old),len(now),len(missing)),(29,216,6))
+        self.assertEqual(len(old),p["browserAssertionCounts"]["historicalFlow"])
+        self.assertEqual(missing,[x for x in old if x not in frozen])
+        self.assertEqual(len(missing),p["browserAssertionCounts"]["missingLiteral"])
         self.assertTrue(any("desktop module detail and list start on the same row" in x for x in missing))
         self.assertTrue(any("wide Services renders peer sections on one row" in x for x in missing))
         self.assertTrue(any("narrow Modules collapses detail then list vertically" in x for x in missing))

@@ -51,6 +51,7 @@ const PAGE_COPY_POINTERS={
   "copy.viewer.shell.eyebrow":"/viewer/shell/eyebrow",
   "copy.viewer.shell.heading":"/viewer/shell/heading",
   "copy.viewer.shell.instruction":"/viewer/shell/instruction",
+  "copy.viewer.state.javascriptRequired":"/viewer/state/javascriptRequired",
   "copy.home.footer.environmentsLink":"/home/footer/environmentsLink"
  },
  "architecture/pages/root.page.html":{

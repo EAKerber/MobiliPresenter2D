@@ -184,10 +184,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await noScriptPage.goto(baseUrl + "/admin-test.html", { waitUntil: "domcontentloaded" });
   assert.equal(await noScriptPage.title(), "Administração — Casa em Módulos");
   assert.equal(await noScriptPage.getByRole("heading", { name: "Painel administrativo" }).count(), 1);
-  assert.equal(await noScriptPage.getByLabel("E-mail").count(), 1);
-  assert.equal(await noScriptPage.getByLabel("Senha", { exact: true }).count(), 1);
-  assert.equal(await noScriptPage.getByRole("button", { name: "Mostrar senha" }).count(), 1);
-  assert.equal(await noScriptPage.getByRole("button", { name: "Entrar" }).count(), 1);
+  assert.equal(await noScriptPage.locator("noscript p").isVisible(), true, "script-free admin explains the requirement");
+  assert.equal(await noScriptPage.locator("#loginForm").isVisible(), false, "unusable login form is hidden without scripts");
+  assert.equal(await noScriptPage.getByRole("button", { name: "Mostrar senha" }).count(), 0);
+  assert.equal(await noScriptPage.getByRole("button", { name: "Entrar" }).count(), 0);
   await noScriptContext.close();
   const authPage = await browser.newPage();
   await authPage.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html?logged-out=1", { waitUntil: "networkidle" });

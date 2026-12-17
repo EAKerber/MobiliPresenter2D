@@ -6,12 +6,12 @@
     "offsetUnit": "unicode-codepoints",
     "generator": {
       "path": "scripts/compile-primary-pages.mjs",
-      "gitBlobSha": "c9eb3e15225a184c0a5001145447945db8cdd9b2"
+      "gitBlobSha": "a6f3d298064e47206e7c3bb92e3779c0f2f5782f"
     }
   },
   "copyCatalog": {
     "path": "app/core/ui-copy.js",
-    "gitBlobSha": "56d2e6f0cceb45222c0913770635de6ee82a2828",
+    "gitBlobSha": "7a3d19e3baa06a35a6dfb94f3f20a91b4a36515e",
     "schema": "M2DUIStringCatalog/1",
     "locale": "pt-BR"
   },
@@ -4411,8 +4411,8 @@
       "route": "/viewer/",
       "source": "architecture/pages/viewer.page.html",
       "output": "app/viewer/index.html",
-      "sourceGitBlobSha": "40126d07a9e49a32f826869b8bba045e13020fa5",
-      "outputGitBlobSha": "9d13881f51108876d815865014f480bf0248fc4a",
+      "sourceGitBlobSha": "ddc00910ec1278d30ce2419d6a21e117583f668e",
+      "outputGitBlobSha": "c346b1e929f426e16551bff64122c09385b6cecf",
       "sourceMap": {
         "segments": [
           {
@@ -4928,7 +4928,7 @@
           {
             "output": {
               "start": 2374,
-              "end": 2489
+              "end": 2402
             },
             "transform": "copy",
             "origin": {
@@ -4936,14 +4936,48 @@
               "path": "architecture/pages/viewer.page.html",
               "range": {
                 "start": 2481,
-                "end": 2596
+                "end": 2509
               }
             }
           },
           {
             "output": {
-              "start": 2489,
-              "end": 2504
+              "start": 2402,
+              "end": 2471
+            },
+            "transform": "catalog-key-substitution",
+            "origin": {
+              "kind": "catalog-key",
+              "path": "app/core/ui-copy.js",
+              "pointer": "/viewer/state/javascriptRequired",
+              "template": {
+                "path": "architecture/pages/viewer.page.html",
+                "range": {
+                  "start": 2509,
+                  "end": 2549
+                }
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2471,
+              "end": 2591
+            },
+            "transform": "copy",
+            "origin": {
+              "kind": "page",
+              "path": "architecture/pages/viewer.page.html",
+              "range": {
+                "start": 2549,
+                "end": 2669
+              }
+            }
+          },
+          {
+            "output": {
+              "start": 2591,
+              "end": 2606
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -4953,31 +4987,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2596,
-                  "end": 2618
+                  "start": 2669,
+                  "end": 2691
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2504,
-              "end": 2523
+              "start": 2606,
+              "end": 2625
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2618,
-                "end": 2637
+                "start": 2691,
+                "end": 2710
               }
             }
           },
           {
             "output": {
-              "start": 2523,
-              "end": 2545
+              "start": 2625,
+              "end": 2647
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -4987,24 +5021,24 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2637,
-                  "end": 2674
+                  "start": 2710,
+                  "end": 2747
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2545,
-              "end": 3575
+              "start": 2647,
+              "end": 3677
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2674,
-                "end": 3704
+                "start": 2747,
+                "end": 3777
               }
             }
           }
