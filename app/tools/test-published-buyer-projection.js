@@ -82,6 +82,13 @@ const badComponent = structuredClone(v5);
 badComponent.stages[0].groups[0].sections[0].component = "unknown-renderer";
 assert.throws(() => prepare(badComponent, runtime));
 
+const mismatchedView = structuredClone(v5);
+mismatchedView.presentationPolicy.stageViews.modules.views[0].component = "toggle-list";
+assert.throws(() => prepare(mismatchedView, runtime), /view component behavior mismatch/,
+  "a published view cannot change the behavior of its source section");
+assert.throws(() => buyerProjection.project(mismatchedView, runtime), /view component behavior mismatch/,
+  "the Buyer projection rejects the mismatched authored policy");
+
 const brokenHierarchy = structuredClone(v5);
 brokenHierarchy.stages[0].groups[0].sections[0].itemIds = [];
 assert.throws(() => prepare(brokenHierarchy, runtime));
