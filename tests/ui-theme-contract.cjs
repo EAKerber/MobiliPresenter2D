@@ -296,6 +296,16 @@ for (const file of shells) {
   if (file === "app/access/index.html") continue;
   assert(html.includes('href="/branding/favicon.ico"'), file + " favicon");
   assert(html.includes('href="/branding/apple-touch-icon.png"'), file + " apple touch icon");
+  if (file === "app/config/index.html") {
+    assert(html.includes('class="brand__logo brand__logo--light" src="/branding/logo-light-380.png"') &&
+      html.includes('class="brand__logo brand__logo--dark" src="/branding/logo-dark-380.png"'),
+      "Configurator owns separate approved light and dark logos");
+    assert(html.includes('.private-header--config .brand__logo--dark { display: none; }') &&
+      html.includes('html[data-theme="dark"] .private-header--config .brand__logo--light { display: none; }') &&
+      html.includes('html[data-theme="dark"] .private-header--config .brand__logo--dark { display: block; }'),
+      "Configurator displays exactly the logo for its header theme");
+    continue;
+  }
   assert(html.includes("data-brand-variant"), file + " proper brand logo");
   assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
   const brandImages = [...html.matchAll(/<img\b[^>]*\bdata-brand-variant\b[^>]*>/gi)];
@@ -308,9 +318,6 @@ for (const file of shells) {
       file + " brand image " + index + " initially matches the light palette before theme bootstrap");
   }
 }
-const configShell = read("app/config/index.html");
-assert(configShell.includes('data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png"'),
-  "Configurator starts with the light-theme logo fallback");
 const themeCSS = read("app/ui-theme.css");
 const adminCSS = read("app/admin/admin.css");
 const configCSS = read("app/styles.css");
