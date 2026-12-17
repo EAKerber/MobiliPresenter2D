@@ -25,7 +25,7 @@ test("staff cannot write administration while admin can",()=>{
  assert.equal(canUseInternalPages(admin),true);
 });
 test("temporary verified-grant shape authorizes buyer only",()=>{
- const temporarySession={id:"session-id",grant_id:"grant-id",expires_at:"2099-01-01T00:00:00Z"};
+ const temporarySession={id:"session-id",grant_id:"grant-id",scope:"config",expires_at:"2099-01-01T00:00:00Z"};
  assert.equal(canUseConfigurator({user:null,temporarySession}),true);
  assert.equal(canManageAdministration(null),false);
  assert.equal(canUseInternalPages(null),false);
