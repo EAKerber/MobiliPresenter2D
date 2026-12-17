@@ -396,6 +396,10 @@
         {
           "path": "app/how-it-works/index.html",
           "blobSha": "dbc07569aa15c06095a24f2f9d1da6943ff2ac23"
+        },
+        {
+          "path": "app/landing/landing.css",
+          "blobSha": "9bf2bf06a7a6117e40e57c5ca6b985caa761cec2"
         }
       ],
       "consumers": [
@@ -420,6 +424,10 @@
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
           "blobSha": "42f999735d199d88da4e5ff3f4a179eb930516b2"
+        },
+        {
+          "path": "tests/home-hero-phone-geometry-browser.cjs",
+          "blobSha": "9a1b7c5f15d3dcdcfb527d508540d65a9bc73b70"
         }
       ],
       "workflows": [
@@ -1409,6 +1417,10 @@
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
           "blobSha": "8f88f4d28f0a819269805410a1671d5868cd7be4"
+        },
+        {
+          "path": "tests/home-hero-phone-geometry-browser.cjs",
+          "blobSha": "9a1b7c5f15d3dcdcfb527d508540d65a9bc73b70"
         }
       ],
       "workflows": [

@@ -227,12 +227,51 @@ async function fullscreenKeyboardActions(page, buttonSelector, targetSelector) {
   return { entered, exited };
 }
 
+// The hero entrance and the CTA hover both use transform. A completed
+// entrance must release that property so the declared hover can take effect.
+async function verifyHeroActionHover(browser, origin) {
+  for (const theme of ["light", "dark"]) {
+    for (const motion of ["no-preference", "reduce"]) {
+      const page = await browser.newPage({ viewport: { width: 1366, height: 900 },
+        colorScheme: theme, reducedMotion: motion, serviceWorkers: "block" });
+      try {
+        await page.route("**/*", route => new URL(route.request().url()).origin === origin
+          ? route.continue() : route.abort());
+        await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+        const action = page.locator(".hero-copy > .button-dark");
+        await action.evaluate(async element => {
+          await Promise.all(element.getAnimations().map(animation => animation.finished));
+        });
+        const offset = () => {
+          const transform = getComputedStyle(document.querySelector(".hero-copy > .button-dark")).transform;
+          return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+        };
+        assert.equal(await page.evaluate(offset), 0, theme + " " + motion + " resting position");
+        const waitOffset = target => page.waitForFunction(expected => {
+          const transform = getComputedStyle(document.querySelector(".hero-copy > .button-dark")).transform;
+          const y = transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+          return Math.abs(y - expected) < 0.1;
+        }, target, { timeout: 1500 });
+        await action.hover();
+        await waitOffset(-2);
+        await page.mouse.move(0, 0);
+        await waitOffset(0);
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
+      } finally {
+        await page.close();
+      }
+    }
+  }
+  console.log("HOME_HERO_ACTION_HOVER_PASS", JSON.stringify({ themes: ["light", "dark"], motion: ["normal", "reduced"] }));
+}
+
 async function main() {
   await fs.promises.mkdir(reportDir, { recursive: true });
   const origin = await startServer();
   const browser = await chromium.launch({ headless: true });
   const results = [];
   try {
+    await verifyHeroActionHover(browser, origin);
     for (const width of [390, 516, 1024, 1366]) {
       const page = await browser.newPage({
         viewport: { width, height: 900 },
