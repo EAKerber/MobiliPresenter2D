@@ -13,6 +13,22 @@
       homeLinkAriaLabel: "Casa em Módulos, início",
       logoAlt: "Casa em Módulos"
     }),
+    accessManagement: Object.freeze({
+      empty: "Nenhum acesso registrado.",
+      revoked: "Revogado",
+      expired: "Expirado",
+      redeemed: "Resgatado · expira {expires}",
+      pending: "Pendente · expira {expires}",
+      revoke: "Revogar",
+      revokeFailed: "Não foi possível revogar agora. Tente novamente.",
+      loadFailed: "Não foi possível carregar os acessos. Verifique a configuração do serviço.",
+      signingIn: "Entrando…",
+      loginFailed: "Não foi possível entrar. Confira seus dados e tente novamente.",
+      sending: "Enviando…",
+      sent: "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.",
+      unavailable: "O envio ainda não está configurado neste ambiente.",
+      sendFailed: "Não foi possível enviar o link. Verifique o email e tente novamente."
+    }),
     accessConfirmation: Object.freeze({
       invalid: "Este link não contém um token válido. Solicite um novo acesso à equipe.",
       found: "Link encontrado. Confirme para resgatar o acesso.",
