@@ -72,6 +72,7 @@ jobs:
         run: |
           python tests/arc13_line_ending_normalization_test.py
           node --test tests/technical-drawings-copy.test.cjs
+          node --test tests/configurator-copy-contract.test.cjs
       - name: Confirm the generated report remains tracked
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Verify authoritative static-page source and catalog contracts
@@ -134,6 +135,17 @@ jobs:
             assert.equal(source.consumerRefs[0].sink, 'helper:setMessage');
             assert.equal(source.consumerRefs[0].flow, 'bounded-custom-error-to-admin-status');
             assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/admin']);
+          }
+          for (const group of ['moduleDetail', 'selectionState', 'summary', 'customStage']) {
+            const prefix = 'configurator.' + group + '.';
+            const sources = inventory.sourceEntries.filter(entry => entry.source === 'app/core/ui-copy.js' && entry.valuePath?.startsWith(prefix));
+            assert.deepEqual(sources.map(entry => entry.valuePath).sort(),
+              Object.keys(require('./app/core/ui-copy.js').configurator[group]).map(key => prefix + key).sort());
+            for (const source of sources) {
+              assert.equal(source.consumerRefs?.length, 1, source.valuePath + ' has one indexed consumer');
+              assert.equal(source.consumerRefs[0].flow, group === 'moduleDetail' ? 'bounded-catalog-copy-to-config-module-detail' : 'bounded-catalog-copy-to-config-selection-summary');
+              assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
+            }
           }
           const viewerDetailHeadingSources = inventory.sourceEntries.filter((entry) =>
             entry.source === 'app/core/ui-copy.js'
