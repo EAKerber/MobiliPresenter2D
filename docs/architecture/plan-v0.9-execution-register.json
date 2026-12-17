@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T04:18:05.000Z",
+  "updatedAt": "2026-12-17T04:29:00.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4542,14 +4542,20 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "PR #929, isolated local ARC-03C source-authority run",
+          "sha": "50bad1884f4c977fb446ff7a17abe986950d50d7",
+          "detail": "Prioritized HTML and manifest drift now run concurrently in independent minimal temporary copies. The real compiler rejects drift and unsafe sources; snapshots verify originals and copied inputs, absence of invalid outputs and cleanup. Local node test run passed 8/8 and reported copy cost. This covers the prioritized suite only. Hosted exact-head gate and other potential writers remain to be reconciled."
+        }
+      ],
+      "nextAction": "Validate the exact hosted browser gate for #929, retain the isolated negative proofs, and finish the inventory of other file-writing tests and interruption risks. Keep partial until the complete applicable scope and destination evidence are confirmed."
     },
     {
       "order": 97,
