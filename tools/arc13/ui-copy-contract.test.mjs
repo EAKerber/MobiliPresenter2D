@@ -223,6 +223,15 @@ test("every current parameterized catalog leaf matches actual consumer argument 
       }
     }
   }
+  // The finish formatter has a bounded catalog scope and validates its lookup separately.
+  const finishCalls = readSource("app/app.js").filter(node =>
+    node.type === "CallExpression" && node.callee.name === "finishCopy");
+  for (const call of finishCalls) {
+    const [key, fallback, values] = call.arguments;
+    assert.equal(typeof key.value, "string", "finish copy key must be static");
+    report("configurator.finishSwatches." + key.value, values ? objectKeys(values) : [],
+      "app/app.js", fallback.value);
+  }
   assert.deepEqual([...coverage.keys()].sort(), [...templates.keys()].sort(),
     "all parameterized catalog leaves must have a verified consumer signature; add a bounded resolver only when genuinely needed");
   console.log("M2D_UI_COPY_PARAMETER_CONTRACT " + JSON.stringify({
@@ -423,4 +432,29 @@ test("configurator compact stage keys match the normalized stage-kind contract",
   const localizedKinds = STAGE_KINDS.filter(kind => kind !== "custom");
   assert.deepEqual(Object.keys(catalog.configurator.stageNavigation.compactLabels).sort(), [...localizedKinds].sort());
   for (const kind of localizedKinds) catalogValue(catalog, "configurator.stageNavigation.compactLabels." + kind, "stage", true);
+});
+
+test("configurator finish copy matches its catalog, fallbacks and parameter names", () => {
+  const catalog = require("../../app/core/ui-copy.js").configurator.finishSwatches;
+  const ast = readSource("app/app.js");
+  const helper = ast.find(node => node.type === "FunctionDeclaration" && node.id?.name === "finishCopy");
+  assert(helper, "finish copy formatter exists");
+  const lookup = [...nodes(helper)].find(node => node.type === "CallExpression" && node.callee.name === "uiCopy");
+  assert(lookup && lookup.arguments[0].type === "BinaryExpression" &&
+    lookup.arguments[0].left.value === "configurator.finishSwatches." &&
+    lookup.arguments[0].right.name === "key" && lookup.arguments[1].name === "fallback",
+    "finish formatter reads the declared catalog scope");
+  const replacement = [...nodes(helper)].find(isReplace);
+  assert(replacement, "finish formatter substitutes named values");
+  const supported = replaceParameters(replacement.arguments[0]);
+  const calls = ast.filter(node => node.type === "CallExpression" && node.callee.name === "finishCopy");
+  const keys = calls.map(call => call.arguments[0].value);
+  assert.deepEqual([...new Set(keys)].sort(), Object.keys(catalog).sort(), "all finish copy keys have consumers");
+  for (const call of calls) {
+    const [key, fallback, values] = call.arguments;
+    assert.equal(fallback.value, catalog[key.value], key.value + " preserves the pt-BR fallback");
+    const params = values ? objectKeys(values) : [];
+    assert.deepEqual(params, placeholderNames(catalog[key.value]), key.value + " parameters");
+    assert(params.every(name => supported.includes(name)), key.value + " formatter supports its parameters");
+  }
 });

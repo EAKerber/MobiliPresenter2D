@@ -355,9 +355,29 @@ async function main() {
       const retainedAssociationChoice = page.locator('.module-detail__local-finish-options [data-local-finish-id="' + localFinish.id + '"]');
       assert.equal(await retainedAssociationChoice.count(), 1,
         "local finish remains available for its retained module association");
+      const finishLabel = catalog.options.finishes.find(item => item.id === localFinish.id).publicLabel;
+      const moduleTitle = catalog.modules.find(item => item.entityId === retainedAssociationModuleId).title;
+      assert.equal(await retainedAssociationChoice.getAttribute("aria-label"),
+        "Aplicar " + finishLabel + " somente em " + moduleTitle, "local name identifies its module");
+      assert.equal(await fallbackSwatch.getAttribute("aria-label"),
+        "Aplicar " + catalog.options.finishes.find(item => item.id === fallbackFinish.id).publicLabel + " ao conjunto",
+        "global name identifies the full composition");
       await retainedAssociationChoice.click();
       assert.equal(await retainedAssociationChoice.getAttribute("aria-pressed"), "true",
         "retained local finish remains selectable in its module detail");
+      assert.equal(await fallbackSwatch.getAttribute("aria-pressed"), "true",
+        "selecting a local finish preserves the global choice");
+      const visual = locator => locator.evaluate(element => {
+        const style = getComputedStyle(element);
+        return Object.fromEntries(["width", "height", "borderRadius", "borderStyle", "borderWidth", "boxShadow"].map(key => [key, style[key]]));
+      });
+      assert.deepEqual(await visual(retainedAssociationChoice), await visual(fallbackSwatch),
+        "selected global and local swatches share their visual contract");
+      await page.locator('#moduleList [data-select-entity="' + removedAssociationModuleId + '"]').click();
+      assert.equal(await removedAssociationChoice.count(), 0, "local selection does not leak to another module");
+      await page.locator('#moduleList [data-select-entity="' + retainedAssociationModuleId + '"]').click();
+      assert.equal(await retainedAssociationChoice.getAttribute("aria-pressed"), "true",
+        "local finish is retained when returning to the module");
       console.log("M2D_BUYER_FINISH_AVAILABILITY PASS");
       return {
         disabledGlobalAbsent: true,
