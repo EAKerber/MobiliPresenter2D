@@ -11,7 +11,7 @@ function deferred() {
   const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
   return { promise, resolve, reject };
 }
-function harness() {
+function harness(theme) {
   const elements = new Map();
   function element() {
     return {
@@ -39,7 +39,7 @@ function harness() {
       requests.push({ path, options, ...pending });
       return pending.promise;
     },
-    window: { location: { replace() {} } }, Date, Set,
+    window: { CASA_UI_THEME: theme, location: { replace() {} } }, Date, Set,
   });
   return {
     byId, initial, requests,
@@ -115,4 +115,23 @@ test("an old grant submission cannot reset or announce in a new session", async 
   assert.equal(resets, 0);
   assert.equal(h.byId("managerStatus").textContent, "");
   assert.equal(h.byId("managerPanel").hidden, true);
+});
+
+test("management statuses resolve catalog copy without changing grant data or errors", async () => {
+  const catalogSource = await readFile(new URL("../../app/core/ui-copy.js", import.meta.url), "utf8");
+  const catalog = new Function("module", "window", catalogSource + "; return module.exports;")({ exports: {} }, {});
+  const seen = [];
+  const h = harness({ getCopy(path) { const key = path.split(".").at(-1); seen.push(key); return catalog.accessManagement[key]; } });
+  h.auth(admin);
+  h.respond(0, [grant("buyer@example.test")]);
+  await tick();
+  const item = h.byId("grantList").children[0];
+  assert.equal(item.children[0].children[0].textContent, "buyer@example.test");
+  assert.equal(item.children[0].children[1].textContent, catalog.accessManagement.pending.replace("{expires}", new Date("2099-01-01T00:00:00Z").toLocaleString("pt-BR")));
+  const revoke = item.children[1];
+  const pendingRevoke = revoke.listeners.click();
+  h.requests[1].reject(new Error("private transport detail"));
+  await pendingRevoke;
+  assert.equal(h.byId("managerStatus").textContent, catalog.accessManagement.revokeFailed);
+  assert.ok(seen.includes("pending") && seen.includes("revokeFailed"));
 });

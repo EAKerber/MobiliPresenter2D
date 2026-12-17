@@ -9,15 +9,15 @@
   }
 
   if (!token) {
-    status.textContent = "Este link não contém um token válido. Solicite um novo acesso à equipe.";
+    status.textContent = copy("accessConfirmation.invalid", "Este link não contém um token válido. Solicite um novo acesso à equipe.");
     return;
   }
 
-  status.textContent = "Link encontrado. Confirme para resgatar o acesso.";
+  status.textContent = copy("accessConfirmation.found", "Link encontrado. Confirme para resgatar o acesso.");
   button.hidden = false;
   button.addEventListener("click", async () => {
     button.disabled = true;
-    status.textContent = "Validando o acesso…";
+    status.textContent = copy("accessConfirmation.validating", "Validando o acesso…");
     try {
       const response = await fetch("/api/access/redeem", {
         method: "POST",
@@ -28,11 +28,12 @@
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.ok) throw new Error("invalid_or_expired_link");
-      status.textContent = "Acesso confirmado. Abrindo o configurador…";
+      status.textContent = copy("accessConfirmation.confirmed", "Acesso confirmado. Abrindo o configurador…");
       window.location.assign("/config/");
     } catch {
-      status.textContent = "Não foi possível validar este link. Solicite um novo acesso à equipe.";
+      status.textContent = copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.");
       button.hidden = true;
     }
   });
+  function copy(path, fallback) { return window.CASA_UI_THEME?.getCopy(path, fallback) ?? fallback; }
 })();
