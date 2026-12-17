@@ -209,10 +209,10 @@ const knownErrorConsumerTargets = new Map([
     useStatus: "active",
     consumerLinkStatus: "manual-consumer-review",
     consumerConfidence: "conditional",
-    consumerEvidence: ["Exact chain: admin.js:1427 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1376; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1696. The normal published payload is non-null, so keep this conditional and diagnostic."],
+    consumerEvidence: ["Exact chain: admin.js:1467 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1416; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1760. The normal published payload is non-null, so keep this conditional and diagnostic."],
     target: {
       source: "app/admin/admin.js",
-      line: 1696,
+      line: 1760,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-admin-load-settings-to-set-message",
@@ -221,7 +221,7 @@ const knownErrorConsumerTargets = new Map([
 ]);
 const knownManualErrorReviews = new Map([
   ["app/app.js::47", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
-  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
+  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1779 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
   ...[23, 24, 25, 26, 27, 28].map((line) => [`app/core/administration-v5.js::${line}`, { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Module-initialization dependency guard; no bounded catch or UI message sink for this thrown literal."], classificationHints: ["module-dependency-diagnostic"] }]),
   ["app/core/administration-v5.js::164", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The fallback in projectedLegacyPricing() is reached only when toV4() has no explicit legacy-pricing argument; both current call sites pass one, and no current Product runtime caller invokes toV4() without it."], classificationHints: ["dormant-error-fallback"] }],
   ["app/core/browser-compat.js::6", { classification: "system-message", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Compatibility-polyfill TypeError for an invalid nullish argument; no bounded UI consumer or message sink is associated with the polyfill error."], classificationHints: ["system-contract-error"] }],
@@ -241,7 +241,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1696,
+      line: 1760,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
@@ -294,7 +294,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper.",
     target: {
       source: "app/admin/admin.js",
-      line: 1696,
+      line: 1760,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
