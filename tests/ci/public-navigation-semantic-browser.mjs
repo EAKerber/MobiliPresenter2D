@@ -25,11 +25,52 @@ const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name)
 const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
 let passed=0;
 
+// The landing hint owns its startup timeout and repeating timer. Exercise both
+// interaction orders using the browser clock without waiting for real timers.
+async function verifyLandingHintLifecycle(browser,engineName){
+  for(const interactBeforeStart of [true,false]){
+    const context=await browser.newContext({viewport:{width:390,height:844},
+      reducedMotion:"no-preference",serviceWorkers:"block"});
+    try{
+      await context.route("**/*",route=>{
+        const url=new URL(route.request().url());
+        return url.protocol==="data:"||url.origin===new URL(BASE).origin
+          ?route.continue():route.abort("blockedbyclient");
+      });
+      const page=await context.newPage();
+      await page.clock.install({time:new Date("2026-01-01T00:00:00Z")});
+      await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
+      const response=await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" landing loads");
+      await page.evaluate(()=>{
+        const set=window.setInterval.bind(window),clear=window.clearInterval.bind(window);
+        const active=new Set();
+        window.__hintIntervals=active;
+        window.setInterval=(callback,delay,...args)=>{
+          const id=set(callback,delay,...args);
+          if(delay===10000)active.add(id);
+          return id;
+        };
+        window.clearInterval=id=>{active.delete(id);clear(id);};
+      });
+      if(interactBeforeStart)
+        await page.evaluate(()=>document.dispatchEvent(new Event("pointerdown",{bubbles:true})));
+      await page.clock.runFor(800);
+      assert.equal(await page.evaluate(()=>window.__hintIntervals.size),interactBeforeStart?0:1,
+        engineName+" hint timer respects interaction before startup");
+      await page.evaluate(()=>document.dispatchEvent(new Event("pointerdown",{bubbles:true})));
+      assert.equal(await page.evaluate(()=>window.__hintIntervals.size),0,
+        engineName+" interaction stops the running hint timer");
+    }finally{await context.close();}
+  }
+}
+
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
   const browser=await engine.launch(options);
   try{
+    await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){
         const id=[engineName,path,width,theme].join("|");
@@ -280,6 +321,73 @@ for(const [engineName,engine] of ENGINES){
             assert.deepEqual(await cards.evaluateAll(items=>items.slice(0,2).map(
               e=>e.getAttribute("aria-expanded"))),["false","true"],
               id+" selecting another card collapses previous");
+            const detail=page.locator("#economyDetail");
+            if([390,768,1366].includes(width)){
+              const detailGeometry=()=>page.evaluate(()=> {
+                const grid=document.querySelector(".economy-grid");
+                const items=[...grid.querySelectorAll("[data-economy]")];
+                const panel=document.querySelector("#economyDetail");
+                const active=items.findIndex(item=>item.getAttribute("aria-expanded")==="true");
+                const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+                const rowEnd=items[Math.min(items.length-1,Math.ceil((active+1)/columns)*columns-1)];
+                const gridRect=grid.getBoundingClientRect(),panelRect=panel.getBoundingClientRect();
+                return {active,columns,count:document.querySelectorAll("#economyDetail").length,
+                  hidden:panel.hidden,afterRowEnd:panel.parentElement===grid&&panel.previousElementSibling===rowEnd,
+                  insideGrid:panelRect.left>=gridRect.left-1&&panelRect.right<=gridRect.right+1,
+                  belowRow:panelRect.top>=rowEnd.getBoundingClientRect().bottom-1,
+                  expanded:items.map(item=>item.getAttribute("aria-expanded"))};
+              });
+              const assertPanelAfterActiveRow=async activeIndex=>{
+                const geometry=await detailGeometry();
+                assert.equal(geometry.count,1,id+" one shared panel remains");
+                assert.equal(geometry.hidden,false,id+" selected detail remains visible");
+                assert.equal(geometry.active,activeIndex,id+" selected card matches panel content");
+                assert.equal(geometry.afterRowEnd,true,id+" panel follows the active card row");
+                assert.equal(geometry.insideGrid,true,id+" panel stays within the grid");
+                assert.equal(geometry.belowRow,true,id+" panel stays below the active row");
+                assert.deepEqual(geometry.expanded,Array.from({length:6},(_,i)=>String(i===activeIndex)),
+                  id+" only the active card is expanded");
+                assert.equal(await detail.locator("h3").innerText(),await cards.nth(activeIndex).locator("h3").innerText(),
+                  id+" detail heading matches the active card");
+                return geometry;
+              };
+              const waitForPanelRow=()=>page.waitForFunction(()=> {
+                const grid=document.querySelector(".economy-grid");
+                const panel=document.querySelector("#economyDetail");
+                const items=[...grid.querySelectorAll("[data-economy]")];
+                const index=items.findIndex(item=>item.getAttribute("aria-expanded")==="true");
+                const columns=getComputedStyle(grid).gridTemplateColumns.trim().split(/\s+/).length;
+                const rowEnd=items[Math.min(items.length-1,Math.ceil((index+1)/columns)*columns-1)];
+                return index>=0&&panel.parentElement===grid&&panel.previousElementSibling===rowEnd;
+              },null,{timeout:4000});
+              const initialRow=await assertPanelAfterActiveRow(1);
+              assert.ok(initialRow.columns>=1&&initialRow.columns<6,id+" representative grid has multiple rows");
+              const nextRowIndex=Math.ceil(2/initialRow.columns)*initialRow.columns;
+              await cards.nth(nextRowIndex).click();
+              await assertPanelAfterActiveRow(nextRowIndex);
+              await cards.last().click();
+              await assertPanelAfterActiveRow(5);
+              await cards.last().click();
+              assert.equal(await detail.isVisible(),false,id+" clicking the active card closes the panel");
+              assert.deepEqual(await cards.evaluateAll(items=>items.map(
+                e=>e.getAttribute("aria-expanded"))),Array(6).fill("false"),
+                id+" closing the panel clears every expanded state");
+              await cards.first().focus();
+              await page.keyboard.press("Space");
+              await assertPanelAfterActiveRow(0);
+              assert.equal(await cards.first().evaluate(element=>document.activeElement===element),true,
+                id+" keyboard activation retains focus on the control");
+              await page.setViewportSize({width:width===390?1366:390,height:844});
+              await waitForPanelRow();
+              await assertPanelAfterActiveRow(0);
+              await page.setViewportSize({width,height:844});
+              await waitForPanelRow();
+              await assertPanelAfterActiveRow(0);
+              await page.keyboard.press("Enter");
+              assert.equal(await detail.isVisible(),false,id+" Enter closes the panel after resizing");
+              assert.equal(await cards.first().evaluate(element=>document.activeElement===element),true,
+                id+" closing with the keyboard retains focus");
+            }
           }
           assert.deepEqual(errors,[],id+" no uncaught public script errors");
           passed++;
