@@ -2182,10 +2182,10 @@ saveButton.addEventListener("click", async () => {
       if (response.status === 401 || response.status === 403) {
         throw new Error(publicationCopy.publishForbidden);
       }
-      if (response.status === 409) {
+      if (response.status === 409 && payload?.error !== "readback_etag_mismatch") {
         throw new Error(publicationCopy.publishConflict);
       }
-      if (!response.ok) throw new Error(payload?.message || payload?.error || publicationCopy.hierarchyPublishFallback);
+      if (!response.ok) throw new Error(payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing" ? publicationCopy.publicationOutcomeUnknown : payload?.error === "published_configuration_unavailable" ? publicationCopy.configurationReadFailed : payload?.message || payload?.error || publicationCopy.hierarchyPublishFallback);
       if (JSON.stringify(payload) !== JSON.stringify(expected)) {
         throw new Error(publicationCopy.hierarchyWriteMismatch);
       }
@@ -2250,11 +2250,11 @@ saveButton.addEventListener("click", async () => {
       body: JSON.stringify(projection.value)
     });
     if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.publishForbidden);
-    if (response.status === 409) throw new Error(publicationCopy.publishConflict);
+    if (response.status === 409) { const conflict = await response.clone().json().catch(() => null); if (conflict?.error !== "readback_etag_mismatch") throw new Error(publicationCopy.publishConflict); }
     const payload = await response.json().catch(() => null);
-    if (!response.ok) {
+    if (!response.ok) { if (payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing") throw new Error(publicationCopy.publicationOutcomeUnknown);
       if (payload?.error === "hierarchy_publication_required") throw new Error(publicationCopy.hierarchyCheckpointBlocked);
-      throw new Error(payload?.message || publicationCopy.compatiblePayloadRejected);
+      throw new Error(payload?.error === "published_configuration_unavailable" ? publicationCopy.configurationReadFailed : payload?.message || publicationCopy.compatiblePayloadRejected);
     }
     model = hierarchyCore.upgrade(payload, configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
     publishedSource = structuredClone(payload);

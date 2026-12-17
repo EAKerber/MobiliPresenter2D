@@ -1,3 +1,5 @@
+import { ACCESS_SCOPE } from "./constants.mjs";
+
 export function identityRoles(user) {
   const roles = [
     ...(Array.isArray(user?.roles) ? user.roles : []),
@@ -24,5 +26,5 @@ export function canUseInternalPages(user) {
 
 export function canUseConfigurator({ user, temporarySession } = {}) {
   return canUseInternalPages(user)
-    || Boolean(temporarySession?.id && temporarySession?.grant_id && temporarySession?.expires_at);
+    || Boolean(temporarySession?.id && temporarySession?.grant_id && temporarySession?.expires_at && temporarySession.scope === ACCESS_SCOPE);
 }

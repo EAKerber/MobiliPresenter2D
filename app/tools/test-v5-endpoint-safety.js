@@ -25,7 +25,10 @@ const v3 = configuration.normalizeConfiguratorSettings(
   configuration.createDefaultAdministration(defaults, catalog, priceBook, scene),
   catalog, priceBook, scene
 );
+assert.deepEqual(legacyAdminFallback.objectAssets["module-01"], v3.objectAssets["module-01"]);
 const v5 = administrationV5.upgrade(v3, configuration, flow, catalog, priceBook, scene, hierarchyDefaults);
+// A schema-discriminator probe, not a claim to reconstruct an authentic V4 document.
+const v4Probe = { ...structuredClone(v3), schemaVersion: "ConfiguratorAdministration2D 4.0" };
 
 function makeStore(initial) {
   let value = initial == null ? null : structuredClone(initial);
@@ -88,6 +91,7 @@ async function main() {
   const identityFailure = Symbol("mock_identity_unavailable");
   const siteStore = makeStore(v3);
   const previewStore = makeStore(v3);
+  let overrideStore = null;
   let siteOpens = 0;
   let previewOpens = 0;
   globalThis.__v5ReadinessHarness = {
@@ -99,12 +103,9 @@ async function main() {
     getDeployStore(options) {
       previewOpens++;
       assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
-      return previewStore;
+      return overrideStore || previewStore;
     },
-    async getUser() {
-      if (viewer === identityFailure) throw new Error("identity fixture unavailable");
-      return viewer;
-    },
+    async getUser() { if (viewer === identityFailure) throw new Error("identity fixture unavailable"); return viewer; },
     configCore: configuration, administrationV5, publishedReader, v5Migration,
     v5Inspection, v5NormalSave, flow, hierarchyDefaults, legacyStageRepair, publicationPreflight,
     defaults, catalog, priceBook, scene,
@@ -126,26 +127,33 @@ async function main() {
       return { status: response.status, body: await response.json() };
     };
 
-    const anonymousRead = await invoke("GET", "/api/configuration");
-    assert.equal(anonymousRead.status, 401, "raw configuration GET is private");
+    assert.deepEqual(await invoke("GET", "/api/configuration"), { status: 401, body: { error: "unauthorized" } });
+    assert.deepEqual(await invoke("PUT", "/api/configuration", v3), { status: 401, body: { error: "unauthorized" } });
     assert.equal(previewOpens, 0, "unauthorized reads must not open a Blob store");
     viewer = { id: "staff-1", roles: ["staff"] };
-    const staffRead = await invoke("GET", "/api/configuration");
-    assert.equal(staffRead.status, 403, "staff cannot read the administrative raw configuration API");
+    for (const method of ["GET", "PUT"]) {
+      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
+        { status: 403, body: { error: "forbidden" } });
+    }
     assert.equal(previewOpens, 0, "staff-denied reads must not open a Blob store");
+    // CP-PUBLIC-03a: a role claim without a principal identifier must never
+    // authorize raw reads OR mutations. Both endpoints share the same policy.
+    viewer = { roles: ["admin"] };
+    assert.deepEqual(await invoke("GET", "/api/configuration"),
+      { status: 403, body: { error: "forbidden" } });
+    assert.deepEqual(await invoke("PUT", "/api/configuration", v3),
+      { status: 403, body: { error: "forbidden" } });
+    assert.equal(previewOpens, 0, "claims without principal ID must not open Blob");
+
+    // Unavailable Identity must fail closed with a stable 503 JSON response,
+    // without resolving a store or trying to write anything.
     viewer = identityFailure;
     for (const method of ["GET", "PUT"]) {
       assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
         { status: 503, body: { error: "identity_unavailable" } });
     }
     assert.equal(previewOpens, 0, "identity failure must not open Blob");
-    viewer = null;
-    viewer = { roles: ["admin"] };
-    for (const method of ["GET", "PUT"]) {
-      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
-        { status: 403, body: { error: "forbidden" } });
-    }
-    assert.equal(previewOpens, 0, "role claims without a principal ID must not open Blob");
+
     viewer = { id: "admin-1", roles: ["admin"] };
     const adminRead = await invoke("GET", "/api/configuration");
     assert.equal(adminRead.status, 200);
@@ -185,15 +193,75 @@ async function main() {
     assert.equal(previewOpens, opensBeforeAdmin);
     assert.equal(previewStore.writes, 0);
 
+    // These request-local rejections must not acquire or touch either store.
+    const beforeInvalid = { previewOpens, siteOpens, reads: previewStore.reads, writes: previewStore.writes };
+    const rejectBody = async (body, expected, headers = {}) => {
+      const response = await endpoint.default(new Request("https://unit-test.invalid/api/configuration", {
+        method: "PUT", headers: { "Content-Type": "application/json", ...headers }, body
+      }), previewContext);
+      assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
+      assert.deepEqual({ status: response.status, body: await response.json() }, expected);
+    };
+    await rejectBody("{not-json", { status: 400, body: { error: "invalid_json" } });
+    await rejectBody("{}", { status: 413, body: { error: "payload_too_large" } },
+      { "Content-Length": String(64 * 1024 + 1) });
+    const multiByteBody = JSON.stringify({ fixture: "é".repeat(33 * 1024) });
+    assert.ok(multiByteBody.length < 64 * 1024 && new TextEncoder().encode(multiByteBody).byteLength > 64 * 1024);
+    await rejectBody(multiByteBody, { status: 413, body: { error: "payload_too_large" } });
     const disabled = await invoke("PUT", "/api/configuration", v5,
       previewContext, { "X-Configuration-Operation": "publish-v5-migration" });
     assert.equal(disabled.status, 410, "the one-time migration is permanently retired");
     assert.equal(disabled.body.error, "v5_migration_retired");
-    assert.equal(previewStore.writes, 0);
+    assert.deepEqual({ previewOpens, siteOpens, reads: previewStore.reads, writes: previewStore.writes }, beforeInvalid,
+      "invalid or retired requests must not acquire or touch storage");
 
     const prematureV5 = await invoke("PUT", "/api/configuration", v5);
     assert.notEqual(prematureV5.status, 200, "ordinary PUT cannot create v5 while stored v3");
     assert.equal(previewStore.writes, 0);
+    const beforeV4 = previewStore.value;
+    const prematureV4 = await invoke("PUT", "/api/configuration", v4Probe);
+    assert.equal(prematureV4.status, 422, "stored V3 cannot be replaced through a V4 publication");
+    assert.equal(prematureV4.body.error, "hierarchy_publication_required");
+    assert.equal(previewStore.writes, 0);
+    assert.deepEqual(previewStore.value, beforeV4, "the valid V3 recovery source is retained");
+
+    const legacyWriteStore = makeStore(v3);
+    const sparseLegacyPayload = structuredClone(v3);
+    sparseLegacyPayload.objectAssets = { "module-01": { imageAsset: "assets/partial-module-01.png" } };
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness,
+      getDeployStore: () => legacyWriteStore
+    };
+    const legacyWriteEndpoint = await import("data:text/javascript;base64," +
+      Buffer.from(moduleSource + "\n// sparse-v3-write").toString("base64"));
+    const legacyWriteResponse = await legacyWriteEndpoint.default(
+      new Request("https://unit-test.invalid/api/configuration", {
+        method: "PUT", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(sparseLegacyPayload)
+      }), previewContext
+    );
+    const legacyWriteBody = await legacyWriteResponse.json();
+    const module01SceneEntity = scene.entities.find((entity) => entity.id === "module-01");
+    assert.equal(legacyWriteResponse.status, 200, JSON.stringify(legacyWriteBody));
+    assert.deepEqual(legacyWriteBody.objectAssets["module-01"], {
+      imageAsset: "assets/partial-module-01.png",
+      detailImageAsset: module01SceneEntity.asset,
+      maskAsset: module01SceneEntity.maskAsset
+    }, "legacy V3 saves restore omitted scene-owned object assets");
+    assert.deepEqual(legacyWriteBody.objectAssets["module-02"], v3.objectAssets["module-02"],
+      "legacy V3 saves retain scene defaults for omitted object records");
+    assert.equal(legacyWriteStore.writes, 1);
+    assert.equal(legacyWriteBody.revision, v3.revision + 1, "legacy recovery advances only the V3 revision");
+    const recoveredV3 = await legacyWriteEndpoint.default(
+      new Request("https://unit-test.invalid/api/configuration", { method: "GET" }), previewContext
+    );
+    assert.equal(recoveredV3.status, 200);
+    assert.deepEqual(await recoveredV3.json(), legacyWriteBody, "the retained V3 recovery path reads back the saved document");
+    assert.equal(legacyWriteStore.writes, 1);
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness,
+      getDeployStore: () => previewStore
+    };
 
     // A migration may land after the legacy source was read and before its write.
     // The old V3 editor must never replace the newer V5 document.
@@ -272,82 +340,6 @@ async function main() {
     assert.equal(siteOpens, 1, "only explicit production mock context opens site store");
     assert.equal(siteStore.writes, 0);
 
-    // Preserve the approved historical GET fallback, but never use fallback
-    // defaults as source data for a PUT after missing or invalid v3 storage.
-    const assertLegacyFallback = async (store, name, expectedError) => {
-      globalThis.__v5ReadinessHarness = {
-        ...globalThis.__v5ReadinessHarness,
-        getDeployStore: () => store
-      };
-      const fallbackModule = await import("data:text/javascript;base64," +
-        Buffer.from(moduleSource + "\n// legacy-fallback-" + name).toString("base64"));
-      const send = async (method, body) => {
-        const response = await fallbackModule.default(
-          new Request("https://unit-test.invalid/api/configuration", {
-            method,
-            headers: method === "PUT" ? { "Content-Type": "application/json" } : {},
-            body: method === "PUT" ? JSON.stringify(body) : undefined
-          }),
-          previewContext
-        );
-        return { status: response.status, body: await response.json() };
-      };
-      viewer = { id: "admin-1", roles: ["admin"] };
-      const read = await send("GET");
-      assert.equal(read.status, 200, name + " GET keeps historical resilience");
-      assert.deepEqual(read.body, legacyAdminFallback, name + " GET preserves the approved Admin fallback exactly");
-      assert.deepEqual(await send("PUT", v3), expectedError, name + " PUT rejects fallback source");
-      assert.equal(store.writes, 0, name + " fallback source must never be persisted");
-    };
-    await assertLegacyFallback(makeStore(null), "missing", {
-      status: 409, body: { error: "published_configuration_missing" }
-    });
-    const invalidV3 = structuredClone(v3);
-    invalidV3.stages = null;
-    await assertLegacyFallback(makeStore(invalidV3), "invalid-v3", {
-      status: 409, body: { error: "stored_configuration_invalid", code: "invalid_v3" }
-    });
-
-    // Malformed, unsupported, and metadata-invalid stored values fail closed on
-    // GET and PUT. These cases are distinct from the approved legacy V3 fallback.
-    const assertInvalidStoredState = async (store, name, getCode, putCode = getCode) => {
-      globalThis.__v5ReadinessHarness = {
-        ...globalThis.__v5ReadinessHarness,
-        getDeployStore: () => store
-      };
-      const stateEndpoint = await import("data:text/javascript;base64," +
-        Buffer.from(moduleSource + "\n// invalid-stored-state-" + name).toString("base64"));
-      const send = async (method) => {
-        const response = await stateEndpoint.default(
-          new Request("https://unit-test.invalid/api/configuration", {
-            method,
-            headers: method === "PUT" ? { "Content-Type": "application/json" } : {},
-            body: method === "PUT" ? JSON.stringify(v5) : undefined
-          }),
-          previewContext
-        );
-        return { status: response.status, body: await response.json() };
-      };
-      assert.deepEqual(await send("GET"), {
-        status: 422, body: { error: "stored_configuration_invalid", code: getCode }
-      }, name + " GET fails closed");
-      assert.deepEqual(await send("PUT"), {
-        status: 409, body: { error: "stored_configuration_invalid", code: putCode }
-      }, name + " PUT fails closed");
-      assert.equal(store.writes, 0, name + " invalid source must not be replaced");
-    };
-
-    await assertInvalidStoredState(
-      makeRawStore("{not-json"), "malformed-json", "invalid_stored_json"
-    );
-    await assertInvalidStoredState(
-      makeRawStore(JSON.stringify(v3), ""), "invalid-metadata", "invalid_blob_metadata"
-    );
-    await assertInvalidStoredState(
-      makeStore({ ...v3, schemaVersion: "ConfiguratorAdministration2D 9.0" }),
-      "unknown-schema", "unsupported_stored_schema"
-    );
-
     // Test native v5 editing only with an already-v5 preview store. The real
     // migration stays OFF and no production site-wide store is changed.
     const nativeV5Store = makeStore(v5);
@@ -383,19 +375,174 @@ async function main() {
     const downgrade = await sendV5("PUT", v3);
     assert.equal(downgrade.status, 409);
     assert.equal(nativeV5Store.writes, 1, "v3 downgrade cannot overwrite stored v5");
+    const v4Downgrade = await sendV5("PUT", v4Probe);
+    assert.deepEqual(v4Downgrade, { status: 409, body: { error: "schema_downgrade_forbidden" } });
+    assert.equal(nativeV5Store.writes, 1, "V4 cannot overwrite stored V5");
+    assert.deepEqual(nativeV5Store.value, saved.body, "V4 rejection preserves the entire V5 document");
     // Historic v3-only operations must be unable to mutate a v5 store.
     const handleRepair = await sendV5("PUT", v3, "persist-handles-all");
     assert.equal(handleRepair.status, 422);
     assert.equal(handleRepair.body.error, "unsupported_configuration_operation");
     assert.equal(nativeV5Store.writes, 1, "legacy handles repair cannot write stored v5");
 
+    const readsBeforeRetiredMigration = nativeV5Store.reads;
     const oldMigration = await sendV5("PUT", v3, "publish-v5-migration");
     assert.equal(oldMigration.status, 410);
     assert.equal(oldMigration.body.error, "v5_migration_retired");
     assert.equal(nativeV5Store.writes, 1, "retired migration operation cannot write stored v5");
+    assert.equal(nativeV5Store.reads, readsBeforeRetiredMigration, "retired migration does not read stored V5");
 
     const afterLegacyAttempts = await sendV5("GET");
     assert.deepEqual(afterLegacyAttempts.body, saved.body, "v5 document must remain identical after all rejected legacy operations");
+    // An invalid stored v5 document must fail closed at the HTTP boundary.
+    // It must not be normalized into plausible defaults or overwritten.
+    const invalidV5 = structuredClone(v5);
+    invalidV5.stages = null;
+    const invalidV5Store = makeStore(invalidV5);
+    globalThis.__v5ReadinessHarness = {
+      ...globalThis.__v5ReadinessHarness,
+      getDeployStore: () => invalidV5Store
+    };
+    const invalidEndpoint = await import("data:text/javascript;base64," +
+      Buffer.from(moduleSource + "\n// invalid-v5-fixture").toString("base64"));
+    const sendInvalid = async (method, body) => {
+      const response = await invalidEndpoint.default(
+        new Request("https://unit-test.invalid/api/configuration", {
+          method,
+          headers: { "Content-Type": "application/json" },
+          body: body === undefined ? undefined : JSON.stringify(body)
+        }),
+        previewContext
+      );
+      return { status: response.status, body: await response.json() };
+    };
+    assert.deepEqual(await sendInvalid("GET"), {
+      status: 422, body: { error: "stored_configuration_invalid", code: "invalid_v5" }
+    });
+    const invalidWrite = await sendInvalid("PUT", v5);
+    assert.deepEqual(invalidWrite, {
+      status: 409, body: { error: "stored_configuration_invalid", code: "invalid_v5" }
+    });
+    assert.equal(invalidV5Store.writes, 0, "invalid stored v5 must not be replaced");
+
+    // Missing and invalid legacy V3 retain the approved read-only Admin fallback.
+    // Malformed/unsupported data and V5 remain fail-closed; fallback never permits a write.
+    const assertStoredState = async (store, name, expectedGet, expectedPut) => {
+      viewer = { id: "admin-1", roles: ["admin"] };
+      globalThis.__v5ReadinessHarness = {
+        ...globalThis.__v5ReadinessHarness,
+        getDeployStore: () => store
+      };
+      const stateEndpoint = await import("data:text/javascript;base64," +
+        Buffer.from(moduleSource + "\n// stored-state-" + name).toString("base64"));
+      const send = async (method, body) => {
+        const response = await stateEndpoint.default(
+          new Request("https://unit-test.invalid/api/configuration", {
+            method,
+            headers: method === "PUT" ? { "Content-Type": "application/json" } : {},
+            body: method === "PUT" ? JSON.stringify(body) : undefined
+          }),
+          previewContext
+        );
+        return { status: response.status, body: await response.json() };
+      };
+      assert.deepEqual(await send("GET"), expectedGet, name + " GET");
+      for (const body of [v3, v5]) {
+        assert.deepEqual(await send("PUT", body), expectedPut, name + " PUT " + body.schemaVersion);
+      }
+      assert.equal(store.writes, 0, name + " source must not be replaced");
+    };
+
+    const missingStore = makeStore(null);
+    await assertStoredState(
+      missingStore, "missing",
+      { status: 200, body: legacyAdminFallback },
+      { status: 409, body: { error: "published_configuration_missing" } }
+    );
+
+    const malformedStore = makeRawStore("{not-json");
+    await assertStoredState(
+      malformedStore, "malformed-json",
+      { status: 422, body: { error: "stored_configuration_invalid", code: "invalid_stored_json" } },
+      { status: 409, body: { error: "stored_configuration_invalid", code: "invalid_stored_json" } }
+    );
+
+    const badMetadataStore = makeRawStore(JSON.stringify(v3), "");
+    await assertStoredState(
+      badMetadataStore, "invalid-metadata",
+      { status: 422, body: { error: "stored_configuration_invalid", code: "invalid_blob_metadata" } },
+      { status: 409, body: { error: "stored_configuration_invalid", code: "invalid_blob_metadata" } }
+    );
+
+    const unknownSchemaStore = makeStore({ ...v3, schemaVersion: "ConfiguratorAdministration2D 9.0" });
+    await assertStoredState(
+      unknownSchemaStore, "unknown-schema",
+      { status: 422, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } },
+      { status: 409, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } }
+    );
+
+    const v4Store = makeStore(v4Probe);
+    await assertStoredState(
+      v4Store, "unsupported-v4",
+      { status: 422, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } },
+      { status: 409, body: { error: "stored_configuration_invalid", code: "unsupported_stored_schema" } }
+    );
+    assert.deepEqual(v4Store.value, v4Probe, "unsupported V4 is not silently normalized or replaced");
+
+    const invalidV3 = structuredClone(v3);
+    invalidV3.stages = null;
+    const invalidV3Store = makeStore(invalidV3);
+    await assertStoredState(
+      invalidV3Store, "invalid-v3",
+      { status: 200, body: legacyAdminFallback },
+      { status: 409, body: { error: "stored_configuration_invalid", code: "invalid_v3" } }
+    );
+
+    // The body limit applies to the actual UTF-8 payload even without a
+    // Content-Length header, before any configuration read or write.
+    const oversized = structuredClone(v5);
+    oversized.largeFixture = "x".repeat(65 * 1024);
+    const readsBeforeOversized = invalidV5Store.reads;
+    const tooLarge = await sendInvalid("PUT", oversized);
+    assert.deepEqual(tooLarge, { status: 413, body: { error: "payload_too_large" } });
+    assert.equal(invalidV5Store.writes, 0, "oversized payload must not write");
+    assert.equal(invalidV5Store.reads, readsBeforeOversized, "oversized payload must not read");
+
+    // Storage failures never expose provider details or trigger an automatic retry.
+    viewer = { id: "admin-1", roles: ["admin"] };
+    overrideStore = { async getWithMetadata() { throw new Error("private provider detail"); } };
+    for (const method of ["GET", "PUT"]) {
+      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
+        { status: 503, body: { error: "published_configuration_unavailable" } });
+    }
+    for (const initial of [v3, v5]) {
+      const backing = makeStore(initial);
+      let reads = 0;
+      overrideStore = {
+        async getWithMetadata(...args) {
+          reads++;
+          if (reads === (initial === v5 ? 3 : 2)) throw new Error("private readback detail");
+          return backing.getWithMetadata(...args);
+        },
+        async setJSON(...args) { return backing.setJSON(...args); }
+      };
+      assert.deepEqual(await invoke("PUT", "/api/configuration", initial),
+        { status: 503, body: { error: "publication_outcome_unknown" } });
+      assert.equal(backing.writes, 1, "a failed readback must not repeat the write");
+      const uncertain = makeStore(initial);
+      overrideStore = {
+        async getWithMetadata(...args) { return uncertain.getWithMetadata(...args); },
+        async setJSON(...args) {
+          await uncertain.setJSON(...args);
+          throw new Error("private write detail");
+        }
+      };
+      assert.deepEqual(await invoke("PUT", "/api/configuration", initial),
+        { status: 503, body: { error: "publication_outcome_unknown" } });
+      assert.equal(uncertain.writes, 1, "an uncertain write must not be repeated");
+    }
+    overrideStore = null;
+
     console.log("v5 endpoint preview/admin/storage isolation: PASS");
   } finally {
     delete globalThis.__v5ReadinessHarness;

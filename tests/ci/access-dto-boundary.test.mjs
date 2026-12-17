@@ -92,7 +92,7 @@ test("buyer API denies before Blob and only trusts verified sessions", async () 
     sessionDown = true;
     assert.deepEqual(await request(), { status: 503, body: { error: "access_store_unavailable" } });
     sessionDown = false;
-    session = { id: "session", grant_id: "grant", expires_at: "future_from_verified_store" };
+    session = { id: "session", grant_id: "grant", scope: "config", expires_at: "future_from_verified_store" };
     assert.equal((await request()).status, 200, "only DB-verified session permits buyer read");
     assert.equal(previewOpens, 1);
     assert.equal(prodOpens, 0);
