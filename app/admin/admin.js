@@ -1868,10 +1868,13 @@ stagesList.addEventListener("input", (event) => {
 stagesList.addEventListener("change", (event) => {
   const enabled = event.target.closest("[data-stage-enabled]");
   if (enabled) {
-    const candidate = structuredClone(model);
-    const stage = candidate.stages.find((item) => item.id === enabled.dataset.stageEnabled);
-    if (stage) stage.enabled = enabled.checked;
-    commitHierarchy(candidate);
+    const stage = model.stages.find((item) => item.id === enabled.dataset.stageEnabled);
+    const required = stage && ["modules", "summary"].includes(stage.kind || stage.id);
+    if (!stage || (required && !enabled.checked) || (enabled.checked && !stageItemIds(stage).length)) {
+      if (stage) enabled.checked = stage.enabled;
+      return;
+    }
+    stage.enabled = enabled.checked;
     renderAdminTabs();
     return;
   }

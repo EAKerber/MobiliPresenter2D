@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
-      "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      "gitBlob": "dfb9dc156049fef912d93d85feb95b079c47413e",
+      "sha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc",
+        "sourceSha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc",
+        "sourceSha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc",
+        "sourceSha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -156,6 +156,19 @@
       },
       "selectedCount": 3,
       "scope": "Selected source lines, text expressions, owners and routes remain identical. Only draft handling for hierarchy width and component changed outside the reviewed text sinks."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+        "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      },
+      "current": {
+        "gitBlob": "dfb9dc156049fef912d93d85feb95b079c47413e",
+        "sha256": "26c1e446fbcc3003eed3bdafa020120b9d52b6e8516844cdd9062d3fa2b28406"
+      },
+      "selectedCount": 3,
+      "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks."
     }
   ]
 }

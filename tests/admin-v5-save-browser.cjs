@@ -1610,6 +1610,8 @@ async function main() {
     const nextSpan = authoredGroup.columnSpan === 1 ? 2 : 1;
     await page.locator('[data-admin-tab="stages"]').click();
     await page.locator('[data-stage-label="finishes"]').fill("");
+    await page.locator('[data-stage-enabled="finishes"]').setChecked(!authoredStage.enabled);
+    assert.equal(await page.locator('[data-stage-label="finishes"]').inputValue(), "", "stage availability preserves the incomplete label");
     await page.locator('[data-group-label="finishes|stone"]').fill("Grupo de pedra");
     await page.locator('[data-section-label="finishes|stone|stone-packages"]').fill("Pacotes de pedra");
     await page.locator('[data-section-component="finishes|stone|stone-packages"]').selectOption(nextComponent);
@@ -1619,6 +1621,7 @@ async function main() {
     assert.equal(putCount, hierarchyWriteCount, "hierarchy edits remain in the draft");
     assert.deepEqual(current, beforeHierarchyAuthoring, "hierarchy edits cannot mutate stored V5");
     authoredStage.label = "Acabamentos autorais";
+    authoredStage.enabled = !authoredStage.enabled;
     authoredGroup.label = "Grupo de pedra";
     authoredGroup.columnSpan = nextSpan;
     authoredSection.label = "Pacotes de pedra";
