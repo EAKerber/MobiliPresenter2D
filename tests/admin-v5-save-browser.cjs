@@ -164,6 +164,12 @@ async function main() {
       "native v5 settings announce the validated published state");
 
     await page.locator('[data-admin-tab="stages"]').click();
+    // Expand a real hierarchy disclosure to measure its rendered options.
+    const contrastDetails = page.locator(".hierarchy-choice-options")
+      .filter({ has: page.locator('.hierarchy-choice-option[data-available="true"]') }).first();
+    assert.ok(await contrastDetails.count(), "fixture has a hierarchy with available choices");
+    const wasOpen = await contrastDetails.evaluate((details) => details.open);
+    if (!wasOpen) await contrastDetails.locator("summary").click();
     // Read computed pairs from the actual V5 editor in both supported themes.
     const initialTheme = await page.evaluate(() => window.CASA_UI_THEME.getMode());
     try {
@@ -180,7 +186,10 @@ async function main() {
             const c = rgb.map((v) => { const n = v / 255; return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; });
             return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
           };
-          return [".stage-card__number", ".hierarchy-name", ".hierarchy-choice-options summary"].map((selector) => {
+          return [".stage-card__number", ".hierarchy-name", ".hierarchy-choice-options summary",
+            ".admin-tab.is-active", ".admin-tab:not(.is-active)",
+            'details[open] .hierarchy-choice-option[data-available="true"]',
+            'details[open] .hierarchy-choice-option[data-available="true"] small'].map((selector) => {
             const el = [...document.querySelectorAll(selector)].find((node) => {
               const s = getComputedStyle(node), b = node.getBoundingClientRect();
               return s.visibility === "visible" && b.width > 0 && b.height > 0;
@@ -197,6 +206,7 @@ async function main() {
             return { selector, uncertain, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
           });
         });
+        console.log("M2D_ADMIN_EDITOR_CONTRAST", theme, JSON.stringify(pairs));
         for (const pair of pairs) {
           assert.ok(!pair.missing && !pair.uncertain, theme + " " + pair.selector + " has a measurable solid surface");
           assert.ok(pair.ratio >= 4.5, theme + " " + pair.selector + " contrast " + pair.ratio);
@@ -204,6 +214,7 @@ async function main() {
       }
     } finally {
       await page.evaluate((mode) => window.CASA_UI_THEME.setMode(mode), initialTheme);
+      if (!wasOpen) await contrastDetails.locator("summary").click();
     }
 
     const requiredStagePolicy = await page.evaluate(() =>
