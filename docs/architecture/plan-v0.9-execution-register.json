@@ -5063,6 +5063,11 @@
           "source": "docs/architecture/arc13/loc002-config-scene-image-fallback-2026-12-03.json",
           "sha": "5dd48841d8564887be71986e4b3834c5e5ba14c0",
           "detail": "Bounded review of six exact development-only candidates at sourceRevision a7b959e: two visible fallback messages are feedback with distinct canonical catalog keys and HTML/runtime copies are resilience duplicates; one aria-label is accessibility text with its own key; the aria-hidden image glyph is decorative and has no key. Source and inventory blobs/hashes are pinned in the receipt. No runtime behavior or generated candidate classification was changed; LOC-002 remains partial."
+        },
+        {
+          "source": "tests/arc03c-source-authority.test.mjs",
+          "sha": "a000a4dac05468b17ed3cfb9dd4541bfcf0d35aa",
+          "detail": "Public page metadata, accessible region labels and image alternatives have explicit semantic catalog ownership and static compiler provenance. This is a bounded classification of these consumers; generated inventory candidates remain unreviewed."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -5159,9 +5164,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/968",
           "sha": "4f03144bbe5beab62b802e1eeb1d6bb66b451f15",
           "detail": "Development integrated the shared institutional-video accessible title for Home runtime and How it works generated HTML. All 23 exact-head PR checks passed, with local browser and deterministic inventory evidence. Full localization and route coverage remain open; no main or production promotion is claimed."
+        },
+        {
+          "source": "tests/arc03c-source-authority.test.mjs",
+          "sha": "a000a4dac05468b17ed3cfb9dd4541bfcf0d35aa",
+          "detail": "Page-specific pt-BR catalog now supplies the three public page titles/descriptions, accessible region labels and 18 How-it-works image alternatives. The compiled HTML remains unchanged. Long-form editorial copy retains page ownership; remaining static UI families and selective main promotion remain open."
         }
       ],
-      "nextAction": "Complete semantic review of remaining static literal/accessible text, reconcile cache-version policies with generated output and inventory, preserve independent Viewer header. Do not repeat the already promoted public copy families."
+      "nextAction": "Preserve page-specific metadata and accessible alternatives. Review the remaining static UI by semantic ownership; keep long-form editorial source and selective main promotion separate."
     },
     {
       "order": 105,
@@ -5525,6 +5535,11 @@
           "source": "tools/arc13/ui-copy-contract.test.mjs",
           "sha": "82e69473024ac90463fe9aacca801c19a0e22f79",
           "detail": "The existing catalog gate verifies every finish-swatch key, fallback and named parameter signature. The V5 browser covers global/local accessible names, selection isolation, return to the module and selected CSSOM parity. No broader hosted or visual approval is inferred."
+        },
+        {
+          "source": "tests/arc03c-source-authority.test.mjs",
+          "sha": "a000a4dac05468b17ed3cfb9dd4541bfcf0d35aa",
+          "detail": "The existing source-authority test checks each new public metadata and accessible-image catalog mapping, its escaped output and intended HTML sink. The existing copy-contract tests also pass. Hosted and publication evidence remain separate."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
