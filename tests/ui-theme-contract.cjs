@@ -55,7 +55,7 @@ for (const file of shells) {
   const copyRevision = file === "app/admin.html" ? "publication-outcome-1" :
     file === "app/access/index.html" ? "loc006-access-confirmation-1" :
     file === "app/access/manage.html" ? "loc006-access-management-1" :
-    file === "app/config/index.html" ? "configurator-finish-copy-1" :
+    file === "app/config/index.html" ? "configurator-summary-copy-1" :
     ["app/index.html", "app/about/index.html", "app/how-it-works/index.html"].includes(file) ? "public-copy-v3" : "shared-technical-copy-1";
   assert(html.includes(`src="/core/ui-copy.js?v=${copyRevision}"`), file + " shared copy catalog");
   assert(html.indexOf("ui-copy.js") < themeScript.index, file + " catalog loads before the theme");
