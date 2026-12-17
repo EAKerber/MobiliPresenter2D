@@ -84,6 +84,7 @@
       exploreEnvironments: "Conheça nossos ambientes"
     }),
     video: Object.freeze({
+      presentationTitle: "Casa em Módulos — apresentação institucional",
       youtubeLink: "Assistir no YouTube ↗",
       fullscreen: Object.freeze({
         open: "Abrir vídeo em tela cheia",

@@ -179,12 +179,166 @@ async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
   }, { buttonSelector, targetSelector });
 }
 
+async function fullscreenKeyboardActions(page, buttonSelector, targetSelector) {
+  await page.evaluate(({ buttonSelector, targetSelector }) => {
+    const button = document.querySelector(buttonSelector);
+    const target = document.querySelector(targetSelector);
+    let active = null;
+    Object.defineProperty(document, "fullscreenElement", {
+      configurable: true,
+      get: () => active
+    });
+    Object.defineProperty(target, "requestFullscreen", {
+      configurable: true,
+      value() {
+        active = target;
+        document.dispatchEvent(new Event("fullscreenchange"));
+        return Promise.resolve();
+      }
+    });
+    Object.defineProperty(document, "exitFullscreen", {
+      configurable: true,
+      value() {
+        active = null;
+        document.dispatchEvent(new Event("fullscreenchange"));
+        return Promise.resolve();
+      }
+    });
+  }, { buttonSelector, targetSelector });
+
+  const button = page.locator(buttonSelector);
+  await button.focus();
+  await page.keyboard.press("Enter");
+  const entered = await page.evaluate(({ buttonSelector, targetSelector }) => ({
+    active: document.fullscreenElement === document.querySelector(targetSelector),
+    pressed: document.querySelector(buttonSelector).getAttribute("aria-pressed"),
+    label: document.querySelector(buttonSelector).getAttribute("aria-label"),
+    focusRetained: document.activeElement === document.querySelector(buttonSelector)
+  }), { buttonSelector, targetSelector });
+
+  await page.keyboard.press("Space");
+  const exited = await page.evaluate(({ buttonSelector }) => ({
+    active: document.fullscreenElement === null,
+    pressed: document.querySelector(buttonSelector).getAttribute("aria-pressed"),
+    label: document.querySelector(buttonSelector).getAttribute("aria-label"),
+    focusRetained: document.activeElement === document.querySelector(buttonSelector)
+  }), { buttonSelector });
+
+  return { entered, exited };
+}
+
+// The hero entrance and the CTA hover both use transform. A completed
+// entrance must release that property so the declared hover can take effect.
+async function verifyHeroActionHover(browser, origin) {
+  for (const theme of ["light", "dark"]) {
+    for (const motion of ["no-preference", "reduce"]) {
+      const page = await browser.newPage({ viewport: { width: 1366, height: 900 },
+        colorScheme: theme, reducedMotion: motion, serviceWorkers: "block" });
+      try {
+        await page.route("**/*", route => new URL(route.request().url()).origin === origin
+          ? route.continue() : route.abort());
+        await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+        const action = page.locator(".hero-copy > .button-dark");
+        await action.evaluate(async element => {
+          await Promise.all(element.getAnimations().map(animation => animation.finished));
+        });
+        const offset = () => {
+          const transform = getComputedStyle(document.querySelector(".hero-copy > .button-dark")).transform;
+          return transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+        };
+        assert.equal(await page.evaluate(offset), 0, theme + " " + motion + " resting position");
+        const waitOffset = target => page.waitForFunction(expected => {
+          const transform = getComputedStyle(document.querySelector(".hero-copy > .button-dark")).transform;
+          const y = transform === "none" ? 0 : new DOMMatrixReadOnly(transform).m42;
+          return Math.abs(y - expected) < 0.1;
+        }, target, { timeout: 1500 });
+        await action.hover();
+        await waitOffset(-2);
+        await page.mouse.move(0, 0);
+        await waitOffset(0);
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), theme);
+      } finally {
+        await page.close();
+      }
+    }
+  }
+  console.log("HOME_HERO_ACTION_HOVER_PASS", JSON.stringify({ themes: ["light", "dark"], motion: ["normal", "reduced"] }));
+}
+
+// Model the external API locally so a playback error and late callbacks are deterministic.
+async function verifyHeroVideoRecovery(browser, origin) {
+  const mockApi = `window.__m2dHeroPlayers = [];
+    window.YT = { PlayerState: { PLAYING: 1 }, Player: function(frame, options) {
+      const record = { frame, events: options.events, destroyed: false };
+      record.target = { getIframe: () => frame, playVideo: () => {},
+        destroy: () => { record.destroyed = true; frame.remove(); } };
+      window.__m2dHeroPlayers.push(record);
+    }}; window.onYouTubeIframeAPIReady();`;
+  for (const failFirstLoad of [false, true]) {
+    const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+    let apiLoads = 0;
+    try {
+      await page.route("**/*", async route => {
+        const url = new URL(route.request().url());
+        if (url.origin === origin) return route.continue();
+        if (url.origin === "https://www.youtube.com" && url.pathname === "/iframe_api") {
+          apiLoads++;
+          return failFirstLoad && apiLoads === 1 ? route.abort("failed")
+            : route.fulfill({ contentType: "application/javascript", body: mockApi });
+        }
+        if (url.origin === "https://www.youtube-nocookie.com" && url.pathname.startsWith("/embed/"))
+          return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Test player</title>" });
+        return route.abort();
+      });
+      await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+      const poster = page.locator("#heroPhonePoster");
+      await poster.click();
+      if (failFirstLoad) {
+        await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+        assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "failed API script is removed");
+        await poster.click();
+      }
+      await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 1);
+      await page.evaluate(() => {
+        const player = window.__m2dHeroPlayers[0];
+        player.events.onReady({ target: player.target });
+        player.events.onStateChange({ target: player.target, data: 1 });
+      });
+      assert.equal(await page.locator("#heroPhoneMedia.is-playing").count(), 1, "playback is visible");
+      await page.evaluate(() => {
+        const player = window.__m2dHeroPlayers[0];
+        player.events.onError({ target: player.target, data: 100 });
+      });
+      assert.deepEqual(await page.evaluate(() => {
+        const media = document.querySelector("#heroPhoneMedia"), poster = document.querySelector("#heroPhonePoster");
+        return { playing: media.classList.contains("is-playing"), frames: media.querySelectorAll("iframe").length,
+          disabled: poster.disabled, hidden: poster.getAttribute("aria-hidden"), destroyed: window.__m2dHeroPlayers[0].destroyed };
+      }), { playing: false, frames: 0, disabled: false, hidden: null, destroyed: true }, "failed playback restores the retry control");
+      await poster.click();
+      await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 2);
+      await page.evaluate(() => {
+        const [oldPlayer, newPlayer] = window.__m2dHeroPlayers;
+        newPlayer.events.onStateChange({ target: newPlayer.target, data: 1 });
+        oldPlayer.events.onError({ target: oldPlayer.target, data: 100 });
+        oldPlayer.events.onStateChange({ target: oldPlayer.target, data: 1 });
+      });
+      assert.equal(await page.locator("#heroPhoneMedia.is-playing iframe").count(), 1, "late callbacks cannot alter the retry");
+      assert.equal(apiLoads, failFirstLoad ? 2 : 1, "the API is loaded only as needed");
+    } finally {
+      await page.close();
+    }
+  }
+  console.log("HOME_HERO_VIDEO_RECOVERY_PASS");
+}
+
 async function main() {
   await fs.promises.mkdir(reportDir, { recursive: true });
   const origin = await startServer();
   const browser = await chromium.launch({ headless: true });
   const results = [];
   try {
+    await verifyHeroVideoRecovery(browser, origin);
+    await verifyHeroActionHover(browser, origin);
     for (const width of [390, 516, 1024, 1366]) {
       const page = await browser.newPage({
         viewport: { width, height: 900 },
@@ -214,6 +368,10 @@ async function main() {
           assert.deepEqual(await fullscreenButtonActions(page, "#heroPhoneFullscreen", ".hero-phone-player"), {
             entered: true, exited: true, restoredLabel: fullscreenLabels.copy.open, restoredPressed: "false"
           }, context + " shared fullscreen button actions");
+          assert.deepEqual(await fullscreenKeyboardActions(page, "#heroPhoneFullscreen", ".hero-phone-player"), {
+            entered: { active: true, pressed: "true", label: fullscreenLabels.copy.close, focusRetained: true },
+            exited: { active: true, pressed: "false", label: fullscreenLabels.copy.open, focusRetained: true }
+          }, context + " Enter and Space fullscreen actions retain state and focus");
         }
         await page.evaluate(async () => {
           await document.fonts.ready;
@@ -341,6 +499,15 @@ async function main() {
         await page.locator(".hero-art").screenshot({
           path: path.join(reportDir, "home-hero-phone-" + width + ".png")
         });
+        if (width === 390) {
+          const title = await page.evaluate(() => {
+            window.YT = { Player: function () {}, PlayerState: { PLAYING: 1 } };
+            return window.CASA_UI_COPY.video.presentationTitle;
+          });
+          await page.locator("#heroPhonePoster").click();
+          assert.equal(await page.locator(".hero-phone-media__iframe").getAttribute("title"), title,
+            "Home video iframe uses the shared accessible title");
+        }
         results.push({ width, ...measured });
         console.log("HOME_HERO_PHONE_GEOMETRY_CASE " + JSON.stringify({ width, actual: measured.actual }));
       } finally {
@@ -356,6 +523,9 @@ async function main() {
       const response = await howPage.goto(origin + "/how-it-works/", { waitUntil: "domcontentloaded", timeout: 30000 });
       assert.equal(response?.status(), 200, "How it works fullscreen labels HTTP");
       await howPage.locator("#howVideoFullscreen").waitFor({ state: "attached" });
+      const videoTitle = await howPage.evaluate(() => window.CASA_UI_COPY.video.presentationTitle);
+      assert.equal(await howPage.locator("#howVideoPlayer").getAttribute("title"), videoTitle,
+        "How it works video iframe uses the same shared accessible title");
       const fullscreenLabels = await fullscreenCopyTransition(howPage, "#howVideoFullscreen", ".video-embed");
       assert.deepEqual(fullscreenLabels.open, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, "How it works open fullscreen label");
       assert.deepEqual(fullscreenLabels.close, { label: fullscreenLabels.copy.close, title: fullscreenLabels.copy.close, pressed: "true" }, "How it works close fullscreen label");
@@ -363,6 +533,10 @@ async function main() {
       assert.deepEqual(await fullscreenButtonActions(howPage, "#howVideoFullscreen", ".video-embed"), {
         entered: true, exited: true, restoredLabel: fullscreenLabels.copy.open, restoredPressed: "false"
       }, "How it works shared fullscreen button actions");
+      assert.deepEqual(await fullscreenKeyboardActions(howPage, "#howVideoFullscreen", ".video-embed"), {
+        entered: { active: true, pressed: "true", label: fullscreenLabels.copy.close, focusRetained: true },
+        exited: { active: true, pressed: "false", label: fullscreenLabels.copy.open, focusRetained: true }
+      }, "How it works Enter and Space fullscreen actions retain state and focus");
       console.log("HOME_HERO_PHONE_FULLSCREEN_COPY_CASE PASS");
       console.log("HOW_IT_WORKS_FULLSCREEN_COPY_CASE PASS");
     } finally {

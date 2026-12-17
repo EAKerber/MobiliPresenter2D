@@ -39,7 +39,7 @@
 .menu-open .menu-toggle span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
 .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); max-width: 1440px; min-height: min(690px, calc(100svh - 76px)); margin: 0 auto; background: #f0ede8; }
 .hero-copy { align-self: center; padding: clamp(36px, 5vw, 76px) clamp(26px, 5vw, 72px); }
-.hero-copy > * { animation: public-reveal .65s cubic-bezier(.2,.8,.2,1) both; }
+.hero-copy > * { animation: public-reveal .65s cubic-bezier(.2,.8,.2,1) backwards; }
 .hero-copy > :nth-child(2) { animation-delay: .06s; }
 .hero-copy > :nth-child(3) { animation-delay: .12s; }
 .hero-copy > :nth-child(4) { animation-delay: .18s; }
@@ -215,7 +215,9 @@ html[data-theme="dark"] .environment-art::after { background-image: url("/landin
   .environments-section { padding: 48px 14px 56px; }
   .environment-window { overflow-x: auto; overflow-y: visible; padding: 12px 0; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .environment-window::-webkit-scrollbar { display: none; }
-  .environment-track { display: flex; width: max-content; gap: 8px; }
+  /* The cards already have a fixed responsive flex basis. Intrinsic track
+     sizing can leave phantom trailing scroll range in WebKit. */
+  .environment-track { display: flex; gap: 8px; }
   .environment { flex: 0 0 calc((100vw - 28px - 14px) / 2.45); scroll-snap-align: start; }
   .environment span { display: none; }
   .environment strong { font-size: .68rem; }
