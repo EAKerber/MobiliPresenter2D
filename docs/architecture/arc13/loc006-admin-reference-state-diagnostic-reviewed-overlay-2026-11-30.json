@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "3ec69587af0679780fa34a226747ea73d920aed0",
-      "sha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc"
+      "gitBlob": "d9f2e160349211d759ffa3daaf0096a30f337139",
+      "sha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8"
     },
     "app/admin/admin.js": {
       "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc",
+        "sourceSha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -436,6 +436,19 @@
       },
       "selectedCount": 4,
       "scope": "A script-disabled notice was appended after the existing Admin content. Selected expressions, locations, sinks, owners and route consumers are unchanged."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "3ec69587af0679780fa34a226747ea73d920aed0",
+        "sha256": "f75f4d1cf1b7d767ca002a52150c10caaa4fe3b8363550ea9b2c7532256b9afc"
+      },
+      "current": {
+        "gitBlob": "d9f2e160349211d759ffa3daaf0096a30f337139",
+        "sha256": "8f1b4e4d5284e930cca19c674db0975b016a42b51928681f1b26a65a8e8fcab8"
+      },
+      "selectedCount": 4,
+      "scope": "Only the presentation script cache revision changed. All selected expressions, locations, sinks, owners and route consumers match the regenerated inventory."
     }
   ]
 }

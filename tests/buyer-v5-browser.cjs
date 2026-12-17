@@ -534,6 +534,23 @@ async function main() {
     result.invalidV5 = "fail_closed";
     await negativePage.close();
 
+    // A structurally valid transport can still contain an invalid view policy.
+    // Reject it before replacing the active local presentation or data.
+    const invalidPolicyPayload = toPublishedBuyerPayload(v5);
+    invalidPolicyPayload.presentationPolicy.stageViews.modules.views[1].role = "primary";
+    const invalidPolicyPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+    await invalidPolicyPage.route("**/api/buyer-configuration", (route) => route.fulfill({
+      status: 200, contentType: "application/json", body: JSON.stringify(invalidPolicyPayload)
+    }));
+    await invalidPolicyPage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await invalidPolicyPage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
+    assert.equal(await invalidPolicyPage.evaluate(() =>
+      window.CASA_EM_MODULOS_DEBUG.getPresentationPolicy().stageViews.modules.views[1].role), "companion",
+      "a rejected policy must not replace the current local policy");
+    assert.equal(await invalidPolicyPage.locator(".workspace").isVisible(), false);
+    result.invalidPolicy = "rejected_before_state_mutation";
+    await invalidPolicyPage.close();
+
     fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, ...result }, null, 2));
     console.log("buyer published v3/v5 browser: PASS");
   } finally {
