@@ -172,6 +172,8 @@
       ],
       "paths": [
         "app/core/public-video-fullscreen.js",
+        "app/tools/test-public-video-fullscreen.cjs",
+        "app/package.json",
         "app/landing/landing.js",
         "app/how-it-works/**",
         "app/index.html",
@@ -188,6 +190,14 @@
             "node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review"
           ],
           "assertion": "four viewport phone-screen geometry plus shared fullscreen labels and enter/exit behavior on both public pages"
+        },
+        {
+          "workflow": ".github/workflows/app-build-purity.yml",
+          "scope": "pull_request and push for app changes",
+          "commands": [
+            "npm test"
+          ],
+          "assertion": "repeated binding, disposal, back/forward cache resynchronization, and prefixed fullscreen behavior"
         }
       ]
     },
