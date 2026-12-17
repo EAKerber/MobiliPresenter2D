@@ -76,6 +76,35 @@ async function main() {
         errors: window.CASA_EM_MODULOS_DEBUG?.getFlowLayoutErrors() || [],
         policy: window.CASA_EM_MODULOS_DEBUG?.getPresentationPolicy()
       }));
+    if (name === "v5") {
+      const module = catalog.modules[0];
+      await page.locator('#moduleList [data-select-entity="' + module.entityId + '"]').click();
+      const detail = page.locator("#moduleDetail");
+      const copy = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleDetail);
+      assert.equal(await page.locator("#viewerHint").textContent(), copy.selected.replace("{title}", module.title));
+      assert.equal(await detail.locator(".module-detail__close").getAttribute("aria-label"), copy.close);
+      assert.equal(await detail.locator(".module-detail__price > span").textContent(), copy.priceLabel);
+      for (const label of [copy.nominalDimensions, copy.highlights, copy.includedComponents]) {
+        assert.equal(await detail.getByRole("heading", { name: label, exact: true }).count(), 1);
+      }
+      const selection = detail.locator("[data-detail-visibility]");
+      const selectionLabel = await selection.getAttribute("aria-label");
+      assert.ok(selectionLabel.startsWith((await selection.isChecked()) ? copy.deselectAria.split(" {label}")[0] : copy.selectAria.split(" {label}")[0]));
+      const next = detail.locator('[data-navigate-module="1"]');
+      assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
+      await detail.locator(".module-detail__close").click();
+      assert.equal(await page.locator("#viewerHint").textContent(), copy.emptyScene);
+      const copyState = await page.evaluate(() => ({ selection: window.CASA_UI_COPY.configurator.selectionState, summary: window.CASA_UI_COPY.configurator.summary }));
+      const statuses = await page.locator(".module-card__status").allTextContents();
+      assert.ok(statuses.length > 0 && statuses.every(text => [copyState.selection.blocked, copyState.selection.included, copyState.selection.excluded].includes(text)));
+      const summaryStep = page.locator('.flow-nav [data-step="summary"]');
+      await summaryStep.click();
+      assert.equal(await page.locator("#summaryContent .summary-note").textContent(), copyState.summary.note);
+      assert.equal(await page.locator("#summaryContent .price-state__breakdown dt").first().textContent(), copyState.summary.modules);
+      await page.locator('.flow-nav [data-step="modules"]').click();
+      console.log("M2D_BUYER_SELECTION_SUMMARY_CATALOG PASS");
+      console.log("M2D_BUYER_MODULE_DETAIL_CATALOG PASS");
+    }
       result[name] = record;
       await page.close();
       return record;
