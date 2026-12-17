@@ -1,10 +1,12 @@
+import catalog from "../app/core/ui-copy.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {access,copyFile,mkdtemp,mkdir,readFile,rm,writeFile} from "node:fs/promises";
 import {dirname,join,resolve} from "node:path";
 import {tmpdir} from "node:os";
 import {fileURLToPath} from "node:url";
-import {spawnSync} from "node:child_process";
+import {execFile} from "node:child_process";
+import {performance} from "node:perf_hooks";
 import {escapeHtml,projectPages} from "../scripts/compile-primary-pages.mjs";
 const ROOT=resolve(dirname(fileURLToPath(import.meta.url)),"..");
 const normalizeNewlines=value=>value.replace(/\r\n/g,"\n");
@@ -27,25 +29,40 @@ const ISOLATED_INPUTS=[
  "app/how-it-works/index.html",
  "app/viewer/index.html"
 ];
-const gate=(mode="--check",root=ROOT)=>spawnSync(
- process.execPath,[join(root,"scripts/compile-primary-pages.mjs"),mode],
- {cwd:root,encoding:"utf8",timeout:20000}
-);
+const gate=(mode="--check",root=ROOT)=>new Promise((done,reject)=>{
+ execFile(process.execPath,[join(root,"scripts/compile-primary-pages.mjs"),mode],
+  {cwd:root,encoding:"utf8",timeout:20000},(error,stdout,stderr)=>{
+   // A timeout, signal or process-launch failure is not evidence of rejected drift.
+   if(error&&(typeof error.code!=="number"||error.killed||error.signal))return reject(error);
+   done({status:error?.code??0,stdout,stderr});
+  });
+});
+const snapshot=async(root,paths)=>Promise.all(paths.map(file=>readFile(join(root,file))));
 async function runIsolatedMutation(path,mutate,mode="--check",inputs=ISOLATED_INPUTS) {
  const root=await mkdtemp(join(tmpdir(),"m2d-arc03-source-authority-"));
  try {
-  const liveBefore=await readFile(join(ROOT,path),"utf8");
+  const liveBefore=await snapshot(ROOT,ISOLATED_INPUTS);
+  const copyStart=performance.now();
   for(const file of inputs) {
    const destination=join(root,file);
    await mkdir(dirname(destination),{recursive:true});
    await copyFile(join(ROOT,file),destination);
   }
+  const copyMs=performance.now()-copyStart;
+  const copyBytes=liveBefore.reduce((sum,bytes,index)=>sum+(inputs.includes(ISOLATED_INPUTS[index])?bytes.length:0),0);
   const target=join(root,path),before=await readFile(target,"utf8");
   await mutate(target,before);
   const mutation=await readFile(target,"utf8");
-  const result=gate(mode,root),after=await readFile(target,"utf8");
-  const liveAfter=await readFile(join(ROOT,path),"utf8");
-  return {root,mutation,after,liveBefore,liveAfter,...result};
+  const fixtureBefore=await snapshot(root,inputs);
+  const result=await gate(mode,root),after=await readFile(target,"utf8");
+  assert.deepEqual(await snapshot(ROOT,ISOLATED_INPUTS),liveBefore,
+   "all active source, generated HTML and manifest inputs must remain byte-identical");
+  assert.deepEqual(await snapshot(root,inputs),fixtureBefore,
+   "the negative compiler run must leave every copied input unchanged");
+  for(const file of ISOLATED_INPUTS.filter(file=>!inputs.includes(file)))
+   await assert.rejects(access(join(root,file)),{code:"ENOENT"},"negative source must not create "+file);
+  return {root,mutation,after,liveBefore:liveBefore[ISOLATED_INPUTS.indexOf(path)].toString("utf8"),
+   liveAfter:await readFile(join(ROOT,path),"utf8"),copyMs,copyBytes,...result};
  } finally {
   await rm(root,{recursive:true,force:true});
  }
@@ -77,7 +94,7 @@ test("generated public pages and provenance manifest match authoritative source"
   assert.deepEqual(actualPagePointers,expectedPagePointers,
    "every page-copy placeholder, including Viewer, must retain catalog provenance");
  }
- const x=gate();assert.equal(x.status,0,x.stderr);
+ const x=await gate();assert.equal(x.status,0,x.stderr);
 });
 test("public copy is catalog-backed and remains static in generated HTML",async()=>{
  const r=await projectPages(),expected=[
@@ -134,12 +151,20 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
   const pageCopy=page.output==="app/index.html"
    ? [["/home/hero/eyebrow","Casa em Módulos"],["/home/hero/heading/assemble","Monte."],["/home/hero/heading/choose","Escolha."],["/home/hero/heading/enjoy","Aproveite."],["/home/hero/lead","Móveis inteligentes, pensados para o seu espaço e para o seu orçamento."],["/home/hero/description","Um novo conceito em mobiliário que une projeto, fabricação e instalação em uma solução simples, prática e acessível."],["/home/benefits/miniLabel","Vantagens"],["/actions/exploreEnvironments","Conheça nossos ambientes"],["/home/hero/aboutLink","Saiba mais"],["/video/youtubeLink","Assistir no YouTube ↗"],["/home/hero/artworkAlt","Cozinha planejada com uma mão segurando um celular"],["/home/hero/video/groupLabel","Vídeo de apresentação no celular"],["/home/hero/video/playLabel","Reproduzir o vídeo de apresentação"],["/video/fullscreen/open","Abrir vídeo em tela cheia"],["/video/fullscreen/open","Abrir vídeo em tela cheia"],["/home/benefits/stripLabel","Vantagens Casa em Módulos"],["/home/environments/eyebrow","Você escolhe o que precisa"],["/home/environments/heading","A gente já sabe como fazer."],["/home/environments/carousel/previous","Ambientes anteriores"],["/home/environments/carousel/page","Página do carrossel"],["/home/environments/carousel/next","Próximos ambientes"],["/home/story/eyebrow","Simples do início ao fim"],["/home/story/heading","Do seu espaço ao ambiente pronto."],["/home/story/description","Escolha o ambiente, conheça os módulos e encontre uma solução que acompanha sua rotina."],["/home/story/action","Encontre seu ambiente "],["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."], ["/home/footer/environmentsLink","Voltar aos ambientes ↑"]]
    : page.output==="app/how-it-works/index.html"
-    ? [["/video/youtubeLink","Assistir no YouTube ↗"],...comparisonCopy,["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início ↑"]]
+    ? [["/video/youtubeLink","Assistir no YouTube ↗"],["/video/presentationTitle","Casa em Módulos — apresentação institucional"],...comparisonCopy,["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início ↑"]]
     : page.output==="app/about/index.html"
      ? [["/actions/exploreEnvironments","Conheça nossos ambientes"],["/brand/logoAlt","Casa em Módulos"],["/footer/tagline","Móveis modulares pensados para a vida real."],["/footer/homeLink","Voltar ao início ↑"]]
      : [];
   const pageExpected=[...expected,...pageCopy];
-  const mapped=page.sourceMap.filter(segment=>segment.origin.kind==="catalog-key");
+  let introLogo=page.output==="app/index.html";
+  const mapped=page.sourceMap.filter(segment=>{
+   if(segment.origin.kind!=="catalog-key")return false;
+   const pointer=segment.origin.pointer;
+   if(pointer.startsWith("/publicPages/"))return false;
+   if(page.output==="app/how-it-works/index.html"&&pointer==="/video/fullscreen/open")return false;
+   if(introLogo&&pointer==="/brand/logoAlt"){introLogo=false;return false;}
+   return true;
+  });
   assert.deepEqual(mapped.map(segment=>segment.origin.pointer),pageExpected.map(([pointer])=>pointer));
   for(let i=0;i<mapped.length;i++) {
    const segment=mapped[i];
@@ -192,20 +217,24 @@ test("public copy is catalog-backed and remains static in generated HTML",async(
 test("catalog text escapes HTML-sensitive characters",()=>{
  assert.equal(escapeHtml(`&<>"'`),"&amp;&lt;&gt;&quot;&#39;");
 });
-test("generated-page drift fails closed in isolated fixtures",async()=>{
+test("generated-page drift fails closed in independent parallel isolated fixtures",async(t)=>{
  const htmlPath="app/about/index.html",htmlBefore=await readFile(join(ROOT,htmlPath),"utf8");
- const html=await runIsolatedMutation(htmlPath,
-  (target,before)=>writeFile(target,before+"\n<!-- MANUAL_DRIFT -->\n"),"--build");
+ const manifestPath="architecture/generated/primary-pages.manifest.json";
+ const manifestBefore=await readFile(join(ROOT,manifestPath),"utf8");
+ const [html,manifest]=await Promise.all([
+  runIsolatedMutation(htmlPath,
+   (target,before)=>writeFile(target,before+"\n<!-- MANUAL_DRIFT -->\n"),"--build"),
+  runIsolatedMutation(manifestPath,
+   (target,before)=>writeFile(target,before+" \n"))
+ ]);
+ assert.notEqual(html.root,manifest.root,"parallel negative proofs must not share a worktree");
  assert.notEqual(html.status,0);
  assert.match(html.stderr,/Generated HTML drift/);
  assert.equal(html.after,html.mutation,"the compiler must not overwrite the negative fixture");
  assert.equal(html.liveAfter,htmlBefore,"the active checkout must remain unchanged");
  await assert.rejects(access(html.root),{code:"ENOENT"},"the temporary fixture must be removed");
-
- const manifestPath="architecture/generated/primary-pages.manifest.json";
- const manifestBefore=await readFile(join(ROOT,manifestPath),"utf8");
- const manifest=await runIsolatedMutation(manifestPath,
-  (target,before)=>writeFile(target,before+" \n"));
+ for(const [label,result] of [["html",html],["manifest",manifest]])
+  t.diagnostic(label+" isolated copy: "+result.copyBytes+" bytes in "+result.copyMs.toFixed(1)+" ms");
  assert.notEqual(manifest.status,0);
  assert.match(manifest.stderr,/Generated manifest drift/);
  assert.equal(manifest.after,manifest.mutation,"the check must leave the negative fixture unchanged");
@@ -268,4 +297,54 @@ test("Viewer NAV-005 stays independently authored",async()=>{
  assert.match(viewer.html,/<a href="\/">Voltar aos ambientes ↑<\/a>/);
  assert.ok(viewer.sourceMap.some(segment=>segment.origin.pointer==="/viewer/shell/heading"));
  assert.doesNotMatch(viewer.html,/\{\{copy\./);
+});
+
+// CMP-002/003: ensure the real compiler cannot rewrite private shells, and
+// the editorial controllers do not acquire the shared navigation's selectors.
+test("public compilation leaves private route shells untouched",async()=>{
+ const privatePaths=["app/config/index.html","app/admin.html","app/access/index.html","app/access/manage.html"];
+ const root=await mkdtemp(join(tmpdir(),"m2d-public-private-isolation-"));
+ try {
+  for(const file of [...ISOLATED_INPUTS,...privatePaths]) {
+   const destination=join(root,file);
+   await mkdir(dirname(destination),{recursive:true});
+   await copyFile(join(ROOT,file),destination);
+  }
+  const before=await Promise.all(privatePaths.map(file=>readFile(join(root,file))));
+  const result=await gate("--build",root);
+  assert.equal(result.status,0,result.stderr);
+  for(let i=0;i<privatePaths.length;i++)assert.deepEqual(await readFile(join(root,privatePaths[i])),before[i],privatePaths[i]+" is not a compiler output");
+ } finally {await rm(root,{recursive:true,force:true});}
+});
+test("public editorial scripts do not own the shared menu selectors",async()=>{
+ const paths=["app/landing/landing.js","app/about/about.js","app/how-it-works/how-it-works.js"];
+ for(const path of paths){
+  const code=await readFile(join(ROOT,path),"utf8");
+  assert.doesNotMatch(code,/\b(?:menuToggle|primaryNav|menu-open)\b/,path+" must not own shared header state");
+ }
+});
+
+test("public metadata and accessible illustrations retain page-specific catalog provenance",async()=>{
+ const {pages}=await projectPages();
+ const specs={
+  "app/index.html":{page:"home",labels:["introLabel","introWords","moreInformationLabel"]},
+  "app/about/index.html":{page:"about",labels:["productionExperienceLabel"]},
+  "app/how-it-works/index.html":{page:"howItWorks",labels:["studyAspects","receivingOptions","launchNotice","launchDuration"],
+   images:["openingRoom","moduleDimensions","floorPlan","wallCabinet","tallUnit","sinkBase","twoDoorCabinet","moduleComposition","panels","platform","repeatedModules","sheetCutting","spaceStudy","inspection","finishSamples","linearHandles","knobHandles","closingRoom"]}
+ };
+ for(const [output,{page,labels,images=[]}] of Object.entries(specs)){
+  const result=pages.find(p=>p.output===output),prefix="/publicPages/"+page+"/";
+  const expected=["description","title",...labels,...images.map(key=>"images/"+key)].map(key=>prefix+key);
+  const mapped=result.sourceMap.filter(s=>s.origin.kind==="catalog-key"&&s.origin.pointer.startsWith(prefix));
+  assert.deepEqual(new Set(mapped.map(s=>s.origin.pointer)),new Set(expected),output);
+  assert.equal(mapped.length,expected.length,output+" has one source for each field");
+  for(const segment of mapped){
+   const key=segment.origin.pointer.slice(prefix.length),value=key.split("/").reduce((node,part)=>node[part],catalog.publicPages[page]);
+   const chars=Array.from(result.html),start=segment.output.start,end=segment.output.end;
+   assert.equal(chars.slice(start,end).join(""),escapeHtml(value),segment.origin.pointer);
+   const before=chars.slice(Math.max(0,start-12),start).join("");
+   const sink=key==="description"?'content="':key==="title"?"<title>":key.startsWith("images/")?'alt="':'aria-label="';
+   assert.ok(before.endsWith(sink),segment.origin.pointer+" retains its intended sink");
+  }
+ }
 });
