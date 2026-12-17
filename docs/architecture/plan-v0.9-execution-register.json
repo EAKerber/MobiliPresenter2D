@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T11:44:36Z",
+  "updatedAt": "2026-12-17T12:03:04Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4187,11 +4187,11 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -4243,9 +4243,24 @@
           "source": "app/viewer/public-data.js",
           "sha": "042b4e3dfbf42927cdad1c6979a0c3f567a0cf80",
           "detail": "Viewer rejects a price attached to a hidden module and validates finish texture size against the authored material contract. Offline wire tests cover valid and invalid sizes, hidden priced/unpriced modules and the existing 0.1/0.2 boundaries; the browser gate covers both new fail-closed cases. No hosted persistence or publication is implied."
+        },
+        {
+          "source": "app/tools/test-public-modules-endpoint.js",
+          "sha": "9b0e7461ed6b22a63cc13974160dc0a81bffc99b",
+          "detail": "O endpoint real, com armazenamento simulado, verifica autorização 0.1/0.2, revogação, cabeçalhos, resposta sem dados internos e rejeição de texturas externas ou inválidas no fallback público. Nenhuma escrita em produção."
+        },
+        {
+          "source": "tests/viewer-price-v5-save.test.cjs",
+          "sha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7",
+          "detail": "Gravação condicional e releitura de ON/OFF em armazenamento simulado comprovam a origem persistida da permissão e sua revogação."
+        },
+        {
+          "source": "tests/viewer-base-price-browser-gate.mjs",
+          "sha": "c4e1a42d60317e45902ee0504d5d533a74736135",
+          "detail": "O navegador cobre preço ON/OFF, seleção, dimensões, links indisponíveis, falhas e restauração com revogação. A validação local usa respostas sintéticas e o CI executa Chromium e WebKit no head exato."
         }
       ],
-      "nextAction": "Preservar a cobertura de allowlist, autorização, compatibilidade e apresentação. As novas negativas para preço de módulo oculto e tamanho de textura complementam os gates existentes; manter separadas as evidências hospedadas de Buyer/Identity/Blob."
+      "nextAction": "Após a integração do pacote e aprovação dos gates no head exato, preservar a cobertura de autorização, allowlist, compatibilidade e apresentação. Avaliar promoção e readback hospedado separadamente."
     },
     {
       "order": 82,
@@ -4389,6 +4404,11 @@
           "source": "app/viewer/public-data.js",
           "sha": "042b4e3dfbf42927cdad1c6979a0c3f567a0cf80",
           "detail": "Viewer rejects a price attached to a hidden module and validates finish texture size against the authored material contract. Offline wire tests cover valid and invalid sizes, hidden priced/unpriced modules and the existing 0.1/0.2 boundaries; the browser gate covers both new fail-closed cases. No hosted persistence or publication is implied."
+        },
+        {
+          "source": "netlify/functions/public-modules.mjs",
+          "sha": "9c5fc50fc1c1f3c609f956d1533c91188e7303f0",
+          "detail": "O fallback público da prévia rejeita caminhos externos, travessia de diretórios e tamanhos de textura fora do contrato. O teste do endpoint verifica a recusa com 503."
         }
       ],
       "nextAction": "DOM-012 conclui o contrato do Viewer em development após o gate e a integração deste pacote. A projeção, visibilidade, acabamentos, dimensões, preço, deep links, estados de erro e restauração estão cobertos pelos testes existentes e novos. Avaliar promoção e readback hospedado separadamente."
