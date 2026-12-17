@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T16:17:08Z",
+  "updatedAt": "2026-12-17T17:24:37Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3335,6 +3335,16 @@
           "source": "Product PR #989, main production readback",
           "sha": "75df33520d70c05a927a06772beda972bdd903d4",
           "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover scoped behavior; contextual and hosted evidence remain separate."
+        },
+        {
+          "source": "app/landing/landing.js",
+          "sha": "c34ad26936d136f0282676ffeee511e54ef22bc5",
+          "detail": "The landing carousel cancels its hint and pending scroll-settle timer on pagehide, stops hints when reduced motion is enabled, and uses immediate scrolling when reduced motion is requested. Scope is the public landing controller; hosted playback and other controllers remain separate."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "91e54cb1a95dba0b122c0d8b0dda7585630ebfbf",
+          "detail": "The existing browser gate exercises early interaction, running interaction, pagehide and reduced-motion carousel scrolling. A reproduced 275px baseline overflow was corrected in the shared landing hero grid and narrow heading sizing. Browser validation applies to local public routes."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -3571,6 +3581,16 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/956",
           "sha": "5df6b1da64127e274156b2317e356ab8e404aac6",
           "detail": "Landing hint startup cancellation and the contextual panel checks were selectively promoted to main. All 15 exact-head checks passed; production deploy 6b237e4642c8058389334be3 is ready and the served landing source blob c0490a592b4d77b63c15f14980995b0bd204d9f8 was read back. Other contextual DoD remains separate."
+        },
+        {
+          "source": "app/landing/landing.js",
+          "sha": "c34ad26936d136f0282676ffeee511e54ef22bc5",
+          "detail": "The landing carousel cancels its hint and pending scroll-settle timer on pagehide, stops hints when reduced motion is enabled, and uses immediate scrolling when reduced motion is requested. Scope is the public landing controller; hosted playback and other controllers remain separate."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "91e54cb1a95dba0b122c0d8b0dda7585630ebfbf",
+          "detail": "The existing browser gate exercises early interaction, running interaction, pagehide and reduced-motion carousel scrolling. A reproduced 275px baseline overflow was corrected in the shared landing hero grid and narrow heading sizing. Browser validation applies to local public routes."
         }
       ],
       "nextAction": "Preserve the landing selection and image-version guards. The timer fix is published and verified in #956; continue only the remaining contextual criteria."
@@ -4005,9 +4025,9 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4015,9 +4035,14 @@
           "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
           "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
           "detail": "O contrato presentation-contract.js declara componentes/behaviors, perfis, projeções inline/side-panel/replace e relações; flow-layout.js valida fontes, perfis e bindings, e app/app.js consome o plano normalizado. Inline é vocabulário permitido, não uma projeção distinta configurada no perfil atual. O gate Flow já verifica bindings, seleção, visibilidade de painéis, foco/scroll, dock, controles únicos, V3/V5 e rejeição de V5 inválido; a cobertura cross-browser confirma 700/701 e 1050/1051. #928 acrescenta snapshots de escolhas globais/locais, seleção, visibilidade efetiva, elegibilidade (inclusive item ausente) e valor comercial real na fixture local, antes/depois das transições side-rail → stacked → compact/replace → retorno. Mobile acrescenta invariância de estado/visibilidade/estimativa em pin/unpin, drag, resize, transparência, auto-pin, interação touch e reduced-motion. Os três gates passaram no head de código citado. O destino main já contém os mesmos blobs de presentation-contract.js, flow-layout.js e testes unitários, mas app.js e os dois testes browser divergem; não inferir integração equivalente nem persistência hospedada."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50104626320",
+          "sha": "ef608aeca06abed5f4b6984fdb594a8067d0c5ba",
+          "detail": "The main Flow layout browser gate passed at this squash. Presentation contract, flow model/layout, V5, Buyer projection, policy defaults, Configurator runtime and Flow browser test are unchanged apart from line endings through main c97c37d862b0302595d42392059ebc4d06fe7d0e. Local presentation, flow and V5 contract tests passed on the current main. Netlify production at c97c37d was ready; this evidence does not establish hosted Identity or Blob behavior."
         }
       ],
-      "nextAction": "DoD satisfeito no destino development com a integração deste pacote e readback. Preservar a invariância de domínio no fluxo V5 e repetir os gates quando projeções, consumidores ou regras relacionadas mudarem. A promoção seletiva para main, validação hospedada e publicação não estão provadas por este recorte."
+      "nextAction": "DOM-007 responsive presentation contract is validated on development and main. Retain the Flow browser and domain invariance gates when layout, policy, selection, price or eligibility changes. Hosted provider behavior remains separately evidenced."
     },
     {
       "order": 78,

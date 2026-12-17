@@ -305,7 +305,7 @@
   function maxScroll() { return Math.max(0, windowEl.scrollWidth - windowEl.clientWidth); }
   function goToPage(next) {
     page = Math.max(0, Math.min(1, next));
-    if (mobileMode()) windowEl.scrollTo({ left: page * maxScroll(), behavior: "smooth" });
+    if (mobileMode()) windowEl.scrollTo({ left: page * maxScroll(), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     syncPagination();
   }
   function syncPagination() {
@@ -331,7 +331,7 @@
     const visible = mobileMode() ? [...track.children].filter((card) => { const r = card.getBoundingClientRect(); const v = windowEl.getBoundingClientRect(); return r.left < v.right && r.right > v.left; }) : [...track.children];
     visible.forEach((card, index) => { card.style.animationDelay = `${index * 110}ms`; card.classList.add("wave"); });
   }
-  function stopHint() { hintStopped = true; window.clearTimeout(hintStartTimer); window.clearInterval(hintTimer); track.querySelectorAll(".wave").forEach((card) => card.classList.remove("wave")); }
+  function stopHint() { hintStopped = true; document.removeEventListener("pointerdown", stopHint); document.removeEventListener("keydown", stopHint); window.clearTimeout(hintStartTimer); window.clearInterval(hintTimer); track.querySelectorAll(".wave").forEach((card) => card.classList.remove("wave")); }
 
   renderBenefits(); renderCards(); initHeroPhoneScreen();
   document.getElementById("previousPage").addEventListener("click", () => goToPage(0));
@@ -341,4 +341,7 @@
   document.addEventListener("pointerdown", stopHint, { once: true }); document.addEventListener("keydown", stopHint, { once: true });
   applyResponsive(); select(data.environments.find((item) => item.id === selectedId));
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hintStartTimer = window.setTimeout(() => { if (hintStopped) return; runHint(); hintTimer = window.setInterval(runHint, 10000); }, 700); }
+  window.addEventListener("pagehide", () => { window.clearTimeout(windowEl.settleTimer); stopHint(); });
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (typeof motionPreference.addEventListener === "function") motionPreference.addEventListener("change", () => { if (motionPreference.matches) stopHint(); });
 })();
