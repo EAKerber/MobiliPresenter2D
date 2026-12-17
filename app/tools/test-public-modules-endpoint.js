@@ -133,6 +133,15 @@ publishedReader, publicModules, catalog, priceBook, scene } = globalThis.__publi
       { ...originalPublished, publicState: { ...originalPublished.publicState,
           availableFinishes: originalPublished.publicState.availableFinishes.map(
             (finish, i) => i ? finish : { ...finish, administrativeColorToken: "private" }) } },
+      { ...originalPublished, publicState: { ...originalPublished.publicState,
+          availableFinishes: originalPublished.publicState.availableFinishes.map(
+            (finish, i) => i ? finish : { ...finish, textureAsset: "https://example.invalid/finish.png" }) } },
+      { ...originalPublished, publicState: { ...originalPublished.publicState,
+          availableFinishes: originalPublished.publicState.availableFinishes.map(
+            (finish, i) => i ? finish : { ...finish, textureAsset: "assets/../private.png" }) } },
+      { ...originalPublished, publicState: { ...originalPublished.publicState,
+          availableFinishes: originalPublished.publicState.availableFinishes.map(
+            (finish, i) => i ? finish : { ...finish, textureSize: "url(https://example.invalid)" }) } },
       { ...originalPublished, schemaVersion: publicModules.PRICED_SCHEMA,
         modules: originalPublished.modules.map((module,i) => i
           ? module : { ...module, basePriceCents: 90000 }) }

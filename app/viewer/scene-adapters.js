@@ -38,7 +38,7 @@
     const listeners = new Set();
     const stateListeners = new Set();
     let stage = null;
-    let keyboardBound = false;
+    let releaseKeyboard = null;
     let sceneImageErrorHandler = null;
     const failedSceneAssetUrls = new Set();
     const renderScene = options.scene || scene;
@@ -102,23 +102,28 @@
         stage.dataset.sceneImageUnavailable = "true";
         stage.setAttribute("aria-label", sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
       }
-      sceneComponent.renderLayers(renderScene, base, layers, options.inlineMasks || null, options.assetPrefix || "");
-      const selectedFinishId = core.globalFinishId(sceneState);
-      const baseFinish = finishes.find((finish) => finish.id === selectedFinishId);
-      if (!baseFinish) throw new Error("Acabamento inicial ausente do catálogo: " + selectedFinishId);
-      if (baseFinish && options.inlineMasks && finishApi) sceneComponent.applyFinishAppearance({
-        scene: renderScene, layers, products: sceneProducts, inlineMasks: options.inlineMasks,
-        resolved: resolvedVisibility, finish: baseFinish, finishApi, assetPrefix: options.assetPrefix || ""
-      });
-      sceneComponent.renderHotspots(renderScene, sceneProducts, hotspots, options.assetPrefix || "");
-      layers.querySelectorAll(".layer-group").forEach((layer) => {
-        const result = resolvedVisibility[layer.dataset.entityId];
-        const visible = Boolean(result?.visible);
-        layer.classList.toggle("is-hidden", !visible); layer.setAttribute("aria-hidden", String(!visible));
-      });
-      sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
-      if (selectedId) sceneComponent.renderSelectionFrame(frame, renderScene.entities.find((entity) => entity.id === selectedId), renderScene);
-      else frame.hidden = true;
+      try {
+        sceneComponent.renderLayers(renderScene, base, layers, options.inlineMasks || null, options.assetPrefix || "");
+        const selectedFinishId = core.globalFinishId(sceneState);
+        const baseFinish = finishes.find((finish) => finish.id === selectedFinishId);
+        if (!baseFinish) throw new Error("Acabamento inicial ausente do catálogo: " + selectedFinishId);
+        if (baseFinish && options.inlineMasks && finishApi) sceneComponent.applyFinishAppearance({
+          scene: renderScene, layers, products: sceneProducts, inlineMasks: options.inlineMasks,
+          resolved: resolvedVisibility, finish: baseFinish, finishApi, assetPrefix: options.assetPrefix || ""
+        });
+        sceneComponent.renderHotspots(renderScene, sceneProducts, hotspots, options.assetPrefix || "");
+        layers.querySelectorAll(".layer-group").forEach((layer) => {
+          const result = resolvedVisibility[layer.dataset.entityId];
+          const visible = Boolean(result?.visible);
+          layer.classList.toggle("is-hidden", !visible); layer.setAttribute("aria-hidden", String(!visible));
+        });
+        sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
+        if (selectedId) sceneComponent.renderSelectionFrame(frame, renderScene.entities.find((entity) => entity.id === selectedId), renderScene);
+        else frame.hidden = true;
+      } catch (error) {
+        if (error?.name !== "SceneAssetUnavailableError") throw error;
+        coverScene();
+      }
       if (sceneImageErrorHandler) stage.removeEventListener("error", sceneImageErrorHandler, true);
       sceneImageErrorHandler = (event) => {
         const image = event.target;
@@ -181,10 +186,23 @@
         if (stage && stage !== target) throw new Error("Viewer scene already mounted on another element");
         stage = target;
         renderSurface();
-        if (!keyboardBound && visibleModules().length) {
-          sceneComponent.bindKeyboard(stage, visibleModules(), () => selectedId, select);
-          keyboardBound = true;
+        if (!releaseKeyboard && visibleModules().length) {
+          releaseKeyboard = sceneComponent.bindKeyboard(stage, visibleModules(), () => selectedId, select);
         }
+      },
+      unmount() {
+        if (!stage) return;
+        releaseKeyboard?.();
+        releaseKeyboard = null;
+        if (sceneImageErrorHandler) stage.removeEventListener("error", sceneImageErrorHandler, true);
+        sceneImageErrorHandler = null;
+        stage.replaceChildren();
+        delete stage.dataset.keyboardGlobal;
+        delete stage.dataset.sceneImageUnavailable;
+        stage.removeAttribute("aria-label");
+        stage.tabIndex = -1;
+        stage = null;
+        failedSceneAssetUrls.clear();
       },
       select,
       getSelectedModule() { return modules.find((module) => module.id === selectedId) || null; },

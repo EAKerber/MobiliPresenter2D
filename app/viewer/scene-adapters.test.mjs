@@ -208,6 +208,23 @@ test("finish changes use the same canonical adapter state and notify subscribers
   }), /Unknown public finish/);
 });
 
+test("viewer session changes never mutate the published DTO or expose persistence", () => {
+  const publicState = {
+    viewerEntities: { "module-01": true, "module-03": true },
+    finishId: "cocoa"
+  };
+  const publishedSnapshot = JSON.parse(JSON.stringify(publicState));
+  const adapter = factory.createRepositoryAdapter({ ...dependencies, publicState });
+
+  assert.equal(adapter.setGlobalFinish("steel"), true);
+  assert.equal(adapter.select("module-03"), true);
+  assert.deepEqual(publicState, publishedSnapshot,
+    "session-only selection and finish changes leave the published input unchanged");
+  assert.equal(typeof adapter.save, "undefined");
+  assert.equal(typeof adapter.persist, "undefined");
+  assert.equal(typeof adapter.publish, "undefined");
+});
+
 test("standalone adapter honors approved projection instead of silently using catalog text", () => {
   const publicModules = [{ id: "module-07", title: "Publicado via API",
     benefits: ["Destaque específico"], components: [], requirements: [] }];
@@ -282,9 +299,11 @@ class SceneFallbackTestElement {
     this.attributes = new Map();
     this.listeners = new Map();
     this.hidden = false;
+    this.disabled = false;
     this.complete = false;
     this.naturalWidth = 0;
     this.src = "";
+    this.tabIndex = -1;
   }
   get classList() {
     const node = this;
@@ -312,6 +331,7 @@ class SceneFallbackTestElement {
     if (name === "class") this.className = String(value);
   }
   getAttribute(name) { return this.attributes.get(name) ?? null; }
+  removeAttribute(name) { this.attributes.delete(name); }
   addEventListener(type, listener, capture = false) {
     const items = this.listeners.get(type) || [];
     items.push({ listener, capture });
@@ -327,6 +347,7 @@ class SceneFallbackTestElement {
     let current = this;
     while (current) {
       if (selector === ".layer-group" && current.classList.contains("layer-group")) return current;
+      if (selector === "[data-select-scene-entity]" && current.dataset.selectSceneEntity) return current;
       current = current.parentElement;
     }
     return null;
@@ -337,6 +358,9 @@ class SceneFallbackTestElement {
       for (const child of node.children) {
         if ((selector === "img" && child.tagName === "IMG")
           || (selector === ".layer-group" && child.classList.contains("layer-group"))
+          || (selector === ".scene-hotspots" && child.classList.contains("scene-hotspots"))
+          || (selector === ".selection-frame" && child.classList.contains("selection-frame"))
+          || (selector === "[data-select-scene-entity]" && child.dataset.selectSceneEntity)
           || (selector === ".scene-image-fallback" && child.classList.contains("scene-image-fallback"))) found.push(child);
         visit(child);
       }
@@ -345,7 +369,76 @@ class SceneFallbackTestElement {
     return found;
   }
   querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
+  focus() { fixture.document.activeElement = this; }
 }
+
+test("viewer mounts the real shared scene renderer and keeps selection accessible across remount", () => {
+  const previousDocument = fixture.document;
+  const document = {
+    listeners: new Map(), activeElement: null,
+    body: new SceneFallbackTestElement("body"),
+    documentElement: new SceneFallbackTestElement("html"),
+    createElement: (tag) => new SceneFallbackTestElement(tag),
+    addEventListener(type, listener) {
+      const items = this.listeners.get(type) || [];
+      items.push(listener);
+      this.listeners.set(type, items);
+    },
+    removeEventListener(type, listener) {
+      this.listeners.set(type, (this.listeners.get(type) || []).filter((item) => item !== listener));
+    }
+  };
+  fixture.document = document;
+  try {
+    const adapter = factory.createRepositoryAdapter({ ...dependencies, inlineMasks: null });
+    const stage = new SceneFallbackTestElement("section");
+    adapter.mount(stage);
+
+    const hotspots = stage.querySelector(".scene-hotspots");
+    const frame = stage.querySelector(".selection-frame");
+    const buttons = hotspots.querySelectorAll("[data-select-scene-entity]");
+    assert.equal(stage.children[1].querySelectorAll(".layer-group").length, scene.entities.length);
+    assert.equal(buttons.length, 7);
+    assert.match(stage.getAttribute("aria-label"), /Use as setas/);
+    assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
+    assert.equal(buttons[0].hidden, false);
+    assert.equal(frame.hidden, false);
+
+    const second = buttons.find((button) => button.dataset.entityId === "module-02");
+    hotspots.listeners.get("click")[0].listener({ target: second });
+    assert.equal(adapter.getState().selectedEntityId, "module-02");
+    assert.equal(second.getAttribute("aria-pressed"), "true");
+    assert.equal(frame.style.left, second.style.left);
+
+    adapter.mount(stage);
+    assert.equal(document.listeners.get("keydown").length, 1);
+    let prevented = false;
+    document.activeElement = stage;
+    document.listeners.get("keydown")[0]({ key: "ArrowRight", target: stage, preventDefault() { prevented = true; } });
+    assert.equal(prevented, true);
+    assert.equal(adapter.getState().selectedEntityId, "module-03");
+    const third = stage.querySelector(".scene-hotspots").querySelectorAll("[data-select-scene-entity]")
+      .find((button) => button.dataset.entityId === "module-03");
+    assert.equal(third.getAttribute("aria-pressed"), "true");
+    assert.equal(document.activeElement, third);
+
+    adapter.unmount();
+    assert.equal(document.listeners.get("keydown").length, 0, "unmount releases the global keyboard listener");
+    assert.equal((stage.listeners.get("error") || []).length, 0, "unmount releases the stage error listener");
+    assert.equal(stage.children.length, 0, "unmount removes the owned scene");
+    assert.equal(stage.dataset.keyboardGlobal, undefined);
+    const nextStage = new SceneFallbackTestElement("section");
+    adapter.mount(nextStage);
+    assert.equal(document.listeners.get("keydown").length, 1, "remount binds one listener");
+    assert.equal(adapter.getState().selectedEntityId, "module-03", "remount preserves selection");
+    adapter.unmount();
+    adapter.unmount();
+    assert.equal(document.listeners.get("keydown").length, 0, "repeated unmount is safe");
+  } finally {
+    if (previousDocument === undefined) delete fixture.document;
+    else fixture.document = previousDocument;
+  }
+});
 
 test("scene asset errors cover the stage only for the base or a visible layer", () => {
   const previousDocument = fixture.document;
@@ -416,6 +509,18 @@ test("scene asset errors cover the stage only for the base or a visible layer", 
     if (previousTheme === undefined) delete fixture.CASA_UI_THEME;
     else fixture.CASA_UI_THEME = previousTheme;
   }
+});
+
+test("resolved finish masks must exist in the inline bundle before a finish is applied", () => {
+  const entity = { id: "module-01", maskAsset: "assets/kitchen/masks/01.png" };
+  const group = { dataset: { entityId: entity.id }, style: { setProperty() {} } };
+  const layer = { closest(selector) { return selector === ".layer-group" ? group : null; } };
+  assert.throws(() => fixture.CasaModulesSceneComponent.applyFinishAppearance({
+    scene: { entities: [entity] }, layers: { querySelectorAll() { return [layer]; } },
+    products: [{ entityId: entity.id, commercial: { finishEligible: true } }],
+    inlineMasks: {}, resolved: {}, finish: { color: "#ffffff" },
+    finishApi: { resolveMaskAsset() { return "assets/kitchen/masks/missing-variant.png"; } }
+  }), (error) => error.name === "SceneAssetUnavailableError" && /missing-variant/.test(error.message));
 });
 
 test("only the public projection can supply a displayed base price", () => {
