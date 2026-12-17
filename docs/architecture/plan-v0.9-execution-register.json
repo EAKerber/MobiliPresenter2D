@@ -789,6 +789,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "docs/architecture/metrics/md-009-config-painted-backdrop-2026-12-17.json.gz",
+          "sha": "ad758b138064b66d3f61b4d1ead82238cd5e2fcd",
+          "detail": "Local Chromium painted-backdrop sampling: 24 states, 232 text occurrences, minimum sampled ratio 4.89:1 and no sampled threshold failures. Geometric 2 px grid with text fill hidden, constrained to visible opaque unfiltered ancestor chains. SHA-256 6032c2811df54a907e27f04f06afa586671f158255f7c14c0aadf11ffe16b344. This is bounded local evidence, not universal WCAG or hosted approval."
+        },
+        {
           "source": "docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
           "sha": "616eb0cb91884534204d923e7dac1652ef180933",
           "detail": "Bounded current Configurator CSS uncertainty slice at development@5c34c2ad51056ae3c7f59cc6143613aadf42c186: live source confirms two compositing surfaces (.flow-nav and conditional .flow-actions dock); saved CSSOM summary covers 8 local states with 16/17 uncertain candidates per state, all flagged backdrop-filter and zero computed failures. The artifact does not assign candidates to individual surfaces or prove painted contrast; main surfaces were source-read only. Keep MD-009 partial and HOLD visual changes depending on these composed areas until pixel evidence exists."
@@ -804,7 +809,7 @@
           "detail": "Local Chromium runtime capture at 2e2c825fda53ded745036c4cb559e2142df998b2 covers 72 states and 744 candidate occurrences across three profiles, themes, stages, scroll and dock policies. Full ancestor/bounds/slot evidence is retained in the gzip JSON, SHA-256 623e4b7e96c47e2a71895bcbdebb27e130091e4f41c3c3645d214cb154618f12. This does not establish painted contrast or hosted approval."
         }
       ],
-      "nextAction": "Review painted pixels for the captured navigation and dock candidates, with their exact profile, theme, scroll and policy state. Preserve the local-only evidence boundary."
+      "nextAction": "Review excluded and hosted states only where their composition or approval scope requires it. Preserve the bounded local painted evidence and do not generalize it to universal WCAG compliance."
     },
     {
       "order": 13,

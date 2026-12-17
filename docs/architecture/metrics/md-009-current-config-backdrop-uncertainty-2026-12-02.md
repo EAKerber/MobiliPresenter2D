@@ -58,3 +58,9 @@ The local Chromium capture at 2e2c825fda53ded745036c4cb559e2142df998b2 records 7
 Evidence: md-009-config-runtime-candidates-2026-12-17.json.gz; SHA-256 623e4b7e96c47e2a71895bcbdebb27e130091e4f41c3c3645d214cb154618f12. Reproduce with node tests/ci/config-runtime-backdrop-capture.cjs <output.json.gz> and Playwright Chromium. The capture is local and computed-style only. Painted contrast, authenticated states and production approval remain unverified.
 
 The disabled-policy case exposed that the dock was synchronized before the asynchronous V5 policy loaded. The runtime now synchronizes after applying the validated payload. The capture asserts both enabled and disabled policies after the validated status. Pixel review remains necessary for the visible backdrop surfaces.
+
+## Painted backdrop sampling — 2026-12-17
+
+Local Chromium sampled the painted backdrop under visible direct text rectangles on navigation and dock surfaces. The capture covers 320, 768 and 1366 px, light and dark themes, modules and services, and top/bottom scroll positions. It retained 232 text occurrences across 24 states. The lowest sampled ratio was 4.89:1; none of these samples fell below their 3:1 or 4.5:1 size threshold.
+
+Evidence: md-009-config-painted-backdrop-2026-12-17.json.gz, SHA-256 6032c2811df54a907e27f04f06afa586671f158255f7c14c0aadf11ffe16b344. Run node tests/ci/config-painted-backdrop.cjs <output.json.gz> with Playwright Chromium. Text fill is hidden for the backdrop screenshot and the rectangle is sampled on a 2 px grid. The measurement excludes non-opaque/filter/blend ancestor chains and text not hit-testable at the rectangle center. It does not measure glyph antialiasing, arbitrary content, all scroll positions or hosted states, and does not establish universal WCAG compliance. The prior candidate map remains available for excluded cases.
