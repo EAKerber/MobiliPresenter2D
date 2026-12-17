@@ -54,7 +54,7 @@
     var desired = resolved();
     doc.querySelectorAll("img[data-brand-variant]").forEach(function (image) {
       var target = image.getAttribute("data-src-" + desired);
-      if (target && image.getAttribute("src") !== target) image.setAttribute("src", target);
+      if (target && image.getAttribute("src") !== target) setBrandImage(image, target);
     });
   }
   function refreshControls() {
@@ -152,6 +152,7 @@
     imageObserver = new win.MutationObserver(refreshBrandImages);
     imageObserver.observe(root, { childList: true, subtree: true });
   }
+  var pendingBrandImages = new WeakMap();
   // Theme attributes are applied synchronously in <head>, ahead of CSS rendering.
   apply();
   if (mql) {
@@ -176,4 +177,34 @@
     setMode: function (next) { return select(next, true); },
     getCopy: getCopy
   };
+  // Keep the old ink off the new surface while the selected asset loads.
+  // A later theme change cancels the previous request's listeners.
+  function setBrandImage(image, target) {
+    var previous = pendingBrandImages.get(image);
+    var visibility = previous ? previous.visibility : image.style.visibility;
+    if (previous) previous.cancel();
+    image.style.visibility = "hidden";
+    function cancel() {
+      image.removeEventListener("load", loaded);
+      image.removeEventListener("error", failed);
+    }
+    function finish() {
+      cancel();
+      pendingBrandImages.delete(image);
+      image.style.visibility = visibility;
+    }
+    function loaded() {
+      if (image.getAttribute("src") === target && image.currentSrc === image.src && image.naturalWidth > 0) finish();
+    }
+    function failed() {
+      if (image.getAttribute("src") !== target) return;
+      image.removeAttribute("src");
+      finish();
+    }
+    pendingBrandImages.set(image, { visibility: visibility, cancel: cancel });
+    image.addEventListener("load", loaded);
+    image.addEventListener("error", failed);
+    image.setAttribute("src", target);
+    if (image.complete && image.naturalWidth > 0) loaded();
+  }
 })(window, document);

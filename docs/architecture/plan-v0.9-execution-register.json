@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T05:00:00.000Z",
+  "updatedAt": "2026-12-17T05:24:30.753Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -448,6 +448,11 @@
           "source": "Product ARC-12 Admin V5 save/readback evidence slice (PR candidate)",
           "sha": "6f591d25bb76dcb04043aa942d87210a66e9e018",
           "detail": "Adds a bounded ARC-12 row linking current development V5 domain normalization, compare-and-set normal save/readback, the Admin consumer, and the existing exact browser/unit assertions. The browser fixture uses synthetic Identity/storage; this is not hosted provider persistence or Buyer grant/session proof. Candidate gates and integration are pending; ARC-12 remains partial and the canonical 125-ID denominator is unchanged. The first PR candidate run exposed a recursive self-pin in the matrix validator; it now identifies its own execution by the exact workflow checkout HEAD while all other evidence pins remain content-addressed."
+        },
+        {
+          "source": "Shared theme source and browser test content-addressed crosswalk",
+          "sha": "07853c8300347c389b8e3bf5a776427834287587",
+          "detail": "A matriz atualiza os pins de ui-theme.js e ui-theme-browser.cjs para a proteção de troca de logo durante carregamento. Os quatro sinks textuais e o sink excluído permanecem na mesma posição e foram comparados com o scanner. O overlay aprovado mantém os mesmos textos. A evidência hospedada depende do gate do head candidato."
         }
       ],
       "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."
@@ -3220,9 +3225,14 @@
           "source": "Configurator header CSS and logo readback; candidate browser contract",
           "sha": "d5a486c3aeba10bfea1eaef2e71f8ea83a2805f6",
           "detail": "A hipótese anterior de superfície exclusivamente clara foi refutada com CSS e HTML reais. O cabeçalho é branco no tema claro e #171816 no escuro. A seleção acompanha o tema, preservando tinta escura no claro e tinta clara no escuro. O teste de navegador verifica fundo e ativo nos dois temas, incluindo preferência escura do sistema com tema claro explícito. O JavaScript e CSS públicos da main coincidem com a fonte verificada. A captura autenticada original ainda não foi reproduzida."
+        },
+        {
+          "source": "Shared theme brand loading guard and browser regression candidate",
+          "sha": "07853c8300347c389b8e3bf5a776427834287587",
+          "detail": "A troca de tema ocultava o risco de o navegador conservar a imagem anterior sobre o novo fundo enquanto o ativo carregava. O candidato oculta temporariamente a imagem anterior até carregar a variante correta, cancela trocas superadas e usa o texto alternativo em falha. Simulação local de carregamento lento, troca rápida e erro passou. O gate de navegador testa o atraso no Configurador. A captura original autenticada ainda não foi reproduzida."
         }
       ],
-      "nextAction": "Validar o candidato nos gates de navegador e preservar as variantes por fundo. Verificar dimensões e fallbacks restantes e a origem exata da captura publicada antes de declarar CMP-008 concluído."
+      "nextAction": "Confirmar o gate de navegador da troca lenta e preservar as dimensões específicas de cada slot. A origem da captura autenticada permanece sem confirmação. Avaliar a promoção pontual à main pelos critérios de publicação."
     },
     {
       "order": 62,
@@ -4563,20 +4573,25 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
           "source": "PR #929, isolated local ARC-03C source-authority run",
           "sha": "50bad1884f4c977fb446ff7a17abe986950d50d7",
           "detail": "Prioritized HTML and manifest drift now run concurrently in independent minimal temporary copies. The real compiler rejects drift and unsafe sources; snapshots verify originals and copied inputs, absence of invalid outputs and cleanup. Local node test run passed 8/8 and reported copy cost. This covers the prioritized suite only. Hosted exact-head gate and other potential writers remain to be reconciled."
+        },
+        {
+          "source": "Product PR #947 integrated at 6a2076723da57cfcf4b6fe68adc133d535c99d56; exact-source local readback",
+          "sha": "50bad1884f4c977fb446ff7a17abe986950d50d7",
+          "detail": "A suíte prioritária executa drift negativo em cópias mínimas independentes, verifica bytes ativos e limpeza em finally. O gate de #947 passou no head exato. Em 17/12, os blobs exatos executaram localmente 13/13 testes em development e 6/6 na main. A revisão dos 131 arquivos de teste de development distinguiu saídas de relatórios e fixtures temporárias de escrita no código ativo. Interrupção abrupta pode deixar arquivos temporários, sem restaurar o checkout. A auditoria integral de escritores da main permanece aberta."
         }
       ],
-      "nextAction": "Validate the exact hosted browser gate for #929, retain the isolated negative proofs, and finish the inventory of other file-writing tests and interruption risks. Keep partial until the complete applicable scope and destination evidence are confirmed."
+      "nextAction": "Manter a prova negativa isolada em development e reabrir se surgirem novos escritores de fontes. Auditar separadamente os demais escritores da main antes de marcar esse destino concluído."
     },
     {
       "order": 97,
