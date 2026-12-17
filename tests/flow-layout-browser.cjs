@@ -1280,7 +1280,36 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.equal(await missingScenePage.locator("#sceneLayers").isHidden(), true);
   await missingScenePage.close();
 
-  fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, uniqueness, errors, renamedErrors, reorderErrors, negativeErrors, lightingNegativeErrors, frontsNegativeErrors, handlesNegativeErrors, cabinetNegativeErrors, stoneNegativeErrors, skirtingNegativeErrors }, null, 2));
+  // The local V5 fixture fixes component ownership and permits stable CSSOM checks.
+  const componentCssom = [];
+  if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname)) {
+    await page.locator('.flow-nav [data-step="finishes"]').click();
+    await page.waitForFunction(() => !document.getElementById("finishesStagePanel").hidden);
+    const components = [
+      ["#finishesStagePanel", "block"], ["#finishSwatches", "flex"],
+      ["#handleOptions", "grid"], ["#stonePackageOptions", "grid"],
+      ["#stoneSkirtingToggle", "block"]
+    ];
+    for (const [width, profile] of [[1366, "side-rail"], [1050, "stacked"], [390, "compact"]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForFunction((expected) => document.documentElement.dataset.layoutProfile === expected, profile);
+      const styles = await page.evaluate((selectors) => selectors.map(([selector]) => {
+        const node = document.querySelector(selector);
+        if (!node) return { selector, missing: true };
+        const style = getComputedStyle(node), box = node.getBoundingClientRect();
+        return { selector, display: style.display, visibility: style.visibility, width: box.width, height: box.height,
+          clientWidth: node.clientWidth, scrollWidth: node.scrollWidth };
+      }), components);
+      for (const [index, entry] of styles.entries()) {
+        assert.equal(entry.display, components[index][1], profile + " " + entry.selector + " display");
+        assert.equal(entry.visibility, "visible", profile + " " + entry.selector + " visibility");
+        assert.ok(entry.width > 0 && entry.height > 0, profile + " " + entry.selector + " has area");
+        assert.ok(entry.scrollWidth <= entry.clientWidth + 2, profile + " " + entry.selector + " has no horizontal overflow");
+      }
+      componentCssom.push({ width, profile, styles });
+    }
+  }
+  fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, uniqueness, errors, renamedErrors, reorderErrors, negativeErrors, lightingNegativeErrors, frontsNegativeErrors, handlesNegativeErrors, cabinetNegativeErrors, stoneNegativeErrors, skirtingNegativeErrors, componentCssom }, null, 2));
   await browser.close();
   console.log("flow layout browser: PASS");
 })().catch((error) => {
