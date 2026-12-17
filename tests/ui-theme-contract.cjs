@@ -133,6 +133,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(copy.admin.objectContentFields)), {
   requirementsPerLine: "Requisitos (um por linha)"
 });
 assert.deepEqual(JSON.parse(JSON.stringify(copy.viewer.state)), {
+  javascriptRequired: "Ative o JavaScript para visualizar os módulos e suas vistas técnicas.",
   empty: "Nenhum módulo está visível no viewer neste momento.",
   loading: "Carregando informações publicadas…",
   unavailable: "Informações temporariamente indisponíveis. Tente novamente mais tarde."
