@@ -1171,6 +1171,14 @@ async function main() {
       ...beforeDisablePricePublication,
       viewerPricePublication: { enabled: false }
     });
+    await page.route("**/api/configuration", async route => {
+      if (route.request().method() === "PUT") await route.fulfill({ status: 409, json: { error: "readback_etag_mismatch" } });
+      else await route.continue();
+    });
+    await page.locator("#saveButton").click();
+    await page.waitForFunction(message => document.querySelector("#saveMessage")?.textContent.includes(message), await page.evaluate(() => window.CASA_UI_COPY.admin.publication.publicationOutcomeUnknown));
+    await page.unroute("**/api/configuration");
+
     failNextV5SaveWithServiceUnavailable = true;
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("temporariamente indisponível"));

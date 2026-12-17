@@ -91,6 +91,7 @@ async function main() {
   const identityFailure = Symbol("mock_identity_unavailable");
   const siteStore = makeStore(v3);
   const previewStore = makeStore(v3);
+  let overrideStore = null;
   let siteOpens = 0;
   let previewOpens = 0;
   globalThis.__v5ReadinessHarness = {
@@ -102,7 +103,7 @@ async function main() {
     getDeployStore(options) {
       previewOpens++;
       assert.deepEqual(options, { name: "configurator-settings", consistency: "strong" });
-      return previewStore;
+      return overrideStore || previewStore;
     },
     async getUser() { if (viewer === identityFailure) throw new Error("identity fixture unavailable"); return viewer; },
     configCore: configuration, administrationV5, publishedReader, v5Migration,
@@ -506,6 +507,41 @@ async function main() {
     assert.deepEqual(tooLarge, { status: 413, body: { error: "payload_too_large" } });
     assert.equal(invalidV5Store.writes, 0, "oversized payload must not write");
     assert.equal(invalidV5Store.reads, readsBeforeOversized, "oversized payload must not read");
+
+    // Storage failures never expose provider details or trigger an automatic retry.
+    viewer = { id: "admin-1", roles: ["admin"] };
+    overrideStore = { async getWithMetadata() { throw new Error("private provider detail"); } };
+    for (const method of ["GET", "PUT"]) {
+      assert.deepEqual(await invoke(method, "/api/configuration", method === "PUT" ? v3 : undefined),
+        { status: 503, body: { error: "published_configuration_unavailable" } });
+    }
+    for (const initial of [v3, v5]) {
+      const backing = makeStore(initial);
+      let reads = 0;
+      overrideStore = {
+        async getWithMetadata(...args) {
+          reads++;
+          if (reads === (initial === v5 ? 3 : 2)) throw new Error("private readback detail");
+          return backing.getWithMetadata(...args);
+        },
+        async setJSON(...args) { return backing.setJSON(...args); }
+      };
+      assert.deepEqual(await invoke("PUT", "/api/configuration", initial),
+        { status: 503, body: { error: "publication_outcome_unknown" } });
+      assert.equal(backing.writes, 1, "a failed readback must not repeat the write");
+      const uncertain = makeStore(initial);
+      overrideStore = {
+        async getWithMetadata(...args) { return uncertain.getWithMetadata(...args); },
+        async setJSON(...args) {
+          await uncertain.setJSON(...args);
+          throw new Error("private write detail");
+        }
+      };
+      assert.deepEqual(await invoke("PUT", "/api/configuration", initial),
+        { status: 503, body: { error: "publication_outcome_unknown" } });
+      assert.equal(uncertain.writes, 1, "an uncertain write must not be repeated");
+    }
+    overrideStore = null;
 
     console.log("v5 endpoint preview/admin/storage isolation: PASS");
   } finally {

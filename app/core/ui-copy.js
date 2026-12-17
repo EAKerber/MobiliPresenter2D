@@ -505,6 +505,7 @@
         hierarchyCheckpointBlocked: "A API bloqueou uma publicação hierárquica antes do checkpoint autorizado.",
         compatiblePayloadRejected: "A configuração não foi aceita. Confira nomes e itens selecionados.",
         compatiblePublished: "Configuração compatível publicada. A hierarquia estrutural continua protegida contra publicação prematura.",
+        publicationOutcomeUnknown: "Não foi possível confirmar a publicação. Recarregue os dados antes de tentar novamente.",
         publicationFailureFallback: "Falha ao publicar a configuração."
       })
     }),
