@@ -4,12 +4,14 @@ on:
   pull_request:
     paths:
       - 'tools/evidence_maintenance/cleanup_apply.py'
+      - 'tools/evidence_maintenance/cleanup_apply_preflight.py'
       - 'tools/evidence_maintenance/test_cleanup_apply.py'
       - '.github/workflows/evidence-cleanup-apply.yml'
   push:
     branches: [main]
     paths:
       - 'tools/evidence_maintenance/cleanup_apply.py'
+      - 'tools/evidence_maintenance/cleanup_apply_preflight.py'
       - 'tools/evidence_maintenance/test_cleanup_apply.py'
       - '.github/workflows/evidence-cleanup-apply.yml'
   workflow_dispatch:
@@ -77,7 +79,9 @@ jobs:
           set -euo pipefail
           if [[ "$GITHUB_EVENT_NAME" == push ]]; then
             change="$(git diff --name-status "$BEFORE" "$GITHUB_SHA" -- .github/workflows/evidence-cleanup-apply.yml)"
-            if [[ "$change" != $'A\t.github/workflows/evidence-cleanup-apply.yml' ]]; then
+            recovery="$(git diff --name-status "$BEFORE" "$GITHUB_SHA" -- tools/evidence_maintenance/cleanup_apply_preflight.py)"
+            if [[ "$change" != $'A\t.github/workflows/evidence-cleanup-apply.yml' &&
+                  "$recovery" != $'A\ttools/evidence_maintenance/cleanup_apply_preflight.py' ]]; then
               echo enabled=false >> "$GITHUB_OUTPUT"
               exit 0
             fi
