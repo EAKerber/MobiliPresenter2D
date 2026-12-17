@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T04:29:00.000Z",
+  "updatedAt": "2026-12-17T04:47:00.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3210,9 +3210,14 @@
           "source": "Product PR #919 candidate c3daa88549b7d475a655a98744a7dff56d9e5f25 + Deploy Preview 6b177a15b30fe4d65886c7c5",
           "sha": "51afcffbe0bad70442366cfdecfa4427bb3b7e67",
           "detail": "Ajuste mantém a marca do Configurador no ativo claro mesmo com preferência escura do sistema; demais shells continuam selecionando variante por tema. Teste estático do contrato e WebKit hospedado de navegação pública passaram em SHA anterior de código; após o gate mobile repetir duas vezes o mesmo bloqueio ao aguardar decode de imagens ocultas, o teste foi ajustado para decodificar apenas logos visíveis, com timeout de 5s. O MD-002 agora aponta para o blob final tests/ui-theme-browser.cjs 191644b5f05d8c07bf15a65fb200320cfe1c36d3. O gate browser da nova versão ainda precisa concluir; CMP-008 segue parcial até evidência hospedada/revisão visual e restante do escopo de ativos/fallback."
+        },
+        {
+          "source": "Configurator header CSS and logo readback; candidate browser contract",
+          "sha": "d5a486c3aeba10bfea1eaef2e71f8ea83a2805f6",
+          "detail": "A hipótese anterior de superfície exclusivamente clara foi refutada com CSS e HTML reais. O cabeçalho é branco no tema claro e #171816 no escuro. A seleção acompanha o tema, preservando tinta escura no claro e tinta clara no escuro. O teste de navegador verifica fundo e ativo nos dois temas, incluindo preferência escura do sistema com tema claro explícito. O JavaScript e CSS públicos da main coincidem com a fonte verificada. A captura autenticada original ainda não foi reproduzida."
         }
       ],
-      "nextAction": "Completar o mapa de dimensões/fallbacks e validar os contextos privados que forem prioritários; não universalizar tamanho entre shells."
+      "nextAction": "Validar o candidato nos gates de navegador e preservar as variantes por fundo. Verificar dimensões e fallbacks restantes e a origem exata da captura publicada antes de declarar CMP-008 concluído."
     },
     {
       "order": 62,
