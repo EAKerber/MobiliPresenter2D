@@ -76,7 +76,7 @@ const knownDataBindingSchemas = new Map([
         "app/core/public-module-projection.js:54–55 uses displayAxes to order dimensions in the public module projection consumed by the Viewer.",
       ],
       reviewNote: "This value couples visible dimension notation and ordering. Keep it as catalog/formatting data, not a translatable UI message; define locale notation separately before adding a locale.",
-      consumerTargets: [{ source: "app/app.js", line: 1455, sink: "property:textContent", expression: "dimensionSummary(product)", flow: "catalog-dimension-format-to-config-detail" }],
+      consumerTargets: [{ source: "app/app.js", line: 1527, sink: "property:textContent", expression: "dimensionSummary(product)", flow: "catalog-dimension-format-to-config-detail" }],
     },
     { path: ["*", "benefits", "*"], role: "catalog-module-benefit", domain: "catalog-product-content", use: "active", evidence: ["module benefits feed product detail and buyer highlights"] },
     { path: ["*", "components", "*"], role: "catalog-module-component", domain: "catalog-product-content", use: "active", evidence: ["module components feed product detail"] },
@@ -119,8 +119,8 @@ const knownForEachTextTargets = new Map([
 const knownErrorFallbackTargets = new Map([
   ["app/core/private-navigation.js::227", [{ source: "app/core/private-navigation.js", line: 131, sink: "property:textContent", expression: 'copy("navigation.privateAccessState.lookupFailure", "Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.")', relationship: "error-to-fixed-fallback", evidence: "A failed session lookup is caught by syncFromAuth(), which renders a generic retry note instead of exposing the internal error." }]],
   ["app/access/access.js::30", [{ source: "app/access/access.js", line: 34, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
-  ["app/app.js::2551", [{ source: "app/app.js", line: 2535, sink: "property:textContent", expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
-  ["app/app.js::2552", [{ source: "app/app.js", line: 2535, sink: "property:textContent", expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
+  ["app/app.js::2649", [{ source: "app/app.js", line: 2633, sink: "property:textContent", expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
+  ["app/app.js::2650", [{ source: "app/app.js", line: 2633, sink: "property:textContent", expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
   ["app/landing/landing.js::54", [{ source: "app/index.html", line: 48, sink: "text:p", expression: "Imagem temporariamente indisponível.", relationship: "error-to-fixed-fallback", evidence: "The rejected image load reaches the static HTML fallback; the Error text is discarded." }]],
   ["app/viewer/public-data.js::11", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The catch ignores the Error and appends a fixed viewer alert." }]],
   ["app/viewer/public-data.js::18", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
@@ -140,7 +140,7 @@ const viewerPublicFailureTarget = {
 };
 const configuratorPublishedFailureTarget = {
   source: "app/app.js",
-  line: 2535,
+  line: 2633,
   sink: "property:textContent",
   expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"",
   relationship: "error-to-fixed-fallback",
@@ -220,7 +220,7 @@ const knownErrorConsumerTargets = new Map([
   }],
 ]);
 const knownManualErrorReviews = new Map([
-  ["app/app.js::47", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
+  ["app/app.js::63", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
   ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
   ...[23, 24, 25, 26, 27, 28].map((line) => [`app/core/administration-v5.js::${line}`, { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Module-initialization dependency guard; no bounded catch or UI message sink for this thrown literal."], classificationHints: ["module-dependency-diagnostic"] }]),
   ["app/core/administration-v5.js::164", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The fallback in projectedLegacyPricing() is reached only when toV4() has no explicit legacy-pricing argument; both current call sites pass one, and no current Product runtime caller invokes toV4() without it."], classificationHints: ["dormant-error-fallback"] }],
@@ -308,6 +308,35 @@ const knownCatalogSourcePaths = new Map([
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
     },
+    })),
+    ...[
+      ["openPrevious",1381,"call:setAttribute","formatDetailCopy(label, { title: targetProduct.title })"],
+      ["openNext",1381,"call:setAttribute","formatDetailCopy(label, { title: targetProduct.title })"],
+      ["previousTitle",1382,"property:title","formatDetailCopy(title, { reference: targetProduct.referenceLabel })"],
+      ["nextTitle",1382,"property:title","formatDetailCopy(title, { reference: targetProduct.referenceLabel })"],
+      ["deselectAria",1403,"call:setAttribute","formatDetailCopy(isVisible\n      ? uiCopy(\"configurator.moduleDetail.deselectAria\", \"Desselecionar {label}\")\n      : uiCopy(\"configurator.moduleDetail.selectAria\", \"Selecionar {label}\"), { label: entity.label })"],
+      ["selectAria",1403,"call:setAttribute","formatDetailCopy(isVisible\n      ? uiCopy(\"configurator.moduleDetail.deselectAria\", \"Desselecionar {label}\")\n      : uiCopy(\"configurator.moduleDetail.selectAria\", \"Selecionar {label}\"), { label: entity.label })"],
+      ["selectedLabel",1407,"property:textContent","isVisible ? uiCopy(\"configurator.moduleDetail.selectedLabel\", \"Selecionado\") : uiCopy(\"configurator.moduleDetail.select\", \"Selecionar\")"],
+      ["select",1407,"property:textContent","isVisible ? uiCopy(\"configurator.moduleDetail.selectedLabel\", \"Selecionado\") : uiCopy(\"configurator.moduleDetail.select\", \"Selecionar\")"],
+      ["emptyScene",1457,"property:textContent","uiCopy(\"configurator.moduleDetail.emptyScene\", \"Selecione um módulo na cena para abrir sua ficha.\")"],
+      ["selected",1464,"property:textContent","formatDetailCopy(uiCopy(\"configurator.moduleDetail.selected\", \"Ficha selecionada: {title}\"), { title: product.title })"],
+      ["close",1491,"call:setAttribute","uiCopy(\"configurator.moduleDetail.close\", \"Fechar detalhes do módulo\")"],
+      ["priceLabel",1502,"property:textContent","uiCopy(\"configurator.moduleDetail.priceLabel\", \"Valor atual na simulação\")"],
+      ["panelPrice",1507,"property:textContent","product.category === \"Estrutural\"\n        ? uiCopy(\"configurator.moduleDetail.panelPrice\", \"Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.\")\n        : uiCopy(\"configurator.moduleDetail.modulePrice\", \"Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.\")"],
+      ["modulePrice",1507,"property:textContent","product.category === \"Estrutural\"\n        ? uiCopy(\"configurator.moduleDetail.panelPrice\", \"Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.\")\n        : uiCopy(\"configurator.moduleDetail.modulePrice\", \"Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.\")"],
+      ["pending",1512,"property:textContent","uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")"],
+      ["pendingDescription",1513,"property:textContent","uiCopy(\"configurator.moduleDetail.pendingDescription\", \"O valor aparece quando a tabela de trabalho estiver completa.\")"],
+      ["fronts",975,"property:textContent","label"],
+      ["cabinetry",975,"property:textContent","label"],
+      ["nominalDimensions",1533,"property:textContent","uiCopy(\"configurator.moduleDetail.nominalDimensions\", \"Medidas nominais\")"],
+      ["highlights",1552,"property:textContent","uiCopy(\"configurator.moduleDetail.highlights\", \"Destaques\")"],
+      ["includedComponents",1558,"property:textContent","uiCopy(\"configurator.moduleDetail.includedComponents\", \"Componentes inclusos\")"],
+      ["requirementUnavailable",1565,"property:textContent","uiCopy(\"configurator.moduleDetail.requirementUnavailable\", \"Indisponível enquanto o módulo estrutural necessário estiver fora da composição.\")"]
+    ].map(([key, line, sink, expression]) => ({
+      path: ["configurator", "moduleDetail", key], role: "fixed-configurator-copy",
+      binding: "uiCopy.configurator.moduleDetail",
+      evidence: "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed.",
+      target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-module-detail" },
     })),
     ...["components", "requirements"].map((kind) => ({
       path: ["viewer", "detailHeadings", kind],
@@ -627,7 +656,9 @@ function visitSources(node, file) {
             ? ["user-visible-heading", "catalog-copy-to-viewer-detail-heading"]
             : config.role === "technical-drawing-copy"
               ? ["accessible-technical-drawing-copy", "catalog-copy-to-shared-renderer"]
-              : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
+              : config.role === "fixed-configurator-copy"
+                ? ["user-visible-configurator-copy", "catalog-copy-to-config-module-detail"]
+                : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
       });
     }
   }

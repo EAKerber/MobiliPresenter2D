@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T19:08:50.180Z",
+  "updatedAt": "2026-12-17T19:31:54.630Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2933,6 +2933,11 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "1d87d5330f18266f557701f641247b2d09887aa6",
           "detail": "The native V5 editor browser now opens a real hierarchy disclosure and measures solid CSSOM text pairs for active/inactive tabs, available option labels and their status, in light and dark. All seven representative selectors pass 4.5:1 in each theme; the minimum measured is 4.79:1. The fixture has no unavailable choices, so those and painted surfaces remain unverified."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "1d87d5330f18266f557701f641247b2d09887aa6",
+          "detail": "Development expands the real Admin CSSOM check to seven representative selectors in each theme, including active/inactive tabs and available options and status. Minimum measured 4.79:1. Unavailable options and painted surfaces remain unverified."
         }
       ],
       "nextAction": "Preserve the navigation/dock and Admin CSSOM proofs. Review remaining composed and unavailable states only where applicable; CSS-01 remains partial for unmeasured painted surfaces."
@@ -5493,6 +5498,11 @@
           "source": "tests/arc03c-source-authority.test.mjs",
           "sha": "a000a4dac05468b17ed3cfb9dd4541bfcf0d35aa",
           "detail": "Public page metadata, accessible region labels and image alternatives have explicit semantic catalog ownership and static compiler provenance. This is a bounded classification of these consumers; generated inventory candidates remain unreviewed."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "29667d009fb6762db1cbfc0d3e5ec769e891f577",
+          "detail": "Configurator module detail now reads 22 fixed labels, instructions and accessible names from the pt-BR catalog. Existing wording, commercial names, dimensions and values remain unchanged. The local Buyer browser checks rendered detail copy; the catalog and ARC-13 gates check fallback signatures and all 22 indexed consumers. This is a bounded development candidate, with full localization coverage still partial."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -5948,6 +5958,11 @@
           "source": "LOC-006 exact lineage correction after PR #739",
           "sha": "9d343b365f5d544623ebe5d50ae08967c8fe86ad",
           "detail": "The refreshed lineage docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2347Z.json (blob 04aebde4bdde4e994a164e636d5d3c83532d02d0) corrects the T2333 overlay arithmetic: the dynamic-count overlay contained two IDs, not the three recorded in its source review. It then counts superseded decisions explicitly: 245 unique overlay IDs, 236 effective reviewed roles and 9 held unknown; the files contain 247 rows because two prior holds remain as history. All 1,035 generated inventory entries remain unreviewed; LOC-006 remains partial."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "29667d009fb6762db1cbfc0d3e5ec769e891f577",
+          "detail": "Configurator module detail now reads 22 fixed labels, instructions and accessible names from the pt-BR catalog. Existing wording, commercial names, dimensions and values remain unchanged. The local Buyer browser checks rendered detail copy; the catalog and ARC-13 gates check fallback signatures and all 22 indexed consumers. This is a bounded development candidate, with full localization coverage still partial."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -5990,6 +6005,11 @@
           "source": "tests/arc03c-source-authority.test.mjs",
           "sha": "a000a4dac05468b17ed3cfb9dd4541bfcf0d35aa",
           "detail": "The existing source-authority test checks each new public metadata and accessible-image catalog mapping, its escaped output and intended HTML sink. The existing copy-contract tests also pass. Hosted and publication evidence remain separate."
+        },
+        {
+          "source": "tests/buyer-v5-browser.cjs",
+          "sha": "e2b91c30d109a009bf944f4a836ef15c5b3044e2",
+          "detail": "The local Buyer browser checks module detail labels and accessible controls against the shared catalog. Catalog fallback and parameter tests cover the same family. Other consumers and hosted evidence remain separate."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."

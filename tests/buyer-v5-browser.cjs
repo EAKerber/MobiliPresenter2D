@@ -83,7 +83,27 @@ async function main() {
     }
 
     const old = await openFixture("v3", v3);
-    const current = await openFixture("v5", v5);
+    const current = await openFixture("v5", v5, async page => {
+      const module = catalog.modules[0];
+      await page.locator('#moduleList [data-select-entity="' + module.entityId + '"]').click();
+      const detail = page.locator("#moduleDetail");
+      const copy = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleDetail);
+      assert.equal(await page.locator("#viewerHint").textContent(), copy.selected.replace("{title}", module.title));
+      assert.equal(await detail.locator(".module-detail__close").getAttribute("aria-label"), copy.close);
+      assert.equal(await detail.locator(".module-detail__price > span").textContent(), copy.priceLabel);
+      for (const label of [copy.nominalDimensions, copy.highlights, copy.includedComponents]) {
+        assert.equal(await detail.getByRole("heading", { name: label, exact: true }).count(), 1);
+      }
+      const selection = detail.locator("[data-detail-visibility]");
+      const selectionLabel = await selection.getAttribute("aria-label");
+      assert.ok(selectionLabel.startsWith((await selection.isChecked()) ? copy.deselectAria.split(" {label}")[0] : copy.selectAria.split(" {label}")[0]));
+      const next = detail.locator('[data-navigate-module="1"]');
+      assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
+      await detail.locator(".module-detail__close").click();
+      assert.equal(await page.locator("#viewerHint").textContent(), copy.emptyScene);
+      console.log("M2D_BUYER_MODULE_DETAIL_CATALOG PASS");
+      return true;
+    });
     assert.equal(old.schema, administrationV5.SCHEMA, "V3 authoring is upgraded to V5 before buyer runtime");
     assert.equal(current.schema, administrationV5.SCHEMA, "V5 authoring remains V5");
     assert.deepEqual(current.navigation, old.navigation, "same published semantics preserve navigation");

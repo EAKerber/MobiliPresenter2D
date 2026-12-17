@@ -233,6 +233,27 @@ test("every current parameterized catalog leaf matches actual consumer argument 
     report("configurator.finishSwatches." + key.value, values ? objectKeys(values) : [],
       "app/app.js", fallback.value);
   }
+  // Module detail templates use explicit lookups, including conditional labels.
+  const detailSource = readSource("app/app.js");
+  const detailFormatter = detailSource.find(node => node.type === "FunctionDeclaration" && node.id?.name === "formatDetailCopy");
+  assert(detailFormatter && [...nodes(detailFormatter)].some(isReplace), "module detail formatter substitutes values");
+  function detailLookups(node) {
+    if (node?.type === "ConditionalExpression") return [...detailLookups(node.consequent), ...detailLookups(node.alternate)];
+    if (node?.type === "CallExpression" && node.callee.name === "uiCopy" &&
+        node.arguments[0]?.value?.startsWith("configurator.moduleDetail.")) return [node];
+    return [];
+  }
+  for (const call of detailSource.filter(node => node.type === "CallExpression" && node.callee.name === "formatDetailCopy")) {
+    const lookups = detailLookups(call.arguments[0]);
+    // Local variables in module navigation are checked below from their declarations.
+    if (!lookups.length && call.arguments[0]?.type === "Identifier") {
+      const declaration = detailSource.find(node => node.type === "VariableDeclarator" && node.id.name === call.arguments[0].name && detailLookups(node.init).length);
+      if (declaration) lookups.push(...detailLookups(declaration.init));
+    }
+    assert(lookups.length, "module detail formatter must use bounded catalog lookups");
+    const keys = objectKeys(call.arguments[1]);
+    for (const lookup of lookups) report(lookup.arguments[0].value, keys, "app/app.js", lookup.arguments[1]?.value);
+  }
   assert.deepEqual([...coverage.keys()].sort(), [...templates.keys()].sort(),
     "all parameterized catalog leaves must have a verified consumer signature; add a bounded resolver only when genuinely needed");
   console.log("M2D_UI_COPY_PARAMETER_CONTRACT " + JSON.stringify({
@@ -457,5 +478,18 @@ test("configurator finish copy matches its catalog, fallbacks and parameter name
     const params = values ? objectKeys(values) : [];
     assert.deepEqual(params, placeholderNames(catalog[key.value]), key.value + " parameters");
     assert(params.every(name => supported.includes(name)), key.value + " formatter supports its parameters");
+  }
+});
+
+test("configurator module detail copy preserves every catalog fallback", () => {
+  const catalog = require("../../app/core/ui-copy.js").configurator.moduleDetail;
+  const lookups = readSource("app/app.js").filter(node =>
+    node.type === "CallExpression" && node.callee.name === "uiCopy" &&
+    node.arguments[0]?.value?.startsWith("configurator.moduleDetail."));
+  const keys = lookups.map(call => call.arguments[0].value.slice("configurator.moduleDetail.".length));
+  assert.deepEqual([...new Set(keys)].sort(), Object.keys(catalog).sort());
+  for (const call of lookups) {
+    const key = call.arguments[0].value.split(".").at(-1);
+    assert.equal(call.arguments[1]?.value, catalog[key], key + " preserves its pt-BR fallback");
   }
 });
