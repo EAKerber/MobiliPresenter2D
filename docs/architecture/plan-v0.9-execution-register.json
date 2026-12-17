@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T05:24:30.753Z",
+  "updatedAt": "2026-12-17T05:39:08.304Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3723,9 +3723,14 @@
           "source": "Configurator handle display and existing pricing allocation contract",
           "sha": "1f0d3783e84a6a6ee503a43457498d921a68260a",
           "detail": "The UI previously rounded an average independently, e.g. 17985 cents across 14 fronts displayed 1285 cents per front although the core allocates 1284 and 1285. The candidate uses the existing distributeCents contract and shows the exact range, preserving the total. The targeted local proof passed and the existing summary browser suite now checks non-divisible synthetic prices. Exact-head gates remain required; the broader obligation remains partial."
+        },
+        {
+          "source": "Published pricing rules and selected-price fail-closed candidate",
+          "sha": "a8aa890dfc19b2bc82722a855afe9faa7441c128",
+          "detail": "O cálculo rejeita preços selecionados ausentes ou inválidos em bases, acabamentos, puxadores, ajustes locais e globais. O renderer deixa de inserir preço zero para puxadores ausentes. As assertions do core foram executadas localmente com dados reais e casos sintéticos. Valores zero explícitos continuam válidos. O scanner ARC-13 confirmou os mesmos sinks. O gate exato do candidato ainda precisa concluir."
         }
       ],
-      "nextAction": "Reconcile remaining DOM-008 obligations against the live price contract and consumers, including missing/invalid values, Viewer/public projection and main separately. Keep DOM-008 partial while DOM-001 compatibility/consumer closure and hosted DOM-004 publication/storage proofs remain open."
+      "nextAction": "Confirmar os gates do candidato e os consumidores de preço restantes. Manter separados o contrato de cálculo, a projeção pública e a prova hospedada de publicação."
     },
     {
       "order": 79,
@@ -4471,9 +4476,14 @@
           "source": "Configurator handle display and existing pricing allocation contract",
           "sha": "1f0d3783e84a6a6ee503a43457498d921a68260a",
           "detail": "The UI previously rounded an average independently, e.g. 17985 cents across 14 fronts displayed 1285 cents per front although the core allocates 1284 and 1285. The candidate uses the existing distributeCents contract and shows the exact range, preserving the total. The targeted local proof passed and the existing summary browser suite now checks non-divisible synthetic prices. Exact-head gates remain required; the broader obligation remains partial."
+        },
+        {
+          "source": "Published pricing rules and selected-price fail-closed candidate",
+          "sha": "a8aa890dfc19b2bc82722a855afe9faa7441c128",
+          "detail": "O cálculo rejeita preços selecionados ausentes ou inválidos em bases, acabamentos, puxadores, ajustes locais e globais. O renderer deixa de inserir preço zero para puxadores ausentes. As assertions do core foram executadas localmente com dados reais e casos sintéticos. Valores zero explícitos continuam válidos. O scanner ARC-13 confirmou os mesmos sinks. O gate exato do candidato ainda precisa concluir."
         }
       ],
-      "nextAction": "Reconcile remaining Core/presentation boundaries by consumer. The handle-price display now delegates cent allocation to the pricing core; preserve independent rendering and calculation contracts."
+      "nextAction": "Confirmar a integração da fronteira de preço e continuar verificando os demais renderers de apresentação e consumidores."
     },
     {
       "order": 93,
@@ -5577,14 +5587,20 @@
       "chapter": "VIII",
       "priority": "Condicional",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "reconciliation": "done",
+      "local": "not_applicable",
+      "development": "not_applicable",
+      "main": "not_applicable",
+      "technicalValidation": "not_applicable",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "OPS-NET-001 assessment and user decision to keep Deploy Previews enabled",
+          "sha": "e43281d052d0276a29da63fa38b8b23a89e4ee1c",
+          "detail": "O requisito é condicional. A avaliação recomendou manter a configuração e o usuário decidiu habilitar os previews. A orientação posterior limita a geração operacional sem alterar a configuração. Nenhuma alteração de configuração é necessária para aplicar a decisão vigente."
+        }
+      ],
+      "nextAction": "Reabrir apenas se uma nova avaliação justificar mudança de configuração e houver aprovação específica."
     },
     {
       "order": 121,
@@ -5631,14 +5647,20 @@
       "chapter": "VIII",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "reconciliation": "done",
+      "local": "done",
+      "development": "not_applicable",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
+      "evidence": [
+        {
+          "source": "Design System main, canonical v0.9 plan, section 16–17",
+          "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+          "detail": "A edição canônica identifica origem, finalidade, limites e natureza de planejamento. O prefácio orienta leitura integral e execução. Os 15 links internos do índice resolvem para 15 âncoras e correspondem aos oito capítulos e quatro anexos presentes. A hierarquia de evidências e estados está explícita. A autoridade documental está na main do Design System, sem publicação no Produto."
+        }
+      ],
+      "nextAction": "Manter o índice e o prefácio junto ao plano canônico do Design System. Revalidar âncoras quando sua estrutura mudar."
     },
     {
       "order": 124,
@@ -5647,14 +5669,20 @@
       "chapter": "VIII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
       "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Design System main, canonical v0.9 plan editorial readback",
+          "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+          "detail": "A edição contém oito capítulos em ordem, 125 IDs únicos e sequenciais no Anexo A e 15 links internos válidos. A seção 16.3 descreve uma estrutura prevista A–I, enquanto o documento contém anexos A–D. A preservação integral dos oito arquivos originais e a classificação das referências externas exigem confirmação adicional."
+        }
+      ],
+      "nextAction": "Reconciliar a estrutura prevista com os anexos efetivos e verificar a preservação das fontes originais e referências antes de encerrar a validação editorial."
     },
     {
       "order": 125,
@@ -5663,14 +5691,20 @@
       "chapter": "VIII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
       "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
+      "main": "partial",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Design System main, canonical v0.9 plan editorial readback",
+          "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+          "detail": "A edição contém oito capítulos em ordem, 125 IDs únicos e sequenciais no Anexo A e 15 links internos válidos. A seção 16.3 descreve uma estrutura prevista A–I, enquanto o documento contém anexos A–D. A preservação integral dos oito arquivos originais e a classificação das referências externas exigem confirmação adicional."
+        }
+      ],
+      "nextAction": "Reconciliar a estrutura prevista com os anexos efetivos e verificar a preservação das fontes originais e referências antes de encerrar a validação editorial."
     }
   ],
   "planSource": {

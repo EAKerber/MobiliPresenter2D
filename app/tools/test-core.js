@@ -4,7 +4,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const projectRoot = path.resolve(__dirname, "..");
-const sandbox = { window: {} };
+const sandbox = { window: { CasaModulesPricingContract: require("../core/pricing-contract.js") } };
 vm.createContext(sandbox);
 [
   "data/scene-data.js",
@@ -700,6 +700,36 @@ assert.deepEqual(
   ["synthetic-b"],
   "the unavailable result identifies each visible module missing a base price"
 );
+
+// Missing or invalid selected rules never turn into a zero-valued quote.
+for (const [role, id, replacement, expected] of [
+  ["frontFinishAdjustment", "cocoa", null, "frontFinishAdjustment:cocoa"],
+  ["frontFinishAdjustment", "cocoa", { type: "percentage", bps: -1, basis: "eligible-module-base" }, "frontFinishAdjustment:cocoa"]
+]) {
+  const rules = structuredClone(syntheticPercentageRules);
+  if (replacement === null) delete rules.roles[role][id]; else rules.roles[role][id] = replacement;
+  const result = pricing.calculatePublicEstimate(syntheticScene, syntheticState, syntheticCatalog, syntheticVisibility, rules);
+  assert.equal(result.status, "unavailable");
+  assert.equal(result.totalCents, null);
+  assert.deepEqual(Array.from(result.missingPriceIds), [expected]);
+}
+const selectedPriceState = core.createInitialState(scene);
+core.setGlobalSelection(selectedPriceState, { handleId: "tango-chrome", stonePackageId: "stone-cloud" });
+for (const [role, id] of [
+  ["handleChoiceTotal", "tango-chrome"],
+  ["globalAdjustment", "stone-cloud"],
+  ["localAdjustment", "module-02:mandatory-cooktop-stone"]
+]) {
+  const rules = structuredClone(typedPricingFixture);
+  delete rules.roles[role][id];
+  const result = pricing.calculatePublicEstimate(scene, selectedPriceState, catalog, resolved(selectedPriceState), rules);
+  assert.equal(result.status, "unavailable", role + " must not silently become zero");
+  assert.equal(result.totalCents, null);
+  assert.equal(result.missingPriceIds.includes(role + ":" + id), true);
+}
+const invalidBaseRules = structuredClone(syntheticPercentageRules);
+invalidBaseRules.roles.itemBase["synthetic-a"] = { type: "amount", cents: -1 };
+assert.equal(pricing.calculatePublicEstimate(syntheticScene, syntheticState, syntheticCatalog, syntheticVisibility, invalidBaseRules).status, "unavailable");
 
 const syntheticAmountRules = structuredClone(syntheticPercentageRules);
 syntheticAmountRules.roles.frontFinishAdjustment.cocoa = { type: "amount", cents: 7 };
