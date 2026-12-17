@@ -348,3 +348,32 @@ test("public metadata and accessible illustrations retain page-specific catalog 
   }
  }
 });
+
+
+// CMP-019: the permanent route contract covers every published HTML shell.
+test("route composition declarations match compiler ownership and script-free boundaries",async()=>{
+ const readme=await readFile(join(ROOT,"README.md"),"utf8");
+ const section=readme.split("## Route composition")[1].split("## Public source")[0];
+ const routes=[
+  ["/","app/index.html","Generated editorial HTML",true],
+  ["/about/","app/about/index.html","Generated editorial HTML",true],
+  ["/how-it-works/","app/how-it-works/index.html","Generated editorial HTML",true],
+  ["/viewer/","app/viewer/index.html","Independently authored header",true],
+  ["/config/","app/config/index.html","Authored private shell",false],
+  ["/admin.html","app/admin.html","Authored private shell",false],
+  ["/access/","app/access/index.html","Authored private shell",false],
+  ["/access/manage.html","app/access/manage.html","Authored private shell",false]
+ ];
+ const {pages}=await projectPages();
+ const outputs=new Set(pages.map(page=>page.output));
+ assert.deepEqual(outputs,new Set(routes.filter(([, , ,compiled])=>compiled).map(([,path])=>path)));
+ for(const [route,path,strategy,compiled] of routes){
+  const tick=String.fromCharCode(96);
+  const row=section.split("\n").find(line=>line.startsWith("| "+tick+route+tick+" |"));
+  assert.ok(row?.includes(strategy),route+" declares its owner");
+  const html=await readFile(join(ROOT,path),"utf8");
+  assert.match(html,/<h1\b/i,path+" has a static heading");
+  if(!compiled) assert.match(html,/<noscript>[\s\S]*?JavaScript/i,path+" explains the runtime requirement");
+  if(route==="/viewer/") assert.match(html,/<header class="viewer-header">/);
+ }
+});
