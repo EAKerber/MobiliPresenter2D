@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T04:47:00.000Z",
+  "updatedAt": "2026-12-17T05:00:00.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1808,6 +1808,11 @@
           "source": "Product PR #796 exact-head safety regression and current main/development policy readback; GIT-020 DoD from validated v0.9 observation #46826469925",
           "sha": "0c8c4c2183876053ca6fcfd3c2e292fe50b8dcbf",
           "detail": "GIT-020 DoD: technical deletion and authorization have separate contracts without reducing existing protections. Current main and development share cleanup executor blob c2f920fcab03f7d4ed3f2bbe8ec05219c00d48e5, accepted ADR 0003 blob 4b620dc61ac2e03917cf40ea23f5d6d87c31330fa914a3 and trusted main pull_request_target workflow blob 789263e657d6d4c86eaed5d6d87c31330fa914a3. Existing durable receipts include actual exact-head Product deletion #669 and fail-closed overlapping delta #671, and DS #147 ancestor-of-control deletion as previously recorded. The new tests on source head 0c8c4c2183876053ca6fcfd3c2e292fe50b8dcbf (test blob c90bf6795375a7028d0526ebd0ece8e2b9ef9d20) simulate late protection/open PR head/base, late ruleset/proof changes, missing authorization flag and incorrect event. They assert no reservation/marker/deletion on late failure, or no API/deletion without authorization. Existing tests cover moved head, drift, recreation and positive preservation. Bounded hygiene run 46880784837 passed full safety regression step and read-only audit; apply and manifest-specific audit skipped as no new manifest. Branch hygiene 46880784806 and impact plan 46880784833 passed. This closes policy separation, not an exhaustive proof of all provider states, tag write protection (GIT-021), terminal ref disposition (GIT-022), or authority for any new deletion. DS was not queried directly; its prior durable receipt is retained. No executor, workflow, grant, manifest, product or main change."
+        },
+        {
+          "source": "Product merged-PR hygiene runs 49978304983 and 49975862188; historical startup 47698294937",
+          "sha": "789263e657d6d4c86eaed5d6d87c31330fa914a3",
+          "detail": "Recent trusted cleanup runs deleted only the proven integrated heads for #947 and #927 with readback. A historical startup_failure at 47698294937 returned no jobs; the same workflow blob is present in later successful runs. The historical startup cause remains unknown. No manual ref deletion was performed."
         }
       ],
       "nextAction": "GIT-020 policy closed: preserve distinct exact technical proof and authorization, fail closed when protection, PR relation, ruleset, inventory or preservation changes. Reopen on policy/executor changes or a contrary receipt. Keep actual tag-write protection and divergent-ref retirement cases under GIT-021/022; do not treat this disposition as permission to delete any ref."
@@ -3703,6 +3708,11 @@
           "source": "Product PR #899 exact-head Admin browser proof for pricing lower and precision bounds",
           "sha": "a2ccd0aecd2d08033d50ed6ddcb187bc297eed58",
           "detail": "No head exato a2ccd0aecd2d08033d50ed6ddcb187bc297eed58, Admin hierarchy browser workflow 47569211474 passou. O artefato admin-hierarchy-browser-47569211474 foi preservado. A suíte verifica min=0, max contratual e step=0.01 nos campos de valor monetário e percentual; valor vazio, monetário negativo, limite superior excedido e percentual com precisão além de basis point são marcados aria-invalid, associados à mensagem catalogada, bloqueiam PUT, preservam o texto até correção e limpam o feedback na recuperação. Limite desta prova: cobre apenas esses caminhos no Admin local; não prova cálculo/publicação no Viewer, conflitos, cada campo/família nem tecnologia assistiva. DOM-008 permanece parcial."
+        },
+        {
+          "source": "Configurator handle display and existing pricing allocation contract",
+          "sha": "1f0d3783e84a6a6ee503a43457498d921a68260a",
+          "detail": "The UI previously rounded an average independently, e.g. 17985 cents across 14 fronts displayed 1285 cents per front although the core allocates 1284 and 1285. The candidate uses the existing distributeCents contract and shows the exact range, preserving the total. The targeted local proof passed and the existing summary browser suite now checks non-divisible synthetic prices. Exact-head gates remain required; the broader obligation remains partial."
         }
       ],
       "nextAction": "Reconcile remaining DOM-008 obligations against the live price contract and consumers, including missing/invalid values, Viewer/public projection and main separately. Keep DOM-008 partial while DOM-001 compatibility/consumer closure and hosted DOM-004 publication/storage proofs remain open."
@@ -4440,14 +4450,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "Configurator handle display and existing pricing allocation contract",
+          "sha": "1f0d3783e84a6a6ee503a43457498d921a68260a",
+          "detail": "The UI previously rounded an average independently, e.g. 17985 cents across 14 fronts displayed 1285 cents per front although the core allocates 1284 and 1285. The candidate uses the existing distributeCents contract and shows the exact range, preserving the total. The targeted local proof passed and the existing summary browser suite now checks non-divisible synthetic prices. Exact-head gates remain required; the broader obligation remains partial."
+        }
+      ],
+      "nextAction": "Reconcile remaining Core/presentation boundaries by consumer. The handle-price display now delegates cent allocation to the pricing core; preserve independent rendering and calculation contracts."
     },
     {
       "order": 93,
