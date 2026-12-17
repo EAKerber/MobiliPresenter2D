@@ -3118,9 +3118,19 @@
           "source": "app/landing/landing.js",
           "sha": "c0490a592b4d77b63c15f14980995b0bd204d9f8",
           "detail": "Sampled lifecycle ownership: L1 public menu, L2 theme, L3 landing hints and editorial panel, L4 Viewer scene adapter, L5 private navigation and Admin. The Viewer mount guards keyboard binding; private navigation checks auth revisions. Fixed the landing startup timer cancellation. Exact reviewed source blobs: app/landing/header-menu.js@b56900009aca9cc7212b5f2134a310ff539be86b, app/core/ui-theme.js@07853c8300347c389b8e3bf5a776427834287587, app/landing/landing.js@c0490a592b4d77b63c15f14980995b0bd204d9f8, app/how-it-works/how-it-works.js@5f2a047aa709cb1e970e7d193e3755ff5fba1831, app/viewer/scene-adapters.js@dc125014547a660964961c0d6717e96bc8ebe2a4, app/core/private-navigation.js@4338f018bfd94ce61bc8750b6667e77215c37dae, app/admin/admin.js@f74a585dc3e29135bb66993edeeda3ed2addc339. Remaining controllers and transitions still require reconciliation."
+        },
+        {
+          "source": "app/access/manage.js",
+          "sha": "ce20acddc7ca83a4d60893ac8a61583840ea524f",
+          "detail": "The access manager invalidates prior identity and grant requests on auth changes, clears stale grants and ignores out-of-order refresh and mutation results. Four deterministic session tests reproduce the original initial-identity race and verify the corrected behavior. The backend authorization boundary remains unchanged."
+        },
+        {
+          "source": "tests/ci/access-manager-session.test.mjs",
+          "sha": "da75d5f5f62818ebecd3eb831e1bcdaef199b5f7",
+          "detail": "Local session tests and existing access/DTO/first-login tests passed (25 tests). The existing access workflow now runs the new test. Hosted exact-head validation remains separate."
         }
       ],
-      "nextAction": "Continue the priority-controller lifecycle audit, including async session transitions and supported remounts. Keep existing localized ownership and avoid a global disposal manager."
+      "nextAction": "Continue the remaining priority-controller lifecycle audit, including supported remounts. The access manager now rejects obsolete auth and grant responses; preserve localized ownership and verify exact-head gates."
     },
     {
       "order": 59,
@@ -3327,7 +3337,7 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3349,9 +3359,14 @@
           "source": "app/landing/landing.js",
           "sha": "c0490a592b4d77b63c15f14980995b0bd204d9f8",
           "detail": "An interaction before the 700ms startup previously left a repeating 10s hint timer alive. The startup timeout is now cancelled with the interval. A local isolated timer simulation reproduces the old leak and verifies both interaction orders after the fix. The existing browser gate adds clock-based checks in Chromium and WebKit."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/956",
+          "sha": "5df6b1da64127e274156b2317e356ab8e404aac6",
+          "detail": "Landing hint startup cancellation and the contextual panel checks were selectively promoted to main. All 15 exact-head checks passed; production deploy 6b237e4642c8058389334be3 is ready and the served landing source blob c0490a592b4d77b63c15f14980995b0bd204d9f8 was read back. Other contextual DoD remains separate."
         }
       ],
-      "nextAction": "Preserve the landing selection and image-version guards. Validate the timer lifecycle fix on the exact candidate and continue the remaining contextual DoD and main promotion separately."
+      "nextAction": "Preserve the landing selection and image-version guards. The timer fix is published and verified in #956; continue only the remaining contextual criteria."
     },
     {
       "order": 66,
@@ -3363,7 +3378,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3383,9 +3398,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/954",
           "sha": "43832492012656d7a30ea74626440f7765a3f45c",
           "detail": "Exact PR head 3e081f7 passed public-nav-contract and hosted-public-webkit. One panel, selected heading, row bounds, keyboard and resize were verified at mobile, tablet and desktop in both themes. The test-only change is integrated in development."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/956",
+          "sha": "5df6b1da64127e274156b2317e356ab8e404aac6",
+          "detail": "The existing single-panel behavior was verified against the main test baseline in #956. The production deploy is ready; the served panel controller remains 5f2a047aa709cb1e970e7d193e3755ff5fba1831. No runtime change to the panel was needed."
         }
       ],
-      "nextAction": "Preserve the existing single-panel behavior. Assess selective main promotion against its own test baseline and retain the exact browser evidence."
+      "nextAction": "Preserve the single-panel behavior and responsive browser checks on both branches. The main test port is integrated in #956; reopen when a relevant consumer or contract changes."
     },
     {
       "order": 67,
@@ -5438,9 +5458,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/950",
           "sha": "c957fe9f44084f1ed8aeb9379b8e9e77cb90699e",
           "detail": "At 9e9e235, jobs 154070056655, 154070055409 and 154070054622 failed on a missing style fixture (fixture_failure). At 5a7caf8, job 154071125919 correctly rejected the stale ui-theme reviewed blob (test_bug in candidate provenance). The final c957fe9 head passed. The failures had distinct causes and were corrected; no same-SHA intermittent failure is established."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/955",
+          "sha": "69c2457dcedcae7800d36b30e1b2f9232e0ac3b5",
+          "detail": "Hosted WebKit run 49988907199 first failed on /about/ wide header right inset (job 154087529384); the same SHA passed on retry (job 154089457736). No failing geometry was retained, so the cause remains intermittent_unresolved. Do not generalize a passing retry to a root-cause fix."
         }
       ],
-      "nextAction": "Use exact-head logs to classify recurring failures. The #950 fixture and stale reviewed-source pin were corrected on the same PR; extend classification only where recurring evidence remains."
+      "nextAction": "Continue exact-head log classification. The #955 WebKit failure passed on the same-SHA retry; its cause remains unconfirmed. Retain evidence when it recurs."
     },
     {
       "order": 115,
