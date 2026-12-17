@@ -13,6 +13,7 @@ import tempfile
 import time
 
 import cleanup_review as c
+import cleanup_apply_preflight as preflight
 import m2d_evidence_migrate as m
 import runner as r
 
@@ -75,29 +76,7 @@ class ApplyAPI(r.ReadOnlyAPI):
 
 def load_plan(drive):
     raw = drive.cmd('cat', r.REMOTE + PLAN_PATH)
-    c.need(m.sha_bytes(raw) == PLAN_SHA, 'plan digest mismatch')
-    plan = json.loads(raw)
-    c.need(m.canonical(plan) == raw and plan['schema'] == c.SCHEMA and
-           plan['state'] == 'review_only' and plan['deletion_authorized'] is False and
-           plan['inventory_complete'] is True and plan['repo'] == r.REPO and
-           plan['candidate_count'] == COUNT and len(plan['candidates']) == COUNT,
-           'unexpected plan')
-    seen = set()
-    for entry in plan['candidates']:
-        i = entry['artifact']
-        c.need(i['repo'] == r.REPO and re.fullmatch(r'[1-9][0-9]*', i['id']) and
-               i['id'] not in seen and re.fullmatch(r'[0-9a-f]{64}', i['sha256']) and
-               re.fullmatch(r'[0-9a-f]{40}', i['head_sha']) and
-               re.fullmatch(r'[1-9][0-9]*', i['run_id']) and
-               type(i['bytes']) is int and 0 < i['bytes'] <= m.MAX_ZIP and
-               entry['run_state'] == 'requires_fresh_completed_automatic_run_check' and
-               re.fullmatch(r'[0-9a-f]{64}', entry['manifest_sha256']) and
-               entry['source_proof']['kind'] in ('hosted_receipt', 'receipt_digest_alias'),
-               'invalid candidate')
-        seen.add(i['id'])
-    c.need(sum(x['artifact']['bytes'] for x in plan['candidates']) == plan['candidate_bytes'],
-           'plan size mismatch')
-    return plan
+    return preflight.validate_plan(raw, PLAN_SHA, COUNT, r.REPO, c.SCHEMA)
 
 
 def automatic_run(run, i):
@@ -285,18 +264,25 @@ def main():
     api = ApplyAPI(os.environ['GH_TOKEN'], time.time() + r.WORK_SECONDS)
     counts = collections.Counter()
     end = min(args.cursor + BATCH, COUNT)
+    stage = 'discover_folder'
     try:
         m.FOLDER = r.private_call(r.discover_folder, pathlib.Path(os.environ['RCLONE_CONFIG']))
         drive = m.Drive(r.REMOTE)
+        stage = 'drive_identity'
         r.private_call(drive.identity)
+        stage = 'load_plan'
         plan = r.private_call(load_plan, drive)
+        stage = 'pilot_receipt'
         if args.pilot == 'false':
             r.private_call(confirm_pilot, drive, plan)
         r.emit('apply_plan_verified', candidates=COUNT, cursor=args.cursor, end=end)
+        stage = 'quiet'
         stalled = wait_quiet()
+        stage = 'inventory'
         _, _, complete, diagnostic = r.audit_inventory(api)
         r.emit('apply_inventory', **diagnostic)
         c.need(complete, 'incomplete inventory')
+        stage = 'references'
         state = c.refs()
         c.need(state[r.REPO]['branches']['main'] == os.environ['GITHUB_SHA'], 'main changed')
         c.need(c.quiet() == stalled, 'workflow state changed')
@@ -312,6 +298,7 @@ def main():
                 last_guard[0] = time.monotonic()
         cursor = args.cursor
         pilot = args.pilot == 'true'
+        stage = 'apply_candidates'
         for entry in entries:
             try:
                 status = apply_one(api, drive, entry, state, stalled, index, cutoff, guard)
@@ -342,7 +329,7 @@ def main():
                 f.write('next_cursor=' + str(cursor) + '\n')
                 f.write('pilot=' + str(pilot).lower() + '\n')
     except Exception as e:
-        r.emit('apply_stopped', error_type=type(e).__name__, counts=dict(counts))
+        r.emit('apply_stopped', at_stage=stage, error_code=preflight.safe_error_code(e), counts=dict(counts))
         return 1
     finally:
         api.close()
