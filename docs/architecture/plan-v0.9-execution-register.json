@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T05:56:00.000Z",
+  "updatedAt": "2026-12-17T06:03:00.000Z",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -3107,14 +3107,20 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "app/landing/landing.js",
+          "sha": "c0490a592b4d77b63c15f14980995b0bd204d9f8",
+          "detail": "Sampled lifecycle ownership: L1 public menu, L2 theme, L3 landing hints and editorial panel, L4 Viewer scene adapter, L5 private navigation and Admin. The Viewer mount guards keyboard binding; private navigation checks auth revisions. Fixed the landing startup timer cancellation. Exact reviewed source blobs: app/landing/header-menu.js@b56900009aca9cc7212b5f2134a310ff539be86b, app/core/ui-theme.js@07853c8300347c389b8e3bf5a776427834287587, app/landing/landing.js@c0490a592b4d77b63c15f14980995b0bd204d9f8, app/how-it-works/how-it-works.js@5f2a047aa709cb1e970e7d193e3755ff5fba1831, app/viewer/scene-adapters.js@dc125014547a660964961c0d6717e96bc8ebe2a4, app/core/private-navigation.js@4338f018bfd94ce61bc8750b6667e77215c37dae, app/admin/admin.js@f74a585dc3e29135bb66993edeeda3ed2addc339. Remaining controllers and transitions still require reconciliation."
+        }
+      ],
+      "nextAction": "Continue the priority-controller lifecycle audit, including async session transitions and supported remounts. Keep existing localized ownership and avoid a global disposal manager."
     },
     {
       "order": 59,
@@ -3338,9 +3344,14 @@
           "detail": [
             "Candidato amplia o gate existente com decodes reordenados, falha tardia, fallback e disponibilidade do CTA. A execução nos navegadores e a integração ainda exigem readback no head exato."
           ]
+        },
+        {
+          "source": "app/landing/landing.js",
+          "sha": "c0490a592b4d77b63c15f14980995b0bd204d9f8",
+          "detail": "An interaction before the 700ms startup previously left a repeating 10s hint timer alive. The startup timeout is now cancelled with the interval. A local isolated timer simulation reproduces the old leak and verifies both interaction orders after the fix. The existing browser gate adds clock-based checks in Chromium and WebKit."
         }
       ],
-      "nextAction": "Confirmar os gates de navegador no head candidato e a integração em development; reconciliar o DoD restante e main separadamente."
+      "nextAction": "Preserve the landing selection and image-version guards. Validate the timer lifecycle fix on the exact candidate and continue the remaining contextual DoD and main promotion separately."
     },
     {
       "order": 66,
@@ -3367,6 +3378,11 @@
           "source": "tests/ci/public-navigation-semantic-browser.mjs",
           "sha": "7098b7a7cd3f11e285e3d937bafbeece637d270c",
           "detail": "The existing browser gate covers light and dark at mobile, tablet and desktop. It checks one panel, active card and heading, row placement and bounds, keyboard focus, close and resize round trips. The PR must pass exact-head local and hosted gates before integration."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/954",
+          "sha": "43832492012656d7a30ea74626440f7765a3f45c",
+          "detail": "Exact PR head 3e081f7 passed public-nav-contract and hosted-public-webkit. One panel, selected heading, row bounds, keyboard and resize were verified at mobile, tablet and desktop in both themes. The test-only change is integrated in development."
         }
       ],
       "nextAction": "Preserve the existing single-panel behavior. Assess selective main promotion against its own test baseline and retain the exact browser evidence."

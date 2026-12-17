@@ -151,11 +151,53 @@ async function verifyCarouselOrdering(page,id){
 }
 
 
+// The landing hint owns its startup timeout and repeating timer. Exercise both
+// interaction orders using the browser clock without waiting for real timers.
+async function verifyLandingHintLifecycle(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  for(const interactBeforeStart of [true,false]){
+    const context=await browser.newContext({viewport:{width:390,height:844},
+      reducedMotion:"no-preference",serviceWorkers:"block"});
+    try{
+      await context.route("**/*",route=>{
+        const url=new URL(route.request().url());
+        return url.protocol==="data:"||url.origin===BASE_URL.origin
+          ?route.continue():route.abort("blockedbyclient");
+      });
+      const page=await context.newPage();
+      await page.clock.install({time:new Date("2026-01-01T00:00:00Z")});
+      await page.clock.pauseAt(new Date("2026-01-01T00:00:01Z"));
+      const response=await page.goto(BASE+"/",{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" landing loads");
+      await page.evaluate(()=>{
+        const set=window.setInterval.bind(window),clear=window.clearInterval.bind(window);
+        const active=new Set();
+        window.__hintIntervals=active;
+        window.setInterval=(callback,delay,...args)=>{
+          const id=set(callback,delay,...args);
+          if(delay===10000)active.add(id);
+          return id;
+        };
+        window.clearInterval=id=>{active.delete(id);clear(id);};
+      });
+      if(interactBeforeStart)
+        await page.evaluate(()=>document.dispatchEvent(new Event("pointerdown",{bubbles:true})));
+      await page.clock.runFor(800);
+      assert.equal(await page.evaluate(()=>window.__hintIntervals.size),interactBeforeStart?0:1,
+        engineName+" hint timer respects interaction before startup");
+      await page.evaluate(()=>document.dispatchEvent(new Event("pointerdown",{bubbles:true})));
+      assert.equal(await page.evaluate(()=>window.__hintIntervals.size),0,
+        engineName+" interaction stops the running hint timer");
+    }finally{await context.close();}
+  }
+}
+
 for(const [engineName,engine] of ENGINES){
   const options={headless:true};
   if(engineName==="chromium"&&chromiumExecutable)options.executablePath=chromiumExecutable;
   const browser=await engine.launch(options);
   try{
+    await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){
         const id=[engineName,path,width,theme].join("|");
