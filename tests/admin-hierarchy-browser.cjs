@@ -188,6 +188,14 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await noScriptPage.locator("#loginForm").isVisible(), false, "unusable login form is hidden without scripts");
   assert.equal(await noScriptPage.getByRole("button", { name: "Mostrar senha" }).count(), 0);
   assert.equal(await noScriptPage.getByRole("button", { name: "Entrar" }).count(), 0);
+  for (const [route, message, inactive] of [
+    ["/access/index.html", "Ative o JavaScript para confirmar este acesso.", "#accessStatus"],
+    ["/access/manage.html", "Ative o JavaScript para gerenciar os acessos.", "#loginForm"]
+  ]) {
+    await noScriptPage.goto(baseUrl + route, { waitUntil: "domcontentloaded" });
+    assert.equal(await noScriptPage.getByText(message, { exact: true }).isVisible(), true, route + " explains script requirement");
+    assert.equal(await noScriptPage.locator(inactive).isVisible(), false, route + " hides unusable state");
+  }
   await noScriptContext.close();
   const authPage = await browser.newPage();
   await authPage.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html?logged-out=1", { waitUntil: "networkidle" });
