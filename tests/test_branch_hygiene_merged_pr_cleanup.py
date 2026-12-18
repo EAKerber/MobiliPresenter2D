@@ -70,7 +70,10 @@ class MergedHeadIdentityTests(unittest.TestCase):
 
 
 class RuntimeCleanupTests(unittest.TestCase):
-    def run_case(self, mutate=None, proof_error=None, drift=False, ruleset=False):
+    def run_case(self, mutate=None, proof_error=None, drift=False, ruleset=False,
+                 fresh_mutate=None, fresh_ruleset=False, fresh_proof_error=None,
+                 remote_drift=False, trusted_drift=False, delete_error=None,
+                 observation_error=None):
         payload=event()
         payload["pull_request"]["base"]["ref"]="development"
         pr=copy.deepcopy(payload["pull_request"])
@@ -86,6 +89,8 @@ class RuntimeCleanupTests(unittest.TestCase):
             mutate(obs)
         refs={x["name"]:x["sha"] for x in obs["branches"]}
         fresh=copy.deepcopy(obs)
+        if fresh_mutate:
+            fresh_mutate(fresh)
         if drift:
             fresh["branches"].append({"name":"new-work","sha":"6"*40})
         disp={"schemaVersion":"BranchDispositionSet 0.1","controlBranch":"development",
@@ -97,30 +102,64 @@ class RuntimeCleanupTests(unittest.TestCase):
                    "GITHUB_EVENT_NAME":"pull_request_target",
                    "MOBILIPRESENTER2D_BRANCH_HYGIENE_AUTHORIZED":"1"},clear=True), \
                  patch.multiple(subject, api_get=lambda *args:pr,
-                   load_json=lambda *args:disp,remote_refs=lambda:refs,
+                   load_json=lambda *args:disp,remote_refs=lambda:({**refs,"other":"9"*40} if remote_drift else refs),
                    verify_no_workflow_dependency=lambda *args:None,
                    verify_control_workflow_dependencies=lambda *args:None,
                    reserve_operation=lambda *args:("key",None),
                    pin_marker=lambda *args:None,
                    write_pin_marker=lambda *args:{},
                    mark_applied=lambda *args:{}), \
-                 patch.object(subject,"observe",side_effect=[obs,fresh]), \
-                 patch.object(subject.subprocess,"run",return_value=SimpleNamespace(stdout=refs["main"],returncode=0)), \
-                 patch.object(subject,"verify_no_rulesets",side_effect=RuntimeError("RULESETS_REQUIRE_REVIEW") if ruleset else None), \
+                 patch.object(subject,"observe",side_effect=(
+                     RuntimeError(observation_error) if observation_error else [obs,fresh])), \
+                 patch.object(subject.subprocess,"run",return_value=SimpleNamespace(stdout="9"*40 if trusted_drift else refs["main"],returncode=0)), \
+                 patch.object(subject,"verify_no_rulesets",side_effect=(
+                     RuntimeError("RULESETS_REQUIRE_REVIEW") if ruleset else
+                     [None, RuntimeError("RULESETS_REQUIRE_REVIEW")] if fresh_ruleset else None)), \
                  patch.object(subject,"verify_squash_merge",return_value={"proof":"SQUASH_TREE_IDENTICAL"},
-                              side_effect=RuntimeError(proof_error) if proof_error else None), \
-                 patch.object(subject,"delete_exact_ref",return_value={n:s for n,s in refs.items() if n!=name}) as delete:
+                              side_effect=(RuntimeError(proof_error) if proof_error else
+                                  [{"proof":"SQUASH_TREE_IDENTICAL"}, RuntimeError(fresh_proof_error)]
+                                  if fresh_proof_error else None)), \
+                 patch.object(subject,"reserve_operation",return_value=("key",None)) as reserve, \
+                 patch.object(subject,"write_pin_marker") as marker, \
+                 patch.object(subject,"delete_exact_ref",return_value={n:s for n,s in refs.items() if n!=name},
+                              side_effect=RuntimeError(delete_error) if delete_error else None) as delete:
                 if drift:
-                    with self.assertRaisesRegex(RuntimeError,"CONCURRENT_INVENTORY_DRIFT"):
+                    result=cleanup(e,r)
+                    self.assertEqual(result["result"],"PRESERVED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_DURING_PROOF")
+                    self.assertEqual(result,json.loads(r.read_text()))
+                    delete.assert_not_called()
+                    reserve.assert_not_called()
+                    return result
+                if observation_error:
+                    result=cleanup(e,r)
+                    self.assertEqual(result["result"],"PRESERVED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_DURING_OBSERVATION")
+                    delete.assert_not_called()
+                    reserve.assert_not_called()
+                    return result
+                if fresh_ruleset or fresh_proof_error:
+                    with self.assertRaisesRegex(RuntimeError, "RULESETS_REQUIRE_REVIEW" if fresh_ruleset else fresh_proof_error):
                         cleanup(e,r)
                     delete.assert_not_called()
+                    reserve.assert_not_called()
+                    marker.assert_not_called()
                     return None
                 result=cleanup(e,r)
                 self.assertEqual(result,json.loads(r.read_text()))
+                if delete_error:
+                    self.assertEqual(result["result"],"PRESERVED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+                    self.assertFalse(result["deleted"])
+                    delete.assert_called_once()
+                    return result
                 if result["deleted"]:
                     delete.assert_called_once_with(name,SHA,refs)
                 else:
                     delete.assert_not_called()
+                    if fresh_mutate:
+                        reserve.assert_not_called()
+                        marker.assert_not_called()
                 return result
 
     def test_exact_development_merge_uses_common_lease_primitive(self):
@@ -140,8 +179,31 @@ class RuntimeCleanupTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.assertEqual(self.run_case(mutate=change)["result"],"PRESERVED")
 
+    def test_new_protection_or_open_pr_after_initial_proof_preserves(self):
+        name=event()["pull_request"]["head"]["ref"]
+        for change in (
+            lambda o:o["branches"][-1].update(protected=True),
+            lambda o:o["openPrHeads"].append(name),
+            lambda o:o["openPrBases"].append(name),
+        ):
+            with self.subTest(change=change):
+                result=self.run_case(fresh_mutate=change)
+                self.assertEqual(result["result"],"PRESERVED")
+                self.assertEqual(result["reason"],"NEW_PROTECTION_OR_OPEN_PR")
+                self.assertEqual(result["readback"],"NOT_APPLIED")
+
+    def test_ruleset_or_preservation_proof_changes_after_initial_proof_block(self):
+        self.run_case(fresh_ruleset=True)
+        self.run_case(fresh_proof_error="SQUASH_TREE_MISMATCH:late")
+
     def test_concurrent_drift_blocks(self):
         self.run_case(drift=True)
+        self.assertEqual(self.run_case(remote_drift=True)["reason"],"INVENTORY_CHANGED_BEFORE_PROOF")
+        self.assertEqual(self.run_case(trusted_drift=True)["reason"],"TRUSTED_MAIN_CHANGED")
+        self.assertEqual(self.run_case(observation_error="branch SHA mismatch: example")["result"],"PRESERVED")
+        self.assertEqual(self.run_case(delete_error="REF_DRIFT_BEFORE_DELETE:codex/branch-hygiene-test")["result"],"PRESERVED")
+        with self.assertRaisesRegex(RuntimeError,"REF_READBACK_FAILED"):
+            self.run_case(delete_error="REF_READBACK_FAILED: example")
 
     def test_applied_cleanup_preserves_recreated_exact_head(self):
         payload=event()
@@ -180,9 +242,16 @@ class RuntimeCleanupTests(unittest.TestCase):
                 delete.assert_not_called()
 
     def test_no_authorization_blocks_before_reading_event(self):
-        with patch.dict(os.environ,{},clear=True):
-            with self.assertRaisesRegex(RuntimeError,"AUTHORIZATION_MISSING"):
-                cleanup(Path("unread-event"),Path("unwritten-receipt"))
+        for env in ({},
+                    {"GITHUB_EVENT_NAME":"pull_request_target", "GITHUB_TOKEN":"test", "GITHUB_REPOSITORY":REPO},
+                    {"GITHUB_EVENT_NAME":"pull_request", "GITHUB_TOKEN":"test", "GITHUB_REPOSITORY":REPO,
+                     "MOBILIPRESENTER2D_BRANCH_HYGIENE_AUTHORIZED":"1"}):
+            with self.subTest(env=env), patch.dict(os.environ,env,clear=True):
+                with patch.object(subject,"api_get") as api, patch.object(subject,"delete_exact_ref") as delete:
+                    with self.assertRaisesRegex(RuntimeError,"AUTHORIZATION_MISSING"):
+                        cleanup(Path("unread-event"),Path("unwritten-receipt"))
+                    api.assert_not_called()
+                    delete.assert_not_called()
 
 
 if __name__ == "__main__":

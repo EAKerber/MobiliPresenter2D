@@ -79,12 +79,20 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
             receipt["remainingBranchCount"] = remaining
         receipt_path.write_text(json.dumps(receipt, indent=2)+"\n", encoding="utf-8")
         return receipt
-    observed = observe(repository, control, token)
+    try:
+        observed = observe(repository, control, token)
+    except RuntimeError as error:
+        if (str(error) == "branch inventory mismatch between git and GitHub API"
+                or str(error).startswith("branch SHA mismatch:")):
+            return finish("PRESERVED", "INVENTORY_CHANGED_DURING_OBSERVATION")
+        raise
     inventory = {item["name"]:item["sha"] for item in observed["branches"]}
     trusted = subprocess.run(["git", "rev-parse", "HEAD"], text=True,
                              capture_output=True, check=True).stdout.strip()
-    if inventory.get("main") != trusted or remote_refs() != inventory:
-        raise RuntimeError("TRUSTED_MAIN_OR_INVENTORY_DRIFT")
+    if inventory.get("main") != trusted:
+        return finish("PRESERVED", "TRUSTED_MAIN_CHANGED", len(inventory))
+    if remote_refs() != inventory:
+        return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_PROOF", len(inventory))
     if subprocess.run(["git","merge-base","--is-ancestor",identity["mergeSha"],
                        observed["controlSha"]], check=False).returncode != 0:
         raise RuntimeError("MERGE_COMMIT_NOT_ON_CONTROL")
@@ -138,10 +146,16 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
             return finish("PRESERVED", str(error), len(inventory))
         raise
     receipt["proof"] = proof or {"proof":"ANCESTOR_OF_CONTROL","controlSha":observed["controlSha"]}
-    fresh = observe(repository,control,token)
+    try:
+        fresh = observe(repository,control,token)
+    except RuntimeError as error:
+        if (str(error) == "branch inventory mismatch between git and GitHub API"
+                or str(error).startswith("branch SHA mismatch:")):
+            return finish("PRESERVED", "INVENTORY_CHANGED_DURING_OBSERVATION", len(inventory))
+        raise
     fresh_inventory = {x["name"]:x["sha"] for x in fresh["branches"]}
     if fresh_inventory != inventory or fresh["controlSha"] != observed["controlSha"]:
-        raise RuntimeError("CONCURRENT_INVENTORY_DRIFT")
+        return finish("PRESERVED", "INVENTORY_CHANGED_DURING_PROOF", len(fresh_inventory))
     live = next(x for x in fresh["branches"] if x["name"] == branch)
     if live["protected"] or branch in fresh["openPrHeads"] or branch in fresh["openPrBases"]:
         return finish("PRESERVED","NEW_PROTECTION_OR_OPEN_PR",len(inventory))
@@ -162,7 +176,14 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         key, "intent", repository, "merged-pr-cleanup", operation_identity,
         run_id or "", trusted, pin,
     )
-    expected = delete_exact_ref(branch,sha,fresh_inventory)
+    try:
+        expected = delete_exact_ref(branch,sha,fresh_inventory)
+    except RuntimeError as error:
+        # This exact guard runs before git push. Other errors may follow a
+        # mutation and must remain failures requiring readback.
+        if str(error) == "REF_DRIFT_BEFORE_DELETE:" + branch:
+            return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+        raise
     write_pin_marker(
         key, "done", repository, "merged-pr-cleanup", operation_identity,
         run_id or "", trusted, pin,
