@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17",
+  "updatedAt": "2026-12-18",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -5543,6 +5543,11 @@
           "source": "app/app.js",
           "sha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
           "detail": "Configurator controls, navigation, value states and feedback now use bounded pt-BR catalog copy. Product names, prices and event-controlled state remain data-backed. Local browser and catalog/provenance checks passed; full localization remains partial."
+        },
+        {
+          "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
+          "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
+          "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -5716,6 +5721,11 @@
           "source": "app/app.js",
           "sha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
           "detail": "Configurator controls, navigation, value states and feedback now use bounded pt-BR catalog copy. Product names, prices and event-controlled state remain data-backed. Local browser and catalog/provenance checks passed; full localization remains partial."
+        },
+        {
+          "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
+          "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
+          "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
         }
       ],
       "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
@@ -6043,6 +6053,11 @@
           "source": "app/app.js",
           "sha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
           "detail": "Configurator controls, navigation, value states and feedback now use bounded pt-BR catalog copy. Product names, prices and event-controlled state remain data-backed. Local browser and catalog/provenance checks passed; full localization remains partial."
+        },
+        {
+          "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
+          "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
+          "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -6110,6 +6125,16 @@
           "source": "tools/arc13/ui-copy-contract.test.mjs",
           "sha": "a9bb5937b32fbf72d22fe9d0698117f35f939a6c",
           "detail": "Catalog fallbacks and parameter signatures cover controls, feedback, navigation and value states. The local Buyer browser and ARC-13 gate validate related consumers and indexed sinks. Hosted coverage remains separate."
+        },
+        {
+          "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
+          "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
+          "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
+        },
+        {
+          "source": "tests/buyer-v5-browser.cjs",
+          "sha": "7bc9d3de96ae910ea82898ba46d5acb071a7e9e9",
+          "detail": "Local synthetic Buyer browser now checks control accessible names, next/edit navigation, estimate label, reset confirmation and detail open/close announcements against the catalog. No hosted authenticated behavior is inferred."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
@@ -6412,6 +6437,11 @@
           "source": "Product PR #810; CI/build package receipt (third TST-026 sample), 2026-12-02",
           "sha": "ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6",
           "detail": "PR #810 added the exact-SHA clean-build comparator for publish/, Functions, Edge Functions, deploy config and plugins, and aligned relevant path/push triggers. Candidate head c1e2b2886ae259537493dac5274f1cabdd74d6d1; squash integrated into development at ad578401c6bcfac2f78fd8f21cd09fe78c71a8e6. Exact PR-head build run #1097 and exact integrated-SHA run #1098 (46944200209) passed; the latter uploaded artifact 15640403671 and confirmed equality of two clean builds. The exact development deploy 6b1067bb20a342441325a4c5 was READY. This is a third sample distinct from documentation-only #801 and runtime/fixture #798; effort was not measured, no Production change, and the five-PR usefulness review remains incomplete."
+        },
+        {
+          "source": "Product PR #1024 selective main promotion; Netlify production 6b2507ef54355cb068f3d686",
+          "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
+          "detail": "Fourth representative receipt, a runtime copy promotion. Target main; base 17e38565a5a5ce924d7fa2d0a88699bff1edac4f, candidate c3e0f2a4f874d8ddb7c1756e8dd98660d6defb72, 16 checks passed and four skipped, merged 0ba6644, production ready and public home/API 200. Rollback reverts this package and reruns affected contracts. No effort measurement inferred; five-PR utility review remains open."
         }
       ],
       "nextAction": "Aplicar o recibo a mais duas PRs aplicáveis, com tipos de trabalho distintos, medir esforço prospectivamente quando observado e rever utilidade sem duplicar logs. Há três exemplos (documentação, runtime/teste e CI/build); não inferir adoção ampla nem fechamento do DoD."
@@ -6619,6 +6649,11 @@
           "source": "CURRENT_STATE.md",
           "sha": "0fdc8b16958974c295053c622a8b658246a3e42c",
           "detail": "Release checkpoint identifies the plan register, live Product and DS refs, published versus development packages, temporary refs, residual risks, dependencies and rollback. The observed production deploy for #1021 is ready; #1022 and #996 remain development-only. The register supplies per-ID dispositions. Release readiness remains partial pending dependent contracts and hosted proof."
+        },
+        {
+          "source": "CURRENT_STATE.md",
+          "sha": "45c6cbe1e56b98ff5452af088a82c058c8e1b46b",
+          "detail": "Release checkpoint records #1024 main 0ba6644 and READY production 6b2507ef54355cb068f3d686, public smoke 200, development 5c9a27a, exact preview limits, pending contracts and rollback. DS #152 remains unmerged; hosted positive Identity/grant evidence remains open."
         }
       ],
       "nextAction": "Refresh the live release checkpoint after the next selective promotion and verify remaining GIT-011/018/023/024 dependencies and hosted evidence before declaring release readiness."
