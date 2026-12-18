@@ -540,6 +540,18 @@
 
     if (isTextEntryTarget(event.target)) return;
 
+    // Focused controls own native activation. The view carousel also owns
+    // arrows while focused; the flow retains its existing arrow navigation.
+    const focusedControl = event.target instanceof Element
+      ? event.target.closest(INTERACTIVE_SELECTOR + ",a[href]") : null;
+    const arrowKey = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(event.key);
+    if (!event.ctrlKey && focusedControl
+        && ([" ", "Enter"].includes(event.key)
+          || (arrowKey && focusedControl.closest(".module-detail__carousel")))) {
+      clearNumericBuffer();
+      return;
+    }
+
     if (event.ctrlKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
       clearNumericBuffer();
       event.preventDefault();
