@@ -433,6 +433,60 @@ const knownCatalogSourcePaths = new Map([
       evidence: "The Configurator module detail renders this fixed UI label; product titles, values and requirements remain data-backed.",
       target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-module-detail" },
     })),
+    ...[
+  [
+    "priceModule",
+    1001,
+    "Módulo"
+  ],
+  [
+    "priceBase",
+    1001,
+    "Valor-base do módulo."
+  ],
+  [
+    "priceFinish",
+    1004,
+    "Acabamento"
+  ],
+  [
+    "priceFinishDetail",
+    1005,
+    "{label} · adicional percentual do módulo."
+  ],
+  [
+    "priceHandle",
+    1014,
+    "Puxador"
+  ],
+  [
+    "priceAllocation",
+    1012,
+    "Cota de {count} frentes: {amounts}."
+  ],
+  [
+    "priceNoFronts",
+    1013,
+    "Sem frentes aplicáveis."
+  ],
+  [
+    "priceStone",
+    1018,
+    "Pedra cooktop"
+  ],
+  [
+    "priceStoneDetail",
+    1018,
+    "Obrigatória neste módulo."
+  ]
+].map(([key, line, value]) => ({
+      path: ["configurator", "moduleDetail", key], role: "fixed-configurator-copy",
+      binding: "uiCopy.configurator.moduleDetail",
+      evidence: "The module price breakdown uses this fixed label or note through appendPriceBreakdownRow; amounts and handle names remain calculated or authored.",
+      target: { source: "app/app.js", line, sink: "helper:appendPriceBreakdownRow",
+        expression: 'uiCopy(' + JSON.stringify("configurator.moduleDetail." + key) + ", " + JSON.stringify(value) + ")",
+        flow: "bounded-catalog-copy-to-config-module-detail" },
+    })),
     ...["components", "requirements"].map((kind) => ({
       path: ["viewer", "detailHeadings", kind],
       role: "detail-heading",
