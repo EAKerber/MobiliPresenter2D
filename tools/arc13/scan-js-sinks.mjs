@@ -28,6 +28,7 @@ const messageHelpers = new Map([
   ["announceConfigurationStatus", [0]], ["showStatus", [0]], ["showToast", [0]],
   ["notifyUser", [0]], ["setStatus", [1]], ["element", [2]],
   ["section", [2, 3]], ["makeLink", [1]], ["addGroup", [0]], ["label", [1]],
+  ["appendPriceBreakdownRow", [1, 3]],
 ]);
 const knownTextBindings = new Map([
   ["app/how-it-works/how-it-works.js::explanations", { policy: "all-values", role: "fixed-ui-table" }],
@@ -434,58 +435,20 @@ const knownCatalogSourcePaths = new Map([
       target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-module-detail" },
     })),
     ...[
-  [
-    "priceModule",
-    1001,
-    "Módulo"
-  ],
-  [
-    "priceBase",
-    1001,
-    "Valor-base do módulo."
-  ],
-  [
-    "priceFinish",
-    1004,
-    "Acabamento"
-  ],
-  [
-    "priceFinishDetail",
-    1005,
-    "{label} · adicional percentual do módulo."
-  ],
-  [
-    "priceHandle",
-    1014,
-    "Puxador"
-  ],
-  [
-    "priceAllocation",
-    1012,
-    "Cota de {count} frentes: {amounts}."
-  ],
-  [
-    "priceNoFronts",
-    1013,
-    "Sem frentes aplicáveis."
-  ],
-  [
-    "priceStone",
-    1018,
-    "Pedra cooktop"
-  ],
-  [
-    "priceStoneDetail",
-    1018,
-    "Obrigatória neste módulo."
-  ]
-].map(([key, line, value]) => ({
+      ["priceModule",1001,"uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")"],
+      ["priceBase",1001,"uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")"],
+      ["priceFinish",1004,"uiCopy(\"configurator.moduleDetail.priceFinish\", \"Acabamento\")"],
+      ["priceFinishDetail",1004,"formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })"],
+      ["priceHandle",1014,"uiCopy(\"configurator.moduleDetail.priceHandle\", \"Puxador\")"],
+      ["priceAllocation",1014,"handle.label + \" · \" + allocationNote"],
+      ["priceNoFronts",1014,"handle.label + \" · \" + allocationNote"],
+      ["priceStone",1018,"uiCopy(\"configurator.moduleDetail.priceStone\", \"Pedra cooktop\")"],
+      ["priceStoneDetail",1018,"uiCopy(\"configurator.moduleDetail.priceStoneDetail\", \"Obrigatória neste módulo.\")"]
+    ].map(([key, line, expression]) => ({
       path: ["configurator", "moduleDetail", key], role: "fixed-configurator-copy",
       binding: "uiCopy.configurator.moduleDetail",
-      evidence: "The module price breakdown uses this fixed label or note through appendPriceBreakdownRow; amounts and handle names remain calculated or authored.",
-      target: { source: "app/app.js", line, sink: "helper:appendPriceBreakdownRow",
-        expression: 'uiCopy(' + JSON.stringify("configurator.moduleDetail." + key) + ", " + JSON.stringify(value) + ")",
-        flow: "bounded-catalog-copy-to-config-module-detail" },
+      evidence: "Module price breakdown copy reaches the rendered row; allocation notes flow through allocationNote and amounts remain calculated.",
+      target: { source: "app/app.js", line, sink: "helper:appendPriceBreakdownRow", expression, flow: "bounded-catalog-copy-to-config-module-detail" },
     })),
     ...["components", "requirements"].map((kind) => ({
       path: ["viewer", "detailHeadings", kind],
