@@ -17,6 +17,14 @@ This section is the current entry point. The dated material below is preserved a
 
 The read-only GIT-001 snapshot is retained at [git-001-operational-snapshot-2026-11-25.json](docs/architecture/git/git-001-operational-snapshot-2026-11-25.json); it is a point-in-time receipt from before later PR activity, not current state. Refresh live refs and PRs before any dependent Git operation.
 
+## Release readback — 2026-12-18
+
+Product main 0ba6644d69671fea27ae4a528979ed1ff8b30756 was published to Netlify production deploy 6b2507ef54355cb068f3d686, READY. The public home and /api/public-modules returned 200. This is a read-only smoke check, not a protected-route or Identity test. Development 5c9a27a617f85cfb366e727d6fd2a938fc1d061f includes #1023. Main #1024 selectively promoted #1022/#1023 visualization and control copy; the isolated #996 fixture remains development-only. The 125-ID register and M2D Operations provide the per-contract resume context.
+
+#1024 passed 16 applicable checks with four skipped. #1023 passed 26 applicable checks with four skipped after its WebKit public-navigation gate passed on rerun at the same head. The local Buyer browser verifies control labels, navigation, value state, reset confirmation and detail feedback. This evidence does not close full localization or hosted Identity/grant/session proof. DS #152 is an unmerged editorial candidate; its 125 IDs are unchanged and its main integration requires specific approval.
+
+Next review MD-002/003/006 hosted proof, remaining LOC consumers and GIT-024/025 dependencies. Preserve the exact preview identities and use the register for other pending obligations. Roll back the selective code package if needed and revalidate affected routes; data and authorization state require their own recovery. Recheck live refs, gates, deploys and hygiene before a new release.
+
 ## Release and resume checkpoint — 2026-12-17
 
 Live readback found Product main 17e38565a5a5ce924d7fa2d0a88699bff1edac4f, development 4d32e4611aa54650710b1cbb9d505394e74a9770 and Design System main 65409d92f4eddb701eddcc606c3f6acd7b00e265. Resolve moving refs again before acting. The 125-ID register above records requirements, evidence and next actions. Its planState=done entries at this checkpoint are GIT-001, OPS-NET-001, GIT-019, CSS-02, CSS-03, LOC-001 and TST-003. LOC-008 and GIT-025 were unreviewed in the observed register. No ID was explicitly marked blocked. Consult the register and read-only M2D Operations context for remaining contracts.
