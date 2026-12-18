@@ -84,8 +84,25 @@ async function main() {
 
     const old = await openFixture("v3", v3);
     const current = await openFixture("v5", v5, async page => {
+      const controlsCopy = await page.evaluate(() => window.CASA_UI_COPY.configurator);
+      const firstModule = catalog.modules[0];
+      const card = page.locator('#moduleList [data-select-entity="' + firstModule.entityId + '"]');
+      const toggle = page.locator('#moduleList [data-module-toggle="' + firstModule.entityId + '"]');
+      assert.equal(await card.getAttribute("aria-label"), controlsCopy.controls.inspect.replace("{title}", firstModule.title));
+      assert.equal(await toggle.getAttribute("aria-label"), controlsCopy.controls.include.replace("{title}", firstModule.title));
+      const stages = await page.evaluate(() => window.CASA_NORMALIZED_FLOW.stages.filter(stage => stage.enabled).map(stage => stage.label));
+      assert.equal(await page.locator("#nextStepButton").textContent(), controlsCopy.navigation.continue.replace("{stage}", stages[1].toLocaleLowerCase("pt-BR")));
+      assert.equal(await page.locator("#configurationValue small").textContent(), controlsCopy.valueState.estimate);
+      assert.equal(await page.getByRole("button", { name: "Recomeçar", exact: true }).count(), 1);
+      assert.equal(await page.locator("#restoreButton .button__wide-label").textContent(), "Recomeçar");
+      let resetMessage;
+      page.once("dialog", async dialog => { resetMessage = dialog.message(); await dialog.dismiss(); });
+      await page.locator("#restoreButton").click();
+      assert.equal(resetMessage, controlsCopy.feedback.reset);
       const module = catalog.modules[0];
       await page.locator('#moduleList [data-select-entity="' + module.entityId + '"]').click();
+      assert.equal(await page.locator("#configurationAnnouncement").textContent(), controlsCopy.feedback.detailOpened
+        .replace("{reference}", module.referenceLabel).replace("{title}", module.title));
       const detail = page.locator("#moduleDetail");
       const copy = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleDetail);
       assert.equal(await page.locator("#viewerHint").textContent(), copy.selected.replace("{title}", module.title));
@@ -112,14 +129,17 @@ async function main() {
       console.log("M2D_BUYER_MODULE_VIEWS_CATALOG PASS");
       await detail.locator(".module-detail__close").click();
       assert.equal(await page.locator("#viewerHint").textContent(), copy.emptyScene);
+      assert.equal(await page.locator("#configurationAnnouncement").textContent(), controlsCopy.feedback.detailClosed);
       const copyState = await page.evaluate(() => ({ selection: window.CASA_UI_COPY.configurator.selectionState, summary: window.CASA_UI_COPY.configurator.summary }));
       const statuses = await page.locator(".module-card__status").allTextContents();
       assert.ok(statuses.length > 0 && statuses.every(text => [copyState.selection.blocked, copyState.selection.included, copyState.selection.excluded].includes(text)));
       const summaryStep = page.locator('.flow-nav [data-step="summary"]');
       await summaryStep.click();
+      assert.equal(await page.locator("#nextStepButton").textContent(), controlsCopy.navigation.edit.replace("{stage}", stages[0].toLocaleLowerCase("pt-BR")));
       assert.equal(await page.locator("#summaryContent .summary-note").textContent(), copyState.summary.note);
       assert.equal(await page.locator("#summaryContent .price-state__breakdown dt").first().textContent(), copyState.summary.modules);
       await page.locator('.flow-nav [data-step="modules"]').click();
+      console.log("M2D_BUYER_CONTROLS_FEEDBACK_CATALOG PASS");
       console.log("M2D_BUYER_SELECTION_SUMMARY_CATALOG PASS");
       console.log("M2D_BUYER_MODULE_DETAIL_CATALOG PASS");
       return true;
