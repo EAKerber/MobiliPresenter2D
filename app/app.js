@@ -211,6 +211,7 @@
   const detailSelectionPulseByEntity = new Set();
   const detailNavigationAttentionByEntity = new Set();
   let detailCarouselTimer = null;
+  let detailCarouselTransitionTimer = null;
   let lastResolved = null;
   const customStagePanels = new Map();
   const originalSceneEntities = new Map(scene.entities.map((entity) => [entity.id, structuredClone(entity)]));
@@ -1178,8 +1179,16 @@
     }
   }
 
-  function createDetailCarousel(entity, product) {
+  function disposeDetailCarousel() {
     clearDetailCarouselTimer();
+    if (detailCarouselTransitionTimer !== null) {
+      global.clearTimeout(detailCarouselTransitionTimer);
+      detailCarouselTransitionTimer = null;
+    }
+  }
+
+  function createDetailCarousel(entity, product) {
+    disposeDetailCarousel();
     const section = document.createElement("section");
     section.className = "module-detail__views module-detail__carousel";
     section.setAttribute("aria-label", uiCopy("configurator.moduleViews.region", "Visualizações do módulo"));
@@ -1251,7 +1260,8 @@
       if (isTransitioning || nextPage === currentPage) return;
       isTransitioning = true;
       stage.classList.add("is-fading");
-      global.setTimeout(() => {
+      detailCarouselTransitionTimer = global.setTimeout(() => {
+        detailCarouselTransitionTimer = null;
         currentPage = nextPage;
         detailPageByEntity.set(entity.id, currentPage);
         stage.replaceChildren(pages[currentPage].node);
@@ -1450,7 +1460,7 @@
     const isVisible = Boolean(entity && resolved?.[entity.id]?.visible);
     sceneComponent.renderSelectionFrame(selectionFrame, isVisible ? entity : null, scene);
     if (!product) {
-      clearDetailCarouselTimer();
+      disposeDetailCarousel();
       document.body.classList.remove("has-module-detail");
       moduleDetail.replaceChildren();
       if (moduleDetailPlaceholder) moduleDetailPlaceholder.hidden = false;
