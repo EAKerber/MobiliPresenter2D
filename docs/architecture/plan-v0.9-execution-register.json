@@ -3405,6 +3405,11 @@
           "source": "app/core/keyboard-shortcuts.js; tests/buyer-v5-browser.cjs; tests/keyboard-browser.cjs",
           "sha": "34ad1227c11a6dcfa85538114f8cb25157aad310",
           "detail": "O atalho global interceptava Espaço em botões focados do carrossel. A correção preserva ativação nativa por Espaço/Enter e as setas do fluxo fora do carrossel. Chromium local verificou abertura/fechamento e retorno de foco, seleção, expansão e estado da vista por teclado, além dos atalhos existentes. Evidência DOM/teclado em fixture V5, sem comprovação por tecnologia assistiva ou publicação."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "1a24b092136dcfa35d4d136f459ec6f9b4505660",
+          "detail": "Uma transição pendente do carrossel podia alterar a vista lembrada após fechar e reabrir a ficha. A desmontagem agora cancela a transição e o ciclo automático. Chromium local reproduziu a falha e confirmou a correção na fixture V5. A prova cobre ciclo de vida e DOM, sem comprovar tecnologia assistiva ou publicação."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -3878,6 +3883,11 @@
           "source": "app/core/keyboard-shortcuts.js; tests/buyer-v5-browser.cjs; tests/keyboard-browser.cjs",
           "sha": "34ad1227c11a6dcfa85538114f8cb25157aad310",
           "detail": "O atalho global interceptava Espaço em botões focados do carrossel. A correção preserva ativação nativa por Espaço/Enter e as setas do fluxo fora do carrossel. Chromium local verificou abertura/fechamento e retorno de foco, seleção, expansão e estado da vista por teclado, além dos atalhos existentes. Evidência DOM/teclado em fixture V5, sem comprovação por tecnologia assistiva ou publicação."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "1a24b092136dcfa35d4d136f459ec6f9b4505660",
+          "detail": "Uma transição pendente do carrossel podia alterar a vista lembrada após fechar e reabrir a ficha. A desmontagem agora cancela a transição e o ciclo automático. Chromium local reproduziu a falha e confirmou a correção na fixture V5. A prova cobre ciclo de vida e DOM, sem comprovar tecnologia assistiva ou publicação."
         }
       ],
       "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."
@@ -5267,6 +5277,11 @@
           "source": "app/core/keyboard-shortcuts.js; tests/buyer-v5-browser.cjs; tests/keyboard-browser.cjs",
           "sha": "34ad1227c11a6dcfa85538114f8cb25157aad310",
           "detail": "O atalho global interceptava Espaço em botões focados do carrossel. A correção preserva ativação nativa por Espaço/Enter e as setas do fluxo fora do carrossel. Chromium local verificou abertura/fechamento e retorno de foco, seleção, expansão e estado da vista por teclado, além dos atalhos existentes. Evidência DOM/teclado em fixture V5, sem comprovação por tecnologia assistiva ou publicação."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "1a24b092136dcfa35d4d136f459ec6f9b4505660",
+          "detail": "Uma transição pendente do carrossel podia alterar a vista lembrada após fechar e reabrir a ficha. A desmontagem agora cancela a transição e o ciclo automático. Chromium local reproduziu a falha e confirmou a correção na fixture V5. A prova cobre ciclo de vida e DOM, sem comprovar tecnologia assistiva ou publicação."
         }
       ],
       "nextAction": "Promover seletivamente a extensão do gate de teclado para main após a validação do head. Reutilizar a fixture V5 local e os testes existentes."
