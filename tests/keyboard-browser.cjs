@@ -110,6 +110,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await page.keyboard.press('ArrowLeft');
   assert.equal(await selectedNumber(), 1, 'ArrowLeft returns to the previous module');
 
+  // Exercise the document shortcut outside a focused interactive control.
+  await page.waitForFunction(() => document.activeElement?.matches('[data-close-module-detail]'));
+  await page.evaluate(() => document.activeElement?.blur());
   const initialChecked = await page.locator('#moduleList .module-card.is-selected [data-module-toggle]').isChecked();
   await page.keyboard.press('Space');
   assert.equal(await page.locator('#moduleList .module-card.is-selected [data-module-toggle]').isChecked(), !initialChecked, 'Space toggles the current module');

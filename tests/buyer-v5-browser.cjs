@@ -90,6 +90,12 @@ async function main() {
       const selection = detail.locator("[data-detail-visibility]");
       const selectionLabel = await selection.getAttribute("aria-label");
       assert.ok(selectionLabel.startsWith((await selection.isChecked()) ? copy.deselectAria.split(" {label}")[0] : copy.selectAria.split(" {label}")[0]));
+      const initiallySelected = await selection.isChecked();
+      await selection.focus();
+      await selection.press("Space");
+      assert.equal(await selection.isChecked(), !initiallySelected, "focused checkbox owns Space");
+      await selection.press("Space");
+      assert.equal(await selection.isChecked(), initiallySelected);
       const next = detail.locator('[data-navigate-module="1"]');
       assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
       const views = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleViews);
@@ -102,6 +108,21 @@ async function main() {
       await collapse.click();
       assert.equal(await collapse.getAttribute("aria-label"), views.collapse);
       assert.ok(await carousel.locator(".module-detail__carousel-dot").count() >= 4);
+      const secondView = carousel.locator(".module-detail__carousel-dot").nth(1);
+      await secondView.focus();
+      await secondView.press("ArrowRight");
+      assert.equal(await secondView.evaluate(node => document.activeElement === node), true);
+      await secondView.press("Enter");
+      await page.waitForFunction(() => document.querySelectorAll("#moduleDetail .module-detail__carousel-dot")[1]?.getAttribute("aria-current") === "true");
+      await page.evaluate(() => {
+        document.querySelectorAll("#moduleDetail .module-detail__carousel-dot")[0].click();
+        document.querySelector("#moduleDetail [data-close-module-detail]").click();
+        document.querySelector('#moduleList [data-select-entity="module-01"]').click();
+      });
+      await page.waitForTimeout(250);
+      await detail.locator(".module-detail__close").click();
+      await page.locator('#moduleList [data-select-entity="module-01"]').click();
+      assert.equal(await detail.locator(".module-detail__carousel-dot").nth(1).getAttribute("aria-current"), "true", "disposed transitions cannot change the reopened carousel");
       console.log("M2D_BUYER_MODULE_VIEWS_CATALOG PASS");
       await detail.locator(".module-detail__close").click();
       assert.equal(await page.locator("#viewerHint").textContent(), copy.emptyScene);
