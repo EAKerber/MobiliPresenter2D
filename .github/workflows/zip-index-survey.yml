@@ -1,0 +1,27 @@
+name: ZIP index read-only survey
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'tools/evidence_maintenance/zip_index_survey.py'
+      - 'tools/evidence_maintenance/test_zip_index_survey.py'
+      - '.github/workflows/zip-index-survey.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  survey:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test index reader
+        run: python3 -m unittest discover -s tools/evidence_maintenance -p test_zip_index_survey.py
+      - name: Survey three recent archives using ranges
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/evidence_maintenance/zip_index_survey.py --sample 3
