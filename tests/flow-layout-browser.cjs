@@ -38,7 +38,37 @@ const flatV3 = configuration.createDefaultAdministration(
   fs.mkdirSync(output, { recursive: true });
   const targetUrl = requireConfiguratorTarget(process.env.FLOW_LAYOUT_URL, "FLOW_LAYOUT_URL");
   const browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,  viewport: { width: 1366, height: 900 } });
+  const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,  viewport: { width: 1366, height: 900 }, colorScheme: "light", reducedMotion: "no-preference" });
+  const visualCaptures = [];
+  // Captures document a specific rendered state. Behavioral assertions remain separate.
+  async function captureVisual(name, contract) {
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const visible = element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden";
+      await Promise.all([...document.images].filter(image => visible(image) && (image.currentSrc || image.src)).map(image => image.decode()));
+      await Promise.all(document.getAnimations().filter(animation => animation.effect?.getComputedTiming().iterations !== Infinity)
+        .map(animation => animation.finished.catch(() => {})));
+      if ([...document.querySelectorAll('dialog[open], [role="dialog"][aria-modal="true"]')].some(visible))
+        throw new Error("Unrelated modal overlay prevents a visual reference capture");
+    });
+    const context = await page.evaluate(() => ({
+      path: location.pathname,
+      viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
+      theme: document.documentElement.dataset.theme || null,
+      reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+      profile: document.documentElement.dataset.layoutProfile || null,
+      step: !document.getElementById("finishesStagePanel").hidden ? "finishes" : !document.getElementById("modulesPanel").hidden ? "modules" : null,
+      detailOpen: !document.getElementById("modulesPanel").hidden && document.body.classList.contains("has-module-detail")
+    }));
+    assert.equal(context.theme, "light", name + " uses the fixed reference theme");
+    assert.equal(context.reducedMotion, false, name + " uses the fixed motion preference");
+    assert.equal(context.step, name.startsWith("modules-") ? "modules" : "finishes", name + " captures the intended visible stage");
+    await page.screenshot({ path: path.join(output, name), fullPage: true, animations: "disabled" });
+    visualCaptures.push({ name, ...context, fullPage: true, engine: "chromium", browserVersion: browser.version(),
+      dataSource: ["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname) ? "local Buyer V5 fixture" : "explicit remote target; data not controlled",
+      reference: "run-scoped capture; no approved golden replaced", retention: "workflow artifact policy", contract,
+      interpretation: "Rendered-state reference only; interaction is covered by separate assertions. No visual approval implied." });
+  }
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => { if (message.type() === "error") errors.push(message.text()); });
@@ -331,7 +361,7 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.ok(listDesktop.top >= detailDesktop.bottom - 2, "while controls are beside the scene, Modules uses one internal column");
   assert.equal(await page.locator("#moduleDetailPlaceholder").isHidden(), true, "selected module replaces the detail placeholder");
   assert.equal(await noOverflow("#modulesPanel"), true, "desktop side-panel Modules does not overflow horizontally");
-  await page.screenshot({ path: path.join(output, "modules-desktop.png"), fullPage: true });
+  await captureVisual("modules-desktop.png", "Modules selected; side-panel projection and no horizontal overflow");
 
   await page.locator('.flow-nav [data-step="finishes"]').click();
   await page.waitForFunction(() => !document.getElementById("finishesStagePanel").hidden);
@@ -498,7 +528,7 @@ const flatV3 = configuration.createDefaultAdministration(
   const stackedAfterReplaceRoundTrip = await modulePaneState();
   assert.equal(stackedAfterReplaceRoundTrip.listScrollTop, paneScrollBeforeReplace.list, "stacked return restores the remembered primary pane scroll position");
   assert.equal(stackedAfterReplaceRoundTrip.detailScrollTop, paneScrollBeforeReplace.detail, "stacked return restores the remembered companion pane scroll position");
-  await page.screenshot({ path: path.join(output, "modules-stacked.png"), fullPage: true });
+  await captureVisual("modules-stacked.png", "Modules selected; stacked projection and restored pane scroll");
 
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.waitForTimeout(80);
@@ -507,7 +537,11 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.equal((await modulesViewContract()).selectedEntityId, selectedModuleBeforeProfileChanges, "selected module survives stacked -> side-rail topology transition");
   await assertDomainInvariant(domainBeforeReplace, "stacked -> side-rail with detail open");
   assert.deepEqual(await page.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getFlowLayoutErrors()), [], "finish layout has no renderer invariant errors");
-  await page.screenshot({ path: path.join(output, "finishes-desktop.png"), fullPage: true });
+  await page.locator('.flow-nav [data-step="finishes"]').click();
+  await page.waitForFunction(() => !document.getElementById("finishesStagePanel").hidden);
+  assert.deepEqual(await stageGroupOrder("finishes"), await modelGroupOrder("finishes"), "desktop screenshot preserves finishes group order");
+  assert.equal(await noOverflow("#finishesStagePanel"), true, "desktop finishes does not overflow horizontally");
+  await captureVisual("finishes-desktop.png", "Finishes stage; semantic group order and no overflow");
 
   await page.locator('.flow-nav [data-step="services"]').click();
   await page.waitForFunction(() => !document.getElementById("servicesPanel").hidden);
@@ -614,7 +648,7 @@ const flatV3 = configuration.createDefaultAdministration(
     && !document.querySelector('[data-stage-view-id="modules-detail"]').hidden,
     selectedModuleBeforeProfileChanges
   );
-  await page.screenshot({ path: path.join(output, "modules-mobile.png"), fullPage: true });
+  await captureVisual("modules-mobile.png", "Modules selected; compact detail replaces list");
 
   await page.locator('.flow-nav [data-step="finishes"]').click();
   await page.waitForFunction(() => !document.getElementById("finishesStagePanel").hidden);
@@ -623,7 +657,7 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.ok(stoneMobile.top >= cabinetMobile.bottom - 2, "narrow Acabamentos collapses groups in semantic order");
   assert.deepEqual(await stageGroupOrder("finishes"), await modelGroupOrder("finishes"), "responsive collapse does not change semantic group order");
   assert.equal(await noOverflow("#finishesStagePanel"), true, "narrow Acabamentos does not overflow horizontally");
-  await page.screenshot({ path: path.join(output, "finishes-mobile.png"), fullPage: true });
+  await captureVisual("finishes-mobile.png", "Finishes stage; compact semantic group order and no overflow");
 
   await page.setViewportSize({ width: 1366, height: 900 });
   await page.waitForTimeout(80);
@@ -1309,6 +1343,7 @@ const flatV3 = configuration.createDefaultAdministration(
       componentCssom.push({ width, profile, styles });
     }
   }
+  fs.writeFileSync(path.join(output, "visual-captures.json"), JSON.stringify(visualCaptures, null, 2));
   fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, uniqueness, errors, renamedErrors, reorderErrors, negativeErrors, lightingNegativeErrors, frontsNegativeErrors, handlesNegativeErrors, cabinetNegativeErrors, stoneNegativeErrors, skirtingNegativeErrors, componentCssom }, null, 2));
   await browser.close();
   console.log("flow layout browser: PASS");

@@ -4,12 +4,42 @@ const path = require('node:path');
 const {chromium} = require('playwright');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
+let keyboardDiagnosticPage;
+async function saveKeyboardFailure(error) {
+  const output = process.argv[2] || '/tmp/keyboard-browser';
+  const report = { status: 'FAIL', errorType: error?.name || 'Error', page: null };
+  try {
+    if (keyboardDiagnosticPage && !keyboardDiagnosticPage.isClosed()) {
+      report.page = await keyboardDiagnosticPage.evaluate(() => {
+        const describe = element => element ? {
+          tag: element.tagName.toLowerCase(), id: element.id || null,
+          role: element.getAttribute('role'), disabled: Boolean(element.disabled),
+          expanded: element.getAttribute('aria-expanded'), current: element.getAttribute('aria-current')
+        } : null;
+        return {
+          path: location.pathname, viewport: { width: innerWidth, height: innerHeight, dpr: devicePixelRatio },
+          configurationStatus: document.documentElement.dataset.publishedConfigurationStatus || null,
+          activeElement: describe(document.activeElement),
+          currentStep: [["modules", "modulesPanel"], ["finishes", "finishesStagePanel"], ["services", "servicesPanel"], ["summary", "summaryPanel"]].find(([, id]) => { const panel = document.getElementById(id); return panel && !panel.hidden; })?.[0] || null,
+          selectedModule: document.querySelector('#moduleList .module-card.is-selected [data-select-entity]')?.dataset.selectEntity || null,
+          firstModuleControl: describe(document.querySelector('#moduleList [data-module-toggle]')),
+          detailClose: describe(document.querySelector('#moduleDetail [data-close-module-detail]'))
+        };
+      });
+    }
+  } catch { report.capture = "unavailable"; }
+  try {
+    fs.mkdirSync(output, { recursive: true });
+    fs.writeFileSync(path.join(output, 'failure-diagnostics.json'), JSON.stringify(report, null, 2));
+  } catch (captureError) { console.error("Keyboard diagnostic could not be saved:", captureError.name); }
+}
+
 (async () => {
   const output = process.argv[2] || '/tmp/keyboard-browser';
   fs.mkdirSync(output, {recursive: true});
   const targetUrl = requireConfiguratorTarget(process.env.KEYBOARD_BROWSER_URL, 'KEYBOARD_BROWSER_URL');
   const browser = await chromium.launch({headless: true});
-  const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
+  const page = keyboardDiagnosticPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
@@ -580,7 +610,8 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
     serviceSections
   }, null, 2));
   await browser.close();
-})().catch(error => {
+})().catch(async error => {
+  await saveKeyboardFailure(error);
   console.error(error);
   process.exit(1);
 });
