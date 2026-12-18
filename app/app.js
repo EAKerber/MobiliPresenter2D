@@ -997,25 +997,28 @@
   function createCommercialItemPriceBreakdown(product, itemPricing) {
     const breakdown = document.createElement("dl");
     breakdown.className = "module-detail__price-breakdown";
-    appendPriceBreakdownRow(breakdown, "Módulo", formatCurrency(itemPricing.baseCents), "Valor-base do módulo.");
+    const copy = (key, fallback) => uiCopy("configurator.moduleDetail.priceBreakdown." + key, fallback);
+    appendPriceBreakdownRow(breakdown, copy("module", "Módulo"), formatCurrency(itemPricing.baseCents), copy("base", "Valor-base do módulo."));
     if (itemPricing.finishCents) {
       appendPriceBreakdownRow(
         breakdown,
-        "Acabamento",
+        copy("finish", "Acabamento"),
         "+" + formatCurrency(itemPricing.finishCents),
-        selectedFrontFinishLabel(product) + " · adicional percentual do módulo."
+        formatDetailCopy(copy("finishDetail", "{label} · adicional percentual do módulo."), { label: selectedFrontFinishLabel(product) })
       );
     }
     if (itemPricing.handleCents) {
       const handle = selectedHandle();
       const allocations = pricing.distributeCents(itemPricing.handleCents, itemPricing.handleFrontCount);
       const allocationNote = allocations.length
-        ? "Cota de " + allocations.length + " frentes: " + allocations.map(formatCurrency).join(" · ") + "."
-        : "Sem frentes aplicáveis.";
-      appendPriceBreakdownRow(breakdown, "Puxador", "+" + formatCurrency(itemPricing.handleCents), handle.label + " · " + allocationNote);
+        ? formatDetailCopy(copy("allocation", "Cota de {count} frentes: {amounts}."), {
+          count: allocations.length, amounts: allocations.map(formatCurrency).join(" · ")
+        })
+        : copy("noFronts", "Sem frentes aplicáveis.");
+      appendPriceBreakdownRow(breakdown, copy("handle", "Puxador"), "+" + formatCurrency(itemPricing.handleCents), handle.label + " · " + allocationNote);
     }
     if (itemPricing.localCents) {
-      appendPriceBreakdownRow(breakdown, "Pedra cooktop", "+" + formatCurrency(itemPricing.localCents), "Obrigatória neste módulo.");
+      appendPriceBreakdownRow(breakdown, copy("stone", "Pedra cooktop"), "+" + formatCurrency(itemPricing.localCents), copy("stoneDetail", "Obrigatória neste módulo."));
     }
     return breakdown;
   }

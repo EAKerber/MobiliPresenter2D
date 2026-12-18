@@ -266,6 +266,17 @@
         priceLabel: "Valor atual na simulação",
         panelPrice: "Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.",
         modulePrice: "Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.",
+        priceBreakdown: Object.freeze({
+          module: "Módulo",
+          base: "Valor-base do módulo.",
+          finish: "Acabamento",
+          finishDetail: "{label} · adicional percentual do módulo.",
+          handle: "Puxador",
+          allocation: "Cota de {count} frentes: {amounts}.",
+          noFronts: "Sem frentes aplicáveis.",
+          stone: "Pedra cooktop",
+          stoneDetail: "Obrigatória neste módulo."
+        }),
         pending: "Em configuração",
         pendingDescription: "O valor aparece quando a tabela de trabalho estiver completa.",
         fronts: "Frentes",
