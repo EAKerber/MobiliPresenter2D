@@ -51,6 +51,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build the same browser bundles used by the application
+        run: |
+          npm install --no-package-lock --no-audit --no-fund
+          npm run build
       - name: Static summary ownership gate
         run: |
           test "$(grep -c 'function renderCurrentValue' app/app.js)" -eq 1
