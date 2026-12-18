@@ -104,7 +104,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         },
         {
           "path": "app/viewer/index.html",
@@ -150,7 +150,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+            "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -466,7 +466,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         },
         {
           "path": "app/viewer/index.html",
@@ -570,7 +570,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         },
         {
           "path": "app/app.js",
@@ -600,7 +600,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         }
       ],
       "tests": [
@@ -669,7 +669,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         },
         {
           "path": "app/admin.html",
@@ -746,7 +746,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         }
       ],
       "tests": [
@@ -797,7 +797,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         }
       ],
       "consumers": [
@@ -819,7 +819,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         }
       ],
       "tests": [
@@ -908,7 +908,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         },
         {
           "path": "app/viewer/index.html",
@@ -938,7 +938,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "7bc9d3de96ae910ea82898ba46d5acb071a7e9e9"
+          "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -1017,7 +1017,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "7bc9d3de96ae910ea82898ba46d5acb071a7e9e9",
+              "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
@@ -1092,7 +1092,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         }
       ],
       "tests": [
@@ -1119,7 +1119,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "7bc9d3de96ae910ea82898ba46d5acb071a7e9e9"
+          "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02"
         }
       ],
       "workflows": [
@@ -1193,7 +1193,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "7bc9d3de96ae910ea82898ba46d5acb071a7e9e9",
+              "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
@@ -1252,7 +1252,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "a1d190d91bd9a981d54119827d985080dd8e4e3e"
+          "blobSha": "18dd05f7022fd73825a24da7306d2bbaf41bf973"
         },
         {
           "path": "app/admin.html",
