@@ -5741,6 +5741,11 @@
           "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
           "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
           "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
+        },
+        {
+          "source": "Configurator module price breakdown catalog and existing Buyer browser fixture",
+          "sha": "ae57640713bde023a49ea2aa5296dded824df368",
+          "detail": "Candidate moves the module price breakdown labels, notes and allocation template into the existing pt-BR catalog, preserving rendered wording and pricing calculation. The local V5 Buyer browser selects a paid handle and verifies the module/base labels and exact allocation template using the actual rendered count and amounts. Existing browser suite passed. Commercial product labels and values remain authored data; broader localization coverage stays partial."
         }
       ],
       "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
@@ -6073,6 +6078,11 @@
           "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
           "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
           "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
+        },
+        {
+          "source": "Configurator module price breakdown catalog and existing Buyer browser fixture",
+          "sha": "ae57640713bde023a49ea2aa5296dded824df368",
+          "detail": "Candidate moves the module price breakdown labels, notes and allocation template into the existing pt-BR catalog, preserving rendered wording and pricing calculation. The local V5 Buyer browser selects a paid handle and verifies the module/base labels and exact allocation template using the actual rendered count and amounts. Existing browser suite passed. Commercial product labels and values remain authored data; broader localization coverage stays partial."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -6155,6 +6165,11 @@
           "source": "app/config/index.html; tests/buyer-v5-browser.cjs",
           "sha": "18dd05f7022fd73825a24da7306d2bbaf41bf973",
           "detail": "The Configurator restart control now has the same accessible name as its visible label, Recomeçar. The local Buyer browser verifies both names and dismisses the reset confirmation without changing state. This is a bounded static interface correction, not complete localization."
+        },
+        {
+          "source": "Configurator module price breakdown catalog and existing Buyer browser fixture",
+          "sha": "ae57640713bde023a49ea2aa5296dded824df368",
+          "detail": "Candidate moves the module price breakdown labels, notes and allocation template into the existing pt-BR catalog, preserving rendered wording and pricing calculation. The local V5 Buyer browser selects a paid handle and verifies the module/base labels and exact allocation template using the actual rendered count and amounts. Existing browser suite passed. Commercial product labels and values remain authored data; broader localization coverage stays partial."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."

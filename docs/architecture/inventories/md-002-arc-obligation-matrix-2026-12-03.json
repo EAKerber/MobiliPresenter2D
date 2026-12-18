@@ -78,7 +78,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153"
+          "blobSha": "9775861733a34f5ab3b470f04bd3010a4bdc1397"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -155,7 +155,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
+            "blobSha": "9775861733a34f5ab3b470f04bd3010a4bdc1397",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -456,7 +456,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153"
+          "blobSha": "9775861733a34f5ab3b470f04bd3010a4bdc1397"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -574,7 +574,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153"
+          "blobSha": "9775861733a34f5ab3b470f04bd3010a4bdc1397"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -712,7 +712,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "47bd116ddc89de75af8c07b3b7b9538f78196d22"
+          "blobSha": "e3a58bc3caf8e48672697163ef15e96283578f01"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -781,7 +781,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "27f2b9a01d5758c10cfd92f16304af543c4e78cc"
+          "blobSha": "415f68545c45204a6b3556a6ff57a55f49c9b7c7"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -878,7 +878,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153"
+          "blobSha": "9775861733a34f5ab3b470f04bd3010a4bdc1397"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -938,7 +938,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02"
+          "blobSha": "8d4d10a3f48b7627d8a36fcf4c7dc8ca597f2ab3"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -1017,7 +1017,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02",
+              "blobSha": "8d4d10a3f48b7627d8a36fcf4c7dc8ca597f2ab3",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
@@ -1119,7 +1119,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02"
+          "blobSha": "8d4d10a3f48b7627d8a36fcf4c7dc8ca597f2ab3"
         }
       ],
       "workflows": [
@@ -1177,7 +1177,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153"
+              "blobSha": "9775861733a34f5ab3b470f04bd3010a4bdc1397"
             }
           ],
           "assertions": [
@@ -1193,7 +1193,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "191efec8c8a814167242142f1ee50f0d4b884c02",
+              "blobSha": "8d4d10a3f48b7627d8a36fcf4c7dc8ca597f2ab3",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
@@ -1206,7 +1206,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "47bd116ddc89de75af8c07b3b7b9538f78196d22"
+          "blobSha": "e3a58bc3caf8e48672697163ef15e96283578f01"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1214,7 +1214,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "0f4e9ba47c81f2c9812030394b40a76163938038"
+          "blobSha": "79231e3dbd8edb54535cc170a70eeb4bff963fd1"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1390,7 +1390,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "47bd116ddc89de75af8c07b3b7b9538f78196d22"
+          "blobSha": "e3a58bc3caf8e48672697163ef15e96283578f01"
         },
         {
           "path": "app/core/scene-component.js",
