@@ -642,9 +642,14 @@
           "source": "Product PR #862 exact plan/inventory reachability and current workflow inventory",
           "sha": "575abfd306758343efee20bc055844022b9f6950",
           "detail": "PR #862 against development@41547217 changed the execution register and current inventory only. On exact head 575abfd, the development-test-impact-plan workflow emitted `plan` and `inventory`, both success; the candidate-layer workflow inventory reports zero workflow-definition changes. This proves reachability for these inventory paths only. It does not explain the missing plan checks on #806/#807, whose cause remains UNKNOWN, and does not justify filter changes or gate consolidation."
+        },
+        {
+          "source": "Summary pricing browser gate local clean-build and published-allocation readback",
+          "sha": "90ac09d885e0bb33388ee6a7b00e222e37050160",
+          "detail": "On the development baseline, the clean local fixture produced a 404 for core/private-navigation.bundle.js. Building the application removed the resource failure and the existing summary browser suite passed. The candidate builds bundles before the summary workflow browser run and checks displayed handle allocation against the local published Buyer DTO. npm install/build, browser setup contract 5/5 and core checks passed locally. This covers one workflow and synthetic local data; hosted behavior and the wider MD-004 map remain partial."
         }
       ],
-      "nextAction": "A reachability está observada para o slice Viewer price e para os paths do inventário em #862. Completar o mapa dos workflows restantes por trigger→comando→fixture→assertion→contrato/risco, preservar UNKNOWN para #806/#807 e obter runs comparáveis antes de propor qualquer consolidação."
+      "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
     },
     {
       "order": 8,
@@ -6426,12 +6431,12 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #801; first follow-on receipt after TST-025 sample, 2026-12-02",
@@ -6452,9 +6457,19 @@
           "source": "Product PR #1024 selective main promotion; Netlify production 6b2507ef54355cb068f3d686",
           "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
           "detail": "Fourth representative receipt, a runtime copy promotion. Target main; base 17e38565a5a5ce924d7fa2d0a88699bff1edac4f, candidate c3e0f2a4f874d8ddb7c1756e8dd98660d6defb72, 16 checks passed and four skipped, merged 0ba6644, production ready and public home/API 200. Rollback reverts this package and reruns affected contracts. No effort measurement inferred; five-PR utility review remains open."
+        },
+        {
+          "source": "Product PR #1025 accessible restart and Buyer control readback",
+          "sha": "90ac09d885e0bb33388ee6a7b00e222e37050160",
+          "detail": "Fifth representative receipt. Target development, base 5c9a27a617f85cfb366e727d6fd2a938fc1d061f, candidate 9f4c4973c873dd0233d2d448c783613b67650cc0, squash 90ac09d885e0bb33388ee6a7b00e222e37050160. The package verifies visible and accessible restart names, navigation, estimate and detail feedback in the local Buyer fixture. Nineteen local checks passed and four were skipped. GitHub reports 20 passing and four skipped checks. No hosted Identity or Production change is claimed. Revert the scoped label/test changes and rerun the affected checks if needed."
+        },
+        {
+          "source": "TST-026 five-package usefulness review in the execution register",
+          "sha": "90ac09d885e0bb33388ee6a7b00e222e37050160",
+          "detail": "Reviewed the five integrated receipts #801, #798, #810, #1024 and #1025. Each identifies target, exact candidate/integration, relevant checks and proof limits; #1024 also records the observed production deploy. The receipts support resuming documentation, fixture/runtime, CI/build, release and accessibility work without copying logs. Effort was not measured and broad adoption is not inferred. The register and PRs remain the canonical locations."
         }
       ],
-      "nextAction": "Aplicar o recibo a mais duas PRs aplicáveis, com tipos de trabalho distintos, medir esforço prospectivamente quando observado e rever utilidade sem duplicar logs. Há três exemplos (documentação, runtime/teste e CI/build); não inferir adoção ampla nem fechamento do DoD."
+      "nextAction": "Reuse the compact receipt for applicable packages in the existing register and PR body. Record effort only when actually observed; reopen if a receipt cannot support a safe handoff."
     },
     {
       "order": 117,

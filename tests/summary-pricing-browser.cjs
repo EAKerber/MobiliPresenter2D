@@ -94,6 +94,12 @@ function parseBrl(text) {
     const handleHelp = await page.locator('#handleHelp').textContent() || '';
     const frontCount = Number(handleHelp.match(/(\d+)\s+frentes/)?.[1]);
     assert.ok(Number.isSafeInteger(frontCount) && frontCount > 0, 'handle help exposes the applicable front count');
+    const publishedFrontCount = await page.evaluate(async () => {
+      const response = await fetch('/api/buyer-configuration', { credentials: 'same-origin', cache: 'no-store' });
+      if (!response.ok) throw new Error('published buyer configuration unavailable');
+      return (await response.json()).pricingRules?.allocation?.handleFrontTotal;
+    });
+    assert.equal(frontCount, publishedFrontCount, 'handle help matches the published allocation contract');
     const handleDescriptions = await page.locator('#handleOptions [data-handle-id] small').allTextContents();
     const currency = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
     let pricedHandles = 0, unevenHandles = 0;
