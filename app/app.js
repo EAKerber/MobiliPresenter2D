@@ -2394,7 +2394,11 @@
   }
 
   function restoreDetailOrigin(origin) {
+    const focusAtClose = document.activeElement;
     requestAnimationFrame(() => {
+      const active = document.activeElement;
+      // A user may have already moved focus before the next frame.
+      if (active && active !== document.body && active !== focusAtClose) return;
       const fallback = moduleList.querySelector('[data-select-entity="' + (origin?.entityId || "") + '"]');
       const target = origin?.element?.isConnected ? origin.element : fallback || document.getElementById("modulesHeading");
       target?.focus({ preventScroll: true });
