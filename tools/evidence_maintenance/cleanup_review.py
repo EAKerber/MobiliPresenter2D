@@ -261,6 +261,24 @@ def prepare(root,drive,api):
                          'Historical unproven sources are held, not silently released.']}
     return plan
 
+def public_failure_code(exc):
+    """Return only fixed codes; never expose exception text or configuration."""
+    message = str(exc).lower()
+    if 'invalid_grant' in message or 'token expired' in message or 'unauthenticated' in message:
+        return 'drive_auth'
+    if 'quota' in message or 'rate limit' in message or 'ratelimit' in message:
+        return 'quota_or_rate'
+    if 'sentinel mismatch' in message:
+        return 'drive_identity'
+    if 'dedicated drive' in message or 'pilot folder' in message or 'root folder id' in message:
+        return 'drive_configuration'
+    if 'timeout' in message or 'connection' in message or '503' in message:
+        return 'transport'
+    if 'sha mismatch' in message or 'hash mismatch' in message:
+        return 'archive_integrity'
+    return 'unclassified'
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--store',required=True,type=P);args=p.parse_args()
     root=args.store;root.mkdir(parents=True,exist_ok=True)
@@ -268,15 +286,22 @@ def main():
     rid=os.environ['GITHUB_RUN_ID'];attempt=os.environ['GITHUB_RUN_ATTEMPT']
     need(re.fullmatch(r'[1-9][0-9]*',rid) and re.fullmatch(r'[1-9][0-9]*',attempt),'invalid run identity')
     api=r.ReadOnlyAPI(os.environ['GH_TOKEN'],time.time()+r.WORK_SECONDS)
+    stage='preflight_inventory'
     try:
         r.emit('preflight_inventory_start')
         _,_,complete,diagnostic=r.audit_inventory(api)
         r.emit('preflight_inventory_result',**diagnostic)
         need(complete,'incomplete inventory')
+        stage='discover_folder'
+        r.emit('drive_discovery_start')
         m.FOLDER=r.private_call(r.discover_folder,P(os.environ['RCLONE_CONFIG']))
+        stage='drive_initialization'
         drive=m.Drive(r.REMOTE)
+        stage='archive_hydration'
+        r.emit('archive_hydration_start')
         n,size=r.private_call(r.hydrate,root,drive)
         r.emit('archive_verified',manifests=n,archive_bytes=size)
+        stage='review_preparation'
         plan=prepare(root,drive,api)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
         dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
@@ -285,12 +310,13 @@ def main():
             need(drive.used()+len(raw)+1000000<=m.CAP,'plan quota')
             drive.cmd('copyto',str(path),r.REMOTE+dest,'--immutable','--checksum')
             need(m.sha_bytes(drive.cmd('cat',r.REMOTE+dest))==digest,'plan readback mismatch')
+        stage='plan_publication'
         r.private_call(publish)
         r.emit('prepared_review',plan_sha256=digest,live_count=plan['live_count'],live_bytes=plan['live_bytes'],
                candidate_count=plan['candidate_count'],candidate_bytes=plan['candidate_bytes'],held_count=plan['held_count'],
                held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],deletion_authorized=False)
     except Exception as e:
-        r.emit('stopped',error_type=type(e).__name__)
+        r.emit('stopped',stage_failed=stage,code=public_failure_code(e))
         return 1
     finally:api.close()
     return 0
