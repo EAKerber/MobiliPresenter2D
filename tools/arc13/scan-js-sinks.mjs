@@ -426,15 +426,15 @@ const knownCatalogSourcePaths = new Map([
       target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-module-detail" },
     })),
     ...[
-      ["priceModule",1001,"uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")"],
-      ["priceBase",1001,"uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")"],
-      ["priceFinish",1004,"uiCopy(\"configurator.moduleDetail.priceFinish\", \"Acabamento\")"],
-      ["priceFinishDetail",1004,"formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })"],
-      ["priceHandle",1014,"uiCopy(\"configurator.moduleDetail.priceHandle\", \"Puxador\")"],
-      ["priceAllocation",1014,"handle.label + \" · \" + allocationNote"],
-      ["priceNoFronts",1014,"handle.label + \" · \" + allocationNote"],
-      ["priceStone",1018,"uiCopy(\"configurator.moduleDetail.priceStone\", \"Pedra cooktop\")"],
-      ["priceStoneDetail",1018,"uiCopy(\"configurator.moduleDetail.priceStoneDetail\", \"Obrigatória neste módulo.\")"]
+      ["priceModule",1002,"uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")"],
+      ["priceBase",1002,"uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")"],
+      ["priceFinish",1005,"uiCopy(\"configurator.moduleDetail.priceFinish\", \"Acabamento\")"],
+      ["priceFinishDetail",1005,"formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })"],
+      ["priceHandle",1015,"uiCopy(\"configurator.moduleDetail.priceHandle\", \"Puxador\")"],
+      ["priceAllocation",1015,"handle.label + \" · \" + allocationNote"],
+      ["priceNoFronts",1015,"handle.label + \" · \" + allocationNote"],
+      ["priceStone",1019,"uiCopy(\"configurator.moduleDetail.priceStone\", \"Pedra cooktop\")"],
+      ["priceStoneDetail",1019,"uiCopy(\"configurator.moduleDetail.priceStoneDetail\", \"Obrigatória neste módulo.\")"]
     ].map(([key, line, expression]) => ({
       path: ["configurator", "moduleDetail", key], role: "fixed-configurator-copy",
       binding: "uiCopy.configurator.moduleDetail",
