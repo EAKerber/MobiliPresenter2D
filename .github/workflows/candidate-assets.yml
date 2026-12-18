@@ -40,6 +40,8 @@ on:
       - 'tests/test_stone_cleanplate.py'
       - 'tests/test_stone_surface_masks.py'
       - 'tests/validate-exposed-side-pixels.py'
+      - 'tools/visual_evidence_receipt.py'
+      - 'tools/test_visual_evidence_receipt.py'
       - '.github/workflows/candidate-assets.yml'
   push:
     branches: [main]
@@ -81,8 +83,15 @@ on:
       - 'tests/test_stone_cleanplate.py'
       - 'tests/test_stone_surface_masks.py'
       - 'tests/validate-exposed-side-pixels.py'
+      - 'tools/visual_evidence_receipt.py'
+      - 'tools/test_visual_evidence_receipt.py'
       - '.github/workflows/candidate-assets.yml'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Upload full visual review files for this run'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -155,12 +164,25 @@ jobs:
         run: |
           python tools/validate_authoring_provenance.py --output /tmp/candidate-review/authoring-provenance.json
           cat /tmp/candidate-review/authoring-provenance.json
-      - name: Upload current review evidence
+      - name: Test visual evidence receipt
+        run: python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py
+      - name: Record generated evidence identities
+        run: python3 tools/visual_evidence_receipt.py /tmp/candidate-review "$RUNNER_TEMP/current-asset-review-receipt.json"
+      - name: Upload compact evidence receipt
         uses: actions/upload-artifact@v4
         with:
-          name: current-asset-review-${{ github.run_id }}
-          path: /tmp/candidate-review
+          name: current-asset-review-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/current-asset-review-receipt.json
           if-no-files-found: error
+          retention-days: 14
+      - name: Upload full visual review when needed
+        if: ${{ failure() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-asset-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/candidate-review
+          if-no-files-found: warn
+          retention-days: 14
 
   historical-stone-replay:
     name: Historical stone replay (d324eb0)
