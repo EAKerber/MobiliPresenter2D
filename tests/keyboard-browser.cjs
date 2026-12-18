@@ -184,6 +184,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(await firstModuleToggle.isEnabled(), true,
     'the local V5 fixture exposes the first module checkbox as enabled');
   await firstModuleToggle.focus();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   const focusPreTabDiagnostic = await page.evaluate(() => {
     const target = document.querySelector('#moduleList .module-card [data-module-toggle]');
     const active = document.activeElement;

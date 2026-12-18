@@ -1808,6 +1808,56 @@ async function main() {
       await racePage.close();
     }
 
+    // A completed write may outlive its session. Its late readback must not
+    // replace the next session's draft or release that session's publication lock.
+    const saveRacePage = await browser.newPage();
+    saveRacePage.setDefaultTimeout(10000);
+    let releaseReadback, sawReadback, completedReadback;
+    const readbackCompleted = new Promise(resolve => { completedReadback = resolve; });
+    const heldReadback = new Promise(resolve => { releaseReadback = resolve; });
+    const readbackRequested = new Promise(resolve => { sawReadback = resolve; });
+    let saveStarted = false, held = false;
+    await saveRacePage.route("**/api/configuration", async route => {
+      if (route.request().method() === "PUT") { saveStarted = true; return route.continue(); }
+      if (saveStarted && !held && route.request().method() === "GET") {
+        held = true;
+        const body = await (await route.fetch()).json();
+        sawReadback();
+        await heldReadback;
+        await route.fulfill({ json: body });
+        completedReadback();
+        return;
+      }
+      return route.continue();
+    });
+    try {
+      await saveRacePage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await saveRacePage.locator('[data-admin-tab="pricing"]').click();
+      const price = saveRacePage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
+      await price.fill("2345.67");
+      await price.press("Tab");
+      await saveRacePage.locator("#saveButton").click();
+      await Promise.race([readbackRequested, new Promise((_, reject) => setTimeout(() => reject(new Error("publication readback was not requested")), 10000))]).catch(async error => { throw new Error(error.message + ": " + await saveRacePage.locator("#saveMessage").textContent()); });
+      await saveRacePage.evaluate(() => {
+        window.__adminAuthChange("SIGNED_OUT", null);
+        window.__adminAuthChange("SIGNED_IN", {
+          email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] }
+        });
+      });
+      await saveRacePage.locator('[data-admin-tab="pricing"]').click();
+      await price.fill("9876.54");
+      await price.press("Tab");
+      releaseReadback();
+      await Promise.race([readbackCompleted, new Promise((_, reject) => setTimeout(() => reject(new Error("readback delivery timed out")), 10000))]);
+      await saveRacePage.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(await price.inputValue(), "9876.54", "old publication readback cannot overwrite the new session draft");
+      assert.equal(await saveRacePage.locator("#editorPanel").getAttribute("aria-busy"), null);
+      console.log("M2D_ADMIN_AUTH_PUBLICATION_RACE PASS");
+    } finally {
+      releaseReadback();
+      await saveRacePage.close();
+    }
+
     const identityPage = await browser.newPage();
     let identityConfigurationRequests = 0;
     await identityPage.addInitScript(() => { window.__holdInitialAdminUser = true; });
