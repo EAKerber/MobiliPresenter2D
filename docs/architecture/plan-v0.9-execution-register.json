@@ -6418,9 +6418,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/955",
           "sha": "69c2457dcedcae7800d36b30e1b2f9232e0ac3b5",
           "detail": "Hosted WebKit run 49988907199 first failed on /about/ wide header right inset (job 154087529384); the same SHA passed on retry (job 154089457736). No failing geometry was retained, so the cause remains intermittent_unresolved. Do not generalize a passing retry to a root-cause fix."
+        },
+        {
+          "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py",
+          "sha": "59c0d32dac7042b8989e21cf0a47360f263a864b",
+          "detail": "Classified runs 50131279480 and 50073231820 from their failed job logs: execution reached the cleanup step, with ref drift and combined trusted-main/inventory drift respectively. Local tests cover known drift, retained intent, and fatal readback errors; 92 hygiene tests passed. This does not establish the cause of the separate historical startup_failure."
         }
       ],
-      "nextAction": "Continue exact-head log classification. The #955 WebKit failure passed on the same-SHA retry; its cause remains unconfirmed. Retain evidence when it recurs."
+      "nextAction": "Continue exact-head log classification and retain evidence of subsequent hosted hygiene receipts; historical startup_failure and the unrelated WebKit retry remain unresolved."
     },
     {
       "order": 115,
@@ -6556,9 +6561,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50045313945",
           "sha": "742e2fa3356bd86e2c07fbc682e8520f88fd14a2",
           "detail": "A execução pós-merge da PR #979 terminou com SQUASH_TREE_IDENTICAL, exclusão autorizada da cabeça exata e readback PASS. Na leitura de 2026-12-17, os últimos 100 runs incluíam 75 sucessos e 22 falhas históricas de inicialização, com a última falha em 2026-12-06. A origem das falhas antigas não foi demonstrada."
+        },
+        {
+          "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py",
+          "sha": "59c0d32dac7042b8989e21cf0a47360f263a864b",
+          "detail": "Runs 50131279480 and 50073231820 failed after checkout and setup, respectively at REF_DRIFT_BEFORE_DELETE and TRUSTED_MAIN_OR_INVENTORY_DRIFT. The first identifies a pre-push inventory mismatch; the second does not distinguish trusted-main drift from inventory drift. The candidate reports known pre-mutation drift as PRESERVED with a reason, retains lease and readback, and leaves post-push errors fatal. A recorded intent remains protected. All 92 local hygiene tests passed. Hosted execution of the new policy remains to be observed after integration. Historical startup_failure remains unexplained."
         }
       ],
-      "nextAction": "Monitorar recibos pós-merge e preservar referências fora do executor autorizado. A higiene da #979 executou e confirmou a exclusão exata; a causa das falhas históricas de inicialização permanece desconhecida."
+      "nextAction": "Observe the next post-merge hygiene receipt and distinguish PRESERVED from DELETED; retain the historical startup_failure as unknown. Continue policy and protection evidence without deleting outside the executor."
     },
     {
       "order": 119,

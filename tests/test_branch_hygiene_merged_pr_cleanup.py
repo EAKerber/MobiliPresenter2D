@@ -71,7 +71,9 @@ class MergedHeadIdentityTests(unittest.TestCase):
 
 class RuntimeCleanupTests(unittest.TestCase):
     def run_case(self, mutate=None, proof_error=None, drift=False, ruleset=False,
-                 fresh_mutate=None, fresh_ruleset=False, fresh_proof_error=None):
+                 fresh_mutate=None, fresh_ruleset=False, fresh_proof_error=None,
+                 remote_drift=False, trusted_drift=False, delete_error=None,
+                 observation_error=None):
         payload=event()
         payload["pull_request"]["base"]["ref"]="development"
         pr=copy.deepcopy(payload["pull_request"])
@@ -100,15 +102,16 @@ class RuntimeCleanupTests(unittest.TestCase):
                    "GITHUB_EVENT_NAME":"pull_request_target",
                    "MOBILIPRESENTER2D_BRANCH_HYGIENE_AUTHORIZED":"1"},clear=True), \
                  patch.multiple(subject, api_get=lambda *args:pr,
-                   load_json=lambda *args:disp,remote_refs=lambda:refs,
+                   load_json=lambda *args:disp,remote_refs=lambda:({**refs,"other":"9"*40} if remote_drift else refs),
                    verify_no_workflow_dependency=lambda *args:None,
                    verify_control_workflow_dependencies=lambda *args:None,
                    reserve_operation=lambda *args:("key",None),
                    pin_marker=lambda *args:None,
                    write_pin_marker=lambda *args:{},
                    mark_applied=lambda *args:{}), \
-                 patch.object(subject,"observe",side_effect=[obs,fresh]), \
-                 patch.object(subject.subprocess,"run",return_value=SimpleNamespace(stdout=refs["main"],returncode=0)), \
+                 patch.object(subject,"observe",side_effect=(
+                     RuntimeError(observation_error) if observation_error else [obs,fresh])), \
+                 patch.object(subject.subprocess,"run",return_value=SimpleNamespace(stdout="9"*40 if trusted_drift else refs["main"],returncode=0)), \
                  patch.object(subject,"verify_no_rulesets",side_effect=(
                      RuntimeError("RULESETS_REQUIRE_REVIEW") if ruleset else
                      [None, RuntimeError("RULESETS_REQUIRE_REVIEW")] if fresh_ruleset else None)), \
@@ -118,12 +121,23 @@ class RuntimeCleanupTests(unittest.TestCase):
                                   if fresh_proof_error else None)), \
                  patch.object(subject,"reserve_operation",return_value=("key",None)) as reserve, \
                  patch.object(subject,"write_pin_marker") as marker, \
-                 patch.object(subject,"delete_exact_ref",return_value={n:s for n,s in refs.items() if n!=name}) as delete:
+                 patch.object(subject,"delete_exact_ref",return_value={n:s for n,s in refs.items() if n!=name},
+                              side_effect=RuntimeError(delete_error) if delete_error else None) as delete:
                 if drift:
-                    with self.assertRaisesRegex(RuntimeError,"CONCURRENT_INVENTORY_DRIFT"):
-                        cleanup(e,r)
+                    result=cleanup(e,r)
+                    self.assertEqual(result["result"],"PRESERVED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_DURING_PROOF")
+                    self.assertEqual(result,json.loads(r.read_text()))
                     delete.assert_not_called()
-                    return None
+                    reserve.assert_not_called()
+                    return result
+                if observation_error:
+                    result=cleanup(e,r)
+                    self.assertEqual(result["result"],"PRESERVED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_DURING_OBSERVATION")
+                    delete.assert_not_called()
+                    reserve.assert_not_called()
+                    return result
                 if fresh_ruleset or fresh_proof_error:
                     with self.assertRaisesRegex(RuntimeError, "RULESETS_REQUIRE_REVIEW" if fresh_ruleset else fresh_proof_error):
                         cleanup(e,r)
@@ -133,6 +147,12 @@ class RuntimeCleanupTests(unittest.TestCase):
                     return None
                 result=cleanup(e,r)
                 self.assertEqual(result,json.loads(r.read_text()))
+                if delete_error:
+                    self.assertEqual(result["result"],"PRESERVED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+                    self.assertFalse(result["deleted"])
+                    delete.assert_called_once()
+                    return result
                 if result["deleted"]:
                     delete.assert_called_once_with(name,SHA,refs)
                 else:
@@ -178,6 +198,12 @@ class RuntimeCleanupTests(unittest.TestCase):
 
     def test_concurrent_drift_blocks(self):
         self.run_case(drift=True)
+        self.assertEqual(self.run_case(remote_drift=True)["reason"],"INVENTORY_CHANGED_BEFORE_PROOF")
+        self.assertEqual(self.run_case(trusted_drift=True)["reason"],"TRUSTED_MAIN_CHANGED")
+        self.assertEqual(self.run_case(observation_error="branch SHA mismatch: example")["result"],"PRESERVED")
+        self.assertEqual(self.run_case(delete_error="REF_DRIFT_BEFORE_DELETE:codex/branch-hygiene-test")["result"],"PRESERVED")
+        with self.assertRaisesRegex(RuntimeError,"REF_READBACK_FAILED"):
+            self.run_case(delete_error="REF_READBACK_FAILED: example")
 
     def test_applied_cleanup_preserves_recreated_exact_head(self):
         payload=event()
