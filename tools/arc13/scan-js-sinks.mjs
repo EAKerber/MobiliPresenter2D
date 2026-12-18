@@ -72,12 +72,12 @@ const knownDataBindingSchemas = new Map([
     {
       path: ["*", "dimensions", "displayAxes"], role: "catalog-dimension-axis-order", domain: "technical-product-data", use: "active",
       evidence: [
-        "app/app.js:865 uses displayAxes to order nominal dimensions before formatting.",
-        "app/app.js:1064 appends displayAxes to the nominal summary rendered at app/app.js:1455.",
+        "app/app.js:866 uses displayAxes to order nominal dimensions before formatting.",
+        "app/app.js:1065 appends displayAxes to the nominal summary rendered at app/app.js:1465.",
         "app/core/public-module-projection.js:54–55 uses displayAxes to order dimensions in the public module projection consumed by the Viewer.",
       ],
       reviewNote: "This value couples visible dimension notation and ordering. Keep it as catalog/formatting data, not a translatable UI message; define locale notation separately before adding a locale.",
-      consumerTargets: [{ source: "app/app.js", line: 1527, sink: "property:textContent", expression: "dimensionSummary(product)", flow: "catalog-dimension-format-to-config-detail" }],
+      consumerTargets: [{ source: "app/app.js", line: 1537, sink: "property:textContent", expression: "dimensionSummary(product)", flow: "catalog-dimension-format-to-config-detail" }],
     },
     { path: ["*", "benefits", "*"], role: "catalog-module-benefit", domain: "catalog-product-content", use: "active", evidence: ["module benefits feed product detail and buyer highlights"] },
     { path: ["*", "components", "*"], role: "catalog-module-component", domain: "catalog-product-content", use: "active", evidence: ["module components feed product detail"] },
