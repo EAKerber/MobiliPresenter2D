@@ -1733,6 +1733,7 @@ pricingList.addEventListener("change", (event) => {
 
 async function showUser(user) {
   const runId = ++adminViewRun;
+  unlockEditorAfterPublication(editorPublicationState, false);
   loginPanel.hidden = Boolean(user);
   deniedPanel.hidden = true;
   adminServiceError.hidden = true;
@@ -2063,6 +2064,7 @@ stagesList.addEventListener("click", (event) => {
 
 persistHandlesButton.addEventListener("click", async () => {
   if (!lockEditorForPublication()) return;
+  const publicationLock = editorPublicationState;
 
   try {
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
@@ -2081,8 +2083,10 @@ persistHandlesButton.addEventListener("click", async () => {
 
     setMessage(saveMessage, publicationCopy.handlesRechecking);
     const freshResponse = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+    if (!isCurrentPublication(publicationLock)) return;
     if (!freshResponse.ok) throw new Error(publicationCopy.configurationReadFailed);
     const fresh = await freshResponse.json();
+    if (!isCurrentPublication(publicationLock)) return;
 
     if (JSON.stringify(fresh) !== JSON.stringify(publishedSource)) {
       publishedSource = structuredClone(fresh);
@@ -2119,7 +2123,9 @@ persistHandlesButton.addEventListener("click", async () => {
       },
       body: JSON.stringify(plan.candidate)
     });
+    if (!isCurrentPublication(publicationLock)) return;
     const payload = await response.json().catch(() => null);
+    if (!isCurrentPublication(publicationLock)) return;
     if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.handlesForbidden);
     if (response.status === 409) throw new Error(publicationCopy.handlesConflict);
     if (!response.ok) throw new Error(payload?.message || publicationCopy.handlesWriteFallback);
@@ -2131,8 +2137,10 @@ persistHandlesButton.addEventListener("click", async () => {
     }
 
     const readbackResponse = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+    if (!isCurrentPublication(publicationLock)) return;
     if (!readbackResponse.ok) throw new Error(publicationCopy.handlesReadbackFailed);
     const readback = await readbackResponse.json();
+    if (!isCurrentPublication(publicationLock)) return;
     if (JSON.stringify(readback) !== JSON.stringify(expected)) {
       throw new Error(publicationCopy.handlesReadbackMismatch);
     }
@@ -2148,21 +2156,23 @@ persistHandlesButton.addEventListener("click", async () => {
       "success"
     );
   } catch (error) {
-    setMessage(saveMessage, error.message || publicationCopy.handlesFailureFallback, "error");
+    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, error.message || publicationCopy.handlesFailureFallback, "error");
   } finally {
-    unlockEditorAfterPublication();
+    unlockEditorAfterPublication(publicationLock);
 
   }
 });
 
 saveButton.addEventListener("click", async () => {
   if (editorPublicationState) return;
+  let publicationLock = null;
   try {
     if (!validatePricingInputs()) return;
     const hierarchyValidation = hierarchyErrors(model);
     if (hierarchyValidation.length) throw new Error(hierarchyValidation[0]);
     if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
     if (!lockEditorForPublication()) return;
+    publicationLock = editorPublicationState;
     if (publishedSource.schemaVersion === hierarchyCore.SCHEMA) {
       if (model.revision !== publishedSource.revision) {
         throw new Error(publicationCopy.hierarchyRevisionMismatch);
@@ -2178,7 +2188,9 @@ saveButton.addEventListener("click", async () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(candidate)
       });
+      if (!isCurrentPublication(publicationLock)) return;
       const payload = await response.json().catch(() => null);
+      if (!isCurrentPublication(publicationLock)) return;
       if (response.status === 401 || response.status === 403) {
         throw new Error(publicationCopy.publishForbidden);
       }
@@ -2193,10 +2205,12 @@ saveButton.addEventListener("click", async () => {
       const readbackResponse = await fetch("/api/configuration", {
         credentials: "same-origin", cache: "no-store"
       });
+      if (!isCurrentPublication(publicationLock)) return;
       if (!readbackResponse.ok) {
         throw new Error(publicationCopy.hierarchyReadbackFailed);
       }
       const readback = await readbackResponse.json();
+      if (!isCurrentPublication(publicationLock)) return;
       if (JSON.stringify(readback) !== JSON.stringify(expected)) {
         throw new Error(publicationCopy.hierarchyReadbackMismatch);
       }
@@ -2249,9 +2263,11 @@ saveButton.addEventListener("click", async () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(projection.value)
     });
+    if (!isCurrentPublication(publicationLock)) return;
     if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.publishForbidden);
     if (response.status === 409) { const conflict = await response.clone().json().catch(() => null); if (conflict?.error !== "readback_etag_mismatch") throw new Error(publicationCopy.publishConflict); }
     const payload = await response.json().catch(() => null);
+    if (!isCurrentPublication(publicationLock)) return;
     if (!response.ok) { if (payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing") throw new Error(publicationCopy.publicationOutcomeUnknown);
       if (payload?.error === "hierarchy_publication_required") throw new Error(publicationCopy.hierarchyCheckpointBlocked);
       throw new Error(payload?.error === "published_configuration_unavailable" ? publicationCopy.configurationReadFailed : payload?.message || publicationCopy.compatiblePayloadRejected);
@@ -2263,9 +2279,9 @@ saveButton.addEventListener("click", async () => {
     setMessage(saveMessage, publicationCopy.compatiblePublished, "success");
     renderAdminTabs();
   } catch (error) {
-    setMessage(saveMessage, error.message || publicationCopy.publicationFailureFallback, "error");
+    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, error.message || publicationCopy.publicationFailureFallback, "error");
   } finally {
-    unlockEditorAfterPublication();
+    unlockEditorAfterPublication(publicationLock);
   }
 });
 
@@ -2302,19 +2318,23 @@ function lockEditorForPublication() {
   const focused = editorPanel.contains(document.activeElement) ? document.activeElement : null;
   const enabled = [...editorPanel.querySelectorAll("button, input, select, textarea")]
     .filter(control => !control.disabled);
-  editorPublicationState = { focused, enabled };
+  editorPublicationState = { focused, enabled, runId: adminViewRun };
   for (const control of enabled) control.disabled = true;
   editorPanel.setAttribute("aria-busy", "true");
   return true;
 }
 
-function unlockEditorAfterPublication() {
-  if (!editorPublicationState) return;
+function isCurrentPublication(lock) {
+  return Boolean(lock && editorPublicationState === lock && lock.runId === adminViewRun);
+}
+
+function unlockEditorAfterPublication(lock, restoreFocus = true) {
+  if (!lock || editorPublicationState !== lock) return;
   const { focused, enabled } = editorPublicationState;
   for (const control of enabled) if (control.isConnected) control.disabled = false;
   editorPanel.removeAttribute("aria-busy");
   editorPublicationState = null;
-  if (focused?.isConnected && !focused.disabled && document.activeElement === document.body) {
+  if (restoreFocus && focused?.isConnected && !focused.disabled && document.activeElement === document.body) {
     focused.focus({ preventScroll: true });
   }
 }

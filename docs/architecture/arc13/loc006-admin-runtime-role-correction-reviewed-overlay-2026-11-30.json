@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "78d23096e9a37f1e596c3ada76d37b0856f55465",
-      "sha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235"
+      "gitBlob": "2570294d7f379093f9fefc69f0083719c46598c8",
+      "sha256": "0e549edb8473f9795d165558593a2572ed57d51bd129c0364b3fe24af293973d"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235",
+        "sourceSha256": "0e549edb8473f9795d165558593a2572ed57d51bd129c0364b3fe24af293973d",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235",
+        "sourceSha256": "0e549edb8473f9795d165558593a2572ed57d51bd129c0364b3fe24af293973d",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "5a9ee812bbda3a9006e63beeaab3a8a5e780c9226e7712f236df6b1910f47235",
+        "sourceSha256": "0e549edb8473f9795d165558593a2572ed57d51bd129c0364b3fe24af293973d",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -106,15 +106,8 @@
   ],
   "sourceRevalidation": {
     "source": "app/admin/admin.js",
-    "previous": {
-      "gitBlob": "fa3ffd802f167cbb0756ebcfc54547bdd94f9bf5",
-      "sha256": "25b6a7478b54b11821b8855a05e698350126337f278691f93cc98746f755f7ea"
-    },
-    "current": {
-      "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
-      "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
-    },
-    "scope": "Selected text expressions, owners and routes were revalidated against the regenerated inventory. One initialization error message moved with the identity guard; its reviewed disposition is unchanged. Older configuration and identity responses cannot reopen or overwrite the editor."
+    "sourceCommit": "0a60292e3c7daa2391dfce877522d402abaaad5c",
+    "scope": "Exact selected sink expressions and route ownership rechecked after session guards; historical source review retained."
   },
   "sourceRevalidations": [
     {

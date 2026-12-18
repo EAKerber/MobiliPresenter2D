@@ -3415,6 +3415,11 @@
           "source": "Product PRs #1031 and #1032",
           "sha": "55389c01ed94f34fa7b8302701748ce12263d870",
           "detail": "Carousel disposal now cancels pending transitions and automatic cycling before reopening. Development and selective main integration passed local V5 browser and exact-head gates. Remaining controller classes and hosted lifecycle evidence stay open."
+        },
+        {
+          "source": "Product lifecycle regression package; app/admin/admin.js and app/app.js",
+          "sha": "0a60292e3c7daa2391dfce877522d402abaaad5c",
+          "detail": "A troca de sessão libera somente o bloqueio de publicação anterior. Respostas antigas não alteram o rascunho nem liberam um novo bloqueio. A restauração de foco do Configurador respeita foco já movido. Chromium local reproduziu o bloqueio de sessão e verificou a correção; outros controladores seguem em análise."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -3802,7 +3807,7 @@
       "reconciliation": "partial",
       "local": "done",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3817,6 +3822,11 @@
           "source": "tests/flow-layout-browser.cjs",
           "sha": "51f92f7831597248a7b5538b9f6b0374889c1704",
           "detail": "Five existing local V5 screenshots now record route, viewport, theme, motion, Chromium version, visible stage and contract. Fonts and visible images are awaited; modal overlays are rejected. The desktop finishes capture now explicitly opens that stage. Local flow browser passed. Captures are run-scoped and do not replace approved goldens. Baseline comparison and broader visual contracts remain open."
+        },
+        {
+          "source": "Product PR #1036",
+          "sha": "67b1c310ee84ea192135bbbb4c389ced1c90e1fb",
+          "detail": "Main selectively received the five contextual flow captures after exact-head browser checks. Local Chromium captured the intended stages with fixed light theme, viewport, motion preference, fixture and browser version. No approved golden was replaced; visual comparison and other contracts remain open."
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
@@ -4349,6 +4359,11 @@
           "source": "Product PR #987, main production readback",
           "sha": "145fc1e427421fe41241e37e1201be813b368a97",
           "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
+        },
+        {
+          "source": "Product lifecycle regression package; app/admin/admin.js and app/app.js",
+          "sha": "0a60292e3c7daa2391dfce877522d402abaaad5c",
+          "detail": "A regressão sintética segura o readback de uma publicação durante saída e nova entrada. O novo rascunho é preservado e o editor deixa de ficar ocupado. A escrita já enviada pode concluir no servidor; revisão e autorização permanecem no backend."
         }
       ],
       "nextAction": "Preserve the promoted native V5 draft and explicit Save validation. Continue remaining authored fields and hosted provider paths with their own evidence."
@@ -6463,9 +6478,9 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "partial",
+      "local": "done",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -6483,9 +6498,24 @@
           "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py",
           "sha": "59c0d32dac7042b8989e21cf0a47360f263a864b",
           "detail": "Classified runs 50131279480 and 50073231820 from their failed job logs: execution reached the cleanup step, with ref drift and combined trusted-main/inventory drift respectively. Local tests cover known drift, retained intent, and fatal readback errors; 92 hygiene tests passed. This does not establish the cause of the separate historical startup_failure."
+        },
+        {
+          "source": "Product PR #1036; keyboard-browser failure diagnostics",
+          "sha": "67b1c310ee84ea192135bbbb4c389ced1c90e1fb",
+          "detail": "Main received bounded failure diagnostics and contextual visual captures after exact-head gates passed. The previous same-SHA keyboard rerun is still intermittent_unresolved. Local synthetic failure verified the diagnostic artifact."
+        },
+        {
+          "source": "tests/keyboard-browser.cjs",
+          "sha": "e164d5e4ec4efc843be58ae34bd7a582f9695f2b",
+          "detail": "The failure artifact now records exact CI SHA, workflow/run/attempt/job, browser version, assertion location and scalar result, viewport and visible state. A screenshot is captured only for the unauthenticated loopback V5 fixture. A synthetic failure and positive keyboard/Buyer suites passed. Historical causes remain unresolved where evidence is missing."
+        },
+        {
+          "source": "Product lifecycle regression package; app/admin/admin.js and app/app.js",
+          "sha": "0a60292e3c7daa2391dfce877522d402abaaad5c",
+          "detail": "O run 50304955198 mostrou o botão de inspeção recebendo foco após Escape e antes da navegação por Tab. A restauração atrasada agora respeita a mudança de foco. O teste aguarda dois frames para verificar a estabilidade. A suíte local passou. As falhas históricas sem prova permanecem não classificadas."
         }
       ],
-      "nextAction": "Continue exact-head log classification and retain evidence of subsequent hosted hygiene receipts; historical startup_failure and the unrelated WebKit retry remain unresolved."
+      "nextAction": "Validar o head integrado e usar os artefatos de falha para classificar novas ocorrências; preservar as causas históricas desconhecidas."
     },
     {
       "order": 115,
