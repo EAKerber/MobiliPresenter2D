@@ -5,9 +5,21 @@ const {chromium} = require('playwright');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
 let keyboardDiagnosticPage;
+let keyboardDiagnosticBrowser;
+let keyboardDiagnosticErrors = [];
 async function saveKeyboardFailure(error) {
   const output = process.argv[2] || '/tmp/keyboard-browser';
-  const report = { status: 'FAIL', errorType: error?.name || 'Error', page: null };
+  const location = String(error?.stack || "").split("\n").find(line => line.includes(path.basename(process.argv[1] || "keyboard-browser.cjs")))?.match(/:(\d+):(\d+)\)?$/);
+  const scalar = value => typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value)) ? value : null;
+  const report = {
+    status: "FAIL", errorType: error?.name || "Error", code: error?.code || null,
+    assertion: { operator: error?.operator || null, line: location ? Number(location[1]) : null,
+      column: location ? Number(location[2]) : null, actual: scalar(error?.actual), expected: scalar(error?.expected) },
+    run: { sha: process.env.GITHUB_SHA || null, workflow: process.env.GITHUB_WORKFLOW || null,
+      runId: process.env.GITHUB_RUN_ID || null, attempt: process.env.GITHUB_RUN_ATTEMPT || null, job: process.env.GITHUB_JOB || null },
+    browser: keyboardDiagnosticBrowser?.version() || null, browserErrorCount: keyboardDiagnosticErrors.length,
+    page: null, screenshot: null
+  };
   try {
     if (keyboardDiagnosticPage && !keyboardDiagnosticPage.isClosed()) {
       report.page = await keyboardDiagnosticPage.evaluate(() => {
@@ -26,6 +38,13 @@ async function saveKeyboardFailure(error) {
           detailClose: describe(document.querySelector('#moduleDetail [data-close-module-detail]'))
         };
       });
+      const localFixture = process.env.CI_EXPECT_PUBLISHED_V5 === "1" && !process.env.PLAYWRIGHT_AUTH_STATE_FILE
+        && ["127.0.0.1", "localhost", "[::1]"].includes(new URL(keyboardDiagnosticPage.url()).hostname);
+      if (localFixture) {
+        fs.mkdirSync(output, { recursive: true });
+        await keyboardDiagnosticPage.screenshot({ path: path.join(output, "failure-local-fixture.png"), timeout: 5000 });
+        report.screenshot = "failure-local-fixture.png";
+      }
     }
   } catch { report.capture = "unavailable"; }
   try {
@@ -38,9 +57,9 @@ async function saveKeyboardFailure(error) {
   const output = process.argv[2] || '/tmp/keyboard-browser';
   fs.mkdirSync(output, {recursive: true});
   const targetUrl = requireConfiguratorTarget(process.env.KEYBOARD_BROWSER_URL, 'KEYBOARD_BROWSER_URL');
-  const browser = await chromium.launch({headless: true});
+  const browser = keyboardDiagnosticBrowser = await chromium.launch({headless: true});
   const page = keyboardDiagnosticPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
-  const errors = [];
+  const errors = keyboardDiagnosticErrors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
 
