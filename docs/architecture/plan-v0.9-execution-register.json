@@ -3802,7 +3802,7 @@
       "reconciliation": "partial",
       "local": "done",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3817,6 +3817,11 @@
           "source": "tests/flow-layout-browser.cjs",
           "sha": "51f92f7831597248a7b5538b9f6b0374889c1704",
           "detail": "Five existing local V5 screenshots now record route, viewport, theme, motion, Chromium version, visible stage and contract. Fonts and visible images are awaited; modal overlays are rejected. The desktop finishes capture now explicitly opens that stage. Local flow browser passed. Captures are run-scoped and do not replace approved goldens. Baseline comparison and broader visual contracts remain open."
+        },
+        {
+          "source": "Product PR #1036",
+          "sha": "67b1c310ee84ea192135bbbb4c389ced1c90e1fb",
+          "detail": "Main selectively received the five contextual flow captures after exact-head browser checks. Local Chromium captured the intended stages with fixed light theme, viewport, motion preference, fixture and browser version. No approved golden was replaced; visual comparison and other contracts remain open."
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
@@ -6463,9 +6468,9 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "partial",
+      "local": "done",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -6483,9 +6488,19 @@
           "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py",
           "sha": "59c0d32dac7042b8989e21cf0a47360f263a864b",
           "detail": "Classified runs 50131279480 and 50073231820 from their failed job logs: execution reached the cleanup step, with ref drift and combined trusted-main/inventory drift respectively. Local tests cover known drift, retained intent, and fatal readback errors; 92 hygiene tests passed. This does not establish the cause of the separate historical startup_failure."
+        },
+        {
+          "source": "Product PR #1036; keyboard-browser failure diagnostics",
+          "sha": "67b1c310ee84ea192135bbbb4c389ced1c90e1fb",
+          "detail": "Main received bounded failure diagnostics and contextual visual captures after exact-head gates passed. The previous same-SHA keyboard rerun is still intermittent_unresolved. Local synthetic failure verified the diagnostic artifact."
+        },
+        {
+          "source": "tests/keyboard-browser.cjs",
+          "sha": "e164d5e4ec4efc843be58ae34bd7a582f9695f2b",
+          "detail": "The failure artifact now records exact CI SHA, workflow/run/attempt/job, browser version, assertion location and scalar result, viewport and visible state. A screenshot is captured only for the unauthenticated loopback V5 fixture. A synthetic failure and positive keyboard/Buyer suites passed. Historical causes remain unresolved where evidence is missing."
         }
       ],
-      "nextAction": "Continue exact-head log classification and retain evidence of subsequent hosted hygiene receipts; historical startup_failure and the unrelated WebKit retry remain unresolved."
+      "nextAction": "Validar o contexto ampliado no head integrado e classificar novas falhas pelo resultado real. Preservar intermittent_unresolved para ocorrências sem causa demonstrada."
     },
     {
       "order": 115,
