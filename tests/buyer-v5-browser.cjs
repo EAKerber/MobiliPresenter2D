@@ -93,6 +93,8 @@ async function main() {
       const stages = await page.evaluate(() => window.CASA_NORMALIZED_FLOW.stages.filter(stage => stage.enabled).map(stage => stage.label));
       assert.equal(await page.locator("#nextStepButton").textContent(), controlsCopy.navigation.continue.replace("{stage}", stages[1].toLocaleLowerCase("pt-BR")));
       assert.equal(await page.locator("#configurationValue small").textContent(), controlsCopy.valueState.estimate);
+      assert.equal(await page.getByRole("button", { name: "Recomeçar", exact: true }).count(), 1);
+      assert.equal(await page.locator("#restoreButton .button__wide-label").textContent(), "Recomeçar");
       let resetMessage;
       page.once("dialog", async dialog => { resetMessage = dialog.message(); await dialog.dismiss(); });
       await page.locator("#restoreButton").click();
