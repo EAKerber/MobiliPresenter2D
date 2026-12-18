@@ -3410,6 +3410,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1a24b092136dcfa35d4d136f459ec6f9b4505660",
           "detail": "Uma transição pendente do carrossel podia alterar a vista lembrada após fechar e reabrir a ficha. A desmontagem agora cancela a transição e o ciclo automático. Chromium local reproduziu a falha e confirmou a correção na fixture V5. A prova cobre ciclo de vida e DOM, sem comprovar tecnologia assistiva ou publicação."
+        },
+        {
+          "source": "Product PRs #1031 and #1032",
+          "sha": "55389c01ed94f34fa7b8302701748ce12263d870",
+          "detail": "Carousel disposal now cancels pending transitions and automatic cycling before reopening. Development and selective main integration passed local V5 browser and exact-head gates. Remaining controller classes and hosted lifecycle evidence stay open."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -3795,7 +3800,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "done",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -3807,9 +3812,14 @@
           "detail": [
             "Referência visual requer alvo, viewport e estado explícitos; captura isolada não prova comportamento nem aprovação global."
           ]
+        },
+        {
+          "source": "tests/flow-layout-browser.cjs",
+          "sha": "51f92f7831597248a7b5538b9f6b0374889c1704",
+          "detail": "Five existing local V5 screenshots now record route, viewport, theme, motion, Chromium version, visible stage and contract. Fonts and visible images are awaited; modal overlays are rejected. The desktop finishes capture now explicitly opens that stage. Local flow browser passed. Captures are run-scoped and do not replace approved goldens. Baseline comparison and broader visual contracts remain open."
         }
       ],
-      "nextAction": "Definir um contrato enxuto de captura por contexto, sem tratar screenshots como prova de interação."
+      "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
     },
     {
       "order": 71,
@@ -5236,12 +5246,12 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
+      "reconciliation": "done",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product Actions keyboard-browser run #553 on development",
@@ -5282,9 +5292,19 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1a24b092136dcfa35d4d136f459ec6f9b4505660",
           "detail": "Uma transição pendente do carrossel podia alterar a vista lembrada após fechar e reabrir a ficha. A desmontagem agora cancela a transição e o ciclo automático. Chromium local reproduziu a falha e confirmou a correção na fixture V5. A prova cobre ciclo de vida e DOM, sem comprovar tecnologia assistiva ou publicação."
+        },
+        {
+          "source": "Product PR #1032; keyboard-browser and UX04 gates",
+          "sha": "55389c01ed94f34fa7b8302701748ce12263d870",
+          "detail": "Selective main promotion of native focused-button activation and carousel disposal. Exact-head gates and local V5 keyboard navigation passed. Public runtime readback matched the promoted source; hosted assistive-technology review remains separate."
+        },
+        {
+          "source": "tests/keyboard-browser.cjs",
+          "sha": "51f92f7831597248a7b5538b9f6b0374889c1704",
+          "detail": "Failure diagnostics record the visible stage, viewport, focused element and bounded configuration state without form values or URL query. A deterministic failure probe and the positive local keyboard suite passed."
         }
       ],
-      "nextAction": "Promover seletivamente a extensão do gate de teclado para main após a validação do head. Reutilizar a fixture V5 local e os testes existentes."
+      "nextAction": "Preservar os gates de teclado e foco na fixture V5. A avaliação por tecnologia assistiva permanece no objetivo específico."
     },
     {
       "order": 94,
@@ -5776,6 +5796,11 @@
           "source": "Configurator module price breakdown catalog and existing Buyer browser fixture",
           "sha": "ae57640713bde023a49ea2aa5296dded824df368",
           "detail": "Candidate moves the module price breakdown labels, notes and allocation template into the existing pt-BR catalog, preserving rendered wording and pricing calculation. The local V5 Buyer browser selects a paid handle and verifies the module/base labels and exact allocation template using the actual rendered count and amounts. Existing browser suite passed. Commercial product labels and values remain authored data; broader localization coverage stays partial."
+        },
+        {
+          "source": "Product PR #1034; price breakdown catalog and Buyer browser",
+          "sha": "892f6602c598688ed63432bd9c09df221f9ac066",
+          "detail": "Selective main integration of the module price breakdown catalog and Buyer assertion. The exact-head gates and local browser passed; the public runtime source matched after deployment. Authored product values remain data-backed. Broader localization coverage stays partial."
         }
       ],
       "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
@@ -6200,6 +6225,11 @@
           "source": "Configurator module price breakdown catalog and existing Buyer browser fixture",
           "sha": "ae57640713bde023a49ea2aa5296dded824df368",
           "detail": "Candidate moves the module price breakdown labels, notes and allocation template into the existing pt-BR catalog, preserving rendered wording and pricing calculation. The local V5 Buyer browser selects a paid handle and verifies the module/base labels and exact allocation template using the actual rendered count and amounts. Existing browser suite passed. Commercial product labels and values remain authored data; broader localization coverage stays partial."
+        },
+        {
+          "source": "Product PR #1034; price breakdown catalog and Buyer browser",
+          "sha": "892f6602c598688ed63432bd9c09df221f9ac066",
+          "detail": "Selective main integration of the module price breakdown catalog and Buyer assertion. The exact-head gates and local browser passed; the public runtime source matched after deployment. Authored product values remain data-backed. Broader localization coverage stays partial."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
@@ -6596,9 +6626,14 @@
           "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py",
           "sha": "59c0d32dac7042b8989e21cf0a47360f263a864b",
           "detail": "Runs 50131279480 and 50073231820 failed after checkout and setup, respectively at REF_DRIFT_BEFORE_DELETE and TRUSTED_MAIN_OR_INVENTORY_DRIFT. The first identifies a pre-push inventory mismatch; the second does not distinguish trusted-main drift from inventory drift. The candidate reports known pre-mutation drift as PRESERVED with a reason, retains lease and readback, and leaves post-push errors fatal. A recorded intent remains protected. All 92 local hygiene tests passed. Hosted execution of the new policy remains to be observed after integration. Historical startup_failure remains unexplained."
+        },
+        {
+          "source": "Product PR #1033; post-merge hygiene run 50299489111",
+          "sha": "693493e76a0424c3e4778dba0687520f04f0c92f",
+          "detail": "Selective main promotion of the pre-mutation drift preservation fix. The post-merge executor returned DELETED, SQUASH_TREE_IDENTICAL and readback PASS for its exact integrated branch. Historical startup_failure remains unexplained; protection-policy evidence remains separate."
         }
       ],
-      "nextAction": "Observe the next post-merge hygiene receipt and distinguish PRESERVED from DELETED; retain the historical startup_failure as unknown. Continue policy and protection evidence without deleting outside the executor."
+      "nextAction": "Preservar a proteção em caso de drift e o readback pós-exclusão. Reconciliar a evidência de proteção restante pelo mecanismo autorizado."
     },
     {
       "order": 119,
