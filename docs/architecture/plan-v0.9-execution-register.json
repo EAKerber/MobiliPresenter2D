@@ -5654,6 +5654,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/995",
           "sha": "7b6242fdc3683350c1a0d629cb25d585b5f35733",
           "detail": "Production deploy 6b24068851697b1f76764834 ready. Public metadata and accessible image alternatives resolve to page-specific pt-BR catalog keys; all 439 generated-page occurrences map to source. Viewer module 03 selection and details verified in preview. Remaining static editorial ownership and dynamic localization are separate."
+        },
+        {
+          "source": "app/config/index.html; tests/buyer-v5-browser.cjs",
+          "sha": "18dd05f7022fd73825a24da7306d2bbaf41bf973",
+          "detail": "The Configurator restart control now has the same accessible name as its visible label, Recomeçar. The local Buyer browser verifies both names and dismisses the reset confirmation without changing state. This is a bounded static interface correction, not complete localization."
         }
       ],
       "nextAction": "Preserve published public metadata and image alternatives; review remaining static UI by semantic ownership. Keep long-form editorial source and dynamic localization separate."
@@ -6135,6 +6140,11 @@
           "source": "tests/buyer-v5-browser.cjs",
           "sha": "7bc9d3de96ae910ea82898ba46d5acb071a7e9e9",
           "detail": "Local synthetic Buyer browser now checks control accessible names, next/edit navigation, estimate label, reset confirmation and detail open/close announcements against the catalog. No hosted authenticated behavior is inferred."
+        },
+        {
+          "source": "app/config/index.html; tests/buyer-v5-browser.cjs",
+          "sha": "18dd05f7022fd73825a24da7306d2bbaf41bf973",
+          "detail": "The Configurator restart control now has the same accessible name as its visible label, Recomeçar. The local Buyer browser verifies both names and dismisses the reset confirmation without changing state. This is a bounded static interface correction, not complete localization."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
