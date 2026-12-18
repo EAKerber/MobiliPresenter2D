@@ -7,7 +7,7 @@ const source = fs.readFileSync(require.resolve("../app/app.js"), "utf8");
 test("configurator detail, selection, summary and custom stage preserve catalog fallbacks", () => {
   const calls = [...source.matchAll(/uiCopy\(("(?:[^"\\]|\\.)*"),\s*("(?:[^"\\]|\\.)*")\)/g)]
     .map(match => [JSON.parse(match[1]), JSON.parse(match[2])]);
-  for (const group of ["moduleDetail", "selectionState", "summary", "customStage"]) {
+  for (const group of ["moduleDetail", "selectionState", "summary", "customStage", "moduleViews", "controls", "feedback", "navigation", "valueState"]) {
     const prefix = "configurator." + group + ".";
     const scoped = calls.filter(([key]) => key.startsWith(prefix));
     assert.deepEqual([...new Set(scoped.map(([key]) => key.slice(prefix.length)))].sort(), Object.keys(catalog[group]).sort());

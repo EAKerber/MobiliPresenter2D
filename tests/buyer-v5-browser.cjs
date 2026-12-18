@@ -92,6 +92,17 @@ async function main() {
       assert.ok(selectionLabel.startsWith((await selection.isChecked()) ? copy.deselectAria.split(" {label}")[0] : copy.selectAria.split(" {label}")[0]));
       const next = detail.locator('[data-navigate-module="1"]');
       assert.ok((await next.getAttribute("aria-label")).startsWith(copy.openNext.split("{title}")[0]));
+      const views = await page.evaluate(() => window.CASA_UI_COPY.configurator.moduleViews);
+      const carousel = detail.locator(".module-detail__carousel");
+      assert.equal(await carousel.getAttribute("aria-label"), views.region);
+      assert.equal(await carousel.getByRole("heading", { name: views.heading, exact: true }).count(), 1);
+      const collapse = carousel.locator("[data-toggle-detail-views]");
+      await collapse.click();
+      assert.equal(await collapse.getAttribute("aria-label"), views.expand);
+      await collapse.click();
+      assert.equal(await collapse.getAttribute("aria-label"), views.collapse);
+      assert.ok(await carousel.locator(".module-detail__carousel-dot").count() >= 4);
+      console.log("M2D_BUYER_MODULE_VIEWS_CATALOG PASS");
       await detail.locator(".module-detail__close").click();
       assert.equal(await page.locator("#viewerHint").textContent(), copy.emptyScene);
       const copyState = await page.evaluate(() => ({ selection: window.CASA_UI_COPY.configurator.selectionState, summary: window.CASA_UI_COPY.configurator.summary }));
