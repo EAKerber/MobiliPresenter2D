@@ -158,6 +158,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(await firstModuleToggle.isEnabled(), true,
     'the local V5 fixture exposes the first module checkbox as enabled');
   await firstModuleToggle.focus();
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
   assert.equal(await firstModuleToggle.evaluate((element) => element === document.activeElement), true,
     'keyboard test starts with focus on the first module inclusion checkbox');
   await page.keyboard.press('Tab');
