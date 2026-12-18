@@ -3400,6 +3400,11 @@
           "source": "tests/ci/public-navigation-semantic-browser.mjs",
           "sha": "91e54cb1a95dba0b122c0d8b0dda7585630ebfbf",
           "detail": "The existing browser gate exercises early interaction, running interaction, pagehide and reduced-motion carousel scrolling. A reproduced 275px baseline overflow was corrected in the shared landing hero grid and narrow heading sizing. Browser validation applies to local public routes."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js; tests/buyer-v5-browser.cjs; tests/keyboard-browser.cjs",
+          "sha": "34ad1227c11a6dcfa85538114f8cb25157aad310",
+          "detail": "O atalho global interceptava Espaço em botões focados do carrossel. A correção preserva ativação nativa por Espaço/Enter e as setas do fluxo fora do carrossel. Chromium local verificou abertura/fechamento e retorno de foco, seleção, expansão e estado da vista por teclado, além dos atalhos existentes. Evidência DOM/teclado em fixture V5, sem comprovação por tecnologia assistiva ou publicação."
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -3868,6 +3873,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/971",
           "sha": "1bf5d0b322f857d48e439d1d9f5b6cf8e14fe008",
           "detail": "Development integrated the Home video error recovery and retry guard. All exact-head checks passed, including hosted public WebKit. Local deterministic player fixtures cover failure after playback and stale callbacks. Real YouTube playback remains unverified. Post-merge hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js; tests/buyer-v5-browser.cjs; tests/keyboard-browser.cjs",
+          "sha": "34ad1227c11a6dcfa85538114f8cb25157aad310",
+          "detail": "O atalho global interceptava Espaço em botões focados do carrossel. A correção preserva ativação nativa por Espaço/Enter e as setas do fluxo fora do carrossel. Chromium local verificou abertura/fechamento e retorno de foco, seleção, expansão e estado da vista por teclado, além dos atalhos existentes. Evidência DOM/teclado em fixture V5, sem comprovação por tecnologia assistiva ou publicação."
         }
       ],
       "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."
@@ -5252,6 +5262,11 @@
           "source": ".github/workflows/keyboard-browser.yml; tests/ci/ux04-geometry-focus-v5.cjs",
           "sha": "bdab87ff1f07e49a3062808c0fe42445dc8e3bd0",
           "detail": "O gate de teclado existente passa a executar também a geometria e o foco UX04 na fixture V5 local. A prova local de geometria/foco e a regressão completa de teclado passaram. O alvo remoto opcional não executa a prova restrita a loopback. A promoção de main depende do gate do head exato."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js; tests/buyer-v5-browser.cjs; tests/keyboard-browser.cjs",
+          "sha": "34ad1227c11a6dcfa85538114f8cb25157aad310",
+          "detail": "O atalho global interceptava Espaço em botões focados do carrossel. A correção preserva ativação nativa por Espaço/Enter e as setas do fluxo fora do carrossel. Chromium local verificou abertura/fechamento e retorno de foco, seleção, expansão e estado da vista por teclado, além dos atalhos existentes. Evidência DOM/teclado em fixture V5, sem comprovação por tecnologia assistiva ou publicação."
         }
       ],
       "nextAction": "Promover seletivamente a extensão do gate de teclado para main após a validação do head. Reutilizar a fixture V5 local e os testes existentes."
