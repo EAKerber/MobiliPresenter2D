@@ -119,8 +119,8 @@ const knownForEachTextTargets = new Map([
 const knownErrorFallbackTargets = new Map([
   ["app/core/private-navigation.js::227", [{ source: "app/core/private-navigation.js", line: 131, sink: "property:textContent", expression: 'copy("navigation.privateAccessState.lookupFailure", "Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.")', relationship: "error-to-fixed-fallback", evidence: "A failed session lookup is caught by syncFromAuth(), which renders a generic retry note instead of exposing the internal error." }]],
   ["app/access/access.js::30", [{ source: "app/access/access.js", line: 34, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
-  ["app/app.js::2649", [{ source: "app/app.js", line: 2633, sink: "property:textContent", expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
-  ["app/app.js::2650", [{ source: "app/app.js", line: 2633, sink: "property:textContent", expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
+  ["app/app.js::2649", [{ source: "app/app.js", line: 2633, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
+  ["app/app.js::2650", [{ source: "app/app.js", line: 2633, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
   ["app/landing/landing.js::54", [{ source: "app/index.html", line: 48, sink: "text:p", expression: "Imagem temporariamente indisponível.", relationship: "error-to-fixed-fallback", evidence: "The rejected image load reaches the static HTML fallback; the Error text is discarded." }]],
   ["app/viewer/public-data.js::11", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The catch ignores the Error and appends a fixed viewer alert." }]],
   ["app/viewer/public-data.js::18", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
@@ -142,7 +142,7 @@ const configuratorPublishedFailureTarget = {
   source: "app/app.js",
   line: 2633,
   sink: "property:textContent",
-  expression: "\"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\"",
+  expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
   relationship: "error-to-fixed-fallback",
   evidence: "The published-configuration promise chain catches this failure and writes the fixed alert; the Error text is only logged.",
 };
@@ -190,7 +190,7 @@ const knownBoundedServerFailureFlows = new Map([
   }]]),
   ["app/core/published-buyer-projection.js::100", [{
     ...configuratorPublishedFailureTarget,
-    evidence: "app/app.js:1766 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2558 renders this fixed alert.",
+    evidence: "app/app.js:1766 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2633 renders this fixed alert.",
   }]],
   ...[174, 212, 218, 221, 231, 247, 249, 267, 273, 279, 288, 299, 310].map((line) => [`app/viewer/scene-adapters.js::${line}`, [{
     ...viewerPublicFailureTarget,
@@ -308,6 +308,33 @@ const knownCatalogSourcePaths = new Map([
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
     },
+    })),
+    ...[
+      ["controls","handleHelp",797,"property:textContent","uiCopy(\"configurator.controls.handleHelp\", \"Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.\")"],
+      ["controls","selectHandle",807,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.selectHandle\", \"Selecionar puxador {label}\"), { label: handle.label })"],
+      ["controls","handlePrice",827,"property:textContent","value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description"],
+      ["controls","selectStone",847,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.selectStone\", \"Selecionar pedra {label}\"), { label: stone.label })"],
+      ["controls","stoneNoExtra",858,"property:textContent","stone.description + (value ? \" · +\" + formatCurrency(value) : uiCopy(\"configurator.controls.stoneNoExtra\", \" · sem adicional.\"))"],
+      ["controls","lightingBlocked",1630,"property:title","override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : blocked ? uiCopy(\"configurator.controls.lightingBlocked\", \"Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.\") : \"\""],
+      ["controls","inspect",741,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.inspect\", \"Ver detalhes de {title}\"), { title: product.title })"],
+      ["controls","include",717,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.include\", \"Incluir {title}\"), { title: product.title })"],
+      ["feedback","supportAdded",2361,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
+      ["feedback","supportRemoved",2361,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
+      ["feedback","detailOpened",2403,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
+      ["feedback","detailClosed",2458,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
+      ["feedback","handlePending",2586,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","applied",2586,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","reset",2620,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
+      ["feedback","configurationUnavailable",2633,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["navigation","edit",1932,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
+      ["navigation","continue",1932,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
+      ["valueState","estimate",1675,"property:innerHTML","\"<span>\" + estimate.label + \"</span><strong>\" + formatCurrency(estimate.totalCents) + \"</strong><small>\" + uiCopy(\"configurator.valueState.estimate\", \"Estimativa\") + \"</small>\""],
+      ["valueState","title",1679,"property:innerHTML","\"<span>\" + uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\") + \"</span><strong>\" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\") + \"</strong>\""]
+    ].map(([group, key, line, sink, expression]) => ({
+      path: ["configurator", group, key], role: "fixed-configurator-copy",
+      binding: "uiCopy.configurator." + group,
+      evidence: "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed.",
+      target: { source: "app/app.js", line, sink, expression, flow: "bounded-catalog-copy-to-config-controls-feedback" },
     })),
     ...[
       ["internal",1027,"property:textContent","uiCopy(\"configurator.moduleViews.internal\", \"Vista interna\")"],
@@ -725,7 +752,7 @@ function visitSources(node, file) {
             : config.role === "technical-drawing-copy"
               ? ["accessible-technical-drawing-copy", "catalog-copy-to-shared-renderer"]
               : config.role === "fixed-configurator-copy"
-                ? ["user-visible-configurator-copy", config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : config.path[1] === "moduleViews" ? "catalog-copy-to-config-module-views" : "catalog-copy-to-config-selection-summary"]
+                ? ["user-visible-configurator-copy", ["controls", "feedback", "navigation", "valueState"].includes(config.path[1]) ? "catalog-copy-to-config-controls-feedback" : config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : config.path[1] === "moduleViews" ? "catalog-copy-to-config-module-views" : "catalog-copy-to-config-selection-summary"]
                 : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
       });
     }

@@ -214,6 +214,17 @@ jobs:
               assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
             }
           }
+          for (const group of ['controls', 'feedback', 'navigation', 'valueState']) {
+            const prefix = 'configurator.' + group + '.';
+            const sources = inventory.sourceEntries.filter(entry => entry.source === 'app/core/ui-copy.js' && entry.valuePath?.startsWith(prefix));
+            assert.deepEqual(sources.map(entry => entry.valuePath).sort(),
+              Object.keys(require('./app/core/ui-copy.js').configurator[group]).map(key => prefix + key).sort());
+            for (const source of sources) {
+              assert.equal(source.consumerRefs?.length, 1, source.valuePath + ' has one indexed consumer');
+              assert.equal(source.consumerRefs[0].flow, 'bounded-catalog-copy-to-config-controls-feedback');
+              assert.deepEqual(source.consumerRefs[0].routeConsumers, ['/config/']);
+            }
+          }
           const viewerDetailHeadingSources = inventory.sourceEntries.filter((entry) =>
             entry.source === 'app/core/ui-copy.js'
             && entry.sourceRole === 'detail-heading'

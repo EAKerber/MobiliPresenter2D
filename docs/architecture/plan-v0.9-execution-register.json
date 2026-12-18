@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-17T19:58:05.032Z",
+  "updatedAt": "2026-12-17",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -453,6 +453,11 @@
           "source": "Shared theme source and browser test content-addressed crosswalk",
           "sha": "07853c8300347c389b8e3bf5a776427834287587",
           "detail": "A matriz atualiza os pins de ui-theme.js e ui-theme-browser.cjs para a proteção de troca de logo durante carregamento. Os quatro sinks textuais e o sink excluído permanecem na mesma posição e foram comparados com o scanner. O overlay aprovado mantém os mesmos textos. A evidência hospedada depende do gate do head candidato."
+        },
+        {
+          "source": "Product PR #996; isolated Netlify deploy 6b24063fff3b028985f99ef3",
+          "sha": "8be9c5f6a00901bb570c389719ab366ab1527a85",
+          "detail": "Exact-head hosted marker DOM010_DEPLOY_STORE_V5_VERIFIED confirms isolated deploy-store fixture initialization, schema V5 and initialPricePublication=false. It does not prove positive Identity, buyer grant or session lifecycle. Integrated in development by #996 at 4d32e4611aa54650710b1cbb9d505394e74a9770."
         }
       ],
       "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."
@@ -585,6 +590,11 @@
           "source": "docs/architecture/metrics/md-003-admin-buyer-candidate-manifest-2026-12-02.json",
           "sha": "a2255cab302e88bf811f6532e6dee0f0e13a102a",
           "detail": "Five-row Admin→Buyer candidate manifest at Product development@5bf7063cd795565cbc8d2995930bc8e9879d93d7: two independent read-only reviews plus atomicity adjudication. Three candidate criteria are provisional; grant management and grant redemption/session/expiry remain uncounted families. ARC-12 is candidate; ARC-11 unresolved for the Buyer price path. No canonical denominator acceptance or status change; /config/ remains a separate in-scope consumer. Hosted positive Admin and anonymous negative evidence came from distinct previews; no exact-current-head functional gate or effort measurement is claimed."
+        },
+        {
+          "source": "Product PR #996; isolated Netlify deploy 6b24063fff3b028985f99ef3",
+          "sha": "8be9c5f6a00901bb570c389719ab366ab1527a85",
+          "detail": "Exact-head hosted marker DOM010_DEPLOY_STORE_V5_VERIFIED confirms isolated deploy-store fixture initialization, schema V5 and initialPricePublication=false. It does not prove positive Identity, buyer grant or session lifecycle. Integrated in development by #996 at 4d32e4611aa54650710b1cbb9d505394e74a9770."
         }
       ],
       "nextAction": "Keep MD-003 partial. Freeze the remaining atomic boundaries and collect applicable exact-head and isolated hosted lifecycle evidence; keep /config/ as a separate consumer and effort not measured."
@@ -696,6 +706,11 @@
           "source": "docs/architecture/metrics/md-002-protected-endpoint-surface-2026-12-02.json",
           "sha": "6dc919ec7eff3ecab9508c8cf57d27108806a750",
           "detail": "On READY exact PR #817 Deploy Preview 6b107b4a60fc91be1046440f, isolated credential-free GETs returned /api/access/grants 401, /api/configuration 401, and /api/access/session plus /api/access/session/logout 405 Allow: POST. All four runtime responses included Cache-Control no-store,max-age=0. Six route/function/helper blobs match integrated development@85a63f4. No write. This advances only anonymous read/method boundaries; grant issuance, redemption, persistence and valid temporary session remain unproven."
+        },
+        {
+          "source": "Product PR #996; isolated Netlify deploy 6b24063fff3b028985f99ef3",
+          "sha": "8be9c5f6a00901bb570c389719ab366ab1527a85",
+          "detail": "Exact-head hosted marker DOM010_DEPLOY_STORE_V5_VERIFIED confirms isolated deploy-store fixture initialization, schema V5 and initialPricePublication=false. It does not prove positive Identity, buyer grant or session lifecycle. Integrated in development by #996 at 4d32e4611aa54650710b1cbb9d505394e74a9770."
         }
       ],
       "nextAction": "Anonymous grant/config denial and method boundaries now have exact-preview proof. Continue only with a safe non-production positive Identity/session/grant fixture; do not use Production or claim local mocks as hosted evidence."
@@ -5523,6 +5538,11 @@
           "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
           "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
           "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
+          "detail": "Configurator controls, navigation, value states and feedback now use bounded pt-BR catalog copy. Product names, prices and event-controlled state remain data-backed. Local browser and catalog/provenance checks passed; full localization remains partial."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -5691,6 +5711,11 @@
           "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
           "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
           "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
+          "detail": "Configurator controls, navigation, value states and feedback now use bounded pt-BR catalog copy. Product names, prices and event-controlled state remain data-backed. Local browser and catalog/provenance checks passed; full localization remains partial."
         }
       ],
       "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
@@ -6013,6 +6038,11 @@
           "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
           "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
           "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "d5e148a02c2eb32a5ba1841f6b92c6968becf153",
+          "detail": "Configurator controls, navigation, value states and feedback now use bounded pt-BR catalog copy. Product names, prices and event-controlled state remain data-backed. Local browser and catalog/provenance checks passed; full localization remains partial."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -6075,6 +6105,11 @@
           "source": "Product PR #1021; Netlify production deploy 6b243e7b9db338665367518c",
           "sha": "17e38565a5a5ce924d7fa2d0a88699bff1edac4f",
           "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
+        },
+        {
+          "source": "tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "a9bb5937b32fbf72d22fe9d0698117f35f939a6c",
+          "detail": "Catalog fallbacks and parameter signatures cover controls, feedback, navigation and value states. The local Buyer browser and ARC-13 gate validate related consumers and indexed sinks. Hosted coverage remains separate."
         }
       ],
       "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
@@ -6572,15 +6607,21 @@
       "title": "Consolidar a prontidão de release e handover",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "planState": "in_progress",
+      "reconciliation": "partial",
+      "local": "done",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "partial",
+      "approvalPublication": "partial",
+      "evidence": [
+        {
+          "source": "CURRENT_STATE.md",
+          "sha": "0fdc8b16958974c295053c622a8b658246a3e42c",
+          "detail": "Release checkpoint identifies the plan register, live Product and DS refs, published versus development packages, temporary refs, residual risks, dependencies and rollback. The observed production deploy for #1021 is ready; #1022 and #996 remain development-only. The register supplies per-ID dispositions. Release readiness remains partial pending dependent contracts and hosted proof."
+        }
+      ],
+      "nextAction": "Refresh the live release checkpoint after the next selective promotion and verify remaining GIT-011/018/023/024 dependencies and hosted evidence before declaring release readiness."
     },
     {
       "order": 123,

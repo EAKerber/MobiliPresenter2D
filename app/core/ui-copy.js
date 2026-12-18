@@ -197,6 +197,34 @@
         optional: "Item opcional",
         empty: "Inclua itens na administração para preencher esta etapa."
       }),
+      controls: Object.freeze({
+        handleHelp: "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.",
+        selectHandle: "Selecionar puxador {label}",
+        handlePrice: "{description} · {perFront} por frente; {total} no conjunto completo.",
+        selectStone: "Selecionar pedra {label}",
+        stoneNoExtra: " · sem adicional.",
+        lightingBlocked: "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.",
+        inspect: "Ver detalhes de {title}",
+        include: "Incluir {title}"
+      }),
+      feedback: Object.freeze({
+        supportAdded: "{names} incluído como suporte necessário.",
+        supportRemoved: "{names} removido porque depende deste módulo.",
+        detailOpened: "Ficha de {reference}, {title}, aberta.",
+        detailClosed: "Detalhes do módulo fechados.",
+        handlePending: "Puxador será definido depois.",
+        applied: "{label} aplicado ao conjunto.",
+        reset: "Recomeçar a configuração? Suas escolhas atuais serão removidas.",
+        configurationUnavailable: "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível."
+      }),
+      navigation: Object.freeze({
+        edit: "Editar {stage}",
+        continue: "Continuar para {stage} →"
+      }),
+      valueState: Object.freeze({
+        estimate: "Estimativa",
+        title: "Valor do conjunto"
+      }),
       moduleViews: Object.freeze({
         internal: "Vista interna",
         side: "Vista lateral",

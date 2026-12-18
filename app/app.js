@@ -714,11 +714,11 @@
         input.id = `toggle-${entity.id}`;
         input.type = "checkbox";
         input.dataset.moduleToggle = entity.id;
-        input.setAttribute("aria-label", `Incluir ${product.title}`);
+        input.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.include", "Incluir {title}"), { title: product.title }));
         input.checked = eventAdjustedState().visibilityByEntity[entity.id];
         const override = eventOverrideForTarget(entity.id);
         input.disabled = Boolean(override);
-        input.title = override ? "Controlado por um evento da configuração." : "";
+        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
 
         const number = document.createElement("span");
         number.className = "module-number";
@@ -738,7 +738,7 @@
         inspect.dataset.selectEntity = entity.id;
         inspect.setAttribute("aria-controls", "moduleDetail");
         inspect.setAttribute("aria-expanded", "false");
-        inspect.setAttribute("aria-label", `Ver detalhes de ${product.title}`);
+        inspect.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.inspect", "Ver detalhes de {title}"), { title: product.title }));
         const inspectAffordance = document.createElement("span");
         inspectAffordance.className = "module-card__inspect-affordance";
         inspectAffordance.setAttribute("aria-hidden", "true");
@@ -794,7 +794,7 @@
     if (!handleOptions) return;
     const help = document.getElementById("handleHelp");
     handleOptions.replaceChildren();
-    if (help) help.textContent = "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.";
+    if (help) help.textContent = uiCopy("configurator.controls.handleHelp", "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.");
     const current = selectedHandle();
     catalog.options.handles.forEach((handle) => {
       const button = document.createElement("button");
@@ -804,7 +804,7 @@
       const active = handle.id === current.id;
       button.classList.toggle("is-selected", active);
       button.setAttribute("aria-pressed", String(active));
-      button.setAttribute("aria-label", "Selecionar puxador " + handle.label);
+      button.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.selectHandle", "Selecionar puxador {label}"), { label: handle.label }));
 
       const orientation = document.createElement("span");
       orientation.className = "handle-option__orientation";
@@ -825,7 +825,7 @@
       const fronts = handleFrontTotal();
       const perFront = value && fronts ? [...new Set(pricing.distributeCents(value, fronts))].sort((a, b) => a - b).map(formatCurrency).join(" – ") : "";
       description.textContent = value
-        ? handle.description + " · " + perFront + " por frente; " + formatCurrency(value) + " no conjunto completo."
+        ? formatDetailCopy(uiCopy("configurator.controls.handlePrice", "{description} · {perFront} por frente; {total} no conjunto completo."), { description: handle.description, perFront, total: formatCurrency(value) })
         : handle.description;
       copy.append(label, description);
       button.append(orientation, copy);
@@ -844,7 +844,7 @@
       button.dataset.stonePackageId = stone.id;
       button.classList.toggle("is-selected", stone.id === activeId);
       button.setAttribute("aria-pressed", String(stone.id === activeId));
-      button.setAttribute("aria-label", "Selecionar pedra " + stone.label);
+      button.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.selectStone", "Selecionar pedra {label}"), { label: stone.label }));
       const swatch = document.createElement("span");
       swatch.className = "global-option__swatch";
       swatch.setAttribute("aria-hidden", "true");
@@ -855,7 +855,7 @@
       title.textContent = stone.label;
       const description = document.createElement("small");
       const value = amountPricingCents("globalAdjustment", stone.id);
-      description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : " · sem adicional.");
+      description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : uiCopy("configurator.controls.stoneNoExtra", " · sem adicional."));
       button.append(swatch, title, description);
       stonePackageOptions.append(button);
     });
@@ -863,7 +863,7 @@
       stoneSkirtingToggle.checked = Boolean(eventAdjustedState().globalSelections?.serviceIds?.includes("stone-skirting"));
       const override = eventOverrideForTarget("stone-skirting");
       stoneSkirtingToggle.disabled = Boolean(override);
-      stoneSkirtingToggle.title = override ? "Controlado por um evento da configuração." : "";
+      stoneSkirtingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
     }
   }
 
@@ -883,7 +883,7 @@
       input.checked = selected.has(service.id);
       const override = eventOverrideForTarget(service.id);
       input.disabled = Boolean(override) || service.status === "included";
-      input.title = override ? "Controlado por um evento da configuração." : "";
+      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
       input.setAttribute("aria-label", service.title);
       const copy = document.createElement("span");
       const title = document.createElement("strong");
@@ -1627,7 +1627,7 @@
     lightingToggle.checked = Boolean(eventAdjustedState().visibilityByEntity["lighting-08"]);
     const override = eventOverrideForTarget("lighting-08");
     lightingToggle.disabled = blocked || Boolean(override);
-    lightingToggle.title = override ? "Controlado por um evento da configuração." : blocked ? "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação." : "";
+    lightingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : blocked ? uiCopy("configurator.controls.lightingBlocked", "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.") : "";
     lightingToggle.closest(".service-check, .accessory-toggle")?.classList.toggle(
       "is-blocked",
       blocked
@@ -1672,11 +1672,11 @@
     const estimate = getEstimate(resolved);
     if (!configurationValue) return;
     if (estimate.status === "estimate") {
-      configurationValue.innerHTML = "<span>" + estimate.label + "</span><strong>" + formatCurrency(estimate.totalCents) + "</strong><small>Estimativa</small>";
+      configurationValue.innerHTML = "<span>" + estimate.label + "</span><strong>" + formatCurrency(estimate.totalCents) + "</strong><small>" + uiCopy("configurator.valueState.estimate", "Estimativa") + "</small>";
       configurationValue.title = estimate.disclaimer;
       return;
     }
-    configurationValue.innerHTML = "<span>Valor do conjunto</span><strong>Em configuração</strong>";
+    configurationValue.innerHTML = "<span>" + uiCopy("configurator.valueState.title", "Valor do conjunto") + "</span><strong>" + uiCopy("configurator.moduleDetail.pending", "Em configuração") + "</strong>";
     configurationValue.removeAttribute("title");
   }
 
@@ -1730,7 +1730,7 @@
       disclaimer.textContent = estimate.disclaimer;
       price.append(label, total, composition, disclaimer);
     } else {
-      price.innerHTML = "<span>Valor do conjunto</span><strong>Em configuração</strong>";
+      price.innerHTML = "<span>" + uiCopy("configurator.valueState.title", "Valor do conjunto") + "</span><strong>" + uiCopy("configurator.moduleDetail.pending", "Em configuração") + "</strong>";
     }
     summaryContent.replaceChildren(list, finish, price);
   }
@@ -1929,7 +1929,7 @@
     const stages = enabledStages();
     const index = stages.findIndex((stage) => stage.id === currentStep);
     const next = stages[(index + 1) % stages.length];
-    nextStepButton.textContent = activeKind === "summary" ? `Editar ${stages[0].label.toLocaleLowerCase("pt-BR")}` : `Continuar para ${next.label.toLocaleLowerCase("pt-BR")} →`;
+    nextStepButton.textContent = activeKind === "summary" ? formatDetailCopy(uiCopy("configurator.navigation.edit", "Editar {stage}"), { stage: stages[0].label.toLocaleLowerCase("pt-BR") }) : formatDetailCopy(uiCopy("configurator.navigation.continue", "Continuar para {stage} →"), { stage: next.label.toLocaleLowerCase("pt-BR") });
     renderSummary(resolved);
   }
 
@@ -2358,7 +2358,7 @@
     syncLayerVisibility();
     if (affected.length) {
       const names = affected.map((id) => catalogByEntityId.get(id)?.title || catalog.accessories.find((item) => item.entityId === id)?.title || id);
-      announce(isVisible ? `${names.join(", ")} incluído como suporte necessário.` : `${names.join(", ")} removido porque depende deste módulo.`);
+      announce(isVisible ? formatDetailCopy(uiCopy("configurator.feedback.supportAdded", "{names} incluído como suporte necessário."), { names: names.join(", ") }) : formatDetailCopy(uiCopy("configurator.feedback.supportRemoved", "{names} removido porque depende deste módulo."), { names: names.join(", ") }));
     }
   }
 
@@ -2400,7 +2400,7 @@
     state.selectedEntityId = entityId;
     if (currentStep !== "modules") currentStep = "modules";
     syncLayerVisibility();
-    announce("Ficha de " + product.referenceLabel + ", " + product.title + ", aberta.");
+    announce(formatDetailCopy(uiCopy("configurator.feedback.detailOpened", "Ficha de {reference}, {title}, aberta."), { reference: product.referenceLabel, title: product.title }));
     if (source === "scene" && !preservePinnedScene) {
       requestAnimationFrame(() => moduleDetail.scrollIntoView({ behavior: shouldReduceMotion() ? "auto" : "smooth", block: "nearest" }));
     } else if (preservePinnedScene) {
@@ -2455,7 +2455,7 @@
     const origin = detailOrigin;
     state.selectedEntityId = null;
     syncLayerVisibility();
-    announce("Detalhes do módulo fechados.");
+    announce(uiCopy("configurator.feedback.detailClosed", "Detalhes do módulo fechados."));
     restoreDetailOrigin(origin);
   });
 
@@ -2583,7 +2583,7 @@
       });
     }
     const handle = selectedHandle();
-    announce(handle.id === "none" ? "Puxador será definido depois." : handle.label + " aplicado ao conjunto.");
+    announce(handle.id === "none" ? uiCopy("configurator.feedback.handlePending", "Puxador será definido depois.") : formatDetailCopy(uiCopy("configurator.feedback.applied", "{label} aplicado ao conjunto."), { label: handle.label }));
   });
 
   lightingToggle.addEventListener("change", () => {
@@ -2596,7 +2596,7 @@
     if (!stone) return;
     core.setGlobalSelection(state, { stonePackageId });
     syncLayerVisibility();
-    announce(stone.label + " aplicado ao conjunto.");
+    announce(formatDetailCopy(uiCopy("configurator.feedback.applied", "{label} aplicado ao conjunto."), { label: stone.label }));
   }
 
   stonePackageOptions?.addEventListener("click", (event) => {
@@ -2617,7 +2617,7 @@
   });
 
   restoreButton.addEventListener("click", () => {
-    if (!global.confirm("Recomeçar a configuração? Suas escolhas atuais serão removidas.")) return;
+    if (!global.confirm(uiCopy("configurator.feedback.reset", "Recomeçar a configuração? Suas escolhas atuais serão removidas."))) return;
     state = core.createInitialState(scene);
     alignmentGrid.classList.remove("is-visible");
     detailOrigin = null;
@@ -2630,7 +2630,7 @@
     const message = document.createElement("p");
     message.className = "published-config-error";
     message.setAttribute("role", "alert");
-    message.textContent = "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.";
+    message.textContent = uiCopy("configurator.feedback.configurationUnavailable", "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.");
     const header = document.querySelector(".topbar");
     if (header) header.after(message);
     else document.body.prepend(message);
