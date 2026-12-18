@@ -622,3 +622,19 @@ test('private header consumers and shared theme/copy inputs retain access gate r
     }
   }
 });
+
+test('Buyer summary pricing changes select the local summary contract', () => {
+  const workflowPath = '.github/workflows/summary-pricing-browser.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const changedPath of ['app/app.js', 'app/core/pricing.js', 'app/core/pricing-contract.js', 'tests/summary-pricing-browser.cjs', 'tests/ci/config-target-preflight.cjs']) {
+    const selection = selectBundles([changedPath], map);
+    assert.equal(selection.fallback.enabled, false, changedPath);
+    const bundle = selection.selectedBundles.find(entry => entry.id === 'buyer-summary-pricing');
+    assert(bundle, changedPath + ' must select Buyer summary pricing');
+    assert(bundle.execution.some(entry => entry.workflow === workflowPath && entry.commands.some(command => command.startsWith('node tests/summary-pricing-browser.cjs'))));
+    for (const eventName of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === eventName);
+      assert(event?.paths.includes(changedPath) || (changedPath.startsWith('app/') && event?.paths.includes('app/**')), changedPath + ' must reach ' + eventName);
+    }
+  }
+});

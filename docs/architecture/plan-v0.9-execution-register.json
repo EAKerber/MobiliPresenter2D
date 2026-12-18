@@ -1473,6 +1473,11 @@
           "source": "Product PR #989, main production readback",
           "sha": "75df33520d70c05a927a06772beda972bdd903d4",
           "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover scoped behavior; contextual and hosted evidence remain separate."
+        },
+        {
+          "source": "Buyer summary pricing impact map and selector contract",
+          "sha": "a9c7a9a4ca831fe59f308e5d0e1cdafd864eaacd",
+          "detail": "Candidate maps the Configurator summary, pricing core and published-allocation browser assertion to the existing summary workflow. Selector tests verify the declared commands and PR/main-push path reachability. All 29 selector tests passed locally. The gate clean-build correction is integrated in #1026. This is one scoped assertion/contract/risk crosswalk; other workflow families remain incomplete and selection remains advisory."
         }
       ],
       "nextAction": "Continue the assertion-to-contract and risk map for remaining Admin fields, compatibility, session and consumer families. The promoted Admin editing slice has native synthetic browser coverage."
@@ -6334,9 +6339,14 @@
           "source": "Product PR #712 exact-head impact-plan run #46497668706",
           "sha": "e23784209a6a71317cc4798fd4d0fd3a8de34643",
           "detail": "On exact PR #712 candidate head, both inventory and plan jobs passed. Plan steps validated the impact map, inventory evidence, historical path cases, and bundle report. The PR diff changed only documentation and the execution register; Product test/selector source remained the same as the merged development head f1cf2ce. This re-executes the bounded selector/history slice on current source but does not establish the full path→contract→consumer→risk→assertion matrix or complete TST-022."
+        },
+        {
+          "source": "Buyer summary pricing impact map and selector contract",
+          "sha": "a9c7a9a4ca831fe59f308e5d0e1cdafd864eaacd",
+          "detail": "Candidate maps the Configurator summary, pricing core and published-allocation browser assertion to the existing summary workflow. Selector tests verify the declared commands and PR/main-push path reachability. All 29 selector tests passed locally. The gate clean-build correction is integrated in #1026. This is one scoped assertion/contract/risk crosswalk; other workflow families remain incomplete and selection remains advisory."
         }
       ],
-      "nextAction": "Completar o mapa path→contrato→consumidor→risco→assertion em todos os workflows aplicáveis; conservar fallback amplo e gates atuais. A fatia BT-TST-60 tem evidência do PR #676 e reexecução exata no PR #712; TST-022 permanece parcial."
+      "nextAction": "Continue mapping the remaining workflow families to path, contract, consumer, risk and assertion. The Buyer summary pricing slice now selects its reachable existing workflow; retain broad fallback and all mandatory gates."
     },
     {
       "order": 113,

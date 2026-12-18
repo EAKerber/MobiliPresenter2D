@@ -539,6 +539,42 @@
           "assertion": "The Admin native-V5 save/readback fixture separates Configurator inclusion from Viewer visibility and authors an object's public text and nominal dimensions; Buyer must render the saved inclusion, public fields, and exact nominal width, height, and depth."
         }
       ]
+    },
+    {
+      "id": "buyer-summary-pricing",
+      "contract": [
+        "DOM-008 typed pricing and cent allocation",
+        "TST-002 Buyer summary assertions",
+        "TST-022 summary pricing impact coverage"
+      ],
+      "consumer": [
+        "Configurator estimate",
+        "Buyer summary",
+        "global finish and service controls"
+      ],
+      "risks": [
+        "global charges are counted more than once",
+        "handle allocation copy disagrees with the published pricing contract",
+        "summary totals diverge from the persistent estimate"
+      ],
+      "paths": [
+        "app/app.js",
+        "app/core/pricing.js",
+        "app/core/pricing-contract.js",
+        "tests/summary-pricing-browser.cjs",
+        "tests/ci/config-target-preflight.cjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/summary-pricing-browser.yml",
+          "scope": "pull_request and main push; local V5 by default",
+          "commands": [
+            "node app/tools/test-core.js",
+            "node tests/summary-pricing-browser.cjs /tmp/summary-pricing-review"
+          ],
+          "assertion": "The Buyer summary agrees with the persistent estimate, global charges occur once, and handle allocation matches the published DTO. The default browser fixture is local and synthetic."
+        }
+      ]
     }
   ]
 }
