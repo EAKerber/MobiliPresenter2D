@@ -714,11 +714,11 @@
         input.id = `toggle-${entity.id}`;
         input.type = "checkbox";
         input.dataset.moduleToggle = entity.id;
-        input.setAttribute("aria-label", `Incluir ${product.title}`);
+        input.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.include", "Incluir {title}"), { title: product.title }));
         input.checked = eventAdjustedState().visibilityByEntity[entity.id];
         const override = eventOverrideForTarget(entity.id);
         input.disabled = Boolean(override);
-        input.title = override ? "Controlado por um evento da configuração." : "";
+        input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
 
         const number = document.createElement("span");
         number.className = "module-number";
@@ -738,7 +738,7 @@
         inspect.dataset.selectEntity = entity.id;
         inspect.setAttribute("aria-controls", "moduleDetail");
         inspect.setAttribute("aria-expanded", "false");
-        inspect.setAttribute("aria-label", `Ver detalhes de ${product.title}`);
+        inspect.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.inspect", "Ver detalhes de {title}"), { title: product.title }));
         const inspectAffordance = document.createElement("span");
         inspectAffordance.className = "module-card__inspect-affordance";
         inspectAffordance.setAttribute("aria-hidden", "true");
@@ -794,7 +794,7 @@
     if (!handleOptions) return;
     const help = document.getElementById("handleHelp");
     handleOptions.replaceChildren();
-    if (help) help.textContent = "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.";
+    if (help) help.textContent = uiCopy("configurator.controls.handleHelp", "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.");
     const current = selectedHandle();
     catalog.options.handles.forEach((handle) => {
       const button = document.createElement("button");
@@ -804,7 +804,7 @@
       const active = handle.id === current.id;
       button.classList.toggle("is-selected", active);
       button.setAttribute("aria-pressed", String(active));
-      button.setAttribute("aria-label", "Selecionar puxador " + handle.label);
+      button.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.selectHandle", "Selecionar puxador {label}"), { label: handle.label }));
 
       const orientation = document.createElement("span");
       orientation.className = "handle-option__orientation";
@@ -825,7 +825,7 @@
       const fronts = handleFrontTotal();
       const perFront = value && fronts ? [...new Set(pricing.distributeCents(value, fronts))].sort((a, b) => a - b).map(formatCurrency).join(" – ") : "";
       description.textContent = value
-        ? handle.description + " · " + perFront + " por frente; " + formatCurrency(value) + " no conjunto completo."
+        ? formatDetailCopy(uiCopy("configurator.controls.handlePrice", "{description} · {perFront} por frente; {total} no conjunto completo."), { description: handle.description, perFront, total: formatCurrency(value) })
         : handle.description;
       copy.append(label, description);
       button.append(orientation, copy);
@@ -844,7 +844,7 @@
       button.dataset.stonePackageId = stone.id;
       button.classList.toggle("is-selected", stone.id === activeId);
       button.setAttribute("aria-pressed", String(stone.id === activeId));
-      button.setAttribute("aria-label", "Selecionar pedra " + stone.label);
+      button.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.controls.selectStone", "Selecionar pedra {label}"), { label: stone.label }));
       const swatch = document.createElement("span");
       swatch.className = "global-option__swatch";
       swatch.setAttribute("aria-hidden", "true");
@@ -855,7 +855,7 @@
       title.textContent = stone.label;
       const description = document.createElement("small");
       const value = amountPricingCents("globalAdjustment", stone.id);
-      description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : " · sem adicional.");
+      description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : uiCopy("configurator.controls.stoneNoExtra", " · sem adicional."));
       button.append(swatch, title, description);
       stonePackageOptions.append(button);
     });
@@ -863,7 +863,7 @@
       stoneSkirtingToggle.checked = Boolean(eventAdjustedState().globalSelections?.serviceIds?.includes("stone-skirting"));
       const override = eventOverrideForTarget("stone-skirting");
       stoneSkirtingToggle.disabled = Boolean(override);
-      stoneSkirtingToggle.title = override ? "Controlado por um evento da configuração." : "";
+      stoneSkirtingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
     }
   }
 
@@ -883,7 +883,7 @@
       input.checked = selected.has(service.id);
       const override = eventOverrideForTarget(service.id);
       input.disabled = Boolean(override) || service.status === "included";
-      input.title = override ? "Controlado por um evento da configuração." : "";
+      input.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : "";
       input.setAttribute("aria-label", service.title);
       const copy = document.createElement("span");
       const title = document.createElement("strong");
@@ -1024,7 +1024,7 @@
     const card = document.createElement("figure");
     card.className = "module-detail__view";
     const caption = document.createElement("figcaption");
-    caption.textContent = "Vista interna";
+    caption.textContent = uiCopy("configurator.moduleViews.internal", "Vista interna");
 
     const svg = CasaTechnicalDrawings.internalFront({ widthMm: dimensions.width, segments: layout.segments });
     card.append(caption, svg);
@@ -1134,7 +1134,7 @@
     const figure = document.createElement("figure");
     figure.className = "module-detail__view module-detail__view--technical";
     const caption = document.createElement("figcaption");
-    caption.textContent = isSide ? "Vista lateral" : "Vista frontal";
+    caption.textContent = isSide ? uiCopy("configurator.moduleViews.side", "Vista lateral") : uiCopy("configurator.moduleViews.front", "Vista frontal");
     const svg = CasaTechnicalDrawings.elevation(spec, product.frontLayout, type);
     figure.append(caption, svg);
     return figure;
@@ -1145,7 +1145,7 @@
     const figure = document.createElement("figure");
     figure.className = "module-detail__view module-detail__view--isometric module-detail__view--technical";
     const caption = document.createElement("figcaption");
-    caption.textContent = "Projeção isométrica";
+    caption.textContent = uiCopy("configurator.moduleViews.isometric", "Projeção isométrica");
     const svg = CasaTechnicalDrawings.isometric(spec, product.frontLayout);
     figure.append(caption, svg);
     return figure;
@@ -1154,21 +1154,21 @@
   function frontViewNote(product) {
     if (product.frontLayout?.status === "confirmed") {
       const spans = product.frontLayout.segments.map((segment) => formatDimension(segment.spanMm)).join(" · ");
-      return `Vãos internos confirmados: ${spans} mm; envelope externo: ${formatDimension(product.dimensions.nominalMm.width)} mm.`;
+      return formatDetailCopy(uiCopy("configurator.moduleViews.frontConfirmed", "Vãos internos confirmados: {spans} mm; envelope externo: {width} mm."), { spans, width: formatDimension(product.dimensions.nominalMm.width) });
     }
     if (product.drawingSpec?.kind === "panel") {
-      return "Elevação proporcional do painel estrutural; a espessura aparece como chamada separada.";
+      return uiCopy("configurator.moduleViews.panelFront", "Elevação proporcional do painel estrutural; a espessura aparece como chamada separada.");
     }
     if (product.frontLayout?.status === "count-confirmed") {
-      return "Número de frentes confirmado; as proporções internas são orientativas até a ficha técnica detalhada.";
+      return uiCopy("configurator.moduleViews.countFront", "Número de frentes confirmado; as proporções internas são orientativas até a ficha técnica detalhada.");
     }
-    return "Envelope frontal proporcional; detalhamento interno ainda não está confirmado nesta base.";
+    return uiCopy("configurator.moduleViews.unconfirmedFront", "Envelope frontal proporcional; detalhamento interno ainda não está confirmado nesta base.");
   }
 
   function sideViewNote(product) {
     return product.drawingSpec?.kind === "panel"
-      ? "Perfil A × E; a espessura é ampliada somente quando necessário para leitura."
-      : "Leitura proporcional de profundidade e altura nominais.";
+      ? uiCopy("configurator.moduleViews.panelSide", "Perfil A × E; a espessura é ampliada somente quando necessário para leitura.")
+      : uiCopy("configurator.moduleViews.sideNote", "Leitura proporcional de profundidade e altura nominais.");
   }
 
   function clearDetailCarouselTimer() {
@@ -1182,11 +1182,11 @@
     clearDetailCarouselTimer();
     const section = document.createElement("section");
     section.className = "module-detail__views module-detail__carousel";
-    section.setAttribute("aria-label", "Visualizações do módulo");
+    section.setAttribute("aria-label", uiCopy("configurator.moduleViews.region", "Visualizações do módulo"));
     const header = document.createElement("div");
     header.className = "module-detail__carousel-header";
     const heading = document.createElement("h4");
-    heading.textContent = "Visualizações";
+    heading.textContent = uiCopy("configurator.moduleViews.heading", "Visualizações");
     const collapse = document.createElement("button");
     collapse.type = "button";
     collapse.className = "module-detail__collapse";
@@ -1194,22 +1194,22 @@
     collapse.setAttribute("aria-controls", `detailViews-${entity.id}`);
     const note = document.createElement("p");
     note.className = "module-detail__carousel-intro";
-    note.textContent = "Navegue pelo foco do módulo e pelas vistas orientativas.";
+    note.textContent = uiCopy("configurator.moduleViews.intro", "Navegue pelo foco do módulo e pelas vistas orientativas.");
     const stage = document.createElement("div");
     stage.className = "module-detail__carousel-stage";
     stage.id = `detailViews-${entity.id}`;
     const dots = document.createElement("div");
     dots.className = "module-detail__carousel-dots";
-    dots.setAttribute("aria-label", "Páginas de visualização");
+    dots.setAttribute("aria-label", uiCopy("configurator.moduleViews.pages", "Páginas de visualização"));
 
     const pages = [
-      { label: "Foco no módulo", node: createCarouselPage("Foco no módulo", createModuleFocus(entity, product), "Visual isolado da peça selecionada na cena."), shortLabel: "Foco" },
-      { label: "Vista frontal", node: createCarouselPage("Vista frontal", createProportionalView(product, "front"), frontViewNote(product)), shortLabel: "Frontal" },
-      { label: "Vista lateral", node: createCarouselPage("Vista lateral", createProportionalView(product, "side"), sideViewNote(product)), shortLabel: "Lateral" },
+      { label: uiCopy("configurator.moduleViews.focus", "Foco no módulo"), node: createCarouselPage(uiCopy("configurator.moduleViews.focus", "Foco no módulo"), createModuleFocus(entity, product), uiCopy("configurator.moduleViews.focusNote", "Visual isolado da peça selecionada na cena.")), shortLabel: uiCopy("configurator.moduleViews.focusShort", "Foco") },
+      { label: uiCopy("configurator.moduleViews.front", "Vista frontal"), node: createCarouselPage(uiCopy("configurator.moduleViews.front", "Vista frontal"), createProportionalView(product, "front"), frontViewNote(product)), shortLabel: uiCopy("configurator.moduleViews.frontShort", "Frontal") },
+      { label: uiCopy("configurator.moduleViews.side", "Vista lateral"), node: createCarouselPage(uiCopy("configurator.moduleViews.side", "Vista lateral"), createProportionalView(product, "side"), sideViewNote(product)), shortLabel: uiCopy("configurator.moduleViews.sideShort", "Lateral") },
       ...(product.technicalLayout?.internalFront
-        ? [{ label: "Vista interna", node: createCarouselPage("Vista interna", createOrientativeInternalFront(product.dimensions.nominalMm, product.technicalLayout.internalFront), "Vãos internos confirmados; não equivalem ao envelope externo do módulo."), shortLabel: "Interna" }]
+        ? [{ label: uiCopy("configurator.moduleViews.internal", "Vista interna"), node: createCarouselPage(uiCopy("configurator.moduleViews.internal", "Vista interna"), createOrientativeInternalFront(product.dimensions.nominalMm, product.technicalLayout.internalFront), uiCopy("configurator.moduleViews.internalNote", "Vãos internos confirmados; não equivalem ao envelope externo do módulo.")), shortLabel: uiCopy("configurator.moduleViews.internalShort", "Interna") }]
         : []),
-      { label: "Projeção isométrica", node: createCarouselPage("Projeção isométrica", createTechnicalIsometricView(product), product.drawingSpec?.kind === "panel" ? "Painel estrutural em proporção; espessura ampliada somente para leitura." : "Projeção isométrica orientativa das cotas nominais."), shortLabel: "Isométrica" }
+      { label: uiCopy("configurator.moduleViews.isometric", "Projeção isométrica"), node: createCarouselPage(uiCopy("configurator.moduleViews.isometric", "Projeção isométrica"), createTechnicalIsometricView(product), product.drawingSpec?.kind === "panel" ? uiCopy("configurator.moduleViews.panelIso", "Painel estrutural em proporção; espessura ampliada somente para leitura.") : uiCopy("configurator.moduleViews.isoNote", "Projeção isométrica orientativa das cotas nominais.")), shortLabel: uiCopy("configurator.moduleViews.isoShort", "Isométrica") }
     ];
     let currentPage = Math.min(detailPageByEntity.get(entity.id) || 0, pages.length - 1);
     let isTransitioning = false;
@@ -1231,10 +1231,10 @@
     const updateNavigationLabels = () => {
       const previousPage = pages[(currentPage - 1 + pages.length) % pages.length];
       const nextPage = pages[(currentPage + 1) % pages.length];
-      previous.setAttribute("aria-label", `Mostrar ${previousPage.label}`);
-      previous.title = `Anterior: ${previousPage.shortLabel}`;
-      next.setAttribute("aria-label", `Mostrar ${nextPage.label}`);
-      next.title = `Próxima: ${nextPage.shortLabel}`;
+      previous.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.moduleViews.showLabel", "Mostrar {label}"), { label: previousPage.label }));
+      previous.title = formatDetailCopy(uiCopy("configurator.moduleViews.previous", "Anterior: {label}"), { label: previousPage.shortLabel });
+      next.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.moduleViews.showLabel", "Mostrar {label}"), { label: nextPage.label }));
+      next.title = formatDetailCopy(uiCopy("configurator.moduleViews.next", "Próxima: {label}"), { label: nextPage.shortLabel });
     };
 
     const stopAutoCycle = () => {
@@ -1270,7 +1270,7 @@
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "module-detail__carousel-dot";
-      dot.setAttribute("aria-label", `Mostrar ${page.label}, página ${index + 1} de ${pages.length}`);
+      dot.setAttribute("aria-label", formatDetailCopy(uiCopy("configurator.moduleViews.showPage", "Mostrar {label}, página {index} de {count}"), { label: page.label, index: index + 1, count: pages.length }));
       dot.title = page.shortLabel;
       dot.addEventListener("click", () => renderPage(index, true));
       dots.append(dot);
@@ -1330,8 +1330,8 @@
     });
 
     collapse.setAttribute("aria-expanded", String(!isCollapsed));
-    collapse.setAttribute("aria-label", isCollapsed ? "Expandir visualizações" : "Recolher visualizações");
-    collapse.textContent = isCollapsed ? "Mostrar" : "Recolher";
+    collapse.setAttribute("aria-label", isCollapsed ? uiCopy("configurator.moduleViews.expand", "Expandir visualizações") : uiCopy("configurator.moduleViews.collapse", "Recolher visualizações"));
+    collapse.textContent = isCollapsed ? uiCopy("configurator.moduleViews.show", "Mostrar") : uiCopy("configurator.moduleViews.hide", "Recolher");
     header.append(heading, collapse);
     section.classList.toggle("is-collapsed", isCollapsed);
     controls.append(previous, next);
@@ -1345,8 +1345,8 @@
       stopAutoCycle();
       section.classList.toggle("is-collapsed", nextCollapsed);
       collapse.setAttribute("aria-expanded", String(!nextCollapsed));
-      collapse.setAttribute("aria-label", nextCollapsed ? "Expandir visualizações" : "Recolher visualizações");
-      collapse.textContent = nextCollapsed ? "Mostrar" : "Recolher";
+      collapse.setAttribute("aria-label", nextCollapsed ? uiCopy("configurator.moduleViews.expand", "Expandir visualizações") : uiCopy("configurator.moduleViews.collapse", "Recolher visualizações"));
+      collapse.textContent = nextCollapsed ? uiCopy("configurator.moduleViews.show", "Mostrar") : uiCopy("configurator.moduleViews.hide", "Recolher");
     });
     section.addEventListener("pointerdown", stopAutoCycle, { once: true });
     section.addEventListener("wheel", stopAutoCycle, { once: true, passive: true });
@@ -1627,7 +1627,7 @@
     lightingToggle.checked = Boolean(eventAdjustedState().visibilityByEntity["lighting-08"]);
     const override = eventOverrideForTarget("lighting-08");
     lightingToggle.disabled = blocked || Boolean(override);
-    lightingToggle.title = override ? "Controlado por um evento da configuração." : blocked ? "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação." : "";
+    lightingToggle.title = override ? uiCopy("configurator.selectionState.eventControlled", "Controlado por um evento da configuração.") : blocked ? uiCopy("configurator.controls.lightingBlocked", "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.") : "";
     lightingToggle.closest(".service-check, .accessory-toggle")?.classList.toggle(
       "is-blocked",
       blocked
@@ -1672,11 +1672,11 @@
     const estimate = getEstimate(resolved);
     if (!configurationValue) return;
     if (estimate.status === "estimate") {
-      configurationValue.innerHTML = "<span>" + estimate.label + "</span><strong>" + formatCurrency(estimate.totalCents) + "</strong><small>Estimativa</small>";
+      configurationValue.innerHTML = "<span>" + estimate.label + "</span><strong>" + formatCurrency(estimate.totalCents) + "</strong><small>" + uiCopy("configurator.valueState.estimate", "Estimativa") + "</small>";
       configurationValue.title = estimate.disclaimer;
       return;
     }
-    configurationValue.innerHTML = "<span>Valor do conjunto</span><strong>Em configuração</strong>";
+    configurationValue.innerHTML = "<span>" + uiCopy("configurator.valueState.title", "Valor do conjunto") + "</span><strong>" + uiCopy("configurator.moduleDetail.pending", "Em configuração") + "</strong>";
     configurationValue.removeAttribute("title");
   }
 
@@ -1730,7 +1730,7 @@
       disclaimer.textContent = estimate.disclaimer;
       price.append(label, total, composition, disclaimer);
     } else {
-      price.innerHTML = "<span>Valor do conjunto</span><strong>Em configuração</strong>";
+      price.innerHTML = "<span>" + uiCopy("configurator.valueState.title", "Valor do conjunto") + "</span><strong>" + uiCopy("configurator.moduleDetail.pending", "Em configuração") + "</strong>";
     }
     summaryContent.replaceChildren(list, finish, price);
   }
@@ -1929,7 +1929,7 @@
     const stages = enabledStages();
     const index = stages.findIndex((stage) => stage.id === currentStep);
     const next = stages[(index + 1) % stages.length];
-    nextStepButton.textContent = activeKind === "summary" ? `Editar ${stages[0].label.toLocaleLowerCase("pt-BR")}` : `Continuar para ${next.label.toLocaleLowerCase("pt-BR")} →`;
+    nextStepButton.textContent = activeKind === "summary" ? formatDetailCopy(uiCopy("configurator.navigation.edit", "Editar {stage}"), { stage: stages[0].label.toLocaleLowerCase("pt-BR") }) : formatDetailCopy(uiCopy("configurator.navigation.continue", "Continuar para {stage} →"), { stage: next.label.toLocaleLowerCase("pt-BR") });
     renderSummary(resolved);
   }
 
@@ -2358,7 +2358,7 @@
     syncLayerVisibility();
     if (affected.length) {
       const names = affected.map((id) => catalogByEntityId.get(id)?.title || catalog.accessories.find((item) => item.entityId === id)?.title || id);
-      announce(isVisible ? `${names.join(", ")} incluído como suporte necessário.` : `${names.join(", ")} removido porque depende deste módulo.`);
+      announce(isVisible ? formatDetailCopy(uiCopy("configurator.feedback.supportAdded", "{names} incluído como suporte necessário."), { names: names.join(", ") }) : formatDetailCopy(uiCopy("configurator.feedback.supportRemoved", "{names} removido porque depende deste módulo."), { names: names.join(", ") }));
     }
   }
 
@@ -2400,7 +2400,7 @@
     state.selectedEntityId = entityId;
     if (currentStep !== "modules") currentStep = "modules";
     syncLayerVisibility();
-    announce("Ficha de " + product.referenceLabel + ", " + product.title + ", aberta.");
+    announce(formatDetailCopy(uiCopy("configurator.feedback.detailOpened", "Ficha de {reference}, {title}, aberta."), { reference: product.referenceLabel, title: product.title }));
     if (source === "scene" && !preservePinnedScene) {
       requestAnimationFrame(() => moduleDetail.scrollIntoView({ behavior: shouldReduceMotion() ? "auto" : "smooth", block: "nearest" }));
     } else if (preservePinnedScene) {
@@ -2455,7 +2455,7 @@
     const origin = detailOrigin;
     state.selectedEntityId = null;
     syncLayerVisibility();
-    announce("Detalhes do módulo fechados.");
+    announce(uiCopy("configurator.feedback.detailClosed", "Detalhes do módulo fechados."));
     restoreDetailOrigin(origin);
   });
 
@@ -2583,7 +2583,7 @@
       });
     }
     const handle = selectedHandle();
-    announce(handle.id === "none" ? "Puxador será definido depois." : handle.label + " aplicado ao conjunto.");
+    announce(handle.id === "none" ? uiCopy("configurator.feedback.handlePending", "Puxador será definido depois.") : formatDetailCopy(uiCopy("configurator.feedback.applied", "{label} aplicado ao conjunto."), { label: handle.label }));
   });
 
   lightingToggle.addEventListener("change", () => {
@@ -2596,7 +2596,7 @@
     if (!stone) return;
     core.setGlobalSelection(state, { stonePackageId });
     syncLayerVisibility();
-    announce(stone.label + " aplicado ao conjunto.");
+    announce(formatDetailCopy(uiCopy("configurator.feedback.applied", "{label} aplicado ao conjunto."), { label: stone.label }));
   }
 
   stonePackageOptions?.addEventListener("click", (event) => {
@@ -2617,7 +2617,7 @@
   });
 
   restoreButton.addEventListener("click", () => {
-    if (!global.confirm("Recomeçar a configuração? Suas escolhas atuais serão removidas.")) return;
+    if (!global.confirm(uiCopy("configurator.feedback.reset", "Recomeçar a configuração? Suas escolhas atuais serão removidas."))) return;
     state = core.createInitialState(scene);
     alignmentGrid.classList.remove("is-visible");
     detailOrigin = null;
@@ -2630,7 +2630,7 @@
     const message = document.createElement("p");
     message.className = "published-config-error";
     message.setAttribute("role", "alert");
-    message.textContent = "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.";
+    message.textContent = uiCopy("configurator.feedback.configurationUnavailable", "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.");
     const header = document.querySelector(".topbar");
     if (header) header.after(message);
     else document.body.prepend(message);

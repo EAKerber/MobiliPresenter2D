@@ -197,6 +197,68 @@
         optional: "Item opcional",
         empty: "Inclua itens na administração para preencher esta etapa."
       }),
+      controls: Object.freeze({
+        handleHelp: "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.",
+        selectHandle: "Selecionar puxador {label}",
+        handlePrice: "{description} · {perFront} por frente; {total} no conjunto completo.",
+        selectStone: "Selecionar pedra {label}",
+        stoneNoExtra: " · sem adicional.",
+        lightingBlocked: "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.",
+        inspect: "Ver detalhes de {title}",
+        include: "Incluir {title}"
+      }),
+      feedback: Object.freeze({
+        supportAdded: "{names} incluído como suporte necessário.",
+        supportRemoved: "{names} removido porque depende deste módulo.",
+        detailOpened: "Ficha de {reference}, {title}, aberta.",
+        detailClosed: "Detalhes do módulo fechados.",
+        handlePending: "Puxador será definido depois.",
+        applied: "{label} aplicado ao conjunto.",
+        reset: "Recomeçar a configuração? Suas escolhas atuais serão removidas.",
+        configurationUnavailable: "Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível."
+      }),
+      navigation: Object.freeze({
+        edit: "Editar {stage}",
+        continue: "Continuar para {stage} →"
+      }),
+      valueState: Object.freeze({
+        estimate: "Estimativa",
+        title: "Valor do conjunto"
+      }),
+      moduleViews: Object.freeze({
+        internal: "Vista interna",
+        side: "Vista lateral",
+        front: "Vista frontal",
+        isometric: "Projeção isométrica",
+        panelFront: "Elevação proporcional do painel estrutural; a espessura aparece como chamada separada.",
+        countFront: "Número de frentes confirmado; as proporções internas são orientativas até a ficha técnica detalhada.",
+        unconfirmedFront: "Envelope frontal proporcional; detalhamento interno ainda não está confirmado nesta base.",
+        panelSide: "Perfil A × E; a espessura é ampliada somente quando necessário para leitura.",
+        sideNote: "Leitura proporcional de profundidade e altura nominais.",
+        region: "Visualizações do módulo",
+        heading: "Visualizações",
+        intro: "Navegue pelo foco do módulo e pelas vistas orientativas.",
+        pages: "Páginas de visualização",
+        focus: "Foco no módulo",
+        focusShort: "Foco",
+        focusNote: "Visual isolado da peça selecionada na cena.",
+        frontShort: "Frontal",
+        sideShort: "Lateral",
+        internalShort: "Interna",
+        internalNote: "Vãos internos confirmados; não equivalem ao envelope externo do módulo.",
+        isoShort: "Isométrica",
+        panelIso: "Painel estrutural em proporção; espessura ampliada somente para leitura.",
+        isoNote: "Projeção isométrica orientativa das cotas nominais.",
+        expand: "Expandir visualizações",
+        collapse: "Recolher visualizações",
+        show: "Mostrar",
+        hide: "Recolher",
+        frontConfirmed: "Vãos internos confirmados: {spans} mm; envelope externo: {width} mm.",
+        showLabel: "Mostrar {label}",
+        previous: "Anterior: {label}",
+        next: "Próxima: {label}",
+        showPage: "Mostrar {label}, página {index} de {count}"
+      }),
       moduleDetail: Object.freeze({
         emptyScene: "Selecione um módulo na cena para abrir sua ficha.",
         selected: "Ficha selecionada: {title}",
