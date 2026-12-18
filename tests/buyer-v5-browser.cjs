@@ -83,6 +83,22 @@ async function main() {
     }
 
     const old = await openFixture("v3", v3);
+    await openFixture("v5-carousel-lifecycle", v5, async page => {
+      const card = page.locator('#moduleList [data-select-entity="module-01"]');
+      const close = page.locator("#moduleDetail [data-close-module-detail]");
+      await card.click();
+      await page.evaluate(() => {
+        document.querySelectorAll("#moduleDetail .module-detail__carousel-dot")[1].click();
+        document.querySelector("#moduleDetail [data-close-module-detail]").click();
+        document.querySelector('#moduleList [data-select-entity="module-01"]').click();
+      });
+      await page.waitForTimeout(250);
+      await close.click();
+      await card.click();
+      assert.equal(await page.locator("#moduleDetail .module-detail__carousel-dot").first().getAttribute("aria-current"), "true",
+        "a disposed carousel cannot change the reopened module's remembered view");
+      return true;
+    });
     const current = await openFixture("v5", v5, async page => {
       const controlsCopy = await page.evaluate(() => window.CASA_UI_COPY.configurator);
       const firstModule = catalog.modules[0];
