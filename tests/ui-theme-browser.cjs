@@ -40,7 +40,7 @@ const outputDir = process.argv[2] || "/tmp/mobile-browser-review";
 // #268 (2babbebd -> 1a69ff76). Reverse only those values on the live CSSOM;
 // compare the very same focused element and cascade in each palette.
 const focusReference = {
-  light: { legacy: "#6e512e", approved: "rgb(139, 106, 64)" },
+  light: { legacy: "#684d1e", approved: "rgb(139, 106, 64)" },
   dark: { legacy: "#d8bc7c", approved: "rgb(216, 188, 124)" },
 };
 async function compareFocusAlias(locator, palette, label) {
