@@ -186,7 +186,12 @@ def receipt_proofs(root,drive):
                 proofs[i['id']]={'kind':'hosted_receipt','receipt':rel,'receipt_sha256':m.sha_bytes(raw),'manifest_sha256':m.sha(p)}
     return proofs
 
+def is_explicit_receipt(name):
+    return bool(re.search(r'(?:^|[-_.])(?:receipt|receipts|recibo|recibos)(?:[-_.]|$)', name, re.IGNORECASE))
+
+
 def hold_reason(i,row,state,stalled,index,cutoff):
+    if is_explicit_receipt(i['name']):return 'explicit_receipt'
     if date(i['created_at'])>=cutoff:return 'recent'
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
     for snap in state.values():
