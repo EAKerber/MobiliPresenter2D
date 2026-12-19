@@ -259,13 +259,13 @@ def generated_review_members(manifest):
     files = {'variant-manifest.json', 'intake.json', 'authoring-provenance.json'}
     for member in members:
         path = member.get('path') if isinstance(member, dict) else None
-        if not isinstance(path, str) or '\\' in path:
+        if not isinstance(path, str) or not path or '\\' in path:
             return False
         p = pathlib.PurePosixPath(path)
         parts = {part.lower() for part in p.parts}
         if p.is_absolute() or '..' in p.parts or parts & PROTECTED_PATH_PARTS:
             return False
-        if is_explicit_receipt(path) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
+        if any(is_explicit_receipt(part) for part in p.parts) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
             return False
         if len(p.parts) == 1:
             if p.name not in files:
