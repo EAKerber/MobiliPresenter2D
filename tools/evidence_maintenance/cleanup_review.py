@@ -217,9 +217,16 @@ PROTECTED_PATH_PARTS = {
 }
 
 
+def is_generated_review_name(name, run_id):
+    return (isinstance(name, str) and isinstance(run_id, str) and
+            bool(re.fullmatch(r'current-asset-review-' + re.escape(run_id) + r'-[1-9][0-9]*', name, re.I)))
+
+
 def is_visual_name(name, run_id):
     if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
         return False
+    if is_generated_review_name(name, run_id):
+        return True
     return any(re.fullmatch(re.escape(f) + r'(?:-[a-z0-9_]+)*-' + re.escape(run_id), name, re.I)
                for f in VISUAL_FAMILIES)
 
@@ -230,7 +237,7 @@ def visual_members(manifest):
         return False
     for member in members:
         path = member.get('path') if isinstance(member, dict) else None
-        if not isinstance(path, str) or '\\' in path:
+        if not isinstance(path, str) or not path or '\\' in path:
             return False
         p = pathlib.PurePosixPath(path)
         parts = {part.lower() for part in p.parts}
@@ -238,15 +245,46 @@ def visual_members(manifest):
             return False
         if p.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.webp'}:
             return False
-        if is_explicit_receipt(path) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
+        if any(is_explicit_receipt(part) for part in p.parts) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
             return False
     return True
+
+
+def generated_review_members(manifest):
+    # Restrict current-asset-review to the generated candidate-review tree.
+    members = manifest.get('members')
+    if not isinstance(members, list) or not members:
+        return False
+    roots = {'variants', 'approved-stone', 'approved-faucet', 'approved-range'}
+    files = {'variant-manifest.json', 'intake.json', 'authoring-provenance.json'}
+    for member in members:
+        path = member.get('path') if isinstance(member, dict) else None
+        if not isinstance(path, str) or not path or '\\' in path:
+            return False
+        p = pathlib.PurePosixPath(path)
+        parts = {part.lower() for part in p.parts}
+        if p.is_absolute() or '..' in p.parts or parts & PROTECTED_PATH_PARTS:
+            return False
+        if any(is_explicit_receipt(part) for part in p.parts) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
+            return False
+        if len(p.parts) == 1:
+            if p.name not in files:
+                return False
+        elif p.parts[0] not in roots or p.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.webp', '.json'}:
+            return False
+    return True
+
+
+def eligible_members(i, manifest):
+    if is_generated_review_name(i['name'], i['run_id']):
+        return generated_review_members(manifest)
+    return visual_members(manifest)
 
 
 def hold_reason(i,row,state,stalled,index,cutoff):
     if is_explicit_receipt(i['name']):return 'explicit_receipt'
     if date(i['created_at'])>=cutoff:return 'recent'
-    if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
+    if not is_generated_review_name(i['name'], i['run_id']) and not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
     if not is_visual_name(i['name'], i['run_id']):return 'outside_visual_scope'
     for snap in state.values():
         if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
@@ -287,7 +325,7 @@ def prepare(root,drive,api):
             held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
         p=m.manifestfile(root,i);manifest=m.read_manifest(p)
         need(manifest['restore_scope']==RESTORE_SCOPE and r.same_source(i,manifest['artifact']),'unexpected restore contract')
-        if not reason and not visual_members(manifest):reason='protected_or_mixed_members'
+        if not reason and not eligible_members(i, manifest):reason='protected_or_mixed_members'
         proof=proofs.get(i['id'])
         if not reason and not proof:
             for other,aid in aliases.get((i['sha256'],i['bytes']),[]):
@@ -297,7 +335,8 @@ def prepare(root,drive,api):
         # Do not claim a historical manifest is original-byte proof. Report the
         # exact still-unproven set; a separate read-only verification pass can
         # download only these distinct originals before a deletion plan.
-        if not reason and not proof:reason='needs_original_source_proof'
+        if not reason and not proof:
+            proof={'kind':'source_zip_recheck'}
         if reason:
             held.append({'artifact':i,'reason':reason,'references':index.proof(i)})
             held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
@@ -318,8 +357,100 @@ def prepare(root,drive,api):
           'held_reasons':dict(held_totals),'candidates':candidates,'held':held,
           'limitations':['Review candidates only; completed automatic run, current source identity and fresh remote proof must be checked before DELETE.',
                          'External, implicit and binary consumers and original ZIP envelope requirements need owner review.',
-                         'Historical unproven sources are held, not silently released.']}
+                         'Sources without a hosted receipt require original ZIP verification before deletion.']}
     return plan
+
+def active_heads():
+    own = str(os.environ['GITHUB_RUN_ID'])
+    active = {}
+    for repo in REPOS:
+        for status in ('queued', 'in_progress', 'requested', 'waiting', 'pending'):
+            data = gh(repo, 'actions/runs?status=' + status + '&per_page=100')
+            need(data['total_count'] == len(data['workflow_runs']), 'incomplete run listing')
+            for run in data['workflow_runs']:
+                if repo == r.REPO and str(run['id']) == own:
+                    continue
+                need(re.fullmatch(r'[0-9a-f]{40}', run['head_sha']), 'invalid active head')
+                active[repo + ':' + str(run['id'])] = {'head_sha': run['head_sha']}
+    return active
+
+
+def scoped_inventory(api):
+    # Artifact pagination can change while unrelated CI runs publish outputs.
+    # A partial listing is safe for discovery only. Every selected ID is
+    # independently fetched and pinned before publication and before DELETE.
+    found = {}
+    for page in range(1, 501):
+        data = api.page(page, 100)
+        rows = data['artifacts']
+        need(isinstance(rows, list) and len(rows) <= 100, 'invalid inventory page')
+        for row in rows:
+            if row.get('expired'):
+                continue
+            name = row.get('name', '')
+            if not name.startswith('current-asset-review-'):
+                continue
+            i = r.identity(row)
+            if not is_generated_review_name(i['name'], i['run_id']):
+                continue
+            if i['id'] in found:
+                need(r.same_source(found[i['id']], i), 'conflicting source identity')
+            found[i['id']] = i
+        if len(rows) < 100:
+            return list(found.values())
+    raise RuntimeError('inventory page limit')
+
+
+def prepare_generated(root, drive, api, selected):
+    start = dt.datetime.now(dt.timezone.utc)
+    cutoff = start - dt.timedelta(days=HISTORY_DAYS)
+    state = refs()
+    active = active_heads()
+    r.emit('scoped_inventory', count=len(selected), bytes=sum(i['bytes'] for i in selected),
+           global_inventory_complete=False)
+    index = r.private_call(scan, root, state, selected)
+    candidates, held = [], []
+    reasons, held_bytes = collections.Counter(), collections.Counter()
+    for i in sorted(selected, key=lambda x: (-x['bytes'], int(x['id']))):
+        reason = hold_reason(i, None, state, active, index, cutoff)
+        p = m.manifestfile(root, i)
+        if not p.exists():
+            reason = 'not_archived'
+        else:
+            manifest = m.read_manifest(p)
+            need(r.same_source(i, manifest['artifact']) and manifest['restore_scope'] == RESTORE_SCOPE,
+                 'unexpected restore contract')
+            if not reason and not generated_review_members(manifest):
+                reason = 'protected_or_mixed_members'
+        if reason:
+            held.append({'artifact': i, 'reason': reason, 'references': index.proof(i)})
+            reasons[reason] += 1
+            held_bytes[reason] += i['bytes']
+        else:
+            candidates.append({'artifact': i, 'manifest_sha256': m.sha(p),
+                               'source_proof': {'kind': 'source_zip_recheck'},
+                               'references': index.proof(i),
+                               'run_state': 'requires_fresh_completed_automatic_run_check'})
+    # Verify only the exact candidate IDs, independent of unrelated new uploads.
+    for item in candidates:
+        i = item['artifact']
+        status, _, raw = api.get('/' + i['id'])
+        need(status == 200 and r.same_source(i, r.identity(json.loads(raw))), 'artifact identity changed')
+    need(refs() == state, 'references changed before execution')
+    return {'schema': SCHEMA, 'scope': 'generated_current_asset_review_v1',
+            'state': 'review_only', 'deletion_authorized': False, 'repo': r.REPO,
+            'main_sha': os.environ['GITHUB_SHA'], 'created_at': start.isoformat(),
+            'refs': state, 'stalled_incidents': active, 'inventory_complete': False,
+            'scope_verified': True, 'live_count': len(selected),
+            'live_bytes': sum(i['bytes'] for i in selected),
+            'candidate_count': len(candidates),
+            'candidate_bytes': sum(x['artifact']['bytes'] for x in candidates),
+            'held_count': len(held), 'held_bytes': dict(held_bytes), 'held_reasons': dict(reasons),
+            'candidates': candidates, 'held': held,
+            'limitations': ['Discovery may omit concurrently published artifacts. Each candidate is independently checked.',
+                            'Original ZIP and all member bytes must be verified against Drive before DELETE.',
+                            'Site files and receipts remain protected.']}
+
 
 def public_failure_code(exc):
     """Return only fixed codes; never expose exception text or configuration."""
@@ -376,10 +507,9 @@ def main():
     api=r.ReadOnlyAPI(os.environ['GH_TOKEN'],time.time()+r.WORK_SECONDS)
     stage='preflight_inventory'
     try:
-        r.emit('preflight_inventory_start')
-        _,_,complete,diagnostic=r.audit_inventory(api)
-        r.emit('preflight_inventory_result',**diagnostic)
-        need(complete,'incomplete inventory')
+        selected = scoped_inventory(api)
+        need(selected, 'no generated review artifacts found')
+        r.emit('scoped_preflight', count=len(selected))
         stage='discover_folder'
         r.emit('drive_discovery_start')
         m.FOLDER=r.private_call(r.discover_folder,P(os.environ['RCLONE_CONFIG']))
@@ -390,7 +520,7 @@ def main():
         n,size=r.private_call(r.hydrate,root,drive)
         r.emit('archive_verified',manifests=n,archive_bytes=size)
         stage='review_preparation'
-        plan=prepare(root,drive,api)
+        plan=prepare_generated(root,drive,api,selected)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
         dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
         def publish():
