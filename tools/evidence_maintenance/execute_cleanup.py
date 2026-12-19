@@ -197,15 +197,36 @@ def revalidate(root, drive, approved, candidates):
     return allowed, state, stalled, reasons
 
 
+class RunIneligible(RuntimeError):
+    def __init__(self, reason):
+        super().__init__("run not eligible")
+        self.reason = reason
+
+
+def run_hold_reason(run, artifact):
+    if str(run.get("id")) != artifact["run_id"]:
+        return "run_id_mismatch"
+    if run.get("head_sha") != artifact["head_sha"]:
+        return "run_sha_mismatch"
+    if run.get("status") != "completed":
+        return "run_incomplete"
+    if run.get("conclusion") != "success":
+        return "run_unsuccessful"
+    event = run.get("event")
+    if event not in ("push", "pull_request"):
+        return "run_dispatch" if event == "workflow_dispatch" else "run_other_event"
+    return None
+
+
 def verify_live(item, api):
     i = item["artifact"]
     status, _, raw = api.get("/" + i["id"])
     require(status == 200 and r.same_source(i, r.identity(json.loads(raw))),
             "artifact identity changed")
     run = c.gh(r.REPO, "actions/runs/" + i["run_id"])
-    require(str(run["id"]) == i["run_id"] and run["head_sha"] == i["head_sha"]
-            and run["status"] == "completed" and run["conclusion"] == "success"
-            and run["event"] in ("push", "pull_request"), "run not eligible")
+    reason = run_hold_reason(run, i)
+    if reason:
+        raise RunIneligible(reason)
 
 
 def journal_record(item, plan_sha, state):
@@ -298,7 +319,8 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
         except RuntimeError as exc:
             if str(exc) != "run not eligible":
                 raise
-            reasons["run_not_eligible"] = reasons.get("run_not_eligible", 0) + 1
+            reason = exc.reason if isinstance(exc, RunIneligible) else "run_not_eligible"
+            reasons[reason] = reasons.get(reason, 0) + 1
         else:
             live_pending.append(aid)
     pending = live_pending

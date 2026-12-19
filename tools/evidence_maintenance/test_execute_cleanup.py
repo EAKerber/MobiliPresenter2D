@@ -65,6 +65,16 @@ class CleanupTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 e.journal_path(*args)
 
+    def test_run_hold_reason_distinguishes_event_and_conclusion(self):
+        artifact = {"run_id": "1", "head_sha": "a" * 40}
+        run = {"id": 1, "head_sha": "a" * 40, "status": "completed",
+               "conclusion": "success", "event": "push"}
+        self.assertIsNone(e.run_hold_reason(run, artifact))
+        self.assertEqual(e.run_hold_reason(dict(run, event="workflow_dispatch"), artifact), "run_dispatch")
+        self.assertEqual(e.run_hold_reason(dict(run, conclusion="failure"), artifact), "run_unsuccessful")
+        self.assertEqual(e.run_hold_reason(dict(run, head_sha="b" * 40), artifact), "run_sha_mismatch")
+        self.assertEqual(e.run_hold_reason(dict(run, status="queued"), artifact), "run_incomplete")
+
     def test_unsuccessful_runs_are_held(self):
         api = mock.Mock()
         api.get.return_value = (200, {}, b"{}")
