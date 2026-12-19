@@ -22,7 +22,7 @@ REPOS = (r.REPO, m.DESIGN)
 SCHEMA = 'm2d-cleanup-review/1'
 HISTORY_DAYS = 7
 RESTORE_SCOPE = 'Exact member names and bytes; not original ZIP envelope, order of directories, timestamps or metadata.'
-# These are the observed runs/batches whose publication receipts were verified.
+# Minimum historical baseline; newer immutable receipts are discovered and validated.
 RECEIPTS = {49452103597:1,49456874303:4,49525731156:4,49541524816:4,49566462048:2}
 STALLED = {47899716814,47899717081,47899703635}
 TOKEN = re.compile(r'(?<![A-Za-z0-9_])(?:[a-fA-F0-9]{40}|[0-9]{8,})(?![A-Za-z0-9_])')
@@ -170,20 +170,37 @@ def check_original(path,i,manifest):
             seen[x.filename]=(m.sha_bytes(data),len(data))
     need(seen and seen==member_map(manifest),'original/manifest members differ')
 
+def receipt_paths(drive):
+    # Discover immutable batch receipts, not GitHub workflow run history.
+    rows=json.loads(drive.cmd('lsjson',r.REMOTE+'maintenance-v1/runs','--recursive','--files-only'))
+    need(isinstance(rows,list) and 0<len(rows)<=5000,'invalid receipt inventory')
+    found={}
+    for row in rows:
+        path=row['Path']
+        match=re.fullmatch(r'([1-9][0-9]*)-([1-9][0-9]*)/batch-([1-9][0-9]*)\.json',path)
+        need(match is not None and path not in found and type(row['Size']) is int and 0<row['Size']<=100_000_000,'invalid or duplicate receipt path')
+        rid,attempt,batch=map(int,match.groups())
+        need(batch<=4,'unsupported batch number')
+        found[path]=(rid,attempt,batch)
+    required={f'{rid}-1/batch-{batch}.json' for rid,count in RECEIPTS.items() for batch in range(1,count+1)}
+    need(required<=found.keys(),'historical receipt missing')
+    return [(f'maintenance-v1/runs/{path}',*found[path]) for path in sorted(found)]
+
+
 def receipt_proofs(root,drive):
     proofs={}
-    for rid,count in RECEIPTS.items():
-        for batch in range(1,count+1):
-            rel=f'maintenance-v1/runs/{rid}-1/batch-{batch}.json'
-            raw=drive.cmd('cat',r.REMOTE+rel);receipt=json.loads(raw)
-            need(receipt['schema']=='m2d-hosted-migration-receipt/1' and receipt['run_id']==str(rid) and receipt['attempt']=='1' and receipt['batch']==batch and receipt['deletion_authorized'] is False,'invalid receipt identity')
-            pub=receipt['publication'];need(pub['status']=='published_verified','publication not verified')
-            for item in receipt['newly_verified_originals']:
-                i=item['artifact'];need(i['repo']==r.REPO,'receipt outside product')
-                p=m.manifestfile(root,i);manifest=m.read_manifest(p)
-                name=p.relative_to(root/'archive').as_posix()
-                need(r.same_source(i,manifest['artifact']) and m.sha(p)==item['manifest_sha256']==pub['files_sha256'][name],'receipt manifest mismatch')
-                proofs[i['id']]={'kind':'hosted_receipt','receipt':rel,'receipt_sha256':m.sha_bytes(raw),'manifest_sha256':m.sha(p)}
+    for rel,rid,attempt,batch in receipt_paths(drive):
+        raw=drive.cmd('cat',r.REMOTE+rel);receipt=json.loads(raw)
+        need(receipt['schema']=='m2d-hosted-migration-receipt/1' and receipt['run_id']==str(rid) and receipt['attempt']==str(attempt) and receipt['batch']==batch and receipt['deletion_authorized'] is False,'invalid receipt identity')
+        pub=receipt['publication'];need(pub['status']=='published_verified','publication not verified')
+        for item in receipt['newly_verified_originals']:
+            i=item['artifact'];need(i['repo']==r.REPO,'receipt outside product')
+            p=m.manifestfile(root,i);manifest=m.read_manifest(p)
+            name=p.relative_to(root/'archive').as_posix()
+            need(r.same_source(i,manifest['artifact']) and m.sha(p)==item['manifest_sha256']==pub['files_sha256'][name],'receipt manifest mismatch')
+            proof={'kind':'hosted_receipt','receipt':rel,'receipt_sha256':m.sha_bytes(raw),'manifest_sha256':m.sha(p)}
+            need(i['id'] not in proofs or proofs[i['id']]['manifest_sha256']==proof['manifest_sha256'],'conflicting receipt proof')
+            proofs[i['id']]=proof
     return proofs
 
 def hold_reason(i,row,state,stalled,index,cutoff):
