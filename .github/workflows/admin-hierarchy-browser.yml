@@ -17,6 +17,7 @@ on:
       - 'app/core/hierarchy-editor.js'
       - 'app/core/legacy-stage-repair.js'
       - 'netlify/functions/configuration.mjs'
+      - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
@@ -37,11 +38,17 @@ on:
       - 'app/core/hierarchy-editor.js'
       - 'app/core/legacy-stage-repair.js'
       - 'netlify/functions/configuration.mjs'
+      - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
       - '.github/workflows/admin-hierarchy-browser.yml'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: Upload full visual review files
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -60,6 +67,7 @@ jobs:
       - name: Test hierarchy administration
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
+          M2D_ADMIN_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review
       - name: Test isolated Puxadores persistence
         env:
@@ -69,10 +77,22 @@ jobs:
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
         run: node tests/admin-v5-save-browser.cjs
-      - name: Save admin hierarchy review
-        if: always()
+      - name: Record compact admin evidence receipt
+        if: success()
+        run: python3 tools/visual_evidence_receipt.py /tmp/admin-hierarchy-review /tmp/admin-hierarchy-receipt.json
+      - name: Save compact admin evidence receipt
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: admin-hierarchy-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/admin-hierarchy-receipt.json
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save full admin review when needed
+        if: ${{ failure() || cancelled() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: admin-hierarchy-browser-${{ github.run_id }}
           path: /tmp/admin-hierarchy-review
           if-no-files-found: ignore
+          retention-days: 14
