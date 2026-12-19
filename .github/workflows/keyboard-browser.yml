@@ -27,6 +27,8 @@ on:
       - 'tests/keyboard-browser.cjs'
       - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/config-target-preflight.cjs'
+      - 'tools/visual_evidence_receipt.py'
+      - 'tools/test_visual_evidence_receipt.py'
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
@@ -58,6 +60,8 @@ on:
       - 'tests/keyboard-browser.cjs'
       - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/config-target-preflight.cjs'
+      - 'tools/visual_evidence_receipt.py'
+      - 'tools/test_visual_evidence_receipt.py'
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
@@ -65,6 +69,11 @@ on:
       - 'tests/ci/assert-local-v5-url.cjs'
   workflow_dispatch:
     inputs:
+      publish_review:
+        description: Upload full keyboard review for this run
+        required: false
+        default: false
+        type: boolean
       target_url:
         description: Optional deployed URL for a smoke test
         required: false
@@ -105,8 +114,26 @@ jobs:
         env:
           NODE_PATH: /tmp/keyboard-browser-tools/node_modules
         run: FLOW_LAYOUT_URL="$KEYBOARD_BROWSER_URL" node tests/ci/ux04-geometry-focus-v5.cjs /tmp/ux04-geometry-focus
-      - name: Save keyboard review
-        if: always()
+      - name: Test visual receipt contract
+        run: python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py
+      - name: Record keyboard evidence identities
+        run: |
+          set -eu
+          out="$RUNNER_TEMP/keyboard-evidence-receipts"
+          mkdir -p "$out"
+          python3 tools/visual_evidence_receipt.py /tmp/keyboard-browser-review "$out/keyboard.json"
+          if [ -d /tmp/ux04-geometry-focus ]; then
+            python3 tools/visual_evidence_receipt.py /tmp/ux04-geometry-focus "$out/geometry.json"
+          fi
+      - name: Save compact keyboard receipts
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboard-browser-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/keyboard-evidence-receipts
+          if-no-files-found: error
+          retention-days: 14
+      - name: Save full keyboard review when needed
+        if: ${{ failure() || cancelled() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: keyboard-browser-${{ github.run_id }}
@@ -114,6 +141,7 @@ jobs:
             /tmp/keyboard-browser-review
             /tmp/ux04-geometry-focus
           if-no-files-found: ignore
+          retention-days: 14
 
       - name: Stop local Buyer V5 fixture
         if: always()
