@@ -1,0 +1,132 @@
+name: Approved evidence cleanup
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'tools/evidence_maintenance/**'
+      - '.github/workflows/evidence-approved-cleanup.yml'
+  workflow_dispatch:
+    inputs:
+      plan_run_id:
+        description: Run ID that published the cleanup review
+        required: true
+        type: string
+      plan_attempt:
+        description: Review run attempt
+        required: true
+        default: '1'
+        type: string
+      plan_sha256:
+        description: SHA-256 of the reviewed cleanup plan
+        required: true
+        type: string
+      confirm_member_only:
+        description: Authorize deletion after verification of member bytes only; original ZIP envelope is not retained
+        required: true
+        default: false
+        type: boolean
+      remaining_runs:
+        description: Maximum campaign runs including this one (1 to 80)
+        required: true
+        default: '80'
+        type: string
+      campaign_sha:
+        description: Internal main SHA for continuation; leave empty initially
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidence-maintenance-single-writer
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test evidence maintenance contracts
+        working-directory: tools/evidence_maintenance
+        run: python3 -m unittest discover -v
+
+  execute:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D' && inputs.confirm_member_only
+    needs: validate
+    environment: evidence-migration
+    permissions:
+      contents: read
+      actions: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 288
+    outputs:
+      continue_campaign: ${{ steps.cleanup.outputs.continue_campaign }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+      - name: Revalidate approved plan and execute bounded batch
+        id: cleanup
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+          PLAN_RUN_ID: ${{ inputs.plan_run_id }}
+          PLAN_ATTEMPT: ${{ inputs.plan_attempt }}
+          PLAN_SHA256: ${{ inputs.plan_sha256 }}
+          CONFIRM_MEMBER_ONLY: ${{ inputs.confirm_member_only }}
+          CAMPAIGN_SHA: ${{ inputs.campaign_sha || github.sha }}
+          RUNS_LEFT: ${{ inputs.remaining_runs }}
+        run: |
+          set -euo pipefail
+          [[ "$RUNS_LEFT" =~ ^([1-9]|[1-7][0-9]|80)$ ]]
+          umask 077
+          test -n "$RCLONE_CONFIG_SECRET"
+          export RCLONE_CONFIG="$RUNNER_TEMP/evidence-rclone.conf"
+          trap 'rm -f -- "$RCLONE_CONFIG"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_SECRET
+          python3 tools/evidence_maintenance/execute_cleanup.py --store "$RUNNER_TEMP/evidence-store"
+
+  continue-campaign:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && needs.execute.outputs.continue_campaign == 'true' && inputs.remaining_runs != '1'
+    needs: execute
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - name: Dispatch next bounded batch on the same main SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_RUN_ID: ${{ inputs.plan_run_id }}
+          PLAN_ATTEMPT: ${{ inputs.plan_attempt }}
+          PLAN_SHA256: ${{ inputs.plan_sha256 }}
+          RUNS_LEFT: ${{ inputs.remaining_runs }}
+          CAMPAIGN_SHA: ${{ inputs.campaign_sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          current="$(gh api repos/EAKerber/MobiliPresenter2D/git/ref/heads/main --jq .object.sha)"
+          [[ "$current" == "$CAMPAIGN_SHA" ]]
+          python3 - <<'PY' | gh api --method POST repos/EAKerber/MobiliPresenter2D/actions/workflows/evidence-approved-cleanup.yml/dispatches --input -
+          import json, os, re
+          e = os.environ
+          n = int(e["RUNS_LEFT"])
+          assert 2 <= n <= 80
+          assert re.fullmatch(r"[0-9a-f]{40}", e["CAMPAIGN_SHA"])
+          print(json.dumps({"ref": "main", "inputs": {
+              "plan_run_id": e["PLAN_RUN_ID"], "plan_attempt": e["PLAN_ATTEMPT"],
+              "plan_sha256": e["PLAN_SHA256"], "confirm_member_only": "true",
+              "remaining_runs": str(n-1), "campaign_sha": e["CAMPAIGN_SHA"]}}))
+          PY

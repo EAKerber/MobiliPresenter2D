@@ -1479,7 +1479,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(lastPut.schemaVersion, "ConfiguratorAdministration2D 3.0", "isolated handle persistence preserves the v3 publication contract");
   assert.ok(lastPut.stages.find((stage) => stage.id === "finishes").items.includes("handles-all"), "isolated handle persistence adds the item to Acabamentos");
 
-  await page.screenshot({ path: path.join(reviewDir, "admin-hierarchy.png"), fullPage: true });
+  if (process.env.M2D_ADMIN_CAPTURE_REVIEW === "1") {
+    await page.screenshot({ path: path.join(reviewDir, "admin-hierarchy.png"), fullPage: true });
+  }
   fs.writeFileSync(path.join(reviewDir, "result.json"), JSON.stringify({
     putCount,
     lastPutSchema: lastPut?.schemaVersion || null,
