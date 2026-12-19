@@ -209,7 +209,12 @@ def is_explicit_receipt(name):
 
 VISUAL_FAMILIES = ('admin-hierarchy-browser', 'flow-layout-browser', 'keyboard-browser',
                    'mobile-browser', 'stone-browser', 'variant-fidelity')
-PROTECTED_PATH_PARTS = {'assets', 'public', 'src', 'static', 'dist', 'build', 'fonts', 'icons', 'images'}
+# Site source, runtime resources and reviewed assets are never disposable evidence.
+PROTECTED_PATH_PARTS = {
+    'assets', 'review-assets', 'public', 'src', 'static', 'dist', 'build', 'fonts',
+    'icons', 'images', 'branding', 'app', 'design-system', 'netlify', 'reference',
+    '.github', 'scripts', 'tools', 'ops', 'architecture', 'config', 'data',
+}
 
 
 def is_visual_name(name, run_id):
