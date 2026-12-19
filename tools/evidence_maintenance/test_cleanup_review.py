@@ -1,9 +1,10 @@
 import datetime as dt
+import json
 import pathlib
 import tempfile
 import unittest
 import zipfile
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import cleanup_review as c
 import m2d_evidence_migrate as m
 
@@ -56,6 +57,19 @@ class CleanupReviewTests(unittest.TestCase):
         self.assertNotIn('pull_request_target',s)
         self.assertIn('environment: evidence-migration',s)
         self.assertIn('evidence-maintenance-single-writer',s)
+
+    def test_receipt_discovery_includes_new_attempts(self):
+        rows=[{'Path':f'{rid}-1/batch-{b}.json','Size':10} for rid,count in c.RECEIPTS.items() for b in range(1,count+1)]
+        rows.append({'Path':'99999999999-2/batch-3.json','Size':20})
+        drive=Mock()
+        drive.cmd.return_value=json.dumps(rows)
+        paths=c.receipt_paths(drive)
+        self.assertIn(('maintenance-v1/runs/99999999999-2/batch-3.json',99999999999,2,3),paths)
+        self.assertEqual(len(paths),len(rows))
+        for bad in (rows[:-2],rows+[rows[-1]],rows+[{'Path':'../other.json','Size':1}]):
+            drive.cmd.return_value=json.dumps(bad)
+            with self.assertRaises(RuntimeError):
+                c.receipt_paths(drive)
 
     def test_incomplete_preflight_never_reads_drive(self):
         env={'GITHUB_REPOSITORY':c.r.REPO,'GITHUB_REF':'refs/heads/main',
