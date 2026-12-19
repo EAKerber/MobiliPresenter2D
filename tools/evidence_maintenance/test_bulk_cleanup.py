@@ -25,6 +25,19 @@ class BulkCleanupTests(unittest.TestCase):
             self.assertFalse(c.generated_review_members(manifest('variants/a.png', path)), path)
         self.assertFalse(c.generated_review_members(manifest()))
 
+    def test_reference_scope(self):
+        i = {'id': '12345678', 'name': 'current-asset-review-98765432',
+             'run_id': '98765432', 'head_sha': 'a' * 40}
+        index = c.References([i])
+        index.add('code', 'checkout ' + i['head_sha'], file='workflow.yml')
+        self.assertFalse(index.generated_blockers(i))
+        index.add('code', i['run_id'], file='workflow.yml',
+                  context='gh run download ' + i['run_id'])
+        self.assertIn('run_id', index.generated_blockers(i))
+        exact = c.References([i])
+        exact.add('code', i['name'], file='workflow.yml')
+        self.assertIn('artifact_name', exact.generated_blockers(i))
+
     def test_batch_limits(self):
         items = {str(i): {'artifact': {'bytes': 500_000_000}} for i in range(8)}
         self.assertEqual(list(e.bounded_batch(list(items), items)), ['0', '1', '2', '3'])
