@@ -296,6 +296,34 @@ def public_failure_code(exc):
     return 'unclassified'
 
 
+
+# Public summaries use a fixed list of established workflow families. Unknown
+# names remain aggregated; individual artifact identities stay in the private plan.
+SUMMARY_FAMILIES = (
+    'current-asset-review', 'variant-fidelity', 'mobile-browser',
+    'flow-layout-browser', 'summary-pricing', 'stone-browser',
+    'public-cutover', 'keyboard-browser', 'admin-hierarchy-browser',
+    'public-pages', 'tst-001-workflow-inventory', 'branch-hygiene',
+)
+def family_summary(plan):
+    result = {}
+    for status, entries in (('candidate', plan['candidates']), ('held', plan['held'])):
+        for entry in entries:
+            i = entry['artifact']
+            name = i['name'].lower()
+            if re.search(r'(?:^|[-_.])(?:receipt|receipts|recibo|recibos)(?:[-_.]|$)', name):
+                family = 'explicit-receipt'
+            else:
+                family = next((f for f in SUMMARY_FAMILIES
+                               if name == f or name.startswith(f + '-')), 'other')
+            reason = 'candidate' if status == 'candidate' else entry['reason']
+            rows = result.setdefault(family, {})
+            row = rows.setdefault(reason, {'count': 0, 'bytes': 0})
+            row['count'] += 1
+            row['bytes'] += i['bytes']
+    return result
+
+
 def main():
     p=argparse.ArgumentParser();p.add_argument('--store',required=True,type=P);args=p.parse_args()
     root=args.store;root.mkdir(parents=True,exist_ok=True)
@@ -332,6 +360,7 @@ def main():
         r.emit('prepared_review',plan_sha256=digest,live_count=plan['live_count'],live_bytes=plan['live_bytes'],
                candidate_count=plan['candidate_count'],candidate_bytes=plan['candidate_bytes'],held_count=plan['held_count'],
                held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],deletion_authorized=False)
+        r.emit('review_family_summary',families=family_summary(plan))
     except Exception as e:
         r.emit('stopped',stage_failed=stage,code=public_failure_code(e))
         return 1
