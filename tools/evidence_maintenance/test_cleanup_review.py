@@ -10,7 +10,7 @@ import m2d_evidence_migrate as m
 
 class CleanupReviewTests(unittest.TestCase):
     def setUp(self):
-        self.i={'repo':c.r.REPO,'id':'12345678901','name':'current-asset-review-98765432101',
+        self.i={'repo':c.r.REPO,'id':'12345678901','name':'keyboard-browser-98765432101',
                 'run_id':'98765432101','head_sha':'a'*40,'head_branch':'old',
                 'created_at':'2026-01-01T00:00:00Z','bytes':1,'sha256':'b'*64}
         self.index=c.References([self.i])
@@ -37,6 +37,18 @@ class CleanupReviewTests(unittest.TestCase):
             self.assertEqual(c.hold_reason({**self.i, 'name': name}, {}, self.state, {}, self.index, self.cutoff),
                              'explicit_receipt')
         self.assertFalse(c.is_explicit_receipt('visual-receipted-123'))
+
+    def test_visual_scope_and_mixed_members(self):
+        self.assertTrue(c.is_visual_name('keyboard-browser-chromium-123', '123'))
+        for name in ('site-assets-123', 'branch-hygiene-123', 'keyboard-browser-1234'):
+            self.assertFalse(c.is_visual_name(name, '123'))
+        def manifest(*paths):
+            return {'members': [{'path': p} for p in paths]}
+        self.assertTrue(c.visual_members(manifest('screenshots/test.png', 'test-2.webp')))
+        for path in ('public/logo.png', 'assets/photo.jpg', 'src/test.png', '../test.png',
+                     'screenshots/report.json', 'receipt.png', 'favicon.png', 'a\\\\b.png'):
+            self.assertFalse(c.visual_members(manifest('screenshots/test.png', path)), path)
+        self.assertFalse(c.visual_members(manifest()))
 
     def test_unreferenced_review_candidate(self):
         self.assertIsNone(c.hold_reason(self.i,{},self.state,{},self.index,self.cutoff))
