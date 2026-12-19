@@ -12,6 +12,7 @@ import os
 import pathlib
 import re
 import sys
+import tempfile
 import time
 
 import cleanup_review as c
@@ -20,7 +21,8 @@ import runner as r
 
 P = pathlib.Path
 SCHEMA = "m2d-cleanup-execution/1"
-BATCH = 50
+BATCH = 200
+BATCH_BYTES = 2_000_000_000
 
 
 def require(ok, message):
@@ -69,7 +71,8 @@ def approved_plan(raw, digest):
             "plan digest mismatch")
     plan = json.loads(raw)
     require(plan["schema"] == c.SCHEMA and plan["state"] == "review_only"
-            and plan["repo"] == r.REPO and plan["inventory_complete"] is True,
+            and plan["repo"] == r.REPO and (plan["inventory_complete"] is True or
+                (plan.get("scope") == "generated_current_asset_review_v1" and plan.get("scope_verified") is True)),
             "invalid plan")
     candidates = {}
     for item in plan["candidates"]:
@@ -121,6 +124,8 @@ def approved_proofs(root, drive, candidates):
     receipts, proofs = {}, {}
     for aid, item in candidates.items():
         proof = item["source_proof"]
+        if proof.get("kind") == "source_zip_recheck":
+            continue
         if proof.get("kind") == "hosted_receipt":
             target, receipt_proof = aid, proof
         elif proof.get("kind") == "receipt_digest_alias":
@@ -158,7 +163,8 @@ def approved_proofs(root, drive, candidates):
 def revalidate(root, drive, approved, candidates):
     """Recheck only the approved identities against current repository state."""
     state = c.refs()
-    stalled = c.quiet()
+    scoped = approved.get("scope") == "generated_current_asset_review_v1"
+    stalled = c.active_heads() if scoped else c.quiet()
     index = c.scan(root, state, [x["artifact"] for x in candidates.values()])
     proofs = approved_proofs(root, drive, candidates)
     cutoff = c.dt.datetime.now(c.dt.timezone.utc) - c.dt.timedelta(days=c.HISTORY_DAYS)
@@ -173,12 +179,14 @@ def revalidate(root, drive, approved, candidates):
         manifest = m.read_manifest(p)
         if not (r.same_source(i, manifest["artifact"])
                 and manifest["restore_scope"] == c.RESTORE_SCOPE
-                and m.sha(p) == item["manifest_sha256"] and c.visual_members(manifest)):
+                and m.sha(p) == item["manifest_sha256"] and c.eligible_members(i, manifest)):
             reasons["manifest_or_scope"] += 1
             continue
         proof = item["source_proof"]
         if proof.get("kind") == "hosted_receipt":
             valid = proofs.get(aid) == proof
+        elif proof.get("kind") == "source_zip_recheck":
+            valid = True  # Verified against the original immediately before DELETE.
         elif proof.get("kind") == "receipt_digest_alias":
             alias = proof.get("receipt_artifact_id")
             valid = alias in proofs and proofs[alias] == proof.get("source")
@@ -193,7 +201,15 @@ def revalidate(root, drive, approved, candidates):
             allowed[aid] = item
         else:
             reasons["receipt_proof"] += 1
-    require(c.refs() == state and c.quiet() == stalled, "references changed before execution")
+    require(c.refs() == state, "references changed before execution")
+    if scoped:
+        current = c.active_heads()
+        for aid in list(allowed):
+            if any(x["head_sha"] == allowed[aid]["artifact"]["head_sha"] for x in current.values()):
+                del allowed[aid]
+                reasons["active_head"] += 1
+    else:
+        require(c.quiet() == stalled, "references changed before execution")
     return allowed, state, stalled, reasons
 
 
@@ -230,6 +246,19 @@ def verify_live(item, api):
     reason = run_hold_reason(run, i)
     if reason:
         raise RunIneligible(reason)
+
+
+def verify_original(root, item, api):
+    if item["source_proof"]["kind"] != "source_zip_recheck":
+        return
+    i = item["artifact"]
+    manifest = m.read_manifest(m.manifestfile(root, i))
+    # Fetch the original through GitHub's signed URL and compare every member.
+    # Neither the signed URL nor filenames are published.
+    with tempfile.TemporaryDirectory() as tmp:
+        path = P(tmp) / "original.zip"
+        r.download(api.download_url(i["id"]), i, path)
+        c.check_original(path, i, manifest)
 
 
 def journal_record(item, plan_sha, state):
@@ -293,6 +322,27 @@ def delete_exact(aid, token):
         conn.close()
 
 
+def bounded_batch(pending, allowed):
+    size = 0
+    for aid in pending[:BATCH]:
+        n = allowed[aid]["artifact"]["bytes"]
+        if size + n > BATCH_BYTES:
+            break
+        size += n
+        yield aid
+
+
+def execution_guard(state, stalled, scoped, items):
+    require(c.refs() == state, "references changed before execution")
+    if scoped:
+        active = c.active_heads()
+        heads = {x["head_sha"] for x in active.values()}
+        require(not any(x["artifact"]["head_sha"] in heads for x in items),
+                "references changed before execution")
+    else:
+        require(c.quiet() == stalled, "references changed before execution")
+
+
 def execute(root, drive, api, plan_sha, run_id, attempt):
     require(re.fullmatch(r"[1-9][0-9]*", run_id) and
             re.fullmatch(r"[1-9][0-9]*", attempt) and
@@ -312,7 +362,8 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
     require(state[r.REPO]["branches"]["main"] == os.environ["GITHUB_SHA"],
             "main changed during review")
     pending = [aid for aid in candidates if aid not in done and aid in allowed]
-    require(c.refs() == state and c.quiet() == stalled, "references changed before execution")
+    scoped = approved.get("scope") == "generated_current_asset_review_v1"
+    execution_guard(state, stalled, scoped, [allowed[aid] for aid in pending])
     # An archived visual artifact can originate from a failed run. Hold those
     # individually; they must never prevent eligible artifacts from progressing.
     live_pending = []
@@ -328,16 +379,16 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
             live_pending.append(aid)
     pending = live_pending
     deleted = 0
-    for position, aid in enumerate(pending[:BATCH]):
+    for position, aid in enumerate(bounded_batch(pending, allowed)):
         if position and position % 10 == 0:
-            require(c.refs() == state and c.quiet() == stalled,
-                    "references changed during execution")
+            execution_guard(state, stalled, scoped, [allowed[x] for x in pending[position:]])
         item = allowed[aid]
         # Recheck the exact source and completed run immediately before deletion.
         verify_live(item, api)
         p = m.manifestfile(root, item["artifact"])
         require(m.sha(p) == item["manifest_sha256"], "manifest changed")
-        require(c.visual_members(m.read_manifest(p)), "protected or mixed members")
+        require(c.eligible_members(item["artifact"], m.read_manifest(p)), "protected or mixed members")
+        verify_original(root, item, api)
         if aid not in intents:
             r.private_call(write_record, root, drive, item, plan_sha, "intent")
         verify_live(item, api)
