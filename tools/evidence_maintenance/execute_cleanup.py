@@ -5,6 +5,7 @@ Only the protected main-branch workflow may invoke this program. Archives
 restore member names and bytes, not the original ZIP envelope.
 """
 import argparse
+import collections
 import http.client
 import json
 import os
@@ -83,23 +84,97 @@ def approved_plan(raw, digest):
     return plan, candidates
 
 
+def hydrate_approved(root, drive, plan_sha, run_id, attempt):
+    """Read back only pinned manifests and their content-addressed packs."""
+    require(re.fullmatch(r"[1-9][0-9]*", run_id) and
+            re.fullmatch(r"[1-9][0-9]*", attempt) and
+            re.fullmatch(r"[0-9a-f]{64}", plan_sha), "invalid approval identity")
+    rel = f"maintenance-v1/cleanup-plans/{run_id}-{attempt}-{plan_sha}.json"
+    _, candidates = approved_plan(drive.cmd("cat", r.REMOTE + rel), plan_sha)
+    drive.identity()
+    base = root / "archive"
+    base.mkdir(parents=True, exist_ok=True)
+    identities = [x["artifact"] for x in candidates.values()]
+    for item in candidates.values():
+        proof = item["source_proof"]
+        if proof.get("kind") == "receipt_digest_alias":
+            alias = proof.get("receipt_artifact_id", "")
+            require(re.fullmatch(r"[1-9][0-9]*", alias), "invalid candidate")
+            identities.append({"repo": r.REPO, "id": alias})
+    paths = sorted({m.manifestfile(root, i).relative_to(base).as_posix() for i in identities})
+    require(paths and all(m.valid_archive_rel(p) for p in paths), "invalid candidate")
+    drive.readback_batch(base, paths)
+    manifests = [m.read_manifest(base / p) for p in paths]
+    require(all(m.manifestfile(root, x["artifact"]) == base / p
+                for p, x in zip(paths, manifests)), "manifest changed")
+    packs = sorted({e["pack"] for x in manifests for e in x["members"]})
+    rels = ["packs/" + h + ".zip" for h in packs]
+    require(rels and all(m.valid_archive_rel(p) for p in rels), "manifest changed")
+    drive.readback_batch(base, rels)
+    cache = set()
+    for manifest in manifests:
+        m.validate_manifest(root, manifest, cache)
+
+
+def approved_proofs(root, drive, candidates):
+    """Verify only the immutable receipts named by the approved plan."""
+    receipts, proofs = {}, {}
+    for aid, item in candidates.items():
+        proof = item["source_proof"]
+        if proof.get("kind") == "hosted_receipt":
+            target, receipt_proof = aid, proof
+        elif proof.get("kind") == "receipt_digest_alias":
+            target, receipt_proof = proof["receipt_artifact_id"], proof["source"]
+        else:
+            raise RuntimeError("invalid candidate")
+        require(re.fullmatch(r"[1-9][0-9]*", target), "invalid candidate")
+        rel = receipt_proof["receipt"]
+        match = re.fullmatch(r"maintenance-v1/runs/([1-9][0-9]*)-([1-9][0-9]*)/batch-([1-4])\.json", rel)
+        require(match and receipt_proof["kind"] == "hosted_receipt", "invalid candidate")
+        if rel not in receipts:
+            raw = drive.cmd("cat", r.REMOTE + rel)
+            receipt = json.loads(raw)
+            require(m.sha_bytes(raw) == receipt_proof["receipt_sha256"] and
+                    receipt["schema"] == "m2d-hosted-migration-receipt/1" and
+                    (receipt["run_id"], receipt["attempt"], str(receipt["batch"])) == match.groups()
+                    and receipt["deletion_authorized"] is False
+                    and receipt["publication"]["status"] == "published_verified",
+                    "receipt changed")
+            receipts[rel] = receipt
+        receipt = receipts[rel]
+        rows = [x for x in receipt["newly_verified_originals"] if x["artifact"]["id"] == target]
+        require(len(rows) == 1, "receipt changed")
+        row = rows[0]
+        p = m.manifestfile(root, {"repo": r.REPO, "id": target})
+        manifest = m.read_manifest(p)
+        name = p.relative_to(root / "archive").as_posix()
+        require(r.same_source(row["artifact"], manifest["artifact"]) and
+                m.sha(p) == receipt_proof["manifest_sha256"] == row["manifest_sha256"]
+                == receipt["publication"]["files_sha256"][name], "receipt changed")
+        proofs[target] = receipt_proof
+    return proofs
+
+
 def revalidate(root, drive, approved, candidates):
     """Recheck only the approved identities against current repository state."""
     state = c.refs()
     stalled = c.quiet()
     index = c.scan(root, state, [x["artifact"] for x in candidates.values()])
-    proofs = c.receipt_proofs(root, drive)
+    proofs = approved_proofs(root, drive, candidates)
     cutoff = c.dt.datetime.now(c.dt.timezone.utc) - c.dt.timedelta(days=c.HISTORY_DAYS)
-    allowed = {}
+    allowed, reasons = {}, collections.Counter()
     for aid, item in candidates.items():
         i = item["artifact"]
-        if c.hold_reason(i, None, state, stalled, index, cutoff):
+        reason = c.hold_reason(i, None, state, stalled, index, cutoff)
+        if reason:
+            reasons[reason] += 1
             continue
         p = m.manifestfile(root, i)
         manifest = m.read_manifest(p)
         if not (r.same_source(i, manifest["artifact"])
                 and manifest["restore_scope"] == c.RESTORE_SCOPE
                 and m.sha(p) == item["manifest_sha256"] and c.visual_members(manifest)):
+            reasons["manifest_or_scope"] += 1
             continue
         proof = item["source_proof"]
         if proof.get("kind") == "hosted_receipt":
@@ -116,8 +191,10 @@ def revalidate(root, drive, approved, candidates):
             valid = False
         if valid:
             allowed[aid] = item
+        else:
+            reasons["receipt_proof"] += 1
     require(c.refs() == state and c.quiet() == stalled, "references changed before execution")
-    return allowed, state, stalled
+    return allowed, state, stalled, reasons
 
 
 def verify_live(item, api):
@@ -207,7 +284,7 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
             verify_live(candidates[aid], api)
         except r.Gone:
             raise RuntimeError("unresolved deletion intent") from None
-    allowed, state, stalled = revalidate(root, drive, approved, candidates)
+    allowed, state, stalled, reasons = revalidate(root, drive, approved, candidates)
     require(state[r.REPO]["branches"]["main"] == os.environ["GITHUB_SHA"],
             "main changed during review")
     pending = [aid for aid in candidates if aid not in done and aid in allowed]
@@ -221,6 +298,7 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
         except RuntimeError as exc:
             if str(exc) != "run not eligible":
                 raise
+            reasons["run_not_eligible"] = reasons.get("run_not_eligible", 0) + 1
         else:
             live_pending.append(aid)
     pending = live_pending
@@ -244,7 +322,8 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
         time.sleep(1)  # Pace mutating API requests.
     return {"deleted": deleted, "completed": len(done) + deleted,
             "remaining_eligible": len(pending) - deleted,
-            "held": len(candidates) - len(done) - len(pending)}
+            "held": len(candidates) - len(done) - len(pending),
+            "held_reasons": dict(reasons)}
 
 
 def main():
@@ -264,7 +343,8 @@ def main():
         args.store.mkdir(parents=True, exist_ok=True)
         m.FOLDER = r.private_call(r.discover_folder, P(os.environ["RCLONE_CONFIG"]))
         drive = m.Drive(r.REMOTE)
-        r.private_call(r.hydrate, args.store, drive)
+        r.private_call(hydrate_approved, args.store, drive, plan_sha,
+                       os.environ["PLAN_RUN_ID"], os.environ["PLAN_ATTEMPT"])
         api = r.ReadOnlyAPI(os.environ["GH_TOKEN"], time.time() + r.WORK_SECONDS)
         try:
             stage = "review_and_execute"
