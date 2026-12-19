@@ -212,6 +212,18 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
             "main changed during review")
     pending = [aid for aid in candidates if aid not in done and aid in allowed]
     require(c.refs() == state and c.quiet() == stalled, "references changed before execution")
+    # An archived visual artifact can originate from a failed run. Hold those
+    # individually; they must never prevent eligible artifacts from progressing.
+    live_pending = []
+    for aid in pending:
+        try:
+            verify_live(allowed[aid], api)
+        except RuntimeError as exc:
+            if str(exc) != "run not eligible":
+                raise
+        else:
+            live_pending.append(aid)
+    pending = live_pending
     deleted = 0
     for position, aid in enumerate(pending[:BATCH]):
         if position and position % 10 == 0:
