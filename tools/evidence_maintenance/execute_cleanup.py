@@ -37,6 +37,8 @@ def approved_plan(raw, digest):
     candidates = {}
     for item in plan["candidates"]:
         i = item["artifact"]
+        require(isinstance(i.get("name"), str) and not c.is_explicit_receipt(i["name"]),
+                "explicit receipt or missing artifact name")
         require(i["repo"] == r.REPO and re.fullmatch(r"[1-9][0-9]*", i["id"])
                 and i["id"] not in candidates, "invalid candidate")
         candidates[i["id"]] = item
