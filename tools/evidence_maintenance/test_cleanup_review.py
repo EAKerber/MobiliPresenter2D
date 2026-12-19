@@ -34,6 +34,14 @@ class CleanupReviewTests(unittest.TestCase):
             self.assertFalse(c.visual_members(manifest('screenshots/test.png', path)), path)
         self.assertFalse(c.visual_members(manifest()))
 
+    def test_site_directories_are_never_visual_evidence(self):
+        for folder in ('app', 'app/assets', 'review-assets/approved', 'design-system/pins',
+                       'netlify/functions', 'reference', '.github/workflows', 'ops',
+                       'tools', 'scripts', 'architecture', 'public', 'src', 'static',
+                       'dist', 'build', 'branding', 'config', 'data', 'ASSETS'):
+            self.assertFalse(c.visual_members({'members': [{'path': 'screenshots/ok.png'},
+                                {'path': folder + '/capture.png'}]}), folder)
+
     def test_unreferenced_review_candidate(self):
         self.assertIsNone(c.hold_reason(self.i,{},self.state,{},self.index,self.cutoff))
     def test_recent_current_open_stalled_held(self):
