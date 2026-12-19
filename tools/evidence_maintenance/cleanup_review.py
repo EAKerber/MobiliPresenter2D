@@ -219,7 +219,7 @@ PROTECTED_PATH_PARTS = {
 
 def is_generated_review_name(name, run_id):
     return (isinstance(name, str) and isinstance(run_id, str) and
-            bool(re.fullmatch(r'current-asset-review-' + re.escape(run_id) + r'-[1-9][0-9]*', name, re.I)))
+            bool(re.fullmatch(r'current-asset-review-' + re.escape(run_id) + r'(?:-[1-9][0-9]*)?', name, re.I)))
 
 
 def is_visual_name(name, run_id):
@@ -535,7 +535,7 @@ def main():
                held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],deletion_authorized=False)
         r.emit('review_family_summary',families=family_summary(plan))
     except Exception as e:
-        r.emit('stopped',stage_failed=stage,code=public_failure_code(e))
+        r.emit('stopped',stage_failed=stage,code=public_failure_code(e),error_type=type(e).__name__)
         return 1
     finally:api.close()
     return 0
