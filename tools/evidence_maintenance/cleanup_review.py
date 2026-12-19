@@ -31,6 +31,7 @@ NAME = re.compile(r'(?<![\w-])[A-Za-z][A-Za-z0-9_-]*-[0-9]+(?![\w-])')
 OP = re.compile(r'\b(download-artifact|gh\s+run\s+download|gh\s+api|curl|wget|rclone|fetch|hydrate|required|requires|must|obrigat[oó]ri[oa]|depend[eê]ncia|consumer|consumidor|workflow_dispatch|restore|recover|recuperar|baixar|reutilizar|pendente|pending|todo|fixme)\b',re.I)
 CUE = re.compile(r'artifact|artefato|\.zip\b|screenshot|captura|visual|diagn[oó]stic|download|image|imagem|proof|evid[eê]ncia|evidence|receipt|recibo',re.I)
 PAST = re.compile(r'\b(merged|validated|passed|completed|closed|historical|archived|retired|superseded|observed|conclu[ií]d[oa]|validado|aprovado|integrado|hist[oó]ric[oa]|encerrado)\b',re.I)
+CONSUMER = re.compile(r'download-artifact|gh\s+run\s+download|gh\s+api[^\n]*(?:actions/artifacts|actions/runs)|actions/(?:artifacts|runs)/[^\s]+/(?:zip|artifacts)|artifact[^\n]{0,40}(?:download|restore|hydrate)', re.I)
 ARCHIVAL = re.compile(r'(^|/)(archive|archives|historical|history|handover|handovers|receipts)(/|$)|(^|/)HANDOVER[_-]',re.I)
 DOC = {'.md','.mdx','.rst','.txt'}
 
@@ -100,15 +101,16 @@ class References:
         self.keys={k for i in identities for k in artifact_tokens(i)}
         self.hits=collections.defaultdict(list)
         self.legacy=set()
-    def add(self,source,txt,file=None,closed=False):
+    def add(self,source,txt,file=None,closed=False,context=None):
         doc=file is not None and P(file).suffix.lower() in DOC
-        for n,line in enumerate((txt or '').splitlines(),1):
+        lines = (txt or '').splitlines()
+        for n,line in enumerate(lines,1):
             self.legacy.update(x.lower() for x in LEGACY.findall(line) if x.lower() in self.keys)
             keys={x.group().lower() for pattern in (TOKEN,NAME) for x in pattern.finditer(line)} & self.keys
             historical=not OP.search(line) and (closed or (doc and (ARCHIVAL.search(file) or PAST.search(line))))
             neutral=not OP.search(line) and not CUE.search(line) and (doc or (file=='ops/branch-dispositions.json' and re.match(r'\s*"(?:mergedMainSha|mergedDevelopmentSha)"\s*:',line)))
             for k in keys:
-                self.hits[k].append({'source':source,'line':n,'historical':bool(historical),'neutral_sha':bool(neutral),'sha256':m.sha_bytes(line.encode())})
+                self.hits[k].append({'source':source,'line':n,'historical':bool(historical),'neutral_sha':bool(neutral),'consumer':bool(CONSUMER.search(context if context is not None else '\n'.join(lines[max(0,n-4):n+3]))),'sha256':m.sha_bytes(line.encode())})
     def classify(self,i):
         tokens=artifact_tokens(i)
         if any(k in self.legacy and k not in self.hits for k in tokens):
@@ -117,6 +119,19 @@ class References:
         if any(not (h['historical'] or (k==tokens[-1] and h['neutral_sha'])) for k,h in hits):
             return 'operational_or_unclear_reference'
         return None
+    def generated_blockers(self, i):
+        keys = artifact_tokens(i)
+        blocked = set()
+        for kind, key in zip(('artifact_id', 'artifact_name', 'run_id', 'head_sha'), keys):
+            if key in self.legacy and key not in self.hits and kind == 'artifact_id':
+                blocked.add('legacy_id')
+            for hit in self.hits.get(key, []):
+                if hit['historical']:
+                    continue
+                if kind in ('artifact_id', 'artifact_name') or hit.get('consumer', False):
+                    blocked.add(kind)
+        return blocked
+
     def proof(self,i):
         return {k:sorted(self.hits.get(k,[]),key=lambda h:(h['source'],h['line'],h['sha256'])) for k in artifact_tokens(i)}
 
@@ -132,11 +147,19 @@ def scan(root,state,identities):
         for sha in sorted(set(snap['branches'].values())):
             call('git','-C',str(work),'cat-file','-e',sha+'^{commit}')
             lines=call('git','-C',str(work),'grep','-I','-n','-E','[0-9]{8,}|[a-fA-F0-9]{40}|[A-Za-z][A-Za-z0-9_-]*-[0-9]+',sha,ok=(0,1))
+            contexts = {}
             for line in lines.splitlines():
                 hit=re.match(r'^[^:]+:(.*?):([0-9]+):(.*)$',line)
                 need(hit,'unexpected git grep output')
                 file,num,txt=hit.groups()
-                index.add(repo+'@'+sha+':'+file+':'+num,txt,file=file)
+                index.legacy.update(x.lower() for x in LEGACY.findall(txt) if x.lower() in index.keys)
+                if not ({x.group().lower() for pattern in (TOKEN,NAME) for x in pattern.finditer(txt)} & index.keys):
+                    continue
+                if file not in contexts:
+                    contexts[file] = call('git','-C',str(work),'show',sha+':'+file).splitlines()
+                n = int(num)
+                context = '\n'.join(contexts[file][max(0,n-4):n+3])
+                index.add(repo+'@'+sha+':'+file+':'+num,txt,file=file,context=context)
         closed=set()
         for endpoint in ('pulls','issues'):
             for obj in gh(repo,endpoint+'?state=all&per_page=100',True):
@@ -289,6 +312,8 @@ def hold_reason(i,row,state,stalled,index,cutoff):
     for snap in state.values():
         if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
     if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
+    if is_generated_review_name(i['name'], i['run_id']):
+        return 'operational_or_unclear_reference' if index.generated_blockers(i) else None
     return index.classify(i)
 
 def prepare(root,drive,api):
@@ -431,6 +456,7 @@ def prepare_generated(root, drive, api, selected):
     index = r.private_call(scan, root, state, selected)
     candidates, held = [], []
     reasons, held_bytes = collections.Counter(), collections.Counter()
+    blockers = collections.Counter()
     for i in sorted(selected, key=lambda x: (-x['bytes'], int(x['id']))):
         reason = hold_reason(i, None, state, active, index, cutoff)
         p = m.manifestfile(root, i)
@@ -443,6 +469,8 @@ def prepare_generated(root, drive, api, selected):
             if not reason and not generated_review_members(manifest):
                 reason = 'protected_or_mixed_members'
         if reason:
+            if reason == 'operational_or_unclear_reference':
+                blockers.update(index.generated_blockers(i))
             held.append({'artifact': i, 'reason': reason, 'references': index.proof(i)})
             reasons[reason] += 1
             held_bytes[reason] += i['bytes']
@@ -466,7 +494,7 @@ def prepare_generated(root, drive, api, selected):
             'candidate_count': len(candidates),
             'candidate_bytes': sum(x['artifact']['bytes'] for x in candidates),
             'held_count': len(held), 'held_bytes': dict(held_bytes), 'held_reasons': dict(reasons),
-            'candidates': candidates, 'held': held,
+            'reference_blockers': dict(blockers), 'candidates': candidates, 'held': held,
             'limitations': ['Discovery may omit concurrently published artifacts. Each candidate is independently checked.',
                             'Original ZIP and all member bytes must be verified against Drive before DELETE.',
                             'Site files and receipts remain protected.']}
@@ -552,7 +580,8 @@ def main():
         r.private_call(publish)
         r.emit('prepared_review',plan_sha256=digest,live_count=plan['live_count'],live_bytes=plan['live_bytes'],
                candidate_count=plan['candidate_count'],candidate_bytes=plan['candidate_bytes'],held_count=plan['held_count'],
-               held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],deletion_authorized=False)
+               held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],
+               reference_blockers=plan.get('reference_blockers',{}),deletion_authorized=False)
         r.emit('review_family_summary',families=family_summary(plan))
     except Exception as e:
         r.emit('stopped',stage_failed=stage,code=public_failure_code(e),error_type=type(e).__name__)
