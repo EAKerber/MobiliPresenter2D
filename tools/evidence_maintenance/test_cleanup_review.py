@@ -16,6 +16,21 @@ class CleanupReviewTests(unittest.TestCase):
         self.index=c.References([self.i])
         self.state={c.r.REPO:{'branches':{'main':'c'*40},'open_prs':[]}}
         self.cutoff=dt.datetime(2026,12,8,tzinfo=dt.timezone.utc)
+    def test_family_summary_uses_fixed_labels_and_conserves_totals(self):
+        entries = [
+            {'artifact': {**self.i, 'bytes': 100}},
+            {'artifact': {**self.i, 'name': 'unknown-private-label', 'bytes': 12}},
+        ]
+        held = [{'artifact': {**self.i, 'name': 'current-asset-review-receipt-123', 'bytes': 2},
+                 'reason': 'recent'}]
+        out = c.family_summary({'candidates': entries, 'held': held})
+        self.assertEqual(out, {
+            'current-asset-review': {'candidate': {'count': 1, 'bytes': 100}},
+            'other': {'candidate': {'count': 1, 'bytes': 12}},
+            'explicit-receipt': {'recent': {'count': 1, 'bytes': 2}},
+        })
+        self.assertEqual(sum(row['bytes'] for group in out.values() for row in group.values()), 114)
+
     def test_unreferenced_review_candidate(self):
         self.assertIsNone(c.hold_reason(self.i,{},self.state,{},self.index,self.cutoff))
     def test_recent_current_open_stalled_held(self):
