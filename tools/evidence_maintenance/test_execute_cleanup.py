@@ -17,6 +17,10 @@ def plan(items):
 
 
 class CleanupTests(unittest.TestCase):
+    def test_failure_codes_do_not_expose_exception_details(self):
+        self.assertEqual(e.failure_code(RuntimeError("other active workflow")), "concurrent_workflow")
+        self.assertEqual(e.failure_code(RuntimeError("secret token 123")), "unclassified")
+
     def test_plan_is_bound_to_exact_bytes(self):
         raw = e.m.canonical(plan([item()]))
         self.assertEqual(len(e.approved_plan(raw, e.m.sha_bytes(raw))[1]), 1)
