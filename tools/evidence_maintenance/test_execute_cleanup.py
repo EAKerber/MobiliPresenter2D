@@ -71,17 +71,18 @@ class CleanupTests(unittest.TestCase):
                "conclusion": "success", "event": "push"}
         self.assertIsNone(e.run_hold_reason(run, artifact))
         self.assertEqual(e.run_hold_reason(dict(run, event="workflow_dispatch"), artifact), "run_dispatch")
-        self.assertEqual(e.run_hold_reason(dict(run, conclusion="failure"), artifact), "run_unsuccessful")
+        self.assertIsNone(e.run_hold_reason(dict(run, conclusion="failure"), artifact))
+        self.assertEqual(e.run_hold_reason(dict(run, conclusion="cancelled"), artifact), "run_other_conclusion")
         self.assertEqual(e.run_hold_reason(dict(run, head_sha="b" * 40), artifact), "run_sha_mismatch")
         self.assertEqual(e.run_hold_reason(dict(run, status="queued"), artifact), "run_incomplete")
 
-    def test_unsuccessful_runs_are_held(self):
+    def test_cancelled_runs_are_held(self):
         api = mock.Mock()
         api.get.return_value = (200, {}, b"{}")
         with mock.patch.object(e.r, "identity", return_value=item()["artifact"]), \
              mock.patch.object(e.r, "same_source", return_value=True), \
              mock.patch.object(e.c, "gh", return_value={"id": 1, "head_sha": "abc",
-                 "status": "completed", "conclusion": "failure", "event": "push"}):
+                 "status": "completed", "conclusion": "cancelled", "event": "push"}):
             candidate = item()
             candidate["artifact"].update(run_id="1", head_sha="abc")
             with self.assertRaises(RuntimeError):
