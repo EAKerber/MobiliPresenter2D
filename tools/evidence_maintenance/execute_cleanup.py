@@ -110,7 +110,11 @@ def hydrate_approved(root, drive, plan_sha, run_id, attempt):
     manifests = [m.read_manifest(base / p) for p in paths]
     require(all(m.manifestfile(root, x["artifact"]) == base / p
                 for p, x in zip(paths, manifests)), "manifest changed")
-    packs = sorted({e["pack"] for x in manifests for e in x["members"]})
+
+def hydrate_packs(root, drive, items):
+    base = root / "archive"
+    manifests = [m.read_manifest(m.manifestfile(root, item["artifact"])) for item in items]
+    packs = sorted({entry["pack"] for manifest in manifests for entry in manifest["members"]})
     rels = ["packs/" + h + ".zip" for h in packs]
     require(rels and all(m.valid_archive_rel(p) for p in rels), "manifest changed")
     drive.readback_batch(base, rels)
@@ -379,7 +383,10 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
             live_pending.append(aid)
     pending = live_pending
     deleted = 0
-    for position, aid in enumerate(bounded_batch(pending, allowed)):
+    batch = list(bounded_batch(pending, allowed))
+    if batch:
+        r.private_call(hydrate_packs, root, drive, [allowed[aid] for aid in batch])
+    for position, aid in enumerate(batch):
         if position and position % 10 == 0:
             execution_guard(state, stalled, scoped, [allowed[x] for x in pending[position:]])
         item = allowed[aid]
