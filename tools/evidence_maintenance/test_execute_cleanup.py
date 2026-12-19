@@ -104,6 +104,7 @@ class CleanupTests(unittest.TestCase):
              mock.patch.object(e, "verify_live"), \
              mock.patch.object(e.m, "sha", return_value="a" * 64), \
              mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "test.png"}]}), \
+             mock.patch.object(e, "hydrate_packs"), \
              mock.patch.object(e, "write_record", side_effect=lambda *a: events.append(a[-1])), \
              mock.patch.object(e, "delete_exact", side_effect=lambda *a: events.append("delete")), \
              mock.patch.object(e.time, "sleep"), \
@@ -129,6 +130,7 @@ class CleanupTests(unittest.TestCase):
              mock.patch.object(e, "verify_live", side_effect=verify), \
              mock.patch.object(e.m, "sha", return_value="a" * 64), \
              mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "test.png"}]}), \
+             mock.patch.object(e, "hydrate_packs"), \
              mock.patch.object(e, "write_record"), \
              mock.patch.object(e, "delete_exact") as delete, \
              mock.patch.object(e.time, "sleep"), \
@@ -184,6 +186,7 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             e.hydrate_approved(root, drive, plan_sha, "1", "1")
+            e.hydrate_packs(root, drive, [candidate])
             proofs = e.approved_proofs(root, drive, {"123": candidate})
             self.assertEqual(proofs["123"], candidate["source_proof"])
             drive.cmd.side_effect = lambda *_: b"corrupt"
