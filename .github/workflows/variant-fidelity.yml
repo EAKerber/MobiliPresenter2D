@@ -8,6 +8,8 @@ on:
       - 'reference/visual-debt.md'
       - 'tools/variant_fidelity_manifest.js'
       - 'tools/render_variant_fidelity.py'
+      - 'tools/visual_evidence_receipt.py'
+      - 'tools/test_visual_evidence_receipt.py'
       - '.github/workflows/variant-fidelity.yml'
       - 'docs/work/r2-variant-fidelity.md'
   push:
@@ -18,9 +20,16 @@ on:
       - 'reference/visual-debt.md'
       - 'tools/variant_fidelity_manifest.js'
       - 'tools/render_variant_fidelity.py'
+      - 'tools/visual_evidence_receipt.py'
+      - 'tools/test_visual_evidence_receipt.py'
       - '.github/workflows/variant-fidelity.yml'
       - 'docs/work/r2-variant-fidelity.md'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Upload full visual review files for this run'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -47,9 +56,22 @@ jobs:
             --output-dir /tmp/variant-fidelity/rendered
       - name: Show fidelity summary
         run: cat /tmp/variant-fidelity/rendered/summary.json
-      - name: Upload review artifact
+      - name: Test visual evidence receipt
+        run: python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py
+      - name: Record generated evidence identities
+        run: python3 tools/visual_evidence_receipt.py /tmp/variant-fidelity "$RUNNER_TEMP/variant-fidelity-receipt.json"
+      - name: Upload compact evidence receipt
         uses: actions/upload-artifact@v4
         with:
-          name: variant-fidelity-${{ github.run_id }}
-          path: /tmp/variant-fidelity
+          name: variant-fidelity-receipt-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/variant-fidelity-receipt.json
           if-no-files-found: error
+          retention-days: 14
+      - name: Upload full visual review when needed
+        if: ${{ failure() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: variant-fidelity-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/variant-fidelity
+          if-no-files-found: warn
+          retention-days: 14
