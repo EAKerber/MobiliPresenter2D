@@ -100,6 +100,31 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(events, ["intent", "delete", "deleted"])
         self.assertEqual(result["deleted"], 1)
 
+    def test_ineligible_run_is_held_without_deleting_other_candidates(self):
+        import pathlib
+        approved = plan([item(), item("124")])
+        approved["refs"] = {e.r.REPO: {"branches": {"main": "b" * 40}}}
+        raw = e.m.canonical(approved)
+        drive, api = mock.Mock(), mock.Mock()
+        drive.cmd.return_value = raw
+        def verify(candidate, _):
+            if candidate["artifact"]["id"] == "124":
+                raise RuntimeError("run not eligible")
+        with mock.patch.object(e, "read_journal", return_value=(set(), set())), \
+             mock.patch.object(e, "revalidate", return_value=({x["artifact"]["id"]: x for x in approved["candidates"]}, approved["refs"], {})), \
+             mock.patch.object(e.c, "refs", return_value=approved["refs"]), \
+             mock.patch.object(e.c, "quiet", return_value={}), \
+             mock.patch.object(e, "verify_live", side_effect=verify), \
+             mock.patch.object(e.m, "sha", return_value="a" * 64), \
+             mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "test.png"}]}), \
+             mock.patch.object(e, "write_record"), \
+             mock.patch.object(e, "delete_exact") as delete, \
+             mock.patch.object(e.time, "sleep"), \
+             mock.patch.dict(e.os.environ, {"GITHUB_SHA": "b" * 40}):
+            result = e.execute(pathlib.Path("."), drive, api, e.m.sha_bytes(raw), "1", "1")
+        delete.assert_called_once_with("123", api.token)
+        self.assertEqual(result["held"], 1)
+
     def test_delete_rejects_untrusted_ids_without_network(self):
         with mock.patch.object(e.http.client, "HTTPSConnection") as conn:
             with self.assertRaises(RuntimeError):
