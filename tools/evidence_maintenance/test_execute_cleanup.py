@@ -6,7 +6,7 @@ import execute_cleanup as e
 
 
 def item(aid="123"):
-    return {"artifact": {"repo": e.r.REPO, "id": aid, "name": "keyboard-browser-123", "run_id": "123"}, "manifest_sha256": "a" * 64,
+    return {"artifact": {"repo": e.r.REPO, "id": aid, "name": "keyboard-browser-123", "run_id": "123", "bytes": 10}, "manifest_sha256": "a" * 64,
             "source_proof": {"kind": "hosted_receipt"}, "references": {}}
 
 
