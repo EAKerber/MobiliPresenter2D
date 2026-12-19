@@ -245,7 +245,7 @@ def visual_members(manifest):
             return False
         if p.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.webp'}:
             return False
-        if is_explicit_receipt(path) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
+        if any(is_explicit_receipt(part) for part in p.parts) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
             return False
     return True
 
