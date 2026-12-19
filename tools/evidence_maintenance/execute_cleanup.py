@@ -37,6 +37,9 @@ def approved_plan(raw, digest):
     candidates = {}
     for item in plan["candidates"]:
         i = item["artifact"]
+        require(isinstance(i.get("name"), str) and not c.is_explicit_receipt(i["name"])
+                and c.is_visual_name(i["name"], i.get("run_id")),
+                "receipt or artifact outside visual scope")
         require(i["repo"] == r.REPO and re.fullmatch(r"[1-9][0-9]*", i["id"])
                 and i["id"] not in candidates, "invalid candidate")
         candidates[i["id"]] = item
@@ -159,6 +162,7 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
         verify_live(item, api)
         p = m.manifestfile(root, item["artifact"])
         require(m.sha(p) == item["manifest_sha256"], "manifest changed")
+        require(c.visual_members(m.read_manifest(p)), "protected or mixed members")
         if aid not in intents:
             r.private_call(write_record, root, drive, item, plan_sha, "intent")
         verify_live(item, api)

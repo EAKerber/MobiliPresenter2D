@@ -6,7 +6,7 @@ import execute_cleanup as e
 
 
 def item(aid="123"):
-    return {"artifact": {"repo": e.r.REPO, "id": aid}, "manifest_sha256": "a" * 64,
+    return {"artifact": {"repo": e.r.REPO, "id": aid, "name": "keyboard-browser-123", "run_id": "123"}, "manifest_sha256": "a" * 64,
             "source_proof": {"kind": "hosted_receipt"}, "references": {}}
 
 
@@ -22,6 +22,13 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(len(e.approved_plan(raw, e.m.sha_bytes(raw))[1]), 1)
         with self.assertRaises(RuntimeError):
             e.approved_plan(raw + b" ", e.m.sha_bytes(raw))
+
+    def test_explicit_receipt_plan_rejected(self):
+        candidate = item()
+        candidate["artifact"]["name"] = "visual-receipt-123"
+        raw = e.m.canonical(plan([candidate]))
+        with self.assertRaises(RuntimeError):
+            e.approved_plan(raw, e.m.sha_bytes(raw))
 
     def test_duplicate_ids_rejected(self):
         raw = e.m.canonical(plan([item(), item()]))
@@ -69,6 +76,7 @@ class CleanupTests(unittest.TestCase):
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e, "verify_live"), \
              mock.patch.object(e.m, "sha", return_value="a" * 64), \
+             mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "test.png"}]}), \
              mock.patch.object(e, "write_record", side_effect=lambda *a: events.append(a[-1])), \
              mock.patch.object(e, "delete_exact", side_effect=lambda *a: events.append("delete")), \
              mock.patch.object(e.time, "sleep"), \

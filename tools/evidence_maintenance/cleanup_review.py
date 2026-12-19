@@ -203,9 +203,46 @@ def receipt_proofs(root,drive):
             proofs[i['id']]=proof
     return proofs
 
+def is_explicit_receipt(name):
+    return bool(re.search(r'(?:^|[-_.])(?:receipt|receipts|recibo|recibos)(?:[-_.]|$)', name, re.IGNORECASE))
+
+
+VISUAL_FAMILIES = ('admin-hierarchy-browser', 'flow-layout-browser', 'keyboard-browser',
+                   'mobile-browser', 'stone-browser', 'variant-fidelity')
+PROTECTED_PATH_PARTS = {'assets', 'public', 'src', 'static', 'dist', 'build', 'fonts', 'icons', 'images'}
+
+
+def is_visual_name(name, run_id):
+    if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
+        return False
+    return any(re.fullmatch(re.escape(f) + r'(?:-[a-z0-9_]+)*-' + re.escape(run_id), name, re.I)
+               for f in VISUAL_FAMILIES)
+
+
+def visual_members(manifest):
+    members = manifest.get('members')
+    if not isinstance(members, list) or not members:
+        return False
+    for member in members:
+        path = member.get('path') if isinstance(member, dict) else None
+        if not isinstance(path, str) or '\\' in path:
+            return False
+        p = pathlib.PurePosixPath(path)
+        parts = {part.lower() for part in p.parts}
+        if p.is_absolute() or '..' in p.parts or parts & PROTECTED_PATH_PARTS:
+            return False
+        if p.suffix.lower() not in {'.png', '.jpg', '.jpeg', '.webp'}:
+            return False
+        if is_explicit_receipt(path) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
+            return False
+    return True
+
+
 def hold_reason(i,row,state,stalled,index,cutoff):
+    if is_explicit_receipt(i['name']):return 'explicit_receipt'
     if date(i['created_at'])>=cutoff:return 'recent'
     if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
+    if not is_visual_name(i['name'], i['run_id']):return 'outside_visual_scope'
     for snap in state.values():
         if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
     if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
@@ -245,6 +282,7 @@ def prepare(root,drive,api):
             held_totals[reason]+=1;held_bytes[reason]+=i['bytes'];continue
         p=m.manifestfile(root,i);manifest=m.read_manifest(p)
         need(manifest['restore_scope']==RESTORE_SCOPE and r.same_source(i,manifest['artifact']),'unexpected restore contract')
+        if not reason and not visual_members(manifest):reason='protected_or_mixed_members'
         proof=proofs.get(i['id'])
         if not reason and not proof:
             for other,aid in aliases.get((i['sha256'],i['bytes']),[]):
