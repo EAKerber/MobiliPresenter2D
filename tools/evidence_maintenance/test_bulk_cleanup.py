@@ -11,6 +11,7 @@ import m2d_evidence_migrate as m
 
 class BulkCleanupTests(unittest.TestCase):
     def test_generated_scope(self):
+        self.assertTrue(c.is_visual_name('current-asset-review-123', '123'))
         self.assertTrue(c.is_visual_name('current-asset-review-123-2', '123'))
         self.assertFalse(c.is_visual_name('current-asset-review-124-2', '123'))
         self.assertFalse(c.is_visual_name('current-asset-review-receipt-123-2', '123'))
