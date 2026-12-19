@@ -83,15 +83,41 @@ def approved_plan(raw, digest):
     return plan, candidates
 
 
-def eligible(approved, fresh):
-    require(approved["refs"] == fresh["refs"] and
-            approved["stalled_incidents"] == fresh["stalled_incidents"],
-            "repository references changed; prepare a new plan")
-    current = {x["artifact"]["id"]: x for x in fresh["candidates"]}
-    return {x["artifact"]["id"]: x for x in approved["candidates"]
-            if x["artifact"]["id"] in current and
-            all(x[k] == current[x["artifact"]["id"]][k]
-                for k in ("artifact", "manifest_sha256", "source_proof", "references"))}
+def revalidate(root, drive, approved, candidates):
+    """Recheck only the approved identities against current repository state."""
+    state = c.refs()
+    stalled = c.quiet()
+    index = c.scan(root, state, [x["artifact"] for x in candidates.values()])
+    proofs = c.receipt_proofs(root, drive)
+    cutoff = c.dt.datetime.now(c.dt.timezone.utc) - c.dt.timedelta(days=c.HISTORY_DAYS)
+    allowed = {}
+    for aid, item in candidates.items():
+        i = item["artifact"]
+        if c.hold_reason(i, None, state, stalled, index, cutoff):
+            continue
+        p = m.manifestfile(root, i)
+        manifest = m.read_manifest(p)
+        if not (r.same_source(i, manifest["artifact"])
+                and manifest["restore_scope"] == c.RESTORE_SCOPE
+                and m.sha(p) == item["manifest_sha256"] and c.visual_members(manifest)):
+            continue
+        proof = item["source_proof"]
+        if proof.get("kind") == "hosted_receipt":
+            valid = proofs.get(aid) == proof
+        elif proof.get("kind") == "receipt_digest_alias":
+            alias = proof.get("receipt_artifact_id")
+            valid = alias in proofs and proofs[alias] == proof.get("source")
+            if valid:
+                other = m.read_manifest(m.manifestfile(root, {"repo": r.REPO, "id": alias}))
+                valid = (other["artifact"]["sha256"] == i["sha256"]
+                         and other["artifact"]["bytes"] == i["bytes"]
+                         and c.member_map(other) == c.member_map(manifest))
+        else:
+            valid = False
+        if valid:
+            allowed[aid] = item
+    require(c.refs() == state and c.quiet() == stalled, "references changed before execution")
+    return allowed, state, stalled
 
 
 def verify_live(item, api):
@@ -181,17 +207,15 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
             verify_live(candidates[aid], api)
         except r.Gone:
             raise RuntimeError("unresolved deletion intent") from None
-    fresh = c.prepare(root, drive, api)
-    require(fresh["refs"][r.REPO]["branches"]["main"] == os.environ["GITHUB_SHA"],
+    allowed, state, stalled = revalidate(root, drive, approved, candidates)
+    require(state[r.REPO]["branches"]["main"] == os.environ["GITHUB_SHA"],
             "main changed during review")
-    allowed = eligible(approved, fresh)
     pending = [aid for aid in candidates if aid not in done and aid in allowed]
-    require(c.refs() == fresh["refs"] and c.quiet() == fresh["stalled_incidents"],
-            "references changed before execution")
+    require(c.refs() == state and c.quiet() == stalled, "references changed before execution")
     deleted = 0
     for position, aid in enumerate(pending[:BATCH]):
         if position and position % 10 == 0:
-            require(c.refs() == fresh["refs"] and c.quiet() == fresh["stalled_incidents"],
+            require(c.refs() == state and c.quiet() == stalled,
                     "references changed during execution")
         item = allowed[aid]
         # Recheck the exact source and completed run immediately before deletion.
