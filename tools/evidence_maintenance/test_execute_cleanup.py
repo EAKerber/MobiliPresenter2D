@@ -39,13 +39,24 @@ class CleanupTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             e.approved_plan(raw, e.m.sha_bytes(raw))
 
-    def test_fresh_proofs_and_references_required(self):
-        old = plan([item(), item("124")])
-        fresh = plan([item(), dict(item("124"), source_proof={})])
-        self.assertEqual(list(e.eligible(old, fresh)), ["123"])
-        fresh["refs"] = {"main": "changed"}
-        with self.assertRaises(RuntimeError):
-            e.eligible(old, fresh)
+    def test_revalidation_uses_current_refs_and_requires_current_proof(self):
+        from pathlib import Path
+        candidates = {x["artifact"]["id"]: x for x in [item(), item("124")]}
+        state = {"current": "new"}
+        manifest = {"artifact": {}, "restore_scope": e.c.RESTORE_SCOPE,
+                    "members": [{"path": "test.png"}]}
+        with mock.patch.object(e.c, "refs", return_value=state), \
+             mock.patch.object(e.c, "quiet", return_value={}), \
+             mock.patch.object(e.c, "scan"), \
+             mock.patch.object(e.c, "receipt_proofs", return_value={"123": candidates["123"]["source_proof"]}), \
+             mock.patch.object(e.c, "hold_reason", return_value=None), \
+             mock.patch.object(e.m, "manifestfile"), \
+             mock.patch.object(e.m, "read_manifest", return_value=manifest), \
+             mock.patch.object(e.r, "same_source", return_value=True), \
+             mock.patch.object(e.m, "sha", return_value="a" * 64):
+            allowed, current, _ = e.revalidate(Path("."), None, plan([]), candidates)
+        self.assertEqual(list(allowed), ["123"])
+        self.assertEqual(current, state)
 
     def test_journal_paths_are_restricted(self):
         self.assertTrue(e.journal_path("a" * 64, "123", "intent").endswith("/intent-123.json"))
@@ -75,7 +86,7 @@ class CleanupTests(unittest.TestCase):
         drive.cmd.return_value = raw
         events = []
         with mock.patch.object(e, "read_journal", return_value=(set(), set())), \
-             mock.patch.object(e.c, "prepare", return_value=approved), \
+             mock.patch.object(e, "revalidate", return_value=({"123": item()}, approved["refs"], {})), \
              mock.patch.object(e.c, "refs", return_value=approved["refs"]), \
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e, "verify_live"), \
