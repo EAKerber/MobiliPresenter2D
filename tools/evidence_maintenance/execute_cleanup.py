@@ -210,8 +210,11 @@ def run_hold_reason(run, artifact):
         return "run_sha_mismatch"
     if run.get("status") != "completed":
         return "run_incomplete"
-    if run.get("conclusion") != "success":
-        return "run_unsuccessful"
+    # Failed historical browser runs can still be preserved by the verified
+    # Drive receipt. Current references and site paths remain protected.
+    conclusion = run.get("conclusion")
+    if conclusion not in ("success", "failure"):
+        return "run_other_conclusion"
     event = run.get("event")
     if event not in ("push", "pull_request"):
         return "run_dispatch" if event == "workflow_dispatch" else "run_other_event"
