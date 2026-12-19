@@ -15,6 +15,13 @@ class CleanupReviewTests(unittest.TestCase):
         self.index=c.References([self.i])
         self.state={c.r.REPO:{'branches':{'main':'c'*40},'open_prs':[]}}
         self.cutoff=dt.datetime(2026,12,8,tzinfo=dt.timezone.utc)
+    def test_explicit_receipts_are_held(self):
+        for label in ('receipt', 'receipts', 'recibo', 'RECIBOS'):
+            name = f'visual-{label}-{self.i["run_id"]}'
+            self.assertEqual(c.hold_reason({**self.i, 'name': name}, {}, self.state, {}, self.index, self.cutoff),
+                             'explicit_receipt')
+        self.assertFalse(c.is_explicit_receipt('visual-receipted-123'))
+
     def test_unreferenced_review_candidate(self):
         self.assertIsNone(c.hold_reason(self.i,{},self.state,{},self.index,self.cutoff))
     def test_recent_current_open_stalled_held(self):
