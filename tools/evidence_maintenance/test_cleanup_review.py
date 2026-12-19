@@ -25,7 +25,7 @@ class CleanupReviewTests(unittest.TestCase):
                  'reason': 'recent'}]
         out = c.family_summary({'candidates': entries, 'held': held})
         self.assertEqual(out, {
-            'current-asset-review': {'candidate': {'count': 1, 'bytes': 100}},
+            'keyboard-browser': {'candidate': {'count': 1, 'bytes': 100}},
             'other': {'candidate': {'count': 1, 'bytes': 12}},
             'explicit-receipt': {'recent': {'count': 1, 'bytes': 2}},
         })
