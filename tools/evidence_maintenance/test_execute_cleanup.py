@@ -48,15 +48,16 @@ class CleanupTests(unittest.TestCase):
         with mock.patch.object(e.c, "refs", return_value=state), \
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e.c, "scan"), \
-             mock.patch.object(e.c, "receipt_proofs", return_value={"123": candidates["123"]["source_proof"]}), \
+             mock.patch.object(e, "approved_proofs", return_value={"123": candidates["123"]["source_proof"]}), \
              mock.patch.object(e.c, "hold_reason", return_value=None), \
              mock.patch.object(e.m, "manifestfile"), \
              mock.patch.object(e.m, "read_manifest", return_value=manifest), \
              mock.patch.object(e.r, "same_source", return_value=True), \
              mock.patch.object(e.m, "sha", return_value="a" * 64):
-            allowed, current, _ = e.revalidate(Path("."), None, plan([]), candidates)
+            allowed, current, _, reasons = e.revalidate(Path("."), None, plan([]), candidates)
         self.assertEqual(list(allowed), ["123"])
         self.assertEqual(current, state)
+        self.assertEqual(reasons["receipt_proof"], 1)
 
     def test_journal_paths_are_restricted(self):
         self.assertTrue(e.journal_path("a" * 64, "123", "intent").endswith("/intent-123.json"))
@@ -86,7 +87,7 @@ class CleanupTests(unittest.TestCase):
         drive.cmd.return_value = raw
         events = []
         with mock.patch.object(e, "read_journal", return_value=(set(), set())), \
-             mock.patch.object(e, "revalidate", return_value=({"123": item()}, approved["refs"], {})), \
+             mock.patch.object(e, "revalidate", return_value=({"123": item()}, approved["refs"], {}, {})), \
              mock.patch.object(e.c, "refs", return_value=approved["refs"]), \
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e, "verify_live"), \
@@ -111,7 +112,7 @@ class CleanupTests(unittest.TestCase):
             if candidate["artifact"]["id"] == "124":
                 raise RuntimeError("run not eligible")
         with mock.patch.object(e, "read_journal", return_value=(set(), set())), \
-             mock.patch.object(e, "revalidate", return_value=({x["artifact"]["id"]: x for x in approved["candidates"]}, approved["refs"], {})), \
+             mock.patch.object(e, "revalidate", return_value=({x["artifact"]["id"]: x for x in approved["candidates"]}, approved["refs"], {}, {})), \
              mock.patch.object(e.c, "refs", return_value=approved["refs"]), \
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e, "verify_live", side_effect=verify), \
@@ -124,6 +125,74 @@ class CleanupTests(unittest.TestCase):
             result = e.execute(pathlib.Path("."), drive, api, e.m.sha_bytes(raw), "1", "1")
         delete.assert_called_once_with("123", api.token)
         self.assertEqual(result["held"], 1)
+
+    def test_targeted_hydration_and_receipt_proof(self):
+        import io
+        import pathlib
+        import tempfile
+        import zipfile
+        data = b"image"
+        digest = e.m.sha_bytes(data)
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w") as z:
+            z.writestr(digest, data)
+        pack = buf.getvalue()
+        ph = e.m.sha_bytes(pack)
+        candidate = item()
+        candidate["artifact"].update(sha256="a" * 64, bytes=10)
+        manifest = {"schema": e.m.SCHEMA, "artifact": candidate["artifact"],
+                    "restore_scope": e.c.RESTORE_SCOPE,
+                    "members": [{"path": "test.png", "sha256": digest, "size": len(data), "pack": ph}]}
+        mr = e.m.canonical(manifest)
+        mh = e.m.sha_bytes(mr)
+        rel = "manifests/" + e.r.REPO.split("/")[1] + "/123.json"
+        receipt = {"schema": "m2d-hosted-migration-receipt/1", "run_id": "1", "attempt": "1",
+                   "batch": 1, "deletion_authorized": False,
+                   "publication": {"status": "published_verified", "files_sha256": {rel: mh}},
+                   "newly_verified_originals": [{"artifact": candidate["artifact"], "manifest_sha256": mh}]}
+        rr = e.m.canonical(receipt)
+        receipt_path = "maintenance-v1/runs/1-1/batch-1.json"
+        candidate["manifest_sha256"] = mh
+        candidate["source_proof"] = {"kind": "hosted_receipt", "receipt": receipt_path,
+                                    "receipt_sha256": e.m.sha_bytes(rr), "manifest_sha256": mh}
+        raw = e.m.canonical(plan([candidate]))
+        plan_sha = e.m.sha_bytes(raw)
+        files = {rel: mr, "packs/" + ph + ".zip": pack}
+        drive = mock.Mock()
+        def cmd(_, path):
+            if path.endswith(receipt_path):
+                return rr
+            return raw
+        def readback(base, paths):
+            for path in paths:
+                dest = base / path
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(files[path])
+        drive.cmd.side_effect = cmd
+        drive.readback_batch.side_effect = readback
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            e.hydrate_approved(root, drive, plan_sha, "1", "1")
+            proofs = e.approved_proofs(root, drive, {"123": candidate})
+            self.assertEqual(proofs["123"], candidate["source_proof"])
+            drive.cmd.side_effect = lambda *_: b"corrupt"
+            with self.assertRaises((RuntimeError, ValueError)):
+                e.approved_proofs(root, drive, {"123": candidate})
+
+    def test_targeted_hydration_rejects_unpinned_plan(self):
+        import pathlib
+        drive = mock.Mock()
+        drive.cmd.return_value = b"{}"
+        with self.assertRaises(RuntimeError):
+            e.hydrate_approved(pathlib.Path("."), drive, "a" * 64, "1", "1")
+        drive.readback_batch.assert_not_called()
+
+    def test_targeted_hydration_rejects_invalid_identity(self):
+        import pathlib
+        drive = mock.Mock()
+        with self.assertRaises(RuntimeError):
+            e.hydrate_approved(pathlib.Path("."), drive, "a" * 64, "../1", "1")
+        drive.cmd.assert_not_called()
 
     def test_delete_rejects_untrusted_ids_without_network(self):
         with mock.patch.object(e.http.client, "HTTPSConnection") as conn:
