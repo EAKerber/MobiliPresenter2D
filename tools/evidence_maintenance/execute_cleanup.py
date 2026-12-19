@@ -27,6 +27,42 @@ def require(ok, message):
         raise RuntimeError(message)
 
 
+# Only exact, fixed messages may be published. Never log raw exceptions.
+FAILURE_CODES = {
+    "other active workflow": "concurrent_workflow",
+    "incomplete inventory": "inventory_incomplete",
+    "inventory changed while preparing plan": "inventory_changed",
+    "state changed while preparing plan": "review_state_changed",
+    "refs changed during scan": "references_changed",
+    "repository references changed; prepare a new plan": "references_changed",
+    "main changed during review": "main_changed",
+    "references changed before execution": "references_changed",
+    "references changed during execution": "references_changed",
+    "plan digest mismatch": "plan_digest",
+    "invalid plan": "invalid_plan",
+    "invalid candidate": "invalid_candidate",
+    "candidate count mismatch": "invalid_plan",
+    "receipt or artifact outside visual scope": "protected_artifact",
+    "artifact identity changed": "source_changed",
+    "run not eligible": "run_not_eligible",
+    "manifest changed": "manifest_changed",
+    "protected or mixed members": "protected_members",
+    "Drive quota": "drive_quota",
+    "journal readback failed": "journal_readback",
+    "journal mismatch": "journal_mismatch",
+    "unresolved deletion intent": "unresolved_intent",
+    "delete failed or uncertain": "delete_uncertain",
+    "read-only subprocess failed": "read_only_subprocess",
+    "incomplete run listing": "run_listing_incomplete",
+    "unsupported live identity": "unsupported_identity",
+    "unexpected restore contract": "restore_contract",
+}
+
+
+def failure_code(exc):
+    return FAILURE_CODES.get(str(exc), "unclassified")
+
+
 def approved_plan(raw, digest):
     require(re.fullmatch(r"[0-9a-f]{64}", digest) and m.sha_bytes(raw) == digest,
             "plan digest mismatch")
@@ -207,7 +243,8 @@ def main():
                           ("true" if result["deleted"] and result["remaining_eligible"] else "false") + "\n")
     except Exception as exc:
         # Do not expose credentials, signed URLs, paths, or private plan data.
-        r.emit("cleanup_stopped", stage_failed=stage, error_type=type(exc).__name__)
+        r.emit("cleanup_stopped", stage_failed=stage, error_type=type(exc).__name__,
+               failure_code=failure_code(exc))
         return 1
     return 0
 
