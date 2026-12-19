@@ -66,13 +66,24 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/stone-browser.cjs /tmp/stone-browser-review
+      - name: Save structured review results (automatic success)
+        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: stone-browser-${{ github.run_id }}
+          path: |
+            /tmp/stone-browser-review
+            !/tmp/stone-browser-review/**/*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Save interface review
-        if: always()
+        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
         uses: actions/upload-artifact@v4
         with:
           name: stone-browser-${{ github.run_id }}
           path: /tmp/stone-browser-review
           if-no-files-found: ignore
+          retention-days: 14
 
       - name: Stop local Buyer V5 fixture
         if: always()

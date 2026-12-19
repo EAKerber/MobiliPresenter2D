@@ -88,8 +88,20 @@ jobs:
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: EXPOSED_SIDES_GLASS_URL="$MOBILE_INTERACTIONS_URL" node tests/exposed-sides-glass.cjs /tmp/glass-occlusion-review
+      - name: Save structured review results (automatic success)
+        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-browser-${{ github.run_id }}
+          path: |
+            /tmp/mobile-browser-review
+            /tmp/glass-occlusion-review
+            !/tmp/mobile-browser-review/**/*.png
+            !/tmp/glass-occlusion-review/**/*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Save mobile review
-        if: always()
+        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
         uses: actions/upload-artifact@v4
         with:
           name: mobile-browser-${{ github.run_id }}
@@ -97,6 +109,7 @@ jobs:
             /tmp/mobile-browser-review
             /tmp/glass-occlusion-review
           if-no-files-found: ignore
+          retention-days: 14
 
       - name: Stop local Buyer V5 fixture
         if: always()
