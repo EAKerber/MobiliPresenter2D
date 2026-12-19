@@ -401,6 +401,26 @@ def scoped_inventory(api):
     raise RuntimeError('inventory page limit')
 
 
+def hydrate_generated(root, drive, selected):
+    drive.identity()
+    remote = drive.inventory()
+    base = root / 'archive'
+    base.mkdir(parents=True, exist_ok=True)
+    paths = sorted({m.manifestfile(root, i).relative_to(base).as_posix() for i in selected})
+    paths = [p for p in paths if p in remote]
+    need(paths and all(m.valid_archive_rel(p) and remote[p] > 0 for p in paths), 'invalid manifest inventory')
+    for batch in m.publish_batches([(base / p, p, '', remote[p]) for p in paths]):
+        drive.readback_batch(base, [x[1] for x in batch])
+        for path, rel, _, size in batch:
+            need(path.is_file() and not path.is_symlink() and path.stat().st_size == size,
+                 'manifest size mismatch')
+            manifest = m.read_manifest(path)
+            need(m.manifestfile(root, manifest['artifact']) == path, 'manifest path mismatch')
+            need(all('packs/' + x['pack'] + '.zip' in remote for x in manifest['members']),
+                 'archive pack missing')
+    return len(paths), sum(remote[p] for p in paths)
+
+
 def prepare_generated(root, drive, api, selected):
     start = dt.datetime.now(dt.timezone.utc)
     cutoff = start - dt.timedelta(days=HISTORY_DAYS)
@@ -516,9 +536,9 @@ def main():
         stage='drive_initialization'
         drive=m.Drive(r.REMOTE)
         stage='archive_hydration'
-        r.emit('archive_hydration_start')
-        n,size=r.private_call(r.hydrate,root,drive)
-        r.emit('archive_verified',manifests=n,archive_bytes=size)
+        r.emit('manifest_readback_start')
+        n,size=r.private_call(hydrate_generated,root,drive,selected)
+        r.emit('manifests_read',manifests=n,manifest_bytes=size)
         stage='review_preparation'
         plan=prepare_generated(root,drive,api,selected)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
