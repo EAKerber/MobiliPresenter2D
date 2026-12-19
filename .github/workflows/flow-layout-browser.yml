@@ -131,8 +131,24 @@ jobs:
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
         run: node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz
+      - name: Save structured review results (automatic success)
+        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: flow-layout-browser-${{ github.run_id }}
+          path: |
+            /tmp/config-painted-backdrop.json.gz
+            /tmp/flow-layout-review
+            /tmp/buyer-v5-review
+            /tmp/admin-authored-v5.json
+            /tmp/admin-authored-v5-rules.json
+            /tmp/admin-authored-v5-hierarchy.json
+            !/tmp/flow-layout-review/**/*.png
+            !/tmp/buyer-v5-review/**/*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Save flow layout review
-        if: always()
+        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
         uses: actions/upload-artifact@v4
         with:
           name: flow-layout-browser-${{ github.run_id }}
@@ -144,6 +160,7 @@ jobs:
             /tmp/admin-authored-v5-rules.json
             /tmp/admin-authored-v5-hierarchy.json
           if-no-files-found: ignore
+          retention-days: 14
 
       - name: Stop local Buyer V5 fixture
         if: always()
