@@ -1,0 +1,38 @@
+name: Validate evidence policy integration
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'tools/evidence_policy_tests/**'
+      - 'tools/evidence_audit/git_metadata_policy.py'
+      - '.github/workflows/evidence-policy-integration.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+          path: .policy-baseline
+          persist-credentials: false
+      - name: Apply proposed policy to an isolated checkout
+        run: |
+          set -euo pipefail
+          mkdir -p .policy-baseline/tools/evidence_audit
+          cp tools/evidence_audit/git_metadata_policy.py .policy-baseline/tools/evidence_audit/
+          git -C .policy-baseline apply ../tools/evidence_policy_tests/commit-metadata.patch
+      - name: Test production guards and proposed integration
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$PWD/.policy-baseline/tools/evidence_maintenance:$PWD/.policy-baseline/tools/evidence_audit"
+          python3 -m unittest discover -s tools/evidence_policy_tests -v
+          cd .policy-baseline/tools/evidence_maintenance
+          python3 -m unittest discover -v
