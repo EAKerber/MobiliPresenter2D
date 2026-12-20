@@ -13,6 +13,7 @@ sys.path.insert(0, str(pathlib.Path(".audit-baseline/tools/evidence_maintenance"
 import cleanup_review as c
 import runner as r
 from git_metadata_policy import metadata_index, classify
+from original_members import compare
 
 def emit(stage, **values):
     print(json.dumps({"stage": stage, **values}, sort_keys=True), flush=True)
@@ -119,6 +120,7 @@ def main():
         index = c.scan(pathlib.Path(temp), state, items)
         counts = collections.Counter()
         sizes = collections.Counter()
+        candidate_ids = set()
         batches = []
         batch, size = [], 0
         for item in sorted(items, key=lambda x: (-x["bytes"], int(x["id"]))):
@@ -152,6 +154,7 @@ def main():
                  run_conclusion=run.get("conclusion") if run else None,
                  reference_count=len(refs), references=refs[:10])
             if reason == "requires_archive_and_original_verification":
+                candidate_ids.add(item["id"])
                 if batch and (len(batch) >= 200 or size + item["bytes"] > 2000000000):
                     batches.append({"ids": batch, "bytes": size})
                     batch, size = [], 0
@@ -159,6 +162,12 @@ def main():
                 size += item["bytes"]
         if batch:
             batches.append({"ids": batch, "bytes": size})
+        if active_complete and candidate_ids:
+            download_api = r.ReadOnlyAPI(os.environ["GH_TOKEN"], time.time() + 5400)
+            try:
+                compare(items, candidate_ids, download_api, emit)
+            finally:
+                download_api.close()
         if c.refs() != state:
             raise RuntimeError("references changed; discard this map")
         emit("summary", counts=dict(counts), bytes=dict(sizes),
