@@ -14,6 +14,7 @@ import tempfile
 import time
 import zipfile
 
+import github_readonly as github_http
 import runner as r
 import m2d_evidence_migrate as m
 
@@ -49,20 +50,19 @@ def date(s):
 def call(*args, ok=(0,)):
     p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                        text=True, encoding='utf-8', errors='strict', timeout=300)
-    need(p.returncode in ok,'read-only subprocess failed')
+    if p.returncode not in ok:
+        # Only publish known operation names. Arguments and stderr may contain private data.
+        operation = args[3] if len(args) > 3 and args[:2] == ('git', '-C') else 'unknown'
+        if operation not in ('init', 'remote', 'fetch', 'cat-file', 'grep', 'show'):
+            operation = 'unknown'
+        raise RuntimeError('read-only git ' + operation + ' failed')
     return p.stdout
 
 def gh(repo,path,paginated=False):
     need(repo in REPOS,'unexpected repository')
     # Explicit allowlist: all endpoints are GET; no user-supplied arguments.
     need(re.fullmatch(r'(?:branches|pulls|issues|issues/comments|pulls/comments)\?(?:state=all&|state=open&)?per_page=100|actions/runs\?status=(?:queued|in_progress|requested|waiting|pending)&per_page=100|actions/runs/[1-9][0-9]*(?:/(?:jobs\?filter=all&per_page=1|artifacts\?per_page=1))?',path),'unexpected API endpoint')
-    args = ['gh','api','--method','GET']
-    if paginated: args += ['--paginate','--slurp']
-    data=json.loads(call(*args,'repos/'+repo+'/'+path))
-    if paginated:
-        need(isinstance(data,list) and all(isinstance(p,list) for p in data),'bad pagination')
-        return [x for p in data for x in p]
-    return data
+    return github_http.get(repo, path, os.environ.get('GH_TOKEN'), paginated=paginated)
 
 def refs():
     result={}
@@ -725,9 +725,20 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
                             'Site files and receipts remain protected.']}
 
 
+READ_FAILURE_CODES = {
+    **{'read-only git ' + op + ' failed': 'git_' + op.replace('-', '_')
+       for op in ('init', 'remote', 'fetch', 'cat-file', 'grep', 'show', 'unknown')},
+    **{'github read http ' + str(code): 'github_http_' + str(code)
+       for code in (301, 302, 307, 308, 401, 403, 404, 429, 500, 502, 503, 504)},
+    'github read transport failure': 'github_transport',
+}
+
+
 def public_failure_code(exc):
     """Return only fixed codes; never expose exception text or configuration."""
     message = str(exc).lower()
+    if message in READ_FAILURE_CODES:
+        return READ_FAILURE_CODES[message]
     if 'invalid_grant' in message or 'token expired' in message or 'unauthenticated' in message:
         return 'drive_auth'
     if 'quota' in message or 'rate limit' in message or 'ratelimit' in message:

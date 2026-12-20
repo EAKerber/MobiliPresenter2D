@@ -76,7 +76,7 @@ def failure_code(exc):
             return 'github_rate_metadata_missing'
         if exc.args[0] == 'location':
             return 'github_signed_url_missing'
-    return FAILURE_CODES.get(str(exc), "unclassified")
+    return c.READ_FAILURE_CODES.get(str(exc).lower(), FAILURE_CODES.get(str(exc), "unclassified"))
 
 
 def approved_plan(raw, digest):
