@@ -12,6 +12,12 @@ on:
       - 'tools/evidence_maintenance/test_cleanup_review.py'
       - '.github/workflows/evidence-cleanup-review.yml'
   workflow_dispatch:
+    inputs:
+      review_scope:
+        description: Evidence families to review
+        type: choice
+        default: current
+        options: [current, variant-flow]
 permissions:
   contents: read
   actions: read
@@ -48,6 +54,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends rclone
       - name: Prepare immutable review-only diff
         env:
+          REVIEW_SCOPE: ${{ inputs.review_scope || 'current' }}
           GH_TOKEN: ${{ github.token }}
           RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
         shell: bash
