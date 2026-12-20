@@ -113,6 +113,33 @@ class CleanupReviewTests(unittest.TestCase):
             self.assertEqual([x['name'] for x in c.scoped_inventory(api, focus=True)], list(names[1:3]))
             self.assertEqual([x['name'] for x in c.scoped_inventory(api, browser_scope=True)], list(names[3:6]))
 
+    def test_consolidated_inventory_and_exact_additional_members(self):
+        families = list(c.ADDITIONAL_OUTPUT_PATHS)
+        names = ['current-asset-review-123', 'variant-fidelity-123', 'flow-layout-browser-123',
+                 'mobile-browser-123', *[f + '-123' for f in families],
+                 'keyboard-browser-receipt-123', 'main-app-snapshot-123', 'viewer-base-price-browser']
+        api = Mock()
+        api.page.return_value = {'artifacts': [{'id': str(i), 'name': n, 'run_id': '123'} for i, n in enumerate(names, 1)]}
+        with patch.object(c.r, 'identity', side_effect=lambda row: row):
+            self.assertEqual([x['name'] for x in c.scoped_inventory(api, consolidated=True)], names[:-3])
+        for f, paths in c.ADDITIONAL_OUTPUT_PATHS.items():
+            i = {**self.i, 'name': f + '-' + self.i['run_id']}
+            members = [{'path': p} for p in paths]
+            self.assertTrue(c.eligible_members(i, {'members': members}))
+            for bad in ('receipt.json', 'assets/site.png', 'unknown.png', 'src/index.js', '../escape.png'):
+                self.assertFalse(c.eligible_members(i, {'members': members + [{'path': bad}]}))
+            self.assertFalse(c.eligible_members(i, {'members': members + members[:1]}))
+
+    def test_partition_three_is_deterministic_disjoint_and_bounded(self):
+        items = [{'artifact': {**self.i, 'id': str(n), 'bytes': b}} for n, b in enumerate([6, 6, 6, 4, 4, 4, 2, 1], 1)]
+        with patch.object(c, 'PART_BYTES', 10), patch.object(c, 'PART_ITEMS', 2):
+            chosen, overflow, parts = c.partition_three(items)
+            self.assertEqual(len(chosen), 6)
+            self.assertEqual(len(overflow), 2)
+            self.assertEqual([p['bytes'] for p in parts], [10, 10, 10])
+            self.assertEqual(len(set(a for p in parts for a in p['ids'])), 6)
+            self.assertEqual(c.partition_three(list(reversed(items)))[2], parts)
+
     def test_no_age_hold_with_current_policy(self):
         now = dt.datetime.now(dt.timezone.utc)
         cutoff = now - dt.timedelta(days=c.HISTORY_DAYS)
@@ -146,6 +173,41 @@ class CleanupReviewTests(unittest.TestCase):
     def test_closed_operational_still_held(self):
         self.index.add('closed','requires '+self.i['name'],closed=True)
         self.assertEqual(self.index.classify(self.i),'operational_or_unclear_reference')
+    def test_scoped_visual_narrative_references_are_not_consumers(self):
+        for family in ('variant-fidelity', 'flow-layout-browser', 'mobile-browser', 'summary-pricing', 'stone-browser'):
+            i = {**self.i, 'name': family + '-' + self.i['run_id']}
+            index = c.References([i])
+            index.add('pr', 'Head ' + i['head_sha'] + ' and run ' + i['run_id'] + ' passed.')
+            self.assertEqual(index.classify(i), 'operational_or_unclear_reference')
+            self.assertEqual(index.scoped_visual_blockers(i), set())
+            self.assertIsNone(c.hold_reason(i, {}, self.state, {}, index, self.cutoff))
+            # The active-head guard must continue to run before the reference rule.
+            self.state[c.r.REPO]['branches']['main'] = i['head_sha']
+            self.assertEqual(c.hold_reason(i, {}, self.state, {}, index, self.cutoff), 'current_head_or_open_pr')
+            self.state[c.r.REPO]['branches']['main'] = 'c' * 40
+
+    def test_scoped_visual_keeps_direct_code_and_dependency_references(self):
+        i = {**self.i, 'name': 'flow-layout-browser-' + self.i['run_id']}
+        cases = [
+            ('direct', 'artifact ' + i['id'], None, None),
+            ('name', i['name'], None, None),
+            ('code', 'HEAD = ' + i['head_sha'], 'script.py', None),
+            ('command', 'Run ' + i['run_id'], 'notes.md', 'gh run download ' + i['run_id']),
+            ('dependency', 'Run ' + i['run_id'], None, 'must retain evidence from run ' + i['run_id']),
+            ('legacy', 'x' + i['run_id'] + 'x', None, None),
+        ]
+        for source, line, file, context in cases:
+            with self.subTest(source=source):
+                index = c.References([i])
+                index.add(source, line, file=file, context=context)
+                self.assertTrue(index.scoped_visual_blockers(i))
+                self.assertEqual(c.hold_reason(i, {}, self.state, {}, index, self.cutoff), 'operational_or_unclear_reference')
+
+    def test_other_visual_families_keep_original_classifier(self):
+        i = {**self.i, 'name': 'keyboard-browser-chromium-' + self.i['run_id']}
+        index = c.References([i])
+        index.add('pr', 'Head ' + i['head_sha'] + ' and run ' + i['run_id'] + ' passed.')
+        self.assertEqual(c.hold_reason(i, {}, self.state, {}, index, self.cutoff), 'operational_or_unclear_reference')
     def test_original_members_and_mismatch(self):
         with tempfile.TemporaryDirectory() as t:
             p=pathlib.Path(t)/'original.zip'

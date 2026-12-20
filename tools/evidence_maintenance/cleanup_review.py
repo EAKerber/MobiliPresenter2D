@@ -32,6 +32,9 @@ OP = re.compile(r'\b(download-artifact|gh\s+run\s+download|gh\s+api|curl|wget|rc
 CUE = re.compile(r'artifact|artefato|\.zip\b|screenshot|captura|visual|diagn[o�]stic|download|image|imagem|proof|evid[e�]ncia|evidence|receipt|recibo',re.I)
 PAST = re.compile(r'\b(merged|validated|passed|completed|closed|historical|archived|retired|superseded|observed|conclu[i�]d[oa]|validado|aprovado|integrado|hist[o�]ric[oa]|encerrado)\b',re.I)
 CONSUMER = re.compile(r'download-artifact|gh\s+run\s+download|gh\s+api[^\n]*(?:actions/artifacts|actions/runs)|actions/(?:artifacts|runs)/[^\s]+/(?:zip|artifacts)|artifact[^\n]{0,40}(?:download|restore|hydrate)', re.I)
+# A non-executable discussion can still explicitly require a historical artifact.
+# Keep those links protected even when they mention only its run or commit.
+DEPENDENCY_CUE = re.compile(r'\b(?:use|reuse|retain|keep|consume|retrieve|require[sd]?|download|restore|recover|hydrate|fetch|usar|reutilizar|reaproveitar|preservar|manter|consumir|baixar|recuperar|exige|necessita)\b[^\n]{0,65}\b(?:artifact|artefato|screenshot|captura|evidence|evid[eê]ncia|proof|prova|run|workflow)\b|\b(?:artifact|artefato|screenshot|captura|evidence|evid[eê]ncia|proof|prova)\b[^\n]{0,65}\b(?:required|must|keep|retain|download|restore|consumer|consumidor|necess[áa]ri[oa]|obrigat[oó]ri[oa]|pendente)\b', re.I)
 ARCHIVAL = re.compile(r'(^|/)(archive|archives|historical|history|handover|handovers|receipts)(/|$)|(^|/)HANDOVER[_-]',re.I)
 DOC = {'.md','.mdx','.rst','.txt'}
 
@@ -110,7 +113,11 @@ class References:
             historical=not OP.search(line) and (closed or (doc and (ARCHIVAL.search(file) or PAST.search(line))))
             neutral=not OP.search(line) and not CUE.search(line) and (doc or (file=='ops/branch-dispositions.json' and re.match(r'\s*"(?:mergedMainSha|mergedDevelopmentSha)"\s*:',line)))
             for k in keys:
-                self.hits[k].append({'source':source,'line':n,'historical':bool(historical),'neutral_sha':bool(neutral),'consumer':bool(CONSUMER.search(context if context is not None else '\n'.join(lines[max(0,n-4):n+3]))),'sha256':m.sha_bytes(line.encode())})
+                surrounding = context if context is not None else '\n'.join(lines[max(0,n-4):n+3])
+                self.hits[k].append({'source':source,'line':n,'historical':bool(historical),'neutral_sha':bool(neutral),'consumer':bool(CONSUMER.search(surrounding)),
+                                     'narrative':bool(file is None or doc),
+                                     'dependency_cue':bool(DEPENDENCY_CUE.search(surrounding)),
+                                     'sha256':m.sha_bytes(line.encode())})
     def classify(self,i):
         tokens=artifact_tokens(i)
         if any(k in self.legacy and k not in self.hits for k in tokens):
@@ -129,6 +136,26 @@ class References:
                 if hit['historical']:
                     continue
                 if kind in ('artifact_id', 'artifact_name') or hit.get('consumer', False):
+                    blocked.add(kind)
+        return blocked
+
+    def scoped_visual_blockers(self, i):
+        # Exact generated-output families only: a run/SHA in a narrative is
+        # not itself a consumer. Direct identifiers, code, ambiguous legacy
+        # tokens, executable consumers and evidence dependencies remain held.
+        blocked = set()
+        for kind, key in zip(('artifact_id', 'artifact_name', 'run_id', 'head_sha'), artifact_tokens(i)):
+            if key in self.legacy and key not in self.hits:
+                blocked.add('legacy_' + kind)
+            for hit in self.hits.get(key, []):
+                if hit.get('consumer') or hit.get('dependency_cue'):
+                    blocked.add(kind)
+                    continue
+                if hit['historical']:
+                    continue
+                if kind in ('artifact_id', 'artifact_name'):
+                    blocked.add(kind)
+                elif not (hit.get('narrative') or (kind == 'head_sha' and hit.get('neutral_sha'))):
                     blocked.add(kind)
         return blocked
 
@@ -241,6 +268,10 @@ PROTECTED_PATH_PARTS = {
 
 
 BROWSER_SCOPE = 'generated_browser_families_v1'
+CONSOLIDATED_SCOPE = 'generated_consolidated_three_part_v1'
+PART_COUNT = 3
+PART_BYTES = 2_000_000_000
+PART_ITEMS = 650
 # Exact member paths observed in archived outputs of named historical test workflows.
 BROWSER_OUTPUT_PATHS = {
     'stone-browser': {
@@ -271,6 +302,48 @@ BROWSER_OUTPUT_PATHS = {
     },
 }
 
+# Additional historical test output paths identified in archived manifests.
+# Do not infer eligibility from an artifact family name alone.
+ADDITIONAL_OUTPUT_PATHS = {
+    'public-cutover': {'landing-mobile.png', 'viewer-desktop.png', 'viewer-mobile.png', 'landing-desktop.png'},
+    'public-pages': {'landing-mobile.png', 'viewer-desktop.png', 'viewer-mobile.png', 'landing-desktop.png'},
+    'admin-hierarchy-browser': {'admin-hierarchy.png', 'result.json'},
+    'keyboard-browser': {
+        'keyboard-browser-review/admin-password-reveal.png', 'keyboard-browser-review/result.json',
+        'keyboard-browser-review/keyboard-stage-navigation.png', 'ux04-geometry-focus/result.json',
+        'admin-password-reveal.png', 'keyboard-stage-navigation.png', 'result.json', 'keyboard-shortcuts.png',
+        'keyboard-browser-review/failure-diagnostics.json', 'keyboard-browser-review/failure-local-fixture.png',
+    },
+    'exposed-sides': {
+        'complete.png', 'full-side-forced.png', 'full-side-base.png', 'glassComplete.png', 'glassModule02off.png',
+        'm02-side-base.png', 'left.png', 'm02-side-enabled.png', 'm07-side-base.png', 'm07-side-enabled.png',
+        'mobile.png', 'module02off.png', 'module04off.png', 'module06off.png', 'range-side-base.png',
+        'range-side-enabled.png', 'right.png', 'test.json', 'upper05.png', 'upper06.png', 'upper07.png',
+    },
+    'authorized-bootstrap': {
+        'http-401.png', 'http-403.png', 'http-404.png', 'http-422.png', 'http-429.png', 'http-503.png',
+        'invalid-v5.png', 'network-error.png', 'valid-v3.png', 'valid-v5.png',
+    },
+}
+
+def additional_family(name, run_id):
+    if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
+        return None
+    return next((f for f in ADDITIONAL_OUTPUT_PATHS if name == f + '-' + run_id), None)
+
+def additional_members(i, manifest):
+    family = additional_family(i.get('name'), i.get('run_id'))
+    members = manifest.get('members')
+    if not family or not isinstance(members, list) or not members:
+        return False
+    paths = [member.get('path') if isinstance(member, dict) else None for member in members]
+    return (all(isinstance(path, str) and path in ADDITIONAL_OUTPUT_PATHS[family] for path in paths)
+            and len(set(paths)) == len(paths))
+
+def consolidated_name(name, run_id):
+    return bool(is_generated_review_name(name, run_id) or is_focus_name(name, run_id)
+                or browser_family(name, run_id) or additional_family(name, run_id))
+
 
 def browser_family(name, run_id):
     if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
@@ -296,7 +369,7 @@ def is_generated_review_name(name, run_id):
 def is_visual_name(name, run_id):
     if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
         return False
-    if is_generated_review_name(name, run_id) or is_focus_name(name, run_id) or browser_family(name, run_id):
+    if consolidated_name(name, run_id):
         return True
     return any(re.fullmatch(re.escape(f) + r'(?:-[a-z0-9_]+)*-' + re.escape(run_id), name, re.I)
                for f in VISUAL_FAMILIES)
@@ -408,6 +481,8 @@ def focus_members(i, manifest):
 
 
 def eligible_members(i, manifest):
+    if additional_family(i.get('name'), i.get('run_id')):
+        return additional_members(i, manifest)
     if browser_family(i.get('name'), i.get('run_id')):
         return browser_members(i, manifest)
     if is_focus_name(i.get('name'), i.get('run_id')):
@@ -427,6 +502,8 @@ def hold_reason(i,row,state,stalled,index,cutoff):
     if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
     if is_generated_review_name(i['name'], i['run_id']):
         return 'operational_or_unclear_reference' if index.generated_blockers(i) else None
+    if is_focus_name(i['name'], i['run_id']) or browser_family(i['name'], i['run_id']) or additional_family(i['name'], i['run_id']):
+        return 'operational_or_unclear_reference' if index.scoped_visual_blockers(i) else None
     return index.classify(i)
 
 def prepare(root,drive,api):
@@ -513,7 +590,7 @@ def active_heads():
     return active
 
 
-def scoped_inventory(api, focus=False, browser_scope=False):
+def scoped_inventory(api, focus=False, browser_scope=False, consolidated=False):
     # Artifact pagination can change while unrelated CI runs publish outputs.
     # A partial listing is safe for discovery only. Every selected ID is
     # independently fetched and pinned before publication and before DELETE.
@@ -526,12 +603,14 @@ def scoped_inventory(api, focus=False, browser_scope=False):
             if row.get('expired'):
                 continue
             name = row.get('name', '')
-            prefixes = (tuple(f + '-' for f in BROWSER_OUTPUT_PATHS) if browser_scope else
+            prefixes = (tuple(f + '-' for f in (*BROWSER_OUTPUT_PATHS, *ADDITIONAL_OUTPUT_PATHS, 'variant-fidelity', 'flow-layout-browser', 'current-asset-review')) if consolidated else
+                        tuple(f + '-' for f in BROWSER_OUTPUT_PATHS) if browser_scope else
                         ('variant-fidelity-', 'flow-layout-browser-') if focus else ('current-asset-review-',))
             if not name.startswith(prefixes):
                 continue
             i = r.identity(row)
-            matches = (browser_family(i['name'], i['run_id']) if browser_scope else
+            matches = (consolidated_name(i['name'], i['run_id']) if consolidated else
+                       browser_family(i['name'], i['run_id']) if browser_scope else
                        is_focus_name(i['name'], i['run_id']) if focus else is_generated_review_name(i['name'], i['run_id']))
             if not matches:
                 continue
@@ -563,7 +642,24 @@ def hydrate_generated(root, drive, selected):
     return len(paths), sum(remote[p] for p in paths)
 
 
-def prepare_generated(root, drive, api, selected, focus=False, browser_scope=False):
+def partition_three(candidates):
+    """Select largest safe candidates first; balance count while respecting byte caps."""
+    parts = [{'part': n, 'ids': [], 'bytes': 0} for n in range(1, PART_COUNT + 1)]
+    selected, overflow = [], []
+    for item in sorted(candidates, key=lambda x: (-x['artifact']['bytes'], int(x['artifact']['id']))):
+        i = item['artifact']
+        need(type(i['bytes']) is int and i['bytes'] > 0, 'invalid candidate size')
+        choices = [p for p in parts if len(p['ids']) < PART_ITEMS and p['bytes'] + i['bytes'] <= PART_BYTES]
+        if not choices:
+            overflow.append(item)
+            continue
+        part = min(choices, key=lambda p: (len(p['ids']), p['bytes'], p['part']))
+        part['ids'].append(i['id'])
+        part['bytes'] += i['bytes']
+        selected.append(item)
+    return selected, overflow, parts
+
+def prepare_generated(root, drive, api, selected, focus=False, browser_scope=False, consolidated=False):
     start = dt.datetime.now(dt.timezone.utc)
     cutoff = start - dt.timedelta(days=HISTORY_DAYS)
     state = refs()
@@ -583,13 +679,14 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
             manifest = m.read_manifest(p)
             need(r.same_source(i, manifest['artifact']) and manifest['restore_scope'] == RESTORE_SCOPE,
                  'unexpected restore contract')
-            members_ok = (browser_members(i, manifest) if browser_scope else
+            members_ok = (eligible_members(i, manifest) if consolidated else
+                          browser_members(i, manifest) if browser_scope else
                           focus_members(i, manifest) if focus else generated_review_members(manifest))
             if not reason and not members_ok:
                 reason = 'protected_or_mixed_members'
         if reason:
             if reason == 'operational_or_unclear_reference':
-                blockers.update(index.generated_blockers(i))
+                blockers.update(index.generated_blockers(i) if is_generated_review_name(i['name'], i['run_id']) else index.scoped_visual_blockers(i))
             held.append({'artifact': i, 'reason': reason, 'references': index.proof(i)})
             reasons[reason] += 1
             held_bytes[reason] += i['bytes']
@@ -598,13 +695,21 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
                                'source_proof': {'kind': 'source_zip_recheck'},
                                'references': index.proof(i),
                                'run_state': 'requires_fresh_completed_automatic_run_check'})
+    parts = None
+    if consolidated:
+        candidates, overflow, parts = partition_three(candidates)
+        for item in overflow:
+            i = item['artifact']
+            held.append({'artifact': i, 'reason': 'three_part_capacity', 'references': item['references']})
+            reasons['three_part_capacity'] += 1
+            held_bytes['three_part_capacity'] += i['bytes']
     # Verify only the exact candidate IDs, independent of unrelated new uploads.
     for item in candidates:
         i = item['artifact']
         status, _, raw = api.get('/' + i['id'])
         need(status == 200 and r.same_source(i, r.identity(json.loads(raw))), 'artifact identity changed')
     need(refs() == state, 'references changed before execution')
-    return {'schema': SCHEMA, 'scope': BROWSER_SCOPE if browser_scope else FOCUS_SCOPE if focus else 'generated_current_asset_review_v1',
+    return {'schema': SCHEMA, 'scope': CONSOLIDATED_SCOPE if consolidated else BROWSER_SCOPE if browser_scope else FOCUS_SCOPE if focus else 'generated_current_asset_review_v1',
             'state': 'review_only', 'deletion_authorized': False, 'repo': r.REPO,
             'main_sha': os.environ['GITHUB_SHA'], 'created_at': start.isoformat(),
             'refs': state, 'stalled_incidents': active, 'inventory_complete': False,
@@ -614,6 +719,7 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
             'candidate_bytes': sum(x['artifact']['bytes'] for x in candidates),
             'held_count': len(held), 'held_bytes': dict(held_bytes), 'held_reasons': dict(reasons),
             'reference_blockers': dict(blockers), 'candidates': candidates, 'held': held,
+            **({'parts': parts} if consolidated else {}),
             'limitations': ['Discovery may omit concurrently published artifacts. Each candidate is independently checked.',
                             'Original ZIP and all member bytes must be verified against Drive before DELETE.',
                             'Site files and receipts remain protected.']}
@@ -644,7 +750,7 @@ SUMMARY_FAMILIES = (
     'current-asset-review', 'variant-fidelity', 'mobile-browser',
     'flow-layout-browser', 'summary-pricing', 'stone-browser',
     'public-cutover', 'keyboard-browser', 'admin-hierarchy-browser',
-    'public-pages', 'tst-001-workflow-inventory', 'branch-hygiene',
+    'public-pages', 'exposed-sides', 'authorized-bootstrap', 'tst-001-workflow-inventory', 'branch-hygiene',
 )
 def family_summary(plan):
     result = {}
@@ -675,10 +781,11 @@ def main():
     stage='preflight_inventory'
     try:
         scope = os.environ.get('REVIEW_SCOPE', 'current')
-        need(scope in ('current', 'variant-flow', 'browser-large'), 'invalid review scope')
+        need(scope in ('current', 'variant-flow', 'browser-large', 'consolidated-three'), 'invalid review scope')
         focus = scope == 'variant-flow'
         browser_scope = scope == 'browser-large'
-        selected = scoped_inventory(api, focus, browser_scope)
+        consolidated = scope == 'consolidated-three'
+        selected = scoped_inventory(api, focus, browser_scope, consolidated)
         need(selected, 'no generated review artifacts found')
         r.emit('scoped_preflight', count=len(selected))
         stage='discover_folder'
@@ -691,7 +798,7 @@ def main():
         n,size=r.private_call(hydrate_generated,root,drive,selected)
         r.emit('manifests_read',manifests=n,manifest_bytes=size)
         stage='review_preparation'
-        plan=prepare_generated(root,drive,api,selected,focus,browser_scope)
+        plan=prepare_generated(root,drive,api,selected,focus,browser_scope,consolidated)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
         dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
         def publish():
@@ -706,6 +813,8 @@ def main():
                held_bytes=plan['held_bytes'],held_reasons=plan['held_reasons'],
                reference_blockers=plan.get('reference_blockers',{}),deletion_authorized=False)
         r.emit('review_family_summary',families=family_summary(plan))
+        if consolidated:
+            r.emit('review_three_parts', parts=[{'part': p['part'], 'count': len(p['ids']), 'bytes': p['bytes']} for p in plan['parts']])
     except Exception as e:
         r.emit('stopped',stage_failed=stage,code=public_failure_code(e),error_type=type(e).__name__)
         return 1

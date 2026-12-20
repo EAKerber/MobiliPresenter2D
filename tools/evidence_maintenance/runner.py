@@ -102,6 +102,20 @@ class ReadOnlyAPI:
                 code = resp.status
                 if resp.will_close:
                     self.close()
+                if code in (403,429):
+                    raise QuotaStop('GitHub rate or permission stop; no retry in this job')
+                # A transient upstream response may omit rate metadata entirely.
+                # Retry only the idempotent GET, never a mutation, and fail closed
+                # if the second response still lacks authoritative rate metadata.
+                missing = not {'x-ratelimit-limit','x-ratelimit-remaining','x-ratelimit-reset'} <= headers.keys()
+                if code in (502,503,504) or missing:
+                    self.close()
+                    if self.remaining is not None:
+                        self.remaining = max(0,self.remaining-1)
+                    if attempt:
+                        raise RuntimeError('GitHub transient read failed' if code in (502,503,504) else 'missing rate headers')
+                    self.sleep(2)
+                    continue
                 break
             except (OSError, http.client.HTTPException):
                 self.close()
@@ -110,8 +124,6 @@ class ReadOnlyAPI:
                 if attempt:
                     raise RuntimeError('GitHub read transport failed') from None
                 self.sleep(2)
-        if code in (403,429):
-            raise QuotaStop('GitHub rate or permission stop; no retry in this job')
         self.limit = int(headers['x-ratelimit-limit']); self.remaining = int(headers['x-ratelimit-remaining']); self.reset = int(headers['x-ratelimit-reset'])
         require(self.limit > 0 and 0 <= self.remaining <= self.limit and self.reset > 0, 'invalid rate headers')
         if code == 404:
@@ -127,6 +139,7 @@ class ReadOnlyAPI:
     def download_url(self, aid):
         code, headers, _ = self.get('/'+str(aid)+'/zip')
         require(code in (302,307), 'unexpected ZIP HTTP status')
+        require('location' in headers, 'missing signed URL')
         url = headers['location']; u = urllib.parse.urlsplit(url)
         require(u.scheme == 'https' and u.hostname and not u.username and not u.password, 'invalid signed URL')
         return url
