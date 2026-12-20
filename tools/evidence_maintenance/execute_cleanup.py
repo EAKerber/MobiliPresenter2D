@@ -23,7 +23,7 @@ P = pathlib.Path
 SCHEMA = "m2d-cleanup-execution/1"
 BATCH = 200
 BATCH_BYTES = 2_000_000_000
-SCOPED_PLAN_NAMES = ("generated_current_asset_review_v1", c.FOCUS_SCOPE, c.BROWSER_SCOPE)
+SCOPED_PLAN_NAMES = ("generated_current_asset_review_v1", c.FOCUS_SCOPE, c.BROWSER_SCOPE, c.CONSOLIDATED_SCOPE)
 
 
 def require(ok, message):
@@ -60,10 +60,22 @@ FAILURE_CODES = {
     "incomplete run listing": "run_listing_incomplete",
     "unsupported live identity": "unsupported_identity",
     "unexpected restore contract": "restore_contract",
+    "GitHub transient read failed": "github_transient_read",
+    "missing rate headers": "github_rate_metadata_missing",
+    "missing signed URL": "github_signed_url_missing",
+    "invalid three-part plan": "invalid_plan",
+    "invalid cleanup part": "invalid_plan",
+    "artifact outside consolidated scope": "protected_artifact",
 }
 
 
 def failure_code(exc):
+    # Only fixed known keys; do not publish arbitrary dictionary keys or values.
+    if isinstance(exc, KeyError) and exc.args:
+        if exc.args[0] in ('x-ratelimit-limit', 'x-ratelimit-remaining', 'x-ratelimit-reset'):
+            return 'github_rate_metadata_missing'
+        if exc.args[0] == 'location':
+            return 'github_signed_url_missing'
     return FAILURE_CODES.get(str(exc), "unclassified")
 
 
@@ -85,20 +97,37 @@ def approved_plan(raw, digest):
             require(c.is_focus_name(i["name"], i.get("run_id")), "artifact outside focus scope")
         if plan.get("scope") == c.BROWSER_SCOPE:
             require(c.browser_family(i["name"], i.get("run_id")), "artifact outside browser scope")
+        if plan.get("scope") == c.CONSOLIDATED_SCOPE:
+            require(c.consolidated_name(i["name"], i.get("run_id")) and
+                    item["source_proof"].get("kind") == "source_zip_recheck", "artifact outside consolidated scope")
         require(i["repo"] == r.REPO and re.fullmatch(r"[1-9][0-9]*", i["id"])
                 and i["id"] not in candidates, "invalid candidate")
         candidates[i["id"]] = item
     require(len(candidates) == plan["candidate_count"], "candidate count mismatch")
+    if plan.get("scope") == c.CONSOLIDATED_SCOPE:
+        chosen, overflow, parts = c.partition_three(list(candidates.values()))
+        require(not overflow and len(chosen) == len(candidates) and plan.get("parts") == parts and
+                plan.get("candidate_bytes") == sum(p["bytes"] for p in parts), "invalid three-part plan")
     return plan, candidates
 
 
-def hydrate_approved(root, drive, plan_sha, run_id, attempt):
+def select_part(plan, candidates, part):
+    if plan.get("scope") == c.CONSOLIDATED_SCOPE:
+        require(type(part) is int and 1 <= part <= c.PART_COUNT, "invalid cleanup part")
+        require(plan.get("main_sha") == os.environ.get("GITHUB_SHA"), "main changed")
+        return {aid: candidates[aid] for aid in plan["parts"][part - 1]["ids"]}
+    require(part is None, "invalid cleanup part")
+    return candidates
+
+
+def hydrate_approved(root, drive, plan_sha, run_id, attempt, part=None):
     """Read back only pinned manifests and their content-addressed packs."""
     require(re.fullmatch(r"[1-9][0-9]*", run_id) and
             re.fullmatch(r"[1-9][0-9]*", attempt) and
             re.fullmatch(r"[0-9a-f]{64}", plan_sha), "invalid approval identity")
     rel = f"maintenance-v1/cleanup-plans/{run_id}-{attempt}-{plan_sha}.json"
-    _, candidates = approved_plan(drive.cmd("cat", r.REMOTE + rel), plan_sha)
+    plan, candidates = approved_plan(drive.cmd("cat", r.REMOTE + rel), plan_sha)
+    candidates = select_part(plan, candidates, part)
     drive.identity()
     base = root / "archive"
     base.mkdir(parents=True, exist_ok=True)
@@ -110,6 +139,8 @@ def hydrate_approved(root, drive, plan_sha, run_id, attempt):
             require(re.fullmatch(r"[1-9][0-9]*", alias), "invalid candidate")
             identities.append({"repo": r.REPO, "id": alias})
     paths = sorted({m.manifestfile(root, i).relative_to(base).as_posix() for i in identities})
+    if part is not None and not candidates:
+        return
     require(paths and all(m.valid_archive_rel(p) for p in paths), "invalid candidate")
     drive.readback_batch(base, paths)
     manifests = [m.read_manifest(base / p) for p in paths]
@@ -352,21 +383,26 @@ def execution_guard(state, stalled, scoped, items):
         require(c.quiet() == stalled, "references changed before execution")
 
 
-def execute(root, drive, api, plan_sha, run_id, attempt):
+def execute(root, drive, api, plan_sha, run_id, attempt, part=None):
     require(re.fullmatch(r"[1-9][0-9]*", run_id) and
             re.fullmatch(r"[1-9][0-9]*", attempt) and
             re.fullmatch(r"[0-9a-f]{64}", plan_sha), "invalid approval identity")
     rel = f"maintenance-v1/cleanup-plans/{run_id}-{attempt}-{plan_sha}.json"
     raw = drive.cmd("cat", r.REMOTE + rel)
-    approved, candidates = approved_plan(raw, plan_sha)
-    done, intents = r.private_call(read_journal, root, drive, plan_sha, candidates)
+    approved, all_candidates = approved_plan(raw, plan_sha)
+    candidates = select_part(approved, all_candidates, part)
+    done, intents = r.private_call(read_journal, root, drive, plan_sha, all_candidates)
     # An intent without a receipt may indicate a crash after DELETE. Verify the
     # source still exists before retrying; a missing source requires review.
     for aid in intents - done:
         try:
-            verify_live(candidates[aid], api)
+            verify_live(all_candidates[aid], api)
         except r.Gone:
             raise RuntimeError("unresolved deletion intent") from None
+    part_done = done & candidates.keys()
+    if part is not None and not candidates:
+        return {"deleted": 0, "completed": len(done), "part": part, "part_completed": 0,
+                "remaining_eligible": 0, "held": 0, "held_reasons": {}}
     allowed, state, stalled, reasons = revalidate(root, drive, approved, candidates)
     require(state[r.REPO]["branches"]["main"] == os.environ["GITHUB_SHA"],
             "main changed during review")
@@ -388,7 +424,7 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
             live_pending.append(aid)
     pending = live_pending
     deleted = 0
-    batch = list(bounded_batch(pending, allowed))
+    batch = list(pending) if part is not None else list(bounded_batch(pending, allowed))
     if batch:
         r.private_call(hydrate_packs, root, drive, [allowed[aid] for aid in batch])
     for position, aid in enumerate(batch):
@@ -409,8 +445,9 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
         deleted += 1
         time.sleep(1)  # Pace mutating API requests.
     return {"deleted": deleted, "completed": len(done) + deleted,
+            **({"part": part, "part_completed": len(part_done) + deleted} if part is not None else {}),
             "remaining_eligible": len(pending) - deleted,
-            "held": len(candidates) - len(done) - len(pending),
+            "held": len(candidates) - len(part_done) - len(pending),
             "held_reasons": dict(reasons)}
 
 
@@ -425,6 +462,9 @@ def main():
                 os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and
                 os.environ.get("CONFIRM_MEMBER_ONLY") == "true", "wrong execution context")
         plan_sha = os.environ["PLAN_SHA256"]
+        part_text = os.environ.get("CLEANUP_PART", "")
+        require(not part_text or part_text in ("1", "2", "3"), "invalid cleanup part")
+        part = int(part_text) if part_text else None
         require(os.environ.get("CAMPAIGN_SHA") == os.environ.get("GITHUB_SHA"),
                 "main changed")
         stage = "hydrate"
@@ -432,19 +472,19 @@ def main():
         m.FOLDER = r.private_call(r.discover_folder, P(os.environ["RCLONE_CONFIG"]))
         drive = m.Drive(r.REMOTE)
         r.private_call(hydrate_approved, args.store, drive, plan_sha,
-                       os.environ["PLAN_RUN_ID"], os.environ["PLAN_ATTEMPT"])
+                       os.environ["PLAN_RUN_ID"], os.environ["PLAN_ATTEMPT"], part)
         api = r.ReadOnlyAPI(os.environ["GH_TOKEN"], time.time() + r.WORK_SECONDS)
         try:
             stage = "review_and_execute"
             result = r.private_call(execute, args.store, drive, api, plan_sha,
-                                    os.environ["PLAN_RUN_ID"], os.environ["PLAN_ATTEMPT"])
+                                    os.environ["PLAN_RUN_ID"], os.environ["PLAN_ATTEMPT"], part)
         finally:
             api.close()
         r.emit("cleanup_result", **result)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
                 out.write("continue_campaign=" +
-                          ("true" if result["deleted"] and result["remaining_eligible"] else "false") + "\n")
+                          ("true" if part is None and result["deleted"] and result["remaining_eligible"] else "false") + "\n")
     except Exception as exc:
         # Do not expose credentials, signed URLs, paths, or private plan data.
         r.emit("cleanup_stopped", stage_failed=stage, error_type=type(exc).__name__,

@@ -2,7 +2,7 @@ import json
 import pathlib
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import patch, Mock
 import runner as r
 import m2d_evidence_migrate as m
 
@@ -35,6 +35,26 @@ class RunnerTests(unittest.TestCase):
     def test_deadline(self):
         a=r.ReadOnlyAPI('token',10,clock=lambda:10)
         with self.assertRaises(r.QuotaStop):a.budget()
+    def test_transient_get_without_rate_headers_retries_once(self):
+        headers=[('X-RateLimit-Limit','1000'),('X-RateLimit-Remaining','900'),('X-RateLimit-Reset','100')]
+        def connection(status, hdr):
+            conn=Mock();resp=conn.getresponse.return_value
+            resp.status=status;resp.getheaders.return_value=hdr;resp.read.return_value=b'{}';resp.will_close=False
+            return conn
+        failing=connection(502,[]);success=connection(200,headers)
+        a=r.ReadOnlyAPI('token',100,clock=lambda:10,sleep=lambda _:None)
+        with patch.object(a,'budget'),patch.object(r.http.client,'HTTPSConnection',side_effect=[failing,success]) as factory:
+            self.assertEqual(a.get('/123')[0],200)
+            self.assertEqual(factory.call_count,2)
+            self.assertEqual(a.remaining,900)
+        a=r.ReadOnlyAPI('token',100,clock=lambda:10,sleep=lambda _:None)
+        with patch.object(a,'budget'),patch.object(r.http.client,'HTTPSConnection',side_effect=[connection(200,[]),connection(200,[])]) as factory:
+            with self.assertRaisesRegex(RuntimeError,'missing rate headers'):a.get('/123')
+            self.assertEqual(factory.call_count,2)
+        a=r.ReadOnlyAPI('token',100,clock=lambda:10,sleep=lambda _:None)
+        with patch.object(a,'budget'),patch.object(r.http.client,'HTTPSConnection',return_value=connection(429,[])) as factory:
+            with self.assertRaises(r.QuotaStop):a.get('/123')
+            self.assertEqual(factory.call_count,1)
     def test_select_batch(self):
         self.assertEqual(r.select_batch([{'bytes':9},{'bytes':5},{'bytes':1}],2,10),[{'bytes':9},{'bytes':1}])
     def test_same_source_family_is_metadata(self):
