@@ -3,7 +3,10 @@ on:
   pull_request:
     branches: [development]
     paths:
-      - 'tools/evidence_audit/**'
+      - 'tools/evidence_audit/retention_map.py'
+      - 'tools/evidence_audit/original_members.py'
+      - 'tools/evidence_audit/test_original_members.py'
+      - 'tools/evidence_audit/test_git_metadata_policy.py'
       - '.github/workflows/evidence-retention-map.yml'
 
 concurrency:
