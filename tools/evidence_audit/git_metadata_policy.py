@@ -37,6 +37,6 @@ def classify(item, index):
     for hit in hits:
         if hit.get("consumer") or hit.get("dependency_cue"):
             return "possible_consumer"
-        if (hit["source"], hit["sha256"], sha) not in index.commit_metadata:
+        if (hit["source"], hit["sha256"], sha) not in getattr(index, 'commit_metadata', set()):
             return "unclassified_reference"
     return "commit_metadata_only"
