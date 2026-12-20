@@ -72,7 +72,7 @@ def approved_plan(raw, digest):
     plan = json.loads(raw)
     require(plan["schema"] == c.SCHEMA and plan["state"] == "review_only"
             and plan["repo"] == r.REPO and (plan["inventory_complete"] is True or
-                (plan.get("scope") == "generated_current_asset_review_v1" and plan.get("scope_verified") is True)),
+                (plan.get("scope") in ("generated_current_asset_review_v1", c.FOCUS_SCOPE) and plan.get("scope_verified") is True)),
             "invalid plan")
     candidates = {}
     for item in plan["candidates"]:
@@ -80,6 +80,8 @@ def approved_plan(raw, digest):
         require(isinstance(i.get("name"), str) and not c.is_explicit_receipt(i["name"])
                 and c.is_visual_name(i["name"], i.get("run_id")),
                 "receipt or artifact outside visual scope")
+        if plan.get("scope") == c.FOCUS_SCOPE:
+            require(c.is_focus_name(i["name"], i.get("run_id")), "artifact outside focus scope")
         require(i["repo"] == r.REPO and re.fullmatch(r"[1-9][0-9]*", i["id"])
                 and i["id"] not in candidates, "invalid candidate")
         candidates[i["id"]] = item
@@ -167,7 +169,7 @@ def approved_proofs(root, drive, candidates):
 def revalidate(root, drive, approved, candidates):
     """Recheck only the approved identities against current repository state."""
     state = c.refs()
-    scoped = approved.get("scope") == "generated_current_asset_review_v1"
+    scoped = approved.get("scope") in ("generated_current_asset_review_v1", c.FOCUS_SCOPE)
     stalled = c.active_heads() if scoped else c.quiet()
     index = c.scan(root, state, [x["artifact"] for x in candidates.values()])
     proofs = approved_proofs(root, drive, candidates)
@@ -366,7 +368,7 @@ def execute(root, drive, api, plan_sha, run_id, attempt):
     require(state[r.REPO]["branches"]["main"] == os.environ["GITHUB_SHA"],
             "main changed during review")
     pending = [aid for aid in candidates if aid not in done and aid in allowed]
-    scoped = approved.get("scope") == "generated_current_asset_review_v1"
+    scoped = approved.get("scope") in ("generated_current_asset_review_v1", c.FOCUS_SCOPE)
     execution_guard(state, stalled, scoped, [allowed[aid] for aid in pending])
     # An archived visual artifact can originate from a failed run. Hold those
     # individually; they must never prevent eligible artifacts from progressing.
