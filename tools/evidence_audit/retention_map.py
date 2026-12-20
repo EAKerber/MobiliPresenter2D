@@ -28,6 +28,47 @@ def references(index, item):
                           "line_sha256": hit["sha256"]})
     return found
 
+def active_heads():
+    from urllib.request import Request, build_opener
+    from urllib.error import HTTPError, URLError
+    import github_readonly as g
+    active, complete = {}, True
+    opener = build_opener(g.NoRedirect())
+    own = os.environ["GITHUB_RUN_ID"]
+    for repo in c.REPOS:
+        for status in ("queued", "in_progress", "requested", "waiting", "pending"):
+            url = g.checked_url("https://api.github.com/repos/" + repo +
+                                "/actions/runs?status=" + status + "&per_page=100", repo)
+            seen, expected = set(), None
+            while url and len(seen) < 1000:
+                req = Request(url, headers={"Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                                           "Accept": "application/vnd.github+json",
+                                           "User-Agent": "MobiliPresenter2D-retention-map"})
+                try:
+                    with opener.open(req, timeout=30) as response:
+                        data = json.load(response)
+                        link = g.next_page(response.headers.get("Link", ""))
+                except (HTTPError, URLError, TimeoutError):
+                    complete = False
+                    break
+                if expected is None:
+                    expected = data["total_count"]
+                elif expected != data["total_count"]:
+                    complete = False
+                for run in data["workflow_runs"]:
+                    rid = str(run["id"])
+                    if rid in seen:
+                        complete = False
+                    seen.add(rid)
+                    if repo == r.REPO and rid == own:
+                        continue
+                    active[repo + ":" + rid] = {"head_sha": run["head_sha"]}
+                url = g.following_url(link, url, repo) if link else None
+            if url or expected != len(seen):
+                complete = False
+            emit("active_inventory", repo=repo, status=status, observed=len(seen), expected=expected)
+    return active, complete
+
 def main():
     api = r.ReadOnlyAPI(os.environ["GH_TOKEN"], time.time() + 5400)
     try:
@@ -35,7 +76,7 @@ def main():
     finally:
         api.close()
     state = c.refs()
-    active = c.active_heads()
+    active, active_complete = active_heads()
     emit("inventory", count=len(items), bytes=sum(x["bytes"] for x in items),
          scope="consolidated visual families", global_inventory_complete=False)
     with tempfile.TemporaryDirectory() as temp:
@@ -57,7 +98,7 @@ def main():
                     reason = "run_other_conclusion"
                 elif run.get("event") not in ("push", "pull_request"):
                     reason = "run_dispatch" if run.get("event") == "workflow_dispatch" else "run_other_event"
-            reason = reason or "requires_archive_and_original_verification"
+            reason = reason or ("requires_archive_and_original_verification" if active_complete else "active_inventory_incomplete")
             counts[reason] += 1
             sizes[reason] += item["bytes"]
             refs = references(index, item)
@@ -77,7 +118,7 @@ def main():
         if c.refs() != state:
             raise RuntimeError("references changed; discard this map")
         emit("summary", counts=dict(counts), bytes=dict(sizes),
-             tentative_batches=batches, deletion_authorized=False,
+             tentative_batches=batches, active_inventory_complete=active_complete, deletion_authorized=False,
              note="Existing cleanup must independently validate manifests, original ZIP members and run gates.")
 if __name__ == "__main__":
     main()
