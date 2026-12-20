@@ -248,7 +248,7 @@ def is_generated_review_name(name, run_id):
 def is_visual_name(name, run_id):
     if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
         return False
-    if is_generated_review_name(name, run_id):
+    if is_generated_review_name(name, run_id) or is_focus_name(name, run_id):
         return True
     return any(re.fullmatch(re.escape(f) + r'(?:-[a-z0-9_]+)*-' + re.escape(run_id), name, re.I)
                for f in VISUAL_FAMILIES)
@@ -298,7 +298,49 @@ def generated_review_members(manifest):
     return True
 
 
+FOCUS_SCOPE = 'generated_visual_families_v1'
+
+
+def is_focus_name(name, run_id):
+    if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
+        return False
+    return bool(re.fullmatch(r'variant-fidelity-' + re.escape(run_id) + r'(?:-[1-9][0-9]*)?', name)
+                or re.fullmatch(r'flow-layout-browser-' + re.escape(run_id), name))
+
+
+def focus_members(i, manifest):
+    # Only generated outputs with known layouts. Unknown or mixed members stay held.
+    members = manifest.get('members')
+    if not is_focus_name(i.get('name'), i.get('run_id')) or not isinstance(members, list) or not members:
+        return False
+    variant = i['name'].startswith('variant-fidelity-')
+    for member in members:
+        path = member.get('path') if isinstance(member, dict) else None
+        if not isinstance(path, str) or not path or '\\' in path:
+            return False
+        p = pathlib.PurePosixPath(path)
+        if p.is_absolute() or '..' in p.parts or {s.lower() for s in p.parts} & PROTECTED_PATH_PARTS:
+            return False
+        if any(is_explicit_receipt(s) for s in p.parts) or re.search(r'(?:^|[-_.])(logo|favicon|sprite|brand|icon)(?:[-_.]|$)', p.name, re.I):
+            return False
+        parts = p.parts
+        if variant:
+            valid = (path == 'manifest.json' or
+                     (len(parts) == 2 and parts[0] == 'rendered' and
+                      (p.suffix.lower() == '.png' or parts[1] == 'summary.json')))
+        else:
+            valid = (path in ('config-painted-backdrop.json.gz', 'result.json', 'visual-captures.json') or
+                     (len(parts) == 1 and p.suffix.lower() == '.png') or
+                     (len(parts) == 2 and parts[0] in ('flow-layout-review', 'buyer-v5-review') and
+                      (p.suffix.lower() == '.png' or parts[1] in ('result.json', 'visual-captures.json'))))
+        if not valid:
+            return False
+    return True
+
+
 def eligible_members(i, manifest):
+    if is_focus_name(i.get('name'), i.get('run_id')):
+        return focus_members(i, manifest)
     if is_generated_review_name(i['name'], i['run_id']):
         return generated_review_members(manifest)
     return visual_members(manifest)
@@ -307,7 +349,7 @@ def eligible_members(i, manifest):
 def hold_reason(i,row,state,stalled,index,cutoff):
     if is_explicit_receipt(i['name']):return 'explicit_receipt'
     if date(i['created_at'])>=cutoff:return 'recent'
-    if not is_generated_review_name(i['name'], i['run_id']) and not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
+    if not is_generated_review_name(i['name'], i['run_id']) and not is_focus_name(i['name'], i['run_id']) and not re.fullmatch(r'[A-Za-z][A-Za-z0-9_-]*-'+re.escape(i['run_id']),i['name']):return 'nonconventional_name'
     if not is_visual_name(i['name'], i['run_id']):return 'outside_visual_scope'
     for snap in state.values():
         if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
@@ -400,7 +442,7 @@ def active_heads():
     return active
 
 
-def scoped_inventory(api):
+def scoped_inventory(api, focus=False):
     # Artifact pagination can change while unrelated CI runs publish outputs.
     # A partial listing is safe for discovery only. Every selected ID is
     # independently fetched and pinned before publication and before DELETE.
@@ -413,10 +455,12 @@ def scoped_inventory(api):
             if row.get('expired'):
                 continue
             name = row.get('name', '')
-            if not name.startswith('current-asset-review-'):
+            prefixes = ('variant-fidelity-', 'flow-layout-browser-') if focus else ('current-asset-review-',)
+            if not name.startswith(prefixes):
                 continue
             i = r.identity(row)
-            if not is_generated_review_name(i['name'], i['run_id']):
+            matches = is_focus_name(i['name'], i['run_id']) if focus else is_generated_review_name(i['name'], i['run_id'])
+            if not matches:
                 continue
             if i['id'] in found:
                 need(r.same_source(found[i['id']], i), 'conflicting source identity')
@@ -446,7 +490,7 @@ def hydrate_generated(root, drive, selected):
     return len(paths), sum(remote[p] for p in paths)
 
 
-def prepare_generated(root, drive, api, selected):
+def prepare_generated(root, drive, api, selected, focus=False):
     start = dt.datetime.now(dt.timezone.utc)
     cutoff = start - dt.timedelta(days=HISTORY_DAYS)
     state = refs()
@@ -466,7 +510,8 @@ def prepare_generated(root, drive, api, selected):
             manifest = m.read_manifest(p)
             need(r.same_source(i, manifest['artifact']) and manifest['restore_scope'] == RESTORE_SCOPE,
                  'unexpected restore contract')
-            if not reason and not generated_review_members(manifest):
+            members_ok = focus_members(i, manifest) if focus else generated_review_members(manifest)
+            if not reason and not members_ok:
                 reason = 'protected_or_mixed_members'
         if reason:
             if reason == 'operational_or_unclear_reference':
@@ -485,7 +530,7 @@ def prepare_generated(root, drive, api, selected):
         status, _, raw = api.get('/' + i['id'])
         need(status == 200 and r.same_source(i, r.identity(json.loads(raw))), 'artifact identity changed')
     need(refs() == state, 'references changed before execution')
-    return {'schema': SCHEMA, 'scope': 'generated_current_asset_review_v1',
+    return {'schema': SCHEMA, 'scope': FOCUS_SCOPE if focus else 'generated_current_asset_review_v1',
             'state': 'review_only', 'deletion_authorized': False, 'repo': r.REPO,
             'main_sha': os.environ['GITHUB_SHA'], 'created_at': start.isoformat(),
             'refs': state, 'stalled_incidents': active, 'inventory_complete': False,
@@ -555,7 +600,10 @@ def main():
     api=r.ReadOnlyAPI(os.environ['GH_TOKEN'],time.time()+r.WORK_SECONDS)
     stage='preflight_inventory'
     try:
-        selected = scoped_inventory(api)
+        scope = os.environ.get('REVIEW_SCOPE', 'current')
+        need(scope in ('current', 'variant-flow'), 'invalid review scope')
+        focus = scope == 'variant-flow'
+        selected = scoped_inventory(api, focus)
         need(selected, 'no generated review artifacts found')
         r.emit('scoped_preflight', count=len(selected))
         stage='discover_folder'
@@ -568,7 +616,7 @@ def main():
         n,size=r.private_call(hydrate_generated,root,drive,selected)
         r.emit('manifests_read',manifests=n,manifest_bytes=size)
         stage='review_preparation'
-        plan=prepare_generated(root,drive,api,selected)
+        plan=prepare_generated(root,drive,api,selected,focus)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
         dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
         def publish():

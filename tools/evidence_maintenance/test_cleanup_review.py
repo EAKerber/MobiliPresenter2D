@@ -58,6 +58,17 @@ class CleanupReviewTests(unittest.TestCase):
             self.assertFalse(c.visual_members({'members': [{'path': 'screenshots/ok.png'},
                                 {'path': folder + '/capture.png'}]}), folder)
 
+    def test_focus_members_require_generated_paths(self):
+        variant = {**self.i, 'name': 'variant-fidelity-' + self.i['run_id']}
+        flow = {**self.i, 'name': 'flow-layout-browser-' + self.i['run_id']}
+        def manifest(*paths):
+            return {'members': [{'path': p} for p in paths]}
+        self.assertTrue(c.focus_members(variant, manifest('manifest.json', 'rendered/case.png', 'rendered/summary.json')))
+        self.assertTrue(c.focus_members(flow, manifest('flow-layout-review/modules.png', 'buyer-v5-review/result.json')))
+        for path in ('public/site.png', 'reference/base.png', 'receipt.json', '../escape.png', 'unknown.json'):
+            self.assertFalse(c.focus_members(flow, manifest(path)), path)
+        self.assertFalse(c.is_focus_name('variant-fidelity-receipt-' + self.i['run_id'], self.i['run_id']))
+
     def test_no_age_hold_with_current_policy(self):
         now = dt.datetime.now(dt.timezone.utc)
         cutoff = now - dt.timedelta(days=c.HISTORY_DAYS)
