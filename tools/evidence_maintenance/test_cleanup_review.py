@@ -58,6 +58,16 @@ class CleanupReviewTests(unittest.TestCase):
             self.assertFalse(c.visual_members({'members': [{'path': 'screenshots/ok.png'},
                                 {'path': folder + '/capture.png'}]}), folder)
 
+    def test_no_age_hold_with_current_policy(self):
+        now = dt.datetime.now(dt.timezone.utc)
+        cutoff = now - dt.timedelta(days=c.HISTORY_DAYS)
+        recent = {**self.i, 'created_at': (now - dt.timedelta(minutes=1)).isoformat()}
+        self.assertEqual(c.HISTORY_DAYS, 0)
+        self.assertIsNone(c.hold_reason(recent, {}, self.state, {}, self.index, cutoff))
+        self.state[c.r.REPO]['branches']['main'] = recent['head_sha']
+        self.assertEqual(c.hold_reason(recent, {}, self.state, {}, self.index, cutoff),
+                         'current_head_or_open_pr')
+
     def test_unreferenced_review_candidate(self):
         self.assertIsNone(c.hold_reason(self.i,{},self.state,{},self.index,self.cutoff))
     def test_recent_current_open_stalled_held(self):

@@ -45,6 +45,11 @@ on:
         description: Optional deployed URL for a smoke test
         required: false
         type: string
+      publish_review:
+        description: Publish keyboard screenshots for manual review
+        required: false
+        default: false
+        type: boolean
 permissions:
   contents: read
 jobs:
@@ -80,7 +85,7 @@ jobs:
           NODE_PATH: /tmp/keyboard-browser-tools/node_modules
         run: FLOW_LAYOUT_URL="$KEYBOARD_BROWSER_URL" node tests/ci/ux04-geometry-focus-v5.cjs /tmp/ux04-geometry-focus
       - name: Save keyboard review
-        if: always()
+        if: ${{ failure() || cancelled() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: keyboard-browser-${{ github.run_id }}
