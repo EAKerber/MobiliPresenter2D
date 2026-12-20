@@ -71,7 +71,7 @@ def active_heads():
 
 def semantic_references(index, item):
     import re
-    seen, direct, executable, counts = set(), [], [], collections.Counter()
+    seen, direct, executable, head_code, counts = set(), [], [], [], collections.Counter()
     for kind, key in zip(("artifact_id", "artifact_name", "run_id", "head_sha"), c.artifact_tokens(item)):
         for hit in index.hits.get(key, []):
             source = hit["source"]
@@ -95,11 +95,13 @@ def semantic_references(index, item):
             counts[kind + "/" + category] += 1
             record = {"kind": kind, "source": source, "consumer": hit["consumer"],
                       "dependency": hit["dependency_cue"], "historical": hit["historical"]}
+            if kind == "head_sha" and category in ("workflow", "code", "test"):
+                head_code.append(record)
             if kind != "head_sha" and category in ("workflow", "code"):
                 direct.append(record)
             if category in ("workflow", "code") and hit["consumer"]:
                 executable.append(record)
-    return {"counts": dict(counts), "direct_code": direct, "consumer_code": executable}
+    return {"counts": dict(counts), "direct_code": direct, "consumer_code": executable, "head_code": head_code}
 
 def main():
     api = r.ReadOnlyAPI(os.environ["GH_TOKEN"], time.time() + 5400)
