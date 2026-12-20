@@ -12,6 +12,7 @@ import time
 sys.path.insert(0, str(pathlib.Path(".audit-baseline/tools/evidence_maintenance").resolve()))
 import cleanup_review as c
 import runner as r
+from git_metadata_policy import metadata_index, classify
 
 def emit(stage, **values):
     print(json.dumps({"stage": stage, **values}, sort_keys=True), flush=True)
@@ -114,6 +115,7 @@ def main():
     emit("inventory", count=len(items), bytes=sum(x["bytes"] for x in items),
          scope="consolidated visual families", global_inventory_complete=False)
     with tempfile.TemporaryDirectory() as temp:
+        c.References = metadata_index(c.References)
         index = c.scan(pathlib.Path(temp), state, items)
         counts = collections.Counter()
         sizes = collections.Counter()
@@ -122,6 +124,12 @@ def main():
         for item in sorted(items, key=lambda x: (-x["bytes"], int(x["id"]))):
             reason = c.hold_reason(item, None, state, active, index, dt.datetime.now(dt.timezone.utc))
             run = None
+            if reason == "operational_or_unclear_reference":
+                policy = classify(item, index)
+                if policy == "commit_metadata_only":
+                    reason = None
+                else:
+                    reason = policy
             if reason is None:
                 run = c.gh(r.REPO, "actions/runs/" + item["run_id"])
                 if run.get("head_sha") != item["head_sha"] or str(run.get("id")) != item["run_id"]:
