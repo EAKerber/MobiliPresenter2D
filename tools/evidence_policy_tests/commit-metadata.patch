@@ -1,0 +1,36 @@
+diff --git a/tools/evidence_maintenance/cleanup_review.py b/tools/evidence_maintenance/cleanup_review.py
+--- a/tools/evidence_maintenance/cleanup_review.py
++++ b/tools/evidence_maintenance/cleanup_review.py
+@@ -12,7 +12,10 @@
+ import sys
+ import tempfile
+ import time
+-import zipfile
++import zipfile
++
++sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'evidence_audit'))
++from git_metadata_policy import metadata_index, classify as classify_commit_metadata
+ 
+ import github_readonly as github_http
+ import runner as r
+@@ -163,7 +166,7 @@
+         return {k:sorted(self.hits.get(k,[]),key=lambda h:(h['source'],h['line'],h['sha256'])) for k in artifact_tokens(i)}
+ 
+ def scan(root,state,identities):
+-    index=References(identities)
++    index=metadata_index(References)(identities)
+     for repo,snap in state.items():
+         work=root/repo.split('/')[1]
+         work.mkdir()
+@@ -499,7 +502,10 @@
+     if not is_visual_name(i['name'], i['run_id']):return 'outside_visual_scope'
+     for snap in state.values():
+         if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
+-    if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
++    if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
++    # A structured architecture commit field alone is not an artifact consumer.
++    # All identity, active-head, member and original/Drive checks still apply.
++    if classify_commit_metadata(i, index) == 'commit_metadata_only':return None
+     if is_generated_review_name(i['name'], i['run_id']):
+         return 'operational_or_unclear_reference' if index.generated_blockers(i) else None
+     if is_focus_name(i['name'], i['run_id']) or browser_family(i['name'], i['run_id']) or additional_family(i['name'], i['run_id']):
