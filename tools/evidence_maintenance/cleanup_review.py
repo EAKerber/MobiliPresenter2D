@@ -20,7 +20,7 @@ import m2d_evidence_migrate as m
 P = pathlib.Path
 REPOS = (r.REPO, m.DESIGN)
 SCHEMA = 'm2d-cleanup-review/1'
-HISTORY_DAYS = 7
+HISTORY_DAYS = 0  # No age-based hold; identity, references and recovery still required.
 RESTORE_SCOPE = 'Exact member names and bytes; not original ZIP envelope, order of directories, timestamps or metadata.'
 # Minimum historical baseline; newer immutable receipts are discovered and validated.
 RECEIPTS = {49452103597:1,49456874303:4,49525731156:4,49541524816:4,49566462048:2}
