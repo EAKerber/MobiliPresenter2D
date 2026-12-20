@@ -49,3 +49,4 @@ jobs:
         run: python3 tools/evidence_maintenance/dispatch_approved.py
 
 # Review diagnostics are limited to fixed stage names and error codes.
+# Accept GitHub numeric repository pagination links through canonical reconstruction.

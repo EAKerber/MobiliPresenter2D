@@ -31,6 +31,12 @@ class GitHubReads(unittest.TestCase):
         self.assertEqual(g.get('a/b', 'issues?per_page=100', 'secret', paginated=True, opener=client), [1, 2])
         self.assertEqual(len(client.requests), 2)
 
+    def test_numeric_repository_pagination(self):
+        client = Client([Response([1], '<https://api.github.com/repositories/123/issues?page=2>; rel="next"'), Response([2])])
+        self.assertEqual(g.get('a/b', 'issues?state=all&per_page=100', 'secret', paginated=True, opener=client), [1, 2])
+        self.assertEqual(client.requests[1].full_url,
+                         'https://api.github.com/repos/a/b/issues?state=all&per_page=100&page=2')
+
     def test_hostile_link(self):
         client = Client([Response([], '<https://evil.example/repos/a/b/issues>; rel="next"')])
         with self.assertRaisesRegex(RuntimeError, 'pagination URL'):
@@ -39,7 +45,7 @@ class GitHubReads(unittest.TestCase):
 
     def test_cycle(self):
         client = Client([Response([], '<https://api.github.com/repos/a/b/issues>; rel="next"')])
-        with self.assertRaisesRegex(RuntimeError, 'pagination incomplete'):
+        with self.assertRaisesRegex(RuntimeError, 'pagination URL'):
             g.get('a/b', 'issues', 'secret', paginated=True, opener=client)
 
     def test_http_error_sanitized(self):

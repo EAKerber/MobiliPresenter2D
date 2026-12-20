@@ -3,7 +3,7 @@ import json
 import re
 import time
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, parse_qsl, urlencode, urlsplit, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 
@@ -27,6 +27,32 @@ def checked_url(url, repo):
             or parsed.fragment):
         raise RuntimeError('invalid GitHub pagination URL')
     return url
+
+
+
+def following_url(link, current, repo):
+    # GitHub may emit /repositories/<numeric-id>/ links. Never send credentials
+    # to the supplied URL. Rebuild the next request from the original endpoint.
+    target, source = urlsplit(link), urlsplit(current)
+    if target.scheme != 'https' or target.netloc != 'api.github.com' or target.fragment:
+        raise RuntimeError('invalid GitHub pagination URL')
+    prefix = '/repos/' + repo + '/'
+    if not source.path.startswith(prefix):
+        raise RuntimeError('invalid GitHub pagination URL')
+    endpoint = source.path[len(prefix):]
+    named = target.path.lower() == source.path.lower()
+    numeric = re.fullmatch(r'/repositories/[1-9][0-9]*/' + re.escape(endpoint), target.path)
+    if not (named or numeric):
+        raise RuntimeError('invalid GitHub pagination URL')
+    previous = dict(parse_qsl(source.query, keep_blank_values=True))
+    next_values = parse_qs(target.query).get('page', [])
+    if len(next_values) != 1 or not next_values[0].isdigit():
+        raise RuntimeError('invalid GitHub pagination URL')
+    page = int(next_values[0])
+    if page != int(previous.get('page', '1')) + 1:
+        raise RuntimeError('GitHub pagination incomplete')
+    previous['page'] = str(page)
+    return checked_url(urlunsplit(source._replace(query=urlencode(previous))), repo)
 
 
 def get(repo, path, token, *, paginated=False, opener=None):
@@ -67,5 +93,5 @@ def get(repo, path, token, *, paginated=False, opener=None):
             raise RuntimeError('GitHub paginated response is not a list')
         pages.extend(data)
         following = next_page(link)
-        url = checked_url(following, repo) if following else None
+        url = following_url(following, url, repo) if following else None
     return pages
