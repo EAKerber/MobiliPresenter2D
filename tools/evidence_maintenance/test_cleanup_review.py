@@ -69,6 +69,50 @@ class CleanupReviewTests(unittest.TestCase):
             self.assertFalse(c.focus_members(flow, manifest(path)), path)
         self.assertFalse(c.is_focus_name('variant-fidelity-receipt-' + self.i['run_id'], self.i['run_id']))
 
+    def test_flow_fixture_proof_is_exact_and_family_scoped(self):
+        flow = {**self.i, 'name': 'flow-layout-browser-' + self.i['run_id']}
+        variant = {**self.i, 'name': 'variant-fidelity-' + self.i['run_id']}
+        fixtures = [{'path': path, 'sha256': proof[0], 'size': proof[1]}
+                    for path, proof in c.FLOW_FIXTURE_PROOF.items()]
+        def manifest(entries):
+            return {'members': entries}
+        visual = {'path': 'flow-layout-review/modules.png'}
+        self.assertTrue(c.focus_members(flow, manifest([visual, *fixtures])))
+        self.assertTrue(c.eligible_members(flow, manifest([visual, *fixtures])))
+        self.assertFalse(c.focus_members(variant, manifest(fixtures)))
+        self.assertFalse(c.focus_members(flow, manifest([visual, *fixtures[:-1]])))
+        self.assertFalse(c.focus_members(flow, manifest([visual, *fixtures, fixtures[0]])))
+        for field, value in [('sha256', '0' * 64), ('size', 0), ('path', 'data/admin-authored-v5.json')]:
+            changed = [{**fixtures[0], field: value}, *fixtures[1:]]
+            self.assertFalse(c.focus_members(flow, manifest([visual, *changed])))
+        for protected in ('receipt.json', 'public/site.png', 'admin-authored-v5-commercial-defaults.json'):
+            self.assertFalse(c.focus_members(flow, manifest([visual, *fixtures, {'path': protected}])))
+
+    def test_browser_scope_exact_output_paths(self):
+        for family, paths in c.BROWSER_OUTPUT_PATHS.items():
+            artifact = {**self.i, 'name': family + '-' + self.i['run_id']}
+            members = [{'path': path} for path in paths]
+            self.assertTrue(c.is_visual_name(artifact['name'], artifact['run_id']))
+            self.assertTrue(c.browser_members(artifact, {'members': members}))
+            self.assertTrue(c.eligible_members(artifact, {'members': members}))
+            for path in ('receipt.json', 'reference/one.png', 'public/site.png', 'unknown.json', '../escape.png'):
+                self.assertFalse(c.browser_members(artifact, {'members': members + [{'path': path}]}))
+            self.assertFalse(c.browser_members(artifact, {'members': members + members[:1]}))
+        self.assertFalse(c.browser_family('summary-pricing-1234', '123'))
+        self.assertFalse(c.browser_family('summary-pricing-receipt-123', '123'))
+
+    def test_browser_inventory_does_not_expand_earlier_scopes(self):
+        names = ('current-asset-review-123', 'variant-fidelity-123', 'flow-layout-browser-123',
+                 'mobile-browser-123', 'summary-pricing-123', 'stone-browser-123',
+                 'summary-pricing-receipt-123', 'stone-browser-1234')
+        rows = [{'id': str(i), 'name': name, 'run_id': '123'} for i, name in enumerate(names, 1)]
+        api = Mock()
+        api.page.return_value = {'artifacts': rows}
+        with patch.object(c.r, 'identity', side_effect=lambda row: row):
+            self.assertEqual([x['name'] for x in c.scoped_inventory(api)], list(names[:1]))
+            self.assertEqual([x['name'] for x in c.scoped_inventory(api, focus=True)], list(names[1:3]))
+            self.assertEqual([x['name'] for x in c.scoped_inventory(api, browser_scope=True)], list(names[3:6]))
+
     def test_no_age_hold_with_current_policy(self):
         now = dt.datetime.now(dt.timezone.utc)
         cutoff = now - dt.timedelta(days=c.HISTORY_DAYS)
@@ -148,3 +192,4 @@ class CleanupReviewTests(unittest.TestCase):
             folder.assert_not_called()
             hydrate.assert_not_called()
             api.return_value.close.assert_called_once()
+
