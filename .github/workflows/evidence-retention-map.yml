@@ -6,6 +6,10 @@ on:
       - 'tools/evidence_audit/**'
       - '.github/workflows/evidence-retention-map.yml'
 
+concurrency:
+  group: evidence-retention-map-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
   actions: read
