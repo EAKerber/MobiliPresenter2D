@@ -75,7 +75,7 @@ def semantic_references(index, item):
     for kind, key in zip(("artifact_id", "artifact_name", "run_id", "head_sha"), c.artifact_tokens(item)):
         for hit in index.hits.get(key, []):
             source = hit["source"]
-            match = re.match(r"^([^@]+)@([0-9a-f]{40}):(.+):(\\d+)$", source)
+            match = re.match(r"^([^@]+)@([0-9a-f]{40}):(.+):(\d+)$", source)
             if match:
                 repo, sha, path, line = match.groups()
                 suffix = pathlib.PurePosixPath(path).suffix.lower()
