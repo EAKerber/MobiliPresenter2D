@@ -69,6 +69,38 @@ def active_heads():
             emit("active_inventory", repo=repo, status=status, observed=len(seen), expected=expected)
     return active, complete
 
+def semantic_references(index, item):
+    import re
+    seen, direct, executable, counts = set(), [], [], collections.Counter()
+    for kind, key in zip(("artifact_id", "artifact_name", "run_id", "head_sha"), c.artifact_tokens(item)):
+        for hit in index.hits.get(key, []):
+            source = hit["source"]
+            match = re.match(r"^([^@]+)@([0-9a-f]{40}):(.+):(\\d+)$", source)
+            if match:
+                repo, sha, path, line = match.groups()
+                suffix = pathlib.PurePosixPath(path).suffix.lower()
+                category = ("workflow" if path.startswith(".github/workflows/") else
+                            "code" if suffix in {".py", ".js", ".mjs", ".cjs", ".ts", ".tsx", ".ps1", ".sh", ".yml", ".yaml"} else
+                            "test" if path.startswith("tests/") else
+                            "data" if suffix == ".json" else "document")
+                if path.startswith("tests/"):
+                    category = "test"
+                identity = (kind, repo, path, line)
+            else:
+                category = "discussion"
+                identity = (kind, source)
+            if identity in seen:
+                continue
+            seen.add(identity)
+            counts[kind + "/" + category] += 1
+            record = {"kind": kind, "source": source, "consumer": hit["consumer"],
+                      "dependency": hit["dependency_cue"], "historical": hit["historical"]}
+            if kind != "head_sha" and category in ("workflow", "code"):
+                direct.append(record)
+            if category in ("workflow", "code") and hit["consumer"]:
+                executable.append(record)
+    return {"counts": dict(counts), "direct_code": direct, "consumer_code": executable}
+
 def main():
     api = r.ReadOnlyAPI(os.environ["GH_TOKEN"], time.time() + 5400)
     try:
@@ -102,6 +134,8 @@ def main():
             counts[reason] += 1
             sizes[reason] += item["bytes"]
             refs = references(index, item)
+            if reason == "operational_or_unclear_reference":
+                emit("semantic_map", id=item["id"], bytes=item["bytes"], **semantic_references(index, item))
             emit("artifact_map", id=item["id"], name=item["name"], bytes=item["bytes"],
                  run_id=item["run_id"], reason=reason,
                  run_event=run.get("event") if run else None,
