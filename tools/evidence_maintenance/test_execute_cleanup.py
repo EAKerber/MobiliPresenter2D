@@ -21,11 +21,36 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(e.failure_code(RuntimeError("other active workflow")), "concurrent_workflow")
         self.assertEqual(e.failure_code(RuntimeError("secret token 123")), "unclassified")
 
+    def test_browser_scope_rejects_other_families(self):
+        candidate = item()
+        p = plan([candidate])
+        p['inventory_complete'] = False
+        p['scope_verified'] = True
+        p['scope'] = e.c.BROWSER_SCOPE
+        raw = e.m.canonical(p)
+        with self.assertRaises(RuntimeError):
+            e.approved_plan(raw, e.m.sha_bytes(raw))
+        candidate['artifact']['name'] = 'summary-pricing-123'
+        raw = e.m.canonical(p)
+        self.assertEqual(len(e.approved_plan(raw, e.m.sha_bytes(raw))[1]), 1)
+
     def test_plan_is_bound_to_exact_bytes(self):
         raw = e.m.canonical(plan([item()]))
         self.assertEqual(len(e.approved_plan(raw, e.m.sha_bytes(raw))[1]), 1)
         with self.assertRaises(RuntimeError):
             e.approved_plan(raw + b" ", e.m.sha_bytes(raw))
+
+    def test_browser_scope_revalidation_uses_active_heads(self):
+        from pathlib import Path
+        p = plan([])
+        p['scope'] = e.c.BROWSER_SCOPE
+        with mock.patch.object(e.c, 'refs', return_value={}), \
+             mock.patch.object(e.c, 'active_heads', return_value={}) as active, \
+             mock.patch.object(e.c, 'quiet', side_effect=AssertionError('wrong concurrency guard')), \
+             mock.patch.object(e.c, 'scan'), \
+             mock.patch.object(e, 'approved_proofs', return_value={}):
+            self.assertEqual(e.revalidate(Path('.'), None, p, {})[0], {})
+            self.assertEqual(active.call_count, 2)
 
     def test_explicit_receipt_plan_rejected(self):
         candidate = item()
@@ -217,3 +242,4 @@ class CleanupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

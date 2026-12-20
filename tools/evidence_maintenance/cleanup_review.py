@@ -28,9 +28,9 @@ STALLED = {47899716814,47899717081,47899703635}
 TOKEN = re.compile(r'(?<![A-Za-z0-9_])(?:[a-fA-F0-9]{40}|[0-9]{8,})(?![A-Za-z0-9_])')
 LEGACY = re.compile(r'[0-9]{8,}|[a-fA-F0-9]{40}')
 NAME = re.compile(r'(?<![\w-])[A-Za-z][A-Za-z0-9_-]*-[0-9]+(?![\w-])')
-OP = re.compile(r'\b(download-artifact|gh\s+run\s+download|gh\s+api|curl|wget|rclone|fetch|hydrate|required|requires|must|obrigat[oó]ri[oa]|depend[eê]ncia|consumer|consumidor|workflow_dispatch|restore|recover|recuperar|baixar|reutilizar|pendente|pending|todo|fixme)\b',re.I)
-CUE = re.compile(r'artifact|artefato|\.zip\b|screenshot|captura|visual|diagn[oó]stic|download|image|imagem|proof|evid[eê]ncia|evidence|receipt|recibo',re.I)
-PAST = re.compile(r'\b(merged|validated|passed|completed|closed|historical|archived|retired|superseded|observed|conclu[ií]d[oa]|validado|aprovado|integrado|hist[oó]ric[oa]|encerrado)\b',re.I)
+OP = re.compile(r'\b(download-artifact|gh\s+run\s+download|gh\s+api|curl|wget|rclone|fetch|hydrate|required|requires|must|obrigat[o�]ri[oa]|depend[e�]ncia|consumer|consumidor|workflow_dispatch|restore|recover|recuperar|baixar|reutilizar|pendente|pending|todo|fixme)\b',re.I)
+CUE = re.compile(r'artifact|artefato|\.zip\b|screenshot|captura|visual|diagn[o�]stic|download|image|imagem|proof|evid[e�]ncia|evidence|receipt|recibo',re.I)
+PAST = re.compile(r'\b(merged|validated|passed|completed|closed|historical|archived|retired|superseded|observed|conclu[i�]d[oa]|validado|aprovado|integrado|hist[o�]ric[oa]|encerrado)\b',re.I)
 CONSUMER = re.compile(r'download-artifact|gh\s+run\s+download|gh\s+api[^\n]*(?:actions/artifacts|actions/runs)|actions/(?:artifacts|runs)/[^\s]+/(?:zip|artifacts)|artifact[^\n]{0,40}(?:download|restore|hydrate)', re.I)
 ARCHIVAL = re.compile(r'(^|/)(archive|archives|historical|history|handover|handovers|receipts)(/|$)|(^|/)HANDOVER[_-]',re.I)
 DOC = {'.md','.mdx','.rst','.txt'}
@@ -240,6 +240,54 @@ PROTECTED_PATH_PARTS = {
 }
 
 
+BROWSER_SCOPE = 'generated_browser_families_v1'
+# Exact member paths observed in archived outputs of named historical test workflows.
+BROWSER_OUTPUT_PATHS = {
+    'stone-browser': {
+        '01-skirting-off-mdf.png',
+        '02-skirting-on-stone.png',
+        '03-viewer-shared-scene.png',
+        'result.json',
+    },
+    'mobile-browser': {
+        'glass-occlusion-review/glass-all.png',
+        'glass-occlusion-review/glass-module-02-off.png',
+        'glass-occlusion-review/glass-module-05-off.png',
+        'glass-occlusion-review/glass-modules-02-05-on.png',
+        'glass-occlusion-review/test.json',
+        'mobile-browser-review/home-hero-phone-1024.png',
+        'mobile-browser-review/home-hero-phone-1366.png',
+        'mobile-browser-review/home-hero-phone-390.png',
+        'mobile-browser-review/home-hero-phone-516.png',
+        'mobile-browser-review/home-hero-phone-geometry.json',
+        'mobile-browser-review/mobile-interactions.png',
+        'mobile-browser-review/result.json',
+        'mobile-browser-review/stacked-pip.png',
+        'mobile-browser-review/ui-theme-browser-review.json',
+    },
+    'summary-pricing': {
+        'result.json',
+        'summary-pricing.png',
+    },
+}
+
+
+def browser_family(name, run_id):
+    if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
+        return None
+    return next((f for f in BROWSER_OUTPUT_PATHS if name == f + '-' + run_id), None)
+
+
+def browser_members(i, manifest):
+    family = browser_family(i.get('name'), i.get('run_id'))
+    members = manifest.get('members')
+    if not family or not isinstance(members, list) or not members:
+        return False
+    paths = [member.get('path') if isinstance(member, dict) else None for member in members]
+    return (all(isinstance(path, str) and path in BROWSER_OUTPUT_PATHS[family] for path in paths)
+            and len(set(paths)) == len(paths))
+
+
 def is_generated_review_name(name, run_id):
     return (isinstance(name, str) and isinstance(run_id, str) and
             bool(re.fullmatch(r'current-asset-review-' + re.escape(run_id) + r'(?:-[1-9][0-9]*)?', name, re.I)))
@@ -248,7 +296,7 @@ def is_generated_review_name(name, run_id):
 def is_visual_name(name, run_id):
     if not isinstance(name, str) or not isinstance(run_id, str) or not re.fullmatch(r'[1-9][0-9]*', run_id):
         return False
-    if is_generated_review_name(name, run_id) or is_focus_name(name, run_id):
+    if is_generated_review_name(name, run_id) or is_focus_name(name, run_id) or browser_family(name, run_id):
         return True
     return any(re.fullmatch(re.escape(f) + r'(?:-[a-z0-9_]+)*-' + re.escape(run_id), name, re.I)
                for f in VISUAL_FAMILIES)
@@ -308,12 +356,32 @@ def is_focus_name(name, run_id):
                 or re.fullmatch(r'flow-layout-browser-' + re.escape(run_id), name))
 
 
+# Exact generated Admin V5 fixtures audited across five historical Flow Layout runs.
+# Path alone is insufficient: changed bytes and partial fixture sets remain held.
+FLOW_FIXTURE_PROOF = {
+    'admin-authored-v5.json': ('72a6cfaa0f4fd07c14b070afd307ce54fcae69c0c51f24094973f519de506d51', 27076),
+    'admin-authored-v5-rules.json': ('c37a724fe923531529a2747e9eada679c042ecc737ea523f4c0f985ef6d5105b', 27585),
+    'admin-authored-v5-hierarchy.json': ('c490170b715c0b3568c4ab9831082e23849ba3fd949373b7506167b453724c9f', 27140),
+}
+
+
 def focus_members(i, manifest):
     # Only generated outputs with known layouts. Unknown or mixed members stay held.
     members = manifest.get('members')
     if not is_focus_name(i.get('name'), i.get('run_id')) or not isinstance(members, list) or not members:
         return False
     variant = i['name'].startswith('variant-fidelity-')
+    fixtures = {}
+    for member in members:
+        if not isinstance(member, dict):
+            return False
+        path = member.get('path')
+        if isinstance(path, str) and path in FLOW_FIXTURE_PROOF:
+            if variant or path in fixtures:
+                return False
+            fixtures[path] = (member.get('sha256'), member.get('size'))
+    if fixtures and fixtures != FLOW_FIXTURE_PROOF:
+        return False
     for member in members:
         path = member.get('path') if isinstance(member, dict) else None
         if not isinstance(path, str) or not path or '\\' in path:
@@ -329,7 +397,8 @@ def focus_members(i, manifest):
                      (len(parts) == 2 and parts[0] == 'rendered' and
                       (p.suffix.lower() == '.png' or parts[1] == 'summary.json')))
         else:
-            valid = (path in ('config-painted-backdrop.json.gz', 'result.json', 'visual-captures.json') or
+            valid = (path in fixtures or
+                     path in ('config-painted-backdrop.json.gz', 'result.json', 'visual-captures.json') or
                      (len(parts) == 1 and p.suffix.lower() == '.png') or
                      (len(parts) == 2 and parts[0] in ('flow-layout-review', 'buyer-v5-review') and
                       (p.suffix.lower() == '.png' or parts[1] in ('result.json', 'visual-captures.json'))))
@@ -339,6 +408,8 @@ def focus_members(i, manifest):
 
 
 def eligible_members(i, manifest):
+    if browser_family(i.get('name'), i.get('run_id')):
+        return browser_members(i, manifest)
     if is_focus_name(i.get('name'), i.get('run_id')):
         return focus_members(i, manifest)
     if is_generated_review_name(i['name'], i['run_id']):
@@ -442,7 +513,7 @@ def active_heads():
     return active
 
 
-def scoped_inventory(api, focus=False):
+def scoped_inventory(api, focus=False, browser_scope=False):
     # Artifact pagination can change while unrelated CI runs publish outputs.
     # A partial listing is safe for discovery only. Every selected ID is
     # independently fetched and pinned before publication and before DELETE.
@@ -455,11 +526,13 @@ def scoped_inventory(api, focus=False):
             if row.get('expired'):
                 continue
             name = row.get('name', '')
-            prefixes = ('variant-fidelity-', 'flow-layout-browser-') if focus else ('current-asset-review-',)
+            prefixes = (tuple(f + '-' for f in BROWSER_OUTPUT_PATHS) if browser_scope else
+                        ('variant-fidelity-', 'flow-layout-browser-') if focus else ('current-asset-review-',))
             if not name.startswith(prefixes):
                 continue
             i = r.identity(row)
-            matches = is_focus_name(i['name'], i['run_id']) if focus else is_generated_review_name(i['name'], i['run_id'])
+            matches = (browser_family(i['name'], i['run_id']) if browser_scope else
+                       is_focus_name(i['name'], i['run_id']) if focus else is_generated_review_name(i['name'], i['run_id']))
             if not matches:
                 continue
             if i['id'] in found:
@@ -490,7 +563,7 @@ def hydrate_generated(root, drive, selected):
     return len(paths), sum(remote[p] for p in paths)
 
 
-def prepare_generated(root, drive, api, selected, focus=False):
+def prepare_generated(root, drive, api, selected, focus=False, browser_scope=False):
     start = dt.datetime.now(dt.timezone.utc)
     cutoff = start - dt.timedelta(days=HISTORY_DAYS)
     state = refs()
@@ -510,7 +583,8 @@ def prepare_generated(root, drive, api, selected, focus=False):
             manifest = m.read_manifest(p)
             need(r.same_source(i, manifest['artifact']) and manifest['restore_scope'] == RESTORE_SCOPE,
                  'unexpected restore contract')
-            members_ok = focus_members(i, manifest) if focus else generated_review_members(manifest)
+            members_ok = (browser_members(i, manifest) if browser_scope else
+                          focus_members(i, manifest) if focus else generated_review_members(manifest))
             if not reason and not members_ok:
                 reason = 'protected_or_mixed_members'
         if reason:
@@ -530,7 +604,7 @@ def prepare_generated(root, drive, api, selected, focus=False):
         status, _, raw = api.get('/' + i['id'])
         need(status == 200 and r.same_source(i, r.identity(json.loads(raw))), 'artifact identity changed')
     need(refs() == state, 'references changed before execution')
-    return {'schema': SCHEMA, 'scope': FOCUS_SCOPE if focus else 'generated_current_asset_review_v1',
+    return {'schema': SCHEMA, 'scope': BROWSER_SCOPE if browser_scope else FOCUS_SCOPE if focus else 'generated_current_asset_review_v1',
             'state': 'review_only', 'deletion_authorized': False, 'repo': r.REPO,
             'main_sha': os.environ['GITHUB_SHA'], 'created_at': start.isoformat(),
             'refs': state, 'stalled_incidents': active, 'inventory_complete': False,
@@ -601,9 +675,10 @@ def main():
     stage='preflight_inventory'
     try:
         scope = os.environ.get('REVIEW_SCOPE', 'current')
-        need(scope in ('current', 'variant-flow'), 'invalid review scope')
+        need(scope in ('current', 'variant-flow', 'browser-large'), 'invalid review scope')
         focus = scope == 'variant-flow'
-        selected = scoped_inventory(api, focus)
+        browser_scope = scope == 'browser-large'
+        selected = scoped_inventory(api, focus, browser_scope)
         need(selected, 'no generated review artifacts found')
         r.emit('scoped_preflight', count=len(selected))
         stage='discover_folder'
@@ -616,7 +691,7 @@ def main():
         n,size=r.private_call(hydrate_generated,root,drive,selected)
         r.emit('manifests_read',manifests=n,manifest_bytes=size)
         stage='review_preparation'
-        plan=prepare_generated(root,drive,api,selected,focus)
+        plan=prepare_generated(root,drive,api,selected,focus,browser_scope)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
         dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
         def publish():
@@ -638,3 +713,4 @@ def main():
     return 0
 
 if __name__=='__main__':sys.exit(main())
+
