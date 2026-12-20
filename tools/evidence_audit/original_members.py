@@ -29,7 +29,7 @@ def member_fingerprint(path, item):
                 raise ValueError("unsafe member")
             data = m.get_member(archive, entry)
             members[entry.filename] = (hashlib.sha256(data).hexdigest(), len(data))
-    if not members or not c.eligible_members(item, {"members": [{"path": p} for p in members]}):
+    if not members or not c.eligible_members(item, {"members": [{"path": p, "sha256": h, "size": n} for p, (h, n) in members.items()]}):
         raise ValueError("outside eligible member scope")
     raw = json.dumps(sorted(members.items()), ensure_ascii=True, separators=(",", ":")).encode()
     return hashlib.sha256(raw).hexdigest()
