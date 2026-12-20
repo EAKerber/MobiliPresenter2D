@@ -47,3 +47,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PLAN_SHA256: ${{ steps.review.outputs.plan_sha256 }}
         run: python3 tools/evidence_maintenance/dispatch_approved.py
+
+# Review diagnostics are limited to fixed stage names and error codes.
