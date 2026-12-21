@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "2554381bfe315e1195e3912e72d1dad29efcb3ebaede47f75c6189ffac48075c"
+      "sha256": "0314a3d7cf17ac990b9908fc3c6fb13b66c66a09e67a659d7957a347c3557104"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 2,
     "javascriptTextSourceRecordsNeedsFlowReview": 38,
     "javascriptTextSourceRecordsDiagnostic": 37,
-    "javascriptTextSourceRecordsWithSinkLinks": 143,
-    "javascriptTextSourceSinkLinks": 144,
+    "javascriptTextSourceRecordsWithSinkLinks": 144,
+    "javascriptTextSourceSinkLinks": 145,
     "javascriptTextSourceRecordsWithFailureFallbacks": 17,
     "javascriptTextSourceFailureFallbackLinks": 17,
     "javascriptTextSourceRoles": {
@@ -38279,7 +38279,7 @@
         "user-visible-viewer-copy",
         "catalog-copy-to-viewer"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-video-iframe-title",
       "useStatus": "active",
       "consumerEvidence": [
         "The fixed title names the institutional video iframe on Home and in the compiled How it works page."
@@ -38296,7 +38296,20 @@
         "/viewer/"
       ],
       "sourceSha256": "e2dce21faf1446c9ea4489ffc7a618f5e88086d60062a20aef2224e0e4d9ec67",
-      "id": "e28a5d3a88711190"
+      "id": "e28a5d3a88711190",
+      "consumerRefs": [
+        {
+          "sinkId": "98864e4bfd303e0f",
+          "source": "app/landing/landing.js",
+          "line": 136,
+          "sink": "property:title",
+          "expression": "window.CASA_UI_COPY.video.presentationTitle",
+          "routeConsumers": [
+            "/"
+          ],
+          "flow": "bounded-catalog-copy-to-video-iframe-title"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",

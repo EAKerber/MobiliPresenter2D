@@ -279,7 +279,7 @@ const knownCatalogSourcePaths = new Map([
       path: ["video", "presentationTitle"], role: "video-title", binding: "uiCopy.video",
       evidence: "The fixed title names the institutional video iframe on Home and in the compiled How it works page.",
       target: {
-        source: "app/landing/landing.js", line: 125, sink: "property:title",
+        source: "app/landing/landing.js", line: 136, sink: "property:title",
         expression: "window.CASA_UI_COPY.video.presentationTitle",
         flow: "bounded-catalog-copy-to-video-iframe-title",
       },
