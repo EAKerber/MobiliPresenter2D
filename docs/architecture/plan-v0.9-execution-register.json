@@ -3492,6 +3492,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/home-hero-phone-geometry-browser.cjs; app/landing/landing.js; .github/workflows/mobile-browser.yml",
+          "sha": "4a4f2c0119f3f5be508e30801735c9c8acccc830",
+          "detail": "O controlador L3 do vídeo da Home recupera a capa após silêncio da API ou do player, libera nova tentativa e ignora callbacks antigos. Chromium local confirmou os dois timeouts e a reprodução subsequente. Outros controladores e revisão assistiva seguem pendentes."
+        },
+        {
           "source": "app/admin/admin.js and tests/admin-v5-save-browser.cjs",
           "sha": "bf5679b8fc21feb2bdddd28f724bd3ad44615aa2",
           "detail": "Admin material control updates now restore the operated control and its disclosure after rendering. Existing native browser save test covers keyboard focus and expanded targets. Other controllers and assistive technology review remain open."
@@ -4139,6 +4144,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/home-hero-phone-geometry-browser.cjs; app/landing/landing.js; .github/workflows/mobile-browser.yml",
+          "sha": "4a4f2c0119f3f5be508e30801735c9c8acccc830",
+          "detail": "O gate mobile mantém medidas e recibo JSON em cada execução. As quatro capturas da arte da Home são opcionais por publish_review, como no restante da revisão visual; o teste Chromium local passou sem gerar PNG."
+        },
+        {
           "source": ".github/workflows/branch-hygiene-bounded.yml",
           "sha": "5ee1c8e9e1463aec72e154da8c1c4108be82ce29",
           "detail": [
@@ -4193,6 +4203,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs; app/landing/landing.js; .github/workflows/mobile-browser.yml",
+          "sha": "4a4f2c0119f3f5be508e30801735c9c8acccc830",
+          "detail": "Chromium local confirmou recuperação do botão Reproduzir após API/player silenciosos e rejeição de callbacks antigos. A prova é de interação sintética e não substitui revisão com tecnologia assistiva real."
+        },
         {
           "source": "app/admin/admin.js and tests/admin-v5-save-browser.cjs",
           "sha": "bf5679b8fc21feb2bdddd28f724bd3ad44615aa2",

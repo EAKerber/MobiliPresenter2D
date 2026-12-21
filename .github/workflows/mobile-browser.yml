@@ -82,6 +82,7 @@ jobs:
       - name: Verify home hero phone screen alignment
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review
       - name: Verify theme controls across all shells
         if: env.CI_LOCAL_V5_BROWSER_TARGET == '1'

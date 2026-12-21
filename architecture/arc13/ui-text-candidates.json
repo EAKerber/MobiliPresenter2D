@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "2554381bfe315e1195e3912e72d1dad29efcb3ebaede47f75c6189ffac48075c"
+      "sha256": "0314a3d7cf17ac990b9908fc3c6fb13b66c66a09e67a659d7957a347c3557104"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -648,7 +648,7 @@
     },
     {
       "source": "app/landing/landing.js",
-      "line": 190,
+      "line": 207,
       "column": 7,
       "kind": "javascript-excluded-sink",
       "sink": "property:alt",
@@ -657,11 +657,11 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 197,
+      "line": 214,
       "column": 73,
       "kind": "javascript-excluded-sink",
       "sink": "property:alt",
@@ -670,11 +670,11 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 289,
+      "line": 306,
       "column": 7,
       "kind": "javascript-excluded-sink",
       "sink": "property:alt",
@@ -683,7 +683,7 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1"
     },
     {
       "source": "app/viewer/viewer.js",
@@ -33964,7 +33964,7 @@
     },
     {
       "source": "app/landing/landing.js",
-      "line": 125,
+      "line": 136,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:title",
@@ -33981,12 +33981,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "45b6bf9a7915bdd9"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "98864e4bfd303e0f"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 191,
+      "line": 208,
       "column": 56,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34003,12 +34003,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "9b899532c2b4e13b"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "570478d2f390987d"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 198,
+      "line": 215,
       "column": 52,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34026,12 +34026,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "aa2aa9feebe68fc6"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "1c2b5ede876093e2"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 239,
+      "line": 256,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:alt",
@@ -34048,12 +34048,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "075f27c3779c727f"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "829be9e02cf01abd"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 248,
+      "line": 265,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34070,12 +34070,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "7c90a4630b68f1ef"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "1deca2b767a6eae8"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 249,
+      "line": 266,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34092,12 +34092,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "5461c18a293f643f"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "35cf822eb2981299"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 255,
+      "line": 272,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34117,12 +34117,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "f0d298a98c0c69ed"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "4efbbbe02ec04ef0"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 292,
+      "line": 309,
       "column": 55,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34139,12 +34139,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "af63282df000ee2a"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "a0d07d45c9697686"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 293,
+      "line": 310,
       "column": 52,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -34161,12 +34161,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "23956a45f90ec056"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "3fed8942430f072c"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 301,
+      "line": 318,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -34185,8 +34185,8 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "e902554e879621e8"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "b426fe439bd0935f"
     },
     {
       "source": "app/viewer/index.html",
@@ -38299,9 +38299,9 @@
       "id": "e28a5d3a88711190",
       "consumerRefs": [
         {
-          "sinkId": "45b6bf9a7915bdd9",
+          "sinkId": "98864e4bfd303e0f",
           "source": "app/landing/landing.js",
-          "line": 125,
+          "line": 136,
           "sink": "property:title",
           "expression": "window.CASA_UI_COPY.video.presentationTitle",
           "routeConsumers": [
@@ -50954,7 +50954,7 @@
     },
     {
       "source": "app/landing/landing.js",
-      "line": 96,
+      "line": 94,
       "column": 28,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -50981,12 +50981,12 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "e1525706d94f11bb"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "9c91a47951eb5536"
     },
     {
       "source": "app/landing/landing.js",
-      "line": 215,
+      "line": 232,
       "column": 46,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -51013,8 +51013,8 @@
       "routeConsumers": [
         "/"
       ],
-      "sourceSha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a",
-      "id": "b440248eeafb8af4"
+      "sourceSha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1",
+      "id": "67b416297b1d074d"
     },
     {
       "source": "app/viewer/data.js",
@@ -52238,7 +52238,7 @@
     },
     {
       "path": "app/landing/landing.js",
-      "sha256": "d73246395601e3156b2ef797e1b7947390026cff03ded498a7ce35604f44820a"
+      "sha256": "daec70c41e99ac4fca170a87b57df4ff6d405a62a5efeab4190837587da591d1"
     },
     {
       "path": "app/tools/v5-publication-preflight.js",

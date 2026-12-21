@@ -382,6 +382,64 @@ async function verifyHeroVideoRecovery(browser, origin) {
   console.log("HOME_HERO_VIDEO_RECOVERY_PASS");
 }
 
+// A silent API or player must release the poster and allow another attempt.
+async function verifySilentHeroRecovery(browser, origin) {
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  let loads = 0;
+  try {
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin === origin) return route.continue();
+      if (url.origin === "https://www.youtube.com" && url.pathname === "/iframe_api") {
+        loads++;
+        return route.fulfill({ contentType: "application/javascript", body: loads === 1 ? "" :
+          `window.__m2dPlayers = []; window.YT = { PlayerState: { PLAYING: 1 },
+           Player: function(frame, options) {
+             const player = { events: options.events, destroy() { frame.remove(); } };
+             window.__m2dPlayers.push(player); return player;
+           }}; window.onYouTubeIframeAPIReady();` });
+      }
+      if (url.origin === "https://www.youtube-nocookie.com")
+        return route.fulfill({ contentType: "text/html", body: "<!doctype html><title>Test player</title>" });
+      return route.abort();
+    });
+    await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => {
+      const set = window.setTimeout.bind(window);
+      window.__m2dTimeouts = {};
+      window.setTimeout = (callback, delay, ...args) => {
+        if (delay === 12000 || delay === 20000) {
+          window.__m2dTimeouts[delay] = () => callback(...args);
+          return set(callback, 60000, ...args);
+        }
+        return set(callback, delay, ...args);
+      };
+    });
+    const poster = page.locator("#heroPhonePoster");
+    await poster.click();
+    await page.waitForFunction(() => Boolean(window.__m2dTimeouts[12000]));
+    await page.evaluate(() => window.__m2dTimeouts[12000]());
+    await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+    assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "stalled API is removed");
+    await poster.click();
+    await page.waitForFunction(() => window.__m2dPlayers?.length === 1);
+    await page.evaluate(() => window.__m2dTimeouts[20000]());
+    await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
+    assert.equal(await page.locator("#heroPhoneMedia iframe").count(), 0, "stalled player is removed");
+    await poster.click();
+    await page.waitForFunction(() => window.__m2dPlayers?.length === 2);
+    await page.evaluate(() => {
+      const [oldPlayer, current] = window.__m2dPlayers;
+      current.events.onStateChange({ data: 1 });
+      oldPlayer.events.onError({ target: oldPlayer });
+    });
+    assert.equal(await page.locator("#heroPhoneMedia.is-playing iframe").count(), 1, "retry remains playing");
+    assert.equal(loads, 2, "successful API is reused");
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   await fs.promises.mkdir(reportDir, { recursive: true });
   const origin = await startServer();
@@ -389,6 +447,7 @@ async function main() {
   const results = [];
   try {
     await verifyHeroVideoRecovery(browser, origin);
+    await verifySilentHeroRecovery(browser, origin);
     await verifyHeroActionHover(browser, origin);
     for (const width of [390, 516, 1024, 1366]) {
       const page = await browser.newPage({
@@ -554,9 +613,11 @@ async function main() {
         assert.ok(measured.player.width >= 200 && measured.player.height >= 200,
           context + " YouTube viewport is below the documented 200px minimum: " + JSON.stringify(measured));
 
-        await page.locator(".hero-art").screenshot({
-          path: path.join(reportDir, "home-hero-phone-" + width + ".png")
-        });
+        if (process.env.M2D_CAPTURE_REVIEW === "1") {
+          await page.locator(".hero-art").screenshot({
+            path: path.join(reportDir, "home-hero-phone-" + width + ".png")
+          });
+        }
         if (width === 390) {
           const title = await page.evaluate(() => {
             window.YT = { Player: function () {}, PlayerState: { PLAYING: 1 } };
