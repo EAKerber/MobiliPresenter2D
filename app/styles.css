@@ -144,7 +144,12 @@ button:focus-visible, input:focus-visible {
 #sceneHotspots { z-index: 860; }
 #selectionFrame { z-index: 900; }
 .scene-hotspot:hover::after, .scene-hotspot:focus-visible::after { border-color: rgba(226, 201, 145, .85); background: rgba(226, 201, 145, .11); }
-.scene-hotspot:focus-visible { outline: 0; }
+.scene-hotspot:focus-visible {
+  outline: 3px solid var(--accent-strong);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 7px var(--background);
+}
+#sceneHotspots:focus-within { z-index: 901; }
 .scene-hotspot__tag {
   border: 1px solid rgba(226, 201, 145, .8);
   border-radius: 50%;

@@ -3978,6 +3978,11 @@
           "source": "app/core/scene-component.js",
           "sha": "c00bff1c326e4700eef9a602a82f1c900c5b4ae2",
           "detail": "Os hotspots de Configurador e Viewer agora anunciam a ação de selecionar o módulo, usando o catálogo pt-BR compartilhado. O teste do renderer real verifica o nome acessível e o estado de seleção. A revisão por tecnologia assistiva permanece separada."
+        },
+        {
+          "source": "app/styles.css; tests/keyboard-browser.cjs",
+          "sha": "22d9cfe8247ed3363562b138747cb96b74c9be0f",
+          "detail": "O Configurador distingue foco de seleção nos hotspots com contorno e fundo local, acima do quadro selecionado. Chromium local confirmou foco visível nos temas claro e escuro. O teste de teclado existente verifica o estilo computado. O Viewer mantém sua variante contextual."
         }
       ],
       "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."
@@ -5037,6 +5042,11 @@
           "source": "app/core/scene-component.js",
           "sha": "c00bff1c326e4700eef9a602a82f1c900c5b4ae2",
           "detail": "Os hotspots de Configurador e Viewer agora anunciam a ação de selecionar o módulo, usando o catálogo pt-BR compartilhado. O teste do renderer real verifica o nome acessível e o estado de seleção. A revisão por tecnologia assistiva permanece separada."
+        },
+        {
+          "source": "app/styles.css; tests/keyboard-browser.cjs",
+          "sha": "22d9cfe8247ed3363562b138747cb96b74c9be0f",
+          "detail": "O Configurador distingue foco de seleção nos hotspots com contorno e fundo local, acima do quadro selecionado. Chromium local confirmou foco visível nos temas claro e escuro. O teste de teclado existente verifica o estilo computado. O Viewer mantém sua variante contextual."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
@@ -5099,6 +5109,11 @@
           "source": "tests/flow-layout-browser.cjs",
           "sha": "1518f6fd15633091a9a999c6247652be2ce8d72c",
           "detail": "A fixture V5 local comprova display, visibilidade, área e ausência de overflow horizontal do painel de acabamentos, amostras, puxadores, pacotes e toggle de rodapé nos perfis side-rail, stacked e compact. O teste existente preserva os contratos semânticos e de estado. A prova CSSOM é limitada à fixture local."
+        },
+        {
+          "source": "app/styles.css; tests/keyboard-browser.cjs",
+          "sha": "22d9cfe8247ed3363562b138747cb96b74c9be0f",
+          "detail": "O Configurador distingue foco de seleção nos hotspots com contorno e fundo local, acima do quadro selecionado. Chromium local confirmou foco visível nos temas claro e escuro. O teste de teclado existente verifica o estilo computado. O Viewer mantém sua variante contextual."
         }
       ],
       "nextAction": "Ampliar a verificação dos componentes restantes por contrato e perfil, preservando as regras de negócio. Promover a prova CSSOM seletivamente após o gate do head."
