@@ -470,7 +470,7 @@
       }),
       moduleDetail: Object.freeze({
         emptyScene: "Selecione um módulo na cena para abrir sua ficha.",
-        selected: "Ficha selecionada: {title}",
+        selected: "Ficha selecionada: {title}", focusAria: "Recorte isolado de {title}",
         close: "Fechar detalhes do módulo",
         priceLabel: "Valor atual na simulação",
         panelPrice: "Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.",
