@@ -154,7 +154,7 @@ test("failed bootstrap can be retried within the same session", async () => {
 test("private menu distinguishes failed Identity from an anonymous session", async () => {
   const source = readFileSync(new URL("../app/core/private-navigation.js", import.meta.url), "utf8");
   const start = source.indexOf("    async function currentSession()");
-  const end = source.indexOf("    syncFromAuth(null);", start);
+  const end = source.indexOf("\n    }", start) + "\n    }".length;
   assert.ok(start >= 0 && end > start);
   const create = new Function("getUser", "fetch", source.slice(start, end) + ";return currentSession;");
   const response = (authenticated) => async () => ({ ok: true, json: async () => ({ authenticated, email: "fixture@example.test" }) });
