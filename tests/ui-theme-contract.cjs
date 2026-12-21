@@ -83,6 +83,16 @@ for (const file of shells) {
   assert(!html.includes('aria-hidden="true">▱</span>'), file + " no fake mark");
 }
 const themeCSS = read("app/ui-theme.css");
+// MD-010: the two pre-extraction rules in parent 94560aa9 were identical.
+// Source blobs: admin 81b115d4a15409d5c46ba5590a19ef587d785a0,
+// Config eb346a41ad91f6dc53875cb954e9018fdc1dd713. Extracted by be7b279b.
+const legacyHiddenRule = ".visually-hidden { position:absolute!important; width:1px!important; height:1px!important; padding:0!important; margin:-1px!important; overflow:hidden!important; clip:rect(0,0,0,0)!important; white-space:nowrap!important; border:0!important; }";
+const currentHiddenRule = themeCSS.match(/\.visually-hidden\s*\{[^}]*\}/)?.[0];
+assert.equal(currentHiddenRule, legacyHiddenRule,
+  "shared utility preserves the exact declarations of both pre-extraction consumers");
+assert.equal((themeCSS.match(/\.visually-hidden\s*\{/g) || []).length, 1, "shared utility has one owner");
+assert(!read("app/admin/admin.css").includes(".visually-hidden {") && !read("app/styles.css").includes(".visually-hidden {"),
+  "route styles do not duplicate the shared utility");
 const navCSS = read("app/landing/landing.css");
 assert(navCSS.includes('.site-header nav a[aria-current="page"]'), "shared active navigation styling");
 for (const file of ["app/index.html", "app/about/index.html", "app/how-it-works/index.html"]) {
