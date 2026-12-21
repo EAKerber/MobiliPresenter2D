@@ -6,6 +6,7 @@ the original SHA. This script never writes or calls a network endpoint.
 """
 from __future__ import annotations
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -22,7 +23,7 @@ EXPECTED = {
 }
 
 def git(*args: str) -> str:
-    process = subprocess.run(["git", *args], capture_output=True, text=True)
+    process = subprocess.run(["git", *args], capture_output=True, text=True, encoding="utf-8")
     if process.returncode:
         raise RuntimeError("GIT_FAILED " + " ".join(args) + " " + process.stderr[:250])
     return process.stdout.strip()
@@ -63,11 +64,35 @@ def verify() -> dict:
     require(bool(main_sep and main_end_sep), "HISTORICAL_FULLSCREEN_SCOPE_BOUNDARY_MISSING")
     normalized_main_first = main_before + "    [shared fullscreen control]\n  }\n" + main_after
 
+    # The public controller may now resolve the same editorial strings from
+    # the catalog. Accept only the exact mapping and byte-equivalent values
+    # of the pinned historical explanation table.
+    catalog = json.loads(subprocess.check_output(
+        ["node", "-e", "process.stdout.write(JSON.stringify(require('./app/core/ui-copy.js').publicPages.howItWorks))"],
+        text=True, encoding="utf-8"))
+    keys = ["escala", "coletivas", "producao", "chapas", "engenharia", "retrabalho"]
+    headings = ["h3CompraEmEscala", "h3ComprasColetivas", "h3ProducaoPlanejada",
+                "h3AproveitamentoDeMaterial", "h3EngenhariaJaEstudada", "h3MenosRetrabalho"]
+    legacy_rows = re.findall(r"    (\w+):\['([^']*)','([^']*)'\]", trailing)
+    require([row[0] for row in legacy_rows] == keys, "LEGACY_EDITORIAL_TABLE_CHANGED")
+    for (key, title, description), heading in zip(legacy_rows, headings):
+        require(catalog["editorial"][heading] == title and catalog["economyDetails"][key] == description,
+                "CATALOG_EDITORIAL_VALUE_DRIFT:" + key)
+    mapped_table = "\n" + ",\n".join(
+        "    " + key + ":[copy.editorial." + heading + ",copy.economyDetails." + key + "]"
+        for key, heading in zip(keys, headings)) + "\n  };"
+    catalog_binding = "  const copy=window.CASA_UI_COPY.publicPages.howItWorks;\n"
+
     # Verify the same scoped behavior at both the candidate and live main,
     # not equality of unrelated files or a moving whole-repository SHA.
     def verify_page_handler(page_js: str, label: str) -> None:
         prefix, boundary, explanation = page_js.partition(split)
         require(boundary == split, label + ":EXPLANATION_SECTION_MISSING")
+        if catalog_binding in prefix:
+            require(prefix.count(catalog_binding) == 1, label + ":CATALOG_BINDING_COUNT")
+            prefix = prefix.replace(catalog_binding, "", 1)
+            require(explanation.startswith(mapped_table), label + ":CATALOG_MAPPING_DRIFT")
+            explanation = trailing.split("\n  };", 1)[0] + "\n  };" + explanation[len(mapped_table):]
         require(prefix.count(shared_fullscreen_start) == 1 and prefix.count(shared_fullscreen_end) == 1,
                 label + ":LOC005_SHARED_FULLSCREEN_BINDING_DRIFT")
         before, start_sep, after = prefix.partition(shared_fullscreen_start)
