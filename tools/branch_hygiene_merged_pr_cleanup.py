@@ -209,16 +209,22 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
                 return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
             raise
         fresh_inventory = retry_inventory
-    write_pin_marker(
-        key, "done", repository, "merged-pr-cleanup", operation_identity,
-        run_id or "", trusted, pin,
-    )
     # delete_exact_ref already verifies the exact post-delete inventory.
-    mark_applied(
-        key, repository, "merged-pr-cleanup", operation_identity, run_id or "", trusted
-    )
     expected = {name: value for name, value in fresh_inventory.items() if name != branch}
     receipt.update(deleted=True,readback="PASS",unrelatedRefDrift=actual != expected)
+    try:
+        write_pin_marker(
+            key, "done", repository, "merged-pr-cleanup", operation_identity,
+            run_id or "", trusted, pin,
+        )
+        mark_applied(
+            key, repository, "merged-pr-cleanup", operation_identity, run_id or "", trusted
+        )
+    except RuntimeError:
+        # Preserve the verified deletion even when a final marker fails.
+        receipt.update(status="FAIL", result="DELETED_RECEIPT_PENDING")
+        receipt_path.write_text(json.dumps(receipt, indent=2)+"\n", encoding="utf-8")
+        raise
     return finish("DELETED",remaining=len(actual))
 
 

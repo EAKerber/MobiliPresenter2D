@@ -65,5 +65,43 @@ class AnnotatedTagIdentityTests(unittest.TestCase):
             self.assertIn(f"object {commit_sha}", tag_object)
 
 
+class MarkerRetryTests(unittest.TestCase):
+    def test_retry_only_after_absent_readback(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from tools import branch_hygiene_consumption as markers
+        key = "a" * 64
+        sha = "b" * 40
+        identity = {"number": 1}
+        expected = {
+            "schemaVersion": markers.SCHEMA, "key": key, "repository": "owner/repo",
+            "flow": "test", "identity": identity, "runId": "123", "commitSha": sha,
+            "stage": "applied",
+        }
+        with patch.object(markers, "read_marker", side_effect=[None, None, expected]), \
+             patch.object(markers, "create_annotated_tag"), patch.object(markers, "_git"), \
+             patch.object(markers.time, "sleep") as delay, \
+             patch.object(markers.subprocess, "run", side_effect=[
+                 SimpleNamespace(returncode=1), SimpleNamespace(returncode=0)
+             ]) as push:
+            self.assertEqual(markers.write_marker(key, "applied", "owner/repo", "test",
+                                                  identity, "123", sha), expected)
+            self.assertEqual(push.call_count, 2)
+            delay.assert_called_once()
+            self.assertIn("--force-with-lease=", push.call_args.args[0][2])
+
+    def test_conflicting_readback_is_never_retried(self):
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from tools import branch_hygiene_consumption as markers
+        with patch.object(markers, "read_marker", side_effect=[None, {"stage": "other"}]), \
+             patch.object(markers, "create_annotated_tag"), patch.object(markers, "_git"), \
+             patch.object(markers.subprocess, "run", return_value=SimpleNamespace(returncode=1)) as push:
+            with self.assertRaisesRegex(RuntimeError, "CONSUMPTION_MARKER_CREATE_FAILED:applied"):
+                markers.write_marker("a" * 64, "applied", "owner/repo", "test",
+                                     {"number": 1}, "123", "b" * 40)
+            self.assertEqual(push.call_count, 1)
+
+
 if __name__ == "__main__":
     unittest.main()

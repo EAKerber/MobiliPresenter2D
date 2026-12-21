@@ -7500,6 +7500,11 @@
         {
           "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_archive.py",
           "detail": "A execução pós-merge da #1143 excluiu a ref e falhou na leitura por divergência do inventário. A reexecução autorizada confirmou ALREADY_ABSENT. A limpeza de uma única ref agora aceita alterações em refs alheias após o push somente quando o alvo está ausente; os controles anteriores e a limpeza em lote permanecem estritos. Testes locais cobrem criação concorrente e recriação do alvo."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013",
+          "sha": "11f2fc263d94562d9cd51971e0a184a126dd8baa",
+          "detail": "A higiene da #1164 removeu a ref autorizada com readback confirmado, mas falhou ao criar o marcador final applied. Os marcadores anteriores permanecem. A correção candidata repete uma vez somente após leitura confirmar ausência, preserva conflitos e grava o recibo de exclusão verificada mesmo se o marcador final falhar. 104 testes locais passaram; falta observar a execução hospedada do executor atualizado."
         }
       ],
       "nextAction": "Verificar o próximo recibo pós-merge e manter a série histórica inativa sob revisão própria."
@@ -7569,6 +7574,11 @@
           "source": "GitHub Actions merged PR hygiene runs 50783199688, 50781252049 e 50782747378",
           "sha": "bde6e96b5c749aa71ce6525c44aa0ba431e0472c",
           "detail": "Após a correção do executor, os três recibos retornaram DELETED e readback PASS para seus heads exatos. A regra de proteção de tags permaneceu ativa."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013",
+          "sha": "11f2fc263d94562d9cd51971e0a184a126dd8baa",
+          "detail": "A higiene da #1164 removeu a ref autorizada com readback confirmado, mas falhou ao criar o marcador final applied. Os marcadores anteriores permanecem. A correção candidata repete uma vez somente após leitura confirmar ausência, preserva conflitos e grava o recibo de exclusão verificada mesmo se o marcador final falhar. 104 testes locais passaram; falta observar a execução hospedada do executor atualizado."
         }
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
