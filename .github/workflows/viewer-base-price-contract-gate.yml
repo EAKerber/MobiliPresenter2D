@@ -34,6 +34,12 @@ on:
       - 'app/tools/test-v5-normal-save.js'
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'tests/public-module-projection.test.cjs'
+      - 'tests/dom-v5-authority-boundary.test.cjs'
+      - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'app/core/published-buyer-projection.js'
+      - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/configuration.mjs'
+      - 'netlify/access/identity-policy.mjs'
       - 'tests/ci/viewer-base-price-trigger-contract.test.cjs'
       - 'package.json'
       - 'package-lock.json'
@@ -78,6 +84,12 @@ on:
       - 'app/tools/test-v5-normal-save.js'
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'tests/public-module-projection.test.cjs'
+      - 'tests/dom-v5-authority-boundary.test.cjs'
+      - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'app/core/published-buyer-projection.js'
+      - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/configuration.mjs'
+      - 'netlify/access/identity-policy.mjs'
       - 'tests/ci/viewer-base-price-trigger-contract.test.cjs'
       - 'package.json'
       - 'package-lock.json'
@@ -109,6 +121,7 @@ jobs:
       - run: node --test tests/viewer-base-price-publication.test.cjs tests/viewer-price-v5-save.test.cjs
       - run: node --test tests/ci/viewer-base-price-trigger-contract.test.cjs
       - run: node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs app/viewer/scene-adapters.test.mjs
+      - run: node --test tests/dom-v5-authority-boundary.test.cjs tests/buyer-configuration-endpoint.test.mjs
       - run: node app/tools/test-administration-v5.js && node app/tools/test-v5-normal-save.js && node app/tools/test-v5-endpoint-safety.js && node app/tools/test-public-modules-endpoint.js
       - run: node --check app/core/administration-v5.js && node --check app/core/public-module-projection.js && node --check netlify/functions/public-modules.mjs && node --check app/viewer/public-data.js && node --check app/viewer/scene-adapters.js && node --check app/viewer/viewer.js
       - run: npm install --no-audit --no-fund
