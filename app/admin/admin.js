@@ -1768,7 +1768,7 @@ async function showUser(user) {
       retry.disabled = true;
       let currentUser = null;
       try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
-      await showUser(currentUser);
+      if (runId === adminViewRun) await showUser(currentUser);
     }, { once: true });
     adminServiceError.append(document.createTextNode(" "), retry);
   }
