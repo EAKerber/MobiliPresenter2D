@@ -210,6 +210,18 @@ async function main() {
     const multiByteBody = JSON.stringify({ fixture: "é".repeat(33 * 1024) });
     assert.ok(multiByteBody.length < 64 * 1024 && new TextEncoder().encode(multiByteBody).byteLength > 64 * 1024);
     await rejectBody(multiByteBody, { status: 413, body: { error: "payload_too_large" } });
+    let cancelledStream = false;
+    const oversizedStream = new ReadableStream({
+      start(controller) { controller.enqueue(new Uint8Array(64 * 1024 + 1)); },
+      cancel() { cancelledStream = true; }
+    });
+    const streamedResponse = await endpoint.default(new Request("https://unit-test.invalid/api/configuration", {
+      method: "PUT", body: oversizedStream, duplex: "half"
+    }), previewContext);
+    assert.equal(streamedResponse.status, 413);
+    assert.deepEqual(await streamedResponse.json(), { error: "payload_too_large" });
+    assert.equal(cancelledStream, true);
+
     const disabled = await invoke("PUT", "/api/configuration", v5,
       previewContext, { "X-Configuration-Operation": "publish-v5-migration" });
     assert.equal(disabled.status, 410, "the one-time migration is permanently retired");
