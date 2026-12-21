@@ -1640,6 +1640,11 @@
           "source": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
           "sha": "690178860c8f926783c8db881104a9a01e018ee7",
           "detail": "Exact path→event→job→assertion crosswalk records the only confirmed overlap: both asset/variant workflows derive and render the same cases on intersecting paths. Candidate-specific approved-material, intake, provenance, mask and exposed-pixel checks remain distinct; Variant Fidelity provides its own focused review artifact. Existing exact PR runs prove both current development workflow blobs execute, but do not justify removal or consolidation. The semantic contrast gate is also now proven on development PR #864 exact head run 47044341718; the squash tree equals the tested candidate tree."
+        },
+        {
+          "source": "Product ARC-13 scanner anchor regression",
+          "sha": "2b48f2b9d55bba519868a62d4086015f01dad6c0",
+          "detail": "The mini-scene change shifted ten exact scanner anchors. The regenerated inventory restores bounded copy-to-sink links. The workflow provenance assertion and nine reviewed overlays pass locally against canonical Git bytes. Hosted rerun pending."
         }
       ],
       "nextAction": "Preserve candidate-assets and variant-fidelity as distinct gates. Consider their repeated render only after confirming whether either review artifact can be safely derived from the other; continue mapping the remaining critical workflows."
