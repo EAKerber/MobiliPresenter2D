@@ -1480,7 +1480,7 @@ async function loadSettings(runId) {
 
 document.querySelector(".admin-tabs").addEventListener("click", (event) => {
   const button = event.target.closest("[data-admin-tab]");
-  if (!button) return;
+  if (!button) return; refreshMaterialPresentation();
   document.querySelectorAll("[data-admin-tab]").forEach((tab) => {
     const active = tab === button;
     tab.classList.toggle("is-active", active);
@@ -1563,11 +1563,11 @@ finishesList.addEventListener("change", (event) => {
 materialsList.addEventListener("input", (event) => {
   const card = event.target.closest("[data-material-id]"); if (!card) return;
   const material = model.materials.find((item) => item.id === card.dataset.materialId); if (!material) return;
-  if (event.target.matches("[data-material-color]")) material.color = event.target.value;
-  if (event.target.matches("[data-material-label]")) material.label = event.target.value;
+  if (event.target.matches("[data-material-color]")) { material.color = event.target.value; updateMaterialPresentation(card, material); }
+  if (event.target.matches("[data-material-label]")) { material.label = event.target.value; updateMaterialPresentation(card, material); }
 });
 materialsList.addEventListener("change", (event) => {
-  const card = event.target.closest("[data-material-id]"); if (!card) return;
+  const card = event.target.closest("[data-material-id]"); if (!card || event.target.matches("[data-material-label],[data-material-color]")) return;
   const material = model.materials.find((item) => item.id === card.dataset.materialId); if (!material) return;
   if (event.target.matches("[data-material-texture]")) material.textureAsset = event.target.value;
   if (event.target.matches("[data-material-no-color]")) {
@@ -1585,10 +1585,10 @@ materialsList.addEventListener("change", (event) => {
 materialGroupsList.addEventListener("input", (event) => {
   const card = event.target.closest("[data-material-group-id]"); if (!card) return;
   const group = model.materialGroups.find((item) => item.id === card.dataset.materialGroupId); if (!group) return;
-  if (event.target.matches("[data-material-group-label]")) group.label = event.target.value;
+  if (event.target.matches("[data-material-group-label]")) { group.label = event.target.value; materialPresentationDirty = true; }
 });
 materialGroupsList.addEventListener("change", (event) => {
-  const card = event.target.closest("[data-material-group-id]");
+  const card = event.target.closest("[data-material-group-id]"); if (event.target.matches("[data-material-group-label]")) return;
   const group = model.materialGroups.find((item) => item.id === card?.dataset.materialGroupId);
   if (event.target.matches("[data-target-material]")) setMaterialTarget(event.target.dataset.materialId, event.target.dataset.targetMaterial, event.target.checked);
   if (event.target.matches("[data-handle-availability]")) {
@@ -2374,4 +2374,23 @@ function beginAdminView(user) {
     model = null;
   }
   return runId;
+}
+
+
+// Preserve the active control while editing. Refresh dependent labels when
+// switching Admin tabs, after the browser has completed the focus transition.
+let materialPresentationDirty = false;
+function updateMaterialPresentation(card, material) {
+  materialPresentationDirty = true;
+  card.querySelector("h2").textContent = material.label;
+  card.querySelector(".material-chip").style.backgroundColor = material.color || "transparent";
+  const preview = card.querySelector(".material-texture-preview");
+  if (preview) preview.alt = materialAvailabilityCopy.texturePreviewAlt.replace("{material}", () => material.label);
+}
+function refreshMaterialPresentation() {
+  if (!materialPresentationDirty || !model) return;
+  renderFinishes();
+  renderMaterialGroups();
+  renderPricing();
+  materialPresentationDirty = false;
 }
