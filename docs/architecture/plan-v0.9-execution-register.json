@@ -5850,6 +5850,11 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "app/app.js",
+          "sha": "60f61ee57da3bcdc816b6d354653f60be6891512",
+          "detail": "Fixed scroll callback receiving an Event as the profile. Compact automatic PiP now refreshes on scroll even when the sentinel jumps outside the viewport. Local V5 browser covers adjacent boundaries with controlled scroll and reduced motion; exact-head CI and destination promotion remain separate."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1158",
           "sha": "743ac94b0cf4a83b95ca839613927b25ece345a4",
           "detail": "A #1158 integrou em development a cobertura das fronteiras 700/701 e 1050/1051 com PiP aberto, movimento reduzido, foco e preservação de estado. O navegador local V5 passou sem capturas; a suíte só captura quando solicitada. Nenhuma alteração de runtime."
@@ -5895,7 +5900,7 @@
           "detail": "Redimensionamento móvel interrompido e ponteiro secundário foram corrigidos e publicados. O teste local usa eventos determinísticos para verificar captura, cancelamento e restauração. Deploy READY no SHA integrado."
         }
       ],
-      "nextAction": "Geometria e foco foram promovidos em #1012 e CSSOM de acabamentos em #1014. Validar o gate de pintura no head exato antes da promoção seletiva."
+      "nextAction": "Validate the scroll callback fix and adjacent PiP boundaries in the exact-head browser gate, then selectively promote the runtime and tests to main."
     },
     {
       "order": 95,

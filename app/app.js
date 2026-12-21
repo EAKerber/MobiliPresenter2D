@@ -2228,7 +2228,7 @@
     else if (profileChanged && !previousMode.available) mobileSceneIsMini = false;
     syncPinnedSceneUi();
   });
-  global.addEventListener("scroll", refreshMobileSceneDock, { passive: true });
+  global.addEventListener("scroll", () => refreshMobileSceneDock(), { passive: true });
 
   function syncFingerprint() {
     const value = fingerprint.computeFingerprint(scene, state);
