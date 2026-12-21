@@ -84,6 +84,7 @@ jobs:
       contents: write
       pull-requests: read
     steps:
+          retention-days: 14
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -119,3 +120,4 @@ jobs:
           path: /tmp/batch-receipt.json
           if-no-files-found: warn
 
+          retention-days: 30

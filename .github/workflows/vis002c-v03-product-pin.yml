@@ -91,3 +91,4 @@ jobs:
             artifacts/vis002c-v03-scoped-raster/report.json
             artifacts/public-image-fallback-browser/report.json
           if-no-files-found: warn
+          retention-days: 14
