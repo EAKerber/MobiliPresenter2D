@@ -151,7 +151,7 @@ async function main() {
           await page.waitForFunction(() => {
             const root = document.documentElement;
             return root.dataset.theme === "dark" &&
-              getComputedStyle(root).getPropertyValue("--ui-theme-focus").trim() === "#d8bc7c";
+              getComputedStyle(root).getPropertyValue("--ui-theme-focus").trim() === "#e0c478";
           }, undefined, { timeout: 5000 });
           const hiddenSelector = shell.path === "/admin.html"
             ? ".private-header__brand strong.visually-hidden"
@@ -237,7 +237,7 @@ async function main() {
           assert(measured.title, shell.path + " has a concise title");
 
           const darkGlobalFocus = viewport.name === "mobile" && shell.path === "/"
-            ? await measureGlobalFocus(page, "rgb(216, 188, 124)", shell.path + " dark")
+            ? await measureGlobalFocus(page, "rgb(224, 196, 120)", shell.path + " dark")
             : null;
           const keyboardStart = page.locator(shell.keyboard.start).first();
           await keyboardStart.focus();
