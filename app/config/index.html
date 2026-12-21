@@ -268,7 +268,7 @@
         let committingResize = false;
 
         resizeHandle.addEventListener("pointerdown", (event) => {
-          if (!document.body.classList.contains("is-mobile-scene-pinned")) return;
+          if (!document.body.classList.contains("is-mobile-scene-pinned") || !event.isPrimary || resizeSession) return;
           resizeSession = {
             pointerId: event.pointerId,
             pointerType: event.pointerType,

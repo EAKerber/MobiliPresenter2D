@@ -303,24 +303,37 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert(afterResize.y + afterResize.height <= compactDockAfterResize.y - 6,
     "compact PiP resize remains above the persistent dock");
 
-  // Lost capture cancels the resize without committing stale coordinates.
+  // The handle stages movement until pointerup. Exercise both a committed
+  // resize and capture loss with a controlled stream that hits the handle.
   const captureBox = await resize.boundingBox();
-  const captureStart = { x: captureBox.x + captureBox.width / 2, y: captureBox.y + captureBox.height / 2 };
-  await resize.evaluate(element => element.addEventListener("pointerdown", event => {
-    element.dataset.testPointerId = String(event.pointerId);
-  }, { once: true }));
-  await page.mouse.move(captureStart.x, captureStart.y);
-  await page.mouse.down();
-  await page.evaluate(() => window.dispatchEvent(new PointerEvent("pointerup", { pointerId: 9999 })));
-  await page.mouse.move(captureStart.x - 12, captureStart.y);
-  await resize.evaluate(element => element.dispatchEvent(new PointerEvent("lostpointercapture", {
-    pointerId: Number(element.dataset.testPointerId), bubbles: true
-  })));
-  await page.mouse.move(captureStart.x - 35, captureStart.y);
-  await page.mouse.up();
-  const afterCaptureLoss = await card.boundingBox();
-  assert(Math.abs(afterCaptureLoss.width - afterResize.width) <= 2,
-    "lost pointer capture cancels the resize without committing stale coordinates");
+  assert(captureBox);
+  const pointer = { pointerId: 41, pointerType: "mouse", isPrimary: true, bubbles: true,
+    clientX: captureBox.x + captureBox.width / 2, clientY: captureBox.y + captureBox.height / 2 };
+  const handleEvent = (type, p) => resize.evaluate((el, args) =>
+    el.dispatchEvent(new PointerEvent(args.type, args.pointer)), { type, pointer: p });
+  const windowEvent = (type, p) => page.evaluate(args =>
+    window.dispatchEvent(new PointerEvent(args.type, args.pointer)), { type, pointer: p });
+  await resize.evaluate(element => { element.setPointerCapture = () => {}; });
+  try {
+    await handleEvent("pointerdown", pointer);
+    await windowEvent("pointermove", { ...pointer, clientX: pointer.clientX - 15 });
+    // A second touch must not take ownership from the active pointer.
+    await handleEvent("pointerdown", { ...pointer, pointerId: 42, isPrimary: false, pointerType: "touch" });
+    await windowEvent("pointermove", { ...pointer, pointerId: 42, isPrimary: false, pointerType: "touch", clientX: pointer.clientX - 60 });
+    await windowEvent("pointerup", pointer);
+    const committed = await card.boundingBox();
+    assert(committed.width > afterResize.width + 4, "resize fixture must commit a width change");
+    await handleEvent("pointerdown", pointer);
+    await windowEvent("pointermove", { ...pointer, clientX: pointer.clientX - 25 });
+    await handleEvent("lostpointercapture", pointer);
+    await windowEvent("pointerup", pointer);
+    const cancelled = await card.boundingBox();
+    assert(Math.abs(cancelled.width - committed.width) <= 2,
+      "lost pointer capture cancels the pending resize");
+  } finally {
+    await windowEvent("pointercancel", pointer);
+    await resize.evaluate(element => { delete element.setPointerCapture; });
+  }
 
   const compactDragStart = {
     x: afterResize.x + 8,
