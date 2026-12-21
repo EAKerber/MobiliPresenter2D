@@ -368,6 +368,9 @@ def review_bites(candidates,notes):
     return result
 def status(o,notes):
     dims={k:dict(collections.Counter(e.get(k,'unknown') for e in o['entries'])) for k in FIELDS}
+    # The readback contract includes zero counts for absent reconciliation states.
+    for state in ('done', 'partial', 'unreviewed'):
+        dims['reconciliation'].setdefault(state, 0)
     families={}
     for e in o['entries']:
         f=e['id'].rsplit('-',1)[0]; families.setdefault(f,collections.Counter())[e.get('reconciliation','unknown')]+=1

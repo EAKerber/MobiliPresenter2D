@@ -52,6 +52,18 @@ class OpsTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.addCleanup(self.tmp.cleanup);self.repo,self.ds=fixture(Path(self.tmp.name));self.o=self.capture();self.n={'schema':'M2DOpsNotes/0.1','authority':'agent_assertion_not_verified'}
     def capture(self): return ops.seal(ops.snapshot(self.repo,'main','development',self.ds,'main'))
+    def test_status_preserves_zero_reconciliation_counts_for_readback(self):
+        for states in (['done', 'partial'], ['done'], ['partial', 'unreviewed']):
+            with self.subTest(states=states):
+                observation = dict(self.o, entries=[
+                    dict(entry, reconciliation=states[index % len(states)])
+                    for index, entry in enumerate(self.o['entries'])
+                ])
+                counts = ops.status(observation, self.n)['registered_claims_not_independent_validation']['reconciliation']
+                self.assertEqual(set(counts), {'done', 'partial', 'unreviewed'})
+                self.assertEqual(sum(counts.values()), len(observation['entries']))
+                for absent in {'done', 'partial', 'unreviewed'} - set(states):
+                    self.assertEqual(counts[absent], 0)
     def test_exact_tree_not_commit_count(self):
         rows={x['path']:x for x in ops.diff_rows(self.o)}
         self.assertNotIn('app/same.js',rows);self.assertEqual(rows['app/shared.js']['direction'],'both_changed');self.assertEqual(rows['app/reverse.js']['direction'],'main_changed');self.assertEqual(rows['app/removed.js']['direction'],'development_changed');self.assertEqual(rows['app/dev-only.js']['presence'],'development_only');self.assertEqual(len(rows),6)

@@ -71,6 +71,19 @@ class ReadbackProjectionTests(unittest.TestCase):
         self.assertEqual(data["latestReadback"]["graphPilot"]["assertedDependencyWarnings"], ["TST-002"])
         self.unchanged()
 
+    def test_projection_accepts_zero_reconciliation_state(self):
+        for entry in self.files["observation"]["entries"]:
+            if entry["reconciliation"] == "unreviewed":
+                entry["reconciliation"] = "partial"
+        self.files["status"]["registered_claims_not_independent_validation"]["reconciliation"] = {
+            "done": 22, "partial": 103, "unreviewed": 0
+        }
+        self.reseal()
+        result = self.run_cli("--output-only")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout)["registerReconciliation"]["unreviewed"], 0)
+        self.unchanged()
+
     def test_legacy_equivalence_and_idempotence(self):
         projection = json.loads(self.run_cli("--output-only").stdout)
         first = self.run_cli()
