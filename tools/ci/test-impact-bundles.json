@@ -651,6 +651,47 @@
           "assertion": "The 20 local Chromium and WebKit cases check secondary header headings, links, geometry, theme and keyboard behavior."
         }
       ]
+    },
+    {
+      "id": "shared-scene",
+      "contract": [
+        "CMP-014",
+        "CMP-015",
+        "TST-022 scene impact coverage"
+      ],
+      "consumer": [
+        "Configurator scene and keyboard selection",
+        "Viewer scene and public selection"
+      ],
+      "risks": [
+        "hotspot labels, focus and selection diverge between consumers",
+        "scene geometry or layering regresses"
+      ],
+      "paths": [
+        "app/core/scene-component.js",
+        "app/core/scene-component.css",
+        "app/core/scene-geometry.js",
+        "tests/stone-browser.cjs",
+        "tests/viewer-base-price-browser-gate.mjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/stone-browser.yml",
+          "scope": "pull_request on all bases and push on main for app changes",
+          "commands": [
+            "node tests/stone-browser.cjs /tmp/stone-browser-review"
+          ],
+          "assertion": "Local Configurator scene focus, geometry and selection with the existing V5 fixture; hosted persistence remains separate."
+        },
+        {
+          "workflow": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "scope": "pull_request and push on main/development for scene JavaScript and geometry",
+          "commands": [
+            "node tests/viewer-base-price-browser-gate.mjs"
+          ],
+          "assertion": "Viewer selection and public price projection in the local fixture. CSS-only scene changes reach the Stone browser gate."
+        }
+      ]
     }
   ]
 }

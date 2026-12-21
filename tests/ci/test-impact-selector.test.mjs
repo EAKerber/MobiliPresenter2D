@@ -679,3 +679,31 @@ test('flow and Viewer secondary changes resolve to their actual browser gates', 
     }
   }
 });
+
+test('shared scene changes select the existing consumer browser gates', () => {
+  const bundle = map.bundles.find(entry => entry.id === 'shared-scene');
+  assert(bundle);
+  for (const changedPath of bundle.paths) {
+    const selection = selectBundles([changedPath], map);
+    assert.equal(selection.fallback.enabled, false, changedPath);
+    assert(ids(selection).includes(bundle.id), changedPath);
+  }
+  const stonePath = '.github/workflows/stone-browser.yml';
+  const stone = definition(readFileSync(path.join(root, stonePath), 'utf8'), stonePath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = stone.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes('app/**'), 'Stone must cover all shared scene sources on ' + eventName);
+  }
+  const viewerPath = '.github/workflows/viewer-base-price-contract-gate.yml';
+  const viewer = definition(readFileSync(path.join(root, viewerPath), 'utf8'), viewerPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = viewer.events.find(entry => entry.name === eventName);
+    for (const source of ['app/core/scene-component.js', 'app/core/scene-geometry.js'])
+      assert(event?.paths.includes(source), 'Viewer must cover ' + source + ' on ' + eventName);
+  }
+  for (const execution of bundle.execution) {
+    const workflow = definition(readFileSync(path.join(root, execution.workflow), 'utf8'), execution.workflow, 'current-workflow-blob');
+    for (const command of execution.commands)
+      assert(workflow.commands.some(step => step.command.includes(command)), execution.workflow + ' executes ' + command);
+  }
+});
