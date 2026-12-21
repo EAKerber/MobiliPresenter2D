@@ -303,6 +303,25 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert(afterResize.y + afterResize.height <= compactDockAfterResize.y - 6,
     "compact PiP resize remains above the persistent dock");
 
+  // Lost capture cancels the resize without committing stale coordinates.
+  const captureBox = await resize.boundingBox();
+  const captureStart = { x: captureBox.x + captureBox.width / 2, y: captureBox.y + captureBox.height / 2 };
+  await resize.evaluate(element => element.addEventListener("pointerdown", event => {
+    element.dataset.testPointerId = String(event.pointerId);
+  }, { once: true }));
+  await page.mouse.move(captureStart.x, captureStart.y);
+  await page.mouse.down();
+  await page.evaluate(() => window.dispatchEvent(new PointerEvent("pointerup", { pointerId: 9999 })));
+  await page.mouse.move(captureStart.x - 12, captureStart.y);
+  await resize.evaluate(element => element.dispatchEvent(new PointerEvent("lostpointercapture", {
+    pointerId: Number(element.dataset.testPointerId), bubbles: true
+  })));
+  await page.mouse.move(captureStart.x - 35, captureStart.y);
+  await page.mouse.up();
+  const afterCaptureLoss = await card.boundingBox();
+  assert(Math.abs(afterCaptureLoss.width - afterResize.width) <= 2,
+    "lost pointer capture cancels the resize without committing stale coordinates");
+
   const compactDragStart = {
     x: afterResize.x + 8,
     y: afterResize.y + afterResize.height * 0.55
