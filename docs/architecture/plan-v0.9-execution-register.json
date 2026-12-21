@@ -2865,12 +2865,17 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "partial",
-      "development": "partial",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1159",
+          "sha": "22200d97b0172f67af5f3d2ce572398155300e25",
+          "detail": "A #1159 integrou a verificação das 98 classificações históricas U3, suas provas necessárias e pacotes afetados. A classificação foi concluída em development. A medição atual de pixels permanece limitada ao gate de navegação e dock."
+        },
         {
           "source": "tests/css01-uncertainty-classification.test.mjs",
           "sha": "04e8b9dd4fd507b4948e94a271aabc9879716789",
@@ -2912,7 +2917,7 @@
           "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
         }
       ],
-      "nextAction": "Preservar o gate local de pintura de navegação e dock. Reconciliar os demais consumidores e provas necessárias por família antes do fechamento global."
+      "nextAction": "Classificação histórica de 98 observações concluída em #1159. Manter a prova de pixels limitada aos estados medidos; resolver a publicação do inventário conforme o destino e continuar as superfícies em CSS-05."
     },
     {
       "order": 44,
@@ -3039,6 +3044,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "tests/viewer-base-price-browser-gate.mjs",
+          "sha": "f6e7a160c555bbc58012fffb6c3f64fd04eec0e4",
+          "detail": "O Chromium local verificou os indicadores ativos/inativos sobre a superfície real em light e dark com razão mínima exigida de 3:1. O gate candidato mede contraste dos indicadores de vistas móveis contra a superfície real nos dois temas. O mapeamento DS04-01 a 16 continua no comentário #7365853047 da issue #208, com exceções técnicas/editoriais e limites de prova explícitos. A confirmação exata do head permanece pendente."
+        },
         {
           "source": "Product issue #208 current DS04-01…16 reconciliation; Product main source readback",
           "sha": "7ed8afca55270793ba2e1efc1e29226c86624706",
