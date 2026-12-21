@@ -71,3 +71,4 @@ jobs:
           name: historical-r4-module02-${{ github.run_id }}
           path: /tmp/r4-review
           if-no-files-found: error
+          retention-days: 30

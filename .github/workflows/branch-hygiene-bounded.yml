@@ -76,6 +76,7 @@ jobs:
           name: m2d-branch-batch-audit-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/batch-receipt.json
           if-no-files-found: warn
+          retention-days: 14
 
   apply:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -118,4 +119,4 @@ jobs:
           name: m2d-branch-batch-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: /tmp/batch-receipt.json
           if-no-files-found: warn
-
+          retention-days: 30
