@@ -5524,20 +5524,25 @@
       "chapter": "VII",
       "priority": "P0/P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #271; #297 selective development port; CSS-03/04 current evidence",
           "sha": "9452184f7d46751f2d07604b1fba0c77f3b44bb3",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. #271 merged into main, merge ancestor of current main; ten exact-head workflows passed at badbc062cd0771939c0aceda33b0a49578175ba0. #297 ports CSS to development, as recorded in #274. Existing CSS-03/04 evidence distinguishes normal and contextual contrast. Complete real-consumer/G2 visual dispositions are not demonstrated by these checks. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Product #1093; #271 published scope; local Chromium consumer readback",
+          "sha": "b0d1600540a1f60384b1ed5175e767c4351d74b1",
+          "detail": "#1093 passed exact-head consumer gates on development. The five #271 files were checked on main 6f0d416e5234533740ab2a472c3a989c6e011f89. Local Chromium with synthetic data verified Access submit, Admin initial-state label, Configurator footer, headings, module number and selected swatch, and Viewer mobile navigation in applicable light/dark contexts. CSS matches development; Access differs only in a script cache key. #271 merge 9452184f is in main. This closes the integrated #271 scope only. Other G2 and hosted visual decisions remain individually tracked under MD-009/TST-016 and related IDs."
         }
       ],
-      "nextAction": "Reconcile remaining real consumer and G2 visual dispositions against the exact #271 scope, using CSS-01/03/04 evidence; do not repeat verified CI or infer hosted approval."
+      "nextAction": "Complete for the integrated #271 scope. Continue unrelated G2 and hosted visual decisions under their individual IDs."
     },
     {
       "order": 98,
