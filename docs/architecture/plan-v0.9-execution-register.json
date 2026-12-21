@@ -5570,6 +5570,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/app.js; tests/flow-layout-browser.cjs",
+          "sha": "09836375c50bb84a5346d4a9cce6bec6a21a9d66",
+          "detail": "Configuração rejeita grupos de renderização com o mesmo identificador antes de mover seções. Regressão Chromium local com V5 sintético confirma erro explícito; contratos de fluxo, cache e inventário ARC-13 atualizados. Homologação visual e promoção seletiva permanecem separadas."
+        },
+        {
           "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
           "sha": "fca1059404d16ffa4127b6932ca6d5db1a4e2b4c",
           "detail": "Contrato de apresentação, plano de layout normalizado, bindings DOM, seleção, projeções, controles únicos, foco/scroll e invariância das escolhas/visibilidade/elegibilidade/preço já possuem cobertura de contrato e browser no recorte responsivo de #928. Gate Mobile cobre PiP e preservação do estado. O head passou 3/3 workflows; isto não prova o mapeamento integral de todos os componentes/estados/CSS nem equivalência CSSOM de todos os contextos. Main tem contrato/layout base e versões anteriores dos testes, com consumidor app.js diferente. Mantido parcial, sem promoção de publicação."
