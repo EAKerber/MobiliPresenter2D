@@ -4286,11 +4286,11 @@
       "chapter": "V",
       "priority": "P0/P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -4337,9 +4337,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/953",
           "sha": "6914cc62781e70027dc886ed451d9f4e3f0c9c65",
           "detail": "Selective main promotion of #949/#952 passed exact-head gates. Missing or invalid selected price rules return unavailable, explicit zero remains valid, and handle display delegates exact cent allocation to the core. Production deploy 6b23786eeebaaea92d57a104 and public pricing source were verified. This does not close the broader consumer and storage boundaries."
+        },
+        {
+          "source": "app/tools/test-core.js",
+          "sha": "31772a28ff79ddd130906b2c7f905eff7f1634b3",
+          "detail": "A prova local inclui limites inclusivos de 0 e 100%, arredondamento de meio centavo por módulo, valores ausentes/inválidos e distribuição de centavos. Em arquivo isolado da main 9bf76396, o Core, a projeção Buyer e o navegador do resumo passaram com fixture V5 local. As fontes de cálculo e contrato são idênticas nas duas versões. A publicação hospedada e as permissões mantêm gates próprios."
         }
       ],
-      "nextAction": "Retain the validated price-rule and cent-allocation boundaries. Continue the remaining consumer and compatibility obligations separately, including hosted publication/storage where applicable."
+      "nextAction": "Obrigação de cálculo concluída. Preservar a autoridade do Core e os gates separados de publicação e autorização."
     },
     {
       "order": 79,
