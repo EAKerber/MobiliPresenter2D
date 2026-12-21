@@ -710,6 +710,15 @@ for (const [role, id] of [
   assert.equal(result.totalCents, null);
   assert.equal(result.missingPriceIds.includes(role + ":" + id), true);
 }
+// A changed catalog must not silently lose or invent handle allocation cents.
+for (const delta of [-1, 1]) {
+  const mismatchedRules = structuredClone(typedPricingFixture);
+  mismatchedRules.allocation.handleFrontTotal += delta;
+  const result = pricing.calculatePublicEstimate(scene, selectedPriceState, catalog, resolved(selectedPriceState), mismatchedRules);
+  assert.equal(result.status, "unavailable", "inconsistent handle allocation must fail closed");
+  assert.equal(result.totalCents, null);
+  assert.equal(result.missingPriceIds.includes("allocation:handleFrontTotal"), true);
+}
 const invalidBaseRules = structuredClone(syntheticPercentageRules);
 invalidBaseRules.roles.itemBase["synthetic-a"] = { type: "amount", cents: -1 };
 assert.equal(pricing.calculatePublicEstimate(syntheticScene, syntheticState, syntheticCatalog, syntheticVisibility, invalidBaseRules).status, "unavailable");
