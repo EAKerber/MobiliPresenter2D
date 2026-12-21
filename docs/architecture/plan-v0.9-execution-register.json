@@ -1656,12 +1656,12 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "partial",
+      "reconciliation": "done",
+      "local": "not_applicable",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "GitHub branch protection and ruleset read attempts",
@@ -1702,9 +1702,14 @@
           "source": ".github/PULL_REQUEST_TEMPLATE.md",
           "sha": "ac284b66b97f7f28ff8b461fbbdcc8d9d30a6f8a",
           "detail": "Authenticated GitHub readback 2026-12-21: branches/main and branches/development report protected=false at 2641d9b383719cb137c5dd1ff8b438feca2e7572 and 09b9441778f71629a41f6be740675284b51e4f72; rules/branches for each returned [] and rulesets including parents returned 0. No branch settings changed. The existing PR preflight now explicitly holds applicable missing checks or invalid fixtures and records justified skips. Manual gate applicability remains required; historical #806/#807 emission remains unknown."
+        },
+        {
+          "source": "GitHub live branch and rules API readback, 2026-12-21",
+          "sha": "eb13978d4bbf9ce8da11cb78a28b250dcc741826",
+          "detail": "main e development reportaram protected=false, rules/branches retornou [] para ambas e rulesets incluindo pais retornou 0. Não há required checks configurados nessas regras observadas. A política operacional exige gates aplicáveis no SHA exato e HOLD para fixtures ausentes ou inválidas. Falha de leitura futura deve ser UNKNOWN com nova consulta."
         }
       ],
-      "nextAction": "Effective repository rules were read on 2026-12-21: no protected main/development or applicable rulesets. Keep exact-head applicable checks, missing/invalid fixture HOLD and explained skips in preflight; finish remaining TST-001/004 coverage before closing. Historical missing statuses remain UNKNOWN."
+      "nextAction": "Sem pendência na identificação das regras atuais. Reconsultar regras e aplicabilidade dos gates antes de futuras integrações; não alterar proteções sem autorização."
     },
     {
       "order": 23,
@@ -4090,9 +4095,14 @@
           "source": "Product PR #1087 main integration and #1086 preview readback",
           "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
           "detail": "Main #1087 adds the missing read matrix gate. Local reader and endpoint tests distinguish missing, invalid metadata, JSON and schemas. Preview #1086 anonymous GETs returned 401 without data. Authenticated hosted reads remain unverified in this run."
+        },
+        {
+          "source": "tests/admin-published-configuration-read.test.mjs",
+          "sha": "863c33cc4ffaa90b1c0af5d8aac21929e93b356d",
+          "detail": "Teste do handler cobre acesso negado antes do store, seleção site/deploy, leitura forte e ETag não exposto, V3/V5 válidos, fallback legado aprovado, V5 inválido, JSON e metadados inválidos e falha do provedor sem detalhes internos ou escrita. Provedor simulado."
         }
       ],
-      "nextAction": "Keep DOM-003 partial for its broader configuration-read/consumer scope. The Buyer fail-closed cases are now tested on main; do not treat closure of this TST-009 slice as completion of the broader DOM-003 family."
+      "nextAction": "A matriz de leitura administrativa cobre stores, ETag privado, estados V3/V5 e falha segura. Promover o teste à main e verificar leitura autenticada em Preview quando houver sessão disponível, sem escrita real."
     },
     {
       "order": 73,
@@ -4106,7 +4116,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/ci/tst-009-v5-publication-crosswalk-2026-11-25.md",
@@ -4154,9 +4164,14 @@
           "detail": [
             "Contrato V5 de revisão, CAS e releitura comprovado em código e simulação de conflitos, confirmação ausente e leitura divergente. Testes de serviço e endpoint passaram localmente na árvore publicada; o código V5 e a matriz de testes permanecem iguais aos de #1087. A produção READY contém esses blobs. Atomicidade do provedor real sob concorrência permanece desconhecida e não é inferida da simulação."
           ]
+        },
+        {
+          "source": "Product #1112 and #1087; V5 save and endpoint behavioral tests",
+          "sha": "49103e7bf97f7f21ed577c16144a1f9807ecb765",
+          "detail": "CAS, revisão e readback são verificados no código integrado em main e development. Conflitos e releituras não verificadas não são sucesso. Os testes simulam o provedor e não certificam atomicidade real."
         }
       ],
-      "nextAction": "Encerrado no contrato de código e testes publicado. A atomicidade do provedor hospedado sob concorrência continua desconhecida e exige prova autorizada própria."
+      "nextAction": "Sem pendência no contrato de código. Atomicidade concorrente do provedor Netlify permanece desconhecida e requer ambiente autorizado específico."
     },
     {
       "order": 74,
@@ -4165,12 +4180,12 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/ci/tst-009-v5-publication-crosswalk-2026-11-25.md",
@@ -4248,9 +4263,14 @@
           "detail": [
             "O digest importado pelo endpoint e pelo save V5 agora aciona os gates de configuração e Viewer em PR e push. Os 31 testes do seletor e os testes de leitura, save e segurança passaram. A promoção do ajuste de acionamento para main permanece pendente."
           ]
+        },
+        {
+          "source": "Product #1112 development and #1113 main; V5 preflight trigger contracts",
+          "sha": "c1e6c1f7f88dec55085bfae0443495fee11b9f46",
+          "detail": "O digest V5 aciona os gates de configuração e Viewer em PR e push nos dois destinos. Matriz de leitura, save condicional e segurança passaram; o endpoint isolado também aciona seu gate. Simulações não certificam o provedor hospedado."
         }
       ],
-      "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
+      "nextAction": "Sem pendência na cobertura de publicação V5. Manter testes de sucesso, rejeição, ausência de escrita e gatilhos de endpoint em PR e push."
     },
     {
       "order": 75,
@@ -4264,7 +4284,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Development source audit: V3/V4 compatibility boundary and retained recovery contract",
@@ -4302,9 +4322,14 @@
           "detail": [
             "Leitura V3 necessária, rejeição V4, recusa de downgrade V5 e migração aposentada foram verificadas nos testes de endpoint da árvore publicada. Os testes cobrem conflito de ETag e releitura sem repetição de escrita. A recuperação histórica permanece condicionada; nenhuma migração ou escrita real foi executada."
           ]
+        },
+        {
+          "source": "Product #1112 and #1087; legacy recovery and V5 safety tests",
+          "sha": "49103e7bf97f7f21ed577c16144a1f9807ecb765",
+          "detail": "Testes cobrem proteção contra downgrade, recuperação necessária com escrita condicional e rejeição da migração aposentada. Os contratos compartilhados estão integrados em main e development."
         }
       ],
-      "nextAction": "Encerrado no contrato de código e testes publicado. A atomicidade do provedor hospedado sob concorrência continua desconhecida e exige prova autorizada própria."
+      "nextAction": "Sem pendência no contrato de compatibilidade. Preservar recuperação legada condicionada e autoridade V5."
     },
     {
       "order": 76,

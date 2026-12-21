@@ -18,6 +18,7 @@ on:
       - 'netlify/functions/access-redeem.mjs'
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify/functions/configuration.mjs'
+      - 'tests/admin-published-configuration-read.test.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/http-bounded-body.test.mjs'
       - 'tests/access-buyer-grant-lifecycle.test.mjs'
@@ -46,6 +47,7 @@ on:
       - 'netlify/functions/access-redeem.mjs'
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify/functions/configuration.mjs'
+      - 'tests/admin-published-configuration-read.test.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/http-bounded-body.test.mjs'
       - 'tests/access-buyer-grant-lifecycle.test.mjs'
@@ -85,6 +87,8 @@ jobs:
         run: node app/tools/test-v5-endpoint-safety.js
       - name: Verify Buyer DTO allowlist
         run: node app/tools/test-published-buyer-projection.js
+      - name: Verify Admin published read matrix
+        run: node --test tests/admin-published-configuration-read.test.mjs
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
       - name: Verify composed temporary Buyer grant lifecycle
