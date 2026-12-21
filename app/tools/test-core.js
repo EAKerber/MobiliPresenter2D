@@ -684,6 +684,17 @@ const syntheticPercentageEstimate = pricing.calculatePublicEstimate(
 assert.equal(syntheticPercentageEstimate.breakdown.finishesCents, 4, "percentage rounding occurs per eligible module before summation");
 assert.equal(syntheticPercentageEstimate.totalCents, 24, "per-module rounding differs from subtotal percentage rounding");
 
+// Exercise the inclusive percentage bounds and per-module half-cent rounding.
+for (const [bps, expectedFinish, expectedTotal] of [[0, 0, 20], [500, 2, 22], [10000, 20, 40]]) {
+  const rules = structuredClone(syntheticPercentageRules);
+  rules.roles.frontFinishAdjustment.cocoa.bps = bps;
+  assert.deepEqual(pricingContract.validate(rules), []);
+  const result = pricing.calculatePublicEstimate(syntheticScene, syntheticState, syntheticCatalog, syntheticVisibility, rules);
+  assert.equal(result.status, "estimate");
+  assert.equal(result.breakdown.finishesCents, expectedFinish, `finish adjustment at ${bps} bps`);
+  assert.equal(result.totalCents, expectedTotal, `total at ${bps} bps`);
+}
+
 const syntheticMissingBaseRules = structuredClone(syntheticPercentageRules);
 delete syntheticMissingBaseRules.roles.itemBase["synthetic-b"];
 const syntheticMissingBaseEstimate = pricing.calculatePublicEstimate(
