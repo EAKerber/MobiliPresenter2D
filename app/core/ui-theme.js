@@ -161,8 +161,17 @@
     else if (typeof mql.addListener === "function") mql.addListener(onMediaChange);
   }
   win.addEventListener("storage", function (event) {
-    if (event.key !== STORAGE_KEY) return;
+    if (event.key !== STORAGE_KEY && event.key !== null) return;
     select(MODES.indexOf(event.newValue) !== -1 ? event.newValue : "auto", false);
+  });
+  win.addEventListener("pageshow", function (event) {
+    if (!event.persisted) return;
+    // A cached document may have missed a preference change in another tab.
+    try {
+      var stored = win.localStorage.getItem(STORAGE_KEY);
+      mode = MODES.indexOf(stored) !== -1 ? stored : "auto";
+    } catch (_error) { /* Keep the in-memory preference when storage is unavailable. */ }
+    apply();
   });
   if (doc.readyState === "loading") {
     doc.addEventListener("DOMContentLoaded", function () { if (imageObserver) imageObserver.disconnect(); createControl(); apply(); }, { once: true });

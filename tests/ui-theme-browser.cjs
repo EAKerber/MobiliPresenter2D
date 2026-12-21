@@ -156,6 +156,27 @@ async function assertConsumerToken(locator, property, token, label) {
   assert.equal(result.actual, result.expected, label);
 }
 
+async function assertCachedThemeRefresh(browser) {
+  const context = await browser.newContext({ colorScheme: "light", serviceWorkers: "block" });
+  try {
+    const cached = await context.newPage();
+    await cached.addInitScript(() => window.addEventListener("storage", event => event.stopImmediatePropagation(), true));
+    await cached.goto(origin + "/about/", { waitUntil: "domcontentloaded" });
+    await cached.evaluate(() => window.CASA_UI_THEME.setMode("light"));
+    const other = await context.newPage();
+    await other.goto(origin + "/about/", { waitUntil: "domcontentloaded" });
+    await other.evaluate(() => window.CASA_UI_THEME.setMode("dark"));
+    assert.equal(await cached.evaluate(() => window.CASA_UI_THEME.getMode()), "light");
+    await cached.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    assert.equal(await cached.locator("html").getAttribute("data-theme"), "dark", "restored page reads the latest theme");
+    await other.evaluate(() => localStorage.clear());
+    await cached.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    assert.equal(await cached.locator("html").getAttribute("data-theme-mode"), "auto", "restored page handles cleared storage");
+  } finally {
+    await context.close();
+  }
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -163,6 +184,7 @@ async function main() {
 
   try {
     await assertBrandSwapDuringSlowLoad(browser, origin);
+    await assertCachedThemeRefresh(browser);
     for (const viewport of viewports) {
       for (const shell of shells) {
         const page = await browser.newPage({

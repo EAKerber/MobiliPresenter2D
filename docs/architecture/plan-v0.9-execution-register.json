@@ -3756,6 +3756,11 @@
           "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs",
           "sha": "783603351672351d9557e4efa16b215f876f072a",
           "detail": "The Home carousel invalidates pending selection and scroll callbacks on pagehide, then resumes the selected image on pageshow without replaying the scroll. Local Chromium covers a delayed image across the cached-page transition. No screenshots were saved."
+        },
+        {
+          "source": "app/core/ui-theme.js; tests/ui-theme-contract.cjs; tests/ui-theme-browser.cjs",
+          "sha": "652c470a5804747c3fe3775dff69cf86e2ab57a4",
+          "detail": "The L2 theme controller refreshes the stored preference after a cached-page restore and handles cleared storage. Local Chromium covers a missed cross-tab change and cleared storage across the existing shell gate. No screenshots were saved."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."
