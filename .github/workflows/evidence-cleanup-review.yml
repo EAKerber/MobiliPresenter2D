@@ -17,7 +17,7 @@ on:
         description: Evidence families to review
         type: choice
         default: current
-        options: [current, variant-flow, browser-large, consolidated-three]
+        options: [current, variant-flow, browser-large, consolidated-three, duplicates-three]
 permissions:
   contents: read
   actions: read
