@@ -3939,12 +3939,17 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "partial",
+      "local": "done",
       "development": "done",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1157",
+          "sha": "1f3d25c27c3e576512452742fcd42ef56ebed0b3",
+          "detail": "Contrato de composição das oito rotas declarado e verificado contra a propriedade dos outputs e os limites sem JavaScript. A contingência ausente no Configurador foi corrigida. 12 testes de autoridade e o navegador Admin/rotas passaram; produção Netlify 6b29355d6c073e818cd26459 confirmou o SHA. A publicação visual não exige aprovação adicional para este contrato arquitetural."
+        },
         {
           "source": "app/core/ui-copy.js",
           "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",
@@ -3971,7 +3976,7 @@
           "detail": "Private route script-free boundaries published in production deploy 6b23f3e74c8af7ceb4e0cd6c; local browser covered Admin/access/manage. No new authorization or provider behavior is claimed."
         }
       ],
-      "nextAction": "Integrate the explicit route composition contract and its source-authority check in development; reconcile the permanent declaration with main independently of runtime and hosted authentication."
+      "nextAction": "Contrato de rotas concluído e publicado na #1157. Reabrir somente se a autoridade de composição ou os limites sem JavaScript mudarem."
     },
     {
       "order": 68,
@@ -5825,6 +5830,11 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "tests/mobile-pip-main-browser.cjs",
+          "sha": "b99a2a7bd272185506284e762f84ae41417305ad",
+          "detail": "O teste local com V5 sintético cobre redimensionamento PiP aberto em 700/701 e 1050/1051, movimento reduzido, retorno de foco e preservação de estado. Capturas desta suíte só ocorrem em revisão explicitamente solicitada. A validação do head remoto permanece separada."
+        },
+        {
           "source": "GitHub Actions: flow-layout-browser run #555 (47018321007), mobile-browser run #1133 (47018380630); exact development comparison after PR #851",
           "sha": "78964f2e26dabde5066863891e728339049a9e96",
           "detail": "Os dois gates terminaram com sucesso no mesmo SHA development@78964f2. Artifacts preservados: flow-layout-browser-47018321007 (SHA-256 26eca1647de26d445f7d315da0b3bccc060a752903246d78b7224d62da9161c3) e mobile-browser-47018380630 (SHA-256 a4ec0c5ce4fabecde917435b9fafcb25e2f629ba63ad11f9aef622a6c1b571da). A comparação exata 78964f2...8881173 mostrou que o único commit posterior à execução alterou tests/keyboard-browser.cjs e este registro; nenhum teste, workflow ou consumidor responsivo/PiP mudou. Isso sustenta a validação atual em development para o escopo coberto, não em main."
@@ -7401,6 +7411,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50817387371",
+          "sha": "74b3b45e9d41d8e3732964bd1754053ab649e730",
+          "detail": "A #1155 foi integrada em development. Seu recibo de higiene confirma DELETED e readback PASS pelo mecanismo autorizado. A correção do guard foi promovida à main na #1156; a intenção antiga da #1153 permanece preservada."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50813273004",
           "sha": "ec2526568043081b73eae63033f78cebc4a3210f",
           "detail": "A higiene da #1153 terminou PRESERVED antes do push por alteração de refs não relacionadas; a intenção já gravada mantém a ref ambígua protegida. Não houve exclusão manual. A correção local reobserva uma vez apenas quando o guard comprova ausência de push, preservando SHA, controles, proteção, PRs e prova de squash. A suíte local de 101 testes passou. A #1154 teve exclusão com readback PASS no run 50814796556. A intenção antiga continua exigindo reconciliação autorizada."
@@ -7463,6 +7478,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50818400385",
+          "sha": "cd5cb4e7574420540c562ca0b0e8acd530b4ee33",
+          "detail": "A #1156 promoveu a reobservação limitada anterior ao push para main. A própria higiene da #1156 registrou exclusão exata com readback PASS. O caso ambíguo anterior continua preservado."
+        },
         {
           "source": "tools/branch_hygiene_merged_pr_cleanup.py",
           "sha": "807495e7af05a399c6cd956216a9bd8860c01ae6",
