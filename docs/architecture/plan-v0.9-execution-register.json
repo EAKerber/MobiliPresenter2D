@@ -3512,6 +3512,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "docs/architecture/cmp-018-controller-lifecycle.md; app/landing/header-menu.js; tests/ui-theme-contract.cjs",
+          "sha": "051581b4a2d0275ee768833d4f29558335a594f0",
+          "detail": "O mapa classifica os controladores prioritários por L1–L5 e vincula os testes existentes. O menu público mantém seus eventos sem matchMedia; o teste local cobre ambos os caminhos. O painel editorial e a revisão assistiva permanecem com cobertura específica pendente."
+        },
+        {
           "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
           "sha": "c4ac0e6be82514de6c07051e55a96cebb70be446",
           "detail": "O gate da cena Viewer agora confirma uma única ligação por montagem, remoção ao desmontar, ausência de seleção por teclado na cena desmontada e seleção após remontagem. Chromium local passou; WebKit permanece no gate de CI. Outros controladores seguem em revisão."
