@@ -309,7 +309,7 @@
     const expectedSectionIds = new Set(plan.groups.flatMap((group) => group.sections.map((section) => section.id)));
     const allSectionElements = [...grid.querySelectorAll("[data-keyboard-section]")];
     const sectionSlots = [...grid.querySelectorAll("[data-flow-section-slot]")];
-
+    if (shellById.size !== shells.length) return duplicateGroupBindingErrors(shells, stageId);
     allSectionElements.forEach((element) => {
       const expected = expectedSectionIds.has(element.dataset.keyboardSection);
       if (!expected && element.dataset.flowGeneratedSection === "true") {
@@ -2725,6 +2725,20 @@
     if (transition && !transition.ready) return;
     refreshMobileSceneDock.profileTransition = null;
     refreshMobileSceneDock();
+  }
+
+  function duplicateGroupBindingErrors(shells, stageId) {
+    const seen = new Set();
+    const duplicates = new Set();
+    shells.forEach((shell) => {
+      const id = shell.dataset.flowGroupShell;
+      if (seen.has(id)) duplicates.add(id);
+      seen.add(id);
+    });
+    return [...duplicates].map((groupId) => ({
+      code: "duplicate-group-binding", stageId, groupId,
+      message: `multiple renderer groups: ${stageId}/${groupId}`
+    }));
   }
 
 })(window);
