@@ -3679,7 +3679,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3721,9 +3721,14 @@
           "source": "Landing carousel runtime and public navigation browser gate",
           "sha": "ec557cc40c4ff3406d524a173e936eba04a2d033",
           "detail": "The existing public navigation gate covers selection, image ordering, fallback, CTA, ARIA, responsive pagination, reduced motion and timer disposal. PR #1006 integrated lifecycle fixes. Local Chromium replay confirmed the prior main 6f0d416e. This package additionally corrects the current image decode rejection path, verifies fallback and recovery, and requires selective promotion of that correction to main."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1096",
+          "sha": "9bf7639652a6f4f0148d4d678aad287c12691b61",
+          "detail": "PR #1095 verified the current decode failure, stale selection, fallback and recovery in Chromium and WebKit, including the exact public preview. Selective PR #1096 promoted the runtime correction to main. Production deploy 6b28ab97f48d99d2d2aa5d25 was READY and the served landing.js matched main. No unrelated development tree was promoted."
         }
       ],
-      "nextAction": "Promote the verified decode-failure correction to main, then confirm its published readback."
+      "nextAction": "Obrigação concluída. Manter o gate de seleção, fallback e disponibilidade."
     },
     {
       "order": 66,
@@ -3813,11 +3818,11 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -3826,9 +3831,14 @@
           "detail": [
             "Geometria e prova visual continuam distintas; gate de screenshot de outra lista não prova a interação do painel de economia."
           ]
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "cd2151eb4d1e0dabb3aee04ac1cfe03ee3d9338b",
+          "detail": "A geometria usa limites independentes medidos nos pixels da arte com hash fixado, poster e proporções em 390, 516, 1024 e 1366 px. O incremento verifica entrada real no Fullscreen API e saída externa nas duas páginas, rótulo, título e estado. O teste também passou com a árvore main 9bf76396 em arquivo isolado. O encerramento nativo por Escape não foi automatizado; a sincronização pelo evento fullscreenchange foi verificada. Não há prova de reprodução externa nem aprovação visual implícita."
         }
       ],
-      "nextAction": "Selecionar um estado visual ainda sem prova e associar screenshot ao alvo/viewport/estado de uma interação já coberta."
+      "nextAction": "Obrigação concluída para geometria e interação de tela cheia. Revisões visuais e reprodução externa mantêm seus próprios critérios."
     },
     {
       "order": 69,
