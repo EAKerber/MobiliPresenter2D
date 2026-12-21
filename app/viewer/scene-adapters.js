@@ -164,7 +164,7 @@
       if (!isAvailable(id)) return false;
       selectedId = id;
       sceneState.selectedEntityId = id;
-      if (stage) {
+      if (stage && stage.dataset.sceneImageUnavailable !== "true") {
         const hotspots = stage.querySelector(".scene-hotspots");
         sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
         sceneComponent.renderSelectionFrame(stage.querySelector(".selection-frame"), renderScene.entities.find((entity) => entity.id === selectedId), renderScene);
