@@ -42,4 +42,12 @@ for(const banned of ["netlify/plugins/cp-public-02c-preview/index.js",
 const rawApi=read("netlify/functions/configuration.mjs");
 assert.match(rawApi,/request.method === "GET"/);
 assert.match(rawApi,/getUser\(\)/);
+const smoke = read("tests/public-pages-smoke.cjs");
+const workflow = read(".github/workflows/public-routing-before-clerk.yml");
+assert.match(smoke, /if \(captureReview\) await page\.screenshot/g);
+assert.equal((smoke.match(/page\.screenshot\(/g) || []).length, (smoke.match(/if \(captureReview\) await page\.screenshot/g) || []).length,
+  "public smoke saves screenshots only on explicit review");
+assert.match(workflow, /M2D_PUBLIC_CAPTURE_REVIEW:.*\[visual-review\]/);
+assert.ok(workflow.includes("name: Upload requested browser screenshots"));
+assert.ok(workflow.includes("!cancelled() && contains(github.event.pull_request.body"));
 console.log("CP-PUBLIC-04a static route, public interim boundaries, no preview seed: PASS");
