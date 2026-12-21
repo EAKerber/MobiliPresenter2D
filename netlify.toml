@@ -78,3 +78,7 @@
   from = "/landing/quem-somos/"
   to = "/about/"
   status = 301
+
+# Temporary isolated validation for PR 1172; remove before promotion.
+[[context.deploy-preview.plugins]]
+  package = "./netlify/plugins/dom010-preview-v5-fixture"
