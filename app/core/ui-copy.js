@@ -374,7 +374,7 @@
         localAria: "Aplicar {finish} somente em {module}",
         selected: "Selecionada: {finish}.",
         localLegend: "Acabamento deste módulo",
-        globalStatus: "Cor das frentes atualizada para o conjunto.",
+        globalStatus: "Cor das frentes atualizada para {finish} no conjunto.",
         localStatus: "Acabamento aplicado somente ao módulo selecionado."
       }),
       selectionState: Object.freeze({

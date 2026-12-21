@@ -2438,7 +2438,7 @@
     if (!button) return;
     core.setGlobalSelection(state, { finishId: button.dataset.finishId });
     syncLayerVisibility();
-    announce(finishCopy("globalStatus", "Cor das frentes atualizada para o conjunto."));
+    announce(finishCopy("globalStatus", "Cor das frentes atualizada para {finish} no conjunto.", { finish: catalog.options.finishes.find((item) => item.id === button.dataset.finishId).publicLabel }));
   });
 
   moduleDetail.addEventListener("click", (event) => {
