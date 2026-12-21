@@ -149,3 +149,22 @@ test("failed bootstrap can be retried within the same session", async () => {
   await assert.rejects(session.load(async () => { throw new Error("offline"); }));
   assert.equal(await session.load(async () => "ready"), "ready");
 });
+
+
+test("private menu distinguishes failed Identity from an anonymous session", async () => {
+  const source = readFileSync(new URL("../app/core/private-navigation.js", import.meta.url), "utf8");
+  const start = source.indexOf("    async function currentSession()");
+  const end = source.indexOf("    syncFromAuth(null);", start);
+  assert.ok(start >= 0 && end > start);
+  const create = new Function("getUser", "fetch", source.slice(start, end) + ";return currentSession;");
+  const response = (authenticated) => async () => ({ ok: true, json: async () => ({ authenticated, email: "fixture@example.test" }) });
+  const failedIdentity = async () => { throw new Error("provider unavailable"); };
+  assert.equal((await create(failedIdentity, response(true))()).temporarySession, true,
+    "a valid scoped invitation remains usable without Identity");
+  await assert.rejects(create(failedIdentity, response(false))(), Error,
+    "an unavailable provider must not be presented as a confirmed anonymous session");
+  assert.equal(await create(async () => null, response(false))(), null,
+    "a confirmed anonymous session remains anonymous");
+  await assert.rejects(create(async () => null, async () => ({ ok: false }))(), /session_lookup_failed/,
+    "a failed scoped lookup remains retryable");
+});

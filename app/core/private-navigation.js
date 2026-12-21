@@ -219,7 +219,8 @@ if (header) {
     } catch { /* Keep the public links if Identity is unavailable. */ }
     async function currentSession() {
       let user = null;
-      try { user = await getUser(); } catch { /* A scoped invitation may not use Identity. */ }
+      let identityLookupFailed = false;
+      try { user = await getUser(); } catch { identityLookupFailed = true; }
       if (user) return user;
       const response = await fetch("/api/access/session", {
         method: "POST",
@@ -230,6 +231,9 @@ if (header) {
       });
       if (!response.ok) throw new Error("session_lookup_failed");
       const result = await response.json();
+      // Scoped invitations can succeed without Identity. Preserve a failed
+      // provider lookup when the scoped session cannot establish access.
+      if (result?.authenticated !== true && identityLookupFailed) throw new Error();
       return result?.authenticated === true
         ? { email: result.email || "", roles: [], temporarySession: true }
         : null;

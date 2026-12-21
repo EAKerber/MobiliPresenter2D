@@ -21,7 +21,7 @@ const shells = [
 });
 const deferredIdentity = 'let seq=0; const pending=new Map(); let callback;'
   + 'window.__identityFixture={pending:()=>[...pending.keys()],resolve(id,user){const fn=pending.get(id);if(!fn)throw Error("unknown lookup");pending.delete(id);fn(user)},emit(event,user){callback(event,user)}};'
-  + 'export function getUser(){return new Promise(resolve=>pending.set(++seq,resolve))} export async function logout(){} export function onAuthChange(listener){callback=listener;return()=>{}}';
+  + 'export function getUser(){return new Promise((resolve,reject)=>pending.set(++seq,user=>user==="__fixture_failure__"?reject(Error("provider unavailable")):resolve(user)))} export async function logout(){} export function onAuthChange(listener){callback=listener;return()=>{}}';
 // Build the real private page controllers against a deterministic Identity
 // provider. The browser loads the authored pages and shared menu together.
 const ownershipIdentity = `
@@ -281,6 +281,11 @@ async function verifyHeaderSessions(browser, origin) {
       await resolveIdentity(await lookup(),staff);
       await page.waitForLoadState("networkidle");
       await expectState(["/config/","/access/manage.html"],null,staff.email);
+      await emit("logout",null);
+      await resolveIdentity(await lookup(),"__fixture_failure__");
+      await release(5,200,{authenticated:false});
+      await page.waitForFunction(text=>document.querySelector("[data-private-links] .private-menu__note")?.textContent===text,copy.privateAccessState.lookupFailure);
+      await expectState([],copy.privateAccessState.lookupFailure,null);
       await page.locator("#outside").click();
       assert.equal(await menu.isHidden(),true);
       assert.deepEqual(errors,[]);
