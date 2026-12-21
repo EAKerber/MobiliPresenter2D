@@ -3513,8 +3513,8 @@
       "evidence": [
         {
           "source": "docs/architecture/cmp-018-controller-lifecycle.md; app/landing/header-menu.js; tests/ui-theme-contract.cjs",
-          "sha": "051581b4a2d0275ee768833d4f29558335a594f0",
-          "detail": "O mapa classifica os controladores prioritários por L1–L5 e vincula os testes existentes. O menu público mantém seus eventos sem matchMedia; o teste local cobre ambos os caminhos. O painel editorial e a revisão assistiva permanecem com cobertura específica pendente."
+          "sha": "a1bd4ba07acfc43c3e9ad32b5fabd65e97c6b77d",
+          "detail": "O mapa classifica os controladores prioritários por L1–L5 e vincula os testes existentes. O menu público mantém seus eventos sem matchMedia; o teste local cobre ambos os caminhos. O navegador local confirmou seleção, fechamento e posição do painel editorial em duas larguras, sem capturas persistidas. A revisão assistiva real permanece pendente."
         },
         {
           "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
