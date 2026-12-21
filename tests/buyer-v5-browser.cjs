@@ -99,6 +99,39 @@ async function main() {
         "a disposed carousel cannot change the reopened module's remembered view");
       return true;
     });
+    await openFixture("v5-history-revalidation", v5, async page => {
+      const before = await page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
+      let release;
+      let received;
+      const requested = new Promise(resolve => { received = resolve; });
+      const gate = new Promise(resolve => { release = resolve; });
+      let denied = false;
+      await page.route("**/api/buyer-configuration", async route => {
+        received();
+        await gate;
+        await route.fulfill(denied
+          ? { status: 401, body: "Unauthorized" }
+          : { status: 200, contentType: "application/json", body: JSON.stringify(toPublishedBuyerPayload(v5)) });
+      });
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+      assert.equal(await page.locator(".workspace").isVisible(), false, "cached Buyer is hidden immediately");
+      await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await requested;
+      assert.equal(await page.locator(".workspace").isVisible(), false, "pending authorization cannot reveal cached prices");
+      release();
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+      assert.equal(await page.locator(".workspace").isVisible(), true);
+      assert.deepEqual(await page.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getState()), before, "valid restoration preserves local choices");
+      denied = true;
+      await page.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid");
+      assert.equal(await page.locator(".workspace").isVisible(), false, "revoked access never reveals cached configuration");
+      assert.equal(await page.locator(".published-config-error[role=alert]").isVisible(), true);
+      return true;
+    });
     const current = await openFixture("v5", v5, async page => {
       const controlsCopy = await page.evaluate(() => window.CASA_UI_COPY.configurator);
       const firstModule = catalog.modules[0];
