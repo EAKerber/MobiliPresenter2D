@@ -7815,20 +7815,25 @@
       "chapter": "VIII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "unknown",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "not_applicable",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Design System main, canonical v0.9 plan editorial readback",
           "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
           "detail": "A edição contém oito capítulos em ordem, 125 IDs únicos e sequenciais no Anexo A e 15 links internos válidos. A seção 16.3 descreve uma estrutura prevista A–I, enquanto o documento contém anexos A–D. A preservação integral dos oito arquivos originais e a classificação das referências externas exigem confirmação adicional."
+        },
+        {
+          "source": "Design System main, canonical v0.9 plan, Annex A and editorial reference review 2026-12-21",
+          "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
+          "detail": "Os 125 IDs, sua sequência e os 125 títulos correspondem ao registro. Os 15 links internos resolvem para âncoras. Dos 98 destinos únicos, 59 arquivos existem nos refs main/development indicados, 10 PRs/issues existem e mantêm seu estado próprio, dois repositórios e duas páginas Netlify respondem e o handover relativo existe em docs/HANDOVER_CURRENT.md. Nove links de arquivos apontam a branches históricas ausentes. Oito têm arquivo correspondente na main do Design System: Crosswalk ARC/G, Checkpoint G0–G8, ARC-15 verificações, DS-05A, G3, UI-ADR-004, ownership DOM/JS e matriz V5/API. A referência Produto inventory-reconciliation-post-277-2026-11-16.md permanece histórica e não foi localizada na main/development nem no histórico principal consultado. Não serve como prova atual. Os estados e números antigos são fotografias da edição de 17/11/2026 conforme o prefácio. A preservação literal dos oito originais continua em DOC-002."
         }
       ],
-      "nextAction": "Reconciliar a estrutura prevista com os anexos efetivos e verificar a preservação das fontes originais e referências antes de encerrar a validação editorial."
+      "nextAction": "Reabrir apenas se a edição canônica ou suas referências mudarem. A preservação dos arquivos originais permanece em DOC-002."
     }
   ],
   "planSource": {
