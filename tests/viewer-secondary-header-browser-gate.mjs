@@ -266,15 +266,20 @@ for(const engine of [chromium,webkit]){
    await page.keyboard.press("2");
    assert.equal(await next.getAttribute("aria-pressed"),"true","numeric shortcut cannot select hidden modules");
    const lifecycle=await page.evaluate(({modules,publicState})=>{
-     const original=document.addEventListener;
-     let keyBindings=0;
+     const original=document.addEventListener, originalRemove=document.removeEventListener;
+     const activeBindings=new Set();
+     let keyBindings=0,adapter,target;
      document.addEventListener=function(type,...args){
-       if(type==="keydown")keyBindings++;
+       if(type==="keydown"){keyBindings++;activeBindings.add(args[0]);}
        return original.call(this,type,...args);
      };
+     document.removeEventListener=function(type,...args){
+       if(type==="keydown")activeBindings.delete(args[0]);
+       return originalRemove.call(this,type,...args);
+     };
      try{
-       const adapter=window.CASA_PUBLIC_SCENE_ADAPTERS.create({publicModules:modules,publicState});
-       const target=document.createElement("div"); target.id="sceneLifecycleProbe";
+       adapter=window.CASA_PUBLIC_SCENE_ADAPTERS.create({publicModules:modules,publicState});
+       target=document.createElement("div"); target.id="sceneLifecycleProbe";
        document.body.append(target);
        adapter.mount(target);
        adapter.mount(target);
@@ -291,14 +296,36 @@ for(const engine of [chromium,webkit]){
        const after={maskAsset:afterLayer?.dataset.maskAsset,mask:afterLayer?.style.getPropertyValue("--mask-image"),
          color:afterLayer?.style.backgroundColor,image:afterLayer?.style.backgroundImage};
        const rejected=adapter.setGlobalFinish("not-published");
-       window.__sceneLifecycleProbe=adapter;
-       return {keyBindings,otherTargetRejected,finishAccepted,finishId:adapter.getState().finishId,
+       const result={keyBindings,otherTargetRejected,finishAccepted,finishId:adapter.getState().finishId,
          expectedFinish:finish.id,selected:adapter.getState().selectedEntityId,
          pressed:target.querySelector('[aria-pressed="true"]')?.dataset.entityId,
          frameHidden:target.querySelector(".selection-frame")?.hidden,before,after,rejected,texture:finish.textureAsset};
-     }finally{document.addEventListener=original;}
+       adapter.unmount();
+       const afterUnmount=activeBindings.size;
+       const cleared=target.childElementCount===0&&!target.hasAttribute("aria-label")&&!target.dataset.keyboardGlobal;
+       target.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));
+       const detachedSelection=adapter.getState().selectedEntityId;
+       adapter.mount(target);
+       const afterRemount=activeBindings.size;
+       target.focus();
+       target.dispatchEvent(new KeyboardEvent("keydown",{key:"ArrowRight",bubbles:true}));
+       const remountedSelection=adapter.getState().selectedEntityId;
+       adapter.unmount();adapter.unmount();
+       return {...result,afterUnmount,cleared,detachedSelection,afterRemount,remountedSelection,
+         afterFinalUnmount:activeBindings.size,totalBindings:keyBindings};
+     }finally{
+       adapter?.unmount();target?.remove();
+       document.addEventListener=original;document.removeEventListener=originalRemove;
+     }
    },{modules:hiddenFixture.modules,publicState:hiddenFixture.publicState});
    assert.equal(lifecycle.keyBindings,1,"same-target remount and finish rerender bind one keyboard listener");
+   assert.equal(lifecycle.afterUnmount,0,"unmount removes the scene keyboard listener");
+   assert.equal(lifecycle.cleared,true,"unmount clears the scene DOM and ownership attributes");
+   assert.equal(lifecycle.detachedSelection,lifecycle.selected,"unmounted scene ignores keyboard events");
+   assert.equal(lifecycle.afterRemount,1,"remount installs one fresh keyboard listener");
+   assert.notEqual(lifecycle.remountedSelection,lifecycle.selected,"remounted scene accepts keyboard selection");
+   assert.equal(lifecycle.totalBindings,2,"only one listener is added per mounted lifetime");
+   assert.equal(lifecycle.afterFinalUnmount,0,"repeated unmount leaves no listener");
    assert.equal(lifecycle.otherTargetRejected,true,"mounting one adapter on a different target is rejected");
    assert.equal(lifecycle.finishAccepted,true);
    assert.equal(lifecycle.finishId,lifecycle.expectedFinish,"allowed finish survives rerender");
@@ -317,12 +344,14 @@ for(const engine of [chromium,webkit]){
        core:window.CasaModulesCore,visibility:window.CasaModulesVisibility,validation:window.CasaModulesValidation,
        publicModules:modules,publicState});
      const target=document.createElement("section");target.id="sceneMissingMaskProbe";document.body.append(target);
-     adapter.mount(target);
-     return {fallbackVisible:!target.querySelector(".scene-image-fallback").hidden,
-       hotspotsHidden:target.querySelector(".scene-hotspots").hidden,
-       frameHidden:target.querySelector(".selection-frame").hidden,
-       unavailable:target.dataset.sceneImageUnavailable,
-       label:target.getAttribute("aria-label")};
+     try{
+       adapter.mount(target);
+       return {fallbackVisible:!target.querySelector(".scene-image-fallback").hidden,
+         hotspotsHidden:target.querySelector(".scene-hotspots").hidden,
+         frameHidden:target.querySelector(".selection-frame").hidden,
+         unavailable:target.dataset.sceneImageUnavailable,
+         label:target.getAttribute("aria-label")};
+     }finally{adapter.unmount();target.remove();}
    },{modules:hiddenFixture.modules,publicState:hiddenFixture.publicState,sourceScene:scene});
    assert.deepEqual(missingMask,{fallbackVisible:true,hotspotsHidden:true,frameHidden:true,unavailable:"true",
      label:"Cena da cozinha indisponível. A composição completa não pôde ser exibida."},
