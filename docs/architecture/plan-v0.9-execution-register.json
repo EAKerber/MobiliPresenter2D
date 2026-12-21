@@ -7298,9 +7298,13 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1142",
           "sha": "ef8452378a2d75c9c663de7346da670148846c3f",
           "detail": "A proteção contra pins históricos foi integrada ao executor de main pela #1142. A suíte de main passou 98 testes e a higiene pós-merge 50791312811 retornou DELETED e readback PASS para a branch da PR. O manifesto não mudou."
+        },
+        {
+          "source": "tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_archive.py",
+          "detail": "A execução pós-merge da #1143 excluiu a ref e falhou na leitura por divergência do inventário. A reexecução autorizada confirmou ALREADY_ABSENT. A limpeza de uma única ref agora aceita alterações em refs alheias após o push somente quando o alvo está ausente; os controles anteriores e a limpeza em lote permanecem estritos. Testes locais cobrem criação concorrente e recriação do alvo."
         }
       ],
-      "nextAction": "Preservar a proteção e os recibos. A série de retirement de development permanece separada e sem workflow ativo; reavaliar a identidade de pins se for reativada."
+      "nextAction": "Verificar o próximo recibo pós-merge e manter a série histórica inativa sob revisão própria."
     },
     {
       "order": 118,
