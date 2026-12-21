@@ -1,9 +1,9 @@
 (function registerPublishedBuyerProjection(global) {
   "use strict";
 
-  // Pure input boundary for the buyer. No request, DOM, state or fallback.
-  // The validated source and normalized hierarchical flow retain semantic
-  // authority; a flat stage view is derived only for legacy visual widgets.
+  const pricingContract = typeof module !== "undefined" && module.exports && typeof require === "function"
+    ? require("./pricing-contract.js") : global?.CasaModulesPricingContract;
+  // Pure Buyer boundary. The normalized hierarchy retains semantic authority.
   function prepare(value, {
     configuration, administrationV5, flow, catalog, priceBook, scene,
     hierarchyDefaults, pricingContract, defaultPresentationPolicy
@@ -161,7 +161,7 @@
       || !payload.displaySettings.objectAssets || typeof payload.displaySettings.objectAssets !== "object"
       || !payload.displaySettings.objects || typeof payload.displaySettings.objects !== "object"
       || !payload.flow || !Array.isArray(payload.flow.stages)
-      || !payload.pricingRules || typeof payload.pricingRules !== "object"
+      || !pricingContract || pricingContract.validate(payload.pricingRules).length
       || !payload.presentationPolicy || typeof payload.presentationPolicy !== "object") {
       throw new TypeError("invalid published buyer payload");
     }
@@ -170,7 +170,7 @@
     return Object.freeze({
       displaySettings,
       flow: structuredClone(payload.flow),
-      pricingRules: structuredClone(payload.pricingRules),
+      pricingRules: pricingContract.normalize(payload.pricingRules),
       presentationPolicy: structuredClone(payload.presentationPolicy)
     });
   }
