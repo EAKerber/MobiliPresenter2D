@@ -301,6 +301,10 @@
         errors.push(validationError("missing-stage", `stages.${sourceStage.id}`, `source stage missing from normalized flow: ${sourceStage.id}`));
         return;
       }
+      if (stage.order !== index || stage.kind !== (sourceStage.kind || sourceStage.id)
+        || stage.label !== sourceStage.label || stage.enabled !== Boolean(sourceStage.enabled)) {
+        errors.push(validationError("source-stage-metadata", `stages.${sourceStage.id}`, `source stage metadata differs from normalized flow: ${sourceStage.id}`));
+      }
       const actual = stage.groups.flatMap((groupEntry) => groupEntry.sections.flatMap((sectionEntry) => sectionEntry.itemIds));
       const actualSet = new Set(actual);
       const expectedSet = new Set(expected);

@@ -193,3 +193,19 @@ assert.equal(Object.hasOwn(consumedRules.events.find(rule => rule.action === "se
 console.log("M2D_BUYER_RULE_DTO " + JSON.stringify({axes:["width","height","depth"],state:true,legacyDepth:true,dependency:true,unknownMetadataExcluded:true,wireRoundtrip:true}));
 
 console.log("published buyer v3/v5 projection and allowlisted DTO contract: PASS");
+
+for (const payload of [buyerProjection.project(v3, runtime), buyerProjection.project(v5, runtime)]) {
+  assert.deepEqual(flow.validateSourceCoverage(payload.flow, payload.displaySettings), [],
+    "published display metadata agrees with the normalized flow");
+  for (const field of ["kind", "label", "enabled"]) {
+    const altered = structuredClone(payload.displaySettings);
+    const stage = altered.stages[0];
+    stage[field] = field === "enabled" ? !stage[field] : "unexpected";
+    assert(flow.validateSourceCoverage(payload.flow, altered).some((entry) => entry.code === "source-stage-metadata"),
+      "conflicting display " + field + " must fail closed");
+  }
+  const reordered = structuredClone(payload.displaySettings);
+  [reordered.stages[0], reordered.stages[1]] = [reordered.stages[1], reordered.stages[0]];
+  assert(flow.validateSourceCoverage(payload.flow, reordered).some((entry) => entry.code === "source-stage-metadata"),
+    "display order cannot override normalized flow order");
+}
