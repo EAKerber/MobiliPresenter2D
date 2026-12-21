@@ -685,6 +685,20 @@ async function main() {
     result.invalidPolicy = "rejected_before_state_mutation";
     await invalidPolicyPage.close();
 
+    // Reject a malformed hierarchy before applying any Buyer settings.
+    const invalidFlowPayload = toPublishedBuyerPayload(v5);
+    invalidFlowPayload.flow.stages[0].groups[0].sections[0].itemIds[0] = "unknown-item";
+    const invalidFlowPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+    await invalidFlowPage.route("**/api/buyer-configuration", (route) => route.fulfill({
+      status: 200, contentType: "application/json", body: JSON.stringify(invalidFlowPayload)
+    }));
+    await invalidFlowPage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await invalidFlowPage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
+    assert.equal(await invalidFlowPage.locator(".published-config-error[role=alert]").isVisible(), true);
+    assert.equal(await invalidFlowPage.locator(".workspace").isVisible(), false);
+    result.invalidFlow = "rejected_before_state_mutation";
+    await invalidFlowPage.close();
+
     // Reject a malformed price contract before applying any Buyer settings.
     const invalidPricePayload = toPublishedBuyerPayload(v5);
     invalidPricePayload.pricingRules.roles.itemBase["module-01"] = { type: "amount", cents: -1 };

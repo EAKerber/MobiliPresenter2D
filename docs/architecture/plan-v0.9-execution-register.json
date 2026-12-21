@@ -2650,6 +2650,11 @@
           "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js; tests/buyer-v5-browser.cjs",
           "sha": "519ff39ea9e742c1dbb0b9784df2d0bc325447e9",
           "detail": "O consumidor Buyer rejeita preços inválidos antes de aplicar estado, mantendo a autoridade no contrato de preços existente. Testes locais de contrato e Chromium cobrem DTO válido e inválido, com área de trabalho bloqueada. O teste usa dados sintéticos; Identity e persistência hospedadas permanecem separadas."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "b0cc5f2f4bb57fb61af9651cfa2ae1f1652dc5c3",
+          "detail": "O consumidor Buyer verifica a hierarquia publicada contra o catálogo canônico e a cobertura dos estágios antes de alterar estado. Chromium local rejeitou item desconhecido com alerta e área de trabalho oculta; os fluxos V3/V5 válidos passaram. A prova é sintética e não cobre Identity ou persistência hospedada."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
@@ -5784,6 +5789,11 @@
           "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js; tests/buyer-v5-browser.cjs",
           "sha": "519ff39ea9e742c1dbb0b9784df2d0bc325447e9",
           "detail": "O consumidor Buyer valida o contrato tipado de preços antes de aplicar a configuração e recebe uma cópia normalizada. O teste cobre esquema, papel, tipo, valor negativo, campos extras, alocação inválida e zero explícito. O navegador local rejeitou o DTO inválido com alerta e área de trabalho oculta; o fluxo V3/V5 válido passou. Prova sintética local, sem publicação ou escrita hospedada."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "b0cc5f2f4bb57fb61af9651cfa2ae1f1652dc5c3",
+          "detail": "O consumidor Buyer verifica a hierarquia publicada contra o catálogo canônico e a cobertura dos estágios antes de alterar estado. Chromium local rejeitou item desconhecido com alerta e área de trabalho oculta; os fluxos V3/V5 válidos passaram. A prova é sintética e não cobre Identity ou persistência hospedada."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
