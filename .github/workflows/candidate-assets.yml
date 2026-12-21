@@ -249,3 +249,4 @@ jobs:
           name: tst018-historical-replay-${{ github.run_id }}
           path: ${{ runner.temp }}/tst018-replay/receipt.json
           if-no-files-found: error
+          retention-days: 14

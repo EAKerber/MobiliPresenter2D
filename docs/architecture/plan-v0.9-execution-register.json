@@ -3928,6 +3928,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
+          "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
+          "detail": [
+            "Recurring workflow artifacts now have explicit 14-day retention, with 30 days for mutation receipts and manual historical R4 evidence. The public visual-review artifact remains opt-in with 3 days. A regression test checks the scoped policies. Existing artifacts were not deleted."
+          ]
+        },
+        {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
           "sha": "8746a750aba39e0e802179a1603610c651f9f022",
           "detail": [
@@ -6931,6 +6938,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
+          "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
+          "detail": [
+            "PR #1127 integrated the keyboard focus race correction at 05a47e54dd332c50ec8f8c84d2916355fad2a14d. Production deploy 6b28ebcafa3f2ad517948865 is READY on the exact SHA. Local browser regression and exact-head gates passed."
+          ]
+        },
+        {
           "source": "tests/keyboard-browser.cjs",
           "sha": "06633d0c86bf01b0a0326f568503cc8f675dd970",
           "detail": [
@@ -7001,6 +7015,13 @@
       "technicalValidation": "partial",
       "approvalPublication": "partial",
       "evidence": [
+        {
+          "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
+          "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
+          "detail": [
+            "PR #1127 exact-head checks passed, and production deploy 6b28ebcafa3f2ad517948865 is READY at 05a47e54dd332c50ec8f8c84d2916355fad2a14d. The next package bounds artifact retention and checks it in the existing hygiene workflow."
+          ]
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1117",
           "sha": "3cf88e694885758c14a8ed5a5d29d14c7ff50683",
@@ -7265,6 +7286,13 @@
       "technicalValidation": "not_applicable",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
+          "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
+          "detail": [
+            "PR #1127 used a scoped squash revert for the keyboard runtime and regression. The exact merge and production readback are recorded. Retention-policy changes can be reverted independently without deleting existing artifacts."
+          ]
+        },
         {
           "source": ".github/PULL_REQUEST_TEMPLATE.md",
           "sha": "9bc5e78381083cbfb026b73930765d2aa24d7d7f",
