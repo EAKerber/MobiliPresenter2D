@@ -51,7 +51,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "a5f546c562bf19a5a27cf8793483a2e681dfc6cd",
+      "blobSha": "5c4258719edf727e01dbdae52f628963e36f8536",
       "triggers": [
         "pull_request",
         "push"
@@ -1469,7 +1469,7 @@
       "sources": [
         {
           "path": ".github/PULL_REQUEST_TEMPLATE.md",
-          "blobSha": "ac284b66b97f7f28ff8b461fbbdcc8d9d30a6f8a"
+          "blobSha": "9bc5e78381083cbfb026b73930765d2aa24d7d7f"
         },
         {
           "path": "docs/architecture/ci/tst-003-main-duplicate-app-test-review-2026-11-25.json",
@@ -1494,7 +1494,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "a5f546c562bf19a5a27cf8793483a2e681dfc6cd"
+          "blobSha": "5c4258719edf727e01dbdae52f628963e36f8536"
         }
       ],
       "state": "partial",

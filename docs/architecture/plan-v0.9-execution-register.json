@@ -6960,6 +6960,11 @@
       "approvalPublication": "partial",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1117",
+          "sha": "3cf88e694885758c14a8ed5a5d29d14c7ff50683",
+          "detail": "Public fallback #1117 passed exact-head checks and the production deploy 6b28d8d9a871825b2372c44a is ready at the merge SHA. #1119 was CI-only, with separate integrated browser runs 50755241313/312/374 and no application deployment required. These are distinct publication and integration proofs."
+        },
+        {
           "source": "Product PR #800; representative documentation-only integration cycle, 2026-12-02",
           "sha": "cf329aa1b5494317a011255485bede7475020dc7",
           "detail": "Target: development. PR #800 base was e02ac2e13ca157b7a266823210d5df2ae284fd53; candidate head was 48bc399720963adeaa151808fd6ecba235bf9d06; PR merged by squash as cf329aa1b5494317a011255485bede7475020dc7. The exact-head viewer price gate #293 passed on the base e02ac2e before this documentation-only PR; it was not rerun on the PR head because application code was unchanged. Local JSON parsing, the 125-unique-ID invariant and git diff --check passed on the PR candidate. GitHub exposed no workflow runs or commit statuses for the docs-only PR. No synthetic merge verification, deploy, published artifact, route smoke or asset/CSS/JS readback was performed; those checks were not applicable to this documentation-only package. This is one scoped method example, not closure of TST-025: runtime-bearing integration and publication paths remain to be reconciled, and main/Production were not touched."
@@ -6987,7 +6992,7 @@
           ]
         }
       ],
-      "nextAction": "A cadeia runtime de PR #798 comprova um pacote em development e seu Deploy Preview, mas não toda a política dos 24 critérios nem Production. Prosseguir reconciliando outras classes/rotas, confirmar checks omitidos e distinguir preview, integração, branch deploy e publicação; manter main e Production separados até autorização e evidência próprias."
+      "nextAction": "Continue recording exact-head, destination and publication readback per applicable package; preserve skipped-check reasons and avoid production data fixtures."
     },
     {
       "order": 116,
@@ -7219,6 +7224,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
+          "sha": "9bc5e78381083cbfb026b73930765d2aa24d7d7f",
+          "detail": "The candidate adds class-specific rollback actions and readback to the existing PR template, including persistent schema, public price exposure, authorization and branch retention. The existing impact workflow runs the template contract. This is guidance for per-package decisions, with no automatic destructive action."
+        },
+        {
           "source": ".github/PULL_REQUEST_TEMPLATE.md",
           "sha": "d26c27970d997fb8b8b2e038dd1371d5a6fcd03d",
           "detail": "PR template now asks v0.9 packages to identify affected layers, the rollback action for code/configuration/data/external effects, and post-rollback verification. This improves capture only; GIT-024 remains partial until representative integrated packages demonstrate viable class-specific rollback and readback, including persistent effects."
@@ -7234,7 +7244,7 @@
           "detail": "Legacy recovery now also rejects a concurrent V5 migration and unverified writes. The endpoint fixture verifies that uncertain writes are not retried. Recovery after a confirmed write requires a fresh read and a new authorized revision."
         }
       ],
-      "nextAction": "Use the verified V5 recovery procedure for configuration changes and retain class-specific rollback and readback in each integration package. Review remaining representative classes and external effects; do not treat code reverts as data recovery."
+      "nextAction": "Verify the template in the destination and use the class-specific action in actual integration receipts."
     },
     {
       "order": 122,
