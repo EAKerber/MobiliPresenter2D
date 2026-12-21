@@ -6,7 +6,7 @@ import execute_cleanup as e
 
 
 def item(aid="123"):
-    return {"artifact": {"repo": e.r.REPO, "id": aid, "name": "keyboard-browser-123", "run_id": "123"}, "manifest_sha256": "a" * 64,
+    return {"artifact": {"repo": e.r.REPO, "id": aid, "name": "keyboard-browser-123", "run_id": "123", "bytes": 10}, "manifest_sha256": "a" * 64,
             "source_proof": {"kind": "hosted_receipt"}, "references": {}}
 
 
@@ -21,11 +21,75 @@ class CleanupTests(unittest.TestCase):
         self.assertEqual(e.failure_code(RuntimeError("other active workflow")), "concurrent_workflow")
         self.assertEqual(e.failure_code(RuntimeError("secret token 123")), "unclassified")
 
+    def test_browser_scope_rejects_other_families(self):
+        candidate = item()
+        p = plan([candidate])
+        p['inventory_complete'] = False
+        p['scope_verified'] = True
+        p['scope'] = e.c.BROWSER_SCOPE
+        raw = e.m.canonical(p)
+        with self.assertRaises(RuntimeError):
+            e.approved_plan(raw, e.m.sha_bytes(raw))
+        candidate['artifact']['name'] = 'summary-pricing-123'
+        raw = e.m.canonical(p)
+        self.assertEqual(len(e.approved_plan(raw, e.m.sha_bytes(raw))[1]), 1)
+
     def test_plan_is_bound_to_exact_bytes(self):
         raw = e.m.canonical(plan([item()]))
         self.assertEqual(len(e.approved_plan(raw, e.m.sha_bytes(raw))[1]), 1)
         with self.assertRaises(RuntimeError):
             e.approved_plan(raw + b" ", e.m.sha_bytes(raw))
+
+    def test_consolidated_plan_validates_all_parts_and_pins_main(self):
+        items = [item(str(n)) for n in range(123, 129)]
+        for x in items:
+            x['source_proof'] = {'kind': 'source_zip_recheck'}
+        p = plan(items)
+        p.update(inventory_complete=False, scope_verified=True, scope=e.c.CONSOLIDATED_SCOPE,
+                 main_sha='a' * 40, candidate_bytes=sum(x['artifact']['bytes'] for x in items),
+                 parts=e.c.partition_three(items)[2])
+        raw = e.m.canonical(p)
+        decoded, candidates = e.approved_plan(raw, e.m.sha_bytes(raw))
+        with mock.patch.dict('os.environ', {'GITHUB_SHA': 'a' * 40}):
+            selected = [e.select_part(decoded, candidates, n) for n in (1, 2, 3)]
+            self.assertEqual(sum(map(len, selected)), len(items))
+            self.assertEqual(set().union(*[set(x) for x in selected]), set(candidates))
+            for bad in (None, 0, 4, True):
+                with self.assertRaises(RuntimeError):
+                    e.select_part(decoded, candidates, bad)
+        with mock.patch.dict('os.environ', {'GITHUB_SHA': 'b' * 40}):
+            with self.assertRaises(RuntimeError):
+                e.select_part(decoded, candidates, 1)
+        with self.assertRaises(RuntimeError):
+            e.select_part(plan(items), candidates, 1)
+        p['parts'][0]['ids'].append(p['parts'][1]['ids'][0])
+        raw = e.m.canonical(p)
+        with self.assertRaises(RuntimeError):
+            e.approved_plan(raw, e.m.sha_bytes(raw))
+
+    def test_consolidated_workflow_serializes_parts_and_requires_approval(self):
+        from pathlib import Path
+        workflow = Path(__file__).resolve().parents[2] / '.github/workflows/evidence-approved-three-part-cleanup.yml'
+        s = workflow.read_text(encoding='utf-8')
+        self.assertIn('max-parallel: 1', s)
+        self.assertIn('fail-fast: true', s)
+        self.assertIn('part: [1, 2, 3]', s)
+        self.assertIn('evidence-maintenance-single-writer', s)
+        self.assertIn('inputs.confirm_member_only', s)
+        self.assertIn('github.ref == \'refs/heads/main\'', s)
+        self.assertNotIn('continue-campaign', s)
+
+    def test_browser_scope_revalidation_uses_active_heads(self):
+        from pathlib import Path
+        p = plan([])
+        p['scope'] = e.c.BROWSER_SCOPE
+        with mock.patch.object(e.c, 'refs', return_value={}), \
+             mock.patch.object(e.c, 'active_heads', return_value={}) as active, \
+             mock.patch.object(e.c, 'quiet', side_effect=AssertionError('wrong concurrency guard')), \
+             mock.patch.object(e.c, 'scan'), \
+             mock.patch.object(e, 'approved_proofs', return_value={}):
+            self.assertEqual(e.revalidate(Path('.'), None, p, {})[0], {})
+            self.assertEqual(active.call_count, 2)
 
     def test_explicit_receipt_plan_rejected(self):
         candidate = item()
@@ -44,7 +108,7 @@ class CleanupTests(unittest.TestCase):
         candidates = {x["artifact"]["id"]: x for x in [item(), item("124")]}
         state = {"current": "new"}
         manifest = {"artifact": {}, "restore_scope": e.c.RESTORE_SCOPE,
-                    "members": [{"path": "test.png"}]}
+                    "members": [{"path": "keyboard-stage-navigation.png"}]}
         with mock.patch.object(e.c, "refs", return_value=state), \
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e.c, "scan"), \
@@ -103,7 +167,8 @@ class CleanupTests(unittest.TestCase):
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e, "verify_live"), \
              mock.patch.object(e.m, "sha", return_value="a" * 64), \
-             mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "test.png"}]}), \
+             mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "keyboard-stage-navigation.png"}]}), \
+             mock.patch.object(e, "hydrate_packs"), \
              mock.patch.object(e, "write_record", side_effect=lambda *a: events.append(a[-1])), \
              mock.patch.object(e, "delete_exact", side_effect=lambda *a: events.append("delete")), \
              mock.patch.object(e.time, "sleep"), \
@@ -128,7 +193,8 @@ class CleanupTests(unittest.TestCase):
              mock.patch.object(e.c, "quiet", return_value={}), \
              mock.patch.object(e, "verify_live", side_effect=verify), \
              mock.patch.object(e.m, "sha", return_value="a" * 64), \
-             mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "test.png"}]}), \
+             mock.patch.object(e.m, "read_manifest", return_value={"members": [{"path": "keyboard-stage-navigation.png"}]}), \
+             mock.patch.object(e, "hydrate_packs"), \
              mock.patch.object(e, "write_record"), \
              mock.patch.object(e, "delete_exact") as delete, \
              mock.patch.object(e.time, "sleep"), \
@@ -136,6 +202,39 @@ class CleanupTests(unittest.TestCase):
             result = e.execute(pathlib.Path("."), drive, api, e.m.sha_bytes(raw), "1", "1")
         delete.assert_called_once_with("123", api.token)
         self.assertEqual(result["held"], 1)
+
+    def test_three_part_execution_never_deletes_another_part(self):
+        import pathlib
+        items = [item(str(n)) for n in range(123, 129)]
+        for x in items:
+            x['source_proof'] = {'kind': 'source_zip_recheck'}
+        state = {e.r.REPO: {'branches': {'main': 'b' * 40}}}
+        p = plan(items)
+        p.update(inventory_complete=False, scope_verified=True, scope=e.c.CONSOLIDATED_SCOPE,
+                 main_sha='b' * 40, candidate_bytes=60, parts=e.c.partition_three(items)[2])
+        raw = e.m.canonical(p)
+        expected = p['parts'][1]['ids']
+        earlier = set(p['parts'][0]['ids'])
+        drive, api = mock.Mock(), mock.Mock()
+        drive.cmd.return_value = raw
+        def revalidate(root, drive, plan, candidates):
+            self.assertEqual(list(candidates), expected)
+            return candidates, state, {}, {}
+        with mock.patch.object(e, 'read_journal', return_value=(earlier, earlier)), \
+             mock.patch.object(e, 'revalidate', side_effect=revalidate), \
+             mock.patch.object(e, 'execution_guard'), mock.patch.object(e, 'verify_live'), \
+             mock.patch.object(e, 'verify_original') as proof, \
+             mock.patch.object(e.m, 'sha', return_value='a' * 64), \
+             mock.patch.object(e.m, 'read_manifest', return_value={'members': [{'path': 'keyboard-stage-navigation.png'}]}), \
+             mock.patch.object(e, 'hydrate_packs'), mock.patch.object(e, 'write_record') as record, \
+             mock.patch.object(e, 'delete_exact') as delete, mock.patch.object(e.time, 'sleep'), \
+             mock.patch.dict(e.os.environ, {'GITHUB_SHA': 'b' * 40}):
+            result = e.execute(pathlib.Path('.'), drive, api, e.m.sha_bytes(raw), '1', '1', part=2)
+        self.assertEqual([x.args[0] for x in delete.call_args_list], expected)
+        self.assertEqual(proof.call_count, len(expected))
+        self.assertEqual(record.call_count, 2 * len(expected))
+        self.assertEqual(result['part_completed'], len(expected))
+        self.assertEqual(result['held'], 0)
 
     def test_targeted_hydration_and_receipt_proof(self):
         import io
@@ -184,6 +283,7 @@ class CleanupTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)
             e.hydrate_approved(root, drive, plan_sha, "1", "1")
+            e.hydrate_packs(root, drive, [candidate])
             proofs = e.approved_proofs(root, drive, {"123": candidate})
             self.assertEqual(proofs["123"], candidate["source_proof"])
             drive.cmd.side_effect = lambda *_: b"corrupt"
@@ -214,3 +314,4 @@ class CleanupTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

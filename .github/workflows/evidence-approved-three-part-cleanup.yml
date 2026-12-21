@@ -1,0 +1,92 @@
+name: Approved evidence cleanup (three parts)
+on:
+  pull_request:
+    branches: [development, main]
+    paths:
+      - 'tools/evidence_maintenance/**'
+      - '.github/workflows/evidence-approved-three-part-cleanup.yml'
+  workflow_dispatch:
+    inputs:
+      plan_run_id:
+        description: Run ID that published the consolidated cleanup review
+        required: true
+        type: string
+      plan_attempt:
+        description: Review run attempt
+        required: true
+        default: '1'
+        type: string
+      plan_sha256:
+        description: SHA-256 of the reviewed three-part plan
+        required: true
+        type: string
+      confirm_member_only:
+        description: Authorize deletion after verification of member bytes only (original ZIP envelope not retained)
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('evidence-three-part-pr-{0}', github.ref) || 'evidence-maintenance-single-writer' }}
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test evidence maintenance contracts
+        working-directory: tools/evidence_maintenance
+        run: python3 -m unittest discover -v
+
+  execute:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.repository == 'EAKerber/MobiliPresenter2D' && inputs.confirm_member_only
+    needs: validate
+    environment: evidence-migration
+    permissions:
+      contents: read
+      actions: write
+      pull-requests: read
+      issues: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 288
+    strategy:
+      fail-fast: true
+      max-parallel: 1
+      matrix:
+        part: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+      - name: Revalidate and execute one immutable part
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+          PLAN_RUN_ID: ${{ inputs.plan_run_id }}
+          PLAN_ATTEMPT: ${{ inputs.plan_attempt }}
+          PLAN_SHA256: ${{ inputs.plan_sha256 }}
+          CONFIRM_MEMBER_ONLY: ${{ inputs.confirm_member_only }}
+          CAMPAIGN_SHA: ${{ github.sha }}
+          CLEANUP_PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_CONFIG_SECRET"
+          export RCLONE_CONFIG="$RUNNER_TEMP/evidence-rclone.conf"
+          trap 'rm -f -- "$RCLONE_CONFIG"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_SECRET
+          python3 tools/evidence_maintenance/execute_cleanup.py --store "$RUNNER_TEMP/evidence-store"
