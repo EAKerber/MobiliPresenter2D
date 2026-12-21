@@ -592,7 +592,7 @@ delete missingMenuCopy.navigation.menu.close;
 const fallbackForMenuKey = harness(false, null, missingMenuCopy);
 assert.equal(fallbackForMenuKey.window.CASA_UI_THEME.getCopy("navigation.menu.close", "Fechar menu"), "Fechar menu", "missing menu key selects its explicit fallback");
 assert(fallbackForMenuKey.warnings.some((message) => message.includes("navigation.menu.close")), "missing menu key is diagnosed");
-function publicMenuHarness(themeService) {
+function publicMenuHarness(themeService, mediaSupported = true) {
   const handlers = {};
   const attributes = { "aria-expanded": "false" };
   const toggle = {
@@ -612,7 +612,7 @@ function publicMenuHarness(themeService) {
     getElementById(id) { return id === "menuToggle" ? toggle : id === "primaryNav" ? nav : null; },
     addEventListener(name, handler) { handlers["document:" + name] = handler; }
   };
-  const window = { CASA_UI_THEME: themeService, matchMedia() { return { matches: false, addEventListener() {} }; } };
+  const window = { CASA_UI_THEME: themeService, ...(mediaSupported ? { matchMedia() { return { matches: false, addEventListener() {} }; } } : {}) };
   vm.runInNewContext(publicMenuCode, { window, document, Element: function Element() {} }, { filename: "app/landing/header-menu.js" });
   handlers["toggle:click"]({ detail: 1 });
   assert.equal(attributes["aria-label"], "Fechar menu", "menu without theme/catalog uses its open-state fallback");
@@ -620,6 +620,7 @@ function publicMenuHarness(themeService) {
   assert.equal(attributes["aria-label"], "Abrir menu", "menu without theme/catalog uses its closed-state fallback");
 }
 publicMenuHarness(undefined);
+publicMenuHarness(undefined, false); // The L1 menu still binds without matchMedia support.
 const darkDefault = harness(true);
 assert.equal(darkDefault.window.CASA_UI_THEME.getMode(), "auto");
 assert.equal(darkDefault.window.CASA_UI_THEME.getResolved(), "dark");
