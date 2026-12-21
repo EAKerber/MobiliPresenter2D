@@ -4269,6 +4269,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1088",
+          "sha": "4a0f3f1e2e5c68655354e67f2109af32689c6aba",
+          "detail": "A integração em development rejeita denominadores de alocação divergentes do catálogo e contagens inválidas. Os testes e gates no head 46713cf698ac6793e60ab90f0a2c815149742a96 passaram. A promoção à main e as fronteiras hospedadas permanecem separadas."
+        },
+        {
           "source": "app/core/pricing.js; app/tools/test-core.js",
           "sha": null,
           "detail": "A regressão local reproduziu estimativa indevida quando o denominador de puxadores divergia do catálogo. O cálculo agora recusa totais incompatíveis e contagens inválidas antes de distribuir centavos. Os casos de divergência para mais e para menos passam no teste do Core. O gate exato e a promoção permanecem pendentes."
@@ -5531,20 +5536,25 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50719516387",
+          "sha": "4a0f3f1e2e5c68655354e67f2109af32689c6aba",
+          "detail": "O dispatch em development passou no SHA indicado. O gate estático, a geometria responsiva e a navegação por teclado executaram com fixture V5 local. O workflow integrado pela #279 usa somente leitura e não depende de Netlify. A main contém o aviso de escopo para permitir dispatch do GitHub, sem executar o gate de development. Artefato de 1647 bytes com retenção de 14 dias."
+        },
         {
           "source": "Product PR #279; current development workflow",
           "sha": "29e824e2f6c44af9c8f04fd9966ec3190f3637b8",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. #279 merged into main and remains ancestor; development workflow blob 0ddd8c01e2cbcee6d2c4309bfbb89d67a71d095b contains workflow_dispatch, explicit local V5 readiness and geometry/keyboard assertions. #279 records historical 41344513485 success but no exact-current UX04 dispatch proof. Complete validation DoD not claimed. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
         }
       ],
-      "nextAction": "Locate pertinent exact-head UX04 run or dispatch only if authorized/needed; do not run historical diagnostics just for a count."
+      "nextAction": "Obrigação encerrada pelo dispatch no SHA exato de development. Reexecutar quando o contrato de geometria ou seus consumidores mudarem."
     },
     {
       "order": 99,
