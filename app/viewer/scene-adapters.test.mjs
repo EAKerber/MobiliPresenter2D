@@ -399,6 +399,7 @@ test("viewer mounts the real shared scene renderer and keeps selection accessibl
     const buttons = hotspots.querySelectorAll("[data-select-scene-entity]");
     assert.equal(stage.children[1].querySelectorAll(".layer-group").length, scene.entities.length);
     assert.equal(buttons.length, 7);
+    assert.match(buttons[0].getAttribute("aria-label"), /^Selecionar módulo /, "hotspot announces selection even when the copy catalog is unavailable");
     assert.match(stage.getAttribute("aria-label"), /Use as setas/);
     assert.equal(buttons[0].getAttribute("aria-pressed"), "true");
     assert.equal(buttons[0].hidden, false);

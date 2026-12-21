@@ -133,6 +133,31 @@ async function saveKeyboardFailure(error) {
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(() => document.body.classList.contains('has-module-detail'));
   assert.equal(await selectedNumber(), 1, 'ArrowRight with no current module opens module 01');
+  const sceneFirst = page.locator('#sceneHotspots [data-select-scene-entity="module-01"]');
+  // A selected hotspot still needs a distinct keyboard focus indicator over the photo.
+  const previousFocus = await page.evaluateHandle(() => document.activeElement);
+  const originalTheme = await page.evaluate(() => document.documentElement.dataset.theme);
+  try {
+    await sceneFirst.focus();
+    for (const theme of ['light', 'dark']) {
+      await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+      const focus = await sceneFirst.evaluate(element => {
+        const style = getComputedStyle(element);
+        return { visible: element.matches(':focus-visible'), outline: style.outlineStyle,
+          width: parseFloat(style.outlineWidth), shadow: style.boxShadow,
+          layer: Number(getComputedStyle(element.parentElement).zIndex) };
+      });
+      assert.equal(focus.visible, true, theme + ' hotspot has keyboard focus');
+      assert.equal(focus.outline, 'solid', theme + ' hotspot has a focus outline');
+      assert.ok(focus.width >= 3 && focus.shadow !== 'none' && focus.layer >= 901,
+        theme + ' focus is separated from the photo and above the selection frame');
+    }
+  } finally {
+    await page.evaluate(value => { document.documentElement.dataset.theme = value; }, originalTheme);
+    await previousFocus.evaluate(element => element?.focus({ preventScroll: true }));
+    await previousFocus.dispose();
+  }
+
 
   await page.keyboard.press('ArrowRight');
   assert.equal(await selectedNumber(), 2, 'ArrowRight advances to the next module');

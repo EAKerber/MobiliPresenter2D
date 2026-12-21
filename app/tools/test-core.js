@@ -942,7 +942,6 @@ const runtimeScriptRevisions = [
   /core\/finishes\.js\?v=([^\"]+)/,
   /core\/scene-geometry\.js\?v=([^\"]+)/,
   /core\/technical-drawings\.js\?v=([^\"]+)/,
-  /core\/scene-component\.js\?v=([^\"]+)/,
   /core\/pricing\.js\?v=([^\"]+)/,
   /core\/flow-model\.js\?v=([^\"]+)/,
   /core\/flow-layout\.js\?v=([^\"]+)/,
@@ -950,6 +949,7 @@ const runtimeScriptRevisions = [
   /core\/stone\.js\?v=([^\"]+)/,
   /app\.js\?v=([^\"]+)/
 ].map((pattern) => indexHtml.match(pattern)?.[1]);
+assert.equal(indexHtml.includes("core/scene-component.js?v=scene-focus-copy-1"), true, "scene copy has an independent revision");
 assert.equal(runtimeScriptRevisions.every(Boolean), true, "scene runtime scripts require an explicit shared revision");
 assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers, renderer and app must update together");
 assert.equal(indexHtml.includes(`styles.css?v=${runtimeScriptRevisions[0]}`), true, "styles and runtime scripts share the same cache revision");
