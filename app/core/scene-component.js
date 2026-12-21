@@ -51,7 +51,8 @@
         button.classList.toggle("scene-hotspot--aerial", product.category === "Aéreo");
         button.dataset.selectSceneEntity = entity.id; button.dataset.entityId = entity.id;
         button.dataset.markerSide = resolveMarkerPlacement(entity, product).side;
-        button.setAttribute("aria-label", `Ver ficha de ${labels.reference}, ${labels.title}`);
+        const labelTemplate = global.CASA_UI_COPY.scenePresentation.hotspotLabel;
+        button.setAttribute("aria-label", labelTemplate.replace(/\{(reference|title)\}/g, (_, key) => String(labels[key])));
         button.setAttribute("aria-pressed", "false"); button.title = `${labels.reference} · ${labels.title}`;
         button.style.zIndex = String(500 + entity.zIndex);
         Object.assign(button.style, boundsToPercent(entity, scene));

@@ -3973,6 +3973,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "1a24b092136dcfa35d4d136f459ec6f9b4505660",
           "detail": "Uma transição pendente do carrossel podia alterar a vista lembrada após fechar e reabrir a ficha. A desmontagem agora cancela a transição e o ciclo automático. Chromium local reproduziu a falha e confirmou a correção na fixture V5. A prova cobre ciclo de vida e DOM, sem comprovar tecnologia assistiva ou publicação."
+        },
+        {
+          "source": "app/core/scene-component.js",
+          "sha": "c00bff1c326e4700eef9a602a82f1c900c5b4ae2",
+          "detail": "Os hotspots de Configurador e Viewer agora anunciam a ação de selecionar o módulo, usando o catálogo pt-BR compartilhado. O teste do renderer real verifica o nome acessível e o estado de seleção. A revisão por tecnologia assistiva permanece separada."
         }
       ],
       "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."
@@ -5027,6 +5032,11 @@
           "source": "Product PR #989, main production readback",
           "sha": "75df33520d70c05a927a06772beda972bdd903d4",
           "detail": "Shared scene geometry and fallback, state validation and hierarchy reparenting passed exact-head gates and Deploy Preview. Netlify production deploy 6b23ee6da5a7f224f3e58fb5 was ready at this squash. Synthetic Configurator and Viewer browser tests cover scoped behavior; contextual and hosted evidence remain separate."
+        },
+        {
+          "source": "app/core/scene-component.js",
+          "sha": "c00bff1c326e4700eef9a602a82f1c900c5b4ae2",
+          "detail": "Os hotspots de Configurador e Viewer agora anunciam a ação de selecionar o módulo, usando o catálogo pt-BR compartilhado. O teste do renderer real verifica o nome acessível e o estado de seleção. A revisão por tecnologia assistiva permanece separada."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
@@ -5971,6 +5981,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
           "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
           "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
+        },
+        {
+          "source": "app/core/scene-component.js",
+          "sha": "c00bff1c326e4700eef9a602a82f1c900c5b4ae2",
+          "detail": "Os hotspots de Configurador e Viewer agora anunciam a ação de selecionar o módulo, usando o catálogo pt-BR compartilhado. O teste do renderer real verifica o nome acessível e o estado de seleção. A revisão por tecnologia assistiva permanece separada."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."

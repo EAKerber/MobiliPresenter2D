@@ -11,7 +11,7 @@
   },
   "copyCatalog": {
     "path": "app/core/ui-copy.js",
-    "gitBlobSha": "885d8fea97fdd002dd68342cb46f3d2908a85bea",
+    "gitBlobSha": "094b495eb41ba96a9ab5c75affda4fea10f5e7ed",
     "schema": "M2DUIStringCatalog/1",
     "locale": "pt-BR"
   },
@@ -11993,14 +11993,14 @@
       "route": "/viewer/",
       "source": "architecture/pages/viewer.page.html",
       "output": "app/viewer/index.html",
-      "sourceGitBlobSha": "f9011864157fec7d7d196c3a2ffe26f4ea633282",
-      "outputGitBlobSha": "51601c1648df0fe9e49350ee8ef0e8fc4a7ead52",
+      "sourceGitBlobSha": "c00278a3268d1611df9c670d3b646f860f6056d4",
+      "outputGitBlobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a",
       "sourceMap": {
         "segments": [
           {
             "output": {
               "start": 0,
-              "end": 695
+              "end": 694
             },
             "transform": "copy",
             "origin": {
@@ -12008,14 +12008,14 @@
               "path": "architecture/pages/viewer.page.html",
               "range": {
                 "start": 0,
-                "end": 695
+                "end": 694
               }
             }
           },
           {
             "output": {
-              "start": 695,
-              "end": 741
+              "start": 694,
+              "end": 740
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12025,31 +12025,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 695,
-                  "end": 728
+                  "start": 694,
+                  "end": 727
                 }
               }
             }
           },
           {
             "output": {
-              "start": 741,
-              "end": 753
+              "start": 740,
+              "end": 752
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 728,
-                "end": 740
+                "start": 727,
+                "end": 739
               }
             }
           },
           {
             "output": {
-              "start": 753,
-              "end": 786
+              "start": 752,
+              "end": 785
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12059,31 +12059,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 740,
-                  "end": 767
+                  "start": 739,
+                  "end": 766
                 }
               }
             }
           },
           {
             "output": {
-              "start": 786,
-              "end": 1221
+              "start": 785,
+              "end": 1220
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 767,
-                "end": 1202
+                "start": 766,
+                "end": 1201
               }
             }
           },
           {
             "output": {
-              "start": 1221,
-              "end": 1245
+              "start": 1220,
+              "end": 1244
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12093,31 +12093,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 1202,
-                  "end": 1233
+                  "start": 1201,
+                  "end": 1232
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1245,
-              "end": 1453
+              "start": 1244,
+              "end": 1452
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 1233,
-                "end": 1441
+                "start": 1232,
+                "end": 1440
               }
             }
           },
           {
             "output": {
-              "start": 1453,
-              "end": 1468
+              "start": 1452,
+              "end": 1467
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12127,31 +12127,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 1441,
-                  "end": 1463
+                  "start": 1440,
+                  "end": 1462
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1468,
-              "end": 1588
+              "start": 1467,
+              "end": 1587
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 1463,
-                "end": 1583
+                "start": 1462,
+                "end": 1582
               }
             }
           },
           {
             "output": {
-              "start": 1588,
-              "end": 1599
+              "start": 1587,
+              "end": 1598
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12161,31 +12161,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 1583,
-                  "end": 1609
+                  "start": 1582,
+                  "end": 1608
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1599,
-              "end": 1756
+              "start": 1598,
+              "end": 1755
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 1609,
-                "end": 1766
+                "start": 1608,
+                "end": 1765
               }
             }
           },
           {
             "output": {
-              "start": 1756,
-              "end": 1766
+              "start": 1755,
+              "end": 1765
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12195,31 +12195,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 1766,
-                  "end": 1795
+                  "start": 1765,
+                  "end": 1794
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1766,
-              "end": 1883
+              "start": 1765,
+              "end": 1882
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 1795,
-                "end": 1912
+                "start": 1794,
+                "end": 1911
               }
             }
           },
           {
             "output": {
-              "start": 1883,
-              "end": 1900
+              "start": 1882,
+              "end": 1899
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12229,31 +12229,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 1912,
-                  "end": 1949
+                  "start": 1911,
+                  "end": 1948
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1900,
-              "end": 1933
+              "start": 1899,
+              "end": 1932
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 1949,
-                "end": 1982
+                "start": 1948,
+                "end": 1981
               }
             }
           },
           {
             "output": {
-              "start": 1933,
-              "end": 1942
+              "start": 1932,
+              "end": 1941
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12263,31 +12263,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 1982,
-                  "end": 2014
+                  "start": 1981,
+                  "end": 2013
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1942,
-              "end": 1980
+              "start": 1941,
+              "end": 1979
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2014,
-                "end": 2052
+                "start": 2013,
+                "end": 2051
               }
             }
           },
           {
             "output": {
-              "start": 1980,
-              "end": 1993
+              "start": 1979,
+              "end": 1992
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12297,31 +12297,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2052,
-                  "end": 2082
+                  "start": 2051,
+                  "end": 2081
                 }
               }
             }
           },
           {
             "output": {
-              "start": 1993,
-              "end": 2024
+              "start": 1992,
+              "end": 2023
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2082,
-                "end": 2113
+                "start": 2081,
+                "end": 2112
               }
             }
           },
           {
             "output": {
-              "start": 2024,
-              "end": 2034
+              "start": 2023,
+              "end": 2033
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12331,31 +12331,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2113,
-                  "end": 2138
+                  "start": 2112,
+                  "end": 2137
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2034,
-              "end": 2084
+              "start": 2033,
+              "end": 2083
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2138,
-                "end": 2188
+                "start": 2137,
+                "end": 2187
               }
             }
           },
           {
             "output": {
-              "start": 2084,
-              "end": 2110
+              "start": 2083,
+              "end": 2109
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12365,31 +12365,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2188,
-                  "end": 2224
+                  "start": 2187,
+                  "end": 2223
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2110,
-              "end": 2112
+              "start": 2109,
+              "end": 2111
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2224,
-                "end": 2226
+                "start": 2223,
+                "end": 2225
               }
             }
           },
           {
             "output": {
-              "start": 2112,
-              "end": 2124
+              "start": 2111,
+              "end": 2123
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12399,31 +12399,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2226,
-                  "end": 2253
+                  "start": 2225,
+                  "end": 2252
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2124,
-              "end": 2245
+              "start": 2123,
+              "end": 2244
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2253,
-                "end": 2374
+                "start": 2252,
+                "end": 2373
               }
             }
           },
           {
             "output": {
-              "start": 2245,
-              "end": 2263
+              "start": 2244,
+              "end": 2262
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12433,31 +12433,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2374,
-                  "end": 2403
+                  "start": 2373,
+                  "end": 2402
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2263,
-              "end": 2271
+              "start": 2262,
+              "end": 2270
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2403,
-                "end": 2411
+                "start": 2402,
+                "end": 2410
               }
             }
           },
           {
             "output": {
-              "start": 2271,
-              "end": 2294
+              "start": 2270,
+              "end": 2293
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12467,31 +12467,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2411,
-                  "end": 2440
+                  "start": 2410,
+                  "end": 2439
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2294,
-              "end": 2302
+              "start": 2293,
+              "end": 2301
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2440,
-                "end": 2448
+                "start": 2439,
+                "end": 2447
               }
             }
           },
           {
             "output": {
-              "start": 2302,
-              "end": 2374
+              "start": 2301,
+              "end": 2373
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12501,31 +12501,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2448,
-                  "end": 2481
+                  "start": 2447,
+                  "end": 2480
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2374,
-              "end": 2402
+              "start": 2373,
+              "end": 2401
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2481,
-                "end": 2509
+                "start": 2480,
+                "end": 2508
               }
             }
           },
           {
             "output": {
-              "start": 2402,
-              "end": 2471
+              "start": 2401,
+              "end": 2470
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12535,31 +12535,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2509,
-                  "end": 2549
+                  "start": 2508,
+                  "end": 2548
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2471,
-              "end": 2591
+              "start": 2470,
+              "end": 2590
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2549,
-                "end": 2669
+                "start": 2548,
+                "end": 2668
               }
             }
           },
           {
             "output": {
-              "start": 2591,
-              "end": 2606
+              "start": 2590,
+              "end": 2605
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12569,31 +12569,31 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2669,
-                  "end": 2691
+                  "start": 2668,
+                  "end": 2690
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2606,
-              "end": 2625
+              "start": 2605,
+              "end": 2624
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2691,
-                "end": 2710
+                "start": 2690,
+                "end": 2709
               }
             }
           },
           {
             "output": {
-              "start": 2625,
-              "end": 2647
+              "start": 2624,
+              "end": 2646
             },
             "transform": "catalog-key-substitution",
             "origin": {
@@ -12603,24 +12603,24 @@
               "template": {
                 "path": "architecture/pages/viewer.page.html",
                 "range": {
-                  "start": 2710,
-                  "end": 2747
+                  "start": 2709,
+                  "end": 2746
                 }
               }
             }
           },
           {
             "output": {
-              "start": 2647,
-              "end": 3686
+              "start": 2646,
+              "end": 3684
             },
             "transform": "copy",
             "origin": {
               "kind": "page",
               "path": "architecture/pages/viewer.page.html",
               "range": {
-                "start": 2747,
-                "end": 3786
+                "start": 2746,
+                "end": 3784
               }
             }
           }
