@@ -11,7 +11,7 @@ A classificação segue L1–L5 do Plano Diretor v0.9. Os testes citados cobrem 
 | `app/how-it-works/how-it-works.js` | L3 | Painel editorial por clique e reposicionamento por frame no resize. | `tests/home-hero-phone-geometry-browser.cjs` para tela cheia compartilhada e painel editorial nas larguras móvel e desktop. |
 | `app/core/public-video-fullscreen.js` | L3 | Reutiliza a ligação por botão, remove listeners no descarte e preserva a página em cache. | `tests/home-hero-phone-geometry-browser.cjs` |
 | `app/viewer/scene-adapters.js` | L4 | Montagem e descarte da cena com uma ligação de teclado por montagem. | `tests/viewer-secondary-header-browser-gate.mjs` |
-| `app/app.js` | L4/L5 | Revalida a publicacao antes de revelar a interface no retorno pelo historico. Reconstrói controles do Configurador conforme o fluxo e o estado. | `tests/buyer-v5-browser.cjs`, `tests/flow-layout-browser.cjs` |
+| `app/app.js` | L4/L5 | Revalida a publicação antes de revelar a interface no retorno pelo histórico. Reconstrói controles do Configurador conforme o fluxo e o estado. | `tests/buyer-v5-browser.cjs`, `tests/flow-layout-browser.cjs` |
 | `app/core/private-navigation.js` | L5 | Reconcilia sessão ao abrir; revisões impedem respostas antigas de substituir a sessão atual. | `tests/private-menu-logout-browser.cjs` |
 | `app/admin/admin.js` | L5 | Inicialização autenticada, recuperação e descarte de respostas de sessões anteriores. | `tests/admin-v5-save-browser.cjs` |
 | `app/access/manage.js` | L5 | Gestão de acesso vinculada à sessão e às permissões atuais. | `tests/ci/access-manager-session.test.mjs` |

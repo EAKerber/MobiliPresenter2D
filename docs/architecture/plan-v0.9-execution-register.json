@@ -3501,6 +3501,11 @@
           "source": "Product PR #850 exact-head public-navigation gate and browser-zoom receipt, 2026-12-03",
           "sha": "d6653487625c2c667332a316e8ba197ef6bac5dd",
           "detail": "PR #850 head d6653487625c2c667332a316e8ba197ef6bac5dd passed Development public NAV gate run 47013543696; the existing 124 behavioral scenarios passed in Chromium and WebKit. The added actual-Chromium-zoom receipt passed 18/18: 100%, 200%, and 400% across /, /about/, and /how-it-works/ in light/dark. At 200% the CSS viewport was 683px and at 400% 341px from a 1366px baseline; DPR tracked 1/2/4; no horizontal overflow, header, nav links, contact action, or theme control left the viewport. Advisory impact run 47013543686 passed. Static localhost only; no hosted data, Viewer or Production behavior tested."
+        },
+        {
+          "source": "app/landing/header-menu.js; tests/ui-theme-contract.cjs; tests/home-hero-phone-geometry-browser.cjs; docs/architecture/cmp-018-controller-lifecycle.md",
+          "sha": "8a6418aefd930617fff3f8b45050a9a2d029bee6",
+          "detail": "The current public menu works without matchMedia, with fallback and normal-mode tests. Local Chromium verifies editorial panel selection, closing and row placement at mobile and desktop widths, alongside current Home video and carousel lifecycle tests. Selective recovery from draft #1183 preserves newer runtime code. Real assistive review remains separate."
         }
       ],
       "nextAction": "Manter o bundle existente e a nova prova de zoom real; os gates exatos passaram. Manter parcial até homologação humana explícita nos três percursos e concluir a reconciliação do DoD; não duplicar cenários já cobertos."
@@ -3776,6 +3781,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "c13a702f57a1cd45472902eb060ff16fa040c42f",
           "detail": "The Configurator suspends its workspace and aborts stale publication requests on history departure. Restored pages revalidate the authorized Buyer payload before revealing the workspace; a denied response stays closed. Local Chromium verifies successful restoration with choices preserved and revoked access with no visible workspace. Hosted Identity and storage remain separate."
+        },
+        {
+          "source": "app/landing/header-menu.js; tests/ui-theme-contract.cjs; tests/home-hero-phone-geometry-browser.cjs; docs/architecture/cmp-018-controller-lifecycle.md",
+          "sha": "8a6418aefd930617fff3f8b45050a9a2d029bee6",
+          "detail": "The current public menu works without matchMedia, with fallback and normal-mode tests. Local Chromium verifies editorial panel selection, closing and row placement at mobile and desktop widths, alongside current Home video and carousel lifecycle tests. Selective recovery from draft #1183 preserves newer runtime code. Real assistive review remains separate."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."

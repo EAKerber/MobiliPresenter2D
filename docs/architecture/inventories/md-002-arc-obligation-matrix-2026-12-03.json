@@ -108,7 +108,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         }
       ],
       "tests": [
@@ -189,7 +189,7 @@
           "id": "ARC-01-viewer",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+            "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
           },
           "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
           "adapter": {
@@ -255,7 +255,7 @@
       "consumers": [
         {
           "path": "app/landing/header-menu.js",
-          "blobSha": "b56900009aca9cc7212b5f2134a310ff539be86b"
+          "blobSha": "e03b79570ed4040110e0b3da7f20f4dafb282f9d"
         },
         {
           "path": "app/viewer/viewer.js",
@@ -298,53 +298,53 @@
         },
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "acca57ec72bbb6468712b23046e927d1009d4d96"
+          "blobSha": "3a1ec377e17fb74a04d27320ec3485a05eddee1d"
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "8d97bcd43e5726152fdf47f5deffb8a1efb656d7"
+          "blobSha": "cf89d1c0a318f4e9aa56a1f81f3504326edf20b3"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "48c553e49c009f05954d2cfeb00792f658e6c686"
+          "blobSha": "0965c69e8584a7f8a8886d1fe625b2f9fd6236b3"
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "b752970f5a07d045095ed0f935ff955a65e70663"
+          "blobSha": "8c397e416faaa9c59f30d4ab7c58c2701d8f6160"
         },
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         }
       ],
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         }
       ],
       "tests": [
@@ -387,15 +387,15 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/landing/landing.css",
@@ -405,15 +405,15 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         }
       ],
       "tests": [
@@ -427,7 +427,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "94c898b4eee1e8a48c7a8cf74b2c62898a7ba30d"
+          "blobSha": "0972cffb253afa84828a721bc41ca40cfe2f28b1"
         }
       ],
       "workflows": [
@@ -470,7 +470,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         }
       ],
       "tests": [
@@ -505,7 +505,7 @@
       "sources": [
         {
           "path": "app/landing/header-menu.js",
-          "blobSha": "b56900009aca9cc7212b5f2134a310ff539be86b"
+          "blobSha": "e03b79570ed4040110e0b3da7f20f4dafb282f9d"
         },
         {
           "path": "app/core/scene-component.js",
@@ -519,7 +519,7 @@
       "consumers": [
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -550,15 +550,15 @@
       "sources": [
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "acca57ec72bbb6468712b23046e927d1009d4d96"
+          "blobSha": "3a1ec377e17fb74a04d27320ec3485a05eddee1d"
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "8d97bcd43e5726152fdf47f5deffb8a1efb656d7"
+          "blobSha": "cf89d1c0a318f4e9aa56a1f81f3504326edf20b3"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "48c553e49c009f05954d2cfeb00792f658e6c686"
+          "blobSha": "0965c69e8584a7f8a8886d1fe625b2f9fd6236b3"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -566,7 +566,7 @@
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "b752970f5a07d045095ed0f935ff955a65e70663"
+          "blobSha": "8c397e416faaa9c59f30d4ab7c58c2701d8f6160"
         },
         {
           "path": "app/config/index.html",
@@ -584,19 +584,19 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/config/index.html",
@@ -653,19 +653,19 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/config/index.html",
@@ -683,7 +683,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "40e17eccbedb6fa42f19c42fa5917c757905d673"
+          "blobSha": "e5d19ec52d72929abd8e58260680d3d578326ec8"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -730,19 +730,19 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/config/index.html",
@@ -756,7 +756,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "40e17eccbedb6fa42f19c42fa5917c757905d673"
+          "blobSha": "e5d19ec52d72929abd8e58260680d3d578326ec8"
         }
       ],
       "workflows": [
@@ -781,7 +781,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "045bb201bfe6c31d046458722f98816864f65c80"
+          "blobSha": "a47b95fd251779781d679b353565afed77ef380d"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -803,19 +803,19 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/config/index.html",
@@ -912,7 +912,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/admin.html",
@@ -1236,19 +1236,19 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "9bf3a3b79a9dab084308cff6acae538efc6abf36"
+          "blobSha": "4bf13b891d244863ba59c60dd891e8872a1c7d49"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "fbb925252b158de48beba1ce1a3a1ae5fd560a17"
+          "blobSha": "ef11c2f712dd10b2c8879d848f82d2db5fcfe503"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "f31807aec1f77dcd249a74b8626b4604bb377afe"
+          "blobSha": "ea2cf6fe00e4ef522136df8cc92b43b01a6140bd"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "ff5d07a34f7a6cf667e04c9ef21dbacc2c7ce425"
+          "blobSha": "a131537ad350c0b62d1ae48faf2e8d68d4a41eda"
         },
         {
           "path": "app/config/index.html",
@@ -1420,7 +1420,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "94c898b4eee1e8a48c7a8cf74b2c62898a7ba30d"
+          "blobSha": "0972cffb253afa84828a721bc41ca40cfe2f28b1"
         }
       ],
       "workflows": [
