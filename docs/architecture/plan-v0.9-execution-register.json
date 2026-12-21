@@ -2638,6 +2638,11 @@
           "source": "tests/dom-v5-authority-boundary.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml",
           "sha": "e49cc0892f4a345566bb367f3f048b7aa89f413d",
           "detail": "O mapa execut\u00e1vel liga V3/V4/V5, fluxo, pre\u00e7os, publica\u00e7\u00e3o, grava\u00e7\u00e3o e DTOs aos donos e verifica\u00e7\u00f5es existentes. O gate existente executa o mapa e o teste do endpoint Buyer. As pol\u00edticas Admin/Buyer e os testes de endpoint permanecem separados. O invent\u00e1rio completo dos campos e a prova hospedada seguem abertos."
+        },
+        {
+          "source": "tests/dom-v5-authority-boundary.test.cjs",
+          "sha": "46abdb72760620e49d7142a618cc77525ccaff20",
+          "detail": "Local contract tests verify explicit V4-to-V5 migration, V3 Buyer compatibility, fail-closed unsupported documents, independent authored visibility and opt-in public prices, and projection immutability. Three focused suites passed 14 tests. Hosted persistence and broader schema obligations remain separate."
         }
       ],
       "nextAction": "Continue remaining schema, default, price and compatibility obligations. The Modules view topology is validated before V5 acceptance and Buyer projection; hosted Identity/Blob and other consumers remain separate."
@@ -2730,6 +2735,11 @@
           "source": "tests/dom-v5-authority-boundary.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml",
           "sha": "e49cc0892f4a345566bb367f3f048b7aa89f413d",
           "detail": "O teste integrado projeta a mesma fonte V5 para Buyer e p\u00fablico, altera c\u00f3pias de sess\u00e3o e confirma que a autoria permanece intacta. Tamb\u00e9m verifica rejei\u00e7\u00e3o de fonte inv\u00e1lida e fronteiras de pap\u00e9is. A prova usa dados sint\u00e9ticos locais; outros consumidores e a persist\u00eancia hospedada permanecem pendentes."
+        },
+        {
+          "source": "tests/dom-v5-authority-boundary.test.cjs",
+          "sha": "46abdb72760620e49d7142a618cc77525ccaff20",
+          "detail": "Local contract tests verify explicit V4-to-V5 migration, V3 Buyer compatibility, fail-closed unsupported documents, independent authored visibility and opt-in public prices, and projection immutability. Three focused suites passed 14 tests. Hosted persistence and broader schema obligations remain separate."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."

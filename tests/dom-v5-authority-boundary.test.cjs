@@ -102,3 +102,45 @@ test("DOM-001: endpoint authority maps keep administration, Buyer and public acc
   assert.equal(policy.canUseConfigurator({ temporarySession: { ...temporarySession, scope: "other" } }), false);
   assert.equal(policy.canUseConfigurator({}), false);
 });
+
+test("DOM-001/002: legacy compatibility requires an explicit V4 to V5 migration", () => {
+  const hierarchy = require("../app/core/hierarchy-administration.js");
+  const v3 = configuration.createDefaultAdministration(defaults, catalog, priceBook, scene);
+  const v4 = hierarchy.upgradeToHierarchy(v3, configuration, flow, catalog, priceBook, scene, hierarchyDefaults);
+  const before = structuredClone({ v3, v4 });
+  const legacy = buyer.project(v3, deps);
+  assert.deepEqual(legacy.pricingRules, pricingContract.upgradeLegacy(v3.pricing));
+  assert.equal(legacy.flow.source.revision, null);
+  assert.throws(() => buyer.project(v4, deps), /unsupported/);
+  assert.equal(reader.inspectPublishedRaw({ kind: "stored", value: v4, etag: "fixture" }, deps).kind, "invalid");
+  assert.throws(() => publicProjection.project(v3, catalog, scene), /v5/);
+  const migrated = administrationV5.upgrade(v4, configuration, flow, catalog, priceBook, scene, hierarchyDefaults);
+  const current = buyer.project(migrated, deps);
+  assert.deepEqual(current.pricingRules, legacy.pricingRules);
+  assert.deepEqual(current.flow.stages.map(stage => stage.id), legacy.flow.stages.map(stage => stage.id));
+  assert.deepEqual({ v3, v4 }, before, "migration and projection preserve the original documents");
+});
+
+test("DOM-002: authored price permission and visibility govern public output independently of Buyer", () => {
+  const source = fixture();
+  const id = catalog.modules[0].entityId;
+  source.objects[id].title = "Módulo autoral";
+  source.initialState.viewerEntities[id] = true;
+  source.viewerPricePublication = { enabled: true };
+  const before = structuredClone(source);
+  const buyerDto = buyer.project(source, deps);
+  const publicDto = publicProjection.project(source, catalog, scene);
+  const module = publicDto.modules.find(item => item.id === id);
+  assert.equal(buyerDto.displaySettings.objects[id].title, module.title);
+  assert.equal(module.title, "Módulo autoral");
+  assert.equal(module.basePriceCents, source.pricing.roles.itemBase[id].cents);
+  assert.equal(Object.hasOwn(publicDto, "pricingRules"), false);
+  assert.equal(Object.hasOwn(publicProjection.forLegacyViewer(publicDto).modules.find(item => item.id === id), "basePriceCents"), false);
+  assert.deepEqual(source, before, "projections cannot mutate the authored document");
+  source.initialState.viewerEntities[id] = false;
+  source.viewerPricePublication.enabled = false;
+  const unpriced = publicProjection.project(source, catalog, scene);
+  assert.equal(unpriced.publicState.viewerEntities[id], false);
+  assert.equal(Object.hasOwn(unpriced.modules.find(item => item.id === id), "basePriceCents"), false);
+  assert.deepEqual(buyer.project(source, deps).pricingRules, buyerDto.pricingRules);
+});
