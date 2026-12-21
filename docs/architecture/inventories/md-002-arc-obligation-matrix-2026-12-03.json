@@ -78,7 +78,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "dd3bc776fce291e1f2bdbf4ce0f48fe8f5ad9b04"
+          "blobSha": "fee7368e68a9ddf6e5725920a515e2466bb436f6"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -104,7 +104,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         },
         {
           "path": "app/viewer/index.html",
@@ -114,7 +114,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "6fd1937a1a292fc8ad82402bdde3c9bd1e6602ec"
+          "blobSha": "0455081bce81f3c6beb7d70be974a0966062f1c7"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -150,12 +150,12 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+            "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "dd3bc776fce291e1f2bdbf4ce0f48fe8f5ad9b04",
+            "blobSha": "fee7368e68a9ddf6e5725920a515e2466bb436f6",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -180,7 +180,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "6fd1937a1a292fc8ad82402bdde3c9bd1e6602ec",
+              "blobSha": "0455081bce81f3c6beb7d70be974a0966062f1c7",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -456,7 +456,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "dd3bc776fce291e1f2bdbf4ce0f48fe8f5ad9b04"
+          "blobSha": "fee7368e68a9ddf6e5725920a515e2466bb436f6"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -466,7 +466,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         },
         {
           "path": "app/viewer/index.html",
@@ -476,7 +476,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "6fd1937a1a292fc8ad82402bdde3c9bd1e6602ec"
+          "blobSha": "0455081bce81f3c6beb7d70be974a0966062f1c7"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -570,11 +570,11 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         },
         {
           "path": "app/app.js",
-          "blobSha": "dd3bc776fce291e1f2bdbf4ce0f48fe8f5ad9b04"
+          "blobSha": "fee7368e68a9ddf6e5725920a515e2466bb436f6"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -600,7 +600,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         }
       ],
       "tests": [
@@ -669,7 +669,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         },
         {
           "path": "app/admin.html",
@@ -712,7 +712,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "d6aed13a7cfffc23ba41c07725782cedd0793bf7"
+          "blobSha": "cad857db7a8a449a7c7d9ac5e3d68202d1b2c730"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -746,7 +746,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         }
       ],
       "tests": [
@@ -781,7 +781,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "6efa5acbb6d20829e564738862d8147c4e9a31b1"
+          "blobSha": "ed71078fbc8160e799fa266161c0d9f396429453"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -797,7 +797,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         }
       ],
       "consumers": [
@@ -819,7 +819,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         }
       ],
       "tests": [
@@ -878,7 +878,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "dd3bc776fce291e1f2bdbf4ce0f48fe8f5ad9b04"
+          "blobSha": "fee7368e68a9ddf6e5725920a515e2466bb436f6"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -908,7 +908,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         },
         {
           "path": "app/viewer/index.html",
@@ -938,7 +938,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "30d7f49a4f4425135f7790d3d3f218706b2f20fc"
+          "blobSha": "1dc8e57478feb896b6303ab0aff7b04705e809cb"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -946,7 +946,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "6fd1937a1a292fc8ad82402bdde3c9bd1e6602ec"
+          "blobSha": "0455081bce81f3c6beb7d70be974a0966062f1c7"
         }
       ],
       "workflows": [
@@ -1017,7 +1017,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "30d7f49a4f4425135f7790d3d3f218706b2f20fc",
+              "blobSha": "1dc8e57478feb896b6303ab0aff7b04705e809cb",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
@@ -1092,7 +1092,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         }
       ],
       "tests": [
@@ -1119,7 +1119,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "30d7f49a4f4425135f7790d3d3f218706b2f20fc"
+          "blobSha": "1dc8e57478feb896b6303ab0aff7b04705e809cb"
         }
       ],
       "workflows": [
@@ -1177,7 +1177,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "dd3bc776fce291e1f2bdbf4ce0f48fe8f5ad9b04"
+              "blobSha": "fee7368e68a9ddf6e5725920a515e2466bb436f6"
             }
           ],
           "assertions": [
@@ -1193,7 +1193,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "30d7f49a4f4425135f7790d3d3f218706b2f20fc",
+              "blobSha": "1dc8e57478feb896b6303ab0aff7b04705e809cb",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
@@ -1206,7 +1206,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "d6aed13a7cfffc23ba41c07725782cedd0793bf7"
+          "blobSha": "cad857db7a8a449a7c7d9ac5e3d68202d1b2c730"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1252,7 +1252,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "ecb6b9a128345bf34c923bf6c38c051e4a334496"
+          "blobSha": "c4cf15a61a9eb3d1050f62828a331e7db73d9211"
         },
         {
           "path": "app/admin.html",
@@ -1390,7 +1390,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "d6aed13a7cfffc23ba41c07725782cedd0793bf7"
+          "blobSha": "cad857db7a8a449a7c7d9ac5e3d68202d1b2c730"
         },
         {
           "path": "app/core/scene-component.js",
