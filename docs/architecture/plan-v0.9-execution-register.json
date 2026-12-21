@@ -3492,6 +3492,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
+          "sha": "c4ac0e6be82514de6c07051e55a96cebb70be446",
+          "detail": "O gate da cena Viewer agora confirma uma única ligação por montagem, remoção ao desmontar, ausência de seleção por teclado na cena desmontada e seleção após remontagem. Chromium local passou; WebKit permanece no gate de CI. Outros controladores seguem em revisão."
+        },
+        {
           "source": "tests/home-hero-phone-geometry-browser.cjs; app/landing/landing.js; .github/workflows/mobile-browser.yml",
           "sha": "4a4f2c0119f3f5be508e30801735c9c8acccc830",
           "detail": "O controlador L3 do vídeo da Home recupera a capa após silêncio da API ou do player, libera nova tentativa e ignora callbacks antigos. Chromium local confirmou os dois timeouts e a reprodução subsequente. Outros controladores e revisão assistiva seguem pendentes."
@@ -4203,6 +4208,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
+          "sha": "c4ac0e6be82514de6c07051e55a96cebb70be446",
+          "detail": "O teste da cena Viewer comprova seleção por teclado após remontagem e ausência de resposta após descarte. Chromium local passou. Revisão com tecnologia assistiva real permanece pendente."
+        },
         {
           "source": "tests/home-hero-phone-geometry-browser.cjs; app/landing/landing.js; .github/workflows/mobile-browser.yml",
           "sha": "4a4f2c0119f3f5be508e30801735c9c8acccc830",
@@ -5438,6 +5448,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
+          "sha": "c4ac0e6be82514de6c07051e55a96cebb70be446",
+          "detail": "O gate da cena Viewer verifica montagem repetida, descarte de listeners e remontagem com seleção por teclado, mantendo as verificações de máscara e acabamento. Chromium local passou; WebKit é verificado no CI."
+        },
         {
           "source": "Product CMP-014 slice, codex/cmp014-shared-scene-css-20261201",
           "sha": "900c44c",
