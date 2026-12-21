@@ -62,6 +62,26 @@ assert.deepEqual(buyerProjection.consume(buyerPayload).displaySettings.moduleDim
 assert.deepEqual(buyerProjection.consume(buyerPayload).flow, buyerPayload.flow);
 assert.throws(() => buyerProjection.consume({ ...buyerPayload, schemaVersion: "unknown" }), /invalid published buyer payload/);
 
+for (const corrupt of [
+  rules => { rules.schemaVersion = "unknown"; },
+  rules => { delete rules.roles.itemBase; },
+  rules => { rules.roles.itemBase["module-01"] = { type: "amount", cents: -1 }; },
+  rules => { rules.roles.itemBase["module-01"] = { type: "percentage", bps: 1, basis: "eligible-module-base" }; },
+  rules => { rules.roles.itemBase["module-01"] = { type: "amount", cents: 1, internalNote: "private" }; },
+  rules => { rules.allocation.handleFrontTotal = 0; }
+]) {
+  const invalid = structuredClone(buyerPayload);
+  corrupt(invalid.pricingRules);
+  assert.throws(() => buyerProjection.consume(invalid), /invalid published buyer payload/,
+    "invalid typed prices must be rejected before the consumer changes state");
+}
+const zeroPrice = structuredClone(buyerPayload);
+zeroPrice.pricingRules.roles.itemBase["module-01"] = { type: "amount", cents: 0 };
+const consumedPrice = buyerProjection.consume(zeroPrice).pricingRules;
+assert.equal(consumedPrice.roles.itemBase["module-01"].cents, 0, "explicit zero remains valid");
+assert.notEqual(consumedPrice.roles.itemBase, zeroPrice.pricingRules.roles.itemBase,
+  "the consumer receives an independent normalized price contract");
+
 // A valid typed amount adjustment is not projectable through v3 but must
 // still reach the buyer without coercion to basis points.
 const amountCandidate = structuredClone(v5);

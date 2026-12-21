@@ -685,6 +685,20 @@ async function main() {
     result.invalidPolicy = "rejected_before_state_mutation";
     await invalidPolicyPage.close();
 
+    // Reject a malformed price contract before applying any Buyer settings.
+    const invalidPricePayload = toPublishedBuyerPayload(v5);
+    invalidPricePayload.pricingRules.roles.itemBase["module-01"] = { type: "amount", cents: -1 };
+    const invalidPricePage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+    await invalidPricePage.route("**/api/buyer-configuration", (route) => route.fulfill({
+      status: 200, contentType: "application/json", body: JSON.stringify(invalidPricePayload)
+    }));
+    await invalidPricePage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
+    await invalidPricePage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid", null, { timeout: 12000 });
+    assert.equal(await invalidPricePage.locator(".published-config-error[role=alert]").isVisible(), true);
+    assert.equal(await invalidPricePage.locator(".workspace").isVisible(), false);
+    result.invalidPrice = "rejected_before_state_mutation";
+    await invalidPricePage.close();
+
     fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, ...result }, null, 2));
     console.log("buyer published v3/v5 browser: PASS");
   } finally {

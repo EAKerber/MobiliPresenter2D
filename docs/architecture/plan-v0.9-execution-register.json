@@ -2645,6 +2645,11 @@
           "source": "Product PR #987, main production readback",
           "sha": "145fc1e427421fe41241e37e1201be813b368a97",
           "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
+        },
+        {
+          "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js; tests/buyer-v5-browser.cjs",
+          "sha": "519ff39ea9e742c1dbb0b9784df2d0bc325447e9",
+          "detail": "O consumidor Buyer rejeita preços inválidos antes de aplicar estado, mantendo a autoridade no contrato de preços existente. Testes locais de contrato e Chromium cobrem DTO válido e inválido, com área de trabalho bloqueada. O teste usa dados sintéticos; Identity e persistência hospedadas permanecem separadas."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
@@ -5774,6 +5779,11 @@
           "source": "app/tools/test-published-buyer-projection.js",
           "sha": "326cacfc3ef24b04bfad1249fe5e80c0a8b58309",
           "detail": "Local contract, V5 validation and Buyer projection tests cover the mismatched-view rejection. Existing valid defaults and the separate detail companion pass. Cache revisions for the two script consumers are refreshed. Hosted gates remain separate."
+        },
+        {
+          "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js; tests/buyer-v5-browser.cjs",
+          "sha": "519ff39ea9e742c1dbb0b9784df2d0bc325447e9",
+          "detail": "O consumidor Buyer valida o contrato tipado de preços antes de aplicar a configuração e recebe uma cópia normalizada. O teste cobre esquema, papel, tipo, valor negativo, campos extras, alocação inválida e zero explícito. O navegador local rejeitou o DTO inválido com alerta e área de trabalho oculta; o fluxo V3/V5 válido passou. Prova sintética local, sem publicação ou escrita hospedada."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
