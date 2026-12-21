@@ -726,8 +726,14 @@ async function main() {
     await openTargets();
     assert.equal(await materialTarget("fronts-all").isChecked(), true);
     await materialTarget("stone-all").check();
+    assert.equal(await materialTarget("stone-all").evaluate(el => el === document.activeElement), true,
+      "material target retains keyboard focus after dependent controls render");
+    assert.equal(await materialCard.locator("details.material-targets").evaluate(el => el.open), true,
+      "material targets stay expanded after a selection");
     await openTargets();
     await materialTarget("handle:" + handleId).check();
+    assert.equal(await materialTarget("handle:" + handleId).evaluate(el => el === document.activeElement), true,
+      "the next target remains focused after the update");
     assert.equal(putCount, 8, "creation and target changes stay in the draft");
     assert.deepEqual(current, beforeMaterial, "material draft does not mutate persistence");
 
@@ -887,6 +893,8 @@ async function main() {
     assert.equal(await handleAvailabilityToggle.isChecked(), true);
     const handleAvailabilityWriteCount = putCount;
     await handleAvailabilityToggle.uncheck();
+    assert.equal(await handleAvailabilityToggle.evaluate(el => el === document.activeElement), true,
+      "handle availability retains focus after the material panels update");
     assert.equal(await handleAvailabilityToggle.isChecked(), false);
     await findInitialHandleSelector();
     assert.equal(await initialHandleSelector.inputValue(), "none", "unavailable initial handle reconciles to Definir depois");
