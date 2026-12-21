@@ -216,10 +216,14 @@ async function verifyHeaderSessions(browser, origin) {
       await expectState([], copy.privateAccessState.loading, null);
       assert.equal(await toggle.getAttribute("aria-expanded"),"true");
       assert.equal(await toggle.getAttribute("aria-label"),copy.menu.close);
+      // Async session rendering must retain keyboard focus on the same link.
+      await publicGroup.locator("a").first().focus();
       await resolveIdentity(openingLookup, null);
       await release(1, 200, {authenticated:false});
       await page.waitForLoadState("networkidle");
       await expectState(["/admin.html"], null, null);
+      assert.equal(await publicGroup.locator("a").first().evaluate(link => document.activeElement === link), true,
+        shell.route + " session refresh preserves focused public link");
       assert.equal(await privateGroup.locator("a").textContent(),copy.privateAccessState.anonymousAdminEntry);
       // Stale privileged Identity resolution after a newer anonymous state.
       await resolveIdentity(initialLookup, admin);
@@ -229,9 +233,15 @@ async function verifyHeaderSessions(browser, origin) {
       await emit("login", admin);
       await expectState(privateRoutes,null,admin.email);
       assert.equal(await privateGroup.locator('a[aria-current="page"]').getAttribute("href"),shell.route);
+      await privateGroup.locator('a[href="/config/"]').focus();
       await emit("login",staff);
+      assert.equal(await privateGroup.locator('a[href="/config/"]').evaluate(link => document.activeElement === link), true,
+        shell.route + " shared private link keeps focus after role update");
       await expectState(["/config/","/access/manage.html"],null,staff.email);
+      await privateGroup.locator('a[href="/access/manage.html"]').focus();
       await emit("login",denied);
+      assert.equal(await toggle.evaluate(button => document.activeElement === button), true,
+        shell.route + " removed private link returns focus to menu toggle");
       await expectState([],copy.privateAccessState.denied,denied.email);
 
       // Old temporary success arrives after newer lookup failure.
