@@ -63,16 +63,24 @@ jobs:
       - name: Test visual evidence receipt
         run: python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py
       - name: Record generated evidence identities
-        run: python3 tools/visual_evidence_receipt.py /tmp/variant-fidelity "$RUNNER_TEMP/variant-fidelity-receipt.json"
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d /tmp/variant-fidelity ] && [ -n "$(find /tmp/variant-fidelity -type f -print -quit)" ]; then
+            python3 tools/visual_evidence_receipt.py /tmp/variant-fidelity "$RUNNER_TEMP/variant-fidelity-receipt.json"
+          elif [ "${{ job.status }}" = "success" ]; then
+            echo "Expected visual evidence is missing" >&2
+            exit 1
+          fi
       - name: Upload compact evidence receipt
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: variant-fidelity-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/variant-fidelity-receipt.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
       - name: Upload full visual review when needed
-        if: ${{ failure() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: variant-fidelity-${{ github.run_id }}-${{ github.run_attempt }}

@@ -167,16 +167,24 @@ jobs:
       - name: Test visual evidence receipt
         run: python3 -m unittest discover -s tools -p test_visual_evidence_receipt.py
       - name: Record generated evidence identities
-        run: python3 tools/visual_evidence_receipt.py /tmp/candidate-review "$RUNNER_TEMP/current-asset-review-receipt.json"
+        if: ${{ !cancelled() }}
+        run: |
+          if [ -d /tmp/candidate-review ] && [ -n "$(find /tmp/candidate-review -type f -print -quit)" ]; then
+            python3 tools/visual_evidence_receipt.py /tmp/candidate-review "$RUNNER_TEMP/current-asset-review-receipt.json"
+          elif [ "${{ job.status }}" = "success" ]; then
+            echo "Expected visual evidence is missing" >&2
+            exit 1
+          fi
       - name: Upload compact evidence receipt
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: current-asset-review-receipt-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/current-asset-review-receipt.json
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
       - name: Upload full visual review when needed
-        if: ${{ failure() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: current-asset-review-${{ github.run_id }}-${{ github.run_attempt }}

@@ -520,3 +520,45 @@ test("configurator module views preserve catalog copy and template parameters", 
     assert.deepEqual(objectKeys(call.arguments[1]), placeholderNames(catalog[key]), key + " parameters");
   }
 });
+
+test("public economy panels resolve the published headings and catalog descriptions", () => {
+  const { runInNewContext } = require("node:vm");
+  const catalog = require("../../app/core/ui-copy.js");
+  const copy = catalog.publicPages.howItWorks;
+  const keys = ["escala", "coletivas", "producao", "chapas", "engenharia", "retrabalho"];
+  const headings = ["h3CompraEmEscala", "h3ComprasColetivas", "h3ProducaoPlanejada",
+    "h3AproveitamentoDeMaterial", "h3EngenhariaJaEstudada", "h3MenosRetrabalho"];
+  const cards = keys.map(key => ({
+    dataset: { economy: key }, attributes: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(name, callback) { this[name] = callback; },
+    after() {}
+  }));
+  const panel = { hidden: true, children: [], replaceChildren() { this.children = []; },
+    append(...children) { this.children.push(...children); } };
+  const document = {
+    getElementById(id) { return id === "economyDetail" ? panel : null; },
+    querySelector() { return { querySelectorAll: () => cards }; },
+    createElement(tag) { return { tag, textContent: "" }; }
+  };
+  const window = { CASA_UI_COPY: catalog, addEventListener() {} };
+  runInNewContext(readFileSync(new URL("../../app/how-it-works/how-it-works.js", import.meta.url), "utf8"),
+    { document, window, getComputedStyle: () => ({ gridTemplateColumns: "1fr 1fr" }) });
+  cards.forEach((card, index) => {
+    card.click();
+    assert.equal(panel.hidden, false);
+    assert.equal(panel.children[0].textContent, copy.editorial[headings[index]]);
+    assert.equal(panel.children[1].textContent, copy.economyDetails[keys[index]]);
+    assert.equal(card.attributes["aria-expanded"], "true");
+    card.click();
+    assert.equal(panel.hidden, true);
+  });
+});
+
+test("home mini benefits reference the published catalog", () => {
+  const mini = require("../../app/core/ui-copy.js").home.benefits.mini;
+  assert.deepEqual(Object.values(mini), ["Modular", "Inteligente", "Para a sua vida"]);
+  const controller = readFileSync(new URL("../../app/landing/landing.js", import.meta.url), "utf8");
+  assert.match(controller, /window\.CASA_UI_COPY\.home\.benefits\.mini/);
+  for (const key of Object.keys(mini)) assert.ok(controller.includes("benefitCopy." + key));
+});

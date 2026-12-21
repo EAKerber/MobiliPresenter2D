@@ -87,6 +87,11 @@ on:
       - 'tests/viewer-price-v5-save.test.cjs'
       - '.github/workflows/viewer-base-price-contract-gate.yml'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Upload browser screenshots for this run'
+        type: boolean
+        default: false
 jobs:
   price-contract:
     runs-on: ubuntu-24.04
@@ -113,11 +118,11 @@ jobs:
           sleep 2
           node tests/viewer-base-price-browser-gate.mjs
       - name: Attach browser diagnostics
-        if: always()
+        if: ${{ failure() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: viewer-base-price-browser
           path: artifacts/viewer-base-price/
           if-no-files-found: ignore
-          retention-days: 7
+          retention-days: 3
 

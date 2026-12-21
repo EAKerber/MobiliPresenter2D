@@ -34,6 +34,10 @@ on:
       - 'tests/ci/assert-local-v5-url.cjs'
   workflow_dispatch:
     inputs:
+      publish_review:
+        description: Upload full visual review for this run
+        type: boolean
+        default: false
       target_url:
         description: Optional deployed URL for a production smoke test
         required: false
@@ -80,17 +84,17 @@ jobs:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/summary-pricing-browser.cjs /tmp/summary-pricing-review
       - name: Save structured review results (automatic success)
-        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: summary-pricing-${{ github.run_id }}
           path: |
             /tmp/summary-pricing-review
             !/tmp/summary-pricing-review/**/*.png
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
       - name: Save interface review
-        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: summary-pricing-${{ github.run_id }}

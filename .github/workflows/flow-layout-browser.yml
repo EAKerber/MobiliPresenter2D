@@ -71,6 +71,10 @@ on:
       - 'tests/ci/assert-local-v5-url.cjs'
   workflow_dispatch:
     inputs:
+      publish_review:
+        description: Upload full visual review for this run
+        type: boolean
+        default: false
       target_url:
         description: Optional deployed URL for a smoke test
         required: false
@@ -132,7 +136,7 @@ jobs:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
         run: node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz
       - name: Save structured review results (automatic success)
-        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: flow-layout-browser-${{ github.run_id }}
@@ -145,10 +149,10 @@ jobs:
             /tmp/admin-authored-v5-hierarchy.json
             !/tmp/flow-layout-review/**/*.png
             !/tmp/buyer-v5-review/**/*.png
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 14
       - name: Save flow layout review
-        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: flow-layout-browser-${{ github.run_id }}

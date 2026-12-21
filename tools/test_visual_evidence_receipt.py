@@ -22,5 +22,41 @@ class InventoryTests(unittest.TestCase):
                 inventory(directory)
 
 
+class UploadPolicyTests(unittest.TestCase):
+    def test_large_visual_reviews_require_explicit_request(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("candidate-assets", "variant-fidelity"):
+            with self.subTest(workflow=name):
+                workflow = (root / ".github" / "workflows" / (name + ".yml")).read_text(encoding="utf-8")
+                full = workflow.split("- name: Upload full visual review when needed", 1)[1].split("\n      - ", 1)[0]
+                self.assertIn("workflow_dispatch", full)
+                self.assertIn("inputs.publish_review", full)
+                self.assertNotIn("failure()", full)
+                self.assertIn("retention-days:", full)
+                receipt = workflow.split("- name: Upload compact evidence receipt", 1)[1].split("\n      - ", 1)[0]
+                self.assertIn("!cancelled()", receipt)
+                self.assertIn("retention-days:", receipt)
+
+
+    def test_browser_reviews_are_opt_in(self):
+        root = Path(__file__).resolve().parents[1]
+        for name in ("mobile-browser", "flow-layout-browser", "stone-browser",
+                     "summary-pricing-browser", "keyboard-browser", "admin-hierarchy-browser"):
+            with self.subTest(workflow=name):
+                workflow = (root / ".github" / "workflows" / (name + ".yml")).read_text(encoding="utf-8")
+                self.assertIn("inputs.publish_review", workflow)
+                full = workflow.split("inputs.publish_review", 1)[1]
+                self.assertIn("retention-days:", full)
+                self.assertNotIn("failure() || cancelled()", full)
+
+    def test_viewer_diagnostics_are_bounded(self):
+        root = Path(__file__).resolve().parents[1]
+        workflow = (root / ".github" / "workflows" / "viewer-base-price-contract-gate.yml").read_text(encoding="utf-8")
+        diagnostics = workflow.split("- name: Attach browser diagnostics", 1)[1]
+        self.assertIn("failure()", diagnostics)
+        self.assertIn("inputs.publish_review", diagnostics)
+        self.assertIn("retention-days: 3", diagnostics)
+
+
 if __name__ == "__main__":
     unittest.main()
