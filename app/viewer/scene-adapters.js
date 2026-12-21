@@ -99,7 +99,7 @@
       function coverScene() {
         [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; });
         fallback.hidden = false;
-        stage.dataset.sceneImageUnavailable = "true";
+        stage.tabIndex = -1; stage.dataset.sceneImageUnavailable = "true";
         stage.setAttribute("aria-label", sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
       }
       try {
@@ -164,7 +164,7 @@
       if (!isAvailable(id)) return false;
       selectedId = id;
       sceneState.selectedEntityId = id;
-      if (stage) {
+      if (stage && stage.dataset.sceneImageUnavailable !== "true") {
         const hotspots = stage.querySelector(".scene-hotspots");
         sceneComponent.updateHotspots(hotspots, resolvedVisibility, selectedId);
         sceneComponent.renderSelectionFrame(stage.querySelector(".selection-frame"), renderScene.entities.find((entity) => entity.id === selectedId), renderScene);
