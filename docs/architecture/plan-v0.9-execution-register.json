@@ -2380,6 +2380,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/tools/test-published-configuration.js",
+          "sha": "68936432de1431d24197c40bfce19f435367a835",
+          "detail": "The existing published-reader test now exercises the same valid V5 through Buyer and public Viewer projections, preserves independent visibility and dimensions, checks invalid V5 rejection and V3 Buyer compatibility. Source-only local proof; hosted storage and other contracts remain separate."
+        },
+        {
           "source": "docs/architecture/ci/tst-009-v5-publication-crosswalk-2026-11-25.md",
           "sha": "d0f63d0c62ed25a78067bb8b2e98d88fded5a1a7",
           "detail": "Mapeamento read-only da fatia de publicação V5: reader/inspection/save, endpoint Admin, Buyer projection/endpoint, principais consumidores, testes e trigger. Execução local exata passou em cinco comandos após confirmar hashes iguais à development. O inventário amplo de schemas, DTOs, preços, defaults e compatibilidades continua aberto."
@@ -2596,6 +2601,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/tools/test-published-configuration.js",
+          "sha": "68936432de1431d24197c40bfce19f435367a835",
+          "detail": "The shared source is unchanged after Buyer and Viewer projection. The local test checks independent configurator and Viewer visibility, Buyer revision omission and public dimension projection. Hosted authorization and persistence remain separate."
+        },
         {
           "source": "Product PR #758 exact-head implementation and development readback",
           "sha": "f94c492792563a32e95e2342a140e7bc7b1a29e8",
