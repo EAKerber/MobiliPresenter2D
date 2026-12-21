@@ -9,6 +9,8 @@ on:
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/public-image-fallback-browser.mjs'
       - 'app/core/image-fallback.js'
+      - 'app/index.html'
+      - 'architecture/pages/root.page.html'
       - 'app/core/ui-copy.js'
       - 'app/how-it-works/**'
       - 'architecture/pages/how-it-works.page.html'
@@ -21,6 +23,8 @@ on:
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/public-image-fallback-browser.mjs'
       - 'app/core/image-fallback.js'
+      - 'app/index.html'
+      - 'architecture/pages/root.page.html'
       - 'app/core/ui-copy.js'
       - 'app/how-it-works/**'
       - 'architecture/pages/how-it-works.page.html'
@@ -89,4 +93,3 @@ jobs:
           path: artifacts/public-image-fallback-browser/report.json
           if-no-files-found: warn
           retention-days: 3
-          retention-days: 30

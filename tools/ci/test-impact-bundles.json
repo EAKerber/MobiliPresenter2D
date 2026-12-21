@@ -694,6 +694,39 @@
           "assertion": "Viewer selection and public price projection in the local fixture. CSS-only scene changes reach the Stone browser gate."
         }
       ]
+    },
+    {
+      "id": "public-image-fallback",
+      "contract": [
+        "LOC-005",
+        "accessible image fallback"
+      ],
+      "consumer": [
+        "Home",
+        "How it works"
+      ],
+      "risks": [
+        "failed images lose their accessible names or recovery state",
+        "fallback copy diverges from its canonical catalog"
+      ],
+      "paths": [
+        "app/core/image-fallback.js",
+        "app/core/ui-copy.js",
+        "tests/public-image-fallback.test.mjs",
+        "tests/public-image-fallback-browser.mjs",
+        "tools/development_a11y_fallback_semantic_audit.py"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/development-a11y-semantic-fallback.yml",
+          "scope": "pull_request and push on development; local Chromium and WebKit",
+          "commands": [
+            "node tests/public-image-fallback.test.mjs",
+            "node tests/public-image-fallback-browser.mjs"
+          ],
+          "assertion": "Image failure and recovery preserve accessible copy, keyboard behavior and layout in both public routes."
+        }
+      ]
     }
   ]
 }

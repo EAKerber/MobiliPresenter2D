@@ -108,7 +108,7 @@ function main() {
   const map = JSON.parse(readFileSync(args.map, 'utf8'));
   if (map.schema !== 'M2DTestImpactMap/1' || !Array.isArray(map.bundles) || map.bundles.length === 0) throw new Error('Invalid or empty impact map.');
   const changedPaths = args.base
-    ? execFileSync('git', ['diff', '--name-only', '--diff-filter=ACDMRTUXB', `${args.base}...${args.head}`], { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean)
+    ? execFileSync('git', ['diff', '--name-only', '--no-renames', '--diff-filter=ACDMRTUXB', `${args.base}...${args.head}`], { encoding: 'utf8' }).split(/\r?\n/).filter(Boolean)
     : args.paths;
   const selection = selectBundles(changedPaths, map);
   const json = `${JSON.stringify(selection, null, 2)}\n`;
