@@ -113,6 +113,15 @@ async function assertComposition(page,width){
 async function assertMobileNavigation(page,fixture){
  const panels=page.locator("#block-views .technical-view"),dots=page.locator(".mobile-view-nav button"),counter=page.locator(".view-counter");
  const count=await panels.count();
+ const indicatorColors=await dots.evaluateAll(elements=>elements.map(element=>{
+  const probe=document.createElement("span");
+  probe.style.color=element.getAttribute("aria-current")==="true"?"var(--public-accent)":"var(--public-muted)";
+  element.parentElement.appendChild(probe);
+  const result={actual:getComputedStyle(element).backgroundColor,expected:getComputedStyle(probe).color};
+  probe.remove();return result;
+ }));
+ assert.ok(indicatorColors.length>=3&&indicatorColors.every(color=>color.actual===color.expected),
+  "Viewer view indicators use the active or muted theme token");
  async function assertView(index,behavior){
   assert.equal(await panels.nth(index).getAttribute("aria-current"),"true");
   assert.equal(await dots.nth(index).getAttribute("aria-current"),"true");

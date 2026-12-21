@@ -321,9 +321,6 @@ async function main() {
               await swatch.waitFor({ state: "attached", timeout: 10000 });
               assert.equal(await swatch.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(41, 39, 35)", "Selected swatches retain their dark outline");
             }
-            if (shell.path === "/viewer/" && viewport.name === "mobile") {
-              await assertConsumerToken(page.locator('.mobile-view-nav button:not([aria-current="true"])').first(), "backgroundColor", "--public-muted", "Viewer inactive view indicators use the muted token");
-            }
             if (shell.path === "/access/manage.html" && palette === "dark") {
               const submit = page.locator('#loginForm button[type="submit"]');
               assert.equal(await submit.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)", "Access submit text contrasts with the dark-theme accent");
