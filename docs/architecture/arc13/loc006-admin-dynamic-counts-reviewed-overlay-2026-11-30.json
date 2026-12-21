@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "289215b6a66bb5a21c7ee1df2428f3d19ff857e1",
-      "sha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b"
+      "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
+      "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "982411aa0e0eb60d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b",
+        "sourceSha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "5499ac1b7694314c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b",
+        "sourceSha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",
@@ -69,8 +69,8 @@
   ],
   "sourceRevalidation": {
     "source": "app/admin/admin.js",
-    "sourceCommit": "0a60292e3c7daa2391dfce877522d402abaaad5c",
-    "scope": "Exact selected sink expressions and route ownership rechecked after session guards; historical source review retained."
+    "sourceCommit": "21b5fbc56ba2b23fc2aa741c6fc216fd4b5f8a45",
+    "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
   },
   "sourceRevalidations": [
     {
@@ -121,6 +121,19 @@
       },
       "selectedCount": 2,
       "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "289215b6a66bb5a21c7ee1df2428f3d19ff857e1",
+        "sha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b"
+      },
+      "current": {
+        "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
+        "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
+      },
+      "selectedCount": 2,
+      "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
     }
   ],
   "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache."
