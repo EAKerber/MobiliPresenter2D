@@ -4101,12 +4101,12 @@
       "chapter": "V",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "docs/architecture/ci/tst-009-v5-publication-crosswalk-2026-11-25.md",
@@ -4147,9 +4147,16 @@
           "source": "Product PR #1087 main integration and #1086 preview readback",
           "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
           "detail": "Main #1087 wires the existing CAS test into the boundary gate. Local tests cover concurrent winner/loser, missing acknowledgments and divergent readback without retries. Real provider atomicity remains unproven."
+        },
+        {
+          "source": "Product PR #1087 and #1109; Netlify production 6b28cd22de09b92725e609c7",
+          "sha": "eb13978d4bbf9ce8da11cb78a28b250dcc741826",
+          "detail": [
+            "Contrato V5 de revisão, CAS e releitura comprovado em código e simulação de conflitos, confirmação ausente e leitura divergente. Testes de serviço e endpoint passaram localmente na árvore publicada; o código V5 e a matriz de testes permanecem iguais aos de #1087. A produção READY contém esses blobs. Atomicidade do provedor real sob concorrência permanece desconhecida e não é inferida da simulação."
+          ]
         }
       ],
-      "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
+      "nextAction": "Encerrado no contrato de código e testes publicado. A atomicidade do provedor hospedado sob concorrência continua desconhecida e exige prova autorizada própria."
     },
     {
       "order": 74,
@@ -4234,6 +4241,13 @@
           "source": "Product PR #1087 main integration and #1086 preview readback",
           "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
           "detail": "Main #1087 wires published-read and V5 CAS tests into the existing boundary gate. Local behavioral tests cover success, invalid source, downgrade, retired migration, conflict and readback. Hosted atomicity remains unproven."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json",
+          "sha": "4063f71d6438bf34fb4ab6d0b13d5a293924b8bf",
+          "detail": [
+            "O digest importado pelo endpoint e pelo save V5 agora aciona os gates de configuração e Viewer em PR e push. Os 31 testes do seletor e os testes de leitura, save e segurança passaram. A promoção do ajuste de acionamento para main permanece pendente."
+          ]
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
@@ -4245,12 +4259,12 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Development source audit: V3/V4 compatibility boundary and retained recovery contract",
@@ -4281,9 +4295,16 @@
           "source": "Product PR #1087 main integration and #1086 preview readback",
           "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
           "detail": "Main #1086/#1087 preserve the tested V3 recovery, V4 rejection, V5 downgrade refusal and retired migration response. Local tests cover legacy races and zero prohibited writes. Hosted provider behavior remains separate."
+        },
+        {
+          "source": "Product PR #1087 and #1109; Netlify production 6b28cd22de09b92725e609c7",
+          "sha": "eb13978d4bbf9ce8da11cb78a28b250dcc741826",
+          "detail": [
+            "Leitura V3 necessária, rejeição V4, recusa de downgrade V5 e migração aposentada foram verificadas nos testes de endpoint da árvore publicada. Os testes cobrem conflito de ETag e releitura sem repetição de escrita. A recuperação histórica permanece condicionada; nenhuma migração ou escrita real foi executada."
+          ]
         }
       ],
-      "nextAction": "Retain the legacy recovery path with conditional writes. Verify the exact-head gate and preserve the remaining hosted/provider and compatibility evidence boundaries; never run a migration or repair against production as a test."
+      "nextAction": "Encerrado no contrato de código e testes publicado. A atomicidade do provedor hospedado sob concorrência continua desconhecida e exige prova autorizada própria."
     },
     {
       "order": 76,
