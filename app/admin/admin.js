@@ -1732,14 +1732,7 @@ pricingList.addEventListener("change", (event) => {
 });
 
 async function showUser(user) {
-  const runId = ++adminViewRun;
-  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : null) : null;
-  if (adminBootstrapSession.select(owner)) {
-    priceBook = null;
-    catalogPricing = null;
-    publishedSource = null;
-    model = null;
-  }
+  const runId = beginAdminView(user);
   unlockEditorAfterPublication(editorPublicationState, false);
   loginPanel.hidden = Boolean(user);
   deniedPanel.hidden = true;
@@ -1783,14 +1776,20 @@ async function showUser(user) {
 
 async function ensureAdminData() {
   const generation = adminBootstrapSession.generation;
-  const payload = await adminBootstrapSession.load(() => fetchAdminBootstrap({
+  const load = () => fetchAdminBootstrap({
     fetchImpl: fetch,
     getUserImpl: getUser,
     failureMessages: adminLoadCopy.bootstrapFailures,
-  }));
+  });
+  const payload =
+    await adminBootstrapSession.load(load);
   if (!adminBootstrapSession.isCurrent(generation)) return;
-  priceBook = payload.priceBook;
-  catalogPricing = pricingContract.normalize(priceBook.pricing);
+  const nextPriceBook = payload.priceBook;
+  const nextPricing = pricingContract.normalize(
+    nextPriceBook.pricing
+  );
+  priceBook = nextPriceBook;
+  catalogPricing = nextPricing;
 }
 
 function showPasswordAction(type, token) {
@@ -2363,4 +2362,16 @@ function hierarchyStructureValidationCandidate(candidate) {
 async function requestPublication(options) {
   try { return await fetch("/api/configuration", options); }
   catch { throw new Error(publicationCopy.publicationOutcomeUnknown); }
+}
+
+function beginAdminView(user) {
+  const runId = ++adminViewRun;
+  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : null) : null;
+  if (adminBootstrapSession.select(owner)) {
+    priceBook = null;
+    catalogPricing = null;
+    publishedSource = null;
+    model = null;
+  }
+  return runId;
 }
