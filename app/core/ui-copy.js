@@ -361,7 +361,8 @@
       youtubeLink: "Assistir no YouTube ↗",
       fullscreen: Object.freeze({
         open: "Abrir vídeo em tela cheia",
-        close: "Sair da tela cheia"
+        close: "Sair da tela cheia",
+        failure: "Não foi possível alterar a tela cheia. Tente novamente."
       })
     }),
     footer: Object.freeze({

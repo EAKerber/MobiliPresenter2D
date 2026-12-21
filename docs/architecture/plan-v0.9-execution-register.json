@@ -3534,6 +3534,13 @@
           "detail": [
             "O ciclo de seleção respeita o estado de indisponibilidade antes de atualizar elementos visuais; a montagem preserva o descarte e a seleção externa."
           ]
+        },
+        {
+          "source": "app/core/public-video-fullscreen.js",
+          "sha": "423951ecd1f8a9b5271d0ba3e9cd80998a9eb8c4",
+          "detail": [
+            "O controlador compartilhado agora descarta o aviso no unbind, impede pedidos concorrentes e ignora falhas tardias após descarte. Teste Chromium local cobre entrada, saída e rejeição nas duas páginas."
+          ]
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -4117,6 +4124,13 @@
           "sha": "da19780e570de74afa55b2e5643ae2cdfcc8fb1f",
           "detail": [
             "O gate cross-engine do Viewer monta uma segunda cena com imagem indisponível e verifica seleção externa, quadro oculto e ausência de captura de teclas."
+          ]
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "5e3d0a15db5d88b311d2990228dcbb2fe1a1864f",
+          "detail": [
+            "Chromium local verificou rejeição da API de tela cheia em Início e Como funciona. O aviso acessível é exibido e limpo na mudança de estado, mantendo aria-pressed=false fora de tela cheia. A revisão com tecnologia assistiva real permanece pendente."
           ]
         }
       ],
@@ -6242,6 +6256,13 @@
           "source": "app/core/image-fallback.js and ui-copy.js; Chromium local and ARC-13 source linkage",
           "sha": "9786daa85896b02c3b196b17cad66574e058245a",
           "detail": "O status e nome acessível do fallback público usam imageFallback.unavailable no catálogo pt-BR. Testes verificam erro e restauração; Chromium local confirmou as rotas Home e Como funciona sem capturas. O inventário liga a fonte ao sink exato."
+        },
+        {
+          "source": "app/core/ui-copy.js",
+          "sha": "16556d8d167e72b79a65519f1a37c1cb0e96523e",
+          "detail": [
+            "O aviso de falha de tela cheia usa a chave canônica video.fullscreen.failure nos dois consumidores. Catálogo, páginas geradas e inventário ARC-13 foram reconciliados."
+          ]
         }
       ],
       "nextAction": "Continue remaining dynamic consumer families by semantic owner."
@@ -7223,6 +7244,13 @@
           "source": "Product PR #512 squash integration and main readback",
           "sha": "0db1d021f6917cd7a030debd0ab92c04ca28e39e",
           "detail": "PR #512 ported exactly eight replay-guard code/test/workflow files from the tested development slice onto main without importing the 636-commit development delta. The base-relative PR audit and branch-hygiene tests passed; main now resolves to 0db1d02 with the shared marker helper, executor, series, merged-PR cleanup, tests, and bounded workflow in place. Post-merge Current Asset Gates and the main plan checks passed. No site runtime files or batch manifest changed, so this was not a product UI deployment or a destructive branch run. Tag ruleset/classic tag-protection state remains unverified."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/rules/30108525",
+          "sha": "620e5f2d4fb02bac066c9f558346bace23b31fb7",
+          "detail": [
+            "A regra ativa 30108525 protege atualização e exclusão dos marcadores reservation, applied, intent e done no namespace branch-hygiene/consumption/v1. Sem atores de bypass configurados. A criação permanece permitida. A configuração foi lida pela API; nenhuma exclusão de teste foi executada. Administradores ainda podem alterar a regra. Confirmar criação de novos marcadores no próximo recibo pós-merge."
+          ]
         }
       ],
       "nextAction": "Resolve the remaining tag-write protection question. If an enforceable tag rule cannot be confirmed, keep GIT-021 partial and record the accepted residual risk instead of claiming tamper-resistant consumption. Reconfirm the exact main/development refs after any policy change."

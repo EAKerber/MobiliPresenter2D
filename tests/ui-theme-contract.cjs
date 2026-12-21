@@ -83,7 +83,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(copy.configurator.miniScene)), {
   }
 });
 assert.deepEqual(JSON.parse(JSON.stringify(copy.video.fullscreen)), {
-  open: "Abrir vídeo em tela cheia", close: "Sair da tela cheia"
+  open: "Abrir vídeo em tela cheia", close: "Sair da tela cheia", failure: "Não foi possível alterar a tela cheia. Tente novamente."
 });
 assert.deepEqual(JSON.parse(JSON.stringify(copy.admin.initialState)), {
   entityVisibility: "Iniciar visível no configurador",
