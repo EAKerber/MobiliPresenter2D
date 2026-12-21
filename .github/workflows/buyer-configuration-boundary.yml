@@ -15,6 +15,7 @@ on:
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'tests/http-bounded-body.test.mjs'
       - '.github/workflows/buyer-configuration-boundary.yml'
   push:
     branches: [main, development]
@@ -29,6 +30,7 @@ on:
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'tests/http-bounded-body.test.mjs'
       - '.github/workflows/buyer-configuration-boundary.yml'
 
 permissions:
@@ -47,6 +49,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify bounded HTTP request bodies
+        run: node --test tests/http-bounded-body.test.mjs
       - name: Verify administrative configuration endpoint boundary
         run: node app/tools/test-v5-endpoint-safety.js
       - name: Verify presentation and V5 contract boundaries

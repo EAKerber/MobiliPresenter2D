@@ -1,6 +1,7 @@
 import { getDeployStore, getStore } from "@netlify/blobs";
 import { getUser } from "@netlify/identity";
 import { canManageAdministration } from "../access/identity-policy.mjs";
+import { readBoundedText } from "../access/http.mjs";
 import configCore from "../../app/core/configuration.js";
 import administrationV5 from "../../app/core/administration-v5.js";
 import publishedReader from "../../app/core/published-configuration.js";
@@ -93,14 +94,12 @@ export default async (request, context) => {
   if (!canManageAdministration(user)) {
     return respond({ error: user ? "forbidden" : "unauthorized" }, user ? 403 : 401);
   }
-  const declaredLength = Number(request.headers.get("content-length") || 0);
-  if (declaredLength > 64 * 1024) return respond({ error: "payload_too_large" }, 413);
+  const body = await readBoundedText(request, 64 * 1024);
+  if (!body.ok) return respond({ error: body.status === 413 ? "payload_too_large" : "invalid_json" }, body.status);
 
   let payload;
   try {
-    const text = await request.text();
-    if (new TextEncoder().encode(text).byteLength > 64 * 1024) return respond({ error: "payload_too_large" }, 413);
-    payload = JSON.parse(text);
+    payload = JSON.parse(body.text);
   } catch {
     return respond({ error: "invalid_json" }, 400);
   }
