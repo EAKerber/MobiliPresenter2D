@@ -310,6 +310,22 @@
           if (committingResize) return;
           if (resizeSession && event.pointerId === resizeSession.pointerId) resizeSession = null;
         }, true);
+
+        function cancelResize() {
+          if (!resizeSession || committingResize) return;
+          const session = resizeSession;
+          resizeSession = null;
+          window.dispatchEvent(new PointerEvent("pointercancel", {
+            bubbles: true,
+            pointerId: session.pointerId,
+            pointerType: session.pointerType
+          }));
+        }
+
+        resizeHandle.addEventListener("lostpointercapture", (event) => {
+          if (resizeSession && event.pointerId === resizeSession.pointerId) cancelResize();
+        });
+        window.addEventListener("blur", cancelResize);
       })();
     </script>
   </body>
