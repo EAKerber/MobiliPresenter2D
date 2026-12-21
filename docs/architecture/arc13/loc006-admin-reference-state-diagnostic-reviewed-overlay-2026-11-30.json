@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "f813f08df6f7f7b099a63ae5fc89b1f76723b8f7",
-      "sha256": "4b58f9cae9b0fab593889622c124e9bfc82b465b70ddfff4787fc2a087bd94d6"
+      "gitBlob": "21c91578e6ec3547a6493d07a89bb40328cafaa6",
+      "sha256": "868c345f2f05671c0ac3545b3ba28057b94666f7c0eb53420a3619707ffd70c1"
     },
     "app/admin/admin.js": {
       "gitBlob": "289215b6a66bb5a21c7ee1df2428f3d19ff857e1",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "4b58f9cae9b0fab593889622c124e9bfc82b465b70ddfff4787fc2a087bd94d6",
+        "sourceSha256": "868c345f2f05671c0ac3545b3ba28057b94666f7c0eb53420a3619707ffd70c1",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "4b58f9cae9b0fab593889622c124e9bfc82b465b70ddfff4787fc2a087bd94d6",
+        "sourceSha256": "868c345f2f05671c0ac3545b3ba28057b94666f7c0eb53420a3619707ffd70c1",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "4b58f9cae9b0fab593889622c124e9bfc82b465b70ddfff4787fc2a087bd94d6",
+        "sourceSha256": "868c345f2f05671c0ac3545b3ba28057b94666f7c0eb53420a3619707ffd70c1",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "4b58f9cae9b0fab593889622c124e9bfc82b465b70ddfff4787fc2a087bd94d6",
+        "sourceSha256": "868c345f2f05671c0ac3545b3ba28057b94666f7c0eb53420a3619707ffd70c1",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -601,8 +601,8 @@
         "sha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27"
       },
       "current": {
-        "gitBlob": "f813f08df6f7f7b099a63ae5fc89b1f76723b8f7",
-        "sha256": "4b58f9cae9b0fab593889622c124e9bfc82b465b70ddfff4787fc2a087bd94d6"
+        "gitBlob": "21c91578e6ec3547a6493d07a89bb40328cafaa6",
+        "sha256": "868c345f2f05671c0ac3545b3ba28057b94666f7c0eb53420a3619707ffd70c1"
       },
       "selectedCount": 4,
       "scope": "Selected text expressions, ownership and routes are unchanged. Only cache revisions and keyboard focus preservation changed.",

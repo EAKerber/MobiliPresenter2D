@@ -83,6 +83,18 @@ for (const [label, mutate] of [
   assert.throws(() => v5Core.upgrade(invalid, configuration, flow, catalog, priceBook, scene, hierarchyDefaults),
     TypeError, label + " cannot be upgraded");
 }
+// A string such as "false" must never be coerced into an enabled stage.
+for (const enabled of [null, 0, 1, "false", "true", {}]) {
+  const invalid = structuredClone(v5);
+  invalid.stages[1].enabled = enabled;
+  assert.ok(v5Core.validate(invalid, configuration, catalog, priceBook, scene)
+    .includes(`invalid stage availability: ${invalid.stages[1].id}`));
+  assert.throws(() => v5Core.upgrade(invalid, configuration, flow, catalog, priceBook, scene, hierarchyDefaults), TypeError);
+}
+const disabledStage = structuredClone(v5);
+disabledStage.stages[1].enabled = false;
+assert.deepEqual(v5Core.validate(disabledStage, configuration, catalog, priceBook, scene), []);
+assert.equal(v5Core.normalize(disabledStage).stages[1].enabled, false);
 assert.equal(
   v5Core.publicationSignature(v5Core.upgrade(v3, configuration, flow, catalog, priceBook, scene, hierarchyDefaults)),
   v5Core.publicationSignature(v5),
