@@ -57,7 +57,8 @@ for (const file of shells) {
     file === "app/access/manage.html" ? "loc006-access-management-1" :
     file === "app/config/index.html" ? "scene-focus-copy-1" :
     file === "app/viewer/index.html" ? "public-editorial-1" :
-    ["app/index.html", "app/about/index.html", "app/how-it-works/index.html"].includes(file) ? "public-editorial-1" : "shared-technical-copy-1";
+    ["app/index.html", "app/how-it-works/index.html"].includes(file) ? "public-imagecopy-1" :
+    file === "app/about/index.html" ? "public-editorial-1" : "shared-technical-copy-1";
   assert(html.includes(`src="/core/ui-copy.js?v=${copyRevision}"`), file + " shared copy catalog");
   assert(html.indexOf("ui-copy.js") < themeScript.index, file + " catalog loads before the theme");
   assert(themeScript[0].includes("shared-copy-v1"), file + " refreshes the theme bootstrap");
