@@ -2400,6 +2400,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/configuration.js and app/tools/test-core.js",
+          "sha": "35111678033d4a82b7f749fe113a1c312ac8ba1f",
+          "detail": "A validação de configurações históricas rejeita contêineres e referências malformados antes das verificações cruzadas. Testes locais cobrem etapas, materiais, grupos, acabamentos, produtos e dependências; V5, publicação e limites do endpoint continuam passando. A prova é local, sem inferência de persistência hospedada."
+        },
+        {
           "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
           "sha": "e6ac81b1236e3f54872e7a0b636fd6721cd79023",
           "detail": "A validação V5 rejeita de forma consistente contêineres de etapa, grupo, seção e itens malformados antes da projeção de política ou compatibilidade. Testes de validação e salvamento confirmam rejeição sem escrita; paridade V3/V4/V5 e projeções Buyer/Viewer passaram localmente."
@@ -4809,6 +4814,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/configuration.js and app/tools/test-core.js",
+          "sha": "35111678033d4a82b7f749fe113a1c312ac8ba1f",
+          "detail": "A validação de configurações históricas rejeita contêineres e referências malformados antes das verificações cruzadas. Testes locais cobrem etapas, materiais, grupos, acabamentos, produtos e dependências; V5, publicação e limites do endpoint continuam passando. A prova é local, sem inferência de persistência hospedada."
+        },
         {
           "source": "app/admin/admin.js",
           "sha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980",
