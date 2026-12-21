@@ -1697,9 +1697,14 @@
           "source": "docs/architecture/ci/tst-001-tst-004-assets-variant-fidelity-crosswalk-2026-12-03.md",
           "sha": "690178860c8f926783c8db881104a9a01e018ee7",
           "detail": "PR #864 exact-head check readback confirms the semantic contrast status now emits on development pull_request: run 47044341718 completed successfully for head 9b067fa0f1558042a97cd6e31955687e054e3583 and artifact 15689282470 was uploaded. This proves this workflow/event publication only. Required-check configuration remains unproven and the historical #806/#807 discrepancy remains UNKNOWN."
+        },
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md",
+          "sha": "ac284b66b97f7f28ff8b461fbbdcc8d9d30a6f8a",
+          "detail": "Authenticated GitHub readback 2026-12-21: branches/main and branches/development report protected=false at 2641d9b383719cb137c5dd1ff8b438feca2e7572 and 09b9441778f71629a41f6be740675284b51e4f72; rules/branches for each returned [] and rulesets including parents returned 0. No branch settings changed. The existing PR preflight now explicitly holds applicable missing checks or invalid fixtures and records justified skips. Manual gate applicability remains required; historical #806/#807 emission remains unknown."
         }
       ],
-      "nextAction": "Contrast status emission is now proven on development PR #864; keep partial until effective required-check configuration and coverage of the remaining critical checks are proven. Preserve UNKNOWN for #806/#807."
+      "nextAction": "Effective repository rules were read on 2026-12-21: no protected main/development or applicable rulesets. Keep exact-head applicable checks, missing/invalid fixture HOLD and explained skips in preflight; finish remaining TST-001/004 coverage before closing. Historical missing statuses remain UNKNOWN."
     },
     {
       "order": 23,
@@ -2259,6 +2264,11 @@
           "source": "app/viewer/viewer.js",
           "sha": "5714401e3a3c24d2a78a10f2fd817ac704117f77",
           "detail": "PR #959 squash 267cb122 passed its 19 head checks. Netlify production 6b23856f644c99706a7ea9f2 was ready. Independent unauthenticated HTTP readback matched main blobs for access/manage.js, viewer/scene-adapters.js and viewer/viewer.js. Hosted authenticated behavior remains separate."
+        },
+        {
+          "source": "Product PR #1103 and Netlify production deploy 6b28bb6e4072bf31edb97726",
+          "sha": "2641d9b383719cb137c5dd1ff8b438feca2e7572",
+          "detail": "2026-12-21: PR #1103 head 2acd824c34602978b2eefdcee14fde5aa469fbc7 passed 17 checks with 4 skips; Netlify preview succeeded. Squash merged to main as this SHA. Production deploy READY with matching commit_ref. Independent unauthenticated HTTP readback of core/scene-component.js and styles.css matched the integrated Git bytes. Local scene, core, page compiler and browser checks cover the scoped change. No hosted authenticated or data-write proof is implied."
         }
       ],
       "nextAction": "Use destination-specific source and consumer checks already applicable; reconcile exceptions only in normal delivery. Keep release/deploy evidence distinct."
@@ -3598,13 +3608,13 @@
       "title": "Definir famílias de botões por contrato, não por classe",
       "chapter": "IV",
       "priority": "P2",
-      "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "planState": "done",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "partial",
+      "technicalValidation": "done",
+      "approvalPublication": "partial",
       "evidence": [
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
@@ -3612,9 +3622,14 @@
           "detail": [
             "Famílias públicas/Admin/Viewer/Config/auxiliares/cena têm contratos e medidas distintos. Sem mapa completo de consumidor, ação, estado e gate, não fundir."
           ]
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "b2a1d877ff24a008977b07f985069868da530bf7",
+          "detail": "Public CTA family shares alignment, display and typography in landing.css; header contact and dark/copper navigation retain distinct spacing, color and behavior. Removed the unused button-primary alias from both stylesheets. Local Chromium compared baseline and candidate CSSOM (normal, hover, focus) and 26 in-memory control screenshots across three public routes, two widths and two themes, all identical; zero screenshots stored. Existing browser suite exercises link keyboard activation. Hosted gates and main promotion remain separate."
         }
       ],
-      "nextAction": "Mapear consumidor → ação → estado/variante → gate antes de qualquer extração compartilhada."
+      "nextAction": "Promote only the public CTA family after destination checks. Preserve separate editing, configuration, auxiliary and scene controls; no global button contract is implied."
     },
     {
       "order": 63,
@@ -6781,6 +6796,11 @@
           "source": "Product PR #798; runtime integration and Deploy Preview as TST-025 sample, 2026-12-02",
           "sha": "fbb5a4b4845dd736feffac26ab3885e1b71bdbfa",
           "detail": "Target development; PR base 30cedd477b4dedbc4a2839c54ca275ccff9367ec; final PR head/Deploy Preview source 9cf0f1e35486fd225c3b3f93dcb6a32f66d19ece; integrated squash fbb5a4b4845dd736feffac26ab3885e1b71bdbfa. GitHub confirms candidate and integration have the same tree 70da12e5fb233a3940e5e2a3e3f13d10fcf5b9dc. Five exact-head PR workflows passed on 9cf0f1e: DOM-010 fixture #46921939043, offline access boundary #46921939213, advisory impact plan #46921939267, public routing #46921939224 and #46922117360. Netlify Deploy Preview status was success and deploy 6b10415469f04a6e463ce286 was READY. Authenticated Admin and Viewer ON/OFF, raw 0.2/0.1, cache and negative-response readbacks are recorded in the existing DOM-010/TST-011 PR #798 evidence rows; no need to duplicate their full logs here. The separate unseeded Branch Deploy source fbb5a4b returned 503 in its own deploy scope; it is not treated as the Preview result. Squash integration reported fbb5a4b as the integration SHA; no separate synthetic merge SHA was applicable. Preview publication is proven, Production was untouched and remains unproven."
+        },
+        {
+          "source": "Product PR #1103 and Netlify production deploy 6b28bb6e4072bf31edb97726",
+          "sha": "2641d9b383719cb137c5dd1ff8b438feca2e7572",
+          "detail": "2026-12-21: PR #1103 head 2acd824c34602978b2eefdcee14fde5aa469fbc7 passed 17 checks with 4 skips; Netlify preview succeeded. Squash merged to main as this SHA. Production deploy READY with matching commit_ref. Independent unauthenticated HTTP readback of core/scene-component.js and styles.css matched the integrated Git bytes. Local scene, core, page compiler and browser checks cover the scoped change. No hosted authenticated or data-write proof is implied."
         }
       ],
       "nextAction": "A cadeia runtime de PR #798 comprova um pacote em development e seu Deploy Preview, mas não toda a política dos 24 critérios nem Production. Prosseguir reconciliando outras classes/rotas, confirmar checks omitidos e distinguir preview, integração, branch deploy e publicação; manter main e Production separados até autorização e evidência próprias."

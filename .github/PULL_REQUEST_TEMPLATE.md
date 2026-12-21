@@ -6,5 +6,6 @@
 - Escopo: ID(s) ou contrato × consumidor × critério:
 - Dependência: aceita / rejeitada / em aberto / não aplicável — motivo:
 - Evidência: SHA exato + gate/run, ou motivo da pendência:
+- Preflight: base/head, escopo, conflitos, decisão e owner; checks aplicáveis no head e motivo dos skips. Check aplicável ausente ou fixture inválida mantém HOLD. Conferir regras efetivas da branch antes de integrar.
 - Esforço prospectivo (min, aproximado; arredonde a 5): trabalho direto __ | retrabalho __ | espera bloqueante __ | não medido:
 - Rollback/readback: camada afetada; ação para código/configuração/dados/efeitos externos; verificação pós-reversão (ou registrar que o pacote só altera código e o gate de validação):
