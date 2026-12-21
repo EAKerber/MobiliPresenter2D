@@ -1478,9 +1478,14 @@
           "source": "Buyer summary pricing impact map and selector contract",
           "sha": "a9c7a9a4ca831fe59f308e5d0e1cdafd864eaacd",
           "detail": "Candidate maps the Configurator summary, pricing core and published-allocation browser assertion to the existing summary workflow. Selector tests verify the declared commands and PR/main-push path reachability. All 29 selector tests passed locally. The gate clean-build correction is integrated in #1026. This is one scoped assertion/contract/risk crosswalk; other workflow families remain incomplete and selection remains advisory."
+        },
+        {
+          "source": "tests/ci/access-confirmation-copy.test.mjs; tests/configurator-copy-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml",
+          "sha": "6395dad3cef73afc8734ac82751a1c6652ab787e",
+          "detail": "Two selectively recovered main copy contracts verify access confirmation redemption boundaries and configurator catalog fallbacks against the development runtime. Three local tests pass; other contract families remain open."
         }
       ],
-      "nextAction": "Continue the assertion-to-contract and risk map for remaining Admin fields, compatibility, session and consumer families. The promoted Admin editing slice has native synthetic browser coverage."
+      "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
     {
       "order": 21,
@@ -2075,9 +2080,14 @@
           "source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md",
           "sha": "75c841e4876d3d75ed47d941b8e9a903b3f2861e",
           "detail": "Current exact full-tree readback at main@03245cd and development@a252c7c: 953/1,738 paths, 6 main-only, 791 development-only, 135 shared-different and 812 shared-identical. No app path exists only on main; app has 36 shared-different paths and two development-only paths. Four exact residual files were dispositioned: published V3 reader/tests are a validated development evolution; Viewer integration note is dated documentation; Viewer styles were extracted to a shared sheet, with exact visual parity kept unknown. The development app tree is identical to the prior exact GIT-003 capture at c46443b, preserving applicable source/gate evidence. GIT-003 remains partial for remaining path families and tests/workflows/docs."
+        },
+        {
+          "source": "tests/ci/access-confirmation-copy.test.mjs; tests/configurator-copy-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml",
+          "sha": "6395dad3cef73afc8734ac82751a1c6652ab787e",
+          "detail": "Exact main 9e71f77d and development 9d680c09 comparison identified 25 main-only differing paths and 85 shared divergent paths since merge base 221b54b2. Two copy-contract tests from main pass against the development runtime and are wired into the existing ARC-13 gate. Historical cleanup workflows and branch ledgers were deliberately not ported. Remaining shared paths require separate classification."
         }
       ],
-      "nextAction": "Continue the remaining exact shared-path and test/workflow/documentation dispositions by consumer and intention. Keep the no-main-only-runtime finding scoped to the current refs; preserve UNKNOWN for unmeasured Viewer/Configurator CSS equivalence and do not merge the trees."
+      "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
     {
       "order": 27,
@@ -3106,9 +3116,14 @@
           "source": "app/ui-theme.css; tests/ui-theme-focus-token-contract.cjs",
           "sha": "e9b1ec33415401bb04bc298e83cebcf58740bcb0",
           "detail": "Dark public gold and focus tokens move slightly toward yellow. Local luminance checks retain or improve contrast against four dark surfaces. Browser and contextual visual approval remain separate; other contrast contexts are unchanged."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
+          "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
+          "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
         }
       ],
-      "nextAction": "Carry the scoped result into the G2/G3 crosswalk. Preserve the 32 unverified contexts as uncertainty; revisit them only if scope or an authorized CSS candidate changes. Keep main unknown until separately gated and authorized."
+      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
     {
       "order": 52,
@@ -5744,9 +5759,14 @@
           "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
           "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
           "detail": "Local development candidate moves 188 public editorial and accessible strings into the existing pt-BR catalog and page compiler. The four generated HTML files remain byte-identical to the development baseline. Dynamic consumers and other locales remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
+          "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
+          "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
         }
       ],
-      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
     {
       "order": 105,
@@ -5831,9 +5851,14 @@
           "source": "app/how-it-works/how-it-works.js; app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
           "sha": "0a9efb47f498315f138c956669ec1a238214af3c",
           "detail": "The six public economy panels now reuse catalog headings and descriptions; Home mini-benefits use the catalog. Local interactive tests verify each panel and the named Home labels. Other dynamic consumers remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
+          "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
+          "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
         }
       ],
-      "nextAction": "Validate this public consumer family on the exact PR head; continue remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
     {
       "order": 106,
@@ -6270,9 +6295,14 @@
           "source": "app/how-it-works/how-it-works.js; app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
           "sha": "0a9efb47f498315f138c956669ec1a238214af3c",
           "detail": "Local catalog and controller tests cover six public economy panels and Home mini-benefits, including expanded/collapsed state. The deterministic inventory was refreshed; other locales remain open."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
+          "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
+          "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
         }
       ],
-      "nextAction": "Validate this public consumer family on the exact PR head; continue remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
     {
       "order": 108,
@@ -6347,9 +6377,14 @@
           "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
           "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
           "detail": "Local source-authority and catalog contract checks cover the new public-page keys, escaping and invalid inputs. Deterministic inventory is refreshed; this does not establish all dynamic consumers."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
+          "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
+          "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
         }
       ],
-      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
     {
       "order": 109,
@@ -6374,9 +6409,14 @@
           "source": "app/how-it-works/how-it-works.js; app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
           "sha": "0a9efb47f498315f138c956669ec1a238214af3c",
           "detail": "Public interactive explanations and Home mini-benefits are classified as fixed editorial UI. The source inventory and local consumer checks cover this family only."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
+          "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
+          "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
         }
       ],
-      "nextAction": "Validate this public consumer family on the exact PR head; continue remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
     {
       "order": 110,
