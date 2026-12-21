@@ -1566,7 +1566,7 @@ materialsList.addEventListener("input", (event) => {
   if (event.target.matches("[data-material-color]")) { material.color = event.target.value; updateMaterialPresentation(card, material); }
   if (event.target.matches("[data-material-label]")) { material.label = event.target.value; updateMaterialPresentation(card, material); }
 });
-materialsList.addEventListener("change", (event) => {
+materialsList.addEventListener("change", (event) => { const restoreControl = rememberMaterialControl(materialsList, event.target);
   const card = event.target.closest("[data-material-id]"); if (!card || event.target.matches("[data-material-label],[data-material-color]")) return;
   const material = model.materials.find((item) => item.id === card.dataset.materialId); if (!material) return;
   if (event.target.matches("[data-material-texture]")) material.textureAsset = event.target.value;
@@ -1579,7 +1579,7 @@ materialsList.addEventListener("change", (event) => {
     if (material.kind === "color" && material.color === null) material.color = "#b7b0a7";
   }
   if (event.target.matches("[data-material-target]")) setMaterialTarget(event.target.dataset.materialTargetId, event.target.dataset.materialTarget, event.target.checked);
-  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing();
+  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing(); restoreControl();
 });
 
 materialGroupsList.addEventListener("input", (event) => {
@@ -1587,7 +1587,7 @@ materialGroupsList.addEventListener("input", (event) => {
   const group = model.materialGroups.find((item) => item.id === card.dataset.materialGroupId); if (!group) return;
   if (event.target.matches("[data-material-group-label]")) { group.label = event.target.value; materialPresentationDirty = true; }
 });
-materialGroupsList.addEventListener("change", (event) => {
+materialGroupsList.addEventListener("change", (event) => { const restoreControl = rememberMaterialControl(materialGroupsList, event.target);
   const card = event.target.closest("[data-material-group-id]"); if (event.target.matches("[data-material-group-label]")) return;
   const group = model.materialGroups.find((item) => item.id === card?.dataset.materialGroupId);
   if (event.target.matches("[data-target-material]")) setMaterialTarget(event.target.dataset.materialId, event.target.dataset.targetMaterial, event.target.checked);
@@ -1601,7 +1601,7 @@ materialGroupsList.addEventListener("change", (event) => {
   if (event.target.matches("[data-initial-finish]")) model.initialState.finishId = event.target.value;
   if (event.target.matches("[data-initial-handle]")) model.initialState.handleId = event.target.value;
   if (event.target.matches("[data-initial-stone]")) model.initialState.stonePackageId = event.target.value;
-  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing();
+  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing(); restoreControl();
 });
 
 dependenciesList.addEventListener("change", (event) => {
@@ -2393,4 +2393,28 @@ function refreshMaterialPresentation() {
   renderMaterialGroups();
   renderPricing();
   materialPresentationDirty = false;
+}
+
+// Rendering updates related material controls together. Restore the operated
+// control and its disclosure so keyboard users can continue editing.
+function rememberMaterialControl(root, control) {
+  const attributes = control.getAttributeNames().filter((name) => name.startsWith("data-"))
+    .map((name) => [name, control.getAttribute(name)]);
+  if (!attributes.length) return () => {};
+  const materialId = control.closest("article[data-material-id]")?.dataset.materialId;
+  const wasOpen = Boolean(control.closest("details")?.open);
+  const hadFocus = document.activeElement === control;
+  return () => {
+    const scope = materialId
+      ? [...root.querySelectorAll("article[data-material-id]")].find((card) => card.dataset.materialId === materialId)
+      : root;
+    const replacement = [...(scope?.querySelectorAll("input, select, textarea") || [])]
+      .find((candidate) => candidate.tagName === control.tagName
+        && attributes.every(([name, value]) => candidate.getAttribute(name) === value));
+    if (!replacement) return;
+    if (wasOpen && replacement.closest("details")) replacement.closest("details").open = true;
+    if (hadFocus && !replacement.disabled && document.activeElement === document.body) {
+      replacement.focus({ preventScroll: true });
+    }
+  };
 }

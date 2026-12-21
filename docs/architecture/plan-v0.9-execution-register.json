@@ -2395,6 +2395,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1176",
+          "sha": "0f98efe3acf0f7dc676124a0095d2bab13a7c504",
+          "detail": "Product PR #1176 integrated Buyer stage metadata and ordering validation in development at 0f98efe3acf0f7dc676124a0095d2bab13a7c504. All 15 exact-head workflows passed; the broader schema inventory remains partial."
+        },
+        {
           "source": "app/core/flow-model.js and app/tools/test-published-buyer-projection.js",
           "sha": "616c7da34bbd7acaa773f7aa5d31b8bbabd47dbf",
           "detail": "Buyer display metadata and order must agree with the normalized flow. V3 and V5 projections pass; conflicting kind, label, enabled and reordered stages fail coverage. Broader schema and hosted contracts remain open."
@@ -3487,6 +3492,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/admin/admin.js and tests/admin-v5-save-browser.cjs",
+          "sha": "bf5679b8fc21feb2bdddd28f724bd3ad44615aa2",
+          "detail": "Admin material control updates now restore the operated control and its disclosure after rendering. Existing native browser save test covers keyboard focus and expanded targets. Other controllers and assistive technology review remain open."
+        },
+        {
           "source": "app/core/private-navigation.js and tests/private-menu-logout-browser.cjs",
           "sha": "f00edaf179f0a3237a07f46fd0989555a1a4e9e0",
           "detail": "Private menu retains the existing retry state when Identity fails and the scoped session is unauthenticated. Browser regression covers this transition across private shells. Exact-head browser proof remains required."
@@ -4183,6 +4193,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/admin/admin.js and tests/admin-v5-save-browser.cjs",
+          "sha": "bf5679b8fc21feb2bdddd28f724bd3ad44615aa2",
+          "detail": "Added browser assertions for focus after material target and handle availability updates. Local syntax and V5 material contracts pass; exact-head browser validation remains required."
+        },
         {
           "source": "app/core/private-navigation.js and tests/private-menu-logout-browser.cjs",
           "sha": "f00edaf179f0a3237a07f46fd0989555a1a4e9e0",
@@ -5578,6 +5593,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/admin/admin.js and tests/admin-v5-save-browser.cjs",
+          "sha": "bf5679b8fc21feb2bdddd28f724bd3ad44615aa2",
+          "detail": "Material target and availability controls retain focus and open disclosures after dependent Admin panels render. Native V5 browser regression checks target selection and handle availability; material lifecycle, V5 and save/readback tests pass locally."
+        },
         {
           "source": "Product PR #770, merged into development",
           "sha": "9e32237d78c7237b0ab8ef899eb684310eda41f7",
