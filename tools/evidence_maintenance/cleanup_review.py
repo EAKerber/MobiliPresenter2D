@@ -14,6 +14,9 @@ import tempfile
 import time
 import zipfile
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'evidence_audit'))
+from git_metadata_policy import metadata_index, classify as classify_commit_metadata
+
 import github_readonly as github_http
 import runner as r
 import m2d_evidence_migrate as m
@@ -163,7 +166,7 @@ class References:
         return {k:sorted(self.hits.get(k,[]),key=lambda h:(h['source'],h['line'],h['sha256'])) for k in artifact_tokens(i)}
 
 def scan(root,state,identities):
-    index=References(identities)
+    index=metadata_index(References)(identities)
     for repo,snap in state.items():
         work=root/repo.split('/')[1]
         work.mkdir()
@@ -500,6 +503,8 @@ def hold_reason(i,row,state,stalled,index,cutoff):
     for snap in state.values():
         if i['head_sha'] in snap['branches'].values() or any(i['head_branch']==p[1] or i['head_sha']==p[2] for p in snap['open_prs']):return 'current_head_or_open_pr'
     if i['run_id'] in stalled or any(i['head_sha']==x['head_sha'] for x in stalled.values()):return 'stalled_incident_overlap'
+    if getattr(index, 'allow_commit_metadata', False) and classify_commit_metadata(i, index) == 'commit_metadata_only':
+        return None
     if is_generated_review_name(i['name'], i['run_id']):
         return 'operational_or_unclear_reference' if index.generated_blockers(i) else None
     if is_focus_name(i['name'], i['run_id']) or browser_family(i['name'], i['run_id']) or additional_family(i['name'], i['run_id']):
@@ -659,7 +664,39 @@ def partition_three(candidates):
         selected.append(item)
     return selected, overflow, parts
 
-def prepare_generated(root, drive, api, selected, focus=False, browser_scope=False, consolidated=False):
+DUPLICATE_POLICY = 'exact-members-retained-v1'
+
+
+def select_duplicate_candidates(root, selected, candidates):
+    """Keep at least one live original per exact member map."""
+    groups = collections.defaultdict(list)
+    for artifact in selected:
+        path = m.manifestfile(root, artifact)
+        if not path.exists():
+            continue
+        manifest = m.read_manifest(path)
+        need(r.same_source(artifact, manifest['artifact']) and manifest['restore_scope'] == RESTORE_SCOPE,
+             'unexpected retained manifest')
+        if eligible_members(artifact, manifest):
+            key = tuple(sorted(member_map(manifest).items()))
+            groups[key].append((artifact, m.sha(path)))
+    by_id = {item['artifact']['id']: item for item in candidates}
+    chosen, rejected = [], []
+    for group in groups.values():
+        survivor = min(group, key=lambda pair: (pair[0]['id'] in by_id, int(pair[0]['id'])))
+        for artifact, _ in group:
+            item = by_id.pop(artifact['id'], None)
+            if item is None:
+                continue
+            if artifact['id'] == survivor[0]['id']:
+                rejected.append(item)
+            else:
+                chosen.append({**item, 'retained_artifact': survivor[0], 'retained_manifest_sha256': survivor[1]})
+    rejected.extend(by_id.values())
+    return chosen, rejected
+
+
+def prepare_generated(root, drive, api, selected, focus=False, browser_scope=False, consolidated=False, duplicate=False):
     start = dt.datetime.now(dt.timezone.utc)
     cutoff = start - dt.timedelta(days=HISTORY_DAYS)
     state = refs()
@@ -667,6 +704,7 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
     r.emit('scoped_inventory', count=len(selected), bytes=sum(i['bytes'] for i in selected),
            global_inventory_complete=False)
     index = r.private_call(scan, root, state, selected)
+    index.allow_commit_metadata = duplicate
     candidates, held = [], []
     reasons, held_bytes = collections.Counter(), collections.Counter()
     blockers = collections.Counter()
@@ -695,6 +733,14 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
                                'source_proof': {'kind': 'source_zip_recheck'},
                                'references': index.proof(i),
                                'run_state': 'requires_fresh_completed_automatic_run_check'})
+    if duplicate:
+        need(consolidated, 'duplicate scope requires consolidated inventory')
+        candidates, rejected = select_duplicate_candidates(root, selected, candidates)
+        for item in rejected:
+            i = item['artifact']
+            held.append({'artifact': i, 'reason': 'no_retained_duplicate', 'references': item['references']})
+            reasons['no_retained_duplicate'] += 1
+            held_bytes['no_retained_duplicate'] += i['bytes']
     parts = None
     if consolidated:
         candidates, overflow, parts = partition_three(candidates)
@@ -720,6 +766,7 @@ def prepare_generated(root, drive, api, selected, focus=False, browser_scope=Fal
             'held_count': len(held), 'held_bytes': dict(held_bytes), 'held_reasons': dict(reasons),
             'reference_blockers': dict(blockers), 'candidates': candidates, 'held': held,
             **({'parts': parts} if consolidated else {}),
+            **({'duplicate_policy': DUPLICATE_POLICY} if duplicate else {}),
             'limitations': ['Discovery may omit concurrently published artifacts. Each candidate is independently checked.',
                             'Original ZIP and all member bytes must be verified against Drive before DELETE.',
                             'Site files and receipts remain protected.']}
@@ -792,10 +839,11 @@ def main():
     stage='preflight_inventory'
     try:
         scope = os.environ.get('REVIEW_SCOPE', 'current')
-        need(scope in ('current', 'variant-flow', 'browser-large', 'consolidated-three'), 'invalid review scope')
+        need(scope in ('current', 'variant-flow', 'browser-large', 'consolidated-three', 'duplicates-three'), 'invalid review scope')
         focus = scope == 'variant-flow'
         browser_scope = scope == 'browser-large'
-        consolidated = scope == 'consolidated-three'
+        duplicate = scope == 'duplicates-three'
+        consolidated = scope in ('consolidated-three', 'duplicates-three')
         selected = scoped_inventory(api, focus, browser_scope, consolidated)
         need(selected, 'no generated review artifacts found')
         r.emit('scoped_preflight', count=len(selected))
@@ -809,7 +857,7 @@ def main():
         n,size=r.private_call(hydrate_generated,root,drive,selected)
         r.emit('manifests_read',manifests=n,manifest_bytes=size)
         stage='review_preparation'
-        plan=prepare_generated(root,drive,api,selected,focus,browser_scope,consolidated)
+        plan=prepare_generated(root,drive,api,selected,focus,browser_scope,consolidated,duplicate)
         raw=m.canonical(plan);digest=m.sha_bytes(raw)
         dest=f'maintenance-v1/cleanup-plans/{rid}-{attempt}-{digest}.json'
         def publish():

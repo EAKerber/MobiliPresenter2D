@@ -104,6 +104,18 @@ def approved_plan(raw, digest):
                 and i["id"] not in candidates, "invalid candidate")
         candidates[i["id"]] = item
     require(len(candidates) == plan["candidate_count"], "candidate count mismatch")
+    policy = plan.get('duplicate_policy')
+    require(policy in (None, c.DUPLICATE_POLICY), 'invalid duplicate policy')
+    if policy:
+        require(plan.get('scope') == c.CONSOLIDATED_SCOPE, 'invalid duplicate scope')
+    for item in candidates.values():
+        retained = item.get('retained_artifact')
+        if policy:
+            require(isinstance(retained, dict) and retained.get('repo') == r.REPO and
+                    re.fullmatch(r'[1-9][0-9]*', retained.get('id', '')) and retained['id'] not in candidates and
+                    re.fullmatch(r'[0-9a-f]{64}', item.get('retained_manifest_sha256', '')), 'invalid retained artifact')
+        else:
+            require(retained is None and 'retained_manifest_sha256' not in item, 'unexpected retained artifact')
     if plan.get("scope") == c.CONSOLIDATED_SCOPE:
         chosen, overflow, parts = c.partition_three(list(candidates.values()))
         require(not overflow and len(chosen) == len(candidates) and plan.get("parts") == parts and
@@ -133,6 +145,8 @@ def hydrate_approved(root, drive, plan_sha, run_id, attempt, part=None):
     base.mkdir(parents=True, exist_ok=True)
     identities = [x["artifact"] for x in candidates.values()]
     for item in candidates.values():
+        if plan.get('duplicate_policy'):
+            identities.append(item['retained_artifact'])
         proof = item["source_proof"]
         if proof.get("kind") == "receipt_digest_alias":
             alias = proof.get("receipt_artifact_id", "")
@@ -149,7 +163,18 @@ def hydrate_approved(root, drive, plan_sha, run_id, attempt, part=None):
 
 def hydrate_packs(root, drive, items):
     base = root / "archive"
-    manifests = [m.read_manifest(m.manifestfile(root, item["artifact"])) for item in items]
+    manifests = []
+    for item in items:
+        manifest = m.read_manifest(m.manifestfile(root, item['artifact']))
+        manifests.append(manifest)
+        if 'retained_artifact' in item:
+            path = m.manifestfile(root, item['retained_artifact'])
+            retained = m.read_manifest(path)
+            require(m.sha(path) == item['retained_manifest_sha256'] and
+                    r.same_source(item['retained_artifact'], retained['artifact']) and
+                    retained['restore_scope'] == c.RESTORE_SCOPE and
+                    c.member_map(manifest) == c.member_map(retained), 'retained manifest mismatch')
+            manifests.append(retained)
     packs = sorted({entry["pack"] for manifest in manifests for entry in manifest["members"]})
     rels = ["packs/" + h + ".zip" for h in packs]
     require(rels and all(m.valid_archive_rel(p) for p in rels), "manifest changed")
@@ -206,6 +231,7 @@ def revalidate(root, drive, approved, candidates):
     scoped = approved.get("scope") in SCOPED_PLAN_NAMES
     stalled = c.active_heads() if scoped else c.quiet()
     index = c.scan(root, state, [x["artifact"] for x in candidates.values()])
+    index.allow_commit_metadata = approved.get('duplicate_policy') == c.DUPLICATE_POLICY
     proofs = approved_proofs(root, drive, candidates)
     cutoff = c.dt.datetime.now(c.dt.timezone.utc) - c.dt.timedelta(days=c.HISTORY_DAYS)
     allowed, reasons = {}, collections.Counter()
@@ -437,6 +463,18 @@ def execute(root, drive, api, plan_sha, run_id, attempt, part=None):
         require(m.sha(p) == item["manifest_sha256"], "manifest changed")
         require(c.eligible_members(item["artifact"], m.read_manifest(p)), "protected or mixed members")
         verify_original(root, item, api)
+        if approved.get('duplicate_policy'):
+            retained = item['retained_artifact']
+            retained_item = {'artifact': retained, 'source_proof': {'kind': 'source_zip_recheck'}}
+            status, _, raw = api.get('/' + retained['id'])
+            require(status == 200 and r.same_source(retained, r.identity(json.loads(raw))), 'retained identity changed')
+            retained_path = m.manifestfile(root, retained)
+            retained_manifest = m.read_manifest(retained_path)
+            source_manifest = m.read_manifest(p)
+            require(m.sha(retained_path) == item['retained_manifest_sha256'] and
+                    r.same_source(retained, retained_manifest['artifact']) and
+                    c.member_map(source_manifest) == c.member_map(retained_manifest), 'retained manifest mismatch')
+            verify_original(root, retained_item, api)
         if aid not in intents:
             r.private_call(write_record, root, drive, item, plan_sha, "intent")
         verify_live(item, api)
