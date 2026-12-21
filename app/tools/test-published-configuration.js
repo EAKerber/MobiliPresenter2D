@@ -12,6 +12,9 @@ const scene = require("../data/scene-data.js");
 const catalog = require("../data/catalog-data.js");
 const priceBook = require("../data/mock-price-book.js");
 const publicModuleProjection = require("../core/public-module-projection.js");
+const buyerProjection = require("../core/published-buyer-projection.js");
+const pricingContract = require("../core/pricing-contract.js");
+const defaultPresentationPolicy = require("../data/presentation-policy-defaults.js");
 
 const dependencies = { configuration, administrationV5, catalog, priceBook, scene };
 const v3 = configuration.createDefaultAdministration(defaults, catalog, priceBook, scene);
@@ -73,9 +76,23 @@ async function run() {
   projectedSource.initialState.entities["module-01"] = false;
   projectedSource.initialState.viewerEntities = viewerInitial;
   projectedSource.moduleDimensions["module-01"].width = 800.5;
+  const sourceBeforeProjection = structuredClone(projectedSource);
+  const projectionDependencies = { ...dependencies, flow, hierarchyDefaults, pricingContract, defaultPresentationPolicy };
+  const buyerPayload = buyerProjection.project(projectedSource, projectionDependencies);
+  assert.equal(buyerPayload.schemaVersion, buyerProjection.BUYER_SCHEMA);
+  assert.equal(buyerPayload.flow.source.revision, null, "Buyer does not expose the administrative revision");
+  assert.equal(buyerPayload.displaySettings.initialState.entities["module-01"], false,
+    "Buyer keeps the independent configurator visibility");
+  assert.deepEqual(buyerPayload.displaySettings.moduleDimensions["module-01"], projectedSource.moduleDimensions["module-01"]);
+  assert.equal(Object.hasOwn(buyerPayload.displaySettings, "viewerPricePublication"), false);
+  assert.equal(buyerProjection.project(v3, projectionDependencies).schemaVersion, buyerProjection.BUYER_SCHEMA,
+    "legacy V3 is projected through the same Buyer boundary");
+  assert.throws(() => buyerProjection.project({ ...projectedSource, presentationPolicy: null }, projectionDependencies),
+    "invalid V5 cannot produce a Buyer DTO");
   const publicProjection = publicModuleProjection.project(projectedSource, catalog, scene);
   assert.equal(publicProjection.publicState.viewerEntities["module-01"], true, "public viewer reads its own initial visibility");
   assert.equal(Object.hasOwn(publicProjection.publicState, "entities"), false, "projection omits configurator visibility");
+  assert.deepEqual(projectedSource, sourceBeforeProjection, "Buyer and Viewer projections do not mutate the authored V5");
   assert.deepEqual(publicProjection.modules.find((item) => item.id === "module-01").nominalDimensionsMm,
     { width: 800.5, height: catalog.modules[0].dimensions.nominalMm.height, depth: catalog.modules[0].dimensions.nominalMm.depth });
 
