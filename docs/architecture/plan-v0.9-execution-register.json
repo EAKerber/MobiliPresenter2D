@@ -3576,6 +3576,16 @@
           "source": "tests/admin-hierarchy-browser.cjs",
           "sha": "d9b4c3f0b629a96f0f9fe7b1e48d88404749652e",
           "detail": "O Chromium local confirmou troca de sessão com resposta antiga inválida chegando depois da nova, sem substituir o editor atual. Foram feitas duas leituras independentes. Nenhuma captura foi mantida."
+        },
+        {
+          "source": "app/config/index.html e tests/mobile-pip-main-browser.cjs",
+          "sha": "a76c41caf6555ce64b630175f1835c391fbfcdcc",
+          "detail": "O redimensionamento móvel preserva o ponteiro primário e cancela ao perder captura. A regressão controlada reproduziu o erro de segundo toque antes da correção e passou em Chromium local. A promoção seletiva está em validação na #1150."
+        },
+        {
+          "source": "app/admin/admin.js e tests/admin-v5-save-browser.cjs",
+          "sha": "0ed703c5a1bc83f062e67571d2226057994f7179",
+          "detail": "A nova regressão reproduziu uma tentativa de recuperação que reabria a identidade antiga após sair. A resposta é descartada quando a geração muda; Chromium confirmou login visível e editor fechado. Fluxo V5 completo passou com dados sintéticos."
         }
       ],
       "nextAction": "Continuar os demais controladores prioritários por classe. Avaliar a promoção seletiva do isolamento de sessão em lote com a próxima mudança de produto."
@@ -4769,6 +4779,16 @@
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "detail": "A edição do nome do material recriava o cartão no blur e perdia o foco seguinte. A regressão falhou antes da correção e passou no Chromium com o fluxo V5 completo. O rascunho e a prévia local permanecem ativos; os rótulos dependentes são atualizados ao trocar de aba. A persistência hospedada continua separada."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1149",
+          "sha": "6201aab6a8c3ae52ba906b0354e7275a0f5133c2",
+          "detail": "Correção de foco na edição de materiais promovida para main. Chromium verificou a navegação por Tab e o fluxo V5; o deploy de produção 6b292099faff85d0809637b7 ficou READY neste SHA. Persistência hospedada permanece separada."
+        },
+        {
+          "source": "app/admin/admin.js e tests/admin-v5-save-browser.cjs",
+          "sha": "0ed703c5a1bc83f062e67571d2226057994f7179",
+          "detail": "A nova regressão reproduziu uma tentativa de recuperação que reabria a identidade antiga após sair. A resposta é descartada quando a geração muda; Chromium confirmou login visível e editor fechado. Fluxo V5 completo passou com dados sintéticos."
         }
       ],
       "nextAction": "Preserve the promoted native V5 draft and explicit Save validation. Continue remaining authored fields and hosted provider paths with their own evidence."
@@ -5627,6 +5647,11 @@
           "source": "Product PR #988, main production readback",
           "sha": "9d6b4dab8f4bb1336032885ad2d2c1d669a9d510",
           "detail": "Admin roving-tab keyboard navigation and shared public video fullscreen listener lifecycle passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23ebb64cb87804dbdd825d was ready at this squash. Synthetic browser and lifecycle tests cover the selected behavior; real hosted playback remains separate."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1149",
+          "sha": "6201aab6a8c3ae52ba906b0354e7275a0f5133c2",
+          "detail": "Correção de foco na edição de materiais promovida para main. Chromium verificou a navegação por Tab e o fluxo V5; o deploy de produção 6b292099faff85d0809637b7 ficou READY neste SHA. Persistência hospedada permanece separada."
         }
       ],
       "nextAction": "Continue remaining Admin control families by semantic ownership. Draft structure, price validation, availability focus and asset labels are covered by the promoted native browser slice."
