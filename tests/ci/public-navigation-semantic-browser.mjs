@@ -153,6 +153,17 @@ async function verifyCarouselOrdering(page,id){
     await settle("sala",true); await flush();
     assert.deepEqual(await state(),latest,id+" stale rejected decode cannot overwrite the latest selection");
 
+    // A current decode failure must show the fallback and remain retryable.
+    await select("sala"); await waitDecode("sala");
+    await settle("sala",true); await waitTitle("Sala");
+    const decodeFailure=await state();
+    assert.deepEqual(decodeFailure.selected,["sala"],id+" failed decode keeps the selected card");
+    assert.equal(decodeFailure.imageHidden,true,id+" failed decode hides the image");
+    assert.equal(decodeFailure.fallbackHidden,false,id+" failed decode shows the fallback");
+    assert.equal(decodeFailure.error,true,id+" failed decode marks the feature");
+    await select("cozinha"); await waitTitle("Cozinha");
+    await assertAvailable(id+" selection recovers after decode failure");
+
     const requested=page.waitForRequest(request=>matches(request,slowPath),{timeout:8000});
     await select("escritorio"); await requested;
     await select("cozinha"); await waitTitle("Cozinha");

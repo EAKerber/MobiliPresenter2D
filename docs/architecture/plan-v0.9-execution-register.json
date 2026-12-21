@@ -3679,7 +3679,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "done",
+      "main": "partial",
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3720,10 +3720,10 @@
         {
           "source": "Landing carousel runtime and public navigation browser gate",
           "sha": "ec557cc40c4ff3406d524a173e936eba04a2d033",
-          "detail": "The existing public navigation gate exercises image decode ordering, stale requests, failure fallback, CTA availability, selection/ARIA, responsive pagination, reduced motion and timer disposal. PR #1006 integrated the lifecycle correction in development. Local Chromium replay of the same ordering cases passed on main 6f0d416e. The main/development carousel logic, CSS and data are identical; the only landing.js difference is compact benefit copy ownership. No new controller or workflow was introduced."
+          "detail": "The existing public navigation gate covers selection, image ordering, fallback, CTA, ARIA, responsive pagination, reduced motion and timer disposal. PR #1006 integrated lifecycle fixes. Local Chromium replay confirmed the prior main 6f0d416e. This package additionally corrects the current image decode rejection path, verifies fallback and recovery, and requires selective promotion of that correction to main."
         }
       ],
-      "nextAction": "Complete for the current Landing contract. Reopen only for a concrete change to composition or carousel behavior."
+      "nextAction": "Promote the verified decode-failure correction to main, then confirm its published readback."
     },
     {
       "order": 66,
