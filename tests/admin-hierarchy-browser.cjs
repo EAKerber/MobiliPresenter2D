@@ -847,6 +847,16 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.match(await stageAvailability.getAttribute("aria-label"), /^Ativar etapa /, "stage text describes whether the step is available");
   assert.equal((await stageAvailability.locator("xpath=..").textContent()).trim(),
     await stageAvailability.isChecked() ? "Ativa" : "Inativa", "stage status text follows its stored enabled state");
+  await page.evaluate(() => window.CASA_UI_THEME.setMode("light"));
+  const initialLabelColors = await initialEntity.locator("xpath=..").evaluate(label => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--control-text)";
+    label.appendChild(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    return { actual: getComputedStyle(label).color, expected };
+  });
+  assert.equal(initialLabelColors.actual, initialLabelColors.expected, "Light Admin initial-state labels use the control text token");
   for (const theme of ["light", "dark"]) {
     await page.evaluate((mode) => window.CASA_UI_THEME.setMode(mode), theme);
     const [entityAccent, stageAccent] = await Promise.all([

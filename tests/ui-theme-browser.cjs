@@ -142,6 +142,20 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
   }
 }
 
+// Read the actual consumer's computed style against its inherited theme token.
+async function assertConsumerToken(locator, property, token, label) {
+  await locator.waitFor({ state: "attached", timeout: 10000 });
+  const result = await locator.evaluate((element, { property, token }) => {
+    const probe = document.createElement("span");
+    probe.style.color = `var(${token})`;
+    element.appendChild(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    return { actual: getComputedStyle(element)[property], expected };
+  }, { property, token });
+  assert.equal(result.actual, result.expected, label);
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -298,6 +312,24 @@ async function main() {
                 const header = document.querySelector(".private-header--config");
                 return header && getComputedStyle(header).backgroundColor === expected;
               }, palette === "light" ? "rgb(255, 255, 255)" : "rgb(23, 24, 22)", { timeout: 3000 });
+            }
+            // DS-04 consumer checks use the existing local browser fixture.
+            if (shell.path === "/config/") {
+              await assertConsumerToken(page.locator(".viewer-card__footer"), "color", "--muted", "Configurator footer uses the muted text token");
+              await assertConsumerToken(page.locator(".config-section > h3").first(), "color", "--text", "Configurator section headings use the text token");
+              const swatch = page.locator(".swatch.is-selected").first();
+              await swatch.waitFor({ state: "attached", timeout: 10000 });
+              assert.equal(await swatch.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(41, 39, 35)", "Selected swatches retain their dark outline");
+            }
+            if (shell.path === "/access/manage.html" && palette === "dark") {
+              await page.waitForFunction(() => {
+                const button = document.querySelector('#loginForm button[type="submit"]');
+                return document.documentElement.dataset.theme === "dark" && button
+                  && getComputedStyle(button).color === "rgb(41, 39, 35)";
+              }, undefined, { timeout: 5000 });
+              const submit = page.locator('#loginForm button[type="submit"]');
+              assert.equal(await submit.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)", "Access submit text contrasts with the dark-theme accent");
+              await assertConsumerToken(submit, "backgroundColor", "--public-accent-dark", "Access submit uses the accent background");
             }
             const brandReadback = await page.locator("img[data-brand-variant], .private-header--config .brand__logo").evaluateAll(async (images) => {
               const visibleImages = images.filter(image => {
