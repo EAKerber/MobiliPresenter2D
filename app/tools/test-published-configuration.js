@@ -34,8 +34,31 @@ async function run() {
   const inspectedV3 = reader.inspectPublishedRaw(rawV3, dependencies);
   assert.equal(inspectedV3.kind, "valid");
   assert.equal(inspectedV3.schema, configuration.SCHEMA);
-  assert.deepEqual(inspectedV3.value, configuration.normalizeConfiguratorSettings(v3, catalog, priceBook));
+  assert.deepEqual(inspectedV3.value, configuration.normalizeConfiguratorSettings(v3, catalog, priceBook, scene));
   assert.equal(inspectedV3.rawValue, rawV3.value);
+
+  const sparseV3Value = structuredClone(v3);
+  delete sparseV3Value.objectAssets;
+  const inspectedSparseV3 = reader.inspectPublishedRaw(
+    await reader.readRawPublished(store(JSON.stringify(sparseV3Value))), dependencies
+  );
+  assert.equal(inspectedSparseV3.kind, "valid");
+  assert.deepEqual(inspectedSparseV3.value.objectAssets, v3.objectAssets,
+    "sparse V3 records recover scene-owned asset defaults during published reads");
+
+  const partialV3Value = structuredClone(v3);
+  partialV3Value.objectAssets = { "module-01": { imageAsset: "assets/partial-module-01.png" } };
+  const inspectedPartialV3 = reader.inspectPublishedRaw(
+    await reader.readRawPublished(store(JSON.stringify(partialV3Value))), dependencies
+  );
+  assert.equal(inspectedPartialV3.kind, "valid");
+  assert.deepEqual(inspectedPartialV3.value.objectAssets["module-01"], {
+    imageAsset: "assets/partial-module-01.png",
+    detailImageAsset: v3.objectAssets["module-01"].detailImageAsset,
+    maskAsset: v3.objectAssets["module-01"].maskAsset
+  }, "partial per-object assets retain explicit values and fill omitted fields from the scene");
+  assert.deepEqual(inspectedPartialV3.value.objectAssets["module-02"], v3.objectAssets["module-02"],
+    "omitted per-object assets retain scene-derived defaults");
 
   const rawV5 = await reader.readRawPublished(store(JSON.stringify(v5)));
   const inspectedV5 = reader.inspectPublishedRaw(rawV5, dependencies);

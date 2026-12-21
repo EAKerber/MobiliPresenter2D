@@ -11,6 +11,8 @@ on:
       - 'app/tools/test-presentation-contract.js'
       - 'app/tools/test-administration-v5.js'
       - 'app/tools/test-v5-endpoint-safety.js'
+      - 'app/tools/test-published-configuration.js'
+      - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
@@ -26,6 +28,8 @@ on:
       - 'app/tools/test-presentation-contract.js'
       - 'app/tools/test-administration-v5.js'
       - 'app/tools/test-v5-endpoint-safety.js'
+      - 'app/tools/test-published-configuration.js'
+      - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
@@ -51,6 +55,10 @@ jobs:
           node-version: '22'
       - name: Verify bounded HTTP request bodies
         run: node --test tests/http-bounded-body.test.mjs
+      - name: Verify published configuration read matrix
+        run: node app/tools/test-published-configuration.js
+      - name: Verify V5 conditional save and readback
+        run: node app/tools/test-v5-normal-save.js
       - name: Verify administrative configuration endpoint boundary
         run: node app/tools/test-v5-endpoint-safety.js
       - name: Verify presentation and V5 contract boundaries
