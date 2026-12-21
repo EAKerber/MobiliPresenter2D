@@ -365,3 +365,10 @@ test("public editorial and accessible copy retain catalog ownership", async () =
    entry.authoring.origin.pointer.includes("/editorial/")),source+" exposes editorial catalog provenance");
  }
 });
+
+test("home pagination names resolve from the canonical numbered copy", async () => {
+  const template = catalog.publicPages.home.paginationGroup;
+  assert.deepEqual([1, 2].map(number => template.replace("{number}", String(number))), ["Mostrar grupo 1", "Mostrar grupo 2"]);
+  const controller = await readFile(join(ROOT, "app/landing/landing.js"), "utf8");
+  assert.ok(controller.includes('publicPages.home.paginationGroup.replace("{number}", String(index + 1))'));
+});

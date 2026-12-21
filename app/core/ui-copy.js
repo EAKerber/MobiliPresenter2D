@@ -80,6 +80,7 @@
         introLabel: "Casa em Módulos",
         introWords: "Moderno, inteligente, inovador e econômico",
         moreInformationLabel: "Mais informações",
+        paginationGroup: "Mostrar grupo {number}",
       }),
       about: Object.freeze({
         editorial: Object.freeze({
