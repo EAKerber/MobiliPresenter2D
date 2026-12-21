@@ -45,3 +45,4 @@ jobs:
           name: m2d-merged-pr-head-cleanup-${{ github.run_id }}
           path: /tmp/merged-pr-head-cleanup.json
           if-no-files-found: warn
+          retention-days: 30
