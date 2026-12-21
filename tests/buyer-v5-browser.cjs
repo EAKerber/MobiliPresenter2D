@@ -199,6 +199,19 @@ async function main() {
       assert.ok(note.endsWith(expectedAllocation), "module price allocation uses the catalog template");
       assert.equal(await rows.filter({ has: page.getByText(breakdownCopy.priceModule, { exact: true }) }).locator("small").textContent(), breakdownCopy.priceBase);
       await detail.locator(".module-detail__close").click();
+      await page.locator('.flow-nav [data-step="finishes"]').click();
+      const swatches = page.locator("#finishSwatches [data-finish-id]");
+      assert.ok(await swatches.count() >= 2, "global finish feedback has two distinct choices");
+      for (const swatch of [swatches.nth(0), swatches.nth(1)]) {
+        const id = await swatch.getAttribute("data-finish-id");
+        const finish = catalog.options.finishes.find(item => item.id === id);
+        assert.ok(finish);
+        await swatch.click();
+        assert.equal(await page.locator("#configurationAnnouncement").textContent(),
+          controlsCopy.finishSwatches.globalStatus.replace("{finish}", finish.publicLabel),
+          "global finish announcement identifies the selected catalog finish");
+        assert.equal(await swatch.getAttribute("aria-pressed"), "true");
+      }
       console.log("M2D_BUYER_PRICE_BREAKDOWN_CATALOG PASS");
       console.log("M2D_BUYER_CONTROLS_FEEDBACK_CATALOG PASS");
       console.log("M2D_BUYER_SELECTION_SUMMARY_CATALOG PASS");

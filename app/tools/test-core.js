@@ -793,6 +793,7 @@ assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < index
 assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/pricing.js?v=runtime-v55"), true, "pricing contract loads before calculator");
 assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v55"), true, "typed pricing calculator cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v55"), true, "buyer cache revision is explicit");
+assert.equal(indexHtml.includes("app.js?v=runtime-v55&amp;finish-feedback=1"), true, "finish feedback cache revision is explicit");
 ["frontFinishRatesBps", "handleEntries", "localEntries", "globalEntries"].forEach((legacyBucket) => {
   assert.equal(pricingSource.includes(legacyBucket), false, `calculator no longer reads legacy pricing bucket: ${legacyBucket}`);
 });
@@ -974,7 +975,7 @@ const runtimeScriptRevisions = [
   /core\/flow-layout\.js\?v=([^\"]+)/,
   /data\/stone-data\.js\?v=([^\"]+)/,
   /core\/stone\.js\?v=([^\"]+)/,
-  /app\.js\?v=([^\"]+)/
+  /app\.js\?v=([^\"&]+)/
 ].map((pattern) => indexHtml.match(pattern)?.[1]);
 assert.equal(indexHtml.includes("core/scene-component.js?v=scene-selection-copy-1"), true, "shared scene has its own copy revision");
 assert.equal(runtimeScriptRevisions.every(Boolean), true, "scene runtime scripts require an explicit shared revision");
