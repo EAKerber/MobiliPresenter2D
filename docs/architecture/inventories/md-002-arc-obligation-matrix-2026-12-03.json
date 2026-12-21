@@ -114,7 +114,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "bdb0f0fa5388b42b948a021a1f04980c35b2c636"
+          "blobSha": "d02a357fa973d4dde8993b0f215676c7e5a7dee6"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -180,7 +180,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "bdb0f0fa5388b42b948a021a1f04980c35b2c636",
+              "blobSha": "d02a357fa973d4dde8993b0f215676c7e5a7dee6",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -476,7 +476,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "bdb0f0fa5388b42b948a021a1f04980c35b2c636"
+          "blobSha": "d02a357fa973d4dde8993b0f215676c7e5a7dee6"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -894,7 +894,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980"
+          "blobSha": "259a933a0a8ca54d3cb406711d84b21b9238550d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -946,7 +946,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "bdb0f0fa5388b42b948a021a1f04980c35b2c636"
+          "blobSha": "d02a357fa973d4dde8993b0f215676c7e5a7dee6"
         }
       ],
       "workflows": [
@@ -981,7 +981,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980"
+              "blobSha": "259a933a0a8ca54d3cb406711d84b21b9238550d"
             },
             {
               "role": "Published projection contract",
@@ -1080,7 +1080,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980"
+          "blobSha": "259a933a0a8ca54d3cb406711d84b21b9238550d"
         },
         {
           "path": "app/access/index.html",
@@ -1167,7 +1167,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980"
+              "blobSha": "259a933a0a8ca54d3cb406711d84b21b9238550d"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1260,7 +1260,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980"
+          "blobSha": "259a933a0a8ca54d3cb406711d84b21b9238550d"
         }
       ],
       "tests": [
@@ -1378,7 +1378,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980"
+          "blobSha": "259a933a0a8ca54d3cb406711d84b21b9238550d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
