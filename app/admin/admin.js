@@ -2114,7 +2114,7 @@ persistHandlesButton.addEventListener("click", async () => {
     if (validationErrors.length) throw new Error(validationErrors[0]);
 
     setMessage(saveMessage, publicationCopy.handlesPersisting);
-    const response = await fetch("/api/configuration", {
+    const response = await requestPublication({
       method: "PUT",
       credentials: "same-origin",
       headers: {
@@ -2136,10 +2136,10 @@ persistHandlesButton.addEventListener("click", async () => {
       throw new Error(publicationCopy.handlesWriteMismatch);
     }
 
-    const readbackResponse = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+    const readbackResponse = await requestPublication({ credentials: "same-origin", cache: "no-store" });
     if (!isCurrentPublication(publicationLock)) return;
     if (!readbackResponse.ok) throw new Error(publicationCopy.handlesReadbackFailed);
-    const readback = await readbackResponse.json();
+    const readback = await readbackResponse.json().catch(() => { throw new Error(publicationCopy.publicationOutcomeUnknown); });
     if (!isCurrentPublication(publicationLock)) return;
     if (JSON.stringify(readback) !== JSON.stringify(expected)) {
       throw new Error(publicationCopy.handlesReadbackMismatch);
@@ -2182,7 +2182,7 @@ saveButton.addEventListener("click", async () => {
         ...structuredClone(candidate), revision: publishedSource.revision + 1
       });
       setMessage(saveMessage, publicationCopy.hierarchyPublishing);
-      const response = await fetch("/api/configuration", {
+      const response = await requestPublication({
         method: "PUT",
         credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
@@ -2202,14 +2202,14 @@ saveButton.addEventListener("click", async () => {
         throw new Error(publicationCopy.hierarchyWriteMismatch);
       }
 
-      const readbackResponse = await fetch("/api/configuration", {
+      const readbackResponse = await requestPublication({
         credentials: "same-origin", cache: "no-store"
       });
       if (!isCurrentPublication(publicationLock)) return;
       if (!readbackResponse.ok) {
         throw new Error(publicationCopy.hierarchyReadbackFailed);
       }
-      const readback = await readbackResponse.json();
+      const readback = await readbackResponse.json().catch(() => { throw new Error(publicationCopy.publicationOutcomeUnknown); });
       if (!isCurrentPublication(publicationLock)) return;
       if (JSON.stringify(readback) !== JSON.stringify(expected)) {
         throw new Error(publicationCopy.hierarchyReadbackMismatch);
@@ -2257,7 +2257,7 @@ saveButton.addEventListener("click", async () => {
     }
 
     setMessage(saveMessage, publicationCopy.compatiblePublishing);
-    const response = await fetch("/api/configuration", {
+    const response = await requestPublication({
       method: "PUT",
       credentials: "same-origin",
       headers: { "Content-Type": "application/json" },
@@ -2356,4 +2356,10 @@ function hierarchyStructureValidationCandidate(candidate) {
     }
   }
   return validation;
+}
+
+// A transport failure can happen after the server has committed a write.
+async function requestPublication(options) {
+  try { return await fetch("/api/configuration", options); }
+  catch { throw new Error(publicationCopy.publicationOutcomeUnknown); }
 }
