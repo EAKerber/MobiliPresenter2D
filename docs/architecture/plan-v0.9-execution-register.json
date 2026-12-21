@@ -3990,6 +3990,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
           "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
           "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
+        },
+        {
+          "source": "Product PR #1087 main integration and #1086 preview readback",
+          "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
+          "detail": "Main #1087 adds the missing read matrix gate. Local reader and endpoint tests distinguish missing, invalid metadata, JSON and schemas. Preview #1086 anonymous GETs returned 401 without data. Authenticated hosted reads remain unverified in this run."
         }
       ],
       "nextAction": "Keep DOM-003 partial for its broader configuration-read/consumer scope. The Buyer fail-closed cases are now tested on main; do not treat closure of this TST-009 slice as completion of the broader DOM-003 family."
@@ -4042,6 +4047,11 @@
           "source": "HTTP stream decoding and cancellation regression",
           "sha": "c137e47ac7ba71645e15b1d94ca94673a295f6f2",
           "detail": "The bounded reader rejects malformed UTF-8 and returns promptly even if the producer does not finish cancellation. The configuration endpoint test verifies oversized streams are cancelled before storage access. Local stream and V5 boundary tests passed."
+        },
+        {
+          "source": "Product PR #1087 main integration and #1086 preview readback",
+          "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
+          "detail": "Main #1087 wires the existing CAS test into the boundary gate. Local tests cover concurrent winner/loser, missing acknowledgments and divergent readback without retries. Real provider atomicity remains unproven."
         }
       ],
       "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
@@ -4124,6 +4134,11 @@
           "source": "HTTP stream decoding and cancellation regression",
           "sha": "c137e47ac7ba71645e15b1d94ca94673a295f6f2",
           "detail": "The bounded reader rejects malformed UTF-8 and returns promptly even if the producer does not finish cancellation. The configuration endpoint test verifies oversized streams are cancelled before storage access. Local stream and V5 boundary tests passed."
+        },
+        {
+          "source": "Product PR #1087 main integration and #1086 preview readback",
+          "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
+          "detail": "Main #1087 wires published-read and V5 CAS tests into the existing boundary gate. Local behavioral tests cover success, invalid source, downgrade, retired migration, conflict and readback. Hosted atomicity remains unproven."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
@@ -4166,6 +4181,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/965",
           "sha": "fc1942d39c2338d71c5eca46175e586876aef435",
           "detail": "PR #965 selectively integrated the scoped legacy conditional-write/readback, Admin publication lock and Viewer public-projection restoration fixes into main. All 21 head checks passed or had expected neutral/skipped results. Netlify production deploy 6b23997241cf7f669ec9b02e was ready at this commit; anonymous read-only Viewer verification passed. Hosted authenticated persistence and provider atomicity were not tested."
+        },
+        {
+          "source": "Product PR #1087 main integration and #1086 preview readback",
+          "sha": "e3dc0928fd807c04ed513f0f1c9835f3089fb15b",
+          "detail": "Main #1086/#1087 preserve the tested V3 recovery, V4 rejection, V5 downgrade refusal and retired migration response. Local tests cover legacy races and zero prohibited writes. Hosted provider behavior remains separate."
         }
       ],
       "nextAction": "Retain the legacy recovery path with conditional writes. Verify the exact-head gate and preserve the remaining hosted/provider and compatibility evidence boundaries; never run a migration or repair against production as a test."
@@ -4248,6 +4268,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/pricing.js; app/tools/test-core.js",
+          "sha": null,
+          "detail": "A regressão local reproduziu estimativa indevida quando o denominador de puxadores divergia do catálogo. O cálculo agora recusa totais incompatíveis e contagens inválidas antes de distribuir centavos. Os casos de divergência para mais e para menos passam no teste do Core. O gate exato e a promoção permanecem pendentes."
+        },
         {
           "source": "Product PR #769 exact-head core pricing gate and development impact plan",
           "sha": "c09e4d9bdc4f1090dc700dc6662bc1564e8a53be",
