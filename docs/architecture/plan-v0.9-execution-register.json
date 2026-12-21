@@ -3969,6 +3969,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/app.js",
+          "sha": "766726e755d084e3a0d070e95f4a1c0a23650211",
+          "detail": [
+            "Keyboard handle redraw restores focus synchronously before the next navigation. A local Chromium before/after check and the keyboard regression cover the transition. Assistive-technology review remains open."
+          ]
+        },
+        {
           "source": "tests/buyer-v5-browser.cjs",
           "sha": "1dc8e57478feb896b6303ab0aff7b04705e809cb",
           "detail": [
@@ -6068,6 +6075,13 @@
       "evidence": [
         {
           "source": "app/core/ui-copy.js",
+          "sha": "0ae947f45a715cfcd3b7425d8f7c8405ed33ea44",
+          "detail": [
+            "PR #1125 promoted the global finish announcement to main at c459df650990c4f8428f4fb1bd3b6ba1a0a25152. Production deploy 6b28e7bbc96532bfea558409 is READY on that SHA."
+          ]
+        },
+        {
+          "source": "app/core/ui-copy.js",
           "sha": "cad857db7a8a449a7c7d9ac5e3d68202d1b2c730",
           "detail": [
             "Configurator global finish feedback uses a named catalog parameter and product-owned finish labels. Exact source provenance and browser checks are included. Main home pagination was published at 110f70f44c206fa8352894f81f2e80b3eaff5cef; production deploy READY."
@@ -6174,7 +6188,7 @@
           "detail": "O status e nome acessível do fallback público usam imageFallback.unavailable no catálogo pt-BR. Testes verificam erro e restauração; Chromium local confirmou as rotas Home e Como funciona sem capturas. O inventário liga a fonte ao sink exato."
         }
       ],
-      "nextAction": "Continue remaining dynamic consumer families by semantic owner; promote this Configurator slice only after destination checks."
+      "nextAction": "Continue remaining dynamic consumer families by semantic owner."
     },
     {
       "order": 106,
@@ -6917,6 +6931,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tests/keyboard-browser.cjs",
+          "sha": "06633d0c86bf01b0a0326f568503cc8f675dd970",
+          "detail": [
+            "PR #1125 keyboard run 50762369761 failed once then passed on the same SHA. Local before/after reproduced delayed handle focus reclaiming the next section; synchronous restoration preserves the new section. Full local keyboard suite passed with built UI modules. Hosted validation remains required."
+          ]
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/950",
           "sha": "c957fe9f44084f1ed8aeb9379b8e9e77cb90699e",
           "detail": "At 9e9e235, jobs 154070056655, 154070055409 and 154070054622 failed on a missing style fixture (fixture_failure). At 5a7caf8, job 154071125919 correctly rejected the stale ui-theme reviewed blob (test_bug in candidate provenance). The final c957fe9 head passed. The failures had distinct causes and were corrected; no same-SHA intermittent failure is established."
@@ -6964,7 +6985,7 @@
           ]
         }
       ],
-      "nextAction": "Validar o head integrado e usar os artefatos de falha para classificar novas ocorrências; preservar as causas históricas desconhecidas."
+      "nextAction": "Verify the exact-head keyboard gate and destination readback; classify new intermittent failures without assuming historical causes."
     },
     {
       "order": 115,
@@ -7244,6 +7265,13 @@
       "technicalValidation": "not_applicable",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md",
+          "sha": "9bc5e78381083cbfb026b73930765d2aa24d7d7f",
+          "detail": [
+            "The #1124/#1125 receipts used class-specific rollback for the runtime announcement. Main production readback is READY at c459df650990c4f8428f4fb1bd3b6ba1a0a25152. Further change classes require their own receipts."
+          ]
+        },
         {
           "source": ".github/PULL_REQUEST_TEMPLATE.md",
           "sha": "9bc5e78381083cbfb026b73930765d2aa24d7d7f",

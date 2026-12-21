@@ -2602,9 +2602,9 @@
     core.setGlobalSelection(state, { handleId });
     syncLayerVisibility();
     if (restoreHandleFocus) {
-      requestAnimationFrame(() => {
-        global.CASA_KEYBOARD_SHORTCUTS?.activateSection?.("section:handles", handleIndex, true);
-      });
+      // The controls have already been rebuilt by syncLayerVisibility.
+      const shortcuts = global.CASA_KEYBOARD_SHORTCUTS;
+      shortcuts?.activateSection?.("section:handles", handleIndex, true);
     }
     const handle = selectedHandle();
     announce(handle.id === "none" ? uiCopy("configurator.feedback.handlePending", "Puxador será definido depois.") : formatDetailCopy(uiCopy("configurator.feedback.applied", "{label} aplicado ao conjunto."), { label: handle.label }));

@@ -405,6 +405,16 @@ async function saveKeyboardFailure(error) {
   await page.keyboard.press('ArrowLeft');
   assert.equal(await pressedId('[data-handle-id]'), handleOrder[1], 'Left is the inverse row-major handle traversal');
 
+  // A subsequent navigation must not be undone by a delayed focus callback.
+  await page.evaluate(() => {
+    const handle = document.querySelector('[data-handle-id]');
+    handle.focus();
+    handle.click();
+    window.CASA_KEYBOARD_SHORTCUTS.activateSection('section:stone-packages', null, true);
+  });
+  await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+  assert.equal(await activeSection(), 'stone-packages', 'handle redraw cannot reclaim focus from the next section');
+
   await moveToSection('stone-packages');
   const stoneBefore = await pressedId('[data-stone-package-id]');
   await page.keyboard.press('ArrowRight');
