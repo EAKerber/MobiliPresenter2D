@@ -78,7 +78,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "9d53fdda0875551f278d8afff9f39f31a4a2b8fa"
+          "blobSha": "e62accb3bb53d9c8af973b093a5af0bc50d8af17"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -155,7 +155,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "9d53fdda0875551f278d8afff9f39f31a4a2b8fa",
+            "blobSha": "e62accb3bb53d9c8af973b093a5af0bc50d8af17",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -456,7 +456,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "9d53fdda0875551f278d8afff9f39f31a4a2b8fa"
+          "blobSha": "e62accb3bb53d9c8af973b093a5af0bc50d8af17"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -574,7 +574,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "9d53fdda0875551f278d8afff9f39f31a4a2b8fa"
+          "blobSha": "e62accb3bb53d9c8af973b093a5af0bc50d8af17"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -878,7 +878,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "9d53fdda0875551f278d8afff9f39f31a4a2b8fa"
+          "blobSha": "e62accb3bb53d9c8af973b093a5af0bc50d8af17"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -938,7 +938,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "6fdd1f9671ec76e7eb204e826efe33c40d4b71bd"
+          "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -1017,7 +1017,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "6fdd1f9671ec76e7eb204e826efe33c40d4b71bd",
+              "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
@@ -1119,7 +1119,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "6fdd1f9671ec76e7eb204e826efe33c40d4b71bd"
+          "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e"
         }
       ],
       "workflows": [
@@ -1177,7 +1177,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "9d53fdda0875551f278d8afff9f39f31a4a2b8fa"
+              "blobSha": "e62accb3bb53d9c8af973b093a5af0bc50d8af17"
             }
           ],
           "assertions": [
@@ -1193,7 +1193,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "6fdd1f9671ec76e7eb204e826efe33c40d4b71bd",
+              "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]

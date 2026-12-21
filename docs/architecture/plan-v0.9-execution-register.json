@@ -3771,6 +3771,11 @@
           "source": "app/core/ui-theme.js; tests/ui-theme-contract.cjs; tests/ui-theme-browser.cjs",
           "sha": "652c470a5804747c3fe3775dff69cf86e2ab57a4",
           "detail": "The L2 theme controller refreshes the stored preference after a cached-page restore and handles cleared storage. Local Chromium covers a missed cross-tab change and cleared storage across the existing shell gate. No screenshots were saved."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "b28826c857d414fcd2a8e543f556c45a1a82525f",
+          "detail": "The Configurator suspends its workspace and aborts stale publication requests on history departure. Restored pages revalidate the authorized Buyer payload before revealing the workspace; a denied response stays closed. Local Chromium verifies successful restoration with choices preserved and revoked access with no visible workspace. Hosted Identity and storage remain separate."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."
@@ -5989,6 +5994,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "b0cc5f2f4bb57fb61af9651cfa2ae1f1652dc5c3",
           "detail": "O consumidor Buyer verifica a hierarquia publicada contra o catálogo canônico e a cobertura dos estágios antes de alterar estado. Chromium local rejeitou item desconhecido com alerta e área de trabalho oculta; os fluxos V3/V5 válidos passaram. A prova é sintética e não cobre Identity ou persistência hospedada."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "b28826c857d414fcd2a8e543f556c45a1a82525f",
+          "detail": "The Configurator suspends its workspace and aborts stale publication requests on history departure. Restored pages revalidate the authorized Buyer payload before revealing the workspace; a denied response stays closed. Local Chromium verifies successful restoration with choices preserved and revoked access with no visible workspace. Hosted Identity and storage remain separate."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
