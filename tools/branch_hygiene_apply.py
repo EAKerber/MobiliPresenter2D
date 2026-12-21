@@ -338,6 +338,39 @@ def retry_selection(observation: dict, dispositions: dict, batch: dict) -> list[
     return select_bounded_batch(proof_plan, batch)
 
 
+def reject_historical_pins(batch_path: Path, batch: dict, selected: list[dict],
+                           audit_only: bool = False) -> None:
+    """A later manifest edit cannot authorize an exact pin already recorded in history."""
+    root = Path(subprocess.check_output(
+        ["git", "rev-parse", "--show-toplevel"], text=True
+    ).strip()).resolve()
+    try:
+        path = batch_path.resolve().relative_to(root).as_posix()
+    except ValueError as error:
+        # External audit fixtures have no repository history and cannot mutate refs.
+        if audit_only:
+            return
+        raise RuntimeError("BATCH_OUTSIDE_REPOSITORY") from error
+    def git(*args: str) -> bytes:
+        return subprocess.check_output(["git", "-C", str(root), *args])
+    head = git("rev-parse", "HEAD").decode().strip()
+    commits = git("log", "--first-parent", "--format=%H", "HEAD", "--", path).decode().splitlines()
+    requested = {(entry["branch"], entry["sha"]) for entry in selected}
+    for commit in commits:
+        if not git("ls-tree", "-z", commit, "--", path):
+            continue
+        try:
+            previous = json.loads(git("show", f"{commit}:{path}"))
+        except (ValueError, TypeError) as error:
+            raise RuntimeError("HISTORICAL_BATCH_UNREADABLE:" + commit) from error
+        # The current manifest is the authorization being evaluated.
+        if commit == head and previous == batch:
+            continue
+        for entry in previous.get("branches", []):
+            if (entry.get("branch"), entry.get("sha")) in requested:
+                raise RuntimeError("HISTORICAL_PIN_REUSED:" + entry["branch"])
+
+
 def apply(plan_path: Path, dispositions_path: Path, expected_plan: str,
           batch_path: Path, receipt_path: Path, audit_only: bool) -> dict:
     if not audit_only and os.environ.get(AUTH_ENV) != "1":
@@ -375,6 +408,8 @@ def apply(plan_path: Path, dispositions_path: Path, expected_plan: str,
              and bool(os.environ.get("GITHUB_RUN_ID")))
     selected = (retry_selection(fresh, dispositions, batch) if retry
                 else select_bounded_batch(fresh_plan, batch))
+    if control == "main":
+        reject_historical_pins(batch_path, batch, selected, audit_only)
     if not audit_only and control == "development" and any(
         "squashMerge" not in item for item in selected
     ):
