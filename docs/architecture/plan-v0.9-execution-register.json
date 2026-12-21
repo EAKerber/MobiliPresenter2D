@@ -3924,6 +3924,13 @@
           "source": "Product PR #1036",
           "sha": "67b1c310ee84ea192135bbbb4c389ced1c90e1fb",
           "detail": "Main selectively received the five contextual flow captures after exact-head browser checks. Local Chromium captured the intended stages with fixed light theme, viewport, motion preference, fixture and browser version. No approved golden was replaced; visual comparison and other contracts remain open."
+        },
+        {
+          "source": "tests/public-pages-smoke.cjs",
+          "sha": "7ca67c61d4eb40c0ee133afbe21fefe73e2ff1fc",
+          "detail": [
+            "O smoke público hospedado só grava imagens quando a descrição da PR contém [visual-review]. Sem essa solicitação, executa as asserções sem criar arquivos de imagem. As capturas solicitadas expiram em três dias."
+          ]
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
@@ -6862,6 +6869,13 @@
           "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
           "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
           "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
+        },
+        {
+          "source": "tests/public-pages-smoke.cjs",
+          "sha": "7ca67c61d4eb40c0ee133afbe21fefe73e2ff1fc",
+          "detail": [
+            "O gate público preserva a homologação funcional e restringe upload de imagens à revisão visual solicitada explicitamente. O contrato estático verifica a política."
+          ]
         }
       ],
       "nextAction": "A cadeia runtime de PR #798 comprova um pacote em development e seu Deploy Preview, mas não toda a política dos 24 critérios nem Production. Prosseguir reconciliando outras classes/rotas, confirmar checks omitidos e distinguir preview, integração, branch deploy e publicação; manter main e Production separados até autorização e evidência próprias."

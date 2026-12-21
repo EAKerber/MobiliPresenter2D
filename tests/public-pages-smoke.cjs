@@ -26,7 +26,8 @@ async function main() {
   assert(base && /^https:\/\//.test(base), "Set PUBLIC_PAGES_URL to a deployed preview origin");
   const target = new URL(base);
   const outputDir = process.argv[2] || "/tmp/public-pages-review";
-  fs.mkdirSync(outputDir, { recursive: true });
+  const captureReview = process.env.M2D_PUBLIC_CAPTURE_REVIEW === "1";
+  if (captureReview) fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   try {
     for (const viewport of [
@@ -52,7 +53,7 @@ async function main() {
       await page.waitForFunction(() => document.getElementById("featureAction")?.getAttribute("href")?.includes("viewer"));
       const kitchenHref = await page.locator("#featureAction").getAttribute("href");
       assert(kitchenHref && kitchenHref.includes("viewer"), "kitchen card must link to viewer");
-      await page.screenshot({ path: path.join(outputDir, `landing-${viewport.name}.png`), fullPage: true });
+      if (captureReview) await page.screenshot({ path: path.join(outputDir, `landing-${viewport.name}.png`), fullPage: true });
 
       errors.length = 0;
       let releasePublicProjection;
@@ -110,7 +111,7 @@ async function main() {
       await page.locator('#sceneStage [data-select-scene-entity="module-04"]').click();
       assert.match(await heading.textContent(), /Lateral da geladeira/);
       assert.equal(await page.locator('#sceneStage [data-select-scene-entity="module-04"]').getAttribute("aria-pressed"), "true");
-      await page.screenshot({ path: path.join(outputDir, `viewer-${viewport.name}.png`), fullPage: true });
+      if (captureReview) await page.screenshot({ path: path.join(outputDir, `viewer-${viewport.name}.png`), fullPage: true });
       assert.deepEqual(errors, [], "viewer errors: " + errors.join(" | "));
       await page.close();
     }
