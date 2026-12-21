@@ -130,7 +130,8 @@ def make_readback(artifact_dir: Path, args: argparse.Namespace) -> tuple[dict, d
         require(isinstance(entries, list) and len(entries) == status["total"], "observation entry count mismatch")
         ids = [entry.get("id") for entry in entries]
         require(all(isinstance(i, str) and i for i in ids) and len(set(ids)) == len(ids), "invalid or duplicate observation IDs")
-        require(dict(Counter(entry.get("reconciliation") for entry in entries)) == counts, "reconciliation differs from observation entries")
+        observed = Counter(entry.get("reconciliation") for entry in entries)
+        require(set(observed).issubset(expected_states) and all(observed[state] == counts[state] for state in expected_states), "reconciliation differs from observation entries")
 
     register_summary = {
         "registeredIds": status["total"],

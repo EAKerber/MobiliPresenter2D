@@ -7074,9 +7074,16 @@
           "detail": [
             "WebKit falhou uma vez na geometria de /about/ dark 1366 no mesmo deploy imutável e passou na segunda tentativa. Causa não confirmada. O teste aguarda folhas e fontes e registra coordenadas na falha sem alterar tolerância. Chromium local: 12 medições aprovadas."
           ]
+        },
+        {
+          "source": "Development M2D Operations live snapshot runs 50767934904, 50769461766, 50770642988, 50773870428",
+          "sha": "4bbbbbce56f8310680e865bc5269fcf475b2ce12",
+          "detail": [
+            "Falha recorrente classificada como product_regression na integraçãoção da projeção. O status omitia unreviewed=0 e a comparação exigia igualdade entre contadores com chaves distintas. A correção mantém os três estados explícitos e valida contagens contra a observação. Ciclo local completo com refs reais aprovado usando identidade de artefato sintética, sem persistir evidências. A causa histórica de WebKit permanece desconhecida."
+          ]
         }
       ],
-      "nextAction": "Verify the exact-head keyboard gate and destination readback; classify new intermittent failures without assuming historical causes."
+      "nextAction": "Confirmar a projeção corrigida no próximo snapshot hospedado; manter a causa histórica de WebKit como desconhecida e classificar novas falhas pelo SHA exato."
     },
     {
       "order": 115,
