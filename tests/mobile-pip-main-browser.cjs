@@ -156,13 +156,17 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     document.documentElement.dataset.layoutProfile === "compact"
     && document.body.classList.contains("is-mobile-scene-pinned")
   );
-  await stackedPage.setViewportSize({ width: 1050, height: 900 });
-  await stackedPage.waitForFunction(() =>
-    document.documentElement.dataset.layoutProfile === "stacked"
-    && document.body.classList.contains("is-mobile-scene-pinned")
-  );
+  await stackedPage.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await stackedPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
+  for (const [width, height, profile] of [[700, 844, "compact"], [701, 900, "stacked"], [1050, 900, "stacked"]]) {
+    await stackedPage.setViewportSize({ width, height });
+    await stackedPage.waitForFunction(expected =>
+      document.documentElement.dataset.layoutProfile === expected
+      && document.body.classList.contains("is-mobile-scene-pinned"), profile
+    );
+  }
   await stackedPage.locator("#mobileScenePin").focus();
-  await stackedPage.setViewportSize({ width: 1366, height: 900 });
+  await stackedPage.setViewportSize({ width: 1051, height: 900 });
   await stackedPage.waitForFunction(() =>
     document.documentElement.dataset.layoutProfile === "side-rail"
     && !document.body.classList.contains("is-mobile-scene-pinned")
@@ -174,7 +178,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     && !document.body.classList.contains("is-mobile-scene-pinned")
     && !document.getElementById("mobileSceneRepin").hidden
   );
-  await stackedPage.screenshot({ path: path.join(output, "stacked-pip.png"), fullPage: true, animations: "disabled" });
+  if (process.env.M2D_CAPTURE_REVIEW === "1") {
+    await stackedPage.screenshot({ path: path.join(output, "stacked-pip.png"), fullPage: true, animations: "disabled" });
+  }
   assert.deepEqual(stackedErrors, []);
   await stackedContext.close();
 
@@ -360,7 +366,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert(await page.evaluate(() => document.body.classList.contains("is-mobile-scene-pinned")),
     "PiP must remain pinned after navigating the module detail");
 
-  await page.screenshot({ path: path.join(output, "mobile-interactions.png"), fullPage: true, animations: "disabled" });
+  if (process.env.M2D_CAPTURE_REVIEW === "1") {
+    await page.screenshot({ path: path.join(output, "mobile-interactions.png"), fullPage: true, animations: "disabled" });
+  }
   assert.deepEqual(errors, []);
 
   fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({

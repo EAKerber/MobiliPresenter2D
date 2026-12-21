@@ -11,6 +11,7 @@ on:
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
       - 'tests/ui-theme-browser.cjs'
+      - 'tests/ui-theme-contract.cjs'
       - '.github/workflows/mobile-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
@@ -25,6 +26,7 @@ on:
       - 'tests/home-hero-phone-geometry-browser.cjs'
       - 'tests/exposed-sides-glass.cjs'
       - 'tests/ui-theme-browser.cjs'
+      - 'tests/ui-theme-contract.cjs'
       - '.github/workflows/mobile-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
@@ -49,6 +51,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify shared UI theme contract
+        run: node tests/ui-theme-contract.cjs
       - name: Verify focus token alias contract
         run: node tests/ui-theme-focus-token-contract.cjs
       - name: Verify Configurator browser target diagnostics
