@@ -3746,6 +3746,11 @@
           "source": "app/viewer/scene-adapters.js; app/viewer/scene-adapters.test.mjs; tests/viewer-base-price-browser-gate.mjs",
           "sha": "b806624d8dbbdf3c4da6594bd9aa033ab9a6fe25",
           "detail": "A montagem repetida da mesma cena Viewer preserva os controles e o foco. A troca de acabamento restaura o foco do hotspot reconstru\u00eddo e n\u00e3o toma foco de controles externos. O teste do adaptador cobre os dois casos e descarte/remontagem. Outros controladores e revis\u00e3o assistiva continuam pendentes."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "2ad30ed608a7e1c9b2ca2f1608f2844e8caea66e",
+          "detail": "The Home video releases its player and pending API load on pagehide, restores the poster and ignores stale callbacks. Local Chromium covers cached-page exit, retry and pending-load cancellation without saving screenshots. Hosted provider playback remains separate."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."
