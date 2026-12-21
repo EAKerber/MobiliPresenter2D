@@ -4269,6 +4269,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1090",
+          "sha": "61bab5054ace1b33df855d700e4c54b35c533edb",
+          "detail": "A promoção seletiva da validação de alocação passou nos 11 checks pós-merge. O deploy de produção 6b289b08d9fb9822790eac70 está READY no SHA indicado. A regressão local verifica divergências do denominador nos dois sentidos. Não houve escrita de dados hospedados."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1088",
           "sha": "4a0f3f1e2e5c68655354e67f2109af32689c6aba",
           "detail": "A integração em development rejeita denominadores de alocação divergentes do catálogo e contagens inválidas. Os testes e gates no head 46713cf698ac6793e60ab90f0a2c815149742a96 passaram. A promoção à main e as fronteiras hospedadas permanecem separadas."
@@ -6803,6 +6808,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50720503242",
+          "sha": "61bab5054ace1b33df855d700e4c54b35c533edb",
+          "detail": "A higiene pós-merge iniciou e concluiu com sucesso após #1090. O plano não tinha candidatos autorizados para exclusão; a descoberta de development permaneceu somente leitura. Nenhuma referência foi removida por esta verificação."
+        },
         {
           "source": "ADR 0003; branch-hygiene-merged-pr-cleanup.yml; durable #669/#671 receipts",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
