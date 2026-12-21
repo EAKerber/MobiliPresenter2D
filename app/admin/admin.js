@@ -1480,8 +1480,7 @@ async function loadSettings(runId) {
 
 document.querySelector(".admin-tabs").addEventListener("click", (event) => {
   const button = event.target.closest("[data-admin-tab]");
-  if (!button) return;
-  refreshMaterialPresentation();
+  if (!button) return; refreshMaterialPresentation();
   document.querySelectorAll("[data-admin-tab]").forEach((tab) => {
     const active = tab === button;
     tab.classList.toggle("is-active", active);
