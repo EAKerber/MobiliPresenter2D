@@ -266,6 +266,13 @@ test("every current parameterized catalog leaf matches actual consumer argument 
     const keys = objectKeys(call.arguments[1]);
     for (const lookup of lookups) report(lookup.arguments[0].value, keys, "app/app.js", lookup.arguments[1]?.value);
   }
+
+  const landing = readSource("app/landing/landing.js");
+  const pagination = landing.find(node => isReplace(node) &&
+    memberPath(node.callee.object) === "window.CASA_UI_COPY.publicPages.home.paginationGroup");
+  assert(pagination, "home pagination uses the canonical template");
+  report("publicPages.home.paginationGroup", replaceParameters(pagination.arguments[0]), "app/landing/landing.js");
+
   assert.deepEqual([...coverage.keys()].sort(), [...templates.keys()].sort(),
     "all parameterized catalog leaves must have a verified consumer signature; add a bounded resolver only when genuinely needed");
   console.log("M2D_UI_COPY_PARAMETER_CONTRACT " + JSON.stringify({
@@ -573,4 +580,11 @@ test("home mini benefits reference the published catalog", () => {
   const controller = readFileSync(new URL("../../app/landing/landing.js", import.meta.url), "utf8");
   assert.match(controller, /window\.CASA_UI_COPY\.home\.benefits\.mini/);
   for (const key of Object.keys(mini)) assert.ok(controller.includes("benefitCopy." + key));
+});
+test("home pagination names use the canonical numbered copy", () => {
+  const copy = require("../../app/core/ui-copy.js").publicPages.home.paginationGroup;
+  assert.equal(copy.replace("{number}", "1"), "Mostrar grupo 1");
+  assert.equal(copy.replace("{number}", "2"), "Mostrar grupo 2");
+  const controller = readFileSync(new URL("../../app/landing/landing.js", import.meta.url), "utf8");
+  assert.ok(controller.includes('publicPages.home.paginationGroup.replace("{number}", String(index + 1))'));
 });

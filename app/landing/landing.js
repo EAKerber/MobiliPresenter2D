@@ -298,7 +298,7 @@
     });
     [0, 1].forEach((index) => {
       const dot = document.createElement("button"); dot.type = "button"; dot.className = "page-dot";
-      dot.setAttribute("aria-label", `Mostrar grupo ${index + 1}`); dot.addEventListener("click", () => goToPage(index)); pagination.append(dot);
+      dot.setAttribute("aria-label", window.CASA_UI_COPY.publicPages.home.paginationGroup.replace("{number}", String(index + 1))); dot.addEventListener("click", () => goToPage(index)); pagination.append(dot);
     });
   }
 

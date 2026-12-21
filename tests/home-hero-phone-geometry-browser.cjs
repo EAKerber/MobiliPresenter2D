@@ -374,6 +374,9 @@ async function main() {
       try {
         const response = await page.goto(origin + "/", { waitUntil: "domcontentloaded", timeout: 30000 });
         assert.equal(response?.status(), 200, context + " HTTP");
+        await page.locator("#pagination .page-dot").first().waitFor({ state: "attached" });
+        assert.deepEqual(await page.locator("#pagination .page-dot").evaluateAll(dots => dots.map(dot => dot.getAttribute("aria-label"))),
+          ["Mostrar grupo 1", "Mostrar grupo 2"], context + " pagination accessible names");
         await page.waitForFunction(() => {
           const image = document.querySelector(".hero-image-frame > img");
           const screen = document.getElementById("heroPhoneScreen");

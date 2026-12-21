@@ -6053,6 +6053,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "5f82963ab01e529b12e6e4de6d1366ca67c0fd5d",
+          "detail": "Home pagination accessible names now resolve from a numbered pt-BR catalog template. The source contract verifies its placeholder and the local Chromium run checked four viewport widths and mobile selection. No screenshots were retained. Candidate only until exact-head gates and integration."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1117",
           "sha": "3cf88e694885758c14a8ed5a5d29d14c7ff50683",
           "detail": "Public image fallback copy is now canonical in main for Home and How it works. Exact-head contract and browser checks passed; Netlify production deploy 6b28d8d9a871825b2372c44a is ready at the merge SHA. Other dynamic consumers remain separately scoped."
@@ -6148,7 +6153,7 @@
           "detail": "O status e nome acessível do fallback público usam imageFallback.unavailable no catálogo pt-BR. Testes verificam erro e restauração; Chromium local confirmou as rotas Home e Como funciona sem capturas. O inventário liga a fonte ao sink exato."
         }
       ],
-      "nextAction": "Preserve public fallback ownership and migrate remaining verified dynamic consumer families incrementally."
+      "nextAction": "Promote the verified home pagination template selectively with the public catalog and source provenance. Continue remaining dynamic consumer families by semantic owner."
     },
     {
       "order": 106,
@@ -6841,13 +6846,18 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1119",
+          "sha": "b4c7da71ff14ffd342e17cd7dcd440e52d4fccf7",
+          "detail": "Three main consumers now use the pinned shared headless setup. Exact-head PR checks and integrated runs 50755241313, 50755241312 and 50755241374 passed. Setup took 15, 15 and 29 seconds respectively. The four development definitions from #969 and the three main definitions now share a single maintained action. Independent status checks and browser assertions remain. No application deployment is required."
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/969",
           "sha": "e9a295a23830a480afc6d5eee285e54db0d1a6ac",
@@ -6869,7 +6879,7 @@
           "detail": "Development integration: three PR browser gates passed and the development-only CP-PUBLIC browser job also passed after merge (run 50016711421). Compared with #967, setup durations for stone/summary/mobile were approximately 21.1/15.5/18.1s versus 18.0/22.2/20.6s. Single-run measurements vary; no wall-clock guarantee. The full Chromium download was removed, while system dependencies and separate checks remain."
         }
       ],
-      "nextAction": "Selectively promote the shared setup to the three main browser consumers after verifying their current workflow differences. Preserve separate statuses and compare actual timings."
+      "nextAction": "Retain the shared setup and independent checks. Measure future runs before claiming stable wall-clock savings."
     },
     {
       "order": 114,
