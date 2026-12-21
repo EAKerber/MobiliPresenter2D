@@ -100,6 +100,10 @@ async function main() {
       return true;
     });
     await openFixture("v5-history-revalidation", v5, async page => {
+      const toggle = page.locator('#moduleList [data-module-toggle="module-01"]');
+      const wasChecked = await toggle.isChecked();
+      await toggle.click();
+      assert.equal(await toggle.isChecked(), !wasChecked, "fixture changes a local choice");
       const before = await page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
       let release;
       let received;
