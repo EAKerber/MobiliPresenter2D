@@ -110,9 +110,43 @@ async function assertComposition(page,width){
  assert.equal(layout.counter,"1 / "+layout.panels);
  assert.equal(layout.selectedHotspots,1,"scene selection is unique");
 }
+async function assertMobileIndicatorContrast(page,theme){
+ const samples=await page.locator(".mobile-view-nav button").evaluateAll(elements=>elements.map(element=>({
+  indicator:getComputedStyle(element).backgroundColor,
+  surface:getComputedStyle(element.closest(".viewer-block")).backgroundColor,
+  current:element.getAttribute("aria-current")==="true"
+ })));
+ function luminance(color){
+  const match=color.match(/^rgba?\(([^)]+)\)$/);
+  assert.ok(match,"indicator contrast requires resolved RGB colors: "+color);
+  const values=match[1].split(",").map(Number);
+  assert.ok(values.length===3||values[3]===1,"indicator and surface must be opaque");
+  const [r,g,b]=values.slice(0,3).map(value=>{
+   const channel=value/255;
+   return channel<=0.04045?channel/12.92:((channel+0.055)/1.055)**2.4;
+  });
+  return 0.2126*r+0.7152*g+0.0722*b;
+ }
+ assert.ok(samples.length>=3&&samples.filter(sample=>sample.current).length===1);
+ for(const sample of samples){
+  const a=luminance(sample.indicator),b=luminance(sample.surface);
+  const ratio=(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05);
+  assert.ok(ratio>=3,theme+" mobile view indicator contrast "+ratio.toFixed(2));
+ }
+}
+
 async function assertMobileNavigation(page,fixture){
  const panels=page.locator("#block-views .technical-view"),dots=page.locator(".mobile-view-nav button"),counter=page.locator(".view-counter");
  const count=await panels.count();
+ const indicatorColors=await dots.evaluateAll(elements=>elements.map(element=>{
+  const probe=document.createElement("span");
+  probe.style.color=element.getAttribute("aria-current")==="true"?"var(--public-accent)":"var(--public-muted)";
+  element.parentElement.appendChild(probe);
+  const result={actual:getComputedStyle(element).backgroundColor,expected:getComputedStyle(probe).color};
+  probe.remove();return result;
+ }));
+ assert.ok(indicatorColors.length>=3&&indicatorColors.every(color=>color.actual===color.expected),
+  "Viewer view indicators use the active or muted theme token");
  async function assertView(index,behavior){
   assert.equal(await panels.nth(index).getAttribute("aria-current"),"true");
   assert.equal(await dots.nth(index).getAttribute("aria-current"),"true");
@@ -260,6 +294,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    assert.equal(response?.status(),200);
    await page.locator(".overview-title").waitFor({state:"visible",timeout:12000});
    await assertComposition(page,width);
+   if(width===390&&permission==="on")await assertMobileIndicatorContrast(page,theme);
    const footer=page.locator(".overview-footer");
    const price=page.locator(".overview-base-price");
    const dimension=page.locator(".dimension-pill");
