@@ -82,7 +82,13 @@ test('candidate asset tool triggers are limited to files that the gate consumes'
 });
 
 test('V5 normal-save maps to both its concurrency and configuration-boundary contracts', () => {
-  const selection = selectBundles(['app/tools/test-v5-normal-save.js'], map);
+  const viewerPath = '.github/workflows/viewer-base-price-contract-gate.yml';
+  const viewer = definition(readFileSync(path.join(root, viewerPath), 'utf8'), viewerPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = viewer.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes('app/tools/v5-publication-preflight.js'), 'Viewer must watch the V5 digest on ' + eventName);
+  }
+  const selection = selectBundles(['app/tools/test-v5-normal-save.js', 'app/tools/v5-publication-preflight.js'], map);
   assert.deepEqual(ids(selection), ['v5-normal-save-concurrency', 'buyer-configuration-boundary']);
   assert.equal(selection.fallback.enabled, false);
   assert.deepEqual(selection.unknownPaths, []);
@@ -446,6 +452,7 @@ test('configuration boundary ignores only the unrelated shared UI copy catalog',
   const workflowPath = '.github/workflows/buyer-configuration-boundary.yml';
   const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
   const expectedConsumerPaths = [
+    'app/tools/v5-publication-preflight.js',
     'app/tools/test-published-configuration.js',
     'app/tools/test-v5-normal-save.js',
     'app/tools/test-v5-endpoint-safety.js',

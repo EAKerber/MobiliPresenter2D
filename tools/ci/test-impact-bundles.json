@@ -304,6 +304,7 @@
         "a save conflict is retried or misclassified"
       ],
       "paths": [
+        "app/tools/v5-publication-preflight.js",
         "app/tools/test-v5-normal-save.js"
       ],
       "execution": [
@@ -345,6 +346,7 @@
         "app/tools/test-published-configuration.js",
         "app/tools/test-published-buyer-projection.js",
         "app/tools/test-v5-endpoint-safety.js",
+        "app/tools/v5-publication-preflight.js",
         "app/tools/test-v5-normal-save.js",
         "netlify/access/**",
         "netlify/functions/buyer-configuration.mjs",
