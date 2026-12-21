@@ -1868,7 +1868,7 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -1953,9 +1953,14 @@
           "source": "Product merged-PR hygiene runs 49978304983 and 49975862188; historical startup 47698294937",
           "sha": "789263e657d6d4c86eaed5d6d87c31330fa914a3",
           "detail": "Recent trusted cleanup runs deleted only the proven integrated heads for #947 and #927 with readback. A historical startup_failure at 47698294937 returned no jobs; the same workflow blob is present in later successful runs. The historical startup cause remains unknown. No manual ref deletion was performed."
+        },
+        {
+          "source": "tools/branch_hygiene_merged_pr_cleanup.py",
+          "sha": "1602df3856a6b1480b16c5586441a5b157bc7c16",
+          "detail": "98 testes locais de higiene passaram. #1146 integrou a leitura pós-exclusão; o run 50796190976 confirmou exclusão exata e readback PASS. A política de autorização permanece separada."
         }
       ],
-      "nextAction": "GIT-020 policy closed: preserve distinct exact technical proof and authorization, fail closed when protection, PR relation, ruleset, inventory or preservation changes. Reopen on policy/executor changes or a contrary receipt. Keep actual tag-write protection and divergent-ref retirement cases under GIT-021/022; do not treat this disposition as permission to delete any ref."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 26,
@@ -2201,7 +2206,7 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -2211,9 +2216,14 @@
           "source": "docs/work/D01_D04_APPROVED_INTEGRATION_POLICY_2026-10-26.md; CP_PUBLIC_D03_EXTRACTION_LEDGER; PR #512 and #291",
           "sha": "0db1d021f6917cd7a030debd0ab92c04ca28e39e",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9542–9547: identified origin, preserved contract, no unnecessary historical dependencies. D03/D04 explicitly prescribe selective provenance; the D03 ledger pins exact copied blobs and preserves historical context. #512 ports exactly eight hygiene files from tested development #510 (integration 6fc4e507) into main, with original 636-commit delta excluded; exact #512 head 444b63041354fa3d1c1fbfbbda203d01730800a7 passed branch-hygiene/audit/bounded checks 45872222776, 45872222797, 45872222798. #291 independently demonstrates selective ARC-13 transfer preserving main public HTML. Close the formal extraction mechanism, not all outstanding differences or authorization markers (GIT-003/021). This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "docs/work/D01_D04_APPROVED_INTEGRATION_POLICY_2026-10-26.md",
+          "sha": "bd132c02bf68b293bfc9a551bd9981eb4a9a8a07",
+          "detail": "Releitura local da política vigente e dos exemplos integrados #291/#512 confirma origem, contrato preservado e extração seletiva. A divergência restante pertence a GIT-003."
         }
       ],
-      "nextAction": "Reopen on a change to the selective provenance contract or demonstrated loss of origin/contract. Keep outstanding family dispositions under GIT-003."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 30,
@@ -2223,7 +2233,7 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -2233,9 +2243,14 @@
           "source": "CURRENT_STATE.md; approved D01–D04 policy; Product PR #291 and #512",
           "sha": "2b1c70c049cdcb5e2a75fb2a970d1fd3d112cc98",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9587–9592: candidate incorporates main authority without absorbing incidental development. CURRENT_STATE explicitly names main stable and development buffer, live refs and selective family classification. D01–D04 policy blob bd132c02bf68b293bfc9a551bd9981eb4a9a8a07 exists on both branches. #291 based on main@5b299341, took only ARC-13 from development, preserved compiled main HTML and approved hero/video, corrected CRLF determinism and passed exact-head ARC-13 run 44934895913; merge is ancestor of current main (behind=0). #512 is a second independent bounded selective transfer. Policy is proven; this does not resolve GIT-003's entire material divergence or authorize new main merges. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "docs/work/D01_D04_APPROVED_INTEGRATION_POLICY_2026-10-26.md",
+          "sha": "bd132c02bf68b293bfc9a551bd9981eb4a9a8a07",
+          "detail": "A política e as integrações seletivas #291/#512 preservam main como autoridade e development como buffer. Os exemplos permanecem ancestrais da main."
         }
       ],
-      "nextAction": "Maintain main authority and development buffer; re-read both refs before each dependent integration, classify actual semantic deltas under GIT-003, and require applicable gates/approval. Reopen policy only if violated or changed."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 31,
@@ -2627,7 +2642,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "not_applicable",
       "main": "done",
       "technicalValidation": "done",
@@ -2637,9 +2652,14 @@
           "source": "Design System PR #119 e recibo GIT-018 de validação de links",
           "sha": "e5b3662b7daf717bcb9c1bf2704b21caceb024c7",
           "detail": "O recibo git-018-external-link-check-2026-11-19.json está integrado ao Design System main atual; PR #119 foi integrada em 9f29e3fb8810b33bdda0904826b0e55fc7019506 e o main atual descende desse commit. Escopo: destinos Markdown inline nos 29 arquivos .md alterados; não cobre todo CommonMark, navegador HTTP nem fragmentos. Crawler inacessível permanece desconhecido e não foi contado como sucesso."
+        },
+        {
+          "source": "Verificação local e readback das integrações",
+          "sha": "65409d92f4eddb701eddcc606c3f6acd7b00e265",
+          "detail": "Recibo GIT-018 e ponteiro operacional presentes no main do Design System; ancestralidade da integração #119 confirmada. O recibo limita a verificação aos destinos Markdown inline dos arquivos alterados."
         }
       ],
-      "nextAction": "GIT-018 concluído no escopo do recibo. Manter explícitas as limitações de parser, verificação HTTP e fragmentos; não generalizar como prova universal de links."
+      "nextAction": "Manter o ponteiro vigente e os limites do recibo de links."
     },
     {
       "order": 38,
@@ -3760,7 +3780,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
@@ -3773,9 +3793,13 @@
           "source": "Landing declarative pilot decision and archived prototype",
           "sha": "ec557cc40c4ff3406d524a173e936eba04a2d033",
           "detail": "The archived PageCompositionExperimental 0.1 adds a registry, manifest and validation layer for two distinct benefit compositions. The live Landing uses local rendering with separate compact UI copy and full-strip authored data. The prototype is preserved under docs/reconciliation/main-authority/public-legacy/declarative-benefits and is absent from runtime imports. The existing browser gate now verifies order, text, semantic markup, decoded icons and responsive columns. Local Chromium readback passed on main 6f0d416e and development ec557cc4. The decision is to retain local rendering and archive the experimental alternative; no universal framework or branch deletion is required."
+        },
+        {
+          "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
+          "detail": "A decisão arquitetural conserva renderização local e arquiva o protótipo. O DoD exige avaliação e justificativa, sem publicação independente."
         }
       ],
-      "nextAction": "Complete for the current Landing contract. Reopen only for a concrete change to composition or carousel behavior."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 65,
@@ -3789,7 +3813,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
@@ -3834,9 +3858,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1096",
           "sha": "9bf7639652a6f4f0148d4d678aad287c12691b61",
           "detail": "PR #1095 verified the current decode failure, stale selection, fallback and recovery in Chromium and WebKit, including the exact public preview. Selective PR #1096 promoted the runtime correction to main. Production deploy 6b28ab97f48d99d2d2aa5d25 was READY and the served landing.js matched main. No unrelated development tree was promoted."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1096",
+          "sha": "9bf7639652a6f4f0148d4d678aad287c12691b61",
+          "detail": "O deploy 6b28ab97f48d99d2d2aa5d25 ficou READY com readback do landing.js, conforme a evidência #1096. O DoD cobre seleção, fallback e responsividade."
         }
       ],
-      "nextAction": "Obrigação concluída. Manter o gate de seleção, fallback e disponibilidade."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 66,
@@ -3931,7 +3960,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
@@ -3944,9 +3973,14 @@
           "source": "tests/home-hero-phone-geometry-browser.cjs",
           "sha": "cd2151eb4d1e0dabb3aee04ac1cfe03ee3d9338b",
           "detail": "A geometria usa limites independentes medidos nos pixels da arte com hash fixado, poster e proporções em 390, 516, 1024 e 1366 px. O incremento verifica entrada real no Fullscreen API e saída externa nas duas páginas, rótulo, título e estado. O teste também passou com a árvore main 9bf76396 em arquivo isolado. O encerramento nativo por Escape não foi automatizado; a sincronização pelo evento fullscreenchange foi verificada. Não há prova de reprodução externa nem aprovação visual implícita."
+        },
+        {
+          "source": "tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "d9278ef3ec297ba787aff8d7acd9b55df9605e69",
+          "detail": "O DoD é a prova geométrica independente e a interação fullscreen. A suíte de teste não exige publicação própria ou aprovação visual geral."
         }
       ],
-      "nextAction": "Obrigação concluída para geometria e interação de tela cheia. Revisões visuais e reprodução externa mantêm seus próprios critérios."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 69,
@@ -3956,19 +3990,24 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #278 metadados, gate Mobile e destino main",
           "sha": "c1d45167f59fff97c215ba47e84fb28c7c82bc2b",
           "detail": "PR #278 (head a87a0d0c0453a08940ccdbb984c0308e3c725fc3) foi integrada por squash em main neste commit. O workflow Mobile passou (run 44830471800). A PR é uma alteração de teste geométrico; não prova mudança de runtime nem aprovação visual. O registro reconcilia a PR sem generalizar sua cobertura."
+        },
+        {
+          "source": "Verificação local e readback das integrações",
+          "sha": "c0eb7521e84ba4199e8dddff09421abaa9e2e2a5",
+          "detail": "Geometria do hero verificada em Chromium local nas versões development e main, em 390/516/1024/1366 px. Recuperação, hover, movimento reduzido e cópia de tela cheia passaram. Capturas temporárias removidas. #278 integra o teste em main; não constitui aprovação visual."
         }
       ],
-      "nextAction": "Registro da PR #278 reconciliado. Tratar separadamente qualquer validação de runtime/visual e a divergência do gate geométrico entre main e development."
+      "nextAction": "Contrato geométrico do teste integrado e validado. Reabrir se o asset ou a geometria mudar."
     },
     {
       "order": 70,
@@ -4479,7 +4518,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product PR #928; exact-head Flow layout browser 48200864779, Mobile browser 48200864812 and development impact/inventory 48200864877",
@@ -4495,9 +4534,14 @@
           "source": "tests/flow-layout-browser.cjs",
           "sha": "1518f6fd15633091a9a999c6247652be2ce8d72c",
           "detail": "A fixture V5 local comprova display, visibilidade, área e ausência de overflow horizontal do painel de acabamentos, amostras, puxadores, pacotes e toggle de rodapé nos perfis side-rail, stacked e compact. O teste existente preserva os contratos semânticos e de estado. A prova CSSOM é limitada à fixture local."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/commit/c97c37d862b0302595d42392059ebc4d06fe7d0e",
+          "sha": "c97c37d862b0302595d42392059ebc4d06fe7d0e",
+          "detail": "A evidência existente confirma o deploy READY de c97c37d e o gate Flow em main. O DoD cobre invariância do significado das escolhas entre layouts."
         }
       ],
-      "nextAction": "DOM-007 responsive presentation contract is validated on development and main. Retain the Flow browser and domain invariance gates when layout, policy, selection, price or eligibility changes. Hosted provider behavior remains separately evidenced."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 78,
@@ -4511,7 +4555,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1090",
@@ -4562,9 +4606,14 @@
           "source": "app/tools/test-core.js",
           "sha": "31772a28ff79ddd130906b2c7f905eff7f1634b3",
           "detail": "A prova local inclui limites inclusivos de 0 e 100%, arredondamento de meio centavo por módulo, valores ausentes/inválidos e distribuição de centavos. Em arquivo isolado da main 9bf76396, o Core, a projeção Buyer e o navegador do resumo passaram com fixture V5 local. As fontes de cálculo e contrato são idênticas nas duas versões. A publicação hospedada e as permissões mantêm gates próprios."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/953",
+          "sha": "6914cc62781e70027dc886ed451d9f4e3f0c9c65",
+          "detail": "O deploy 6b23786eeebaaea92d57a104 e a fonte pública de preços foram verificados em #953. O encerramento cobre a autoridade de cálculo; persistência hospedada mantém critérios próprios."
         }
       ],
-      "nextAction": "Obrigação de cálculo concluída. Preservar a autoridade do Core e os gates separados de publicação e autorização."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 79,
@@ -5160,7 +5209,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product development@1a0aa957d1e7e604e84e424469d7641b26ca49f0; existing access-surface tests and candidate browser extension",
@@ -5201,9 +5250,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
           "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
           "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010",
+          "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
+          "detail": "A publicação do header privado foi confirmada no deploy 6b242637e7d61c5b25d04fb3. O DoD cobre ações por estado; Identity hospedado continua com prova própria."
         }
       ],
-      "nextAction": "Contrato do header privado validado em development e main. Revalidar os três consumidores quando a sessão ou navegação mudar."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 88,
@@ -5761,7 +5815,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -5771,9 +5825,14 @@
           "source": "PR #280 integrated glass replay; MD-005 crosswalk; exact #779 Mobile workflow and job logs",
           "sha": "dee4d7ba650ee09c3f67d3607f88302a9bade84f",
           "detail": "Pinned v0.9 plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, DoD lines 7350–7355: test actually opens Configurator, executes assertions and provides reliable report in integrated commit. PR #280 exact head 1ffeaa0c606bc8e9f3c6d94543526d345a798ed4 passed Mobile 44817266725, squash merge 48f2326a07556679484c8205cfe1fb367221e0d3 is ancestor of current main. Current replay blob 36ec3ee44a20bec96c6b847df36dd742557f4e3e equals that head and both current branches. Development mobile workflow c228a92f067457ed8400c78716228051394fba83 and local server 9c37286eb9eafccf0c57e1dd055f5d09df146245 equal tested #779 head; Mobile run 46808042289 job 143210914144 step Test glass occlusion in the local Configurator PASS, decoded log reports passed=true, cases=256, errors=[], configUrl=http://127.0.0.1:36729/config/, captures=4. Test asserts expected names and module states, layer order, ARIA, no browser errors, and writes test.json in finally; existing workflow uploads review output. The MD-005 crosswalk documents fixture validation and lifecycle. No hosted or production claim; no new runtime change."
+        },
+        {
+          "source": "tests/exposed-sides-glass.cjs",
+          "sha": "36ec3ee44a20bec96c6b847df36dd742557f4e3e",
+          "detail": "Chromium local executou 256 combinações no Configurador com fixture V5 isolada, quatro estados distintos e zero erros. As capturas temporárias foram descartadas."
         }
       ],
-      "nextAction": "Maintain the real local Configurator target, four unique verified capture states, fixture readiness and teardown/reporting. Reopen if the replay contract or current consumer changes."
+      "nextAction": "DoD comprovado no escopo descrito. Reabrir se o contrato ou os consumidores relevantes mudarem."
     },
     {
       "order": 96,
@@ -5837,7 +5896,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -5852,9 +5911,14 @@
           "source": "Product PR #279; current development workflow",
           "sha": "29e824e2f6c44af9c8f04fd9966ec3190f3637b8",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. #279 merged into main and remains ancestor; development workflow blob 0ddd8c01e2cbcee6d2c4309bfbb89d67a71d095b contains workflow_dispatch, explicit local V5 readiness and geometry/keyboard assertions. #279 records historical 41344513485 success but no exact-current UX04 dispatch proof. Complete validation DoD not claimed. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Verificação local e readback das integrações",
+          "sha": "3363068278824d57cc883d28ba06f3cdf4aa1f12",
+          "detail": "Fonte do workflow UX-04 e recibo do dispatch no SHA exato conferidos. A execução de development e o aviso de escopo em main permanecem separados."
         }
       ],
-      "nextAction": "Obrigação encerrada pelo dispatch no SHA exato de development. Reexecutar quando o contrato de geometria ou seus consumidores mudarem."
+      "nextAction": "Workflow integrado e dispatch validado. Reexecutar no SHA aplicável quando o contrato mudar."
     },
     {
       "order": 99,
@@ -5864,7 +5928,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -5874,9 +5938,14 @@
           "source": "Product PR #280 exact head and current test/workflow readback; MD-005 crosswalk",
           "sha": "48f2326a07556679484c8205cfe1fb367221e0d3",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9963–9968: executable integrated occlusion test, correct fixture, teardown and pertinent head result. #280 exact head 1ffeaa0c606bc8e9f3c6d94543526d345a798ed4 passed all five browser workflows including Mobile 44817266725; merge ancestor of current main (behind=0). tests/exposed-sides-glass.cjs blob 36ec3ee44a20bec96c6b847df36dd742557f4e3e equals exact head, current main and development. Source explicitly requires /config/ loopback, V5 readiness, diagnostics and finally teardown. Current main helper equals #280; current development Mobile workflow c228a92f067457ed8400c78716228051394fba83 and helper 9c37286eb9eafccf0c57e1dd055f5d09df146245 equal #779 exact tested source, Mobile run 46808042289 passed. Test-infrastructure scope, no hosted or product publication claim. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Verificação local e readback das integrações",
+          "sha": "3363068278824d57cc883d28ba06f3cdf4aa1f12",
+          "detail": "Replay local do vidro passou 256 casos com fixture e teardown; capturas de revisão temporárias removidas. PR #280 integrada e recibo hospedado preservado no escopo registrado."
         }
       ],
-      "nextAction": "Closed for glass replay contract. Reopen only if fixture, route, teardown or occlusion assertion changes; hosted identity remains outside this ID."
+      "nextAction": "Contrato de replay concluído. Reabrir se fixture, rota, teardown ou asserção de oclusão mudar."
     },
     {
       "order": 100,
@@ -6030,7 +6099,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -6040,9 +6109,14 @@
           "source": "Product #274 terminal disposition; superseding #289/#291; ARC-13 workflow on both branches",
           "sha": "2b1c70c049cdcb5e2a75fb2a970d1fd3d112cc98",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. DoD lines 9847–9852: reliable integrated ARC-13 inventory, distinct from catalog implementation. #274 head 82cca3b5b5b9cdc91c84f7dc50167c965bd231a7 is closed unmerged, not falsely described as merged. Its inventory came from another snapshot and was superseded selectively by #289 in development and #291 in main; #291 exact head 1f34543974ae64abd7d133baffab64f3a238953b passed ARC-13 run 44934895913 and source/provenance checks, and its merge is ancestor of current main. Both current branches contain arc13-inventory-integrity.yml (main 6f14415d6a53ebaa4e2ff9e42d7168752307a964; dev 1d26666f0aaa887a8c241efbe089cfad817652cc); exact development #779 ARC-13 run 46808042146 passed. Inventory candidates are not editorial approval or catalog implementation. #274's additional historical documents/reviews remain preserved for GIT-003 triage; no assertion that all 35 docs were integrated or disposed, and no branch deletion authorization. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Verificação local e readback das integrações",
+          "sha": "3363068278824d57cc883d28ba06f3cdf4aa1f12",
+          "detail": "Validação local da matriz ARC-13 e fontes passou; a entrega de inventário foi substituída pelas PRs #289/#291. Preservar a triagem documental de #274 em GIT-003."
         }
       ],
-      "nextAction": "Inventory/provenance delivery is closed via replacement; continue semantic dispositions and catalog/localization under their own IDs. Preserve #274 history; classify remaining material document deltas through GIT-003."
+      "nextAction": "Inventário concluído pelo substituto integrado. Tratar classificação semântica em LOC-002 e GIT-003."
     },
     {
       "order": 103,
@@ -6052,7 +6126,7 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -6072,9 +6146,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Canonical frozen M2DUIStringCatalog/1 pt-BR is versioned and consumed by the static compiler, theme/menu, Admin/Viewer and technical-drawing consumers. Existing test suite validates exact approved labels, absent/blank keys and catalog fallback, schema/locale rejection, HTML escaping and provenance. No external service or heavy runtime dependency. DoD is foundation; complete classification (LOC-002) and dynamic/parameter coverage (LOC-007) remain distinct."
+        },
+        {
+          "source": "Verificação local e readback das integrações",
+          "sha": "3363068278824d57cc883d28ba06f3cdf4aa1f12",
+          "detail": "Teste local do catálogo pt-BR e dos consumidores passou, incluindo assinaturas de parâmetros, chaves nomeadas e fallbacks. Matriz ARC-13 também passou."
         }
       ],
-      "nextAction": "Foundation DoD met; maintain the documented catalog/authoring convention. Continue LOC-002/007 without treating foundation closure as full extraction."
+      "nextAction": "Fundação validada nas duas versões. Acompanhar classificação e cobertura completa em LOC-002/007."
     },
     {
       "order": 104,
