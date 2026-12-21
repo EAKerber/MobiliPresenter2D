@@ -139,6 +139,26 @@ async function fullscreenCopyTransition(page, buttonSelector, targetSelector) {
   }, { buttonSelector, targetSelector });
 }
 
+// Exercise the browser Fullscreen API as well as the deterministic control fixtures.
+// An external exit emits the same fullscreenchange event used when Escape exits.
+async function verifyNativeFullscreen(page, buttonSelector, targetSelector) {
+  const button = page.locator(buttonSelector);
+  const copy = await page.evaluate(() => window.CASA_UI_COPY.video.fullscreen);
+  await button.click();
+  await page.waitForFunction(({ buttonSelector, targetSelector, copy }) => {
+    const button = document.querySelector(buttonSelector);
+    return document.fullscreenElement === document.querySelector(targetSelector)
+      && button.getAttribute("aria-pressed") === "true"
+      && button.getAttribute("aria-label") === copy.close && button.title === copy.close;
+  }, { buttonSelector, targetSelector, copy });
+  await page.evaluate(() => document.exitFullscreen());
+  await page.waitForFunction(({ buttonSelector, copy }) => {
+    const button = document.querySelector(buttonSelector);
+    return document.fullscreenElement === null && button.getAttribute("aria-pressed") === "false"
+      && button.getAttribute("aria-label") === copy.open && button.title === copy.open;
+  }, { buttonSelector, copy });
+}
+
 async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
   return page.evaluate(({ buttonSelector, targetSelector }) => {
     const button = document.querySelector(buttonSelector);
@@ -360,6 +380,7 @@ async function main() {
           return image?.complete && image.naturalWidth === 1024
             && image.naturalHeight === 1536 && screen && !screen.hidden;
         }, null, { timeout: 15000 });
+        if (width === 390) await verifyNativeFullscreen(page, "#heroPhoneFullscreen", ".hero-phone-player");
         const fullscreenLabels = await fullscreenCopyTransition(page, "#heroPhoneFullscreen", ".hero-phone-player");
         assert.deepEqual(fullscreenLabels.open, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, context + " open fullscreen label");
         assert.deepEqual(fullscreenLabels.close, { label: fullscreenLabels.copy.close, title: fullscreenLabels.copy.close, pressed: "true" }, context + " close fullscreen label");
@@ -526,6 +547,7 @@ async function main() {
       const videoTitle = await howPage.evaluate(() => window.CASA_UI_COPY.video.presentationTitle);
       assert.equal(await howPage.locator("#howVideoPlayer").getAttribute("title"), videoTitle,
         "How it works video iframe uses the same shared accessible title");
+      await verifyNativeFullscreen(howPage, "#howVideoFullscreen", ".video-embed");
       const fullscreenLabels = await fullscreenCopyTransition(howPage, "#howVideoFullscreen", ".video-embed");
       assert.deepEqual(fullscreenLabels.open, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, "How it works open fullscreen label");
       assert.deepEqual(fullscreenLabels.close, { label: fullscreenLabels.copy.close, title: fullscreenLabels.copy.close, pressed: "true" }, "How it works close fullscreen label");
