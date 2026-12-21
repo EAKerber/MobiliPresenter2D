@@ -71,6 +71,7 @@ if (header) {
     logoutButton.addEventListener("click", async () => {
       if (logoutPending) return;
       logoutPending = true;
+      const revision = pageEpoch;
       logoutButton.disabled = true;
       logoutStatus.hidden = true;
       logoutStatus.textContent = "";
@@ -87,9 +88,9 @@ if (header) {
         await logout();
         const destination = logoutButton.getAttribute("data-private-logout-return") === "access"
           ? "/admin.html?returnTo=%2Faccess%2Fmanage.html" : "/";
-        window.location.assign(destination);
+        if (!pageSuspended && revision === pageEpoch) window.location.assign(destination);
       } catch {
-        showLogoutFailure();
+        if (!pageSuspended && revision === pageEpoch) showLogoutFailure();
       } finally {
         logoutPending = false;
         logoutButton.disabled = false;
@@ -179,7 +180,7 @@ if (header) {
       if (event.key === "Escape" && !menu.hidden) setOpen(false, true);
     });
 
-    let authRevision = 0;
+    let authRevision = 0; let pageSuspended = false; let pageEpoch = 0;
     let sessionLookupPromise = null;
     let sessionLookupRevision = -1;
     function resolveCurrentSession(revision) {
@@ -199,6 +200,7 @@ if (header) {
     }
     function syncFromAuth(user) {
       const revision = ++authRevision;
+      if (pageSuspended) return;
       if (user) {
         render(user);
         return;
@@ -238,6 +240,19 @@ if (header) {
         ? { email: result.email || "", roles: [], temporarySession: true }
         : null;
     }
+    window.addEventListener?.("pagehide", (event) => {
+      if (!event.persisted) return;
+      pageSuspended = true;
+      ++pageEpoch;
+      ++authRevision;
+      setOpen(false);
+      render(null, { loading: true });
+    });
+    window.addEventListener?.("pageshow", (event) => {
+      if (!event.persisted || !pageSuspended) return;
+      pageSuspended = false;
+      syncFromAuth(null);
+    });
     syncFromAuth(null);
   }
 }
