@@ -3417,6 +3417,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1154",
+          "sha": "a525b81eaf6c37fa6f50f3668b12b306c810a14d",
+          "detail": "A correção de foco na navegação privada foi promovida seletivamente à main. Netlify 6b292e24fff960f0b0c03cf2 publicou este SHA em produção. A revisão mantém a cobertura parcial do ciclo de vida."
+        },
+        {
           "source": "app/landing/landing.js",
           "sha": "c0490a592b4d77b63c15f14980995b0bd204d9f8",
           "detail": "Sampled lifecycle ownership: L1 public menu, L2 theme, L3 landing hints and editorial panel, L4 Viewer scene adapter, L5 private navigation and Admin. The Viewer mount guards keyboard binding; private navigation checks auth revisions. Fixed the landing startup timer cancellation. Exact reviewed source blobs: app/landing/header-menu.js@b56900009aca9cc7212b5f2134a310ff539be86b, app/core/ui-theme.js@07853c8300347c389b8e3bf5a776427834287587, app/landing/landing.js@c0490a592b4d77b63c15f14980995b0bd204d9f8, app/how-it-works/how-it-works.js@5f2a047aa709cb1e970e7d193e3755ff5fba1831, app/viewer/scene-adapters.js@dc125014547a660964961c0d6717e96bc8ebe2a4, app/core/private-navigation.js@4338f018bfd94ce61bc8750b6667e77215c37dae, app/admin/admin.js@f74a585dc3e29135bb66993edeeda3ed2addc339. Remaining controllers and transitions still require reconciliation."
@@ -4098,6 +4103,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1154",
+          "sha": "a525b81eaf6c37fa6f50f3668b12b306c810a14d",
+          "detail": "O gate de teclado cobre a reconstrução assíncrona do menu privado, preservando o link focado ou retornando ao acionador quando removido. O gate de viewport passou na segunda tentativa no SHA exato. A publicação Netlify foi confirmada. Revisão com tecnologia assistiva permanece aberta."
+        },
         {
           "source": "app/app.js",
           "sha": "766726e755d084e3a0d070e95f4a1c0a23650211",
@@ -7391,6 +7401,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50813273004",
+          "sha": "ec2526568043081b73eae63033f78cebc4a3210f",
+          "detail": "A higiene da #1153 terminou PRESERVED antes do push por alteração de refs não relacionadas; a intenção já gravada mantém a ref ambígua protegida. Não houve exclusão manual. A correção local reobserva uma vez apenas quando o guard comprova ausência de push, preservando SHA, controles, proteção, PRs e prova de squash. A suíte local de 101 testes passou. A #1154 teve exclusão com readback PASS no run 50814796556. A intenção antiga continua exigindo reconciliação autorizada."
+        },
+        {
           "source": "Product PR #510 exact head 32e91a36a8b18a1007d5f913dda28be18066e077; Branch Hygiene Actions run 45871309555",
           "sha": "32e91a36a8b18a1007d5f913dda28be18066e077",
           "detail": "PR adds append-only annotated-tag reservation/intent/done/applied markers and exact authorization identities for bounded main batches, development series waves, and merged-PR cleanup. Same-SHA recreation is blocked after consumption; same-run partial recovery only reconciles an absent ref, while an ambiguous live ref fails closed. Full branch-hygiene suite (78 tests) and py_compile passed on this exact PR head. Not yet integrated into development or main. Tag ruleset protection remains unverified, so markers prevent operational replay but not deliberate deletion by an actor with tag-write access."
@@ -7448,6 +7463,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "tools/branch_hygiene_merged_pr_cleanup.py",
+          "sha": "807495e7af05a399c6cd956216a9bd8860c01ae6",
+          "detail": "Correção candidata para deriva de refs antes do push. Uma reobservação limitada revalida alvo, controles, proteção, PRs e integração antes de tentar novamente com lease. Mudança relevante ou segunda deriva preserva a ref. 101 testes locais passaram, incluindo os cenários novos. A intenção ambígua da #1153 permanece preservada."
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50720503242",
           "sha": "61bab5054ace1b33df855d700e4c54b35c533edb",
