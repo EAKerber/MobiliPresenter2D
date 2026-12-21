@@ -59,3 +59,7 @@ Nenhum teste foi iniciado manualmente nesta revisão; as execuções acima são 
 Marcar MD-010 partial em reconciliação, development, main e validação técnica. O pacote escolhido e sua integração são verificáveis; o DoD integral ainda não está demonstrado porque falta o recibo de aprovação operacional anterior à implementação e uma comparação direta antes/depois. Não há justificativa técnica para alterar novamente o CSS neste momento.
 
 **Próximo passo:** preservar este pacote como primeiro recorte; antes de declarar MD-010 completo, localizar uma decisão de aprovação já existente ou registrar a decisão aplicável sem reescrever a história, e fechar uma comparação funcional antes/depois com os mesmos consumidores e propriedades.
+
+## Comparação direta do pacote extraído
+
+O pai 94560aa9c4dfc2871a6eb1035b6ecaa283224453 de be7b279b contém a regra em ambos os estilos locais. Os blobs originais são 81b115d4a15409d5c46ba5590a19ef587d785a0f (Admin) e eb346a41ad91f6dc53875cb954e9018fdc1dd713 (Config). As nove declarações e a ordem são idênticas à regra compartilhada após a extração. O contrato tests/ui-theme-contract.cjs fixa a regra histórica e compara a regra atual. O gate tests/ui-theme-browser.cjs verifica geometria, texto acessível e foco nos dois consumidores reais. A comparação cobre a utilidade e seus consumidores. O recibo de aprovação operacional anterior à extração continua desconhecido.
