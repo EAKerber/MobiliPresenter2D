@@ -1,0 +1,42 @@
+name: Evidence retention mapping (read only)
+on:
+  pull_request:
+    branches: [development]
+    paths:
+      - 'tools/evidence_audit/retention_map.py'
+      - 'tools/evidence_audit/original_members.py'
+      - 'tools/evidence_audit/test_original_members.py'
+      - 'tools/evidence_audit/test_git_metadata_policy.py'
+      - '.github/workflows/evidence-retention-map.yml'
+
+concurrency:
+  group: evidence-retention-map-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 79bc95ec1cfcc8461f54e8bd97157ff95683fe5d
+          path: .audit-baseline
+          persist-credentials: false
+      - name: Test strict metadata policy
+        run: python3 -m unittest discover -s tools/evidence_audit -p 'test_*.py'
+      - name: Check mapping script
+        run: python3 -m py_compile tools/evidence_audit/retention_map.py
+      - name: Map retained evidence without deletion
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/evidence_audit/retention_map.py
