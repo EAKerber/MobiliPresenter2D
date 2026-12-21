@@ -747,6 +747,9 @@
         ariaLabel: "Tema atual: {current}. Ativar {next}.",
         title: "Tema: {current} (próximo: {next})"
       })
+    }),
+    scenePresentation: Object.freeze({
+      hotspotLabel: "Selecionar módulo {reference}, {title}"
     })
   });
 });
