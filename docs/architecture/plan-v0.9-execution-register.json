@@ -1228,6 +1228,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
+          "sha": "e6ac81b1236e3f54872e7a0b636fd6721cd79023",
+          "detail": "Testes do validador e do salvamento V5 agora cobrem contêineres malformados, rejeição explícita e ausência de escrita. Os testes locais de compatibilidade, projeção e segurança do endpoint passaram."
+        },
+        {
           "source": "app/core/flow-model.js and app/tools/test-published-buyer-projection.js",
           "sha": "616c7da34bbd7acaa773f7aa5d31b8bbabd47dbf",
           "detail": "The existing Buyer projection test now checks stage metadata and order for V3 and V5, including conflicting display payloads. Flow and exact-source matrix tests pass locally; full contract mapping remains partial."
@@ -2395,6 +2400,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
+          "sha": "e6ac81b1236e3f54872e7a0b636fd6721cd79023",
+          "detail": "A validação V5 rejeita de forma consistente contêineres de etapa, grupo, seção e itens malformados antes da projeção de política ou compatibilidade. Testes de validação e salvamento confirmam rejeição sem escrita; paridade V3/V4/V5 e projeções Buyer/Viewer passaram localmente."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1176",
           "sha": "0f98efe3acf0f7dc676124a0095d2bab13a7c504",
           "detail": "Product PR #1176 integrated Buyer stage metadata and ordering validation in development at 0f98efe3acf0f7dc676124a0095d2bab13a7c504. All 15 exact-head workflows passed; the broader schema inventory remains partial."
@@ -2631,6 +2641,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
+          "sha": "e6ac81b1236e3f54872e7a0b636fd6721cd79023",
+          "detail": "O contrato autoral V5 rejeita hierarquia malformada antes de gerar projeções. O gate local confirma que o salvamento rejeita a entrada sem escrita e que as projeções públicas preservam a fronteira de dados. Persistência hospedada permanece separada."
+        },
         {
           "source": "app/core/private-navigation.js and tests/private-menu-logout-browser.cjs",
           "sha": "f00edaf179f0a3237a07f46fd0989555a1a4e9e0",
