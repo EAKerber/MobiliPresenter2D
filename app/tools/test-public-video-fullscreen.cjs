@@ -11,16 +11,27 @@ class Button extends EventTarget {
   click() { this.dispatchEvent(new Event("click")); }
 }
 
+function makeTarget(properties = {}) {
+  return Object.assign({
+    children: [],
+    append(node) {
+      this.children.push(node);
+      node.remove = () => { this.children = this.children.filter(child => child !== node); };
+    }
+  }, properties);
+}
+
 function fixture() {
   const root = new EventTarget();
   const document = new EventTarget();
+  document.createElement = () => ({ textContent: "", setAttribute() {} });
   root.document = document;
   const opened = [];
   root.open = (...args) => opened.push(args);
   const source = fs.readFileSync(path.join(__dirname, "../core/public-video-fullscreen.js"), "utf8");
   vm.runInNewContext(source, { window: root, Promise });
-  const button = new Button(), target = {};
-  const copy = { open: "Abrir", close: "Sair" };
+  const button = new Button(), target = makeTarget();
+  const copy = { open: "Abrir", close: "Sair", failure: "Falha" };
   const api = root.CasaPublicVideoFullscreen;
   const pageEvent = (name, persisted) => {
     const event = new Event(name);
@@ -34,7 +45,7 @@ test("repeated binding has one click handler and rebind releases the previous ta
   const f = fixture();
   let first = 0, second = 0;
   f.target.requestFullscreen = () => { first++; };
-  const replacement = { requestFullscreen() { second++; } };
+  const replacement = makeTarget({ requestFullscreen() { second++; } });
   assert.equal(f.api.bind(f.button, f.target, f.copy), true);
   f.api.bind(f.button, f.target, f.copy);
   f.button.click();
@@ -88,4 +99,24 @@ test("prefixed exit and unsupported entry retain their respective behavior", asy
   f.document.webkitFullscreenElement = null;
   f.target.webkitRequestFullscreen = () => { throw new Error("denied"); };
   assert.doesNotThrow(() => f.button.click());
+});
+
+test("rejected requests announce failure and discard late results after unbind", async () => {
+  const f = fixture();
+  let reject;
+  f.target.requestFullscreen = () => new Promise((_, fail) => { reject = fail; });
+  f.api.bind(f.button, f.target, f.copy);
+  const status = f.target.children[0];
+  f.button.click();
+  f.button.click();
+  reject(new Error("denied"));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(status.textContent, "Falha");
+  assert.equal(f.button.getAttribute("aria-pressed"), "false");
+  f.button.click();
+  f.api.unbind(f.button);
+  reject(new Error("late"));
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.target.children.length, 0);
+  assert.equal(status.textContent, "");
 });
