@@ -103,19 +103,19 @@ const knownDataBindingSchemas = new Map([
   ]],
 ]);
 const knownSourceCallArguments = new Map([
-  ["app/admin/admin.js::makeField", [{ index: 0, role: "admin-field-label", target: { line: 739, sink: "call:createTextNode", expression: "labelText" } }]],
+  ["app/admin/admin.js::makeField", [{ index: 0, role: "admin-field-label", target: { line: 748, sink: "call:createTextNode", expression: "labelText" } }]],
   ["app/admin/admin.js::makeRuleSelect", [
-    { index: 0, role: "admin-rule-select-label", target: { line: 941, sink: "call:createTextNode", expression: "labelText" } },
-    { index: 3, role: "admin-rule-select-option-label", target: { line: 943, sink: "property:textContent", expression: "text" }, policy: "option-labels" },
+    { index: 0, role: "admin-rule-select-label", target: { line: 950, sink: "call:createTextNode", expression: "labelText" } },
+    { index: 3, role: "admin-rule-select-option-label", target: { line: 952, sink: "property:textContent", expression: "text" }, policy: "option-labels" },
   ]],
-  ["app/admin/admin.js::appendMaterialAvailabilityList", [{ index: 1, role: "admin-material-availability-heading", target: { line: 1028, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} disponível(is)`" } }]],
-  ["app/admin/admin.js::makeMaterialCheckboxDropdown", [{ index: 0, role: "admin-material-dropdown-label", target: { line: 1048, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} selecionado(s)`" } }]],
+  ["app/admin/admin.js::appendMaterialAvailabilityList", [{ index: 1, role: "admin-material-availability-heading", target: { line: 1037, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} disponível(is)`" } }]],
+  ["app/admin/admin.js::makeMaterialCheckboxDropdown", [{ index: 0, role: "admin-material-dropdown-label", target: { line: 1057, sink: "property:textContent", expression: "`${label} · ${selectedIds.length} selecionado(s)`" } }]],
 ]);
 const knownForEachTextTargets = new Map([
-  ["app/admin/admin.js::284", { line: 287, sink: "call:createTextNode", expression: "axisLabel", flow: "bounded-static-array-to-field-label" }],
-  ["app/admin/admin.js::818", { line: 819, sink: "call:createTextNode", expression: "title", flow: "bounded-static-array-to-field-label" }],
-  ["app/admin/admin.js::866", { line: 867, sink: "property:textContent", expression: "label", flow: "bounded-static-array-to-option" }],
-  ["app/admin/admin.js::964", { line: 964, sink: "property:textContent", expression: "text", flow: "bounded-static-array-to-option" }],
+  ["app/admin/admin.js::293", { line: 296, sink: "call:createTextNode", expression: "axisLabel", flow: "bounded-static-array-to-field-label" }],
+  ["app/admin/admin.js::827", { line: 828, sink: "call:createTextNode", expression: "title", flow: "bounded-static-array-to-field-label" }],
+  ["app/admin/admin.js::875", { line: 876, sink: "property:textContent", expression: "label", flow: "bounded-static-array-to-option" }],
+  ["app/admin/admin.js::973", { line: 973, sink: "property:textContent", expression: "text", flow: "bounded-static-array-to-option" }],
 ]);
 const knownErrorFallbackTargets = new Map([
   ["app/core/private-navigation.js::227", [{ source: "app/core/private-navigation.js", line: 131, sink: "property:textContent", expression: 'copy("navigation.privateAccessState.lookupFailure", "Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.")', relationship: "error-to-fixed-fallback", evidence: "A failed session lookup is caught by syncFromAuth(), which renders a generic retry note instead of exposing the internal error." }]],
@@ -210,10 +210,10 @@ const knownErrorConsumerTargets = new Map([
     useStatus: "active",
     consumerLinkStatus: "manual-consumer-review",
     consumerConfidence: "conditional",
-    consumerEvidence: ["Exact chain: loadSettings calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1761. The normal published payload is non-null, so keep this conditional and diagnostic."],
+    consumerEvidence: ["Exact chain: loadSettings calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1775. The normal published payload is non-null, so keep this conditional and diagnostic."],
     target: {
       source: "app/admin/admin.js",
-      line: 1761,
+      line: 1775,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-admin-load-settings-to-set-message",
@@ -222,7 +222,7 @@ const knownErrorConsumerTargets = new Map([
 ]);
 const knownManualErrorReviews = new Map([
   ["app/app.js::63", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
-  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
+  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1588 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
   ...[23, 24, 25, 26, 27, 28].map((line) => [`app/core/administration-v5.js::${line}`, { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Module-initialization dependency guard; no bounded catch or UI message sink for this thrown literal."], classificationHints: ["module-dependency-diagnostic"] }]),
   ["app/core/administration-v5.js::164", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The fallback in projectedLegacyPricing() is reached only when toV4() has no explicit legacy-pricing argument; both current call sites pass one, and no current Product runtime caller invokes toV4() without it."], classificationHints: ["dormant-error-fallback"] }],
   ["app/core/browser-compat.js::6", { classification: "system-message", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Compatibility-polyfill TypeError for an invalid nullish argument; no bounded UI consumer or message sink is associated with the polyfill error."], classificationHints: ["system-contract-error"] }],
@@ -242,7 +242,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1761,
+      line: 1775,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",
@@ -311,7 +311,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper.",
     target: {
       source: "app/admin/admin.js",
-      line: 1761,
+      line: 1775,
       sink: "helper:setMessage",
       expression: "error.message || adminLoadCopy.adminDataLoadFallback",
       flow: "bounded-custom-error-to-admin-status",

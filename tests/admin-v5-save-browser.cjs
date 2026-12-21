@@ -34,7 +34,7 @@ let tamperNextReadback = false;
 let configurationGetStatus = null;
 const stub = [
   'const admin = { email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] } };',
-  'export async function getUser() { if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
+  'export async function getUser() { if (Object.hasOwn(window, "__currentAdminUser")) return window.__currentAdminUser; if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
   'export async function handleAuthCallback() { return null; }',
   'export async function login() { return admin; }',
   'export async function logout() { return null; }',
@@ -1817,6 +1817,58 @@ async function main() {
       console.log("M2D_ADMIN_RETRY_IDENTITY_RACE PASS");
     } finally {
       await retryPage.close();
+    }
+
+    // CMP-018: a cached editor rechecks identity and published inputs before restoring a draft.
+    const historyPage = await browser.newPage();
+    historyPage.setDefaultTimeout(10000);
+    try {
+      await historyPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await historyPage.locator('[data-admin-tab="pricing"]').click();
+      const price = historyPage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
+      await price.fill("7654.32");
+      await price.press("Tab");
+      const writesBefore = putCount;
+      await historyPage.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+      assert.equal(await historyPage.locator("#editorPanel").isHidden(), true, "cached editor is hidden before leaving");
+      await historyPage.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await historyPage.locator("#editorPanel").waitFor({ state: "visible" });
+      assert.equal(await price.inputValue(), "7654.32", "same authorized session retains its draft");
+      assert.equal(putCount, writesBefore, "restoring never publishes");
+      await historyPage.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.__currentAdminUser = null;
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await historyPage.locator("#loginPanel").waitFor({ state: "visible" });
+      assert.equal(await historyPage.locator("#editorPanel").isHidden(), true, "signed-out session cannot restore the editor");
+    } finally {
+      await historyPage.close();
+    }
+
+    const changedHistoryPage = await browser.newPage();
+    let changedPublication = false;
+    await changedHistoryPage.route("**/api/configuration", async route => {
+      if (changedPublication && route.request().method() === "GET") {
+        return route.fulfill({ json: { ...current, revision: current.revision + 1 } });
+      }
+      return route.continue();
+    });
+    try {
+      await changedHistoryPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
+      changedPublication = true;
+      await changedHistoryPage.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await changedHistoryPage.locator("#adminServiceError button").waitFor();
+      assert.equal(await changedHistoryPage.locator("#editorPanel").isHidden(), true, "changed publication cannot restore a stale draft");
+      await changedHistoryPage.locator("#adminServiceError button").click();
+      await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
+      console.log("M2D_ADMIN_HISTORY_REVALIDATION PASS");
+    } finally {
+      await changedHistoryPage.close();
     }
 
     // CMP-018: an older configuration response cannot overwrite a later session's draft.

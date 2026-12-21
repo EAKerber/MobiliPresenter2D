@@ -41,6 +41,15 @@ const pricingEditorCopy = uiCopy.admin.pricing.editor;
 let catalogPricing = null;
 const adminBootstrapSession = createAdminBootstrapSession();
 let adminViewRun = 0;
+let activeAdminOwner = null;
+let adminSuspended = false;
+let adminRestoring = false;
+let suspendedEditorReady = false;
+let suspendedPublication = false;
+
+function adminOwner(user) {
+  return user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
+}
 const byId = (id) => document.getElementById(id);
 // Replace placeholders in one pass so authored names remain literal, including
 // dollar sequences and text that resembles another placeholder.
@@ -1756,22 +1765,26 @@ async function showUser(user) {
     if (runId !== adminViewRun) return;
     editorPanel.hidden = false;
   } catch (error) {
-    if (runId !== adminViewRun) return;
-    adminServiceError.hidden = false;
-    setMessage(adminServiceError, error.message || adminLoadCopy.adminDataLoadFallback, "error");
-    if (error.code === "forbidden") return;
-    const retry = document.createElement("button");
-    retry.type = "button";
-    retry.className = "button button--secondary";
-    retry.textContent = adminLoadCopy.retryLoad;
-    retry.addEventListener("click", async () => {
-      retry.disabled = true;
-      let currentUser = null;
-      try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
-      if (runId === adminViewRun) await showUser(currentUser);
-    }, { once: true });
-    adminServiceError.append(document.createTextNode(" "), retry);
+    showAdminLoadError(error, runId);
   }
+}
+
+function showAdminLoadError(error, runId) {
+  if (runId !== adminViewRun) return;
+  adminServiceError.hidden = false;
+  setMessage(adminServiceError, error.message || adminLoadCopy.adminDataLoadFallback, "error");
+  if (error.code === "forbidden") return;
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "button button--secondary";
+  retry.textContent = adminLoadCopy.retryLoad;
+  retry.addEventListener("click", async () => {
+    retry.disabled = true;
+    let currentUser = null;
+    try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
+    if (runId === adminViewRun) await showUser(currentUser);
+  }, { once: true });
+  adminServiceError.append(document.createTextNode(" "), retry);
 }
 
 async function ensureAdminData() {
@@ -2285,7 +2298,73 @@ saveButton.addEventListener("click", async () => {
   }
 });
 
-onAuthChange((_event, user) => { void showUser(user); });
+onAuthChange((_event, user) => {
+  if (adminSuspended) {
+    ++adminViewRun;
+    adminBootstrapSession.select(null);
+    if (adminOwner(user) !== activeAdminOwner) {
+      activeAdminOwner = null;
+      suspendedEditorReady = false;
+      priceBook = catalogPricing = publishedSource = model = null;
+    }
+    if (adminRestoring) void restoreAdminView();
+    return;
+  }
+  void showUser(user);
+});
+
+// A cached editor must be hidden before navigation and reauthorized on return.
+// Preserve its draft only when the principal and both published inputs match.
+window.addEventListener("pagehide", (event) => {
+  if (!event.persisted) return;
+  adminSuspended = true;
+  adminRestoring = false;
+  suspendedEditorReady = !editorPanel.hidden && Boolean(model && publishedSource && activeAdminOwner);
+  suspendedPublication = Boolean(editorPublicationState);
+  ++adminViewRun;
+  adminBootstrapSession.select(null);
+  unlockEditorAfterPublication(editorPublicationState, false);
+  editorPanel.hidden = true;
+  adminServiceError.hidden = true;
+  deniedPanel.hidden = true;
+});
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && adminSuspended) void restoreAdminView();
+});
+
+async function restoreAdminView() {
+  adminRestoring = true;
+  const runId = ++adminViewRun;
+  let user = null;
+  try { user = await getUser(); } catch { /* Require a confirmed session. */ }
+  if (runId !== adminViewRun) return;
+  if (!suspendedEditorReady || !user || adminOwner(user) !== activeAdminOwner) {
+    adminSuspended = adminRestoring = false;
+    await showUser(user);
+    return;
+  }
+  try {
+    const previousPriceBook = JSON.stringify(priceBook);
+    adminBootstrapSession.select(activeAdminOwner);
+    await ensureAdminData();
+    if (runId !== adminViewRun) return;
+    const response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+    if (!response.ok) throw new Error(adminLoadCopy.configurationLoadFailure);
+    const fresh = await response.json();
+    if (runId !== adminViewRun) return;
+    if (suspendedPublication) throw new Error(publicationCopy.publicationOutcomeUnknown);
+    if (JSON.stringify(fresh) !== JSON.stringify(publishedSource) || JSON.stringify(priceBook) !== previousPriceBook) {
+      throw new Error(publicationCopy.publishConflict);
+    }
+    adminSuspended = adminRestoring = false;
+    editorPanel.hidden = false;
+  } catch (error) {
+    if (runId !== adminViewRun) return;
+    adminSuspended = adminRestoring = false;
+    showAdminLoadError(error, runId);
+  }
+}
 
 async function initializeAdminAccess() {
   const session = adminViewRun;
@@ -2366,8 +2445,11 @@ async function requestPublication(options) {
 
 function beginAdminView(user) {
   const runId = ++adminViewRun;
-  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
-  if (adminBootstrapSession.select(owner)) {
+  const owner = adminOwner(user);
+  const changedOwner = activeAdminOwner !== owner;
+  activeAdminOwner = owner;
+  adminBootstrapSession.select(owner);
+  if (changedOwner || !owner) {
     priceBook = null;
     catalogPricing = null;
     publishedSource = null;
