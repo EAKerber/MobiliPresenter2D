@@ -35,7 +35,7 @@ const identityStub = [
   'export async function handleAuthCallback() { return new URLSearchParams(location.search).get("auth-callback") === "invite" ? { type: "invite", token: "test-invite-token" } : null; }',
   'export async function login() { if (new URLSearchParams(location.search).has("provider-error")) throw new Error("Provider-owned identity error"); return admin; }',
   'export async function logout() { return null; }',
-  'export function onAuthChange() { return () => {}; }',
+  'export function onAuthChange(callback) { const listener = event => callback("test", event.detail); window.addEventListener("test-admin-auth", listener); return () => window.removeEventListener("test-admin-auth", listener); }',
   'export async function requestPasswordRecovery() { return null; }',
   'export async function recoverPassword() { return admin; }',
   'export async function acceptInvite() { return admin; }',
@@ -197,6 +197,42 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     assert.equal(await noScriptPage.locator(inactive).isVisible(), false, route + " hides unusable state");
   }
   await noScriptContext.close();
+  // A response from a signed-out session must not replace the next admin's data.
+  const sessionPage = await browser.newPage();
+  let releaseOld, firstStarted, oldFinished;
+  const started = new Promise(resolve => { firstStarted = resolve; });
+  const released = new Promise(resolve => { releaseOld = resolve; });
+  const finished = new Promise(resolve => { oldFinished = resolve; });
+  let bootstrapReads = 0;
+  await sessionPage.route("**/api/admin-bootstrap", async route => {
+    bootstrapReads++;
+    if (bootstrapReads === 1) {
+      firstStarted();
+      await released;
+      await route.fulfill({ json: { priceBook: { pricing: { schemaVersion: "invalid-old-session" } } } });
+      oldFinished();
+    } else {
+      await route.continue();
+    }
+  });
+  await sessionPage.goto(baseUrl + "/admin-test.html", { waitUntil: "domcontentloaded" });
+  await started;
+  await sessionPage.evaluate(() => {
+    window.dispatchEvent(new CustomEvent("test-admin-auth", { detail: null }));
+    window.dispatchEvent(new CustomEvent("test-admin-auth", {
+      detail: { id: "second-admin", email: "second@example.test", roles: ["admin"] }
+    }));
+  });
+  await sessionPage.locator("#editorPanel").waitFor({ state: "visible" });
+  assert.equal(await sessionPage.locator("#userLabel").textContent(), "second@example.test");
+  releaseOld();
+  await finished;
+  await sessionPage.waitForLoadState("networkidle");
+  await sessionPage.locator('[data-admin-tab="pricing"]').click();
+  assert.equal(await sessionPage.locator("#editorPanel").isVisible(), true);
+  assert.equal(await sessionPage.locator("#adminServiceError").isVisible(), false);
+  assert.equal(bootstrapReads, 2, "each admin session reads its own bootstrap");
+  await sessionPage.close();
   const authPage = await browser.newPage();
   await authPage.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html?logged-out=1", { waitUntil: "networkidle" });
   const authCopy = await authPage.evaluate(() => window.CASA_UI_COPY.admin.authentication);

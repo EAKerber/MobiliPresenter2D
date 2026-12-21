@@ -3551,9 +3551,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1140",
           "sha": "d9b4c3f0b629a96f0f9fe7b1e48d88404749652e",
           "detail": "A #1140 integrou o isolamento do carregamento por sessão no buffer development. Os testes de navegador e de autorização passaram no head exato. O ajuste de tela cheia da #1137 está em main."
+        },
+        {
+          "source": "tests/admin-hierarchy-browser.cjs",
+          "sha": "d9b4c3f0b629a96f0f9fe7b1e48d88404749652e",
+          "detail": "O Chromium local confirmou troca de sessão com resposta antiga inválida chegando depois da nova, sem substituir o editor atual. Foram feitas duas leituras independentes. Nenhuma captura foi mantida."
         }
       ],
-      "nextAction": "Continuar a revisão dos controladores prioritários por classe e avaliar a promoção seletiva do isolamento de sessão."
+      "nextAction": "Continuar os demais controladores prioritários por classe. Avaliar a promoção seletiva do isolamento de sessão em lote com a próxima mudança de produto."
     },
     {
       "order": 59,
@@ -7024,12 +7029,12 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "app/admin/admin.js",
@@ -7124,9 +7129,14 @@
           "source": "GitHub Actions runs 50775805472, 50783199688, 50781252049 e 50782747378",
           "sha": "bde6e96b5c749aa71ce6525c44aa0ba431e0472c",
           "detail": "A projeção de readback voltou a passar no snapshot hospedado. A higiene voltou a excluir somente heads integrados com readback PASS após reconhecer a regra exata de tags. A causa histórica de WebKit segue desconhecida."
+        },
+        {
+          "source": "Product PRs #1135, #1139, #1140 e #1142; runs 50775805472 e 50791312811",
+          "sha": "ef8452378a2d75c9c663de7346da670148846c3f",
+          "detail": "As falhas recorrentes de projeção e higiene foram diagnosticadas e corrigidas. Na #1140, o teste textual obsoleto e a identidade sintética sem e-mail receberam correções específicas. As causas históricas de WebKit e da primeira falha de teclado permanecem intermittent_unresolved, com coleta de geometria e estado definida para novas ocorrências. Os gates exatos e os readbacks aplicáveis passaram."
         }
       ],
-      "nextAction": "Classificar novas falhas por SHA e causa; manter a falha histórica de WebKit sem causa confirmada."
+      "nextAction": "Manter a triagem por SHA, job, fixture e navegador. Se WebKit ou teclado voltar a falhar, preservar a prova da primeira falha e classificar a causa; a homologação de produto segue nos IDs correspondentes."
     },
     {
       "order": 115,
@@ -7248,7 +7258,7 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -7283,9 +7293,14 @@
           "source": "tools/branch_hygiene_apply.py",
           "sha": "cf6add5a95545a4fd2eeb37c92d212a03af4fbb2",
           "detail": "O lote vigente tem reservation, intent, done e applied verificáveis e nenhum pin vivo. O executor candidato também rejeita pins presentes em versões anteriores do manifesto, mesmo com outra onda. A suíte local passou 96 testes. A promoção ao executor de main permanece necessária."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1142",
+          "sha": "ef8452378a2d75c9c663de7346da670148846c3f",
+          "detail": "A proteção contra pins históricos foi integrada ao executor de main pela #1142. A suíte de main passou 98 testes e a higiene pós-merge 50791312811 retornou DELETED e readback PASS para a branch da PR. O manifesto não mudou."
         }
       ],
-      "nextAction": "Promover seletivamente o executor validado e confirmar os gates de main antes de considerar a obrigação concluída."
+      "nextAction": "Preservar a proteção e os recibos. A série de retirement de development permanece separada e sem workflow ativo; reavaliar a identidade de pins se for reativada."
     },
     {
       "order": 118,
