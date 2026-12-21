@@ -97,6 +97,8 @@ if (header) {
     });
 
     function render(user, { loading = false, lookupFailed = false } = {}) {
+      const focusedLink = privateLinks.contains(document.activeElement) ? document.activeElement : null;
+      const focusedHref = focusedLink?.getAttribute("href");
       if (activeUser !== user) {
         logoutStatus.hidden = true;
         logoutStatus.textContent = "";
@@ -138,6 +140,10 @@ if (header) {
       }
       const publicGroup = addGroup(copy("navigation.privateMenu.publicPages", "Páginas públicas"), privateLinks, "private-menu__links");
       for (const [href, label] of publicPages) publicGroup.append(makeLink(href, label));
+      if (focusedLink && !menu.hidden) {
+        const replacement = [...privateLinks.querySelectorAll("a")].find(link => link.getAttribute("href") === focusedHref);
+        (replacement || toggle).focus({ preventScroll: true });
+      }
     }
 
     function setOpen(open, restoreFocus = false) {

@@ -3586,9 +3586,19 @@
           "source": "app/admin/admin.js e tests/admin-v5-save-browser.cjs",
           "sha": "0ed703c5a1bc83f062e67571d2226057994f7179",
           "detail": "A nova regressão reproduziu uma tentativa de recuperação que reabria a identidade antiga após sair. A resposta é descartada quando a geração muda; Chromium confirmou login visível e editor fechado. Fluxo V5 completo passou com dados sintéticos."
+        },
+        {
+          "source": "app/core/private-navigation.js + tests/private-menu-logout-browser.cjs",
+          "sha": "d9c6a91e5243f4245618960c2b9bc3ef9e9d25ce",
+          "detail": "Chromium reproduziu perda de foco durante reconstrução assíncrona do menu privado. A correção preserva o link equivalente ou retorna ao botão quando o destino desaparece. Configurador, Admin e Gerenciar acessos passaram com identidade sintética. Revisão assistiva real permanece pendente."
+        },
+        {
+          "source": "Product PR #1152; Netlify production 6b29282602c9ea028d1b1779",
+          "sha": "075d5b59b122a6bd8ffb2924295ef89eaa540f1f",
+          "detail": "A correção de identidade obsoleta do Admin passou na integração e o deploy de produção está READY no SHA integrado. A prova de sessão local não demonstra autenticação hospedada."
         }
       ],
-      "nextAction": "Continuar os demais controladores prioritários por classe. Avaliar a promoção seletiva do isolamento de sessão em lote com a próxima mudança de produto."
+      "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."
     },
     {
       "order": 59,
@@ -4196,9 +4206,14 @@
           "detail": [
             "Chromium local verificou rejeição da API de tela cheia em Início e Como funciona. O aviso acessível é exibido e limpo na mudança de estado, mantendo aria-pressed=false fora de tela cheia. A revisão com tecnologia assistiva real permanece pendente."
           ]
+        },
+        {
+          "source": "app/core/private-navigation.js + tests/private-menu-logout-browser.cjs",
+          "sha": "d9c6a91e5243f4245618960c2b9bc3ef9e9d25ce",
+          "detail": "Chromium reproduziu perda de foco durante reconstrução assíncrona do menu privado. A correção preserva o link equivalente ou retorna ao botão quando o destino desaparece. Configurador, Admin e Gerenciar acessos passaram com identidade sintética. Revisão assistiva real permanece pendente."
         }
       ],
-      "nextAction": "Keep partial pending assistive-technology review of announcement, order and focus in priority states."
+      "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
     },
     {
       "order": 72,
@@ -5828,6 +5843,11 @@
           "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
           "sha": "b7ef5f1f08ee14e3a66922dac2144e2ccc3f6966",
           "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
+        },
+        {
+          "source": "Product PR #1150; Netlify production 6b29260c2292cec37f786239",
+          "sha": "f317b28f56f4fe67f441773ac96f51a9698ce5a3",
+          "detail": "Redimensionamento móvel interrompido e ponteiro secundário foram corrigidos e publicados. O teste local usa eventos determinísticos para verificar captura, cancelamento e restauração. Deploy READY no SHA integrado."
         }
       ],
       "nextAction": "Geometria e foco foram promovidos em #1012 e CSSOM de acabamentos em #1014. Validar o gate de pintura no head exato antes da promoção seletiva."
