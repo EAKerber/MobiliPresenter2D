@@ -4037,6 +4037,11 @@
           "source": "Bounded HTTP publication and access request body regression",
           "sha": "455d6b1e7bd27b34347b05862a6907163395fffd",
           "detail": "The shared HTTP reader enforces the byte limit while consuming the stream, including absent or incorrect length headers. Configuration PUT retains the 64 KiB limit; access JSON retains its 4 KiB default. Local boundary, V5 CAS and endpoint safety tests passed. Hosted validation remains separate."
+        },
+        {
+          "source": "HTTP stream decoding and cancellation regression",
+          "sha": "c137e47ac7ba71645e15b1d94ca94673a295f6f2",
+          "detail": "The bounded reader rejects malformed UTF-8 and returns promptly even if the producer does not finish cancellation. The configuration endpoint test verifies oversized streams are cancelled before storage access. Local stream and V5 boundary tests passed."
         }
       ],
       "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
@@ -4114,6 +4119,11 @@
           "source": "Bounded HTTP publication and access request body regression",
           "sha": "455d6b1e7bd27b34347b05862a6907163395fffd",
           "detail": "The shared HTTP reader enforces the byte limit while consuming the stream, including absent or incorrect length headers. Configuration PUT retains the 64 KiB limit; access JSON retains its 4 KiB default. Local boundary, V5 CAS and endpoint safety tests passed. Hosted validation remains separate."
+        },
+        {
+          "source": "HTTP stream decoding and cancellation regression",
+          "sha": "c137e47ac7ba71645e15b1d94ca94673a295f6f2",
+          "detail": "The bounded reader rejects malformed UTF-8 and returns promptly even if the producer does not finish cancellation. The configuration endpoint test verifies oversized streams are cancelled before storage access. Local stream and V5 boundary tests passed."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
@@ -6629,6 +6639,11 @@
           "source": "Product local mini-scene pointer lifecycle regression",
           "sha": "c1342a67fc219c2cbcc9f01781a79fa437a46e0c",
           "detail": "The mobile browser suite now checks lost pointer capture without committing stale coordinates. Local Chrome passed against the validated synthetic V5 fixture. No historical flaky cause is inferred."
+        },
+        {
+          "source": "HTTP stream decoding and cancellation regression",
+          "sha": "c137e47ac7ba71645e15b1d94ca94673a295f6f2",
+          "detail": "The bounded reader rejects malformed UTF-8 and returns promptly even if the producer does not finish cancellation. The configuration endpoint test verifies oversized streams are cancelled before storage access. Local stream and V5 boundary tests passed."
         }
       ],
       "nextAction": "Validar o head integrado e usar os artefatos de falha para classificar novas ocorrências; preservar as causas históricas desconhecidas."

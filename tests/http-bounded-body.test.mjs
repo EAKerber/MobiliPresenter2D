@@ -35,3 +35,19 @@ test("stream errors fail closed", async () => {
   const request = new Request("https://example.invalid", { method: "POST", body, duplex: "half" });
   assert.deepEqual(await readBoundedText(request, 100), { ok: false, status: 400 });
 });
+
+test("invalid UTF-8 is rejected rather than changing authored content", async () => {
+  const bytes = Uint8Array.from([123, 34, 120, 34, 58, 34, 255, 34, 125]);
+  assert.deepEqual(await readJson(streamed([bytes]).request), { ok: false, status: 400 });
+});
+
+test("oversized streams are cancelled without waiting for the producer", async () => {
+  let cancelled = false;
+  const body = new ReadableStream({
+    start(controller) { controller.enqueue(new Uint8Array(5)); },
+    cancel() { cancelled = true; return new Promise(() => {}); }
+  });
+  const request = new Request("https://example.invalid", { method: "POST", body, duplex: "half" });
+  assert.deepEqual(await readBoundedText(request, 4), { ok: false, status: 413 });
+  assert.equal(cancelled, true);
+});

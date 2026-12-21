@@ -34,7 +34,7 @@ export async function readBoundedText(request, maximumBytes) {
   if (declaredLength > maximumBytes) return { ok: false, status: 413 };
   if (!request.body) return { ok: true, text: "" };
   const reader = request.body.getReader();
-  const decoder = new TextDecoder();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
   let bytes = 0;
   let text = "";
   try {
@@ -43,7 +43,7 @@ export async function readBoundedText(request, maximumBytes) {
       if (done) break;
       bytes += value.byteLength;
       if (bytes > maximumBytes) {
-        await reader.cancel().catch(() => {});
+        void reader.cancel().catch(() => {});
         return { ok: false, status: 413 };
       }
       text += decoder.decode(value, { stream: true });
