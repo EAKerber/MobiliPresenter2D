@@ -324,6 +324,7 @@ async function verifyHeroVideoRecovery(browser, origin) {
       record.target = { getIframe: () => frame, playVideo: () => {},
         destroy: () => { record.destroyed = true; frame.remove(); } };
       window.__m2dHeroPlayers.push(record);
+      return record.target;
     }}; window.onYouTubeIframeAPIReady();`;
   for (const failFirstLoad of [false, true]) {
     const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
@@ -374,6 +375,25 @@ async function verifyHeroVideoRecovery(browser, origin) {
         oldPlayer.events.onStateChange({ target: oldPlayer.target, data: 1 });
       });
       assert.equal(await page.locator("#heroPhoneMedia.is-playing iframe").count(), 1, "late callbacks cannot alter the retry");
+      await page.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        const previous = window.__m2dHeroPlayers[1];
+        previous.events.onStateChange({ target: previous.target, data: 1 });
+      });
+      assert.deepEqual(await page.evaluate(() => ({
+        frames: document.querySelectorAll("#heroPhoneMedia iframe").length,
+        playing: document.querySelector("#heroPhoneMedia").classList.contains("is-playing"),
+        disabled: document.querySelector("#heroPhonePoster").disabled,
+        destroyed: window.__m2dHeroPlayers[1].destroyed
+      })), { frames: 0, playing: false, disabled: false, destroyed: true },
+      "a cached page stops playback and ignores old callbacks");
+      await poster.click();
+      await page.waitForFunction(() => window.__m2dHeroPlayers?.length === 3);
+      await page.evaluate(() => {
+        const current = window.__m2dHeroPlayers[2];
+        current.events.onStateChange({ target: current.target, data: 1 });
+      });
+      assert.equal(await page.locator("#heroPhoneMedia.is-playing iframe").count(), 1, "playback can restart after restoration");
       assert.equal(apiLoads, failFirstLoad ? 2 : 1, "the API is loaded only as needed");
     } finally {
       await page.close();
@@ -383,7 +403,7 @@ async function verifyHeroVideoRecovery(browser, origin) {
 }
 
 // A silent API or player must release the poster and allow another attempt.
-async function verifySilentHeroRecovery(browser, origin) {
+async function verifySilentHeroRecovery(browser, origin, leaveWhileLoading = false) {
   const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
   let loads = 0;
   try {
@@ -418,7 +438,10 @@ async function verifySilentHeroRecovery(browser, origin) {
     const poster = page.locator("#heroPhonePoster");
     await poster.click();
     await page.waitForFunction(() => Boolean(window.__m2dTimeouts[12000]));
-    await page.evaluate(() => window.__m2dTimeouts[12000]());
+    await page.evaluate((leave) => {
+      if (leave) window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      else window.__m2dTimeouts[12000]();
+    }, leaveWhileLoading);
     await page.waitForFunction(() => !document.querySelector("#heroPhonePoster").disabled);
     assert.equal(await page.locator("#casaYouTubeIframeApi").count(), 0, "stalled API is removed");
     await poster.click();
@@ -448,6 +471,7 @@ async function main() {
   try {
     await verifyHeroVideoRecovery(browser, origin);
     await verifySilentHeroRecovery(browser, origin);
+  await verifySilentHeroRecovery(browser, origin, true);
     await verifyHeroActionHover(browser, origin);
     for (const width of [390, 516, 1024, 1366]) {
       const page = await browser.newPage({

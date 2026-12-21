@@ -73,6 +73,9 @@
     let playerRequested = false;
     let playerAttempt = 0;
     let playbackTimeout = null;
+    let activePlayer = null;
+    let activeFrame = null;
+    let cancelApiLoad = null;
 
     function loadYouTubeIframeApi() {
       if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
@@ -84,6 +87,7 @@
         script.src = "https://www.youtube.com/iframe_api";
         script.async = true;
         const cleanup = () => {
+          cancelApiLoad = null;
           window.clearTimeout(timeout);
           if (window.onYouTubeIframeAPIReady === onReady) window.onYouTubeIframeAPIReady = previousReady;
           script.remove();
@@ -102,6 +106,7 @@
           else fail();
         };
         const timeout = window.setTimeout(fail, 12000);
+        cancelApiLoad = fail;
         window.onYouTubeIframeAPIReady = onReady;
         script.addEventListener("error", fail, { once: true });
         document.head.append(script);
@@ -149,6 +154,7 @@
       });
       iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?" + params.toString();
       media.append(iframe);
+      activeFrame = iframe;
 
       let youtubePlayer = null;
       function failPlayer(event) {
@@ -160,6 +166,8 @@
         const target = event && event.target;
         try { if (target && typeof target.destroy === "function") target.destroy(); } catch (_) {}
         iframe.remove();
+        activePlayer = null;
+        activeFrame = null;
       }
 
       // Some blocked or stalled embeds never emit an error or PLAYING.
@@ -175,7 +183,22 @@
             onError: failPlayer
           }
         });
+        activePlayer = youtubePlayer;
       }).catch(failPlayer);
+    });
+
+    window.addEventListener("pagehide", () => {
+      // A cached page can return with its listeners intact. Stop playback and
+      // invalidate pending callbacks before the document leaves the screen.
+      ++playerAttempt;
+      window.clearTimeout(playbackTimeout);
+      playbackTimeout = null;
+      cancelApiLoad?.();
+      try { activePlayer?.destroy(); } catch (_) {}
+      activeFrame?.remove();
+      activePlayer = null;
+      activeFrame = null;
+      restorePoster();
     });
 
     const fullscreen = document.getElementById("heroPhoneFullscreen");
