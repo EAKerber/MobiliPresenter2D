@@ -2366,7 +2366,7 @@ async function requestPublication(options) {
 
 function beginAdminView(user) {
   const runId = ++adminViewRun;
-  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : null) : null;
+  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
   if (adminBootstrapSession.select(owner)) {
     priceBook = null;
     catalogPricing = null;
