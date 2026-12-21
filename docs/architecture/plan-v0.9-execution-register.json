@@ -3928,6 +3928,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/workflows/branch-hygiene-bounded.yml",
+          "sha": "5ee1c8e9e1463aec72e154da8c1c4108be82ce29",
+          "detail": [
+            "The #1128 push exposed an invalid workflow indentation. The corrected upload settings now reside within the respective with blocks, and the regression checks step boundaries and parent mappings. The earlier local check missed this startup failure."
+          ]
+        },
+        {
           "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
           "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
           "detail": [
@@ -6938,6 +6945,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": ".github/workflows/branch-hygiene-bounded.yml",
+          "sha": "5ee1c8e9e1463aec72e154da8c1c4108be82ce29",
+          "detail": [
+            "The #1128 push exposed an invalid workflow indentation. The corrected upload settings now reside within the respective with blocks, and the regression checks step boundaries and parent mappings. The earlier local check missed this startup failure."
+          ]
+        },
+        {
           "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
           "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
           "detail": [
@@ -7015,6 +7029,13 @@
       "technicalValidation": "partial",
       "approvalPublication": "partial",
       "evidence": [
+        {
+          "source": ".github/workflows/branch-hygiene-bounded.yml",
+          "sha": "5ee1c8e9e1463aec72e154da8c1c4108be82ce29",
+          "detail": [
+            "The #1128 push exposed an invalid workflow indentation. The corrected upload settings now reside within the respective with blocks, and the regression checks step boundaries and parent mappings. The earlier local check missed this startup failure."
+          ]
+        },
         {
           "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
           "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
@@ -7286,6 +7307,13 @@
       "technicalValidation": "not_applicable",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": ".github/workflows/branch-hygiene-bounded.yml",
+          "sha": "5ee1c8e9e1463aec72e154da8c1c4108be82ce29",
+          "detail": [
+            "The #1128 push exposed an invalid workflow indentation. The corrected upload settings now reside within the respective with blocks, and the regression checks step boundaries and parent mappings. The earlier local check missed this startup failure."
+          ]
+        },
         {
           "source": ".github/workflows/branch-hygiene-merged-pr-cleanup.yml",
           "sha": "4595d37cb6a2e1e44613c301ff7fee59a084e8f5",
