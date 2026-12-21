@@ -842,6 +842,31 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.deepEqual(reorderErrors, [], "Services order fixture has no console/page errors");
   await reorderPage.close();
 
+  // Duplicate claimed group owners must fail before the renderer moves any sections.
+  const duplicatePage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined});
+  await duplicatePage.route("**/config/**", async (route) => {
+    if (!route.request().isNavigationRequest()) return route.continue();
+    const response = await route.fetch();
+    let html = await response.text();
+    for (const slot of ["cabinet-finishes", "stone"]) {
+      const original = `data-flow-group-slot="${slot}"`;
+      assert.ok(html.includes(original), `fixture contains ${slot} group slot`);
+      html = html.replace(original, `${original} data-flow-group-shell="cabinet-finishes"`);
+    }
+    await route.fulfill({response, body: html});
+  });
+  await duplicatePage.route("**/api/buyer-configuration", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    await route.fulfill({status: 200, contentType: "application/json",
+      body: JSON.stringify(projectFixtureToV5Buyer(sourceConfiguration))});
+  });
+  await duplicatePage.goto(targetUrl, {waitUntil: "domcontentloaded", timeout: 15000});
+  await duplicatePage.waitForFunction(() => window.CASA_EM_MODULOS_DEBUG?.getFlowLayoutErrors);
+  assert.ok((await duplicatePage.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getFlowLayoutErrors()))
+    .some((error) => error.code === "duplicate-group-binding" && error.groupId === "cabinet-finishes"),
+  "duplicate group owners are reported");
+  await duplicatePage.close();
+
   const withoutAdditionalServices = structuredClone(sourceConfiguration);
   const servicesStage = withoutAdditionalServices.stages.find((stage) => (stage.kind || stage.id) === "services");
   assert.ok(servicesStage, "negative fixture has Services stage");
