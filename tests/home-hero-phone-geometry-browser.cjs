@@ -58,7 +58,7 @@ for (const [html, label] of [[canonicalHtml, "canonical root page"], [publishedH
   assert.doesNotMatch(html, /hero-phone-controls|heroPhonePlayToggle/, label + " must use native YouTube controls");
 }
 for (const [html, label] of [[canonicalHtml, "canonical home page"], [publishedHtml, "published home page"], [canonicalHowHtml, "canonical how-it-works page"], [publishedHowHtml, "published how-it-works page"]]) {
-  assert.match(html, /\/core\/public-video-fullscreen\.js\?v=public-video-fullscreen-v2/, label + " must load the shared fullscreen controller");
+  assert.match(html, /\/core\/public-video-fullscreen\.js\?v=public-video-fullscreen-v3/, label + " must load the shared fullscreen controller");
 }
 
 const landingJs = fs.readFileSync(path.join(appRoot, "landing", "landing.js"), "utf8");
@@ -140,7 +140,7 @@ async function fullscreenCopyTransition(page, buttonSelector, targetSelector) {
 }
 
 async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
-  return page.evaluate(({ buttonSelector, targetSelector }) => {
+  return page.evaluate(async ({ buttonSelector, targetSelector }) => {
     const button = document.querySelector(buttonSelector);
     const target = document.querySelector(targetSelector);
     let requested = null;
@@ -158,6 +158,7 @@ async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
       get: () => null
     });
     button.click();
+    await Promise.resolve();
     const entered = requested === target;
     Object.defineProperty(document, "fullscreenElement", {
       configurable: true,
@@ -165,6 +166,7 @@ async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
     });
     document.dispatchEvent(new Event("fullscreenchange"));
     button.click();
+    await Promise.resolve();
     Object.defineProperty(document, "fullscreenElement", {
       configurable: true,
       get: () => null
@@ -177,6 +179,35 @@ async function fullscreenButtonActions(page, buttonSelector, targetSelector) {
       restoredPressed: button.getAttribute("aria-pressed")
     };
   }, { buttonSelector, targetSelector });
+}
+
+async function verifyFullscreenFailure(page, buttonSelector, targetSelector) {
+  const result = await page.evaluate(async ({ buttonSelector, targetSelector }) => {
+    const button = document.querySelector(buttonSelector);
+    const target = document.querySelector(targetSelector);
+    const original = Object.getOwnPropertyDescriptor(target, "requestFullscreen");
+    const fullscreen = Object.getOwnPropertyDescriptor(document, "fullscreenElement");
+    Object.defineProperty(document, "fullscreenElement", { configurable: true, get: () => null });
+    Object.defineProperty(target, "requestFullscreen", {
+      configurable: true, value: () => Promise.reject(new Error("permission denied"))
+    });
+    try {
+      button.click();
+      await Promise.resolve();
+      const status = target.querySelector('[role="status"]');
+      const failure = status.textContent;
+      const pressed = button.getAttribute("aria-pressed");
+      document.dispatchEvent(new Event("fullscreenchange"));
+      return { failure, pressed, cleared: status.textContent, expected: window.CASA_UI_COPY.video.fullscreen.failure };
+    } finally {
+      if (original) Object.defineProperty(target, "requestFullscreen", original);
+      else delete target.requestFullscreen;
+      if (fullscreen) Object.defineProperty(document, "fullscreenElement", fullscreen);
+      else delete document.fullscreenElement;
+    }
+  }, { buttonSelector, targetSelector });
+  assert.deepEqual(result, { failure: result.expected, pressed: "false", cleared: "", expected: result.expected });
+  assert.ok(result.expected);
 }
 
 async function fullscreenKeyboardActions(page, buttonSelector, targetSelector) {
@@ -368,6 +399,7 @@ async function main() {
         assert.deepEqual(fullscreenLabels.close, { label: fullscreenLabels.copy.close, title: fullscreenLabels.copy.close, pressed: "true" }, context + " close fullscreen label");
         assert.deepEqual(fullscreenLabels.reopened, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, context + " restored fullscreen label");
         if (width === 390) {
+          await verifyFullscreenFailure(page, "#heroPhoneFullscreen", ".hero-phone-player");
           assert.deepEqual(await fullscreenButtonActions(page, "#heroPhoneFullscreen", ".hero-phone-player"), {
             entered: true, exited: true, restoredLabel: fullscreenLabels.copy.open, restoredPressed: "false"
           }, context + " shared fullscreen button actions");
@@ -533,6 +565,7 @@ async function main() {
       assert.deepEqual(fullscreenLabels.open, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, "How it works open fullscreen label");
       assert.deepEqual(fullscreenLabels.close, { label: fullscreenLabels.copy.close, title: fullscreenLabels.copy.close, pressed: "true" }, "How it works close fullscreen label");
       assert.deepEqual(fullscreenLabels.reopened, { label: fullscreenLabels.copy.open, title: fullscreenLabels.copy.open, pressed: "false" }, "How it works restored fullscreen label");
+      await verifyFullscreenFailure(howPage, "#howVideoFullscreen", ".video-embed");
       assert.deepEqual(await fullscreenButtonActions(howPage, "#howVideoFullscreen", ".video-embed"), {
         entered: true, exited: true, restoredLabel: fullscreenLabels.copy.open, restoredPressed: "false"
       }, "How it works shared fullscreen button actions");
