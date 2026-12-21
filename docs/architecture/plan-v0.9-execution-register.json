@@ -3101,6 +3101,11 @@
           "source": "GitHub Actions on the exact development head: VIS-002 run #14 (47020552836) and public semantic contrast run #12 (47020552722)",
           "sha": "9495a15d464f6e21449ced13452893bd2fe5924f",
           "detail": "Both audits completed successfully on development@9495a15 after adding app/styles.css to each workflow's path filter. VIS-002 logged PASS for all 24 route/viewport/theme/engine contexts (3 public routes × 2 widths × 2 themes × 2 engines) and completed with 10 scoped approved consumers. The semantic audit reported 36 scenarios, 48 approved checks, 424 pass, 0 candidate regressions, 32 unverified, and 0 missing; artifact public-contrast-semantic (ID 15677984189, SHA-256 df1a7e52c053ac00edfe2996a6a3b6db7e760b0a821309d8ca5f58354ba09622). The 32 unverified pairs remain explicit uncertainty, not confirmed failures; the gates do not claim full-site compliance. No product CSS was changed, so no candidate visual change was authorized or published."
+        },
+        {
+          "source": "app/ui-theme.css; tests/ui-theme-focus-token-contract.cjs",
+          "sha": "e9b1ec33415401bb04bc298e83cebcf58740bcb0",
+          "detail": "Dark public gold and focus tokens move slightly toward yellow. Local luminance checks retain or improve contrast against four dark surfaces. Browser and contextual visual approval remain separate; other contrast contexts are unchanged."
         }
       ],
       "nextAction": "Carry the scoped result into the G2/G3 crosswalk. Preserve the 32 unverified contexts as uncertainty; revisit them only if scope or an authorized CSS candidate changes. Keep main unknown until separately gated and authorized."
@@ -5821,9 +5826,14 @@
           "source": "Product PR #1034; price breakdown catalog and Buyer browser",
           "sha": "892f6602c598688ed63432bd9c09df221f9ac066",
           "detail": "Selective main integration of the module price breakdown catalog and Buyer assertion. The exact-head gates and local browser passed; the public runtime source matched after deployment. Authored product values remain data-backed. Broader localization coverage stays partial."
+        },
+        {
+          "source": "app/how-it-works/how-it-works.js; app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "0a9efb47f498315f138c956669ec1a238214af3c",
+          "detail": "The six public economy panels now reuse catalog headings and descriptions; Home mini-benefits use the catalog. Local interactive tests verify each panel and the named Home labels. Other dynamic consumers remain open."
         }
       ],
-      "nextAction": "Continue the remaining dynamic Configurator component families with their own semantic sources and consumers."
+      "nextAction": "Validate this public consumer family on the exact PR head; continue remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 106,
@@ -6255,9 +6265,14 @@
           "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
           "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
           "detail": "Local compiler, catalog contract and source-authority tests verify the migrated public family and unchanged generated HTML. Other consumer families and locales remain open."
+        },
+        {
+          "source": "app/how-it-works/how-it-works.js; app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "0a9efb47f498315f138c956669ec1a238214af3c",
+          "detail": "Local catalog and controller tests cover six public economy panels and Home mini-benefits, including expanded/collapsed state. The deterministic inventory was refreshed; other locales remain open."
         }
       ],
-      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Validate this public consumer family on the exact PR head; continue remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 108,
@@ -6354,9 +6369,14 @@
           "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
           "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
           "detail": "Local reconciliation identifies the four public pages as a migrated family, including accessible names and metadata. This is a scoped candidate; remaining dynamic text and alternate locales still need classification."
+        },
+        {
+          "source": "app/how-it-works/how-it-works.js; app/landing/landing.js; tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "0a9efb47f498315f138c956669ec1a238214af3c",
+          "detail": "Public interactive explanations and Home mini-benefits are classified as fixed editorial UI. The source inventory and local consumer checks cover this family only."
         }
       ],
-      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
+      "nextAction": "Validate this public consumer family on the exact PR head; continue remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 110,
