@@ -6853,6 +6853,13 @@
           "source": "HTTP stream decoding and cancellation regression",
           "sha": "c137e47ac7ba71645e15b1d94ca94673a295f6f2",
           "detail": "The bounded reader rejects malformed UTF-8 and returns promptly even if the producer does not finish cancellation. The configuration endpoint test verifies oversized streams are cancelled before storage access. Local stream and V5 boundary tests passed."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs; GitHub Actions 50744617461 attempt 1/2",
+          "sha": "052b7a2aa44d6dd6c5fd8d9b8505c20b23c0a789",
+          "detail": [
+            "WebKit falhou uma vez na geometria de /about/ dark 1366 no mesmo deploy imutável e passou na segunda tentativa. Causa não confirmada. O teste aguarda folhas e fontes e registra coordenadas na falha sem alterar tolerância. Chromium local: 12 medições aprovadas."
+          ]
         }
       ],
       "nextAction": "Validar o head integrado e usar os artefatos de falha para classificar novas ocorrências; preservar as causas históricas desconhecidas."

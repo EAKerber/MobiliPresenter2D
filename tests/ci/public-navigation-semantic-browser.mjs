@@ -397,6 +397,14 @@ for(const [engineName,engine] of ENGINES){
               `Tema: ${current} (próximo: ${next})`,id+` ${mode} theme title`);
           };
           await assertThemeAccessibleCopy(theme);
+          // Stylesheets and fonts can finish at different times on hosted WebKit.
+          // Measure the settled layout without changing the geometry contract.
+          await page.waitForFunction(() => [...document.querySelectorAll('link[rel="stylesheet"]')]
+            .every(link => Boolean(link.sheet)), null, {timeout:10000});
+          await page.evaluate(async () => {
+            await document.fonts.ready;
+            await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          });
           // The shared control is inserted at DOMContentLoaded while the page
           // stylesheet may still be loading. Wait for its 44px header rule
           // before measuring the rendered hit target; keep the geometry gate.
@@ -499,7 +507,7 @@ for(const [engineName,engine] of ENGINES){
                 id+" theme control stays immediately before the menu");
             }else{
               assert.ok(Math.abs(controlGeometry.headerRight-controlGeometry.themeRight-controlGeometry.expectedInset)<=2,
-                id+" wide theme control stays at the established right inset");
+                id+" wide theme control stays at the established right inset; "+JSON.stringify(controlGeometry));
             }
             const labelVisible=await page.locator("[data-ui-theme-toggle] .ui-theme-toggle__label-short")
               .evaluate(el=>getComputedStyle(el).display!=="none");
