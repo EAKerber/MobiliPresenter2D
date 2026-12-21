@@ -2612,6 +2612,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/private-navigation.js and tests/private-menu-logout-browser.cjs",
+          "sha": "f00edaf179f0a3237a07f46fd0989555a1a4e9e0",
+          "detail": "Private menu distinguishes a failed Identity lookup from a confirmed anonymous session. Valid scoped invitations still work without Identity; failed lookups offer retry. Local regression covers the session outcomes; hosted sessions remain unverified."
+        },
+        {
           "source": "app/tools/test-published-configuration.js",
           "sha": "68936432de1431d24197c40bfce19f435367a835",
           "detail": "The shared source is unchanged after Buyer and Viewer projection. The local test checks independent configurator and Viewer visibility, Buyer revision omission and public dimension projection. Hosted authorization and persistence remain separate."
@@ -3467,6 +3472,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/private-navigation.js and tests/private-menu-logout-browser.cjs",
+          "sha": "f00edaf179f0a3237a07f46fd0989555a1a4e9e0",
+          "detail": "Private menu retains the existing retry state when Identity fails and the scoped session is unauthenticated. Browser regression covers this transition across private shells. Exact-head browser proof remains required."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1154",
           "sha": "a525b81eaf6c37fa6f50f3668b12b306c810a14d",
           "detail": "A correção de foco na navegação privada foi promovida seletivamente à main. Netlify 6b292e24fff960f0b0c03cf2 publicou este SHA em produção. A revisão mantém a cobertura parcial do ciclo de vida."
@@ -4158,6 +4168,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/private-navigation.js and tests/private-menu-logout-browser.cjs",
+          "sha": "f00edaf179f0a3237a07f46fd0989555a1a4e9e0",
+          "detail": "Added private-menu regression for provider failure with an unauthenticated scoped session, including the retry announcement and absence of private links. Unit coverage also preserves valid invitation and anonymous outcomes. Assistive technology review remains open."
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1154",
           "sha": "a525b81eaf6c37fa6f50f3668b12b306c810a14d",
