@@ -1059,7 +1059,7 @@
     const image = document.createElement("img");
     image.className = "module-detail__focus-image";
     image.src = configuredObjectAssets[entity.id]?.detailImageAsset || entity.asset;
-    image.alt = `Recorte isolado de ${product.title}`;
+    image.alt = formatDetailCopy(uiCopy("configurator.moduleDetail.focusAria", "Recorte isolado de {title}"), { title: product.title });
     image.draggable = false;
     image.style.width = `${(scene.canvas.width / bounds.width) * 100}%`;
     image.style.left = `${-(bounds.x / bounds.width) * 100}%`;

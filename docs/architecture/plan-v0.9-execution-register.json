@@ -6491,6 +6491,11 @@
           "detail": [
             "O aviso de falha de tela cheia usa a chave canônica video.fullscreen.failure nos dois consumidores. Catálogo, páginas geradas e inventário ARC-13 foram reconciliados."
           ]
+        },
+        {
+          "source": "app/app.js; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
+          "sha": "0167d6e9ef1b0406d056c19ad7c03351aed688ee",
+          "detail": "O nome acessível da imagem de detalhe do Configurador usa o catálogo pt-BR e interpola o título autoral sem alteração. O teste Chromium local verificou o alt com o título do produto; catálogo, build, manifesto e vínculo ARC-13 passaram. A cobertura integral permanece parcial."
         }
       ],
       "nextAction": "Continue remaining dynamic consumer families by semantic owner."
@@ -6835,6 +6840,11 @@
           "source": "Configurator module price breakdown catalog and existing Buyer browser fixture",
           "sha": "ae57640713bde023a49ea2aa5296dded824df368",
           "detail": "Candidate moves the module price breakdown labels, notes and allocation template into the existing pt-BR catalog, preserving rendered wording and pricing calculation. The local V5 Buyer browser selects a paid handle and verifies the module/base labels and exact allocation template using the actual rendered count and amounts. Existing browser suite passed. Commercial product labels and values remain authored data; broader localization coverage stays partial."
+        },
+        {
+          "source": "app/app.js; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
+          "sha": "0167d6e9ef1b0406d056c19ad7c03351aed688ee",
+          "detail": "O nome acessível da imagem de detalhe do Configurador usa o catálogo pt-BR e interpola o título autoral sem alteração. O teste Chromium local verificou o alt com o título do produto; catálogo, build, manifesto e vínculo ARC-13 passaram. A cobertura integral permanece parcial."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."

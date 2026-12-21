@@ -319,6 +319,8 @@ async function main() {
         await page.locator('#moduleList [data-select-entity="' + entityId + '"]').click();
         const detailImage = page.locator("#moduleDetail img.module-detail__focus-image");
         await detailImage.waitFor({ state: "attached" });
+        assert.equal(await detailImage.getAttribute("alt"), "Recorte isolado de " + authoredV5.objects[entityId].title,
+          "the focused module image names the authored product");
         assert.equal(await detailImage.getAttribute("src"), assetPaths.detailImageAsset,
           "the focused module detail renders the exact Admin-authored detailImageAsset");
         await page.locator('#moduleList [data-select-entity="' + authoredObjectId + '"]').click();
