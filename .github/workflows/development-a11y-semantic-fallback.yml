@@ -9,6 +9,7 @@ on:
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/public-image-fallback-browser.mjs'
       - 'app/core/image-fallback.js'
+      - 'app/core/ui-copy.js'
       - 'app/how-it-works/**'
       - 'architecture/pages/how-it-works.page.html'
       - '.github/workflows/development-a11y-semantic-fallback.yml'
@@ -20,6 +21,7 @@ on:
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/public-image-fallback-browser.mjs'
       - 'app/core/image-fallback.js'
+      - 'app/core/ui-copy.js'
       - 'app/how-it-works/**'
       - 'architecture/pages/how-it-works.page.html'
       - '.github/workflows/development-a11y-semantic-fallback.yml'
@@ -86,4 +88,5 @@ jobs:
           name: development-a11y-image-fallback-${{ github.run_id }}
           path: artifacts/public-image-fallback-browser/report.json
           if-no-files-found: warn
+          retention-days: 3
           retention-days: 30

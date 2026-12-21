@@ -93,7 +93,7 @@
     "excludedHtmlOccurrences": 12,
     "javascriptFilesScanned": 60,
     "inlineJavaScriptBlocksScanned": 3,
-    "javascriptSinkSites": 478,
+    "javascriptSinkSites": 479,
     "javascriptTextSourceRecords": 386,
     "javascriptTextSourceRecordsActive": 307,
     "javascriptTextSourceRecordsPassedButUnused": 7,
@@ -148,7 +148,7 @@
     },
     "excludedJavaScriptSinks": 15,
     "javascriptStaticValues": 18,
-    "javascriptDynamicOrMixedValues": 460,
+    "javascriptDynamicOrMixedValues": 461,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -157,13 +157,13 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 439,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1068,
+    "unreviewedOccurrences": 1069,
     "htmlReferenceOccurrences": 48,
     "altTextOccurrences": 39,
     "distinctExactExpressions": 843,
-    "exactExpressionDuplicateGroups": 86,
-    "exactExpressionDuplicateOccurrences": 311,
-    "exactExpressionOccurrencesBeyondFirst": 225,
+    "exactExpressionDuplicateGroups": 87,
+    "exactExpressionDuplicateOccurrences": 313,
+    "exactExpressionOccurrencesBeyondFirst": 226,
     "distinctExactStaticValues": 443,
     "exactStaticValueDuplicateGroups": 55,
     "exactStaticValueDuplicateOccurrences": 220,
@@ -15929,7 +15929,7 @@
         "/",
         "/how-it-works/"
       ],
-      "sourceSha256": "71250a2e73b06817331df7b1e41e3b8bdec96d5a7cfbb8090300dcff34458c6e",
+      "sourceSha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43",
       "id": "3bb1183200f384db"
     },
     {
@@ -15955,7 +15955,7 @@
         "/",
         "/how-it-works/"
       ],
-      "sourceSha256": "71250a2e73b06817331df7b1e41e3b8bdec96d5a7cfbb8090300dcff34458c6e",
+      "sourceSha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43",
       "id": "5a67768626663242"
     },
     {
@@ -15978,17 +15978,17 @@
         "/",
         "/how-it-works/"
       ],
-      "sourceSha256": "71250a2e73b06817331df7b1e41e3b8bdec96d5a7cfbb8090300dcff34458c6e",
+      "sourceSha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43",
       "id": "871bb37f6fc241cf"
     },
     {
       "source": "app/core/image-fallback.js",
       "line": 38,
-      "column": 9,
+      "column": 20,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
       "attribute": "aria-label",
-      "expression": "label ? label + \": \" + alt : alt",
+      "expression": "label + \": \" + alt",
       "value": null,
       "literalSegments": [
         ": "
@@ -16004,8 +16004,31 @@
         "/",
         "/how-it-works/"
       ],
-      "sourceSha256": "71250a2e73b06817331df7b1e41e3b8bdec96d5a7cfbb8090300dcff34458c6e",
-      "id": "69d3664932387e14"
+      "sourceSha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43",
+      "id": "f4e28c47f8af6f30"
+    },
+    {
+      "source": "app/core/image-fallback.js",
+      "line": 38,
+      "column": 82,
+      "kind": "javascript-sink",
+      "sink": "call:setAttribute",
+      "attribute": "aria-label",
+      "expression": "alt",
+      "value": null,
+      "literalSegments": [],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "accessibility-text"
+      ],
+      "owner": "shared-runtime",
+      "routeConsumers": [
+        "/",
+        "/how-it-works/"
+      ],
+      "sourceSha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43",
+      "id": "343ef21a3dfefaa5"
     },
     {
       "source": "app/core/private-navigation.js",
@@ -51747,7 +51770,7 @@
     },
     {
       "path": "app/core/image-fallback.js",
-      "sha256": "71250a2e73b06817331df7b1e41e3b8bdec96d5a7cfbb8090300dcff34458c6e"
+      "sha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43"
     },
     {
       "path": "app/core/item-capabilities.js",

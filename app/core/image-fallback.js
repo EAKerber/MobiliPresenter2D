@@ -35,7 +35,7 @@
         const label = status.textContent.trim();
         description.textContent = alt;
         fallback.setAttribute("role", "img");
-        fallback.setAttribute("aria-label", label ? label + ": " + alt : alt);
+        if (label) fallback.setAttribute("aria-label", label + ": " + alt); else fallback.setAttribute("aria-label", alt);
         image.hidden = true;
         fallback.hidden = false;
         // Some compact cards need an internal scroll area for the full alt text.
