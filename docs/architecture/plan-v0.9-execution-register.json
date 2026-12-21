@@ -3086,6 +3086,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1091",
+          "sha": "6f0d416e5234533740ab2a472c3a989c6e011f89",
+          "detail": "O dourado escuro foi promovido seletivamente com contraste igual ou superior nas superfícies testadas. O gate de navegador e as verificações de matiz passaram. Netlify 6b289cd053397e161ed18e7d está READY neste SHA. A prova é contextual e não encerra a revisão de todas as famílias visuais."
+        },
+        {
           "source": "app/landing/landing.css",
           "sha": "9bf2bf06a7a6117e40e57c5ca6b985caa761cec2",
           "detail": "Scoped public Home CTA: the entrance animation now releases transform after completion so the existing declared hover translation applies. No shared state rules, colors or layout were redesigned. Historical G3 identified the collision; this is not universal visual approval."
@@ -4268,6 +4273,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1090",
+          "sha": "61bab5054ace1b33df855d700e4c54b35c533edb",
+          "detail": "A promoção seletiva da validação de alocação passou nos 11 checks pós-merge. O deploy de produção 6b289b08d9fb9822790eac70 está READY no SHA indicado. A regressão local verifica divergências do denominador nos dois sentidos. Não houve escrita de dados hospedados."
+        },
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1088",
           "sha": "4a0f3f1e2e5c68655354e67f2109af32689c6aba",
@@ -6803,6 +6813,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50720503242",
+          "sha": "61bab5054ace1b33df855d700e4c54b35c533edb",
+          "detail": "A higiene pós-merge iniciou e concluiu com sucesso após #1090. O plano não tinha candidatos autorizados para exclusão; a descoberta de development permaneceu somente leitura. Nenhuma referência foi removida por esta verificação."
+        },
         {
           "source": "ADR 0003; branch-hygiene-merged-pr-cleanup.yml; durable #669/#671 receipts",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",

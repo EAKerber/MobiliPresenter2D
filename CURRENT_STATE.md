@@ -17,6 +17,14 @@ This section is the current entry point. The dated material below is preserved a
 
 The read-only GIT-001 snapshot is retained at [git-001-operational-snapshot-2026-11-25.json](docs/architecture/git/git-001-operational-snapshot-2026-11-25.json); it is a point-in-time receipt from before later PR activity, not current state. Refresh live refs and PRs before any dependent Git operation.
 
+## Release readback — 2026-12-21
+
+Product main `6f0d416e5234533740ab2a472c3a989c6e011f89` includes #1090 pricing allocation and #1091 dark gold contrast. Netlify production deploy `6b289cd053397e161ed18e7d` is READY at that SHA. The prior pricing release `61bab505` passed 11 post-merge checks. Hygiene runs 50720503242 and 50721376416 completed successfully.
+
+Development `a618dffc1a4795a246897b1a2bb4b1e139696516` includes #1088 and the GIT-016 closure #1089. UX-04 dispatch 50719516387 passed on development `4a0f3f1e2e5c68655354e67f2109af32689c6aba` using a local V5 fixture. The Design System main was observed at `65409d92f4eddb701eddcc606c3f6acd7b00e265`; editorial PR #152 remains open. Refresh all moving refs and open PRs before acting.
+
+Resume from the v0.9 register. Hosted authenticated reads and provider atomicity remain unverified. Continue selective consumer and localization work and retain class-specific rollback and publication boundaries. No production data was written for these checks.
+
 ## Release readback — 2026-12-18
 
 Product main 0ba6644d69671fea27ae4a528979ed1ff8b30756 was published to Netlify production deploy 6b2507ef54355cb068f3d686, READY. The public home and /api/public-modules returned 200. This is a read-only smoke check, not a protected-route or Identity test. Development 5c9a27a617f85cfb366e727d6fd2a938fc1d061f includes #1023. Main #1024 selectively promoted #1022/#1023 visualization and control copy; the isolated #996 fixture remains development-only. The 125-ID register and M2D Operations provide the per-contract resume context.
