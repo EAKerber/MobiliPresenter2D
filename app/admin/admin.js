@@ -8,7 +8,7 @@ import {
   recoverPassword,
   updateUser
 } from "@netlify/identity";
-import { fetchAdminBootstrap } from "../core/admin-bootstrap-retry.mjs";
+import { fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
 const catalog = window.CASA_EM_MODULOS_CATALOG;
 let priceBook = null;
 const pricingContract = window.CasaModulesPricingContract;
@@ -39,7 +39,7 @@ const adminLoadCopy = uiCopy.admin.loadState;
 const viewerBasePricePublicationCopy = uiCopy.admin.pricing.viewerBasePricePublication;
 const pricingEditorCopy = uiCopy.admin.pricing.editor;
 let catalogPricing = null;
-let adminDataPromise = null;
+const adminBootstrapSession = createAdminBootstrapSession();
 let adminViewRun = 0;
 const byId = (id) => document.getElementById(id);
 // Replace placeholders in one pass so authored names remain literal, including
@@ -1733,6 +1733,13 @@ pricingList.addEventListener("change", (event) => {
 
 async function showUser(user) {
   const runId = ++adminViewRun;
+  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : null) : null;
+  if (adminBootstrapSession.select(owner)) {
+    priceBook = null;
+    catalogPricing = null;
+    publishedSource = null;
+    model = null;
+  }
   unlockEditorAfterPublication(editorPublicationState, false);
   loginPanel.hidden = Boolean(user);
   deniedPanel.hidden = true;
@@ -1775,21 +1782,15 @@ async function showUser(user) {
 }
 
 async function ensureAdminData() {
-  if (!adminDataPromise) {
-    adminDataPromise = (async () => {
-      const payload = await fetchAdminBootstrap({
-        fetchImpl: fetch,
-        getUserImpl: getUser,
-        failureMessages: adminLoadCopy.bootstrapFailures,
-      });
-      priceBook = payload.priceBook;
-      catalogPricing = pricingContract.normalize(priceBook.pricing);
-    })().catch((error) => {
-      adminDataPromise = null;
-      throw error;
-    });
-  }
-  return adminDataPromise;
+  const generation = adminBootstrapSession.generation;
+  const payload = await adminBootstrapSession.load(() => fetchAdminBootstrap({
+    fetchImpl: fetch,
+    getUserImpl: getUser,
+    failureMessages: adminLoadCopy.bootstrapFailures,
+  }));
+  if (!adminBootstrapSession.isCurrent(generation)) return;
+  priceBook = payload.priceBook;
+  catalogPricing = pricingContract.normalize(priceBook.pricing);
 }
 
 function showPasswordAction(type, token) {

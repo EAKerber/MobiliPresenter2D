@@ -3541,9 +3541,14 @@
           "detail": [
             "O controlador compartilhado agora descarta o aviso no unbind, impede pedidos concorrentes e ignora falhas tardias após descarte. Teste Chromium local cobre entrada, saída e rejeição nas duas páginas."
           ]
+        },
+        {
+          "source": "app/core/admin-bootstrap-retry.mjs",
+          "sha": "d47938e50274cf1167a96a4dd2bceae44357f9c9",
+          "detail": "O carregamento do Admin agora pertence à identidade e à geração da sessão. Troca de conta ou saída invalida dados e respostas tardias. Testes locais cobrem reutilização, troca durante requisição e nova tentativa. O ajuste de tela cheia está em main pela #1137."
         }
       ],
-      "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
+      "nextAction": "Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
     },
     {
       "order": 59,
@@ -7109,9 +7114,14 @@
           "detail": [
             "Falha determinística de compatibilidade operacional entre a nova proteção de tags e o executor de higiene. A regra foi preservada e o candidato verifica seu escopo exato. Testes negativos rejeitam mudanças de alvo, regras, condições e origem."
           ]
+        },
+        {
+          "source": "GitHub Actions runs 50775805472, 50783199688, 50781252049 e 50782747378",
+          "sha": "bde6e96b5c749aa71ce6525c44aa0ba431e0472c",
+          "detail": "A projeção de readback voltou a passar no snapshot hospedado. A higiene voltou a excluir somente heads integrados com readback PASS após reconhecer a regra exata de tags. A causa histórica de WebKit segue desconhecida."
         }
       ],
-      "nextAction": "Confirmar a projeção corrigida no próximo snapshot hospedado; manter a causa histórica de WebKit como desconhecida e classificar novas falhas pelo SHA exato."
+      "nextAction": "Classificar novas falhas por SHA e causa; manter a falha histórica de WebKit sem causa confirmada."
     },
     {
       "order": 115,
@@ -7258,9 +7268,14 @@
           "detail": [
             "A regra ativa 30108525 protege atualização e exclusão dos marcadores reservation, applied, intent e done no namespace branch-hygiene/consumption/v1. Sem atores de bypass configurados. A criação permanece permitida. A configuração foi lida pela API; nenhuma exclusão de teste foi executada. Administradores ainda podem alterar a regra. Confirmar criação de novos marcadores no próximo recibo pós-merge."
           ]
+        },
+        {
+          "source": "GitHub ruleset 30108525 e higiene da PR #1139",
+          "sha": "bde6e96b5c749aa71ce6525c44aa0ba431e0472c",
+          "detail": "A regra ativa de tags foi preservada. O executor confiável reconheceu apenas a regra exata e a higiene da #1139 confirmou exclusão e readback. As reexecuções das #1136 e #1138 também confirmaram a retirada segura."
         }
       ],
-      "nextAction": "Resolve the remaining tag-write protection question. If an enforceable tag rule cannot be confirmed, keep GIT-021 partial and record the accepted residual risk instead of claiming tamper-resistant consumption. Reconfirm the exact main/development refs after any policy change."
+      "nextAction": "Manter a validação da regra exata e os testes de replay; verificar os batches e suas disposições antes de fechar o objetivo completo."
     },
     {
       "order": 118,
@@ -7312,9 +7327,14 @@
           "detail": [
             "A regra de tags 30108525 fez a verificação conservadora preservar a branch da #1136 com RULESETS_REQUIRE_REVIEW. A correção candidata aceita somente a regra exata de tags de recibo após leitura completa. Outras regras continuam bloqueadas. A suíte local de 94 testes passou e a configuração real foi validada em leitura. Revalidar no executor confiável após integração."
           ]
+        },
+        {
+          "source": "GitHub Actions merged PR hygiene runs 50783199688, 50781252049 e 50782747378",
+          "sha": "bde6e96b5c749aa71ce6525c44aa0ba431e0472c",
+          "detail": "Após a correção do executor, os três recibos retornaram DELETED e readback PASS para seus heads exatos. A regra de proteção de tags permaneceu ativa."
         }
       ],
-      "nextAction": "Preservar a proteção em caso de drift e o readback pós-exclusão. Reconciliar a evidência de proteção restante pelo mecanismo autorizado."
+      "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
     },
     {
       "order": 119,

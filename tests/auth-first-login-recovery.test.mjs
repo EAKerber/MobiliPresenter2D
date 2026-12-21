@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { fetchAdminBootstrap, AdminBootstrapRequestError } from "../app/core/admin-bootstrap-retry.mjs";
+import { fetchAdminBootstrap, AdminBootstrapRequestError, createAdminBootstrapSession } from "../app/core/admin-bootstrap-retry.mjs";
 import uiCopy from "../app/core/ui-copy.js";
 
 const failureMessages = uiCopy.admin.loadState.bootstrapFailures;
@@ -113,4 +113,39 @@ test("an anonymous in-flight lookup is never reused for a newer auth revision", 
   resolveOld(null);
   assert.equal(await a,null);
   assert.equal(count,2);
+});
+
+test("admin bootstrap cache is scoped to the authenticated session", async () => {
+  const session = createAdminBootstrapSession();
+  await assert.rejects(session.load(async () => "unreachable"));
+  session.select("id:a");
+  let calls = 0;
+  const first = session.load(async () => ++calls);
+  assert.equal(first, session.load(async () => ++calls));
+  assert.equal(await first, 1);
+  assert.equal(session.select("id:a"), false);
+  session.select(null);
+  session.select("id:a");
+  assert.equal(await session.load(async () => ++calls), 2);
+});
+
+test("late bootstrap cannot replace or clear a newer session", async () => {
+  const session = createAdminBootstrapSession();
+  session.select("id:a");
+  let finish;
+  const old = session.load(() => new Promise(resolve => { finish = resolve; }));
+  await Promise.resolve();
+  session.select("id:b");
+  const current = session.load(async () => "b");
+  finish("a");
+  await assert.rejects(old, /Stale admin session/);
+  assert.equal(await current, "b");
+  assert.equal(session.load(async () => "wrong"), current);
+});
+
+test("failed bootstrap can be retried within the same session", async () => {
+  const session = createAdminBootstrapSession();
+  session.select("id:a");
+  await assert.rejects(session.load(async () => { throw new Error("offline"); }));
+  assert.equal(await session.load(async () => "ready"), "ready");
 });
