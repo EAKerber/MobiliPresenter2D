@@ -413,8 +413,22 @@ test("viewer mounts the real shared scene renderer and keeps selection accessibl
     assert.equal(second.getAttribute("aria-pressed"), "true");
     assert.equal(frame.style.left, second.style.left);
 
+    second.focus();
     adapter.mount(stage);
     assert.equal(document.listeners.get("keydown").length, 1);
+    assert.equal(stage.querySelector(".scene-hotspots").querySelectorAll("[data-select-scene-entity]")[1], second,
+      "repeated mount must preserve the existing controls");
+    assert.equal(document.activeElement, second, "repeated mount must preserve focus");
+    assert.equal(adapter.setGlobalFinish("cocoa"), true);
+    const restored = stage.querySelector(".scene-hotspots").querySelectorAll("[data-select-scene-entity]")
+      .find((button) => button.dataset.entityId === "module-02");
+    assert.notEqual(restored, second, "finish redraw replaces the hotspot");
+    assert.equal(document.activeElement, restored, "finish redraw restores focus to the same module");
+    assert.equal(restored.getAttribute("aria-pressed"), "true");
+    const outside = new SceneFallbackTestElement("button");
+    outside.focus();
+    assert.equal(adapter.setGlobalFinish("steel"), true);
+    assert.equal(document.activeElement, outside, "finish changes do not steal focus from external controls");
     let prevented = false;
     document.activeElement = stage;
     document.listeners.get("keydown")[0]({ key: "ArrowRight", target: stage, preventDefault() { prevented = true; } });
