@@ -58,14 +58,20 @@ def classify(manifest):
         return 'visual_and_report' if 'visual' in kinds else 'report_only', ()
     return 'other_members', ()
 
+STAGE = 'initialization'
+
 def collect(root, drive):
+    global STAGE
+    STAGE = 'inventory'
     api = r.ReadOnlyAPI(os.environ['GH_TOKEN'], time.time() + r.WORK_SECONDS)
     try:
-        total, rows, complete = r.inventory(api)
+        total, rows, complete, diagnostic = r.audit_inventory(api)
         r.require(complete, 'inventory incomplete')
     finally:
         api.close()
+    STAGE = 'drive_identity'
     drive.identity()
+    STAGE = 'drive_inventory'
     remote = drive.inventory()
     selected = []
     for row in rows:
@@ -77,8 +83,10 @@ def collect(root, drive):
     paths = sorted({rel for _, rel in selected if rel in remote})
     base = root / 'archive'
     base.mkdir(parents=True, exist_ok=True)
+    STAGE = 'manifest_readback'
     for batch in m.publish_batches([(base / p, p, '', remote[p]) for p in paths]):
         drive.readback_batch(base, [entry[1] for entry in batch])
+    STAGE = 'manifest_classification'
     groups = {}
     for i, rel in selected:
         if rel not in remote:
@@ -124,8 +132,8 @@ def main():
             drive = m.Drive(r.REMOTE)
             result = r.private_call(collect, pathlib.Path(tmp), drive)
         r.emit('manifest_classification', **result)
-    except Exception:
-        r.emit('manifest_classification_failed')
+    except Exception as exc:
+        r.emit('manifest_classification_failed', stage_failed=STAGE, error_type=type(exc).__name__)
         sys.exit(1)
 
 if __name__ == '__main__':

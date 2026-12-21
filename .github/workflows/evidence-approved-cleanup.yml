@@ -1,7 +1,7 @@
 name: Approved evidence cleanup
 on:
   pull_request:
-    branches: [development]
+    branches: [development, main]
     paths:
       - 'tools/evidence_maintenance/**'
       - '.github/workflows/evidence-approved-cleanup.yml'

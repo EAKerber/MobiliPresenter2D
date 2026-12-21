@@ -1,0 +1,52 @@
+name: Resume approved evidence cleanup
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/evidence-resume-approved.yml'
+permissions:
+  contents: read
+  actions: write
+  pull-requests: read
+  issues: read
+concurrency:
+  group: evidence-maintenance-single-writer
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.repository == 'EAKerber/MobiliPresenter2D' && github.ref == 'refs/heads/main'
+    environment: evidence-migration
+    runs-on: ubuntu-24.04
+    timeout-minutes: 288
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Install rclone
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rclone
+      - name: Review remaining approved identities
+        id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RCLONE_CONFIG_SECRET: ${{ secrets.RCLONE_CONFIG }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$RCLONE_CONFIG_SECRET"
+          export RCLONE_CONFIG="$RUNNER_TEMP/evidence-rclone.conf"
+          trap 'rm -f -- "$RCLONE_CONFIG"' EXIT
+          printf '%s\n' "$RCLONE_CONFIG_SECRET" > "$RCLONE_CONFIG"
+          unset RCLONE_CONFIG_SECRET
+          python3 tools/evidence_maintenance/resume_approved.py --store "$RUNNER_TEMP/evidence-review"
+      - name: Dispatch pinned cleanup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLAN_SHA256: ${{ steps.review.outputs.plan_sha256 }}
+        run: python3 tools/evidence_maintenance/dispatch_approved.py
+
+# Review diagnostics are limited to fixed stage names and error codes.
+# Accept GitHub numeric repository pagination links through canonical reconstruction.
