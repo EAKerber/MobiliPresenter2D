@@ -283,22 +283,38 @@
   function validateSourceCoverage(flow, settings) {
     const errors = [];
     const byStage = new Map(flow.stages.map((stage) => [stage.id, stage]));
-    (settings.stages || []).forEach((sourceStage) => {
+    const sourceStageIds = new Set();
+    const sourceItems = new Set();
+    (settings.stages || []).forEach((sourceStage, index) => {
+      const expected = sourceStageItems(sourceStage);
+      if (!sourceStage || typeof sourceStage.id !== "string" || !sourceStage.id || !expected) {
+        errors.push(validationError("invalid-source-stage", `stages.${index}`, `invalid source stage at index ${index}`));
+        return;
+      }
+      if (sourceStageIds.has(sourceStage.id)) {
+        errors.push(validationError("duplicate-source-stage", `stages.${sourceStage.id}`, `duplicate source stage: ${sourceStage.id}`));
+        return;
+      }
+      sourceStageIds.add(sourceStage.id);
       const stage = byStage.get(sourceStage.id);
       if (!stage) {
         errors.push(validationError("missing-stage", `stages.${sourceStage.id}`, `source stage missing from normalized flow: ${sourceStage.id}`));
         return;
       }
       const actual = stage.groups.flatMap((groupEntry) => groupEntry.sections.flatMap((sectionEntry) => sectionEntry.itemIds));
-      const expected = sourceStageItems(sourceStage) || [];
       const actualSet = new Set(actual);
       const expectedSet = new Set(expected);
       expected.forEach((id) => {
+        if (sourceItems.has(id)) errors.push(validationError("duplicate-source-item", `stages.${sourceStage.id}.items.${id}`, `source item assigned more than once: ${id}`));
+        sourceItems.add(id);
         if (!actualSet.has(id)) errors.push(validationError("missing-source-item", `stages.${sourceStage.id}.items.${id}`, `source item missing from normalized flow: ${id}`));
       });
       actual.forEach((id) => {
         if (!expectedSet.has(id)) errors.push(validationError("unexpected-flow-item", `stages.${sourceStage.id}.items.${id}`, `normalized flow invented an item: ${id}`));
       });
+    });
+    flow.stages.forEach((stage) => {
+      if (!sourceStageIds.has(stage.id)) errors.push(validationError("missing-source-stage", `stages.${stage.id}`, `normalized stage missing from source: ${stage.id}`));
     });
     return errors;
   }
