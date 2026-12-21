@@ -102,6 +102,7 @@
   function bindKeyboard(target, modules, getSelectedId, select) {
     const ids = modules.map((module) => module.entityId || module.id);
     const onKeydown = (event) => {
+      if (target.dataset.sceneImageUnavailable === "true") return;
       const activeElement = document.activeElement;
       const editable = event.target?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target?.tagName);
       const viewerIdle = target.dataset.keyboardGlobal === "true" && (!activeElement || activeElement === document.body || activeElement === document.documentElement);

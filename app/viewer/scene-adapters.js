@@ -99,7 +99,7 @@
       function coverScene() {
         [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; });
         fallback.hidden = false;
-        stage.dataset.sceneImageUnavailable = "true";
+        stage.tabIndex = -1; stage.dataset.sceneImageUnavailable = "true";
         stage.setAttribute("aria-label", sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
       }
       try {
