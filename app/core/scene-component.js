@@ -35,6 +35,10 @@
       layers.append(group);
     });
   }
+  function formatHotspotLabel(labels) {
+    const template = global.CASA_UI_COPY && global.CASA_UI_COPY.scenePresentation && global.CASA_UI_COPY.scenePresentation.hotspotLabel || "Selecionar módulo {reference}, {title}";
+    return template.replace(/\{(reference|title)\}/g, (_, key) => String(labels[key]));
+  }
   function renderHotspots(scene, products, target, assetPrefix = "", options = {}) {
     const productByEntity = products instanceof Map ? products : new Map(products.map((p) => [p.entityId || p.id, p]));
     target.replaceChildren();
@@ -51,8 +55,7 @@
         button.classList.toggle("scene-hotspot--aerial", product.category === "Aéreo");
         button.dataset.selectSceneEntity = entity.id; button.dataset.entityId = entity.id;
         button.dataset.markerSide = resolveMarkerPlacement(entity, product).side;
-        const labelTemplate = global.CASA_UI_COPY.scenePresentation.hotspotLabel;
-        button.setAttribute("aria-label", labelTemplate.replace(/\{(reference|title)\}/g, (_, key) => String(labels[key])));
+        button.setAttribute("aria-label", formatHotspotLabel(labels));
         button.setAttribute("aria-pressed", "false"); button.title = `${labels.reference} · ${labels.title}`;
         button.style.zIndex = String(500 + entity.zIndex);
         Object.assign(button.style, boundsToPercent(entity, scene));
