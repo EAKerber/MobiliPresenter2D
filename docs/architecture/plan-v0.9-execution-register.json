@@ -6261,6 +6261,13 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/admin/admin.js",
+          "sha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980",
+          "detail": [
+            "Nine bounded Admin overlays were revalidated against the new source. Each selected occurrence retains its exact ID, line, column, expression, sink, owner and route. Only source identity pins changed; original review dispositions remain intact."
+          ]
+        },
+        {
           "source": "app/access/manage.js",
           "sha": "3395ff4eb1d64331227c1fa340ea0d06ae60482a",
           "detail": "Access management fixed states, error statuses and date templates use the shared pt-BR catalog. Recipient data remains data-backed; authorization, request ownership and stale-response guards are unchanged. Local session tests cover catalog resolution and revoke failure."
