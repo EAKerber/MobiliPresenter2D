@@ -3480,6 +3480,13 @@
           "source": "Product local mini-scene pointer lifecycle regression",
           "sha": "c1342a67fc219c2cbcc9f01781a79fa437a46e0c",
           "detail": "Interrupted resize now cancels on lost capture or window blur. Pointer-specific completion prevents another pointer from ending a resize or drag. Local Chrome exercised the existing V5 fixture, touch resize and the new lost-capture regression. Hosted behavior remains separate."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a",
+          "detail": [
+            "Viewer: o estado de imagem indisponível desativa a interação de teclado do palco; a montagem restaura tabindex e estado. O gate de preço do Viewer cobre foco no corpo e no palco."
+          ]
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -4008,6 +4015,13 @@
           "source": "app/styles.css; tests/keyboard-browser.cjs",
           "sha": "22d9cfe8247ed3363562b138747cb96b74c9be0f",
           "detail": "O Configurador distingue foco de seleção nos hotspots com contorno e fundo local, acima do quadro selecionado. Chromium local confirmou foco visível nos temas claro e escuro. O teste de teclado existente verifica o estilo computado. O Viewer mantém sua variante contextual."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a",
+          "detail": [
+            "Regressão automatizada do Viewer cobre falha da imagem, ausência de captura de setas e seleção estável. O gate cross-engine existente executa a verificação; capturas só são geradas quando a revisão é solicitada."
+          ]
         }
       ],
       "nextAction": "Keep partial. Obtain assistive-technology review for announcement, order and focus in priority states; expand to the remaining contexts only where the current gates do not demonstrate them."
@@ -5072,6 +5086,13 @@
           "source": "app/styles.css; tests/keyboard-browser.cjs",
           "sha": "22d9cfe8247ed3363562b138747cb96b74c9be0f",
           "detail": "O Configurador distingue foco de seleção nos hotspots com contorno e fundo local, acima do quadro selecionado. Chromium local confirmou foco visível nos temas claro e escuro. O teste de teclado existente verifica o estilo computado. O Viewer mantém sua variante contextual."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a",
+          "detail": [
+            "Viewer: quando a imagem da cena falha, o palco sai da navegação por Tab e o componente compartilhado deixa de capturar teclas para hotspots ocultos. A seleção externa permanece disponível."
+          ]
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
