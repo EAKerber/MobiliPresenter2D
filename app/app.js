@@ -2519,7 +2519,8 @@
   });
 
   mobileSceneResizeHandle?.addEventListener("pointerdown", (event) => {
-    if (!document.body.classList.contains("is-mobile-scene-pinned")) return;
+    if (!document.body.classList.contains("is-mobile-scene-pinned") || !event.isPrimary) return;
+    const pointerId = event.pointerId;
     const startRect = viewerCard.getBoundingClientRect();
     const startWidth = startRect.width;
     const startX = event.clientX;
@@ -2530,6 +2531,7 @@
     event.stopPropagation();
 
     const move = (moveEvent) => {
+      if (moveEvent.pointerId !== pointerId) return;
       const maxWidth = Math.max(150, Math.min(global.innerWidth - 16, 360));
       mobilePipWidth = Math.min(maxWidth, Math.max(140, startWidth - (moveEvent.clientX - startX)));
       if (mobilePipPosition) {
@@ -2540,7 +2542,8 @@
       }
       syncPinnedSceneUi();
     };
-    const endResize = () => {
+    const endResize = (endEvent) => {
+      if (endEvent.pointerId !== pointerId) return;
       global.removeEventListener("pointermove", move);
       global.removeEventListener("pointerup", endResize);
       global.removeEventListener("pointercancel", endResize);
@@ -2574,8 +2577,15 @@
     };
     syncPinnedSceneUi();
   });
-  viewerCard?.addEventListener("pointerup", () => { pipDrag = null; });
-  viewerCard?.addEventListener("pointercancel", () => { pipDrag = null; });
+  viewerCard?.addEventListener("pointerup", (event) => {
+    if (pipDrag?.pointerId === event.pointerId) pipDrag = null;
+  });
+  viewerCard?.addEventListener("pointercancel", (event) => {
+    if (pipDrag?.pointerId === event.pointerId) pipDrag = null;
+  });
+  viewerCard?.addEventListener("lostpointercapture", (event) => {
+    if (pipDrag?.pointerId === event.pointerId) pipDrag = null;
+  });
 
   nextStepButton.addEventListener("click", () => {
     const stages = enabledStages();
