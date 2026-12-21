@@ -255,7 +255,7 @@
     <script src="core/keyboard-shortcuts.js?v=keyboard-v5"></script>
     <script src="data/stone-data.js?v=runtime-v55"></script>
     <script src="core/stone.js?v=runtime-v55"></script>
-    <script src="app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1"></script>
+    <script src="app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1&amp;pointer=2"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-logout-recovery-v2"></script>
     <script>
       (() => {
@@ -266,7 +266,7 @@
         let committingResize = false;
 
         resizeHandle.addEventListener("pointerdown", (event) => {
-          if (!document.body.classList.contains("is-mobile-scene-pinned")) return;
+          if (!document.body.classList.contains("is-mobile-scene-pinned") || !event.isPrimary || resizeSession) return;
           resizeSession = {
             pointerId: event.pointerId,
             pointerType: event.pointerType,
@@ -308,6 +308,21 @@
           if (committingResize) return;
           if (resizeSession && event.pointerId === resizeSession.pointerId) resizeSession = null;
         }, true);
+        function cancelResize() {
+          if (!resizeSession || committingResize) return;
+          const session = resizeSession;
+          resizeSession = null;
+          window.dispatchEvent(new PointerEvent("pointercancel", {
+            bubbles: true,
+            pointerId: session.pointerId,
+            pointerType: session.pointerType
+          }));
+        }
+
+        resizeHandle.addEventListener("lostpointercapture", (event) => {
+          if (resizeSession && event.pointerId === resizeSession.pointerId) cancelResize();
+        });
+        window.addEventListener("blur", cancelResize);
       })();
     </script>
   </body>
