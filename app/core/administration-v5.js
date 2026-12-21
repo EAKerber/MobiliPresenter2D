@@ -243,6 +243,9 @@
       && stage.groups.every((group) => record(group) && Array.isArray(group.sections)
         && group.sections.every((section) => record(section) && Array.isArray(section.itemIds))));
     if (!hierarchyShapeValid) return ["invalid current administration hierarchy shape"];
+    value.stages.forEach((stage) => {
+      if (typeof stage.enabled !== "boolean") errors.push(`invalid stage availability: ${stage.id}`);
+    });
     if (!value.presentationPolicy) errors.push("presentation policy is required");
     // Optional for legacy V5 snapshots. The only authorized persisted shape is an explicit boolean.
     if (Object.hasOwn(value, "viewerPricePublication") && (
