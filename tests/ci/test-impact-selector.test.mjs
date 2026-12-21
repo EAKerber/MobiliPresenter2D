@@ -764,3 +764,20 @@ test('renamed sources retain both old and new impact contracts', () => {
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('Configurator focus and copy changes select the reachable keyboard gate', () => {
+  const workflowPath = '.github/workflows/keyboard-browser.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const changedPath of ['app/app.js', 'app/config/index.html', 'app/styles.css',
+    'app/core/keyboard-shortcuts.js', 'app/core/ui-copy.js',
+    'tests/keyboard-browser.cjs', 'tests/ci/ux04-geometry-focus-v5.cjs']) {
+    const selection = selectBundles([changedPath], map);
+    const bundle = selection.selectedBundles.find(entry => entry.id === 'configurator-keyboard');
+    assert(bundle, changedPath);
+    assert(bundle.execution[0].commands.includes('node tests/keyboard-browser.cjs /tmp/keyboard-browser-review'));
+    for (const eventName of ['pull_request', 'push']) {
+      const event = workflow.events.find(entry => entry.name === eventName);
+      assert(event?.paths.includes(changedPath), eventName + ' must watch ' + changedPath);
+    }
+  }
+});
