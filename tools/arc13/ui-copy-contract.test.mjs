@@ -224,6 +224,18 @@ test("every current parameterized catalog leaf matches actual consumer argument 
       }
     }
   }
+  // The shared scene formatter owns the hotspot parameters and fallback.
+  const sceneSource = readSource("app/core/scene-component.js");
+  const sceneFormatter = sceneSource.find(node => node.type === "FunctionDeclaration" && node.id?.name === "formatHotspotLabel");
+  assert(sceneFormatter, "scene hotspot formatter exists");
+  const sceneNodes = [...nodes(sceneFormatter)];
+  const sceneTemplate = sceneNodes.find(node => node.type === "VariableDeclarator" && node.id?.name === "template");
+  assert(sceneNodes.some(node => memberPath(node) === "global.CASA_UI_COPY.scenePresentation.hotspotLabel"), "scene uses the catalog");
+  const sceneReplace = sceneNodes.find(isReplace);
+  assert(sceneReplace && memberPath(sceneReplace.callee.object) === "template", "scene formatter substitutes its template");
+  const sceneKeys = replaceParameters(sceneReplace.arguments[0]);
+  report("scenePresentation.hotspotLabel", sceneKeys, "app/core/scene-component.js", sceneTemplate.init.right.value);
+  assert(sceneSource.some(node => node.type === "CallExpression" && node.callee.name === "formatHotspotLabel"), "scene consumes its formatter");
   // The finish formatter has a bounded catalog scope and validates its lookup separately.
   const finishCalls = readSource("app/app.js").filter(node =>
     node.type === "CallExpression" && node.callee.name === "finishCopy");

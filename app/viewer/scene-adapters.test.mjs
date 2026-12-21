@@ -9,6 +9,7 @@ const appRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const fixture = vm.createContext({ console, structuredClone });
 fixture.window = fixture;
 for (const pathname of [
+  "core/ui-copy.js",
   "data/scene-data.js",
   "data/catalog-data.js",
   "core/state.js",
@@ -404,6 +405,8 @@ test("viewer mounts the real shared scene renderer and keeps selection accessibl
     assert.equal(buttons[0].hidden, false);
     assert.equal(frame.hidden, false);
 
+    const firstProduct = catalog.modules.find((product) => product.entityId === buttons[0].dataset.entityId);
+    assert.equal(buttons[0].getAttribute("aria-label"), `Selecionar módulo ${firstProduct.referenceLabel}, ${firstProduct.title}`);
     const second = buttons.find((button) => button.dataset.entityId === "module-02");
     hotspots.listeners.get("click")[0].listener({ target: second });
     assert.equal(adapter.getState().selectedEntityId, "module-02");
