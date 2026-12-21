@@ -942,7 +942,7 @@
         },
         {
           "path": "tests/flow-layout-browser.cjs",
-          "blobSha": "c483ea83528edcb2888f3f8ba9b08de4db16b376"
+          "blobSha": "2a519e1d85f3ad5d4cdc9f31d6eedef44ada00a6"
         },
         {
           "path": "app/tools/test-core.js",
@@ -1022,7 +1022,7 @@
             },
             {
               "path": "tests/flow-layout-browser.cjs",
-              "blobSha": "c483ea83528edcb2888f3f8ba9b08de4db16b376",
+              "blobSha": "2a519e1d85f3ad5d4cdc9f31d6eedef44ada00a6",
               "scope": "Browser workflow inputs are mapped; this row does not claim a current-head execution."
             }
           ],
@@ -1042,7 +1042,7 @@
       "sources": [
         {
           "path": "app/core/administration-v5.js",
-          "blobSha": "1255efb1f55605a569aa6bf8823651eca428995e"
+          "blobSha": "dde78afbf7457e2ff212981418885fd6b40bd62f"
         },
         {
           "path": "app/core/v5-normal-save.js",
@@ -1098,7 +1098,7 @@
       "tests": [
         {
           "path": "app/tools/test-v5-normal-save.js",
-          "blobSha": "1e0377916e9d38b441c609bd3a55e28beb824bbe"
+          "blobSha": "f8ef23eb714fef74f8b57e25792265c3237cda2a"
         },
         {
           "path": "app/tools/test-v5-endpoint-safety.js",
@@ -1157,7 +1157,7 @@
             {
               "role": "V5 domain normalization and semantic validation",
               "path": "app/core/administration-v5.js",
-              "blobSha": "1255efb1f55605a569aa6bf8823651eca428995e"
+              "blobSha": "dde78afbf7457e2ff212981418885fd6b40bd62f"
             },
             {
               "role": "Normal V5 compare-and-set persistence and exact readback",
@@ -1183,7 +1183,7 @@
           "assertions": [
             {
               "path": "app/tools/test-v5-normal-save.js",
-              "blobSha": "1e0377916e9d38b441c609bd3a55e28beb824bbe",
+              "blobSha": "f8ef23eb714fef74f8b57e25792265c3237cda2a",
               "scope": "Injected local store verifies V5 validation, stale revision and ETag conflicts, no silent retry, exact ETag/digest/semantic readback, and a two-editor race with exactly one winner."
             },
             {

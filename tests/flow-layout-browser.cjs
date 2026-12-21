@@ -485,14 +485,18 @@ const flatV3 = configuration.createDefaultAdministration(
   await page.waitForFunction(() => document.body.classList.contains("has-module-detail"));
   // Wait for the actual two-column layout after the stage changes. The
   // detail state can be set before the browser has settled its geometry.
-  await page.waitForFunction(() => {
+  const stackedGeometry = await page.waitForFunction(() => {
     const detail = document.querySelector('[data-stage-pane="detail"]')?.getBoundingClientRect();
     const list = document.querySelector('[data-stage-pane="list"]')?.getBoundingClientRect();
-    return detail && list && detail.width > 0 && list.width > 0
-      && Math.abs(detail.top - list.top) < 4 && detail.right <= list.left + 4;
+    if (!detail || !list || detail.width <= 0 || list.width <= 0
+      || Math.abs(detail.top - list.top) >= 4 || detail.right > list.left + 4) return false;
+    // Return the same frame that satisfied the condition. Separate browser
+    // calls can observe different positions during scroll or layout changes.
+    const bounds = (rect) => ({ top: rect.top, left: rect.left, right: rect.right });
+    return { detail: bounds(detail), list: bounds(list) };
   }, null, { timeout: 5000 });
-  const detailStacked = await rect('[data-stage-pane="detail"]');
-  const listStacked = await rect('[data-stage-pane="list"]');
+  const { detail: detailStacked, list: listStacked } = await stackedGeometry.jsonValue();
+  await stackedGeometry.dispose();
   assert.ok(Math.abs(detailStacked.top - listStacked.top) < 4, "stacked workspace gives Modules two peer columns");
   assert.ok(detailStacked.right <= listStacked.left + 4, "stacked Modules columns remain visually separate");
   const paneScrollContract = await page.locator('[data-stage-pane]').evaluateAll((panes) => panes.map((pane) => ({

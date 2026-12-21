@@ -95,13 +95,13 @@
     "inlineJavaScriptBlocksScanned": 3,
     "javascriptSinkSites": 482,
     "javascriptTextSourceRecords": 392,
-    "javascriptTextSourceRecordsActive": 308,
+    "javascriptTextSourceRecordsActive": 307,
     "javascriptTextSourceRecordsPassedButUnused": 7,
     "javascriptTextSourceRecordsUnconsumed": 2,
-    "javascriptTextSourceRecordsNeedsFlowReview": 38,
-    "javascriptTextSourceRecordsDiagnostic": 37,
-    "javascriptTextSourceRecordsWithSinkLinks": 144,
-    "javascriptTextSourceSinkLinks": 145,
+    "javascriptTextSourceRecordsNeedsFlowReview": 39,
+    "javascriptTextSourceRecordsDiagnostic": 36,
+    "javascriptTextSourceRecordsWithSinkLinks": 143,
+    "javascriptTextSourceSinkLinks": 144,
     "javascriptTextSourceRecordsWithFailureFallbacks": 17,
     "javascriptTextSourceFailureFallbackLinks": 17,
     "javascriptTextSourceRoles": {
@@ -36528,7 +36528,7 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "169a423c4b52e80e"
     },
     {
@@ -36561,7 +36561,7 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "e92673dade5b21a5"
     },
     {
@@ -36594,7 +36594,7 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "f2f935204f79709f"
     },
     {
@@ -36627,7 +36627,7 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "f11f553629454684"
     },
     {
@@ -36660,7 +36660,7 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "8db1c9244f283463"
     },
     {
@@ -36693,7 +36693,7 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "4dcc5063c9da6c4c"
     },
     {
@@ -36733,12 +36733,12 @@
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
       "id": "0e50a83493a42bfe"
     },
     {
       "source": "app/core/administration-v5.js",
-      "line": 305,
+      "line": 312,
       "column": 37,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -36750,38 +36750,24 @@
       "literalSegments": [
         "configuration is required"
       ],
-      "classification": "diagnostic",
+      "classification": "unreviewed",
       "classificationHints": [
-        "conditional-diagnostic-message-reaches-visible-error-sink"
+        "source-needs-consumer-and-domain-review"
       ],
-      "consumerLinkStatus": "bounded-admin-load-settings-to-set-message",
-      "useStatus": "active",
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
       "consumerEvidence": [
-        "Exact chain: loadSettings calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1761. The normal published payload is non-null, so keep this conditional and diagnostic."
+        "no bounded display flow has been linked yet; review the catch/source boundary"
       ],
       "sourceExpression": "\"configuration is required\"",
       "selectionOperators": [],
-      "consumerConfidence": "conditional",
       "owner": "shared-runtime",
       "routeConsumers": [
         "/admin",
         "/config/"
       ],
-      "sourceSha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9",
-      "id": "0dad984f630c3c07",
-      "consumerRefs": [
-        {
-          "sinkId": "cc5ba66e2ad09e89",
-          "source": "app/admin/admin.js",
-          "line": 1761,
-          "sink": "helper:setMessage",
-          "expression": "error.message || adminLoadCopy.adminDataLoadFallback",
-          "routeConsumers": [
-            "/admin"
-          ],
-          "flow": "bounded-admin-load-settings-to-set-message"
-        }
-      ]
+      "sourceSha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba",
+      "id": "5091e10c5574c0a7"
     },
     {
       "source": "app/core/browser-compat.js",
@@ -52046,7 +52032,7 @@
     },
     {
       "path": "app/core/administration-v5.js",
-      "sha256": "78debe38cd721a60750ac8e1d15159f3571e2b4e7b7b3e83e4585ebdb51e7af9"
+      "sha256": "95aa865407cfacafdbefc6d7f2fc7c8b1350e9d1c101da9a990a3ad7937900ba"
     },
     {
       "path": "app/core/browser-compat.js",

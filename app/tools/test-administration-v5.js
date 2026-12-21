@@ -67,6 +67,22 @@ assert.equal(v5.stages.find((stage) => stage.id === "modules").groups[0].section
 assert.equal(v5.stages.find((stage) => stage.id === "summary").groups[0].sections[0].component, "action-list");
 
 assert.deepEqual(v5Core.validate(v5, configuration, catalog, priceBook, scene), []);
+// Malformed containers must be rejected consistently before traversing policy or legacy mappings.
+for (const [label, mutate] of [
+  ["null stage", (value) => { value.stages[0] = null; }],
+  ["invalid groups", (value) => { value.stages[0].groups = {}; }],
+  ["null group", (value) => { value.stages[0].groups[0] = null; }],
+  ["invalid sections", (value) => { value.stages[0].groups[0].sections = "invalid"; }],
+  ["null section", (value) => { value.stages[0].groups[0].sections[0] = null; }],
+  ["invalid items", (value) => { value.stages[0].groups[0].sections[0].itemIds = null; }]
+]) {
+  const invalid = structuredClone(v5);
+  mutate(invalid);
+  assert.deepEqual(v5Core.validate(invalid, configuration, catalog, priceBook, scene),
+    ["invalid current administration hierarchy shape"], label);
+  assert.throws(() => v5Core.upgrade(invalid, configuration, flow, catalog, priceBook, scene, hierarchyDefaults),
+    TypeError, label + " cannot be upgraded");
+}
 assert.equal(
   v5Core.publicationSignature(v5Core.upgrade(v3, configuration, flow, catalog, priceBook, scene, hierarchyDefaults)),
   v5Core.publicationSignature(v5),
