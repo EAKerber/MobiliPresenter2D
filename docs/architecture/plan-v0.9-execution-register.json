@@ -2269,6 +2269,11 @@
           "source": "Product PR #1103 and Netlify production deploy 6b28bb6e4072bf31edb97726",
           "sha": "2641d9b383719cb137c5dd1ff8b438feca2e7572",
           "detail": "2026-12-21: PR #1103 head 2acd824c34602978b2eefdcee14fde5aa469fbc7 passed 17 checks with 4 skips; Netlify preview succeeded. Squash merged to main as this SHA. Production deploy READY with matching commit_ref. Independent unauthenticated HTTP readback of core/scene-component.js and styles.css matched the integrated Git bytes. Local scene, core, page compiler and browser checks cover the scoped change. No hosted authenticated or data-write proof is implied."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "Use destination-specific source and consumer checks already applicable; reconcile exceptions only in normal delivery. Keep release/deploy evidence distinct."
@@ -3612,9 +3617,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "partial",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
@@ -3627,6 +3632,11 @@
           "source": "tests/ci/public-navigation-semantic-browser.mjs",
           "sha": "b2a1d877ff24a008977b07f985069868da530bf7",
           "detail": "Public CTA family shares alignment, display and typography in landing.css; header contact and dark/copper navigation retain distinct spacing, color and behavior. Removed the unused button-primary alias from both stylesheets. Local Chromium compared baseline and candidate CSSOM (normal, hover, focus) and 26 in-memory control screenshots across three public routes, two widths and two themes, all identical; zero screenshots stored. Existing browser suite exercises link keyboard activation. Hosted gates and main promotion remain separate."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "Promote only the public CTA family after destination checks. Preserve separate editing, configuration, auxiliary and scene controls; no global button contract is implied."
@@ -5919,6 +5929,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
           "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
           "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -6016,6 +6031,11 @@
           "source": "app/core/scene-component.js",
           "sha": "c00bff1c326e4700eef9a602a82f1c900c5b4ae2",
           "detail": "Os hotspots de Configurador e Viewer agora anunciam a ação de selecionar o módulo, usando o catálogo pt-BR compartilhado. O teste do renderer real verifica o nome acessível e o estado de seleção. A revisão por tecnologia assistiva permanece separada."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -6460,6 +6480,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
           "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
           "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -6574,6 +6599,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
           "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
           "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -6680,9 +6710,14 @@
           "source": "tools/ci/test-impact-bundles.json",
           "sha": "16478346b091bc80d5bff9e38a8a7a96fec8f1c0",
           "detail": "A seleção agora cobre o layout do Configurador e o header secundário do Viewer, incluindo o controlador de menu compartilhado. O teste confere os caminhos e comandos nos eventos reais dos workflows. O exemplo do menu seleciona navegação pública e Viewer sem preço ou save V5. O seletor continua consultivo e os gates existentes permanecem ativos. A cobertura dos demais contratos críticos segue em revisão."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "fd74ef2bb614ccc6b19590fd52ce98e50f742c29",
+          "detail": "O bundle shared-scene seleciona os gates existentes de Configurador e Viewer para o renderer e geometria compartilhados. CSS alcança Stone; os dois JavaScript alcançam também o gate Viewer. Os 31 testes do seletor passam, inclusive verificação dos paths e comandos reais. Seleção apenas consultiva, sem pular workflows ou alegar economia medida."
         }
       ],
-      "nextAction": "Revisar contratos críticos ainda sem seleção específica, preservando fallback e gates obrigatórios. Validar os casos históricos e medir a seleção antes de atribuir economia."
+      "nextAction": "O seletor agora cobre a cena compartilhada pelos dois consumidores. Manter fallback conservador e gates obrigatórios; continuar apenas lacunas críticas comprovadas e medir antes de atribuir economia."
     },
     {
       "order": 113,
@@ -6801,6 +6836,11 @@
           "source": "Product PR #1103 and Netlify production deploy 6b28bb6e4072bf31edb97726",
           "sha": "2641d9b383719cb137c5dd1ff8b438feca2e7572",
           "detail": "2026-12-21: PR #1103 head 2acd824c34602978b2eefdcee14fde5aa469fbc7 passed 17 checks with 4 skips; Netlify preview succeeded. Squash merged to main as this SHA. Production deploy READY with matching commit_ref. Independent unauthenticated HTTP readback of core/scene-component.js and styles.css matched the integrated Git bytes. Local scene, core, page compiler and browser checks cover the scoped change. No hosted authenticated or data-write proof is implied."
+        },
+        {
+          "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
+          "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
+          "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
         }
       ],
       "nextAction": "A cadeia runtime de PR #798 comprova um pacote em development e seu Deploy Preview, mas não toda a política dos 24 critérios nem Production. Prosseguir reconciliando outras classes/rotas, confirmar checks omitidos e distinguir preview, integração, branch deploy e publicação; manter main e Production separados até autorização e evidência próprias."
