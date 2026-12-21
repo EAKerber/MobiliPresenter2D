@@ -217,6 +217,7 @@
   }
 
   global.CasaModulesPricing = Object.freeze({
+    amountRule,
     calculatePublicEstimate,
     distributeCents,
     globalAdjustments,
