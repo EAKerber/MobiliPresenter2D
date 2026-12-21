@@ -6625,9 +6625,14 @@
           "source": "Buyer summary pricing impact map and selector contract",
           "sha": "a9c7a9a4ca831fe59f308e5d0e1cdafd864eaacd",
           "detail": "Candidate maps the Configurator summary, pricing core and published-allocation browser assertion to the existing summary workflow. Selector tests verify the declared commands and PR/main-push path reachability. All 29 selector tests passed locally. The gate clean-build correction is integrated in #1026. This is one scoped assertion/contract/risk crosswalk; other workflow families remain incomplete and selection remains advisory."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json",
+          "sha": "16478346b091bc80d5bff9e38a8a7a96fec8f1c0",
+          "detail": "A seleção agora cobre o layout do Configurador e o header secundário do Viewer, incluindo o controlador de menu compartilhado. O teste confere os caminhos e comandos nos eventos reais dos workflows. O exemplo do menu seleciona navegação pública e Viewer sem preço ou save V5. O seletor continua consultivo e os gates existentes permanecem ativos. A cobertura dos demais contratos críticos segue em revisão."
         }
       ],
-      "nextAction": "Continue mapping the remaining workflow families to path, contract, consumer, risk and assertion. The Buyer summary pricing slice now selects its reachable existing workflow; retain broad fallback and all mandatory gates."
+      "nextAction": "Revisar contratos críticos ainda sem seleção específica, preservando fallback e gates obrigatórios. Validar os casos históricos e medir a seleção antes de atribuir economia."
     },
     {
       "order": 113,
