@@ -5879,9 +5879,9 @@
       "planState": "in_progress",
       "reconciliation": "done",
       "local": "unknown",
-      "development": "done",
+      "development": "partial",
       "main": "partial",
-      "technicalValidation": "done",
+      "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -5933,9 +5933,14 @@
           "source": "Product PR #1150; Netlify production 6b29260c2292cec37f786239",
           "sha": "f317b28f56f4fe67f441773ac96f51a9698ce5a3",
           "detail": "Redimensionamento móvel interrompido e ponteiro secundário foram corrigidos e publicados. O teste local usa eventos determinísticos para verificar captura, cancelamento e restauração. Deploy READY no SHA integrado."
+        },
+        {
+          "source": "app/app.js",
+          "sha": "eb13f1eac66c03a1cb3833464a17ab60ecab6bae",
+          "detail": "The main mobile browser gate failed at the same resize assertion before and after the Buyer candidate (run 50831456247 and 50855499123). The development candidate preserves an open PiP across profile transitions and resumes automatic docking on subsequent scroll. Exact-head browser validation remains pending."
         }
       ],
-      "nextAction": "Validate the scroll callback fix and adjacent PiP boundaries in the exact-head browser gate, then selectively promote the runtime and tests to main."
+      "nextAction": "Validate profile-transition docking and subsequent automatic scrolling in the exact-head mobile browser gate, then selectively promote the runtime and tests to main."
     },
     {
       "order": 95,
