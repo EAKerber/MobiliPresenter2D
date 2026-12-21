@@ -9,7 +9,9 @@ on:
       - 'tools/m2d_ops/**'
       - 'docs/architecture/ci/**'
       - 'docs/architecture/plan-v0.9-execution-register.json'
+      - 'docs/architecture/css-01-uncertain-cases-2026-12-02.json'
       - 'tests/md002-arc-obligation-matrix.test.mjs'
+      - 'tests/css01-uncertainty-classification.test.mjs'
       - 'tests/ci/integration-contract.test.mjs'
       - '.github/PULL_REQUEST_TEMPLATE.md'
   pull_request:
@@ -28,6 +30,7 @@ on:
       - 'package-lock.json'
       - 'docs/architecture/ci/**'
       - 'docs/architecture/plan-v0.9-execution-register.json'
+      - 'docs/architecture/css-01-uncertain-cases-2026-12-02.json'
       - '.github/workflows/**'
 
 permissions:
@@ -47,7 +50,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate impact map, inventory evidence and historical path cases
-        run: node --test tests/ci/test-impact-selector.test.mjs tests/ci/workflow-inventory.test.mjs tests/md002-arc-obligation-matrix.test.mjs tests/ci/integration-contract.test.mjs
+        run: node --test tests/ci/test-impact-selector.test.mjs tests/ci/workflow-inventory.test.mjs tests/md002-arc-obligation-matrix.test.mjs tests/ci/integration-contract.test.mjs tests/css01-uncertainty-classification.test.mjs
       - name: Validate operations tool when changed
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
@@ -76,7 +79,7 @@ jobs:
         with:
           node-version: '22'
       - name: Validate MD-002 ARC evidence matrix
-        run: node --test tests/md002-arc-obligation-matrix.test.mjs
+        run: node --test tests/md002-arc-obligation-matrix.test.mjs tests/css01-uncertainty-classification.test.mjs
       - name: Capture exact inventory refs and open PRs
         id: refs
         env:

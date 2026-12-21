@@ -2872,6 +2872,11 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "tests/css01-uncertainty-classification.test.mjs",
+          "sha": "04e8b9dd4fd507b4948e94a271aabc9879716789",
+          "detail": "O teste preserva 98 observações históricas únicas, verifica seis estados, classe U3 pela composição blur(10px), prova requerida e escopo de pacotes. A classificação não equivale à medição de todos os pixels no head atual. O gate de pintura de navegação e dock permanece uma prova separada."
+        },
+        {
           "source": "Busca dos inventários arquivados e scan lexical das folhas atuais",
           "sha": "4f352c56268335ead6655653828ccc5620bfdfe6",
           "detail": "Na ocasião, a busca em visual-inventory (Product 1878ae1), dom-css-static-crosswalk-2026-10-20 e v0b-css-class-coload-and-ownership-2026-10-21 (Product 840a0c9) não localizou a origem dos 98 casos. O scan lexical derivou 107 nomes duplicados e 79 co-carregados, que não substituem a captura histórica. A origem foi localizada posteriormente; veja a evidência seguinte."
@@ -5829,6 +5834,11 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1158",
+          "sha": "743ac94b0cf4a83b95ca839613927b25ece345a4",
+          "detail": "A #1158 integrou em development a cobertura das fronteiras 700/701 e 1050/1051 com PiP aberto, movimento reduzido, foco e preservação de estado. O navegador local V5 passou sem capturas; a suíte só captura quando solicitada. Nenhuma alteração de runtime."
+        },
         {
           "source": "tests/mobile-pip-main-browser.cjs",
           "sha": "b99a2a7bd272185506284e762f84ae41417305ad",
