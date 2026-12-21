@@ -70,7 +70,7 @@
       "sources": [
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "464abd3723165913206ee9e4df2762c12c1501d4"
+          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
         },
         {
           "path": "app/core/scene-component.css",
@@ -82,7 +82,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         },
         {
           "path": "app/data/scene-data.js",
@@ -108,7 +108,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         }
       ],
       "tests": [
@@ -122,7 +122,7 @@
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
-          "blobSha": "4da786882708c230d9f54ffa451960aef95500e4",
+          "blobSha": "d19948c4dd41fd325b6e4972f2e8bfc2edefc043",
           "scope": "Cross-browser public Viewer consumer tests: four-block composition, responsive CSSOM, data-derived initial selection, all-hidden status, mobile keyboard/motion, and six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
         }
       ],
@@ -137,7 +137,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
+          "blobSha": "d473c3fa6b2d4c9648e8123a23ab3ed1ab150520"
         }
       ],
       "state": "partial",
@@ -162,7 +162,7 @@
           "editableSources": [
             {
               "path": "app/core/scene-component.js",
-              "blobSha": "464abd3723165913206ee9e4df2762c12c1501d4"
+              "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
             },
             {
               "path": "app/core/scene-component.css",
@@ -189,19 +189,19 @@
           "id": "ARC-01-viewer",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+            "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
           },
           "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
           "adapter": {
             "path": "app/viewer/scene-adapters.js",
-            "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b",
+            "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a",
             "role": "Maps public scene/product state to shared rendering, selection and finish APIs."
           },
           "variant": "Published public Viewer consumer with module selection and presentation data; it is separate from Configurator authoring and does not start app/app.js.",
           "editableSources": [
             {
               "path": "app/core/scene-component.js",
-              "blobSha": "464abd3723165913206ee9e4df2762c12c1501d4"
+              "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
             },
             {
               "path": "app/core/scene-component.css",
@@ -228,7 +228,7 @@
             },
             {
               "path": "tests/viewer-base-price-browser-gate.mjs",
-              "blobSha": "4da786882708c230d9f54ffa451960aef95500e4",
+              "blobSha": "d19948c4dd41fd325b6e4972f2e8bfc2edefc043",
               "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Also verifies the distinct valid all-hidden state and data-derived selection, the four renderer blocks, mobile pagination and reduced motion. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
@@ -310,7 +310,7 @@
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "c00278a3268d1611df9c670d3b646f860f6056d4"
+          "blobSha": "4a9637479ee81ea361b764db5bc62a7937ce8938"
         },
         {
           "path": "app/index.html",
@@ -326,7 +326,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         }
       ],
       "consumers": [
@@ -344,7 +344,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         }
       ],
       "tests": [
@@ -448,7 +448,7 @@
       "sources": [
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "464abd3723165913206ee9e4df2762c12c1501d4"
+          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
         },
         {
           "path": "app/core/scene-component.css",
@@ -460,7 +460,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         }
       ],
       "consumers": [
@@ -470,7 +470,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         }
       ],
       "tests": [
@@ -509,21 +509,21 @@
         },
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "464abd3723165913206ee9e4df2762c12c1501d4"
+          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         }
       ],
       "consumers": [
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         }
       ],
       "tests": [
@@ -566,7 +566,7 @@
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "c00278a3268d1611df9c670d3b646f860f6056d4"
+          "blobSha": "4a9637479ee81ea361b764db5bc62a7937ce8938"
         },
         {
           "path": "app/config/index.html",
@@ -578,7 +578,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         }
       ],
       "consumers": [
@@ -596,7 +596,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/config/index.html",
@@ -665,7 +665,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/config/index.html",
@@ -742,7 +742,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/config/index.html",
@@ -781,7 +781,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "fc75e67116f018ff7a5a577da2f1a04a3e033a31"
+          "blobSha": "5486aa6c7bc658a77b64ae058ef6dff817865dba"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -793,7 +793,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         },
         {
           "path": "app/config/index.html",
@@ -815,7 +815,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/config/index.html",
@@ -886,7 +886,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "8b45311fefe51cd8b2ecc877e87e55833c0dba0b"
+          "blobSha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a"
         },
         {
           "path": "app/viewer/viewer.js",
@@ -912,7 +912,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/admin.html",
@@ -952,7 +952,7 @@
       "workflows": [
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
+          "blobSha": "d473c3fa6b2d4c9648e8123a23ab3ed1ab150520"
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
@@ -1248,7 +1248,7 @@
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "1cbd9e3574a124b814b157129b649d7b03452a5a"
+          "blobSha": "962014a2f16e7044e3de3c97ca5656a4656f45b4"
         },
         {
           "path": "app/config/index.html",
@@ -1364,7 +1364,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
+          "blobSha": "d473c3fa6b2d4c9648e8123a23ab3ed1ab150520"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -1394,7 +1394,7 @@
         },
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "464abd3723165913206ee9e4df2762c12c1501d4"
+          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
         }
       ],
       "tests": [
@@ -1434,7 +1434,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
+          "blobSha": "d473c3fa6b2d4c9648e8123a23ab3ed1ab150520"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
