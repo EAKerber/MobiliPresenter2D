@@ -4266,6 +4266,11 @@
           "source": "app/core/private-navigation.js + tests/private-menu-logout-browser.cjs",
           "sha": "d9c6a91e5243f4245618960c2b9bc3ef9e9d25ce",
           "detail": "Chromium reproduziu perda de foco durante reconstrução assíncrona do menu privado. A correção preserva o link equivalente ou retorna ao botão quando o destino desaparece. Configurador, Admin e Gerenciar acessos passaram com identidade sintética. Revisão assistiva real permanece pendente."
+        },
+        {
+          "source": "tests/test_development_ux04_authority.py",
+          "sha": "a48798c35cb6798fa4c4f6fe24f648313d697691",
+          "detail": "A verificação estática UX04 agora confirma a restauração de foco após a reconstrução síncrona dos controles, conforme o código atual. Os seis testes locais passaram. A prova de teclado em navegador permanece exigida pelo workflow existente."
         }
       ],
       "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
