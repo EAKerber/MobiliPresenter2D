@@ -61,7 +61,7 @@ if (header) {
     logoutStatus.hidden = true;
     account.append(logoutStatus);
     let activeUser = null;
-    let logoutPending = false;
+    let logoutPending = false; let logoutPageEpoch = 0;
     const showLogoutFailure = () => {
       logoutStatus.textContent = copy("navigation.logoutFailure", "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
       logoutStatus.hidden = false;
@@ -70,8 +70,7 @@ if (header) {
     logoutButton.classList.add("private-menu__logout");
     logoutButton.addEventListener("click", async () => {
       if (logoutPending) return;
-      logoutPending = true;
-      const revision = pageEpoch;
+      logoutPending = true; logoutPageEpoch = pageEpoch;
       logoutButton.disabled = true;
       logoutStatus.hidden = true;
       logoutStatus.textContent = "";
@@ -88,9 +87,9 @@ if (header) {
         await logout();
         const destination = logoutButton.getAttribute("data-private-logout-return") === "access"
           ? "/admin.html?returnTo=%2Faccess%2Fmanage.html" : "/";
-        if (!pageSuspended && revision === pageEpoch) window.location.assign(destination);
+        if (!pageSuspended && logoutPageEpoch === pageEpoch) window.location.assign(destination);
       } catch {
-        if (!pageSuspended && revision === pageEpoch) showLogoutFailure();
+        if (!pageSuspended && logoutPageEpoch === pageEpoch) showLogoutFailure();
       } finally {
         logoutPending = false;
         logoutButton.disabled = false;
@@ -199,8 +198,7 @@ if (header) {
       return sessionLookupPromise;
     }
     function syncFromAuth(user) {
-      const revision = ++authRevision;
-      if (pageSuspended) return;
+      const revision = ++authRevision; if (pageSuspended) return;
       if (user) {
         render(user);
         return;
