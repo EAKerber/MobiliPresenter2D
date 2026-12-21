@@ -1223,6 +1223,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/flow-model.js and app/tools/test-flow-model.js",
+          "sha": "5041bf0f06fb10277578415863d764696d835e62",
+          "detail": "The flow contract tests now assert duplicate display stages, missing source stages and duplicate source items. The existing V3/V5 Buyer projection test also passes locally. Exact-head gates remain required."
+        },
+        {
           "source": "docs/architecture/ci/tst-002-buyer-auth-boundary-crosswalk-2026-11-24.md plus 2026-11-25 continuation",
           "sha": "1292afe149e711dce01fce0e727fd0da033a38d4",
           "detail": "Buyer auth/published-state slice maps endpoint, projection, denial ordering, fixture, negative assertions, and workflow; local test continuation adds expired session, request dispatch, store context, and missing/invalid V5. Broader TST-002 matrix remains open."
@@ -2379,6 +2384,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/flow-model.js and app/tools/test-flow-model.js",
+          "sha": "5041bf0f06fb10277578415863d764696d835e62",
+          "detail": "Buyer display coverage now rejects repeated stage and item IDs and requires every normalized stage to have a source. Existing V3/V5 projection and flow tests pass locally. This bounded consumer contract does not close the broader schema inventory."
+        },
         {
           "source": "app/tools/test-published-configuration.js",
           "sha": "68936432de1431d24197c40bfce19f435367a835",
