@@ -13,7 +13,7 @@ const allBundleIds = map.bundles.map((bundle) => bundle.id);
 
 test('public menu source selects the public navigation contract bundle', () => {
   const selection = selectBundles(['app/landing/header-menu.js'], map);
-  assert.deepEqual(ids(selection), ['public-navigation']);
+  assert.deepEqual(ids(selection), ['public-navigation', 'viewer-secondary-navigation']);
   assert.equal(selection.fallback.enabled, false);
   assert(selection.selectedBundles[0].execution.some((entry) => entry.commands.includes('node tests/ci/public-navigation-semantic-browser.mjs')));
 });
@@ -60,7 +60,7 @@ test('Viewer price source selects V5 publication, save, and cross-browser assert
 
 test('Viewer navigation changes retain both navigation and pricing contracts', () => {
   const selection = selectBundles(['app/viewer/index.html'], map);
-  assert.deepEqual(ids(selection), ['public-navigation', 'viewer-pricing', 'theme-shells']);
+  assert.deepEqual(ids(selection), ['public-navigation', 'viewer-pricing', 'theme-shells', 'viewer-secondary-navigation']);
   assert.equal(selection.fallback.enabled, false);
 });
 
@@ -635,6 +635,47 @@ test('Buyer summary pricing changes select the local summary contract', () => {
     for (const eventName of ['pull_request', 'push']) {
       const event = workflow.events.find(entry => entry.name === eventName);
       assert(event?.paths.includes(changedPath) || (changedPath.startsWith('app/') && event?.paths.includes('app/**')), changedPath + ' must reach ' + eventName);
+    }
+  }
+});
+
+
+test('flow and Viewer secondary changes resolve to their actual browser gates', () => {
+  const cases = [
+    {
+      id: 'configurator-flow-layout',
+      paths: ['app/core/flow-layout.js', 'app/core/flow-model.js', 'app/core/layout-profiles.js',
+        'app/core/presentation-contract.js', 'app/data/presentation-policy-defaults.js',
+        'tests/flow-layout-browser.cjs', 'tests/ci/nav-flow-responsive-crossbrowser.cjs'],
+      workflow: '.github/workflows/flow-layout-browser.yml', pushBranch: 'main'
+    },
+    {
+      id: 'viewer-secondary-navigation',
+      paths: ['app/viewer/viewer.js', 'app/viewer/data.js', 'app/viewer/index.html',
+        'app/viewer/viewer.css', 'tests/viewer-secondary-header-browser-gate.mjs',
+        'app/landing/header-menu.js', 'app/core/ui-copy.js', 'app/core/ui-theme.js', 'app/ui-theme.css',
+        'app/public-theme.css', 'architecture/fragments/primary-header.routes.json', 'tests/ui-theme-contract.cjs'],
+      workflow: '.github/workflows/development-viewer-nav005-semantic.yml', pushBranch: 'development'
+    }
+  ];
+  for (const row of cases) {
+    const workflow = definition(readFileSync(path.join(root, row.workflow), 'utf8'), row.workflow, 'current-workflow-blob');
+    const bundle = map.bundles.find(entry => entry.id === row.id);
+    assert(bundle, row.id + ' must exist');
+    const execution = bundle.execution.find(entry => entry.workflow === row.workflow);
+    assert(execution, row.id + ' must reference its browser workflow');
+    for (const changedPath of row.paths) {
+      const selection = selectBundles([changedPath], map);
+      assert.equal(selection.fallback.enabled, false, changedPath + ' must have a specific route');
+      assert(selection.selectedBundles.some(entry => entry.id === row.id));
+      for (const eventName of ['pull_request', 'push']) {
+        const event = workflow.events.find(entry => entry.name === eventName);
+        assert(event?.paths.includes(changedPath), row.workflow + ' must watch ' + changedPath);
+        if (eventName === 'push') assert(event.branches.includes(row.pushBranch));
+      }
+    }
+    for (const command of execution.commands) {
+      assert(workflow.commands.some(step => step.command.includes(command)), row.workflow + ' must execute ' + command);
     }
   }
 });

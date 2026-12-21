@@ -575,6 +575,82 @@
           "assertion": "The Buyer summary agrees with the persistent estimate, global charges occur once, and handle allocation matches the published DTO. The default browser fixture is local and synthetic."
         }
       ]
+    },
+    {
+      "id": "configurator-flow-layout",
+      "contract": [
+        "CMP-015 Configurator presentation",
+        "DOM-009 authored initial state",
+        "TST-022 flow impact coverage"
+      ],
+      "consumer": [
+        "Configurator flow",
+        "Buyer responsive layout"
+      ],
+      "risks": [
+        "stage order or optional step state differs from the presentation contract",
+        "responsive flow or focus breaks after layout changes"
+      ],
+      "paths": [
+        "app/core/flow-layout.js",
+        "app/core/flow-model.js",
+        "app/core/layout-profiles.js",
+        "app/core/presentation-contract.js",
+        "app/data/presentation-policy-defaults.js",
+        "tests/flow-layout-browser.cjs",
+        "tests/ci/nav-flow-responsive-crossbrowser.cjs",
+        "tests/ci/config-painted-backdrop.cjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/flow-layout-browser.yml",
+          "scope": "pull_request and main push; local V5 fixture",
+          "commands": [
+            "node tests/flow-layout-browser.cjs /tmp/flow-layout-review",
+            "node tests/ci/nav-flow-responsive-crossbrowser.cjs",
+            "node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz"
+          ],
+          "assertion": "The local V5 fixture checks stage layout, responsive navigation and the painted backdrop. Authenticated hosted persistence remains separate."
+        }
+      ]
+    },
+    {
+      "id": "viewer-secondary-navigation",
+      "contract": [
+        "NAV-005 Viewer depth-2",
+        "TST-022 secondary navigation impact coverage"
+      ],
+      "consumer": [
+        "Viewer secondary header",
+        "Viewer navigation"
+      ],
+      "risks": [
+        "secondary headings, links or keyboard behavior diverge across widths and themes"
+      ],
+      "paths": [
+        "app/viewer/viewer.js",
+        "app/viewer/data.js",
+        "app/viewer/index.html",
+        "app/viewer/viewer.css",
+        "tests/viewer-secondary-header-browser-gate.mjs",
+        "app/landing/header-menu.js",
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/ui-theme.css",
+        "app/public-theme.css",
+        "architecture/fragments/primary-header.routes.json",
+        "tests/ui-theme-contract.cjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/development-viewer-nav005-semantic.yml",
+          "scope": "pull_request and push on development; local static site",
+          "commands": [
+            "node tests/viewer-secondary-header-browser-gate.mjs"
+          ],
+          "assertion": "The 20 local Chromium and WebKit cases check secondary header headings, links, geometry, theme and keyboard behavior."
+        }
+      ]
     }
   ]
 }
