@@ -1778,6 +1778,39 @@ async function main() {
     assert.equal(putCount, emptyStageWriteCount, "adding a stage remains a draft and does not persist");
     assert.deepEqual(current, beforeEmptyStage, "the empty-stage draft does not mutate stored V5");
 
+    // A retry's identity lookup may finish after the user has signed out.
+    const retryPage = await browser.newPage();
+    retryPage.setDefaultTimeout(10000);
+    let failFirstConfiguration = true;
+    await retryPage.route("**/api/configuration", async route => {
+      if (failFirstConfiguration && route.request().method() === "GET") {
+        failFirstConfiguration = false;
+        return route.fulfill({ status: 503, json: { error: "fixture_unavailable" } });
+      }
+      return route.continue();
+    });
+    try {
+      await retryPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      const retry = retryPage.locator("#adminServiceError button");
+      await retry.waitFor();
+      await retryPage.evaluate(() => { window.__holdInitialAdminUser = true; });
+      await retry.click();
+      await retryPage.waitForFunction(() => window.__initialUserRequested === true);
+      await retryPage.evaluate(async () => {
+        window.__adminAuthChange("SIGNED_OUT", null);
+        window.__holdInitialAdminUser = false;
+        window.__releaseInitialAdminUser();
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      });
+      assert.equal(await retryPage.locator("#loginPanel").isVisible(), true,
+        "a stale retry cannot hide login after sign-out");
+      assert.equal(await retryPage.locator("#editorPanel").isVisible(), false,
+        "a stale retry cannot reopen the editor");
+      console.log("M2D_ADMIN_RETRY_IDENTITY_RACE PASS");
+    } finally {
+      await retryPage.close();
+    }
+
     // CMP-018: an older configuration response cannot overwrite a later session's draft.
     const racePage = await browser.newPage();
     let releaseOldLoad, sawOldLoad;
