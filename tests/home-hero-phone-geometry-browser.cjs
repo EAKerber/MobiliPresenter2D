@@ -709,6 +709,32 @@ async function main() {
     try {
       const response = await howPage.goto(origin + "/how-it-works/", { waitUntil: "domcontentloaded", timeout: 30000 });
       assert.equal(response?.status(), 200, "How it works fullscreen labels HTTP");
+      // The editorial panel follows the selected card's row across responsive layouts.
+      for (const width of [390, 1024]) {
+        await howPage.setViewportSize({ width, height: 900 });
+        const cards = howPage.locator("[data-economy]");
+        assert.equal(await cards.count(), 6, "all editorial cards are available");
+        for (let index = 0; index < 6; index++) {
+          await cards.nth(index).click();
+          const state = await howPage.evaluate((selected) => {
+            const grid = document.querySelector(".economy-grid");
+            const items = [...grid.querySelectorAll("[data-economy]")];
+            const panel = document.getElementById("economyDetail");
+            const columns = Math.max(1, getComputedStyle(grid).gridTemplateColumns.split(" ").filter(Boolean).length);
+            const last = Math.min(items.length - 1, Math.ceil((selected + 1) / columns) * columns - 1);
+            return {
+              expanded: items.map(card => card.getAttribute("aria-expanded")),
+              visible: !panel.hidden,
+              inRow: items[last].nextElementSibling === panel,
+              content: Boolean(panel.querySelector("h3")?.textContent && panel.querySelector("p")?.textContent)
+            };
+          }, index);
+          assert.deepEqual(state.expanded, Array.from({ length: 6 }, (_, i) => String(i === index)));
+          assert.ok(state.visible && state.inRow && state.content, "editorial panel follows its selected row");
+          await cards.nth(index).click();
+          assert.equal(await howPage.locator("#economyDetail").isHidden(), true, "selected card closes its panel");
+        }
+      }
       await howPage.locator("#howVideoFullscreen").waitFor({ state: "attached" });
       const videoTitle = await howPage.evaluate(() => window.CASA_UI_COPY.video.presentationTitle);
       assert.equal(await howPage.locator("#howVideoPlayer").getAttribute("title"), videoTitle,
