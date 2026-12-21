@@ -781,7 +781,7 @@ assert.equal(buyerProjectionSource.includes("pricingContract.normalize(normalize
 });
 assert.equal(appJs.includes("pricing.itemEstimate(product, catalog, state, pricingRules)"), true, "module-detail fallback consumes typed pricing rules");
 assert.equal(appJs.includes("priceBook = { ...priceBook, ...normalized.pricing }"), false, "buyer no longer rebuilds a mutable legacy-shaped PriceBook");
-assert.equal(adminJs.includes("pricingContract.normalize(priceBook.pricing)"), true, "admin initializes catalog pricing directly from PriceBook 2.0");
+assert.match(adminJs, /pricingContract\.normalize\(\s*nextPriceBook\.pricing\s*\)/, "admin normalizes the incoming PriceBook 2.0 before publishing it");
 assert.equal(priceBookSource.includes('schemaVersion: "CommercialEstimatePriceBook 2.0"'), true, "public price source declares PriceBook 2.0");
 assert.equal(configurationSource.includes("pricingContract.projectToLegacy(priceBook.pricing)"), true, "v3 configuration core owns the explicit typed-to-legacy PriceBook projection seam");
 

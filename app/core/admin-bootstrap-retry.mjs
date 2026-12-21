@@ -58,3 +58,38 @@ export async function fetchAdminBootstrap({
     return payload;
   }
 }
+
+// A cached bootstrap belongs to one authenticated principal and one session generation.
+export function createAdminBootstrapSession() {
+  let owner = null;
+  let generation = 0;
+  let pending = null;
+  return {
+    select(nextOwner) {
+      if (owner === nextOwner) return false;
+      owner = nextOwner;
+      generation++;
+      pending = null;
+      return true;
+    },
+    get generation() { return generation; },
+    isCurrent(version) { return version === generation; },
+    load(loader) {
+      if (!owner) return Promise.reject(new Error("Authenticated admin session required"));
+      if (!pending) {
+        const version = generation;
+        pending = Promise.resolve().then(() => {
+          if (version !== generation) throw new Error("Stale admin session");
+          return loader();
+        }).then(value => {
+          if (version !== generation) throw new Error("Stale admin session");
+          return value;
+        }).catch(error => {
+          if (version === generation) pending = null;
+          throw error;
+        });
+      }
+      return pending;
+    }
+  };
+}
