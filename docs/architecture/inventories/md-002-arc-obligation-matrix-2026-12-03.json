@@ -122,7 +122,7 @@
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
-          "blobSha": "de80a4495c54966a63eed3a9f59bce3803d67d1f",
+          "blobSha": "f6e7a160c555bbc58012fffb6c3f64fd04eec0e4",
           "scope": "Cross-browser public Viewer consumer tests: four-block composition, responsive CSSOM, data-derived initial selection, all-hidden status, mobile keyboard/motion, and six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
         }
       ],
@@ -228,7 +228,7 @@
             },
             {
               "path": "tests/viewer-base-price-browser-gate.mjs",
-              "blobSha": "de80a4495c54966a63eed3a9f59bce3803d67d1f",
+              "blobSha": "f6e7a160c555bbc58012fffb6c3f64fd04eec0e4",
               "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Also verifies the distinct valid all-hidden state and data-derived selection, the four renderer blocks, mobile pagination and reduced motion. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
