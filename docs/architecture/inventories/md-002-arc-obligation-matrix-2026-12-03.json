@@ -938,7 +938,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e"
+          "blobSha": "71bf65339890fdc9da731e2931988c14f630ac75"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -1017,7 +1017,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e",
+              "blobSha": "71bf65339890fdc9da731e2931988c14f630ac75",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
@@ -1119,7 +1119,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e"
+          "blobSha": "71bf65339890fdc9da731e2931988c14f630ac75"
         }
       ],
       "workflows": [
@@ -1193,7 +1193,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "a37473bfe83c241643f481c0b16c38a4a928d19e",
+              "blobSha": "71bf65339890fdc9da731e2931988c14f630ac75",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]

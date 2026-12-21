@@ -3774,7 +3774,7 @@
         },
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
-          "sha": "b28826c857d414fcd2a8e543f556c45a1a82525f",
+          "sha": "c13a702f57a1cd45472902eb060ff16fa040c42f",
           "detail": "The Configurator suspends its workspace and aborts stale publication requests on history departure. Restored pages revalidate the authorized Buyer payload before revealing the workspace; a denied response stays closed. Local Chromium verifies successful restoration with choices preserved and revoked access with no visible workspace. Hosted Identity and storage remain separate."
         }
       ],
@@ -5997,7 +5997,7 @@
         },
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
-          "sha": "b28826c857d414fcd2a8e543f556c45a1a82525f",
+          "sha": "c13a702f57a1cd45472902eb060ff16fa040c42f",
           "detail": "The Configurator suspends its workspace and aborts stale publication requests on history departure. Restored pages revalidate the authorized Buyer payload before revealing the workspace; a denied response stays closed. Local Chromium verifies successful restoration with choices preserved and revoked access with no visible workspace. Hosted Identity and storage remain separate."
         }
       ],
