@@ -5990,6 +5990,11 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "tests/flow-layout-browser.cjs",
+          "sha": "7a10fc2c5eb8b0c55f4678e6c559720670a05c26",
+          "detail": "A medição das colunas do perfil empilhado usa o mesmo frame que satisfaz a condição de geometria. As asserções de posição e separação permanecem; a leitura não depende de duas chamadas posteriores ao navegador."
+        },
+        {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1173",
           "sha": "35b3466a1f41408b6d9986888ad3bc51730219e6",
           "detail": "Development coverage includes 700/701 and 1050/1051 boundaries, representative profiles, PiP pin/unpin, resize, scrolling, focus and reduced motion. PR #1173 exact-head gates and post-merge workflows passed. PR #1175 exposed an intermittent stacked geometry assertion; the candidate waits for the same measured bounds before asserting. Main promotion remains separate."
