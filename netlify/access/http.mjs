@@ -29,11 +29,37 @@ export function hasSameOrigin(request) {
   }
 }
 
-export async function readJson(request, maximumBytes = 4096) {
+export async function readBoundedText(request, maximumBytes) {
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > maximumBytes) return { ok: false, status: 413 };
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > maximumBytes) return { ok: false, status: 413 };
+  if (!request.body) return { ok: true, text: "" };
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = "";
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > maximumBytes) {
+        await reader.cancel().catch(() => {});
+        return { ok: false, status: 413 };
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return { ok: true, text: text + decoder.decode() };
+  } catch {
+    return { ok: false, status: 400 };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+export async function readJson(request, maximumBytes = 4096) {
+  const body = await readBoundedText(request, maximumBytes);
+  if (!body.ok) return body;
+  const raw = body.text;
   try {
     const value = JSON.parse(raw);
     return value && typeof value === "object" && !Array.isArray(value)

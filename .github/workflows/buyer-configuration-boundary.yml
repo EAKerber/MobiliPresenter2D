@@ -18,6 +18,7 @@ on:
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'tests/http-bounded-body.test.mjs'
       - 'tests/access-buyer-grant-lifecycle.test.mjs'
       - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
@@ -44,6 +45,7 @@ on:
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
+      - 'tests/http-bounded-body.test.mjs'
       - 'tests/access-buyer-grant-lifecycle.test.mjs'
       - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
@@ -75,6 +77,8 @@ jobs:
         run: node app/tools/test-published-configuration.js
       - name: Verify V5 normal save CAS and exact readback
         run: node app/tools/test-v5-normal-save.js
+      - name: Verify bounded HTTP request bodies
+        run: node --test tests/http-bounded-body.test.mjs
       - name: Verify administrative configuration endpoint boundary
         run: node app/tools/test-v5-endpoint-safety.js
       - name: Verify Buyer DTO allowlist
