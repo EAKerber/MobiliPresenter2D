@@ -3647,11 +3647,11 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -3660,9 +3660,14 @@
           "detail": [
             "Benefícios do hero (3) e faixa de benefícios (4) são composições/conteúdos distintos; renderer compartilhado não justifica framework universal."
           ]
+        },
+        {
+          "source": "Landing declarative pilot decision and archived prototype",
+          "sha": "ec557cc40c4ff3406d524a173e936eba04a2d033",
+          "detail": "The archived PageCompositionExperimental 0.1 adds a registry, manifest and validation layer for two distinct benefit compositions. The live Landing uses local rendering with separate compact UI copy and full-strip authored data. The prototype is preserved under docs/reconciliation/main-authority/public-legacy/declarative-benefits and is absent from runtime imports. The existing browser gate now verifies order, text, semantic markup, decoded icons and responsive columns. Local Chromium readback passed on main 6f0d416e and development ec557cc4. The decision is to retain local rendering and archive the experimental alternative; no universal framework or branch deletion is required."
         }
       ],
-      "nextAction": "Manter as composições separadas; reabrir se surgir duplicação operacional concreta ou requisito de composição declarativa ainda não atendido."
+      "nextAction": "Complete for the current Landing contract. Reopen only for a concrete change to composition or carousel behavior."
     },
     {
       "order": 65,
@@ -3671,11 +3676,11 @@
       "chapter": "IV",
       "priority": "P2",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -3711,9 +3716,14 @@
           "source": "tests/ci/public-navigation-semantic-browser.mjs",
           "sha": "91e54cb1a95dba0b122c0d8b0dda7585630ebfbf",
           "detail": "The existing browser gate exercises early interaction, running interaction, pagehide and reduced-motion carousel scrolling. A reproduced 275px baseline overflow was corrected in the shared landing hero grid and narrow heading sizing. Browser validation applies to local public routes."
+        },
+        {
+          "source": "Landing carousel runtime and public navigation browser gate",
+          "sha": "ec557cc40c4ff3406d524a173e936eba04a2d033",
+          "detail": "The existing public navigation gate exercises image decode ordering, stale requests, failure fallback, CTA availability, selection/ARIA, responsive pagination, reduced motion and timer disposal. PR #1006 integrated the lifecycle correction in development. Local Chromium replay of the same ordering cases passed on main 6f0d416e. The main/development carousel logic, CSS and data are identical; the only landing.js difference is compact benefit copy ownership. No new controller or workflow was introduced."
         }
       ],
-      "nextAction": "Preserve the landing selection and image-version guards. The timer fix is published and verified in #956; continue only the remaining contextual criteria."
+      "nextAction": "Complete for the current Landing contract. Reopen only for a concrete change to composition or carousel behavior."
     },
     {
       "order": 66,
