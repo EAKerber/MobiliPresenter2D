@@ -2633,6 +2633,11 @@
           "source": "Product PR #987, main production readback",
           "sha": "145fc1e427421fe41241e37e1201be813b368a97",
           "detail": "The Admin draft editing and asset migration family passed exact-head gates, the Deploy Preview and native synthetic Chromium save/readback tests. Netlify production deploy 6b23e95b3d9a77e1a9258354 was ready at this squash. Coverage includes structural drafts, typed price validation, availability focus, asset labels and partial legacy asset defaults. Hosted Identity and Blob persistence remain separate."
+        },
+        {
+          "source": "tests/dom-v5-authority-boundary.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml",
+          "sha": "e49cc0892f4a345566bb367f3f048b7aa89f413d",
+          "detail": "O mapa execut\u00e1vel liga V3/V4/V5, fluxo, pre\u00e7os, publica\u00e7\u00e3o, grava\u00e7\u00e3o e DTOs aos donos e verifica\u00e7\u00f5es existentes. O gate existente executa o mapa e o teste do endpoint Buyer. As pol\u00edticas Admin/Buyer e os testes de endpoint permanecem separados. O invent\u00e1rio completo dos campos e a prova hospedada seguem abertos."
         }
       ],
       "nextAction": "Continue remaining schema, default, price and compatibility obligations. The Modules view topology is validated before V5 acceptance and Buyer projection; hosted Identity/Blob and other consumers remain separate."
@@ -2720,6 +2725,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "b0cc5f2f4bb57fb61af9651cfa2ae1f1652dc5c3",
           "detail": "O consumidor Buyer verifica a hierarquia publicada contra o catálogo canônico e a cobertura dos estágios antes de alterar estado. Chromium local rejeitou item desconhecido com alerta e área de trabalho oculta; os fluxos V3/V5 válidos passaram. A prova é sintética e não cobre Identity ou persistência hospedada."
+        },
+        {
+          "source": "tests/dom-v5-authority-boundary.test.cjs; .github/workflows/viewer-base-price-contract-gate.yml",
+          "sha": "e49cc0892f4a345566bb367f3f048b7aa89f413d",
+          "detail": "O teste integrado projeta a mesma fonte V5 para Buyer e p\u00fablico, altera c\u00f3pias de sess\u00e3o e confirma que a autoria permanece intacta. Tamb\u00e9m verifica rejei\u00e7\u00e3o de fonte inv\u00e1lida e fronteiras de pap\u00e9is. A prova usa dados sint\u00e9ticos locais; outros consumidores e a persist\u00eancia hospedada permanecem pendentes."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
