@@ -3429,19 +3429,24 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
-      "development": "unknown",
-      "main": "unknown",
-      "technicalValidation": "unknown",
-      "approvalPublication": "unknown",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "Product PR #269; main ancestry; public header source-authority tests",
+          "sha": "d715f8e27a81aee2dfb74584ebc40d084130258e",
+          "detail": "Reconciliado o escopo histórico da #269: merge em main confirmado na ancestralidade atual; 14 checks de sucesso no head, preview e revisão visual nas larguras registradas. Os 11 workflows do push integrado passaram. Compilação das páginas e 11 testes de autoridade passaram localmente em development. A revisão de zoom/toque permanece em CMP-004/TST-012; publicação atual e novos ajustes NAV-005 mantêm validação própria."
+        },
         {
           "source": "Product PR #269 metadados, checks, Deploy Preview e revisão visual",
           "sha": "d715f8e27a81aee2dfb74584ebc40d084130258e",
           "detail": "PR #269 (head 64cb6928fea347534ea03f7927b50f39ec30fc1e) foi integrada por squash em main neste commit; 14/14 workflows passaram no head exato, o Deploy Preview ficou READY e a revisão visual cobriu quatro rotas em três larguras. O compare atual confirma o commit integrado na main. O recibo descreve o contrato compacto público NAV-005."
         }
       ],
-      "nextAction": "Registro da PR #269 reconciliado. Conservar seu recibo e repetir a leitura de refs antes de qualquer nova promoção de NAV-005."
+      "nextAction": "GIT-012 concluído para a PR #269 integrada em main. Manter o recibo histórico e validar separadamente zoom, toque e qualquer nova promoção de NAV-005."
     },
     {
       "order": 56,
