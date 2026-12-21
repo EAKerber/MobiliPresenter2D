@@ -3487,6 +3487,13 @@
           "detail": [
             "Viewer: o estado de imagem indisponível desativa a interação de teclado do palco; a montagem restaura tabindex e estado. O gate de preço do Viewer cobre foco no corpo e no palco."
           ]
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "da19780e570de74afa55b2e5643ae2cdfcc8fb1f",
+          "detail": [
+            "O ciclo de seleção respeita o estado de indisponibilidade antes de atualizar elementos visuais; a montagem preserva o descarte e a seleção externa."
+          ]
         }
       ],
       "nextAction": "Preservar o ciclo compartilhado de tela cheia e o descarte da cena do Viewer. Continuar a revisão dos demais controladores prioritários por classe, mantendo identidade hospedada e reprodução real de vídeo como provas separadas."
@@ -4028,6 +4035,13 @@
           "sha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a",
           "detail": [
             "Regressão automatizada do Viewer cobre falha da imagem, ausência de captura de setas e seleção estável. O gate cross-engine existente executa a verificação; capturas só são geradas quando a revisão é solicitada."
+          ]
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "da19780e570de74afa55b2e5643ae2cdfcc8fb1f",
+          "detail": [
+            "O gate cross-engine do Viewer monta uma segunda cena com imagem indisponível e verifica seleção externa, quadro oculto e ausência de captura de teclas."
           ]
         }
       ],
@@ -5099,6 +5113,13 @@
           "sha": "ebf1372d9520f6c261e2f061aad261f0bd58a10a",
           "detail": [
             "Viewer: quando a imagem da cena falha, o palco sai da navegação por Tab e o componente compartilhado deixa de capturar teclas para hotspots ocultos. A seleção externa permanece disponível."
+          ]
+        },
+        {
+          "source": "app/viewer/scene-adapters.js",
+          "sha": "da19780e570de74afa55b2e5643ae2cdfcc8fb1f",
+          "detail": [
+            "Seleção externa no Viewer continua atualizando o módulo durante indisponibilidade da imagem sem reexibir o quadro da cena oculta."
           ]
         }
       ],

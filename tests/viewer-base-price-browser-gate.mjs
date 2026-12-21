@@ -219,6 +219,21 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    await fallbackPage.goto(venue+"/viewer/",{waitUntil:"domcontentloaded"});
    await fallbackPage.locator("#sceneStage .scene-image-fallback").waitFor({state:"visible",timeout:12000});
    assert.equal(await fallbackPage.locator("#sceneStage").getAttribute("tabindex"),"-1","unavailable scene is outside tab navigation");
+   const external=await fallbackPage.evaluate(async projection=>{
+    const adapter=window.CASA_PUBLIC_SCENE_ADAPTERS.create({publicState:projection.publicState,publicModules:projection.modules});
+    const stage=document.createElement("div");stage.className=document.querySelector("#sceneStage").className;document.body.append(stage);
+    try{
+     adapter.mount(stage);
+     const deadline=Date.now()+12000;
+     while(stage.dataset.sceneImageUnavailable!=="true"&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,30));
+     const next=projection.modules[1].id,selected=adapter.select(next);
+     return {unavailable:stage.dataset.sceneImageUnavailable,selected,id:adapter.getSelection().moduleId,next,frameHidden:stage.querySelector(".selection-frame").hidden};
+    }finally{adapter.unmount();stage.remove();}
+   },on);
+   assert.equal(external.unavailable,"true");
+   assert.equal(external.selected,true);
+   assert.equal(external.id,external.next,"external selection remains available");
+   assert.equal(external.frameHidden,true,"external selection cannot uncover the frame");
    const before=await fallbackPage.locator("#sceneSelection").innerText();
    for(const focusStage of [false,true]){
     const prevented=await fallbackPage.evaluate(focusStage=>{
