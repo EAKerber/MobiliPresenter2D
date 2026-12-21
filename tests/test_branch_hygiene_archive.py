@@ -71,6 +71,37 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(delete_exact_ref("retired",self.sha,refs),{"main":self.sha})
         self.assertNotIn("refs/heads/retired",self.git("ls-remote","--heads","origin"))
 
+    def test_single_cleanup_accepts_only_unrelated_post_delete_drift(self):
+        self.git("push","origin","HEAD:refs/heads/retired")
+        refs={"main":self.sha,"retired":self.sha}
+        from branch_hygiene_apply import remote_refs
+        calls=0
+        def read_with_concurrent_creation():
+            nonlocal calls
+            calls+=1
+            if calls==2:
+                self.git("push","origin","HEAD:refs/heads/new")
+            return remote_refs()
+        with patch("branch_hygiene_apply.remote_refs",side_effect=read_with_concurrent_creation):
+            result=delete_exact_ref("retired",self.sha,refs,allow_unrelated_drift=True)
+        self.assertEqual(result,{"main":self.sha,"new":self.sha})
+        self.assertNotIn("retired",remote_refs())
+
+    def test_post_delete_recreated_target_is_rejected(self):
+        self.git("push","origin","HEAD:refs/heads/retired")
+        refs={"main":self.sha,"retired":self.sha}
+        from branch_hygiene_apply import remote_refs
+        calls=0
+        def read_with_recreation():
+            nonlocal calls
+            calls+=1
+            if calls==2:
+                self.git("push","origin","HEAD:refs/heads/retired")
+            return remote_refs()
+        with patch("branch_hygiene_apply.remote_refs",side_effect=read_with_recreation):
+            with self.assertRaisesRegex(RuntimeError,"REF_READBACK_FAILED"):
+                delete_exact_ref("retired",self.sha,refs,allow_unrelated_drift=True)
+
     def test_only_exact_receipt_tag_ruleset_is_accepted(self):
         from copy import deepcopy
         prefix = "refs/tags/branch-hygiene/consumption/v1/*/"
