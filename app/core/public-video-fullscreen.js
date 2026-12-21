@@ -6,6 +6,7 @@
   function unbind(button) {
     const binding = button && bindings.get(button);
     if (!binding) return false;
+    binding.status.remove();
     button.removeEventListener("click", binding.onClick);
     binding.document.removeEventListener("fullscreenchange", binding.syncButton);
     binding.document.removeEventListener("webkitfullscreenchange", binding.syncButton);
@@ -25,8 +26,15 @@
     unbind(button);
 
     const document = root.document;
+    const status = document.createElement("p");
+    status.className = "video-fullscreen-status";
+    status.setAttribute("role", "status");
+    status.setAttribute("aria-live", "polite");
+    target.append(status);
+    let pending = false;
     const activeElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
     const syncButton = () => {
+      status.textContent = "";
       const isFullscreen = activeElement() === target;
       const label = isFullscreen ? copy.close : copy.open;
       button.dataset.fullscreen = isFullscreen ? "active" : "inactive";
@@ -34,20 +42,33 @@
       button.setAttribute("title", label);
       button.setAttribute("aria-pressed", String(isFullscreen));
     };
-    const onClick = () => {
-      if (activeElement() === target) {
-        const exit = document.exitFullscreen || document.webkitExitFullscreen;
-        try { if (exit) Promise.resolve(exit.call(document)).catch(() => {}); } catch (_) {}
-        return;
+    const onClick = async () => {
+      if (pending) return;
+      pending = true;
+      status.textContent = "";
+      try {
+        if (activeElement() === target) {
+          const exit = document.exitFullscreen || document.webkitExitFullscreen;
+          if (!exit) throw new Error("fullscreen_exit_unavailable");
+          await exit.call(document);
+        } else {
+          const request = target.requestFullscreen || target.webkitRequestFullscreen;
+          if (!request) {
+            if (fallbackUrl) {
+              root.open(fallbackUrl, "_blank", "noopener,noreferrer");
+              return;
+            }
+            throw new Error("fullscreen_unavailable");
+          }
+          await request.call(target);
+        }
+      } catch {
+        if (bindings.get(button)?.status === status) status.textContent = copy.failure;
+      } finally {
+        pending = false;
       }
-
-      const request = target.requestFullscreen || target.webkitRequestFullscreen;
-      if (!request) {
-        if (fallbackUrl) root.open(fallbackUrl, "_blank", "noopener,noreferrer");
-        return;
-      }
-      try { Promise.resolve(request.call(target)).catch(() => {}); } catch (_) {}
     };
+
     const onPageHide = (event) => {
       // A persisted page returns from the back/forward cache with its listeners intact.
       if (!event.persisted) unbind(button);
@@ -57,7 +78,7 @@
     document.addEventListener("webkitfullscreenchange", syncButton);
     root.addEventListener("pageshow", syncButton);
     root.addEventListener("pagehide", onPageHide);
-    bindings.set(button, { target, copy, fallbackUrl, document, onClick, syncButton, onPageHide });
+    bindings.set(button, { target, copy, fallbackUrl, document, onClick, syncButton, onPageHide, status });
     syncButton();
     return true;
   }

@@ -276,3 +276,6 @@ html[data-theme="light"] .story-section > p:not(.eyebrow) {
 @media (max-width: 320px) {
   .hero h1 { font-size: clamp(2.75rem, 15vw, 3.7rem); }
 }
+
+.video-fullscreen-status { position:absolute; z-index:4; top:8px; left:8px; right:8px; margin:0; pointer-events:none; text-align:center; }
+.video-fullscreen-status:not(:empty) { padding:8px; border-radius:6px; background:#222; color:#fff; font:600 14px/1.4 system-ui,sans-serif; }
