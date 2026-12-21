@@ -10,6 +10,8 @@ on:
       - '.github/workflows/summary-pricing-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
     paths:
       - 'app/**'
@@ -18,6 +20,8 @@ on:
       - '.github/workflows/summary-pricing-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
     inputs:
       target_url:
@@ -55,13 +59,11 @@ jobs:
           else
             bash tests/ci/prepare-local-v5-browser.sh SUMMARY_PRICING_BROWSER_URL
           fi
-      - name: Install isolated browser test tooling
-        run: |
-          npm install --prefix /tmp/summary-pricing-tools --no-audit --no-fund playwright@1.62.1
-          /tmp/summary-pricing-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Set up shared headless Chromium
+        uses: ./.github/actions/setup-headless-chromium
       - name: Test summary and pricing ownership
         env:
-          NODE_PATH: /tmp/summary-pricing-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/summary-pricing-browser.cjs /tmp/summary-pricing-review
       - name: Save structured review results (automatic success)
         if: ${{ success() && github.event_name != 'workflow_dispatch' }}
