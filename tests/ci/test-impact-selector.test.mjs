@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, mkdtempSync, mkdirSync, writeFileSync, renameSync, rmSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { selectBundles } from '../../tools/ci/select-test-bundles.mjs';
@@ -712,5 +714,53 @@ test('shared scene changes select the existing consumer browser gates', () => {
     const workflow = definition(readFileSync(path.join(root, execution.workflow), 'utf8'), execution.workflow, 'current-workflow-blob');
     for (const command of execution.commands)
       assert(workflow.commands.some(step => step.command.includes(command)), execution.workflow + ' executes ' + command);
+  }
+});
+test('image fallback selects the existing accessible browser and contract gates', () => {
+  const bundle = map.bundles.find(entry => entry.id === 'public-image-fallback');
+  assert(bundle);
+  for (const changedPath of bundle.paths) {
+    const selection = selectBundles([changedPath], map);
+    assert.equal(selection.fallback.enabled, false);
+    assert(ids(selection).includes(bundle.id), changedPath);
+  }
+  const execution = bundle.execution[0];
+  const workflowSource = readFileSync(path.join(root, execution.workflow), 'utf8');
+  assert.equal((workflowSource.match(/retention-days:/g) || []).length, 1);
+  assert.match(workflowSource, /retention-days: 3\b/);
+  const workflow = definition(workflowSource, execution.workflow, 'current-workflow-blob');
+  for (const command of execution.commands)
+    assert(workflow.commands.some(step => step.command.includes(command)), command);
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    for (const changedPath of bundle.paths)
+      assert(event?.paths.includes(changedPath), changedPath + ' must trigger ' + eventName);
+  }
+});
+
+test('renamed sources retain both old and new impact contracts', () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'm2d-impact-rename-'));
+  const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
+  try {
+    git('init', '--quiet');
+    git('config', 'user.name', 'Impact contract');
+    git('config', 'user.email', 'impact@example.invalid');
+    mkdirSync(path.join(dir, 'app/landing'), { recursive: true });
+    mkdirSync(path.join(dir, 'app/core'), { recursive: true });
+    writeFileSync(path.join(dir, 'app/landing/header-menu.js'), 'same content\n');
+    git('add', '.'); git('commit', '--quiet', '-m', 'before');
+    const base = git('rev-parse', 'HEAD');
+    renameSync(path.join(dir, 'app/landing/header-menu.js'), path.join(dir, 'app/core/public-video-fullscreen.js'));
+    git('add', '-A'); git('commit', '--quiet', '-m', 'after');
+    const head = git('rev-parse', 'HEAD');
+    const selection = JSON.parse(execFileSync(process.execPath, [
+      path.join(root, 'tools/ci/select-test-bundles.mjs'), '--base', base, '--head', head
+    ], { cwd: dir, encoding: 'utf8' }));
+    assert.deepEqual(selection.changedPaths, ['app/core/public-video-fullscreen.js', 'app/landing/header-menu.js']);
+    for (const id of ['public-navigation', 'viewer-secondary-navigation', 'public-video-player'])
+      assert(ids(selection).includes(id), id);
+    assert.equal(selection.fallback.enabled, false);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

@@ -6053,6 +6053,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1117",
+          "sha": "3cf88e694885758c14a8ed5a5d29d14c7ff50683",
+          "detail": "Public image fallback copy is now canonical in main for Home and How it works. Exact-head contract and browser checks passed; Netlify production deploy 6b28d8d9a871825b2372c44a is ready at the merge SHA. Other dynamic consumers remain separately scoped."
+        },
+        {
           "source": "app/access/manage.js",
           "sha": "3395ff4eb1d64331227c1fa340ea0d06ae60482a",
           "detail": "Access management fixed states, error statuses and date templates use the shared pt-BR catalog. Recipient data remains data-backed; authorization, request ownership and stale-response guards are unchanged. Local session tests cover catalog resolution and revoke failure."
@@ -6143,7 +6148,7 @@
           "detail": "O status e nome acessível do fallback público usam imageFallback.unavailable no catálogo pt-BR. Testes verificam erro e restauração; Chromium local confirmou as rotas Home e Como funciona sem capturas. O inventário liga a fonte ao sink exato."
         }
       ],
-      "nextAction": "Preservar a fonte canônica do fallback de imagens e continuar revisando os fluxos dinâmicos e exceções por consumidor."
+      "nextAction": "Preserve public fallback ownership and migrate remaining verified dynamic consumer families incrementally."
     },
     {
       "order": 106,
@@ -6792,6 +6797,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "tools/ci/select-test-bundles.mjs; tests/ci/test-impact-selector.test.mjs",
+          "sha": "1a6a9dabe7715281a73c9b2ef91066bf0182d16a",
+          "detail": "The candidate retains both sides of renames using git diff --no-renames, selects the existing accessible image gates and includes shared copy. A real temporary Git repository verifies rename coverage; 38 selector and shared-setup tests pass locally. Unknown and infrastructure changes retain all bundles. Selection remains advisory."
+        },
+        {
           "source": "Product PR #414",
           "sha": "942ebcc62ead98b72e5654c3a0d73c18120367e3",
           "detail": "Bundle consultivo public-video-player, seletor e assertions implementados e integrados em development; o seletor ainda preserva fallback amplo, é advisory e não cobre a DoD completa de TST-022."
@@ -6822,7 +6832,7 @@
           "detail": "O bundle shared-scene seleciona os gates existentes de Configurador e Viewer para o renderer e geometria compartilhados. CSS alcança Stone; os dois JavaScript alcançam também o gate Viewer. Os 31 testes do seletor passam, inclusive verificação dos paths e comandos reais. Seleção apenas consultiva, sem pular workflows ou alegar economia medida."
         }
       ],
-      "nextAction": "O seletor agora cobre a cena compartilhada pelos dois consumidores. Manter fallback conservador e gates obrigatórios; continuar apenas lacunas críticas comprovadas e medir antes de atribuir economia."
+      "nextAction": "Verify the exact-head gates and preserve mandatory workflows. Review remaining main integration needs before declaring the full selection obligation complete."
     },
     {
       "order": 113,
@@ -6839,6 +6849,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/969",
+          "sha": "e9a295a23830a480afc6d5eee285e54db0d1a6ac",
+          "detail": "Historical comparison of four consumers shows four independent Playwright install definitions replaced by one shared definition. Existing checks remain separate. Recent main jobs still use their own setup; measured install times varied from 15 to 213 seconds, so no stable wall-clock saving is claimed. Development run 50016711421 used shared setup in 19 seconds."
+        },
+        {
           "source": ".github/actions/setup-headless-chromium/action.yml",
           "sha": "28c995ff7fa9de9227723481306c3238d4f4d2f2",
           "detail": "Four existing browser workflows reuse one pinned isolated Playwright setup with system dependencies and Chromium headless shell. Original #967 push setup steps took approximately 18.0s, 22.2s and 20.6s in three independent jobs (runs 50012329639, 50012329754 and 50012329730). These are individual durations, not wall-clock savings. Seven local consumer browser tests passed with a cache containing only the headless shell. Exact CI timings and the fourth development-only gate remain to be measured."
@@ -6854,7 +6869,7 @@
           "detail": "Development integration: three PR browser gates passed and the development-only CP-PUBLIC browser job also passed after merge (run 50016711421). Compared with #967, setup durations for stone/summary/mobile were approximately 21.1/15.5/18.1s versus 18.0/22.2/20.6s. Single-run measurements vary; no wall-clock guarantee. The full Chromium download was removed, while system dependencies and separate checks remain."
         }
       ],
-      "nextAction": "Retain the shared setup after four consumer gates passed; measure additional runs before attributing stable savings. Preserve separate check statuses and evaluate further consolidation only when justified."
+      "nextAction": "Selectively promote the shared setup to the three main browser consumers after verifying their current workflow differences. Preserve separate statuses and compare actual timings."
     },
     {
       "order": 114,
