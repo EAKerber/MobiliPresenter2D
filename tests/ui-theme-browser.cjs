@@ -322,6 +322,11 @@ async function main() {
               assert.equal(await swatch.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(41, 39, 35)", "Selected swatches retain their dark outline");
             }
             if (shell.path === "/access/manage.html" && palette === "dark") {
+              await page.waitForFunction(() => {
+                const button = document.querySelector('#loginForm button[type="submit"]');
+                return document.documentElement.dataset.theme === "dark" && button
+                  && getComputedStyle(button).color === "rgb(41, 39, 35)";
+              }, undefined, { timeout: 5000 });
               const submit = page.locator('#loginForm button[type="submit"]');
               assert.equal(await submit.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)", "Access submit text contrasts with the dark-theme accent");
               await assertConsumerToken(submit, "backgroundColor", "--public-accent-dark", "Access submit uses the accent background");
