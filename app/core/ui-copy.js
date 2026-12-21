@@ -337,6 +337,40 @@
       environments: Object.freeze({
         eyebrow: "Você escolhe o que precisa",
         heading: "A gente já sabe como fazer.",
+        items: Object.freeze({
+          cozinha: Object.freeze({
+            name: "Cozinha",
+            alt: "Cozinha modular",
+            description: "Funcionalidade e beleza para o coração da casa.",
+            action: "Explorar a cozinha",
+          }),
+          sala: Object.freeze({
+            name: "Sala",
+            alt: "Sala modular",
+            description: "Conforto e estilo para viver bons momentos.",
+          }),
+          quarto: Object.freeze({
+            name: "Quarto",
+            alt: "Quarto modular",
+            description: "Soluções inteligentes para o seu descanso.",
+          }),
+          escritorio: Object.freeze({
+            name: "Escritório",
+            alt: "Escritório modular",
+            description: "Produtividade com organização e design.",
+          }),
+          lavanderia: Object.freeze({
+            name: "Lavanderia",
+            alt: "Lavanderia modular",
+            description: "Praticidade que facilita o dia a dia.",
+          }),
+        }),
+        benefitLabels: Object.freeze({
+          quality: "Qualidade de móvel planejado",
+          modularity: "Praticidade de um sistema modular",
+          price: "Preço pensado para o seu projeto",
+          installation: "Entrega e instalação especializada",
+        }),
         carousel: Object.freeze({
           previous: "Ambientes anteriores",
           page: "Página do carrossel",

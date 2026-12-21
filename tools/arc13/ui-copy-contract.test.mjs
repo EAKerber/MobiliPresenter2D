@@ -588,3 +588,28 @@ test("home pagination names use the canonical numbered copy", () => {
   const controller = readFileSync(new URL("../../app/landing/landing.js", import.meta.url), "utf8");
   assert.ok(controller.includes('publicPages.home.paginationGroup.replace("{number}", String(index + 1))'));
 });
+
+// The home carousel consumes fixed editorial copy, while routes and artwork
+// remain in its local data. The digest pins the complete pre-extraction model.
+test("home carousel preserves its published copy, destinations and artwork", () => {
+  const vm = require("node:vm");
+  const { createHash } = require("node:crypto");
+  const { existsSync } = require("node:fs");
+  const context = vm.createContext({ window: {} });
+  for (const file of ["app/core/ui-copy.js", "app/landing/data.js"]) {
+    vm.runInContext(readFileSync(new URL("../../" + file, import.meta.url), "utf8"), context);
+  }
+  const model = JSON.parse(JSON.stringify(context.window.CASA_PUBLIC_LANDING));
+  const canonical = value => Array.isArray(value) ? value.map(canonical)
+    : value && typeof value === "object"
+      ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])]))
+      : value;
+  assert.equal(createHash("sha256").update(JSON.stringify(canonical(model))).digest("hex"),
+    "403ef29eaad18db439d5f64e1b97732b9d205eaabc2740c5d8543a2e7e879dc3", "matches the pre-extraction home model");
+  for (const asset of [...model.environments.flatMap(item => [item.image, item.featureImage]),
+    ...model.benefits.map(item => item.icon)]) {
+    assert(existsSync(new URL("../../app" + asset, import.meta.url)), asset);
+  }
+  assert.equal(model.environments.filter(item => item.destination).length, 1);
+  assert.equal(model.environments[0].destination, "/viewer/");
+});
