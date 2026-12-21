@@ -64,6 +64,25 @@ class RetryTests(unittest.TestCase):
             return apply(Path("plan.json"),Path("disp.json"),plan["planHash"],
                          Path("batch.json"),Path("receipt.json"),audit)
 
+    def test_reediting_wave_cannot_reauthorize_a_historical_pin(self):
+        self.batch["wave"] = "old-wave"
+        self.batch["branches"] = [entry for entry in self.batch["branches"] if entry["branch"] == "live"]
+        Path("batch.json").write_text(json.dumps(self.batch))
+        self.git("add", "batch.json")
+        self.git("commit", "-m", "record previous batch")
+        self.batch["wave"] = "new-wave"
+        with self.assertRaisesRegex(RuntimeError, "HISTORICAL_PIN_REUSED"):
+            self.execute(audit=True)
+        with self.assertRaisesRegex(RuntimeError, "HISTORICAL_PIN_REUSED"):
+            self.execute()
+        self.assertIn("live", remote_refs())
+
+    def test_current_committed_batch_is_not_its_own_history(self):
+        Path("batch.json").write_text(json.dumps(self.batch))
+        self.git("add", "batch.json")
+        self.git("commit", "-m", "record current batch")
+        subject.reject_historical_pins(Path("batch.json"), self.batch, self.batch["branches"])
+
     def test_partial_and_complete_retry(self):
         result=self.execute()
         self.assertEqual(result["deleted"],[{"branch":"live","sha":self.sha}])
