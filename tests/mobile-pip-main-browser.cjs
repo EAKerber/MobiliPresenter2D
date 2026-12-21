@@ -288,6 +288,9 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   try {
     await handleEvent("pointerdown", pointer);
     await windowEvent("pointermove", { ...pointer, clientX: pointer.clientX - 15 });
+    // A second touch must not take ownership from the active pointer.
+    await handleEvent("pointerdown", { ...pointer, pointerId: 42, isPrimary: false, pointerType: "touch" });
+    await windowEvent("pointermove", { ...pointer, pointerId: 42, isPrimary: false, pointerType: "touch", clientX: pointer.clientX - 60 });
     await windowEvent("pointerup", pointer);
     const committed = await card.boundingBox();
     assert(committed.width > afterResize.width + 4, "resize fixture must commit a width change");
