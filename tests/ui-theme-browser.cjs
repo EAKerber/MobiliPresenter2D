@@ -41,7 +41,7 @@ const outputDir = process.argv[2] || "/tmp/mobile-browser-review";
 // compare the very same focused element and cascade in each palette.
 const focusReference = {
   light: { legacy: "#684d1e", approved: "rgb(139, 106, 64)" },
-  dark: { legacy: "#d8bc7c", approved: "rgb(216, 188, 124)" },
+  dark: { legacy: "#e0c478", approved: "rgb(216, 188, 124)" },
 };
 async function compareFocusAlias(locator, palette, label) {
   const reference = focusReference[palette];

@@ -5,7 +5,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const css = fs.readFileSync(path.resolve(__dirname, "../app/ui-theme.css"), "utf8");
-const expected = { light: "#684d1e", dark: "#d8bc7c" };
+const expected = { light: "#684d1e", dark: "#e0c478" };
 
 for (const [theme, color] of Object.entries(expected)) {
   const rootRules = [...css.matchAll(new RegExp(
@@ -53,6 +53,23 @@ for (const [sheet, token, previous] of [
   for (const surface of ["#ffffff", "#f7f5f2", "#f0ede8"]) {
     assert(contrast(match[0], surface) >= contrast(previous, surface), token + " contrast on " + surface);
   }
+}
+
+
+// The requested dark gold moves toward yellow while preserving contrast.
+function hue(hex) {
+  const [r, g, b] = hex.match(/[0-9a-f]{2}/gi).map(value => parseInt(value, 16));
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), delta = max - min;
+  assert.equal(max, r);
+  return 60 * (g - b) / delta;
+}
+const darkRule = [...css.matchAll(/html\[data-theme="dark"\]\s*\{([^}]*)\}/g)].map(rule => rule[1]).join("\n");
+for (const [token, previous] of [["--public-accent", "#d8bc7c"], ["--public-accent-dark", "#e2c991"]]) {
+  const match = darkRule.match(new RegExp(token + ":\\s*(#[0-9a-f]{6})", "i"));
+  assert.ok(match, token + " is defined in dark theme");
+  assert.ok(hue(match[1]) > hue(previous), token + " moves toward yellow");
+  for (const surface of ["#111210", "#1b1c1a", "#20211f", "#292a27"])
+    assert.ok(contrast(match[1], surface) >= contrast(previous, surface), token + " contrast on " + surface);
 }
 
 console.log("P-TOKEN-02A1 focus token contract: PASS");
