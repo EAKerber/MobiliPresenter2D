@@ -3789,7 +3789,7 @@
         },
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
-          "sha": "fea3a2bbffe0193de2a5986345c25322c3e63178",
+          "sha": "21b5fbc56ba2b23fc2aa741c6fc216fd4b5f8a45",
           "detail": "O Admin oculta o editor ao entrar no cache do hist\u00f3rico e revalida identidade, dados administrativos e configura\u00e7\u00e3o antes de restaurar o rascunho. O Chromium local confirmou preserva\u00e7\u00e3o para a mesma sess\u00e3o, sa\u00edda sem acesso e bloqueio de configura\u00e7\u00e3o concorrente. A publica\u00e7\u00e3o em andamento permanece de resultado incerto at\u00e9 recarga. Revis\u00e3o assistiva real continua pendente."
         }
       ],
