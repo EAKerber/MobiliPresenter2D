@@ -71,6 +71,39 @@ class ArchiveTests(unittest.TestCase):
         self.assertEqual(delete_exact_ref("retired",self.sha,refs),{"main":self.sha})
         self.assertNotIn("refs/heads/retired",self.git("ls-remote","--heads","origin"))
 
+    def test_only_exact_receipt_tag_ruleset_is_accepted(self):
+        from copy import deepcopy
+        prefix = "refs/tags/branch-hygiene/consumption/v1/*/"
+        rule = {
+            "id": 30108525, "name": "Protect branch hygiene consumption receipts",
+            "source_type": "Repository", "source": "EAKerber/MobiliPresenter2D",
+            "target": "tag", "enforcement": "active", "bypass_actors": [],
+            "conditions": {"ref_name": {"include": [
+                prefix + "reservation", prefix + "applied", prefix + "intent/*", prefix + "done/*"
+            ], "exclude": []}},
+            "rules": [{"type": "deletion"}, {"type": "update"}],
+        }
+        repository = "EAKerber/MobiliPresenter2D"
+        with patch("branch_hygiene_apply.paginate", return_value=[{"id": 30108525}]), \
+             patch("branch_hygiene_apply.api_get", return_value=rule):
+            verify_no_rulesets(repository, "token")
+        for key, value in [
+            ("target", "branch"), ("enforcement", "disabled"), ("source_type", "Organization"),
+            ("source", "other/repo"), ("bypass_actors", [{"actor_id": 1}]),
+            ("conditions", {"ref_name": {"include": ["~ALL"], "exclude": []}}),
+            ("rules", [{"type": "creation"}]),
+        ]:
+            changed = deepcopy(rule)
+            changed[key] = value
+            with self.subTest(key=key), \
+                 patch("branch_hygiene_apply.paginate", return_value=[{"id": 30108525}]), \
+                 patch("branch_hygiene_apply.api_get", return_value=changed), \
+                 self.assertRaisesRegex(RuntimeError, "RULESETS_REQUIRE_REVIEW"):
+                verify_no_rulesets(repository, "token")
+        with patch("branch_hygiene_apply.paginate", return_value=[{"id": 30108525}, {"id": 2}]), \
+             self.assertRaisesRegex(RuntimeError, "RULESETS_REQUIRE_REVIEW"):
+            verify_no_rulesets(repository, "token")
+
     def test_rulesets_fail_closed(self):
         with patch("branch_hygiene_apply.paginate",return_value=[{"id":1}]):
             with self.assertRaisesRegex(RuntimeError,"RULESETS_REQUIRE_REVIEW"):

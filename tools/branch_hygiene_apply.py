@@ -216,8 +216,30 @@ def verify_squash_merge(repository: str, token: str, entry: dict,
 
 
 def verify_no_rulesets(repository: str, token: str) -> None:
-    """Preserve the historical fail-closed rule until applicable rules are modeled."""
-    if paginate(repository, "rulesets?includes_parents=true", token):
+    """Accept only the exact receipt-tag protection; all other rules require review."""
+    rulesets = paginate(repository, "rulesets?includes_parents=true", token)
+    if not rulesets:
+        return
+    expected_repository = "EAKerber/MobiliPresenter2D"
+    expected_id = 30108525
+    if (repository.casefold() != expected_repository.casefold() or len(rulesets) != 1
+            or rulesets[0].get("id") != expected_id):
+        raise RuntimeError("RULESETS_REQUIRE_REVIEW")
+    rule = api_get(repository, f"rulesets/{expected_id}?includes_parents=true", token)
+    prefix = "refs/tags/branch-hygiene/consumption/v1/*/"
+    expected_conditions = {"ref_name": {"include": [
+        prefix + "reservation", prefix + "applied", prefix + "intent/*", prefix + "done/*"
+    ], "exclude": []}}
+    if (not isinstance(rule, dict)
+            or rule.get("id") != expected_id
+            or rule.get("name") != "Protect branch hygiene consumption receipts"
+            or rule.get("source_type") != "Repository"
+            or str(rule.get("source", "")).casefold() != expected_repository.casefold()
+            or rule.get("target") != "tag"
+            or rule.get("enforcement") != "active"
+            or rule.get("conditions") != expected_conditions
+            or rule.get("rules") != [{"type": "deletion"}, {"type": "update"}]
+            or ("bypass_actors" in rule and rule["bypass_actors"] != [])):
         raise RuntimeError("RULESETS_REQUIRE_REVIEW")
 
 

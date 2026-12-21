@@ -7102,6 +7102,13 @@
           "detail": [
             "Falha recorrente classificada como product_regression na integraçãoção da projeção. O status omitia unreviewed=0 e a comparação exigia igualdade entre contadores com chaves distintas. A correção mantém os três estados explícitos e valida contagens contra a observação. Ciclo local completo com refs reais aprovado usando identidade de artefato sintética, sem persistir evidências. A causa histórica de WebKit permanece desconhecida."
           ]
+        },
+        {
+          "source": "GitHub Actions merged PR hygiene run 50781252049",
+          "sha": "69b6441ff5f9632f9446c40840f5442574ba0348",
+          "detail": [
+            "Falha determinística de compatibilidade operacional entre a nova proteção de tags e o executor de higiene. A regra foi preservada e o candidato verifica seu escopo exato. Testes negativos rejeitam mudanças de alvo, regras, condições e origem."
+          ]
         }
       ],
       "nextAction": "Confirmar a projeção corrigida no próximo snapshot hospedado; manter a causa histórica de WebKit como desconhecida e classificar novas falhas pelo SHA exato."
@@ -7298,6 +7305,13 @@
           "source": "Product PR #1033; post-merge hygiene run 50299489111",
           "sha": "693493e76a0424c3e4778dba0687520f04f0c92f",
           "detail": "Selective main promotion of the pre-mutation drift preservation fix. The post-merge executor returned DELETED, SQUASH_TREE_IDENTICAL and readback PASS for its exact integrated branch. Historical startup_failure remains unexplained; protection-policy evidence remains separate."
+        },
+        {
+          "source": "GitHub Actions merged PR hygiene run 50781252049",
+          "sha": "69b6441ff5f9632f9446c40840f5442574ba0348",
+          "detail": [
+            "A regra de tags 30108525 fez a verificação conservadora preservar a branch da #1136 com RULESETS_REQUIRE_REVIEW. A correção candidata aceita somente a regra exata de tags de recibo após leitura completa. Outras regras continuam bloqueadas. A suíte local de 94 testes passou e a configuração real foi validada em leitura. Revalidar no executor confiável após integração."
+          ]
         }
       ],
       "nextAction": "Preservar a proteção em caso de drift e o readback pós-exclusão. Reconciliar a evidência de proteção restante pelo mecanismo autorizado."
