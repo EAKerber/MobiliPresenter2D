@@ -9,6 +9,8 @@ on:
       - '.github/workflows/stone-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
     paths:
       - 'app/**'
@@ -17,6 +19,8 @@ on:
       - '.github/workflows/stone-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
     inputs:
       target_url:
@@ -46,13 +50,11 @@ jobs:
           else
             bash tests/ci/prepare-local-v5-browser.sh STONE_BROWSER_URL
           fi
-      - name: Install isolated browser test tooling
-        run: |
-          npm install --prefix /tmp/stone-browser-tools --no-audit --no-fund playwright@1.62.1
-          /tmp/stone-browser-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Set up shared headless Chromium
+        uses: ./.github/actions/setup-headless-chromium
       - name: Test current stone and skirting controls
         env:
-          NODE_PATH: /tmp/stone-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/stone-browser.cjs /tmp/stone-browser-review
       - name: Save structured review results (automatic success)
         if: ${{ success() && github.event_name != 'workflow_dispatch' }}

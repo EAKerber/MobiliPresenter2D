@@ -14,6 +14,8 @@ on:
       - '.github/workflows/mobile-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
     paths:
       - 'app/**'
@@ -26,6 +28,8 @@ on:
       - '.github/workflows/mobile-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - '.github/actions/setup-headless-chromium/**'
+      - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
     inputs:
       target_url:
@@ -60,27 +64,25 @@ jobs:
             bash tests/ci/prepare-local-v5-browser.sh MOBILE_INTERACTIONS_URL
             echo "CI_LOCAL_V5_BROWSER_TARGET=1" >> "$GITHUB_ENV"
           fi
-      - name: Install isolated browser test tooling
-        run: |
-          npm install --prefix /tmp/mobile-browser-tools --no-audit --no-fund playwright@1.62.1
-          /tmp/mobile-browser-tools/node_modules/.bin/playwright install --with-deps chromium
+      - name: Set up shared headless Chromium
+        uses: ./.github/actions/setup-headless-chromium
       - name: Test mobile PiP and touch interactions
         env:
-          NODE_PATH: /tmp/mobile-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/mobile-pip-main-browser.cjs /tmp/mobile-browser-review
       - name: Verify home hero phone screen alignment
         env:
-          NODE_PATH: /tmp/mobile-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/home-hero-phone-geometry-browser.cjs /tmp/mobile-browser-review
       - name: Verify theme controls across all shells
         if: env.CI_LOCAL_V5_BROWSER_TARGET == '1'
         env:
-          NODE_PATH: /tmp/mobile-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
         run: node tests/ui-theme-browser.cjs /tmp/mobile-browser-review
       - name: Test glass occlusion in the local Configurator
         if: ${{ !inputs.target_url }}
         env:
-          NODE_PATH: /tmp/mobile-browser-tools/node_modules
+          NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
           EXPOSED_SIDES_GLASS_URL: http://127.0.0.1:8123/config/
         run: node tests/exposed-sides-glass.cjs /tmp/glass-occlusion-review
       - name: Save structured review results (automatic success)
