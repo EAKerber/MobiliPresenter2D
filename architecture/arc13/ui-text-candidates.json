@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "1f18bedb3088ed3e3dcd582b79d72cc41f18b6e0c58f3a64e3503956a007002b"
+      "sha256": "fdfbc10004ee7f3589d6782c39e57a917059bf08323436729efb530d26d50baa"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -98,12 +98,12 @@
     "javascriptTextSourceRecordsActive": 287,
     "javascriptTextSourceRecordsPassedButUnused": 7,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 38,
-    "javascriptTextSourceRecordsDiagnostic": 37,
-    "javascriptTextSourceRecordsWithSinkLinks": 142,
-    "javascriptTextSourceSinkLinks": 143,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 18,
-    "javascriptTextSourceFailureFallbackLinks": 18,
+    "javascriptTextSourceRecordsNeedsFlowReview": 36,
+    "javascriptTextSourceRecordsDiagnostic": 39,
+    "javascriptTextSourceRecordsWithSinkLinks": 143,
+    "javascriptTextSourceSinkLinks": 144,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 20,
+    "javascriptTextSourceFailureFallbackLinks": 20,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -36367,14 +36367,14 @@
       "literalSegments": [
         "invalid published configuration returned by the server"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The failure handler logs the TypeError and writes a fixed alert."
       ],
       "sourceExpression": "\"invalid published configuration returned by the server\"",
       "selectionOperators": [],
@@ -36383,7 +36383,22 @@
         "/config/"
       ],
       "sourceSha256": "5d8b3cbf95453a083a4ca276657efda366b5f24b30e4ba7ca9fcb4035a34b93b",
-      "id": "ef76c2a04ecbcd1e"
+      "id": "ef76c2a04ecbcd1e",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "08b45f54a2929d3d",
+          "source": "app/app.js",
+          "line": 2658,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The failure handler logs the TypeError and writes a fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",
@@ -36399,14 +36414,14 @@
       "literalSegments": [
         "published configuration unavailable or unauthorized"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The failure handler logs the Error and writes a fixed alert."
       ],
       "sourceExpression": "\"published configuration unavailable or unauthorized\"",
       "selectionOperators": [],
@@ -36415,7 +36430,22 @@
         "/config/"
       ],
       "sourceSha256": "5d8b3cbf95453a083a4ca276657efda366b5f24b30e4ba7ca9fcb4035a34b93b",
-      "id": "83a748f5e3733704"
+      "id": "83a748f5e3733704",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "08b45f54a2929d3d",
+          "source": "app/app.js",
+          "line": 2658,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The failure handler logs the Error and writes a fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -40250,7 +40280,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40267,7 +40297,20 @@
         "/viewer/"
       ],
       "sourceSha256": "02f486d7fb35856ddfa80afc44f9dd62d16f9cb7b713be4484828cbab8c107a8",
-      "id": "e1032f4b9e173bd5"
+      "id": "e1032f4b9e173bd5",
+      "consumerRefs": [
+        {
+          "sinkId": "08b45f54a2929d3d",
+          "source": "app/app.js",
+          "line": 2658,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
