@@ -6318,6 +6318,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+      {
+        "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
+        "sha": "975d22676354fb5277f1ffdbd838cb5ce90f1329",
+        "detail": "The Home carousel fixed editorial copy is separated from navigation and artwork by semantic keys. The exact pre-extraction model and 20 local Chromium selection states were verified. Generated ARC-13 candidates remain unreviewed; other families remain open."
+      },
         {
           "source": "Product PR #415",
           "sha": "ed89f243a1f54d80701908c707e5edc61e1ffff4",
@@ -6531,6 +6536,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+      {
+        "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
+        "sha": "975d22676354fb5277f1ffdbd838cb5ce90f1329",
+        "detail": "Home carousel fixed names, descriptions, image alternatives, action and benefit labels now use the existing pt-BR catalog. Routes and artwork remain local data. The catalog contract pins the complete pre-extraction model; local Chromium checked all five selections at 390 and 1366 px in both themes, including selected state, availability and image alternatives. Full localization and main promotion remain separate."
+      },
         {
           "source": "app/core/ui-copy.js",
           "sha": "0ae947f45a715cfcd3b7425d8f7c8405ed33ea44",
@@ -7023,6 +7033,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+      {
+        "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
+        "sha": "975d22676354fb5277f1ffdbd838cb5ce90f1329",
+        "detail": "Home carousel catalog contract checks the complete pre-extraction model and asset destinations. Local Chromium verified five selections at two widths and both themes without page errors. This bounded local proof leaves other consumers and promotion separate."
+      },
         {
           "source": "app/core/ui-copy.js",
           "sha": "f1182e2d572675aa0e80516f9240dc695bee7a8c",

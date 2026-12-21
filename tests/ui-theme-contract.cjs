@@ -470,6 +470,7 @@ assert(landing.includes('id="featureAvailability"') &&
 const landingJS = read("app/landing/landing.js");
 const landingData = read("app/landing/data.js");
 const landingSandbox = { window: {} };
+vm.runInNewContext(read("app/core/ui-copy.js"), landingSandbox);
 vm.runInNewContext(landingData, landingSandbox);
 assert.deepEqual(Array.from(landingSandbox.window.CASA_PUBLIC_LANDING.environments)
   .filter((environment) => Boolean(environment.destination)).map((environment) => environment.id),
