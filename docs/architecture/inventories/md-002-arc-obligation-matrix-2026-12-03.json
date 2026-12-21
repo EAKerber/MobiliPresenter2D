@@ -137,7 +137,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "571a0923779697de8b13240fb60bed44ac3bb4eb"
+          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
         }
       ],
       "state": "partial",
@@ -294,19 +294,19 @@
         },
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "ec723df31d1109db32eb110ac3628d03cce65458"
+          "blobSha": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea"
         },
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "fe4bca04503cb1e3f3311b5356b558b98954b81a"
+          "blobSha": "644e565eba65c0dc4842bdcaeab80a6cccaf8942"
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "52bb64c998aad561f2644adb1eae0514c670d961"
+          "blobSha": "f1b5af88732a2a491ecc3244b42a06039bae9839"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "80db9eac5a78588e16dc3a44ad894a285ffee31f"
+          "blobSha": "8d51a3a278659edad768b63531094031c5f21235"
         },
         {
           "path": "architecture/pages/viewer.page.html",
@@ -350,7 +350,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "c56610a0d4c4be9de06e1cf6d7f886254919537a"
+          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -550,15 +550,15 @@
       "sources": [
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "fe4bca04503cb1e3f3311b5356b558b98954b81a"
+          "blobSha": "644e565eba65c0dc4842bdcaeab80a6cccaf8942"
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "52bb64c998aad561f2644adb1eae0514c670d961"
+          "blobSha": "f1b5af88732a2a491ecc3244b42a06039bae9839"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "80db9eac5a78588e16dc3a44ad894a285ffee31f"
+          "blobSha": "8d51a3a278659edad768b63531094031c5f21235"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -606,7 +606,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "c56610a0d4c4be9de06e1cf6d7f886254919537a"
+          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -712,7 +712,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "e3a58bc3caf8e48672697163ef15e96283578f01"
+          "blobSha": "822d4f07616a31381698f54c947c328033385652"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -720,7 +720,7 @@
         },
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "ec723df31d1109db32eb110ac3628d03cce65458"
+          "blobSha": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea"
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
@@ -777,11 +777,11 @@
       "sources": [
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "ec723df31d1109db32eb110ac3628d03cce65458"
+          "blobSha": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea"
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "415f68545c45204a6b3556a6ff57a55f49c9b7c7"
+          "blobSha": "56b683c9c95ad9bc8f24d2729a7800bba294f36e"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -825,7 +825,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "c56610a0d4c4be9de06e1cf6d7f886254919537a"
+          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -952,7 +952,7 @@
       "workflows": [
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "571a0923779697de8b13240fb60bed44ac3bb4eb"
+          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
@@ -960,7 +960,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "ec2766b38b70a1352b110955e143b880dd528127"
+          "blobSha": "95d57429abcaf7af478af21279eded4602039311"
         }
       ],
       "state": "partial",
@@ -1133,11 +1133,11 @@
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "0ba09e17222063dad8aad5e0f1a104c408a87916"
+          "blobSha": "0b62f3add286e8dab8649423b03bd13928de7416"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "ec2766b38b70a1352b110955e143b880dd528127"
+          "blobSha": "95d57429abcaf7af478af21279eded4602039311"
         }
       ],
       "state": "partial",
@@ -1206,7 +1206,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "e3a58bc3caf8e48672697163ef15e96283578f01"
+          "blobSha": "822d4f07616a31381698f54c947c328033385652"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1218,7 +1218,7 @@
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
-          "blobSha": "fc1a70fe0b8e81cda6683b1e067b71f471faee9e"
+          "blobSha": "0a8984fd03de38c644c0087044417b8b61c2c625"
         },
         {
           "path": "tools/arc13/validate-reviewed-dispositions.py",
@@ -1270,7 +1270,7 @@
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "c56610a0d4c4be9de06e1cf6d7f886254919537a"
+          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
         }
       ],
       "workflows": [
@@ -1364,7 +1364,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "571a0923779697de8b13240fb60bed44ac3bb4eb"
+          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -1390,7 +1390,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "e3a58bc3caf8e48672697163ef15e96283578f01"
+          "blobSha": "822d4f07616a31381698f54c947c328033385652"
         },
         {
           "path": "app/core/scene-component.js",
@@ -1434,7 +1434,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "571a0923779697de8b13240fb60bed44ac3bb4eb"
+          "blobSha": "7a0cdb01c1b5f43a231c3731f371c6f747c9cfd4"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -1442,15 +1442,15 @@
         },
         {
           "path": ".github/workflows/stone-browser.yml",
-          "blobSha": "5db5a23ca04329c40ab4da13fedb20582211d4dc"
+          "blobSha": "bfe6ba4653c2748b1698006336930c6206c61ac4"
         },
         {
           "path": ".github/workflows/mobile-browser.yml",
-          "blobSha": "63f3ddf4914f6e18ee04709688a51bfa76bca028"
+          "blobSha": "c339b6693282b2ff4040e20aab42c13633e77b49"
         },
         {
           "path": ".github/workflows/summary-pricing-browser.yml",
-          "blobSha": "9e896f8b5ace096fe695c03fe7ef918dba7d62f3"
+          "blobSha": "54aeb7f6cf419250ac1432708720deed87beb5bc"
         },
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",

@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-21",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -5689,7 +5689,7 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "partial",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
@@ -5734,9 +5734,14 @@
           "source": "app/config/index.html; tests/buyer-v5-browser.cjs",
           "sha": "18dd05f7022fd73825a24da7306d2bbaf41bf973",
           "detail": "The Configurator restart control now has the same accessible name as its visible label, Recomeçar. The local Buyer browser verifies both names and dismisses the reset confirmation without changing state. This is a bounded static interface correction, not complete localization."
+        },
+        {
+          "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
+          "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
+          "detail": "Local development candidate moves 188 public editorial and accessible strings into the existing pt-BR catalog and page compiler. The four generated HTML files remain byte-identical to the development baseline. Dynamic consumers and other locales remain open."
         }
       ],
-      "nextAction": "Preserve published public metadata and image alternatives; review remaining static UI by semantic ownership. Keep long-form editorial source and dynamic localization separate."
+      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 105,
@@ -6245,9 +6250,14 @@
           "source": "Product PR #1034; price breakdown catalog and Buyer browser",
           "sha": "892f6602c598688ed63432bd9c09df221f9ac066",
           "detail": "Selective main integration of the module price breakdown catalog and Buyer assertion. The exact-head gates and local browser passed; the public runtime source matched after deployment. Authored product values remain data-backed. Broader localization coverage stays partial."
+        },
+        {
+          "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
+          "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
+          "detail": "Local compiler, catalog contract and source-authority tests verify the migrated public family and unchanged generated HTML. Other consumer families and locales remain open."
         }
       ],
-      "nextAction": "Extend catalog/DOM/accessibility coverage only for remaining migrated consumer families and alternate states."
+      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 108,
@@ -6317,9 +6327,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/972",
           "sha": "c181a4982e9e94b439212c49c8a20c916a7f7d56",
           "detail": "Development integrated the existing catalog gate extension. All exact-head checks and post-merge ARC-13 passed. Literal and finite lookups, direct references, stage-kind keys and placeholder signatures are checked; generic delegations remain explicitly bounded. Post-merge hygiene returned SQUASH_TREE_IDENTICAL and deletion readback PASS. Main and production promotion are separate."
+        },
+        {
+          "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
+          "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
+          "detail": "Local source-authority and catalog contract checks cover the new public-page keys, escaping and invalid inputs. Deterministic inventory is refreshed; this does not establish all dynamic consumers."
         }
       ],
-      "nextAction": "Preserve the catalog and named-consumer checks on development. Revalidate new dynamic consumers when introduced; continue semantic coverage under LOC-008 and TST-020. Selective main promotion remains separate."
+      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 109,
@@ -6328,14 +6343,20 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "unreviewed",
-      "local": "unknown",
-      "development": "unknown",
+      "reconciliation": "partial",
+      "local": "partial",
+      "development": "partial",
       "main": "unknown",
-      "technicalValidation": "unknown",
+      "technicalValidation": "partial",
       "approvalPublication": "unknown",
-      "evidence": [],
-      "nextAction": "Reconciliar este ID com código, consumidores, testes e evidência exata de branch/PR antes de alterar o estado."
+      "evidence": [
+        {
+          "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
+          "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",
+          "detail": "Local reconciliation identifies the four public pages as a migrated family, including accessible names and metadata. This is a scoped candidate; remaining dynamic text and alternate locales still need classification."
+        }
+      ],
+      "nextAction": "Validate this scoped candidate on the exact PR head; continue classifying remaining dynamic consumers and locale coverage. Main promotion is separate."
     },
     {
       "order": 110,
