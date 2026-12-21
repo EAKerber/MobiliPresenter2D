@@ -3086,6 +3086,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1091",
+          "sha": "6f0d416e5234533740ab2a472c3a989c6e011f89",
+          "detail": "O dourado escuro foi promovido seletivamente com contraste igual ou superior nas superfícies testadas. O gate de navegador e as verificações de matiz passaram. Netlify 6b289cd053397e161ed18e7d está READY neste SHA. A prova é contextual e não encerra a revisão de todas as famílias visuais."
+        },
+        {
           "source": "app/landing/landing.css",
           "sha": "9bf2bf06a7a6117e40e57c5ca6b985caa761cec2",
           "detail": "Scoped public Home CTA: the entrance animation now releases transform after completion so the existing declared hover translation applies. No shared state rules, colors or layout were redesigned. Historical G3 identified the collision; this is not universal visual approval."

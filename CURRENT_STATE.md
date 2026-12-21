@@ -19,7 +19,7 @@ The read-only GIT-001 snapshot is retained at [git-001-operational-snapshot-2026
 
 ## Release readback — 2026-12-21
 
-Product main `61bab5054ace1b33df855d700e4c54b35c533edb` contains the selective pricing allocation fix #1090. Netlify production deploy `6b289b08d9fb9822790eac70` is READY at that SHA. All 11 post-merge checks succeeded. Hygiene run 50720503242 completed without authorized deletion candidates.
+Product main `6f0d416e5234533740ab2a472c3a989c6e011f89` includes #1090 pricing allocation and #1091 dark gold contrast. Netlify production deploy `6b289cd053397e161ed18e7d` is READY at that SHA. The prior pricing release `61bab505` passed 11 post-merge checks. Hygiene runs 50720503242 and 50721376416 completed successfully.
 
 Development `a618dffc1a4795a246897b1a2bb4b1e139696516` includes #1088 and the GIT-016 closure #1089. UX-04 dispatch 50719516387 passed on development `4a0f3f1e2e5c68655354e67f2109af32689c6aba` using a local V5 fixture. The Design System main was observed at `65409d92f4eddb701eddcc606c3f6acd7b00e265`; editorial PR #152 remains open. Refresh all moving refs and open PRs before acting.
 
