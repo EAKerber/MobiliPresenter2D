@@ -727,6 +727,41 @@
           "assertion": "Image failure and recovery preserve accessible copy, keyboard behavior and layout in both public routes."
         }
       ]
+    },
+    {
+      "id": "configurator-keyboard",
+      "contract": [
+        "UX-04",
+        "TST-024",
+        "LOC-005"
+      ],
+      "consumer": [
+        "Configurator"
+      ],
+      "risks": [
+        "focus restoration interrupts subsequent navigation",
+        "keyboard and accessible labels diverge"
+      ],
+      "paths": [
+        "app/app.js",
+        "app/config/index.html",
+        "app/styles.css",
+        "app/core/keyboard-shortcuts.js",
+        "app/core/ui-copy.js",
+        "tests/keyboard-browser.cjs",
+        "tests/ci/ux04-geometry-focus-v5.cjs"
+      ],
+      "execution": [
+        {
+          "workflow": ".github/workflows/keyboard-browser.yml",
+          "scope": "pull_request on any base and push on main for matching paths; local synthetic V5",
+          "commands": [
+            "node tests/keyboard-browser.cjs /tmp/keyboard-browser-review",
+            "FLOW_LAYOUT_URL=\"$KEYBOARD_BROWSER_URL\" node tests/ci/ux04-geometry-focus-v5.cjs /tmp/ux04-geometry-focus"
+          ],
+          "assertion": "Keyboard navigation, focus restoration, and V5 geometry remain usable after selection; hosted persistence requires separate proof."
+        }
+      ]
     }
   ]
 }
