@@ -2647,6 +2647,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/published-buyer-projection.js and app/tools/test-published-buyer-projection.js",
+          "sha": "992e9e5733d09e872eb3b905bf60b4d931a124cd",
+          "detail": "O consumidor Buyer rejeita contêineres e campos estruturais inválidos antes de aplicar estado. Testes cobrem referências de listas, objetos, estado inicial e dimensões, além das projeções V3/V5 e autorização do endpoint. Fluxo e política mantêm seus validadores semânticos próprios. Homologação hospedada permanece separada."
+        },
+        {
           "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
           "sha": "e6ac81b1236e3f54872e7a0b636fd6721cd79023",
           "detail": "O contrato autoral V5 rejeita hierarquia malformada antes de gerar projeções. O gate local confirma que o salvamento rejeita a entrada sem escrita e que as projeções públicas preservam a fronteira de dados. Persistência hospedada permanece separada."
@@ -5176,6 +5181,11 @@
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/published-buyer-projection.js and app/tools/test-published-buyer-projection.js",
+          "sha": "992e9e5733d09e872eb3b905bf60b4d931a124cd",
+          "detail": "O consumidor Buyer rejeita contêineres e campos estruturais inválidos antes de aplicar estado. Testes cobrem referências de listas, objetos, estado inicial e dimensões, além das projeções V3/V5 e autorização do endpoint. Fluxo e política mantêm seus validadores semânticos próprios. Homologação hospedada permanece separada."
+        },
         {
           "source": "Product PR #409 and #422; Buyer boundary Actions run #45601575331; impact-selector Actions run #45601575165",
           "sha": "5f8c3161f3177ae28e30adf5236dbe822db7b590",
