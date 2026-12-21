@@ -210,7 +210,7 @@
     const pending = new Promise((resolve, reject) => {
       image.onload = () => {
         const decoded = typeof image.decode === "function" ? image.decode() : Promise.resolve();
-        decoded.then(() => resolve(image), () => resolve(image));
+        decoded.then(() => resolve(image), reject);
       };
       image.onerror = () => reject(new Error("Imagem indisponível"));
       image.src = src;

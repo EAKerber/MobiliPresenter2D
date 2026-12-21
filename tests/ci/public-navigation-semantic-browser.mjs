@@ -39,6 +39,39 @@ const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name)
 const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
 let passed=0;
 
+// The Landing keeps two distinct benefit compositions. Verify their authored
+// order, semantic markup, assets and responsive layout without a universal registry.
+async function verifyLandingBenefits(page,width,id){
+  const result=await page.evaluate(async()=>{
+    const mini=[...document.querySelectorAll("#miniBenefits .mini-benefit")];
+    const strip=[...document.querySelectorAll("#benefits .benefit-item")];
+    const copy=window.CASA_UI_COPY.home.benefits.mini;
+    const data=window.CASA_PUBLIC_LANDING.benefits;
+    const inspect=async nodes=>Promise.all(nodes.map(async node=>{
+      const image=node.querySelector("img"),label=node.lastElementChild;
+      if(!image||!label)throw new Error("Incomplete benefit");
+      await image.decode();
+      return {label:label.textContent,tag:label.tagName,icon:image.getAttribute("src"),
+        alt:image.alt,loaded:image.naturalWidth>0};
+    }));
+    return {mini:await inspect(mini),strip:await inspect(strip),
+      expectedMini:[copy.modular,copy.inteligente,copy.paraSuaVida],
+      expectedStrip:data.map(item=>({label:item.label,icon:item.icon})),
+      columns:getComputedStyle(document.querySelector("#benefits")).gridTemplateColumns.split(" ").length,
+      experimentalScripts:[...document.scripts].filter(script=>/page-composition|benefit-strip/.test(script.src)).length};
+  });
+  assert.deepEqual(result.mini.map(item=>item.label),result.expectedMini,id+" compact benefit order");
+  assert.deepEqual(result.mini.map(item=>item.icon),["modular","inteligente","para-sua-vida"]
+    .map(icon=>"/landing/assets/icons/ui/gold/"+icon+".svg"),id+" compact icons");
+  assert.deepEqual(result.strip.map(({label,icon})=>({label,icon})),result.expectedStrip,id+" strip source and order");
+  assert.equal(result.mini.length,3);
+  assert.equal(result.strip.length,4);
+  assert.ok(result.mini.every(item=>item.tag==="STRONG"&&item.alt===""&&item.loaded));
+  assert.ok(result.strip.every(item=>item.tag==="SPAN"&&item.alt===""&&item.loaded));
+  assert.equal(result.columns,width<=900?2:4,id+" responsive strip columns");
+  assert.equal(result.experimentalScripts,0,id+" experimental framework stays out of runtime");
+}
+
 // Exercise the existing carousel controller with deliberately reordered image work.
 // Run once per engine/target, alongside the existing mobile pagination check.
 async function verifyCarouselOrdering(page,id){
@@ -119,6 +152,17 @@ async function verifyCarouselOrdering(page,id){
     assert.equal(latest.availabilityHidden,false,id+" unavailable state is shown");
     await settle("sala",true); await flush();
     assert.deepEqual(await state(),latest,id+" stale rejected decode cannot overwrite the latest selection");
+
+    // A current decode failure must show the fallback and remain retryable.
+    await select("sala"); await waitDecode("sala");
+    await settle("sala",true); await waitTitle("Sala");
+    const decodeFailure=await state();
+    assert.deepEqual(decodeFailure.selected,["sala"],id+" failed decode keeps the selected card");
+    assert.equal(decodeFailure.imageHidden,true,id+" failed decode hides the image");
+    assert.equal(decodeFailure.fallbackHidden,false,id+" failed decode shows the fallback");
+    assert.equal(decodeFailure.error,true,id+" failed decode marks the feature");
+    await select("cozinha"); await waitTitle("Cozinha");
+    await assertAvailable(id+" selection recovers after decode failure");
 
     const requested=page.waitForRequest(request=>matches(request,slowPath),{timeout:8000});
     await select("escritorio"); await requested;
@@ -562,6 +606,8 @@ for(const [engineName,engine] of ENGINES){
             assert.equal(await page.locator("#primaryNav a[href]").first().evaluate(el=>document.activeElement===el),true,
               id+" resize preserves focus within the shared navigation");
           }
+          if(path==="/"&&((width===390&&theme==="dark")||(width===1366&&theme==="light")))
+            await verifyLandingBenefits(page,width,id);
           if(path==="/"&&width===390&&theme==="dark"){
             // The editorial carousel owns its own state, independent of the shared header.
             const controls=page.locator("#carouselControls");
