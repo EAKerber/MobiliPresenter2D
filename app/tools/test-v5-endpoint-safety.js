@@ -80,11 +80,12 @@ async function main() {
   const withoutImports = source.replace(/^import\s+.*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
   assert.equal(withoutImports.includes("from \"@netlify/blobs\""), false,
     "endpoint imports are replaced by injected mocks");
+  const { readBoundedText } = await import("../../netlify/access/http.mjs");
   const harnessPrefix = `const {
     getStore, getDeployStore, getUser, configCore, administrationV5,
     publishedReader, v5Migration, v5Inspection, v5NormalSave,
     flow, hierarchyDefaults, legacyStageRepair, publicationPreflight, defaults, catalog, priceBook, scene,
-    canManageAdministration
+    canManageAdministration, readBoundedText
   } = globalThis.__v5ReadinessHarness;\n`;
 
   let viewer = null;
@@ -109,6 +110,7 @@ async function main() {
     configCore: configuration, administrationV5, publishedReader, v5Migration,
     v5Inspection, v5NormalSave, flow, hierarchyDefaults, legacyStageRepair, publicationPreflight,
     defaults, catalog, priceBook, scene,
+    readBoundedText,
     canManageAdministration: (user) => Boolean(user?.id && user?.roles?.includes("admin"))
   };
 

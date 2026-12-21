@@ -4032,6 +4032,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
           "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
           "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
+        },
+        {
+          "source": "Bounded HTTP publication and access request body regression",
+          "sha": "455d6b1e7bd27b34347b05862a6907163395fffd",
+          "detail": "The shared HTTP reader enforces the byte limit while consuming the stream, including absent or incorrect length headers. Configuration PUT retains the 64 KiB limit; access JSON retains its 4 KiB default. Local boundary, V5 CAS and endpoint safety tests passed. Hosted validation remains separate."
         }
       ],
       "nextAction": "Code-level V5 CAS/revision/readback contract and mocked race coverage are verified in main and share the same core blobs as development. Keep Netlify Blob atomicity and live hosted publication UNKNOWN."
@@ -4104,6 +4109,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
           "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
           "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
+        },
+        {
+          "source": "Bounded HTTP publication and access request body regression",
+          "sha": "455d6b1e7bd27b34347b05862a6907163395fffd",
+          "detail": "The shared HTTP reader enforces the byte limit while consuming the stream, including absent or incorrect length headers. Configuration PUT retains the 64 KiB limit; access JSON retains its 4 KiB default. Local boundary, V5 CAS and endpoint safety tests passed. Hosted validation remains separate."
         }
       ],
       "nextAction": "Maintain bounded V5 evidence and track pending development-only changes; do not infer hosted provider behavior."
