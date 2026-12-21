@@ -160,10 +160,20 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
   assert.equal(await stackedPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
   for (const [width, height, profile] of [[700, 844, "compact"], [701, 900, "stacked"], [1050, 900, "stacked"]]) {
     await stackedPage.setViewportSize({ width, height });
-    await stackedPage.waitForFunction(expected =>
-      document.documentElement.dataset.layoutProfile === expected
-      && document.body.classList.contains("is-mobile-scene-pinned"), profile
-    );
+    await stackedPage.waitForFunction(expected => document.documentElement.dataset.layoutProfile === expected, profile);
+    // Compact mode follows the scene anchor. Keep it past the viewport before
+    // checking the automatic dock across the profile boundary.
+    if (profile === "compact") {
+      await stackedPage.evaluate(() => window.scrollTo(0, 0));
+      await stackedPage.waitForFunction(() => scrollY === 0);
+      await stackedPage.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    }
+    try {
+      await stackedPage.waitForFunction(() => document.body.classList.contains("is-mobile-scene-pinned"), null, { timeout: 5000 });
+    } catch (error) {
+      const actual = await stackedPage.evaluate(() => ({ width: innerWidth, profile: document.documentElement.dataset.layoutProfile, pinned: document.body.classList.contains("is-mobile-scene-pinned"), scrollY, anchor: document.getElementById("viewerAnchor").getBoundingClientRect().bottom, maxScroll: document.documentElement.scrollHeight - innerHeight }));
+      throw new Error("PiP boundary " + width + ": " + JSON.stringify(actual), { cause: error });
+    }
   }
   await stackedPage.locator("#mobileScenePin").focus();
   await stackedPage.setViewportSize({ width: 1051, height: 900 });
