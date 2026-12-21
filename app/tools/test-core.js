@@ -765,7 +765,7 @@ assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < index
 assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/pricing.js?v=runtime-v55"), true, "pricing contract loads before calculator");
 assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v55"), true, "typed pricing calculator cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v55"), true, "buyer cache revision is explicit");
-assert.equal(indexHtml.includes("app.js?v=runtime-v55&amp;finish-feedback=1"), true, "finish feedback cache revision is explicit");
+assert.equal(indexHtml.includes("app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
 assert.equal(appJs.replaceAll(" ", "").replaceAll("\r", "").replaceAll("\n", "").includes("applyConfiguratorSettings(settings);syncBottomDockUi();document.documentElement.dataset.publishedConfigurationStatus"), true, "validated policy synchronizes the dock before reporting readiness");
 ["frontFinishRatesBps", "handleEntries", "localEntries", "globalEntries"].forEach((legacyBucket) => {
   assert.equal(pricingSource.includes(legacyBucket), false, `calculator no longer reads legacy pricing bucket: ${legacyBucket}`);
