@@ -177,7 +177,7 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         run_id or "", trusted, pin,
     )
     try:
-        expected = delete_exact_ref(branch,sha,fresh_inventory)
+        actual = delete_exact_ref(branch,sha,fresh_inventory,allow_unrelated_drift=True)
     except RuntimeError as error:
         # This exact guard runs before git push. Other errors may follow a
         # mutation and must remain failures requiring readback.
@@ -192,8 +192,9 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
     mark_applied(
         key, repository, "merged-pr-cleanup", operation_identity, run_id or "", trusted
     )
-    receipt.update(deleted=True,readback="PASS")
-    return finish("DELETED",remaining=len(expected))
+    expected = {name: value for name, value in fresh_inventory.items() if name != branch}
+    receipt.update(deleted=True,readback="PASS",unrelatedRefDrift=actual != expected)
+    return finish("DELETED",remaining=len(actual))
 
 
 def main() -> int:
