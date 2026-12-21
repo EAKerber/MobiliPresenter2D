@@ -2400,6 +2400,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js",
+          "sha": "7417dcef700fb6d7408a60167d45ac939226101c",
+          "detail": "O contrato V5 exige disponibilidade booleana explícita nas etapas. Valores como a string false são rejeitados antes da normalização, evitando ativação involuntária. Testes cobrem tipos inválidos e preservação de false; importações históricas válidas continuam cobertas."
+        },
+        {
           "source": "app/core/configuration.js and app/tools/test-core.js",
           "sha": "35111678033d4a82b7f749fe113a1c312ac8ba1f",
           "detail": "A validação de configurações históricas rejeita contêineres e referências malformados antes das verificações cruzadas. Testes locais cobrem etapas, materiais, grupos, acabamentos, produtos e dependências; V5, publicação e limites do endpoint continuam passando. A prova é local, sem inferência de persistência hospedada."
