@@ -93,6 +93,23 @@ async function verifyLandingBenefits(page,width,id){
       columns:getComputedStyle(document.querySelector("#benefits")).gridTemplateColumns.split(" ").length,
       experimentalScripts:[...document.scripts].filter(script=>/page-composition|benefit-strip/.test(script.src)).length};
   });
+  // The carousel's editorial labels have one catalog owner. Check the rendered
+  // card names and descriptions without relying on the navigation data as oracle.
+  const cards=await page.evaluate(()=>{
+    const copy=window.CASA_UI_COPY.home.environments.items;
+    return [...document.querySelectorAll("#environmentTrack [data-environment-id]")].map(card=>({
+      id:card.dataset.environmentId,
+      actual:[card.querySelector("strong")?.textContent,card.querySelector("span")?.textContent],
+      expected:[copy[card.dataset.environmentId]?.name,copy[card.dataset.environmentId]?.description]
+    }));
+  });
+  assert.equal(cards.length,5,id+" five catalog-backed environment cards");
+  for(const card of cards){
+    assert.ok(card.expected.every(value=>typeof value==="string"&&value.length>0),id+" copy exists for "+card.id);
+    assert.deepEqual(card.actual,card.expected,id+" catalog copy for "+card.id);
+  }
+  const labels=await page.evaluate(()=>Object.values(window.CASA_UI_COPY.home.environments.benefitLabels));
+  assert.deepEqual(result.strip.map(item=>item.label),labels,id+" canonical benefit labels");
   assert.deepEqual(result.mini.map(item=>item.label),result.expectedMini,id+" compact benefit order");
   assert.deepEqual(result.mini.map(item=>item.icon),["modular","inteligente","para-sua-vida"]
     .map(icon=>"/landing/assets/icons/ui/gold/"+icon+".svg"),id+" compact icons");
