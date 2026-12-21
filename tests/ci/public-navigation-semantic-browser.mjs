@@ -7,6 +7,39 @@ const require=createRequire(import.meta.url);
 const {chromium,webkit}=require("playwright");
 
 const BASE=process.env.M2D_PUBLIC_LOOPBACK_URL || "http://127.0.0.1:8123";
+// Public navigation CTAs share typography and alignment while retaining their
+// own size, color and destination. Editing and scene controls remain separate.
+async function verifyPublicCtaFamily(page,width,id){
+  const controls=await page.locator("a.header-cta, a.button").evaluateAll(items=>items.map(el=>{
+    const style=getComputedStyle(el);
+    return {href:el.getAttribute("href"),variant:el.className,role:el.getAttribute("role"),
+      display:style.display,align:style.alignItems,weight:style.fontWeight,inNav:!!el.closest("nav"),
+      decoration:style.textDecorationLine,transform:style.textTransform,
+      padding:style.padding,radius:style.borderRadius,color:style.color};
+  }));
+  assert.ok(controls.some(c=>c.variant==="header-cta"&&c.href?.startsWith("https://")),id+" contact link");
+  assert.ok(controls.some(c=>c.variant.split(" ").includes("button")),id+" page navigation CTA");
+  for(const c of controls){
+    assert.ok(c.href&&c.role!=="button",id+" CTA retains link semantics");
+    assert.ok(["header-cta","button button-dark","button button-copper"].includes(c.variant),id+" explicit CTA variant");
+    if(c.display==="none")continue;
+    assert.ok(["inline-flex","flex"].includes(c.display),id+" CTA display");
+    assert.equal(c.align,"center",id+" CTA alignment");
+    assert.equal(c.weight,c.inNav?"750":"800",id+" CTA weight");
+    assert.equal(c.decoration,"none",id+" CTA decoration");
+    assert.equal(c.transform,"uppercase",id+" CTA typography");
+    assert.ok(c.padding&&c.radius&&c.color,id+" variant presentation");
+  }
+  const link=page.locator("a.button").filter({visible:true}).first();
+  await page.keyboard.press("Tab");
+  await link.focus();
+  assert.equal(await link.evaluate(el=>el.matches(":focus-visible")),true,id+" keyboard focus");
+  const href=await link.evaluate(el=>el.href);
+  assert.equal(new URL(href).origin,new URL(page.url()).origin,id+" local navigation");
+  await page.keyboard.press("Enter");
+  await page.waitForURL(href,{timeout:10000});
+}
+
 const ROUTES=[
   {path:"/",active:"/#ambientes",kind:"primary"},
   {path:"/about/",active:"/about/",kind:"primary"},
@@ -400,6 +433,7 @@ for(const [engineName,engine] of ENGINES){
             }
           }
           assert.deepEqual(errors,[],id+" no uncaught public script errors");
+          if(kind==="primary"&&[390,1366].includes(width))await verifyPublicCtaFamily(page,width,id);
           passed++;
           console.log("M2D_PUBLIC_NAV_SEMANTIC_PASS "+JSON.stringify({engineName,path,width,theme}));
         }catch(error){
