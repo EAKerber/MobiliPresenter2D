@@ -1846,7 +1846,7 @@
   }
 
   function applyConfiguratorSettings(value) {
-    const prepared = buyerProjection.consume(value);
+    const prepared = validatePublishedBuyerFlow(buyerProjection.consume(value));
     // Validate the complete presentation contract before mutating local state.
     presentationCore.assertValidPolicy(prepared.presentationPolicy, layoutProfiles.PROFILES, prepared.flow);
     const normalized = prepared.displaySettings;
@@ -2703,4 +2703,14 @@
     stageOwns: (stageId, itemId) => stageOwns(stageId, itemId),
     scene
   });
+  function validatePublishedBuyerFlow(prepared) {
+    const errors = flowCore.validateFlow(prepared.flow, configurationCore.itemRegistry(catalog));
+    if (errors.length
+      || prepared.flow.stages.length !== prepared.displaySettings.stages.length
+      || flowCore.validateSourceCoverage(prepared.flow, prepared.displaySettings).length) {
+      throw new TypeError();
+    }
+    return prepared;
+  }
+
 })(window);
