@@ -56,3 +56,14 @@ The exact-head workflow evidence for Product PR #505 is recorded separately in t
 **Still unknown:** deployed Identity claims for the intended account; actual hosted `onlyIfMatch` concurrency semantics; the V5 document/revision stored in any hosted environment; an authenticated hosted save followed by readback and Buyer/Viewer projection; complete Admin form-field-to-source mapping; full compatibility/default matrix; named human owner; and exhaustive consumer closure.
 
 **Next bounded work:** finish the complete Admin field/default/compatibility map, then pair the persisted field with Buyer and Viewer DTOs and negative tests at current refs. Obtain hosted Identity/Blob save/readback only in an explicitly authorized non-production environment. Keep DOM-001 partial until its complete route/component/consumer/test DoD is met.
+
+
+## Executable authority crosswalk
+
+`tests/dom-v5-authority-boundary.test.cjs` maps the V3/V4/V5, flow, pricing,
+published source, save, Buyer and public DTO owners to existing verification.
+It checks projection isolation, invalid-source rejection and role boundaries.
+The existing endpoint tests cover authorization before storage; the crosswalk
+does not establish hosted Identity or Blob behavior. Run with
+`node --test tests/dom-v5-authority-boundary.test.cjs tests/buyer-configuration-endpoint.test.mjs`.
+The full form-field and consumer inventory remains open.
