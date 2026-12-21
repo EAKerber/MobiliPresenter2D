@@ -12,7 +12,7 @@
     icon.textContent = "▧";
     const status = document.createElement("span");
     status.className = "image-fallback__status";
-    status.textContent = "Imagem indisponível";
+    status.textContent = global.CASA_UI_COPY?.imageFallback?.unavailable || "";
     const description = document.createElement("span");
     description.className = "image-fallback__description";
     fallback.append(icon, status, description);
@@ -32,10 +32,10 @@
       if (!status || !description) return;
       const showFallback = () => {
         const alt = image.alt.trim();
-        const label = status.textContent.trim() || "Imagem indisponível";
+        const label = status.textContent.trim();
         description.textContent = alt;
         fallback.setAttribute("role", "img");
-        fallback.setAttribute("aria-label", label + ": " + alt);
+        if (label) fallback.setAttribute("aria-label", label + ": " + alt); else fallback.setAttribute("aria-label", alt);
         image.hidden = true;
         fallback.hidden = false;
         // Some compact cards need an internal scroll area for the full alt text.

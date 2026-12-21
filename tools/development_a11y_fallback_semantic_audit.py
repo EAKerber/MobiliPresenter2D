@@ -143,12 +143,14 @@ def verify() -> dict:
     for label, page in (("CANDIDATE_SOURCE", current_page), ("CANDIDATE_OUTPUT", current_generated),
                         ("MAIN_SOURCE", main_page), ("MAIN_OUTPUT", main_generated)):
         require(page.count("data-image-fallback") == 18, label + ":FRAME_COUNT_NOT_18")
-    script = '<script src="/core/image-fallback.js?v=public-image-fallback-v1"></script>'
+    scripts = tuple('<script src="/core/image-fallback.js?v=public-image-fallback-v' + version + '"></script>'
+                    for version in ("1", "2"))
     page_script = '<script src="how-it-works.js'
     for label, source, generated in (("CANDIDATE", current_page, current_generated),
                                      ("LIVE_MAIN", main_page, main_generated)):
-        require(script in source and script in generated,
-                label + ":GENERIC_SCRIPT_NOT_LOADED_ON_PUBLISHED_PAGE")
+        matched = [script for script in scripts if script in source and script in generated]
+        require(len(matched) == 1, label + ":GENERIC_SCRIPT_NOT_LOADED_ON_PUBLISHED_PAGE")
+        script = matched[0]
         require(page_script in generated and generated.index(script) > generated.index(page_script),
                 label + ":GENERIC_SCRIPT_ORDER_CHANGED")
     for p in ["tests/public-image-fallback.test.mjs", "tests/public-image-fallback-browser.mjs"]:

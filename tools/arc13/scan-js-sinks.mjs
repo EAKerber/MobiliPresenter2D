@@ -297,6 +297,13 @@ const knownCatalogSourcePaths = new Map([
         : "The shared drawing renderer composes this fixed text into the SVG accessible description used by the Configurator and Viewer; amplification is conditional.",
       targets: targets.map((name) => drawingTargets[name]),
     })),
+    {
+      path: ["imageFallback", "unavailable"], role: "public-image-fallback-copy",
+      binding: "uiCopy.imageFallback",
+      evidence: "The public image fallback displays this status and includes it in its accessible name.",
+      target: { source: "app/core/image-fallback.js", line: 15, sink: "property:textContent",
+        expression: 'global.CASA_UI_COPY?.imageFallback?.unavailable || ""', flow: "catalog-copy-to-image-fallback" },
+    },
     ...["network", "unauthorized", "forbidden", "unavailable", "invalid"].map((code) => ({
     path: ["admin", "loadState", "bootstrapFailures", code],
     role: "error-message-source",
