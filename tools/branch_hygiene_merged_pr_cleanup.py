@@ -179,11 +179,36 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
     try:
         actual = delete_exact_ref(branch,sha,fresh_inventory,allow_unrelated_drift=True)
     except RuntimeError as error:
-        # This exact guard runs before git push. Other errors may follow a
-        # mutation and must remain failures requiring readback.
-        if str(error) == "REF_DRIFT_BEFORE_DELETE:" + branch:
+        # Only this guard proves that git push was never attempted. Revalidate
+        # unrelated drift once within this run; other errors may follow a write.
+        if str(error) != "REF_DRIFT_BEFORE_DELETE:" + branch:
+            raise
+        try:
+            retry = observe(repository, control, token)
+        except RuntimeError as retry_error:
+            if (str(retry_error) == "branch inventory mismatch between git and GitHub API"
+                    or str(retry_error).startswith("branch SHA mismatch:")):
+                return finish("PRESERVED", "INVENTORY_CHANGED_DURING_RECHECK")
+            raise
+        retry_inventory = {x["name"]: x["sha"] for x in retry["branches"]}
+        if (retry_inventory == fresh_inventory or retry_inventory.get(branch) != sha
+                or any(retry_inventory.get(ref) != fresh_inventory.get(ref)
+                       for ref in ("main", "development"))):
             return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
-        raise
+        live = next(x for x in retry["branches"] if x["name"] == branch)
+        if live["protected"] or branch in retry["openPrHeads"] or branch in retry["openPrBases"]:
+            return finish("PRESERVED", "NEW_PROTECTION_OR_OPEN_PR")
+        verify_no_rulesets(repository, token)
+        verify_no_workflow_dependency(branch)
+        verify_control_workflow_dependencies(branch, retry_inventory)
+        verify_squash_merge(repository, token, entry, retry["controlSha"], control)
+        try:
+            actual = delete_exact_ref(branch, sha, retry_inventory, allow_unrelated_drift=True)
+        except RuntimeError as retry_error:
+            if str(retry_error) == "REF_DRIFT_BEFORE_DELETE:" + branch:
+                return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+            raise
+        fresh_inventory = retry_inventory
     write_pin_marker(
         key, "done", repository, "merged-pr-cleanup", operation_identity,
         run_id or "", trusted, pin,

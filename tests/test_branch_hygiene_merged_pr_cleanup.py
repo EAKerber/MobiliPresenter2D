@@ -73,7 +73,7 @@ class RuntimeCleanupTests(unittest.TestCase):
     def run_case(self, mutate=None, proof_error=None, drift=False, ruleset=False,
                  fresh_mutate=None, fresh_ruleset=False, fresh_proof_error=None,
                  remote_drift=False, trusted_drift=False, delete_error=None,
-                 observation_error=None):
+                 observation_error=None, retry_mutate=None):
         payload=event()
         payload["pull_request"]["base"]["ref"]="development"
         pr=copy.deepcopy(payload["pull_request"])
@@ -93,6 +93,10 @@ class RuntimeCleanupTests(unittest.TestCase):
             fresh_mutate(fresh)
         if drift:
             fresh["branches"].append({"name":"new-work","sha":"6"*40})
+        retry=copy.deepcopy(fresh)
+        if retry_mutate:
+            retry_mutate(retry)
+        retry_refs={x["name"]:x["sha"] for x in retry["branches"]}
         disp={"schemaVersion":"BranchDispositionSet 0.1","controlBranch":"development",
               "preserveBranches":["main","development"],"terminalBranches":[]}
         with tempfile.TemporaryDirectory() as tmp:
@@ -110,7 +114,7 @@ class RuntimeCleanupTests(unittest.TestCase):
                    write_pin_marker=lambda *args:{},
                    mark_applied=lambda *args:{}), \
                  patch.object(subject,"observe",side_effect=(
-                     RuntimeError(observation_error) if observation_error else [obs,fresh])), \
+                     RuntimeError(observation_error) if observation_error else [obs,fresh,retry])), \
                  patch.object(subject.subprocess,"run",return_value=SimpleNamespace(stdout="9"*40 if trusted_drift else refs["main"],returncode=0)), \
                  patch.object(subject,"verify_no_rulesets",side_effect=(
                      RuntimeError("RULESETS_REQUIRE_REVIEW") if ruleset else
@@ -122,7 +126,9 @@ class RuntimeCleanupTests(unittest.TestCase):
                  patch.object(subject,"reserve_operation",return_value=("key",None)) as reserve, \
                  patch.object(subject,"write_pin_marker") as marker, \
                  patch.object(subject,"delete_exact_ref",return_value={n:s for n,s in refs.items() if n!=name},
-                              side_effect=RuntimeError(delete_error) if delete_error else None) as delete:
+                              side_effect=([RuntimeError(delete_error), {n:s for n,s in retry_refs.items() if n!=name}]
+                                           if delete_error and retry_mutate else
+                                           RuntimeError(delete_error) if delete_error else None)) as delete:
                 if drift:
                     result=cleanup(e,r)
                     self.assertEqual(result["result"],"PRESERVED")
@@ -147,13 +153,16 @@ class RuntimeCleanupTests(unittest.TestCase):
                     return None
                 result=cleanup(e,r)
                 self.assertEqual(result,json.loads(r.read_text()))
-                if delete_error:
+                if delete_error and not retry_mutate:
                     self.assertEqual(result["result"],"PRESERVED")
                     self.assertEqual(result["reason"],"INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
                     self.assertFalse(result["deleted"])
                     delete.assert_called_once()
                     return result
-                if result["deleted"]:
+                if result["deleted"] and retry_mutate:
+                    self.assertEqual(delete.call_count,2)
+                    delete.assert_called_with(name,SHA,retry_refs,allow_unrelated_drift=True)
+                elif result["deleted"] or (delete_error and retry_mutate):
                     delete.assert_called_once_with(name,SHA,refs,allow_unrelated_drift=True)
                 else:
                     delete.assert_not_called()
@@ -204,6 +213,40 @@ class RuntimeCleanupTests(unittest.TestCase):
         self.assertEqual(self.run_case(delete_error="REF_DRIFT_BEFORE_DELETE:codex/branch-hygiene-test")["result"],"PRESERVED")
         with self.assertRaisesRegex(RuntimeError,"REF_READBACK_FAILED"):
             self.run_case(delete_error="REF_READBACK_FAILED: example")
+
+    def test_predelete_unrelated_drift_rechecks_before_retry(self):
+        error="REF_DRIFT_BEFORE_DELETE:codex/branch-hygiene-test"
+        result=self.run_case(delete_error=error, retry_mutate=lambda o:o["branches"].append(
+            {"name":"other","sha":"9"*40,"protected":False}))
+        self.assertEqual(result["result"],"DELETED")
+
+    def test_predelete_recheck_preserves_changed_target_or_control(self):
+        error="REF_DRIFT_BEFORE_DELETE:codex/branch-hygiene-test"
+        name=event()["pull_request"]["head"]["ref"]
+        for branch in (name,"main","development"):
+            def change(observation):
+                next(x for x in observation["branches"] if x["name"]==branch)["sha"]="9"*40
+            with self.subTest(branch=branch):
+                result=self.run_case(delete_error=error, retry_mutate=change)
+                self.assertEqual(result["result"],"PRESERVED")
+                self.assertFalse(result["deleted"])
+
+    def test_predelete_recheck_preserves_new_protection_or_open_pr(self):
+        error="REF_DRIFT_BEFORE_DELETE:codex/branch-hygiene-test"
+        name=event()["pull_request"]["head"]["ref"]
+        for change in (
+            lambda o:next(x for x in o["branches"] if x["name"]==name).update(protected=True),
+            lambda o:o["openPrHeads"].append(name),
+            lambda o:o["openPrBases"].append(name),
+        ):
+            def mutate(observation):
+                observation["branches"].append({"name":"other","sha":"9"*40,"protected":False})
+                change(observation)
+            with self.subTest(change=change):
+                result=self.run_case(delete_error=error,retry_mutate=mutate)
+                self.assertEqual(result["result"],"PRESERVED")
+                self.assertEqual(result["reason"],"NEW_PROTECTION_OR_OPEN_PR")
+                self.assertFalse(result["deleted"])
 
     def test_applied_cleanup_preserves_recreated_exact_head(self):
         payload=event()
