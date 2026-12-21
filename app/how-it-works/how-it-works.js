@@ -10,13 +10,14 @@
       "https://www.youtube.com/shorts/hgcJ1k7lFkE"
     );
   }
+  const copy=window.CASA_UI_COPY.publicPages.howItWorks;
   const explanations={
-    escala:['Compra em escala','Concentrar a compra de chapas, ferragens e outros insumos em mais pedidos ajuda a negociar com fornecedores e programar as aquisições.'],
-    coletivas:['Compras coletivas','Diferentes apartamentos compartilham uma plataforma técnica, sem exigir que todos escolham a mesma composição. Materiais e processos comuns podem ser planejados juntos.'],
-    producao:['Produção planejada','Projetos individuais exigem programação de máquinas, detalhamento e planos de corte próprios. Os módulos previamente desenvolvidos permitem organizar etapas repetíveis.'],
-    chapas:['Aproveitamento de material','Planos de corte organizados ajudam a distribuir melhor as peças nas chapas e reduzir sobras, sem diminuir a qualidade dos materiais.'],
-    engenharia:['Engenharia já estudada','Na marcenaria individual, cada projeto demanda uma parcela maior de trabalho técnico desde o início. Aqui, as soluções-base são estudadas para o empreendimento e reaproveitadas em diferentes apartamentos.'],
-    retrabalho:['Menos retrabalho','Padrões, furações e conferências previamente definidos permitem repetir soluções verificadas e reduzir ajustes durante a fabricação.']
+    escala:[copy.editorial.h3CompraEmEscala,copy.economyDetails.escala],
+    coletivas:[copy.editorial.h3ComprasColetivas,copy.economyDetails.coletivas],
+    producao:[copy.editorial.h3ProducaoPlanejada,copy.economyDetails.producao],
+    chapas:[copy.editorial.h3AproveitamentoDeMaterial,copy.economyDetails.chapas],
+    engenharia:[copy.editorial.h3EngenhariaJaEstudada,copy.economyDetails.engenharia],
+    retrabalho:[copy.editorial.h3MenosRetrabalho,copy.economyDetails.retrabalho]
   };
   const grid=document.querySelector('.economy-grid'),panel=document.getElementById('economyDetail');if(!grid||!panel)return;
   const cards=Array.from(grid.querySelectorAll('[data-economy]'));let active=null;

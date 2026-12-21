@@ -117,6 +117,14 @@
         productionExperienceLabel: "Experiência de produção",
       }),
       howItWorks: Object.freeze({
+        economyDetails: Object.freeze({
+          escala: "Concentrar a compra de chapas, ferragens e outros insumos em mais pedidos ajuda a negociar com fornecedores e programar as aquisições.",
+          coletivas: "Diferentes apartamentos compartilham uma plataforma técnica, sem exigir que todos escolham a mesma composição. Materiais e processos comuns podem ser planejados juntos.",
+          producao: "Projetos individuais exigem programação de máquinas, detalhamento e planos de corte próprios. Os módulos previamente desenvolvidos permitem organizar etapas repetíveis.",
+          chapas: "Planos de corte organizados ajudam a distribuir melhor as peças nas chapas e reduzir sobras, sem diminuir a qualidade dos materiais.",
+          engenharia: "Na marcenaria individual, cada projeto demanda uma parcela maior de trabalho técnico desde o início. Aqui, as soluções-base são estudadas para o empreendimento e reaproveitadas em diferentes apartamentos.",
+          retrabalho: "Padrões, furações e conferências previamente definidos permitem repetir soluções verificadas e reduzir ajustes durante a fabricação.",
+        }),
         editorial: Object.freeze({
           pComoFunciona: "Como funciona",
           h1AEvolucaoDoMovel: "A evolução do móvel ",
@@ -318,7 +326,12 @@
       }),
       benefits: Object.freeze({
         miniLabel: "Vantagens",
-        stripLabel: "Vantagens Casa em Módulos"
+        stripLabel: "Vantagens Casa em Módulos",
+        mini: Object.freeze({
+          modular: "Modular",
+          inteligente: "Inteligente",
+          paraSuaVida: "Para a sua vida"
+        })
       }),
       environments: Object.freeze({
         eyebrow: "Você escolhe o que precisa",
