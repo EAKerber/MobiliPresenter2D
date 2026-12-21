@@ -169,6 +169,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     assert.equal(await noScriptPage.getByText(message, { exact: true }).isVisible(), true, route + " explains script requirement");
     assert.equal(await noScriptPage.locator(inactive).isVisible(), false, route + " hides unusable state");
   }
+  await noScriptPage.goto(baseUrl + "/config/index.html", { waitUntil: "domcontentloaded" });
+  assert.equal(await noScriptPage.locator("noscript p").isVisible(), true, "script-free Configurator explains the requirement");
+  assert.equal(await noScriptPage.locator(".workspace").isVisible(), false, "unusable Configurator is hidden without scripts");
   await noScriptContext.close();
   // A response from a signed-out session must not replace the next admin's data.
   const sessionPage = await browser.newPage();
