@@ -300,6 +300,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1175",
+          "sha": "121f9fc1bb5300106ce50b5925e7e640939a20c1",
+          "detail": "Product PR #1175 integrated private menu Identity failure and retry in development at 121f9fc1bb5300106ce50b5925e7e640939a20c1. All 18 exact-head workflows passed after the flow-layout failed job succeeded on retry. Hosted Identity and positive Buyer lifecycle remain separate."
+        },
+        {
           "source": "app/admin/admin.js",
           "sha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980",
           "detail": [
@@ -1222,6 +1227,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/flow-model.js and app/tools/test-published-buyer-projection.js",
+          "sha": "616c7da34bbd7acaa773f7aa5d31b8bbabd47dbf",
+          "detail": "The existing Buyer projection test now checks stage metadata and order for V3 and V5, including conflicting display payloads. Flow and exact-source matrix tests pass locally; full contract mapping remains partial."
+        },
         {
           "source": "app/core/flow-model.js and app/tools/test-flow-model.js",
           "sha": "5041bf0f06fb10277578415863d764696d835e62",
@@ -2384,6 +2394,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/flow-model.js and app/tools/test-published-buyer-projection.js",
+          "sha": "616c7da34bbd7acaa773f7aa5d31b8bbabd47dbf",
+          "detail": "Buyer display metadata and order must agree with the normalized flow. V3 and V5 projections pass; conflicting kind, label, enabled and reordered stages fail coverage. Broader schema and hosted contracts remain open."
+        },
         {
           "source": "app/core/flow-model.js and app/tools/test-flow-model.js",
           "sha": "5041bf0f06fb10277578415863d764696d835e62",
