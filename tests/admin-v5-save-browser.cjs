@@ -694,6 +694,14 @@ async function main() {
     page.once("dialog", dialog => dialog.accept(materialLabel));
     await page.locator("#addMaterialButton").click();
     await materialCard.waitFor();
+    // Editing a material name must leave the next field reachable by Tab.
+    const materialName = materialCard.locator("[data-material-label]");
+    await materialName.fill("Nome temporário");
+    await materialName.press("Tab");
+    assert.equal(await materialCard.locator("[data-material-color]").evaluate(el => el === document.activeElement), true,
+      "leaving the material name preserves keyboard focus on the next field");
+    await materialName.fill(materialLabel);
+    await materialName.press("Tab");
     const noColor = materialCard.locator("[data-material-no-color]");
     const color = materialCard.locator("[data-material-color]");
     const kind = materialCard.locator("[data-material-kind]");
