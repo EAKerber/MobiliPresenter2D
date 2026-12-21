@@ -69,7 +69,12 @@ class LegacyUX04(unittest.TestCase):
         self.assertIn('activateSection?.("handles", handleIndex, false);',main)
         self.assertNotIn('activateSection?.("handles", handleIndex, false);',dev)
         self.assertIn('const restoreHandleFocus = document.activeElement === button;',dev)
-        self.assertIn('if (restoreHandleFocus) {\n      requestAnimationFrame(() => {\n        global.CASA_KEYBOARD_SHORTCUTS?.activateSection?.("section:handles", handleIndex, true);\n      });\n    }',dev)
+        handler=dev.split('handleOptions?.addEventListener("click"',1)[1].split('    const handle = selectedHandle();',1)[0]
+        self.assertIn('syncLayerVisibility();',handler)
+        self.assertIn('if (restoreHandleFocus) {',handler)
+        self.assertIn('shortcuts?.activateSection?.("section:handles", handleIndex, true);',handler)
+        self.assertLess(handler.index('syncLayerVisibility();'),handler.index('if (restoreHandleFocus) {'))
+        self.assertLess(handler.index('if (restoreHandleFocus) {'),handler.index('shortcuts?.activateSection?.("section:handles", handleIndex, true);'))
         self.assertIn('id: `section:${modelSection.id}`',Path("app/core/keyboard-shortcuts.js").read_text(encoding="utf-8"))
         self.assertIn("selected handle regains focus after redraw",Path("tests/keyboard-browser.cjs").read_text(encoding="utf-8"))
     def test_keyboard_preserves_historical_contract_and_requires_focus_gate(self):
