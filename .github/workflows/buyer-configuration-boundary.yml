@@ -18,6 +18,7 @@ on:
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
+      - 'tests/admin-published-configuration-read.test.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/http-bounded-body.test.mjs'
       - '.github/workflows/buyer-configuration-boundary.yml'
@@ -37,6 +38,7 @@ on:
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
+      - 'tests/admin-published-configuration-read.test.mjs'
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/http-bounded-body.test.mjs'
       - '.github/workflows/buyer-configuration-boundary.yml'
@@ -71,5 +73,7 @@ jobs:
         run: node app/tools/test-presentation-contract.js && node app/tools/test-administration-v5.js
       - name: Verify Buyer DTO allowlist
         run: node app/tools/test-published-buyer-projection.js
+      - name: Verify Admin published read matrix
+        run: node --test tests/admin-published-configuration-read.test.mjs
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
