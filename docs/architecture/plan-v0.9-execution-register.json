@@ -3751,6 +3751,11 @@
           "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs",
           "sha": "2ad30ed608a7e1c9b2ca2f1608f2844e8caea66e",
           "detail": "The Home video releases its player and pending API load on pagehide, restores the poster and ignores stale callbacks. Local Chromium covers cached-page exit, retry and pending-load cancellation without saving screenshots. Hosted provider playback remains separate."
+        },
+        {
+          "source": "app/landing/landing.js; tests/home-hero-phone-geometry-browser.cjs",
+          "sha": "783603351672351d9557e4efa16b215f876f072a",
+          "detail": "The Home carousel invalidates pending selection and scroll callbacks on pagehide, then resumes the selected image on pageshow without replaying the scroll. Local Chromium covers a delayed image across the cached-page transition. No screenshots were saved."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."

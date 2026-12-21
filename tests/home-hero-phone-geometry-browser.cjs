@@ -463,6 +463,49 @@ async function verifySilentHeroRecovery(browser, origin, leaveWhileLoading = fal
   }
 }
 
+async function verifyCarouselHistory(browser, origin) {
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  let releaseImage;
+  const held = new Promise(resolve => { releaseImage = resolve; });
+  let requested;
+  const imageRequested = new Promise(resolve => { requested = resolve; });
+  await page.addInitScript(() => {
+    const decode = HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode = function () {
+      return decode.call(this).then(() => {
+        if (this.src.includes("/large/sala.webp")) window.__salaDecoded = true;
+      });
+    };
+    Element.prototype.scrollIntoView = function () { window.__scrollCalls = (window.__scrollCalls || 0) + 1; };
+  });
+  await page.route("**/landing/assets/icons/large/sala.webp", async route => {
+    requested();
+    await held;
+    await route.continue();
+  });
+  try {
+    await page.goto(origin + "/", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => !document.querySelector("#environmentFeature").hasAttribute("aria-busy"));
+    const initial = await page.locator("#featureTitle").textContent();
+    await page.locator('[data-environment-id="sala"]').click();
+    await imageRequested;
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+    releaseImage();
+    await page.waitForFunction(() => window.__salaDecoded === true);
+    assert.equal(await page.locator("#featureTitle").textContent(), initial, "hidden page ignores the pending selection");
+    assert.equal(await page.evaluate(() => window.__scrollCalls || 0), 0, "hidden page does not scroll");
+    await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+    await page.waitForFunction(() => !document.querySelector("#environmentFeature").hasAttribute("aria-busy"));
+    assert.equal(await page.locator("#featureTitle").textContent(),
+      await page.locator('[data-environment-id="sala"] strong').textContent(), "restored page resumes the selected image");
+    assert.equal(await page.evaluate(() => window.__scrollCalls || 0), 0, "restoration does not replay the old scroll");
+  } finally {
+    releaseImage();
+    await page.close();
+  }
+  console.log("HOME_CAROUSEL_HISTORY_PASS");
+}
+
 async function main() {
   await fs.promises.mkdir(reportDir, { recursive: true });
   const origin = await startServer();
@@ -470,6 +513,7 @@ async function main() {
   const results = [];
   try {
     await verifyHeroVideoRecovery(browser, origin);
+    await verifyCarouselHistory(browser, origin);
     await verifySilentHeroRecovery(browser, origin);
   await verifySilentHeroRecovery(browser, origin, true);
     await verifyHeroActionHover(browser, origin);

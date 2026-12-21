@@ -382,7 +382,18 @@
   document.addEventListener("pointerdown", stopHint, { once: true }); document.addEventListener("keydown", stopHint, { once: true });
   applyResponsive(); select(data.environments.find((item) => item.id === selectedId));
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hintStartTimer = window.setTimeout(() => { if (hintStopped) return; runHint(); hintTimer = window.setInterval(runHint, 10000); }, 700); }
-  window.addEventListener("pagehide", () => { window.clearTimeout(windowEl.settleTimer); stopHint(); });
+  let resumeSelection = false;
+  window.addEventListener("pagehide", () => {
+    resumeSelection = feature.getAttribute("aria-busy") === "true";
+    ++selectionVersion;
+    window.clearTimeout(windowEl.settleTimer);
+    stopHint();
+  });
+  window.addEventListener("pageshow", () => {
+    if (!resumeSelection) return;
+    resumeSelection = false;
+    select(data.environments.find((item) => item.id === selectedId));
+  });
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (typeof motionPreference.addEventListener === "function") motionPreference.addEventListener("change", () => { if (motionPreference.matches) stopHint(); });
 })();
