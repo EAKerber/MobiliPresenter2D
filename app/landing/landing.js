@@ -181,7 +181,8 @@
   }
   function renderBenefits() {
     const mini = document.getElementById("miniBenefits");
-    ["Modular", "Inteligente", "Para a sua vida"].forEach((title, index) => {
+    const benefitCopy = window.CASA_UI_COPY.home.benefits.mini;
+    [benefitCopy.modular, benefitCopy.inteligente, benefitCopy.paraSuaVida].forEach((title, index) => {
       const benefit = document.createElement("div");
       benefit.className = "mini-benefit";
       const icon = document.createElement("img");

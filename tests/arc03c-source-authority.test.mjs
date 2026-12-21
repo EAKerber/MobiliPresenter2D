@@ -335,7 +335,7 @@ test("public metadata and accessible illustrations retain page-specific catalog 
  for(const [output,{page,labels,images=[]}] of Object.entries(specs)){
   const result=pages.find(p=>p.output===output),prefix="/publicPages/"+page+"/";
   const expected=["description","title",...labels,...images.map(key=>"images/"+key)].map(key=>prefix+key);
-  const mapped=result.sourceMap.filter(s=>s.origin.kind==="catalog-key"&&s.origin.pointer.startsWith(prefix));
+  const mapped=result.sourceMap.filter(s=>s.origin.kind==="catalog-key"&&s.origin.pointer.startsWith(prefix)&&!s.origin.pointer.startsWith(prefix+"editorial/"));
   assert.deepEqual(new Set(mapped.map(s=>s.origin.pointer)),new Set(expected),output);
   assert.equal(mapped.length,expected.length,output+" has one source for each field");
   for(const segment of mapped){
@@ -346,5 +346,22 @@ test("public metadata and accessible illustrations retain page-specific catalog 
    const sink=key==="description"?'content="':key==="title"?"<title>":key.startsWith("images/")?'alt="':'aria-label="';
    assert.ok(before.endsWith(sink),segment.origin.pointer+" retains its intended sink");
   }
+ }
+});
+
+test("public editorial and accessible copy retain catalog ownership", async () => {
+ const inventory=JSON.parse(await readFile(join(ROOT,"architecture/arc13/ui-text-candidates.json"),"utf8"));
+ for(const source of ["app/index.html","app/about/index.html","app/how-it-works/index.html"]) {
+  const entries=inventory.entries.filter(entry=>entry.source===source);
+  const residual=entries.filter(entry=>{
+   const origin=entry.authoring?.origin;
+   return origin?.kind==="page" &&
+    (entry.sink.startsWith("text:") || ["attribute:aria-label","attribute:alt","attribute:title"].includes(entry.sink)) &&
+    /\p{L}/u.test(entry.value||"");
+  });
+  assert.deepEqual(residual.map(entry=>[entry.line,entry.sink,entry.value]),[],
+   source+" has no unowned editorial or accessible text");
+  assert.ok(entries.some(entry=>entry.authoring?.origin?.kind==="catalog-key" &&
+   entry.authoring.origin.pointer.includes("/editorial/")),source+" exposes editorial catalog provenance");
  }
 });
