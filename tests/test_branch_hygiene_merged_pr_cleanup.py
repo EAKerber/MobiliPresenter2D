@@ -154,7 +154,7 @@ class RuntimeCleanupTests(unittest.TestCase):
                     delete.assert_called_once()
                     return result
                 if result["deleted"]:
-                    delete.assert_called_once_with(name,SHA,refs)
+                    delete.assert_called_once_with(name,SHA,refs,allow_unrelated_drift=True)
                 else:
                     delete.assert_not_called()
                     if fresh_mutate:

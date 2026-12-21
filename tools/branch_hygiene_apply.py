@@ -294,15 +294,21 @@ def archive_proof(entry: dict, create: bool = False) -> dict | None:
             "status": "VERIFIED" if value == sha else "WOULD_CREATE"}
 
 
-def delete_exact_ref(branch: str, sha: str, inventory: dict[str, str]) -> dict[str, str]:
+def delete_exact_ref(branch: str, sha: str, inventory: dict[str, str], *,
+                     allow_unrelated_drift: bool = False) -> dict[str, str]:
     """Shared mutating primitive. Callers must independently prove eligibility."""
     if branch in {"main", "development"} or inventory.get(branch) != sha or remote_refs() != inventory:
         raise RuntimeError("REF_DRIFT_BEFORE_DELETE:" + branch)
     subprocess.run(["git", "push", f"--force-with-lease=refs/heads/{branch}:{sha}",
                     "origin", f":refs/heads/{branch}"], check=True)
     expected = {name: value for name, value in inventory.items() if name != branch}
-    if remote_refs() != expected:
-        raise RuntimeError("REF_READBACK_FAILED:" + branch)
+    actual = remote_refs()
+    if actual != expected:
+        # A single-ref cleanup may finish while unrelated branches change.
+        # The target must be absent, and no further deletion may follow.
+        if not allow_unrelated_drift or branch in actual:
+            raise RuntimeError("REF_READBACK_FAILED:" + branch)
+        return actual
     return expected
 
 
