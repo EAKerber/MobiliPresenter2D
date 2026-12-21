@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "869e51e66f987dc65e53a09fa99717bc5912b558",
-      "sha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27"
+      "gitBlob": "fbd943db8fe8aa40a758307312e026c6ad4d11bc",
+      "sha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4"
     },
     "app/admin/admin.js": {
       "gitBlob": "0ed703c5a1bc83f062e67571d2226057994f7179",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -593,9 +593,23 @@
           "current": "0435cb62e7752cea"
         }
       ]
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "869e51e66f987dc65e53a09fa99717bc5912b558",
+        "sha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27"
+      },
+      "current": {
+        "gitBlob": "fbd943db8fe8aa40a758307312e026c6ad4d11bc",
+        "sha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4"
+      },
+      "selectedCount": 4,
+      "scope": "Selected text expressions, ownership and routes are unchanged. Only cache revisions and keyboard focus preservation changed.",
+      "selectedIdChanges": []
     }
   ],
-  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache.",
+  "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",
   "additionalSourceRevalidation": {
     "source": "app/admin.html",
     "reason": "Cache version change only; selected occurrences rechecked against generated inventory."

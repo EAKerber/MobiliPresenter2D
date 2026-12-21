@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "869e51e66f987dc65e53a09fa99717bc5912b558",
-      "sha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27"
+      "gitBlob": "fbd943db8fe8aa40a758307312e026c6ad4d11bc",
+      "sha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4"
     },
     "app/admin/admin.js": {
       "gitBlob": "0ed703c5a1bc83f062e67571d2226057994f7179",
@@ -26,8 +26,8 @@
       "sha256": "0eab41427aea9684c52d8ea2b3c1f5e4019a527a7ab37f444ccf61372fed1926"
     },
     "app/core/private-navigation.js": {
-      "gitBlob": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
-      "sha256": "34bbf89ac05eaa29b1528cc4a4ca04062eff843220bb5965b2a83dc7ac9d7d23"
+      "gitBlob": "d9c6a91e5243f4245618960c2b9bc3ef9e9d25ce",
+      "sha256": "d0f68c2452519a8f31eb70e86cbee57be9864c57d070602a358d0c8a78515052"
     }
   },
   "taxonomy": [
@@ -56,7 +56,7 @@
       "id": "ff6bef0e24842a23",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -76,7 +76,7 @@
       "id": "31841ccf46a2a89c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 40,
         "column": 13,
         "sink": "attribute:for",
@@ -96,7 +96,7 @@
       "id": "fe36632025cec163",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -116,7 +116,7 @@
       "id": "622833e234728bb4",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 51,
         "column": 13,
         "sink": "attribute:for",
@@ -136,7 +136,7 @@
       "id": "856d910364d6c4b6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27",
+        "sourceSha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -635,11 +635,11 @@
       }
     },
     {
-      "id": "4f9bafcaf66b87cc",
+      "id": "4ce3af6833776ec2",
       "expected": {
         "source": "app/core/private-navigation.js",
-        "sourceSha256": "34bbf89ac05eaa29b1528cc4a4ca04062eff843220bb5965b2a83dc7ac9d7d23",
-        "line": 108,
+        "sourceSha256": "d0f68c2452519a8f31eb70e86cbee57be9864c57d070602a358d0c8a78515052",
+        "line": 110,
         "column": 7,
         "sink": "property:textContent",
         "expression": "user?.email || \"\"",
@@ -894,9 +894,42 @@
       },
       "selectedCount": 23,
       "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "869e51e66f987dc65e53a09fa99717bc5912b558",
+        "sha256": "8bb6fa0411b174d774f4f623bd64492ae42dab8824052868d9d270f8c833fe27"
+      },
+      "current": {
+        "gitBlob": "fbd943db8fe8aa40a758307312e026c6ad4d11bc",
+        "sha256": "d0a2733176c1e167957e9b0064f2326026db022fd9e602d87712ac31bed8f7d4"
+      },
+      "selectedCount": 5,
+      "scope": "Selected text expressions, ownership and routes are unchanged. Only cache revisions and keyboard focus preservation changed.",
+      "selectedIdChanges": []
+    },
+    {
+      "source": "app/core/private-navigation.js",
+      "previous": {
+        "gitBlob": "14b13410b9c18d6cdcd41717a77dd7c0c9355383",
+        "sha256": "34bbf89ac05eaa29b1528cc4a4ca04062eff843220bb5965b2a83dc7ac9d7d23"
+      },
+      "current": {
+        "gitBlob": "d9c6a91e5243f4245618960c2b9bc3ef9e9d25ce",
+        "sha256": "d0f68c2452519a8f31eb70e86cbee57be9864c57d070602a358d0c8a78515052"
+      },
+      "selectedCount": 1,
+      "scope": "Selected text expressions, ownership and routes are unchanged. Only cache revisions and keyboard focus preservation changed.",
+      "selectedIdChanges": [
+        {
+          "previous": "4f9bafcaf66b87cc",
+          "current": "4ce3af6833776ec2"
+        }
+      ]
     }
   ],
-  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache.",
+  "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",
   "additionalSourceRevalidation": {
     "source": "app/admin.html",
     "reason": "Cache version change only; selected occurrences rechecked against generated inventory."
