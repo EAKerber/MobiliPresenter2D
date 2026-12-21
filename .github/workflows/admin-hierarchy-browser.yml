@@ -101,7 +101,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Save full admin review when needed
-        if: ${{ failure() || cancelled() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: admin-hierarchy-browser-${{ github.run_id }}
