@@ -3731,6 +3731,11 @@
           "source": "Product PR #1152; Netlify production 6b29282602c9ea028d1b1779",
           "sha": "075d5b59b122a6bd8ffb2924295ef89eaa540f1f",
           "detail": "A correção de identidade obsoleta do Admin passou na integração e o deploy de produção está READY no SHA integrado. A prova de sessão local não demonstra autenticação hospedada."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js; app/viewer/scene-adapters.test.mjs; tests/viewer-base-price-browser-gate.mjs",
+          "sha": "b806624d8dbbdf3c4da6594bd9aa033ab9a6fe25",
+          "detail": "A montagem repetida da mesma cena Viewer preserva os controles e o foco. A troca de acabamento restaura o foco do hotspot reconstru\u00eddo e n\u00e3o toma foco de controles externos. O teste do adaptador cobre os dois casos e descarte/remontagem. Outros controladores e revis\u00e3o assistiva continuam pendentes."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."
@@ -5561,6 +5566,11 @@
           "detail": [
             "Seleção externa no Viewer continua atualizando o módulo durante indisponibilidade da imagem sem reexibir o quadro da cena oculta."
           ]
+        },
+        {
+          "source": "app/viewer/scene-adapters.js; app/viewer/scene-adapters.test.mjs; tests/viewer-base-price-browser-gate.mjs",
+          "sha": "b806624d8dbbdf3c4da6594bd9aa033ab9a6fe25",
+          "detail": "O ciclo de atualiza\u00e7\u00e3o da cena Viewer preserva o foco do m\u00f3dulo durante troca de acabamento e a montagem repetida mant\u00e9m os n\u00f3s existentes. O teste do renderizador compartilhado verifica estado selecionado e foco. A cobertura contextual restante permanece parcial."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
