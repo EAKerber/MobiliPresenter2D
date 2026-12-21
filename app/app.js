@@ -825,7 +825,7 @@
       const value = amountPricingCents("handleChoiceTotal", handle.id);
       const fronts = handleFrontTotal();
       const perFront = value && fronts ? [...new Set(pricing.distributeCents(value, fronts))].sort((a, b) => a - b).map(formatCurrency).join(" – ") : "";
-      description.textContent = value === null ? handle.description + " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração") : value
+      if (value === null) description.textContent = handle.description + " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração"); else description.textContent = value
         ? formatDetailCopy(uiCopy("configurator.controls.handlePrice", "{description} · {perFront} por frente; {total} no conjunto completo."), { description: handle.description, perFront, total: formatCurrency(value) })
         : handle.description;
       copy.append(label, description);
@@ -856,7 +856,7 @@
       title.textContent = stone.label;
       const description = document.createElement("small");
       const value = amountPricingCents("globalAdjustment", stone.id);
-      description.textContent = stone.description + (value === null ? " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração") : value ? " · +" + formatCurrency(value) : uiCopy("configurator.controls.stoneNoExtra", " · sem adicional."));
+      if (value === null) description.textContent = stone.description + " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração"); else description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : uiCopy("configurator.controls.stoneNoExtra", " · sem adicional."));
       button.append(swatch, title, description);
       stonePackageOptions.append(button);
     });

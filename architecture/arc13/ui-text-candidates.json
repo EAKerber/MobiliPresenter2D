@@ -93,15 +93,15 @@
     "excludedHtmlOccurrences": 12,
     "javascriptFilesScanned": 60,
     "inlineJavaScriptBlocksScanned": 3,
-    "javascriptSinkSites": 482,
+    "javascriptSinkSites": 484,
     "javascriptTextSourceRecords": 392,
     "javascriptTextSourceRecordsActive": 307,
     "javascriptTextSourceRecordsPassedButUnused": 7,
     "javascriptTextSourceRecordsUnconsumed": 2,
     "javascriptTextSourceRecordsNeedsFlowReview": 39,
     "javascriptTextSourceRecordsDiagnostic": 36,
-    "javascriptTextSourceRecordsWithSinkLinks": 141,
-    "javascriptTextSourceSinkLinks": 142,
+    "javascriptTextSourceRecordsWithSinkLinks": 143,
+    "javascriptTextSourceSinkLinks": 144,
     "javascriptTextSourceRecordsWithFailureFallbacks": 17,
     "javascriptTextSourceFailureFallbackLinks": 17,
     "javascriptTextSourceRoles": {
@@ -148,7 +148,7 @@
     },
     "excludedJavaScriptSinks": 17,
     "javascriptStaticValues": 18,
-    "javascriptDynamicOrMixedValues": 464,
+    "javascriptDynamicOrMixedValues": 466,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -157,10 +157,10 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 439,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1072,
+    "unreviewedOccurrences": 1074,
     "htmlReferenceOccurrences": 48,
     "altTextOccurrences": 40,
-    "distinctExactExpressions": 844,
+    "distinctExactExpressions": 846,
     "exactExpressionDuplicateGroups": 88,
     "exactExpressionDuplicateOccurrences": 316,
     "exactExpressionOccurrencesBeyondFirst": 228,
@@ -203,14 +203,6 @@
   },
   "parseErrors": [],
   "skippedSources": [
-    {
-      "source": "app/access/manage.bundle.js",
-      "reason": "generated-or-minified"
-    },
-    {
-      "source": "app/core/private-navigation.bundle.js",
-      "reason": "generated-or-minified"
-    },
     {
       "source": "app/tools/test-access-policy.mjs",
       "reason": "test"
@@ -391,7 +383,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b"
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7"
     },
     {
       "source": "app/core/private-navigation.js",
@@ -10289,7 +10281,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "ff3a27eaa031c27e"
     },
     {
@@ -10314,7 +10306,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "616024b3a6e200a6"
     },
     {
@@ -10339,7 +10331,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f70b38733ce08d41"
     },
     {
@@ -10364,7 +10356,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "9020515ad0df86a8"
     },
     {
@@ -10389,7 +10381,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a3b6ffda96fdbcae"
     },
     {
@@ -10414,7 +10406,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3a17129c928cc88e"
     },
     {
@@ -10439,7 +10431,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "4820e7c796dd5133"
     },
     {
@@ -10464,7 +10456,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "06e50a803cbd4634"
     },
     {
@@ -10489,7 +10481,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8e3a3bbbcd157170"
     },
     {
@@ -10512,7 +10504,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "168da5d06fc2546c"
     },
     {
@@ -10535,7 +10527,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c9c67585e5b1fa99"
     },
     {
@@ -10557,7 +10549,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "d963aa984108a177"
     },
     {
@@ -10581,7 +10573,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "481b2916e712e748"
     },
     {
@@ -10607,7 +10599,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a5bcb32320ca3d92"
     },
     {
@@ -10633,7 +10625,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "48c78213612973cc"
     },
     {
@@ -10656,7 +10648,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f029a51bffd6abfa"
     },
     {
@@ -10679,7 +10671,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "2c631fcb89bba4f9"
     },
     {
@@ -10702,7 +10694,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "839c4fddeebaacba"
     },
     {
@@ -10726,7 +10718,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "81a01f2ccd5ff130"
     },
     {
@@ -10752,7 +10744,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b4e7d585199de0ca"
     },
     {
@@ -10777,7 +10769,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c892c255fdc04908"
     },
     {
@@ -10799,7 +10791,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "46d586ce48e69f81"
     },
     {
@@ -10824,7 +10816,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f2a1218ea053449f"
     },
     {
@@ -10850,7 +10842,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8dac98db72e3bfcf"
     },
     {
@@ -10875,7 +10867,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "7b05018daa685152"
     },
     {
@@ -10900,7 +10892,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "688ae2dfa768f3fa"
     },
     {
@@ -10922,22 +10914,45 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "02fa8651c12f3825"
     },
     {
       "source": "app/app.js",
       "line": 828,
-      "column": 7,
+      "column": 27,
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "value === null ? handle.description + \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\") : value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description",
+      "expression": "handle.description + \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
       "value": null,
       "literalSegments": [
         " · ",
         "configurator.moduleDetail.pending",
-        "Em configuração",
+        "Em configuração"
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "config",
+      "routeConsumers": [
+        "/config/"
+      ],
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
+      "id": "e21c46e1161b57e1"
+    },
+    {
+      "source": "app/app.js",
+      "line": 828,
+      "column": 151,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description",
+      "value": null,
+      "literalSegments": [
         "configurator.controls.handlePrice",
         "{description} · {perFront} por frente; {total} no conjunto completo."
       ],
@@ -10950,8 +10965,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
-      "id": "d21e531f348849ba"
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
+      "id": "cdf25ea18ca85acc"
     },
     {
       "source": "app/app.js",
@@ -10975,7 +10990,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "06aaf7dc1516f14d"
     },
     {
@@ -10997,22 +11012,45 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "d2b6344395feaa12"
     },
     {
       "source": "app/app.js",
       "line": 859,
-      "column": 7,
+      "column": 27,
       "kind": "javascript-sink",
       "sink": "property:textContent",
       "attribute": "text-content",
-      "expression": "stone.description + (value === null ? \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\") : value ? \" · +\" + formatCurrency(value) : uiCopy(\"configurator.controls.stoneNoExtra\", \" · sem adicional.\"))",
+      "expression": "stone.description + \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
       "value": null,
       "literalSegments": [
         " · ",
         "configurator.moduleDetail.pending",
-        "Em configuração",
+        "Em configuração"
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "config",
+      "routeConsumers": [
+        "/config/"
+      ],
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
+      "id": "6512b129ba8aa525"
+    },
+    {
+      "source": "app/app.js",
+      "line": 859,
+      "column": 150,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "stone.description + (value ? \" · +\" + formatCurrency(value) : uiCopy(\"configurator.controls.stoneNoExtra\", \" · sem adicional.\"))",
+      "value": null,
+      "literalSegments": [
         " · +",
         "configurator.controls.stoneNoExtra",
         " · sem adicional."
@@ -11026,8 +11064,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
-      "id": "dfa57243231e2f01"
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
+      "id": "db189376aa95f8dd"
     },
     {
       "source": "app/app.js",
@@ -11052,7 +11090,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8470b80404fd2feb"
     },
     {
@@ -11078,7 +11116,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "fde605235c0f9306"
     },
     {
@@ -11101,7 +11139,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "d3cfb83f5764a605"
     },
     {
@@ -11124,7 +11162,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "4f1d2f022231f61d"
     },
     {
@@ -11153,7 +11191,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "6e595e3ba8ae83da"
     },
     {
@@ -11176,7 +11214,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "2aa1b7f6fca6aae3"
     },
     {
@@ -11198,7 +11236,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "47f0db26b8cfdb90"
     },
     {
@@ -11220,7 +11258,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "9814e0bd35d183df"
     },
     {
@@ -11242,7 +11280,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "fa5b833c65a46262"
     },
     {
@@ -11264,7 +11302,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3a1b7a19e85e9fcf"
     },
     {
@@ -11286,7 +11324,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "547fcb366c72492f"
     },
     {
@@ -11311,7 +11349,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3f86c2684423bd14"
     },
     {
@@ -11336,7 +11374,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "2aa9765c34293b59"
     },
     {
@@ -11362,7 +11400,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c391e6193bfd7299"
     },
     {
@@ -11387,7 +11425,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c2d37885444e00ad"
     },
     {
@@ -11412,7 +11450,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "130c4f2b39d35bb8"
     },
     {
@@ -11437,7 +11475,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b3edc1c0125f9b91"
     },
     {
@@ -11462,7 +11500,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5f3b0ceee07ce6f4"
     },
     {
@@ -11487,7 +11525,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5f3e8e584cc1e883"
     },
     {
@@ -11512,7 +11550,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "25d78237aafda9b7"
     },
     {
@@ -11534,7 +11572,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "d475a5a2ccdb0994"
     },
     {
@@ -11556,7 +11594,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a3d15eddfb52c084"
     },
     {
@@ -11582,7 +11620,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8b02e47d662bf7f1"
     },
     {
@@ -11609,7 +11647,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "1c430bb108bf6961"
     },
     {
@@ -11634,7 +11672,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5fef240f1b844275"
     },
     {
@@ -11659,7 +11697,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "855b99a8755dd43f"
     },
     {
@@ -11684,7 +11722,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5e11ce138fd7ed8d"
     },
     {
@@ -11709,7 +11747,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e57e36cecf00bda9"
     },
     {
@@ -11734,7 +11772,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "da829c979b282c92"
     },
     {
@@ -11759,7 +11797,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c5652395c45e318c"
     },
     {
@@ -11784,7 +11822,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a10310d01af3ee90"
     },
     {
@@ -11809,7 +11847,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "4e7ad43879d05ea1"
     },
     {
@@ -11834,7 +11872,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a1e84524fdcfd743"
     },
     {
@@ -11859,7 +11897,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c958ebab083c7a9c"
     },
     {
@@ -11884,7 +11922,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "d58db49db94d9c47"
     },
     {
@@ -11909,7 +11947,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "539489d7d5d24378"
     },
     {
@@ -11934,7 +11972,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "9bce8bb765da4d9b"
     },
     {
@@ -11956,7 +11994,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "6a88c6187eabbfbf"
     },
     {
@@ -11983,7 +12021,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "950e07fd6dd61b05"
     },
     {
@@ -12010,7 +12048,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f6b8baa1c9f3d944"
     },
     {
@@ -12037,7 +12075,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5a991cc7a705b118"
     },
     {
@@ -12064,7 +12102,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5b4cd81776e8e62f"
     },
     {
@@ -12087,7 +12125,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "53a93b883e18fa89"
     },
     {
@@ -12110,7 +12148,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "61ed7676d3696384"
     },
     {
@@ -12136,7 +12174,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "632ad21b49cba3c0"
     },
     {
@@ -12164,7 +12202,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "71f251714cb76690"
     },
     {
@@ -12191,7 +12229,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e38062def3042136"
     },
     {
@@ -12216,7 +12254,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "cb03a59281b21822"
     },
     {
@@ -12238,7 +12276,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f48473931b8bc319"
     },
     {
@@ -12264,7 +12302,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f7d59b6852ba1c0b"
     },
     {
@@ -12289,7 +12327,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "09bc36f348f5115c"
     },
     {
@@ -12315,7 +12353,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3afcf78ed93f73e0"
     },
     {
@@ -12338,7 +12376,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "7d3f89dc41158ac4"
     },
     {
@@ -12364,7 +12402,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "37dc78002545641d"
     },
     {
@@ -12387,7 +12425,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a578188bf3a89e43"
     },
     {
@@ -12412,7 +12450,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "824021227f85d54c"
     },
     {
@@ -12437,7 +12475,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "bacbf3e12160e898"
     },
     {
@@ -12462,7 +12500,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "dccb4513517036d6"
     },
     {
@@ -12485,7 +12523,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b9ac73fc5cc02926"
     },
     {
@@ -12514,7 +12552,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3ad703fdee3e855d"
     },
     {
@@ -12539,7 +12577,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c00b28bc62edb4ae"
     },
     {
@@ -12564,7 +12602,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "0b3887d41c68b9d6"
     },
     {
@@ -12587,7 +12625,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "64f6d85b3a06797a"
     },
     {
@@ -12614,7 +12652,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e729c24a474c16f6"
     },
     {
@@ -12639,7 +12677,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c6e21e7d31e01552"
     },
     {
@@ -12661,7 +12699,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "ef00b129714d4040"
     },
     {
@@ -12685,7 +12723,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3b4c40c10caad9de"
     },
     {
@@ -12710,7 +12748,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "4848e25b734d87cd"
     },
     {
@@ -12735,7 +12773,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "129c2acdc3018fcc"
     },
     {
@@ -12760,7 +12798,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "9a521504f9cfdcd5"
     },
     {
@@ -12786,7 +12824,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "2229cd8bc767da75"
     },
     {
@@ -12808,7 +12846,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "2d17334ee94cb0f0"
     },
     {
@@ -12831,7 +12869,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "59e071e69c4ab69d"
     },
     {
@@ -12857,7 +12895,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "353069338b954755"
     },
     {
@@ -12883,7 +12921,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e1163ad94d454243"
     },
     {
@@ -12906,7 +12944,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b562e20a259b4e0a"
     },
     {
@@ -12935,7 +12973,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "17ce5d3ec6f8c580"
     },
     {
@@ -12963,7 +13001,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "72d1743db15a35f8"
     },
     {
@@ -12993,7 +13031,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e52faccc0dbda13b"
     },
     {
@@ -13015,7 +13053,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "36e97d2a6923baf0"
     },
     {
@@ -13046,7 +13084,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "31f1cf316ba9bcd2"
     },
     {
@@ -13077,7 +13115,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8273d6ba4286d94a"
     },
     {
@@ -13102,7 +13140,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "515bfc8c1b17c154"
     },
     {
@@ -13127,7 +13165,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "7a9b826b88df1beb"
     },
     {
@@ -13149,7 +13187,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8cf6272226e8e1d5"
     },
     {
@@ -13171,7 +13209,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "079894b0956e2bf9"
     },
     {
@@ -13196,7 +13234,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "6017aba6edb2eff0"
     },
     {
@@ -13221,7 +13259,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "068e88fdf1b5126d"
     },
     {
@@ -13246,7 +13284,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "15e4eac2df4e87d3"
     },
     {
@@ -13271,7 +13309,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c289a0953c8c62a7"
     },
     {
@@ -13296,7 +13334,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a9eef1989cc15c58"
     },
     {
@@ -13321,7 +13359,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a27c0726295e60e5"
     },
     {
@@ -13346,7 +13384,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "9461ef9da01cf2ea"
     },
     {
@@ -13371,7 +13409,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b68d5d0562ec013c"
     },
     {
@@ -13394,7 +13432,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "4ae446b65cb644b5"
     },
     {
@@ -13419,7 +13457,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "bf3ab8ecee6a106c"
     },
     {
@@ -13441,7 +13479,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "51f7b565930d9d73"
     },
     {
@@ -13472,7 +13510,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "9e9e553ccec3bb10"
     },
     {
@@ -13495,7 +13533,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "47ef4595e0532b96"
     },
     {
@@ -13520,7 +13558,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b38cbc1661c47cf8"
     },
     {
@@ -13546,7 +13584,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "1f4250bbe2c837e8"
     },
     {
@@ -13569,7 +13607,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "eb6b293bc346af16"
     },
     {
@@ -13592,7 +13630,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "03269b8e0fced4be"
     },
     {
@@ -13620,7 +13658,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "d5efdcf10d1c427a"
     },
     {
@@ -13645,7 +13683,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "8d389960436b580e"
     },
     {
@@ -13667,7 +13705,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a3b4efdea0dce889"
     },
     {
@@ -13689,7 +13727,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "6004e1bb8adf0f1e"
     },
     {
@@ -13716,7 +13754,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "1475368db2fbbb85"
     },
     {
@@ -13739,7 +13777,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "6877707c1f01e2f2"
     },
     {
@@ -13762,7 +13800,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "25603598d7230bab"
     },
     {
@@ -13792,7 +13830,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "0148e5260661aae5"
     },
     {
@@ -13814,7 +13852,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "bdaa8c92d101b7ef"
     },
     {
@@ -13836,7 +13874,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "5dbabeaf12a92b37"
     },
     {
@@ -13858,7 +13896,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "1a3f6856c9989781"
     },
     {
@@ -13885,7 +13923,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "f19bed90fca15c68"
     },
     {
@@ -13910,7 +13948,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "463f0a58a6fbb427"
     },
     {
@@ -13935,7 +13973,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c0cf487f94d8acfb"
     },
     {
@@ -13960,7 +13998,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "55a6e33a4de7f353"
     },
     {
@@ -13982,7 +14020,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "c6ec63e44fbebf10"
     },
     {
@@ -14005,7 +14043,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3119c0e547dfb57a"
     },
     {
@@ -14033,7 +14071,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "645fbd95d3710208"
     },
     {
@@ -14059,7 +14097,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "a7ac337d09777e7e"
     },
     {
@@ -14085,7 +14123,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e5bd69f90921599f"
     },
     {
@@ -14110,7 +14148,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "3a55e301fcf96c45"
     },
     {
@@ -14135,7 +14173,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "237d37ceaf111a18"
     },
     {
@@ -14162,7 +14200,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "be8a923f0e9ee7c7"
     },
     {
@@ -14193,7 +14231,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "1f9c00688b6446e6"
     },
     {
@@ -14221,7 +14259,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b93cd85f44e18196"
     },
     {
@@ -14246,7 +14284,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "1a553cf78345fe07"
     },
     {
@@ -14271,7 +14309,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "ca909e4c2a040cca"
     },
     {
@@ -14296,7 +14334,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "6a3952f6e3361e19"
     },
     {
@@ -36319,7 +36357,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "e27627fb0cdbae62"
     },
     {
@@ -36351,7 +36389,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "b7ec6dbec7349863"
     },
     {
@@ -36383,7 +36421,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b",
+      "sourceSha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7",
       "id": "78862ac038c001b9"
     },
     {
@@ -39556,7 +39594,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -39573,7 +39611,20 @@
         "/viewer/"
       ],
       "sourceSha256": "e2dce21faf1446c9ea4489ffc7a618f5e88086d60062a20aef2224e0e4d9ec67",
-      "id": "8f0194b0d21aa551"
+      "id": "8f0194b0d21aa551",
+      "consumerRefs": [
+        {
+          "sinkId": "cdf25ea18ca85acc",
+          "source": "app/app.js",
+          "line": 828,
+          "sink": "property:textContent",
+          "expression": "value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39645,7 +39696,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -39662,7 +39713,20 @@
         "/viewer/"
       ],
       "sourceSha256": "e2dce21faf1446c9ea4489ffc7a618f5e88086d60062a20aef2224e0e4d9ec67",
-      "id": "01747e46ff8f726f"
+      "id": "01747e46ff8f726f",
+      "consumerRefs": [
+        {
+          "sinkId": "db189376aa95f8dd",
+          "source": "app/app.js",
+          "line": 859,
+          "sink": "property:textContent",
+          "expression": "stone.description + (value ? \" · +\" + formatCurrency(value) : uiCopy(\"configurator.controls.stoneNoExtra\", \" · sem adicional.\"))",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -52010,7 +52074,7 @@
     },
     {
       "path": "app/app.js",
-      "sha256": "afa57c473baebba4679f88a4c1f8f0a53bc9fdd258db3c10b5ae29c499597a5b"
+      "sha256": "1e241da4b301c1164369f451c611a92bb32570d491e5062a9d4aace4b256b7d7"
     },
     {
       "path": "app/config/index.html",
