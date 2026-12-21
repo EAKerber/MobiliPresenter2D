@@ -1879,6 +1879,47 @@ async function main() {
       await identityPage.close();
     }
 
+    // A lost response or confirmation must never cause a second write.
+    for (const failure of ["put", "readback"]) {
+      const uncertainPage = await browser.newPage();
+      let written = false;
+      await uncertainPage.route("**/api/configuration", async route => {
+        if (route.request().method() === "PUT") {
+          const response = await route.fetch();
+          assert.equal(response.status(), 200);
+          written = true;
+          if (failure === "put") return route.abort("failed");
+          return route.fulfill({ response });
+        }
+        if (written && failure === "readback") {
+          written = false;
+          return route.abort("failed");
+        }
+        return route.continue();
+      });
+      try {
+        await uncertainPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+        await uncertainPage.locator('[data-admin-tab="pricing"]').click();
+        const price = uncertainPage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
+        const amount = failure === "put" ? "3456.78" : "4567.89";
+        await price.fill(amount);
+        await price.press("Tab");
+        const writesBefore = putCount;
+        await uncertainPage.locator("#saveButton").click();
+        await uncertainPage.waitForFunction(copy => document.querySelector("#saveMessage")?.textContent === copy,
+          publicationSaveCopy.publicationOutcomeUnknown);
+        assert.equal(await uncertainPage.locator("#saveMessage").getAttribute("data-kind"), "error");
+        assert.equal(putCount, writesBefore + 1, "uncertain publication is never automatically retried");
+        assert.equal(current.pricing.roles.itemBase["module-01"].cents, Math.round(Number(amount) * 100));
+        await uncertainPage.reload({ waitUntil: "domcontentloaded" });
+        await uncertainPage.locator('[data-admin-tab="pricing"]').click();
+        assert.equal(await price.inputValue(), amount, "reload confirms the persisted fixture");
+        assert.equal(putCount, writesBefore + 1);
+      } finally {
+        await uncertainPage.close();
+      }
+    }
+
     assert.deepEqual(errors, [], "v5 admin Save fixture has no uncaught browser errors");
     await page.close();
     console.log("admin native v5 browser save: PASS");
