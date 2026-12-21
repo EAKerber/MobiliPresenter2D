@@ -4059,12 +4059,12 @@
       "chapter": "V",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "docs/architecture/ci/tst-009-v5-publication-crosswalk-2026-11-25.md",
@@ -4100,9 +4100,14 @@
           "source": "tests/admin-published-configuration-read.test.mjs",
           "sha": "863c33cc4ffaa90b1c0af5d8aac21929e93b356d",
           "detail": "Teste do handler cobre acesso negado antes do store, seleção site/deploy, leitura forte e ETag não exposto, V3/V5 válidos, fallback legado aprovado, V5 inválido, JSON e metadados inválidos e falha do provedor sem detalhes internos ou escrita. Provedor simulado."
+        },
+        {
+          "source": "Product #1115 authenticated Deploy Preview 6b28d0c086dd03e29bb41b3d; Admin read matrix",
+          "sha": "16f14cedb46be9802368b05446213a81a87a7b74",
+          "detail": "A prévia READY no SHA exato carregou o editor administrativo autenticado e a configuração publicada, sem gravação. O teste do handler cobre V3/V5, ausência, JSON/metadados inválidos, ETag privado, stores e indisponibilidade com provedor simulado. O teste está integrado em main e development; casos inválidos não foram injetados no armazenamento real."
         }
       ],
-      "nextAction": "A matriz de leitura administrativa cobre stores, ETag privado, estados V3/V5 e falha segura. Promover o teste à main e verificar leitura autenticada em Preview quando houver sessão disponível, sem escrita real."
+      "nextAction": "Sem pendência no contrato de leitura. Preservar a separação entre fallback legado Admin, V5 inválido e acesso ao store de cada ambiente."
     },
     {
       "order": 73,
@@ -6131,9 +6136,14 @@
           "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
           "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
           "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
+        },
+        {
+          "source": "app/core/image-fallback.js and ui-copy.js; Chromium local and ARC-13 source linkage",
+          "sha": "9786daa85896b02c3b196b17cad66574e058245a",
+          "detail": "O status e nome acessível do fallback público usam imageFallback.unavailable no catálogo pt-BR. Testes verificam erro e restauração; Chromium local confirmou as rotas Home e Como funciona sem capturas. O inventário liga a fonte ao sink exato."
         }
       ],
-      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
+      "nextAction": "Preservar a fonte canônica do fallback de imagens e continuar revisando os fluxos dinâmicos e exceções por consumidor."
     },
     {
       "order": 106,

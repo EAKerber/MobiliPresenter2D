@@ -955,6 +955,9 @@
         title: "Tema: {current} (próximo: {next})"
       })
     }),
+    imageFallback: Object.freeze({
+      unavailable: "Imagem indisponível"
+    }),
     scenePresentation: Object.freeze({
       hotspotLabel: "Selecionar módulo {reference}, {title}"
     })
