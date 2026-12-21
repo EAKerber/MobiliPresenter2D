@@ -52,6 +52,32 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await openCurrentRuntime();
   await requirePublishedV5(page, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
 
+  if (mode === 'local-http') {
+    // Exercise the presentation boundary with an unavailable price without
+    // modifying the validated published fixture or writing any configuration.
+    const probe = await browser.newPage();
+    try {
+      await probe.route(/\/core\/pricing\.js(?:\?|$)/, async route => {
+        const response = await route.fetch();
+        const script = await response.text();
+        await route.fulfill({response, body: script + `
+          { const core = window.CasaModulesPricing;
+            window.CasaModulesPricing = Object.freeze({...core, amountRule(rules, role, id) {
+              return role === "globalAdjustment" && id === "stone-existing"
+                ? null : core.amountRule(rules, role, id);
+            }}); }`});
+      });
+      await probe.goto(targetUrl, {waitUntil: 'domcontentloaded'});
+      await probe.waitForFunction(() => Boolean(window.CASA_EM_MODULOS_DEBUG));
+      await requirePublishedV5(probe, true);
+      await probe.locator('[data-step="finishes"]').click();
+      const description = await probe.locator('[data-stone-package-id="stone-existing"] small').textContent();
+      const pending = await probe.evaluate(() => window.CASA_UI_COPY.configurator.moduleDetail.pending);
+      assert.ok(description.includes(pending), 'missing stone price is shown as pending');
+      assert.doesNotMatch(description, /sem adicional/, 'missing price is never represented as zero');
+    } finally { await probe.close(); }
+  }
+
   const settle = () => page.waitForTimeout(350);
   const screenshot = name => page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'});
   const inspectSceneCss = async sceneSelector => {

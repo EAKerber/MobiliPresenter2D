@@ -5861,6 +5861,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/core/pricing.js and tests/stone-browser.cjs",
+          "sha": "8707bc3860139f3256ffc5507f1fe8583d8ff5bd",
+          "detail": "O configurador reutiliza a validação de valores monetários do core na apresentação de puxadores, pedra e serviços. Preço ausente ou inválido aparece em configuração e zero explícito permanece válido. Testes locais do core, compilação, catálogo e matriz passaram. A suíte de pedra com Chrome e fixture local passou; houve respostas 404 em imagens de cena no ambiente local. O gate do head remoto permanece necessário e a obrigação ampla continua parcial."
+        },
+        {
           "source": "Configurator handle display and existing pricing allocation contract",
           "sha": "1f0d3783e84a6a6ee503a43457498d921a68260a",
           "detail": "The UI previously rounded an average independently, e.g. 17985 cents across 14 fronts displayed 1285 cents per front although the core allocates 1284 and 1285. The candidate uses the existing distributeCents contract and shows the exact range, preserving the total. The targeted local proof passed and the existing summary browser suite now checks non-divisible synthetic prices. Exact-head gates remain required; the broader obligation remains partial."

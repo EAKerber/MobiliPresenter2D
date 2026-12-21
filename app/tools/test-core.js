@@ -31,6 +31,9 @@ const validation = sandbox.window.CasaModulesValidation;
 const fingerprints = sandbox.window.CasaModulesFingerprint;
 const finishes = sandbox.window.CasaModulesFinishes;
 const pricing = sandbox.window.CasaModulesPricing;
+const amountFixture = { roles: { globalAdjustment: { zero: { type: "amount", cents: 0 }, invalid: { type: "amount", cents: -1 }, percentage: { type: "percentage", bps: 1 } } } };
+assert.equal(pricing.amountRule(amountFixture, "globalAdjustment", "zero")?.cents, 0, "explicit zero is a valid price");
+for (const id of ["missing", "invalid", "percentage"]) assert.equal(pricing.amountRule(amountFixture, "globalAdjustment", id), null, "unavailable prices cannot be presented as zero");
 const pricingContract = require(path.join(projectRoot, "core/pricing-contract.js"));
 const settingsCore = require(path.join(projectRoot, "core/configuration.js"));
 const settingsDefaults = require(path.join(projectRoot, "data/configurator-settings.js"));
@@ -804,13 +807,13 @@ const adminCss = fs.readFileSync(path.join(projectRoot, "admin/admin.css"), "utf
 const pricingSource = fs.readFileSync(path.join(projectRoot, "core/pricing.js"), "utf8");
 const configurationSource = fs.readFileSync(path.join(projectRoot, "core/configuration.js"), "utf8");
 const priceBookSource = fs.readFileSync(path.join(projectRoot, "data/mock-price-book.js"), "utf8");
-assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v55"), true, "buyer cache revision declares PriceBook 2.0");
-assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v55"), true, "buyer loads the typed pricing contract");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/configuration.js?v=admin-config-v9"), true, "pricing contract loads before the v3 compatibility core");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/pricing.js?v=runtime-v55"), true, "pricing contract loads before calculator");
-assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v55"), true, "typed pricing calculator cache revision is explicit");
-assert.equal(indexHtml.includes("app.js?v=runtime-v55"), true, "buyer cache revision is explicit");
-assert.equal(indexHtml.includes("app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
+assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v56"), true, "buyer cache revision declares PriceBook 2.0");
+assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v56"), true, "buyer loads the typed pricing contract");
+assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v56") < indexHtml.indexOf("core/configuration.js?v=admin-config-v9"), true, "pricing contract loads before the v3 compatibility core");
+assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v56") < indexHtml.indexOf("core/pricing.js?v=runtime-v56"), true, "pricing contract loads before calculator");
+assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v56"), true, "typed pricing calculator cache revision is explicit");
+assert.equal(indexHtml.includes("app.js?v=runtime-v56"), true, "buyer cache revision is explicit");
+assert.equal(indexHtml.includes("app.js?v=runtime-v56&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
 ["frontFinishRatesBps", "handleEntries", "localEntries", "globalEntries"].forEach((legacyBucket) => {
   assert.equal(pricingSource.includes(legacyBucket), false, `calculator no longer reads legacy pricing bucket: ${legacyBucket}`);
 });
@@ -925,7 +928,7 @@ assert.equal(appJs.includes("publishNormalizedFlow"), true, "app publishes one n
 assert.equal(appJs.includes("applyBuyerFlowLayout"), true, "buyer composition is mounted from normalized flow layout");
 assert.equal((indexHtml.match(/core\/layout-profiles\.js/g) || []).length, 1, "layout profile resolver loads exactly once");
 assert.equal(
-  indexHtml.indexOf("core/layout-profiles.js?v=cp-sd-01c1-v1") < indexHtml.indexOf("styles.css?v=runtime-v55"),
+  indexHtml.indexOf("core/layout-profiles.js?v=cp-sd-01c1-v1") < indexHtml.indexOf("styles.css?v=runtime-v56"),
   true,
   "canonical layout profile resolves before public topology CSS to avoid first-paint profile drift"
 );
