@@ -161,6 +161,15 @@
     if (moduleEntries.some(({ item }) => item.commercial?.handleEligible && item.commercial?.handleFrontCount > 0)) {
       requireAmount("handleChoiceTotal", globalHandleId(state));
     }
+    // Allocation is defined over the full catalog, including hidden modules.
+    // Reject a stale denominator before distributing any cents.
+    const handleModules = catalog.modules.filter(item => item.commercial?.handleEligible);
+    const counts = handleModules.map(item => item.commercial?.handleFrontCount);
+    const frontTotal = counts.reduce((sum, count) => sum + count, 0);
+    if (counts.some(count => !Number.isSafeInteger(count) || count < 0)
+      || (counts.length && (!Number.isSafeInteger(frontTotal) || frontTotal !== pricingRules?.allocation?.handleFrontTotal))) {
+      missingPriceIds.push("allocation:handleFrontTotal");
+    }
     if (missingPriceIds.length) return Object.freeze({
       status: "unavailable", totalCents: null, missingPriceIds: Object.freeze([...new Set(missingPriceIds)])
     });
