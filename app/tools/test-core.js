@@ -232,6 +232,23 @@ assert.equal(pricingContract.validate(invalidPricingUnknownRole).some((error) =>
 
 
 assert.deepEqual(settingsCore.validateConfiguratorSettings(defaultSettings, catalog, priceBook, scene), []);
+// Malformed historical JSON must return validation errors without throwing.
+for (const [label, mutate] of [
+  ["null stage", (value) => { value.stages[0] = null; }],
+  ["invalid stage items", (value) => { value.stages[0].items = null; }],
+  ["invalid materials", (value) => { value.materials = {}; }],
+  ["null material", (value) => { value.materials[0] = null; }],
+  ["invalid material groups", (value) => { value.materialGroups[0].materialIds = null; }],
+  ["invalid material references", (value) => { value.materials[0].groupIds = {}; }],
+  ["invalid handle products", (value) => { value.handleProducts = false; }],
+  ["null finish", (value) => { value.finishes[0] = null; }],
+  ["null dependency", (value) => { value.dependencies[0] = null; }],
+  ["invalid dependency references", (value) => { value.dependencies = [{ id: "fixture", requires: null }]; }]
+]) {
+  const invalid = structuredClone(defaultSettings);
+  mutate(invalid);
+  assert.ok(settingsCore.validateConfiguratorSettings(invalid, catalog, priceBook, scene).length, label);
+}
 const splitVisibilitySettings = structuredClone(defaultSettings);
 splitVisibilitySettings.initialState.entities["module-01"] = false;
 splitVisibilitySettings.initialState.viewerEntities["module-01"] = true;

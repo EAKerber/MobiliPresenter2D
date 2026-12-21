@@ -291,6 +291,20 @@
       return [error.message || "price book pricing is not v3-compatible"];
     }
     if (!value || ![SCHEMA, LEGACY_SCHEMA].includes(value.schemaVersion) || !Array.isArray(value.stages)) return ["unsupported settings schema"];
+    // Later checks compare these collections across the authored configuration.
+    // Reject malformed containers before any of those checks dereference them.
+    const record = (entry) => entry !== null && typeof entry === "object" && !Array.isArray(entry);
+    if (value.stages.some((stage) => !record(stage) || !Array.isArray(stage.items))) {
+      return ["invalid stage or item list"];
+    }
+    const collections = ["materials", "handleProducts", "materialGroups", "finishes", "dependencies"];
+    const invalidCollection = collections.find((key) => !Array.isArray(value[key]) || value[key].some((entry) => !record(entry)));
+    if (invalidCollection) return [`invalid settings collection: ${invalidCollection}`];
+    if (value.materials.some((material) => !Array.isArray(material.groupIds))
+      || value.materialGroups.some((group) => !Array.isArray(group.materialIds))
+      || value.dependencies.some((rule) => !Array.isArray(rule.requires))) {
+      return ["invalid material or dependency references"];
+    }
     const registry = itemRegistry(catalog);
     const moduleIds = new Set(catalog.modules.map((item) => item.entityId));
     const entityIds = new Set([
