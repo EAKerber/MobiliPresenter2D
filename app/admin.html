@@ -56,18 +56,18 @@
           </div>
           <button id="passwordActionButton" class="button button--primary" type="submit" data-admin-auth-copy="savePassword">Salvar senha</button>
         </form>
-        <p id="loginMessage" class="message" aria-live="polite"></p>
+        <p id="loginMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p>
       </section>
 
       <section id="deniedPanel" class="admin-card" hidden>
         <p class="eyebrow" data-admin-auth-copy="restrictedEyebrow">Acesso restrito</p><h1 data-admin-auth-copy="deniedHeading">Esta conta não é administradora</h1>
         <p class="intro"><span data-admin-auth-copy="deniedIntroBefore">Peça a um responsável para adicionar o papel </span><code>admin</code><span data-admin-auth-copy="deniedIntroAfter"> à sua conta no Netlify Identity.</span></p>
       </section>
-      <p id="adminServiceError" class="message" role="alert" hidden></p>
+      <p id="adminServiceError" class="message" role="alert" aria-atomic="true" hidden></p>
 
       <section id="editorPanel" hidden>
         <div class="admin-heading">
-          <div><p class="eyebrow" data-admin-shell-copy="eyebrow"></p><h1 data-admin-shell-copy="heading"></h1><p class="intro" data-admin-shell-copy="intro"></p></div>
+          <div><p class="eyebrow" data-admin-shell-copy="eyebrow"></p><h1 id="adminEditorHeading" tabindex="-1" data-admin-shell-copy="heading"></h1><p class="intro" data-admin-shell-copy="intro"></p></div>
           <div class="admin-heading__meta"><span id="revisionLabel"></span><span id="userLabel"></span></div>
         </div>
         <nav class="admin-tabs" role="tablist" data-admin-shell-aria-label="tablistLabel">
@@ -91,7 +91,7 @@
         </section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="rules" hidden><div class="panel-toolbar"><div><h2 id="dependenciesHeading"></h2><p id="dependenciesHint" class="admin-note"></p></div><button id="addDependencyButton" class="button button--secondary" type="button"></button></div><div id="dependenciesList" class="editor-grid"></div><div class="panel-toolbar library-section"><div><h2 id="eventsHeading"></h2><p id="eventsHint" class="admin-note"></p></div><button id="addEventButton" class="button button--secondary" type="button"></button></div><div id="eventsList" class="editor-grid"></div></section>
         <section class="admin-tab-panel" role="tabpanel" data-admin-panel="pricing" hidden><div id="pricingList" class="editor-grid"></div></section>
-        <div class="editor-actions"><p id="saveMessage" class="message" aria-live="polite"></p><div class="editor-actions__buttons"><button id="persistHandlesButton" class="button button--secondary" type="button" hidden data-admin-publication-copy="actions.persistHandles">Persistir Puxadores no v3</button><button id="saveButton" class="button button--primary" type="button" data-admin-publication-copy="actions.publishConfiguration">Publicar configuração</button></div></div>
+        <div class="editor-actions"><p id="saveMessage" class="message" role="status" aria-live="polite" aria-atomic="true"></p><div class="editor-actions__buttons"><button id="persistHandlesButton" class="button button--secondary" type="button" hidden data-admin-publication-copy="actions.persistHandles">Persistir Puxadores no v3</button><button id="saveButton" class="button button--primary" type="button" data-admin-publication-copy="actions.publishConfiguration">Publicar configuração</button></div></div>
       </section>
       <noscript><style>#loginForm, #passwordActionForm { display: none !important; }</style><p>Ative o JavaScript para acessar o painel administrativo.</p></noscript>
     </main>
@@ -112,7 +112,7 @@
     <script src="core/legacy-stage-repair.js?v=cp-ux-05a0-v1"></script>
     <script src="core/runtime-contracts.js?v=runtime-contracts-v2"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-menu-session-v3"></script>
-    <script type="module" src="admin/admin.bundle.js?v=admin-history-v1"></script>
+    <script type="module" src="admin/admin.bundle.js?v=admin-feedback-v1"></script>
     <script type="module" src="admin/admin-tabs-keyboard.js?v=admin-primary-tabs-keyboard-v1"></script>
   </body>
 </html>
