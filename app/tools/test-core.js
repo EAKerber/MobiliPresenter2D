@@ -411,6 +411,7 @@ const requirementSnapshot = JSON.stringify([requirementScene, requirementRules])
 assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "target", requirementRules), ["base", "shared", "extra"]);
 assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "missing", requirementRules), []);
 assert.equal(JSON.stringify([requirementScene, requirementRules]), requirementSnapshot, "requirements must not mutate authored data");
+assert.ok(fs.readFileSync(path.join(projectRoot, "app.js"), "utf8").includes("configurationCore.requirementsForEntity("), "the configurator uses the shared requirements contract");
 
 const eventResult = settingsCore.resolveEventState(scene, eventSourceState, [{ triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-04", enabled: false }], defaultSettings.dependencies);
 assert.equal(eventResult.visibilityByEntity["module-04"], false, "active events override the module state at runtime");
