@@ -243,9 +243,11 @@ async function main() {
     assert.equal(await publicationNote.textContent(), publicationCopy.explanation, "enabled-state explanation comes from the shared copy catalog");
     await publicationToggle.check();
     assert.equal(await page.locator("#saveMessage").textContent(), publicationCopy.enabledDraft, "enabling the option explains that this changes only the draft");
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "info", "draft feedback is informational");
     assert.equal(putCount, 0, "changing the switch alone never publishes or saves");
     await publicationToggle.uncheck();
     assert.equal(await page.locator("#saveMessage").textContent(), publicationCopy.disabledDraft, "disabling the option explains the draft-only removal");
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "info", "draft feedback is informational");
     assert.equal(putCount, 0, "turning the switch off also requires explicit Save");
     const cocoa = page.locator('input[data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const type = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
@@ -253,6 +255,9 @@ async function main() {
     assert.equal(await itemBase.count(), 1, "Admin exposes the module base-price field");
     await type.focus();
     await type.selectOption("amount");
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "info",
+      "a pricing type reset is a draft notice, not a completed save");
+    assert.equal(putCount, 0, "changing pricing type does not publish");
     assert.equal(await type.evaluate((el) => el === document.activeElement), true, "price type retains focus after rendering");
     await cocoa.fill("12.34");
     await cocoa.press("Tab");

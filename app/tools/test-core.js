@@ -836,7 +836,7 @@ const configurationSource = fs.readFileSync(path.join(projectRoot, "core/configu
 const priceBookSource = fs.readFileSync(path.join(projectRoot, "data/mock-price-book.js"), "utf8");
 assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v55"), true, "buyer cache revision declares PriceBook 2.0");
 assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v55"), true, "buyer loads the typed pricing contract");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/configuration.js?v=admin-config-v10"), true, "pricing contract loads before the v3 compatibility core");
+assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/configuration.js?v=admin-config-v11"), true, "pricing contract loads before the v3 compatibility core");
 assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < indexHtml.indexOf("core/pricing.js?v=runtime-v55"), true, "pricing contract loads before calculator");
 assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v55"), true, "typed pricing calculator cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v55"), true, "buyer cache revision is explicit");
@@ -875,9 +875,9 @@ assert.match(adminHtml, /admin\/admin\.css\?v=[a-zA-Z0-9_-]+/, "admin editor CSS
 assert.match(adminHtml, /admin\/admin\.bundle\.js\?v=[a-zA-Z0-9_-]+/, "admin editor bundle cache revision is explicit");
 assert.equal(adminHtml.includes("core/pricing-contract.js?v=pricing-contract-v1"), true, "admin explicitly loads the typed pricing contract");
 assert.equal(adminHtml.includes("data/mock-price-book.js"), false, "admin loads protected pricing through the authenticated bootstrap endpoint");
-assert.equal(adminHtml.includes("core/configuration.js?v=admin-config-v10"), true, "admin loads the v3 compatibility core revision");
+assert.equal(adminHtml.includes("core/configuration.js?v=admin-config-v11"), true, "admin loads the v3 compatibility core revision");
 assert.equal(
-  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/configuration.js?v=admin-config-v10"),
+  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/configuration.js?v=admin-config-v11"),
   true,
   "admin pricing contract loads before the v3 compatibility core"
 );
