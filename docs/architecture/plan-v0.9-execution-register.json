@@ -1617,6 +1617,12 @@
           "sha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
           "detail": "Avisos de alteração de tipo de preço e de autorização de preço no Viewer são informativos enquanto permanecem no rascunho. O teste Chromium V5 verifica ausência de PUT nas mudanças, progresso durante publicação e sucesso somente após readback. Outros consumidores e validação assistiva permanecem separados."
         }
+      ,
+        {
+            "source": "app/tools/test-v5-publication-inspection.js; app/tools/test-v5-publication-migration.js; app/tools/test-legacy-stage-repair.js",
+            "sha": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
+            "detail": "Existing mock-store and retired-endpoint assertions now run in the configuration boundary gate on relevant PRs and pushes. All three offline checks passed locally. Hosted production state is unchanged."
+          }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
@@ -1806,6 +1812,12 @@
           "sha": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
           "detail": "Corrigido o alcance para altera\u00e7\u00f5es isoladas na matriz MD-002 em PR e push. O teste verifica ambos os eventos e o comando de valida\u00e7\u00e3o do job inventory. N\u00e3o altera os crit\u00e9rios do gate."
         }
+      ,
+        {
+            "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/v5-preflight-trigger-contract.test.cjs",
+            "sha": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
+            "detail": "The configuration boundary gate watches all three offline safety tests on both events and executes them. Trigger and selector regression tests passed; other workflow families remain under review."
+          }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
     },
@@ -8252,7 +8264,13 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "12e90ae3911d5d204089a7b228751e090e2b1b44",
           "detail": "The recovered V5 preflight and configuration tests select the bounded Buyer and Viewer pricing bundles without global fallback. The selector and integration contract suite passed 45 tests; existing workflow gates remain mandatory."
-        }],
+        },
+        {
+            "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+            "sha": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
+            "detail": "V5 normal save, offline inspection, migration and legacy repair now select their existing bounded configuration gate. Unknown paths still use conservative fallback; selection remains advisory."
+          }
+      ],
       "nextAction": "Estender a sele\u00e7\u00e3o aos demais caminhos reais ainda n\u00e3o classificados. Preservar fallback e gates obrigat\u00f3rios."
     },
     {

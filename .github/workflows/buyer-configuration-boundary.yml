@@ -15,6 +15,9 @@ on:
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
       - 'tests/core-configuration-boundaries.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
+      - 'app/tools/test-v5-publication-inspection.js'
+      - 'app/tools/test-v5-publication-migration.js'
+      - 'app/tools/test-legacy-stage-repair.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/access-redeem.mjs'
@@ -46,6 +49,9 @@ on:
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
       - 'tests/core-configuration-boundaries.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
+      - 'app/tools/test-v5-publication-inspection.js'
+      - 'app/tools/test-v5-publication-migration.js'
+      - 'app/tools/test-legacy-stage-repair.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/access-redeem.mjs'
@@ -83,6 +89,11 @@ jobs:
           node-version: '22'
       - name: Verify published V3/V5 reads and fail-closed invalid states
         run: node app/tools/test-published-configuration.js
+      - name: Verify retired V5 inspection and migration boundaries offline
+        run: |
+          node app/tools/test-v5-publication-inspection.js
+          node app/tools/test-v5-publication-migration.js
+          node app/tools/test-legacy-stage-repair.js
       - name: Verify V5 normal save CAS and exact readback
         run: node app/tools/test-v5-normal-save.js
       - name: Verify bounded HTTP request bodies
