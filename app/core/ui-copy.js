@@ -523,6 +523,9 @@
         fronts: "Frentes",
         cabinetry: "Caixaria",
         nominalDimensions: "Medidas nominais",
+        dimensionWidth: "largura",
+        dimensionHeight: "altura",
+        dimensionDepth: "profundidade",
         dimensionChange: "{dimension} ajustada para {value} mm",
         dimensionRule: "{changes} pela regra de configuração.",
         highlights: "Destaques",
@@ -537,7 +540,6 @@
         previousTitle: "Módulo anterior: {reference}",
         nextTitle: "Módulo próximo: {reference}"
       }),
-      dimensionAxes: Object.freeze({ width: "largura", height: "altura", depth: "profundidade" }),
       stageNavigation: Object.freeze({ compactLabels: Object.freeze({ modules: "Módulos", finishes: "Acab.", services: "Serv.", summary: "Resumo" }) }),
       miniScene: Object.freeze({
         viewerLabel: "Visualização da cozinha",

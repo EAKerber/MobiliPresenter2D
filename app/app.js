@@ -947,9 +947,9 @@
     if (!applied.length) return nominalProduct;
 
     const labels = {
-      width: uiCopy("configurator.dimensionAxes.width", "largura"),
-      height: uiCopy("configurator.dimensionAxes.height", "altura"),
-      depth: uiCopy("configurator.dimensionAxes.depth", "profundidade")
+      width: uiCopy("configurator.moduleDetail.dimensionWidth", "largura"),
+      height: uiCopy("configurator.moduleDetail.dimensionHeight", "altura"),
+      depth: uiCopy("configurator.moduleDetail.dimensionDepth", "profundidade")
     };
     const changes = applied.map(({ dimension, valueMm }) => formatDetailCopy(
       uiCopy("configurator.moduleDetail.dimensionChange", "{dimension} ajustada para {value} mm"),
