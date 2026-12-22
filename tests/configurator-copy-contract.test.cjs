@@ -62,3 +62,11 @@ test("runtime review covers exactly the current configurator occurrences", () =>
     assert.equal(item.disposition.state, item.disposition.classification === "unknown" ? "held" : "reviewed");
   }
 });
+
+test("configurator brand images are decorative beside the accessible heading", () => {
+  const html = fs.readFileSync(require.resolve("../app/config/index.html"), "utf8");
+  const logos = [...html.matchAll(/<img class="brand__logo [^"]+"[^>]*>/g)].map(match => match[0]);
+  assert.equal(logos.length, 2);
+  assert.ok(logos.every(logo => /alt=""/.test(logo)));
+  assert.match(html, /<h1 class="visually-hidden">Casa em Módulos<\/h1>/);
+});

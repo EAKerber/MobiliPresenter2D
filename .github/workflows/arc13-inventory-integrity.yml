@@ -34,6 +34,7 @@ on:
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json'
       - 'docs/architecture/arc13/loc002-configurator-runtime-*.json'
+      - 'docs/architecture/arc13/loc008-residual-consumers-*.json'
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/loc002-public-structure-authority-*.json'
       - 'tests/test_arc13_public_structure_authority.py'
@@ -52,6 +53,7 @@ on:
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ci/access-confirmation-copy.test.mjs'
       - 'tests/configurator-copy-contract.test.cjs'
+      - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
@@ -87,6 +89,7 @@ on:
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json'
       - 'docs/architecture/arc13/loc002-configurator-runtime-*.json'
+      - 'docs/architecture/arc13/loc008-residual-consumers-*.json'
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/loc002-public-structure-authority-*.json'
       - 'tests/test_arc13_public_structure_authority.py'
@@ -105,6 +108,7 @@ on:
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ci/access-confirmation-copy.test.mjs'
       - 'tests/configurator-copy-contract.test.cjs'
+      - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/technical-drawings-copy.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
@@ -133,7 +137,7 @@ jobs:
       - name: Verify source-map normalization and catalog whitespace mapping
         run: python tests/arc13_line_ending_normalization_test.py
       - name: Verify canonical catalog structure and reject ambiguous authored keys
-        run: node --test tools/arc13/ui-copy-contract.test.mjs tests/ci/access-confirmation-copy.test.mjs tests/configurator-copy-contract.test.cjs
+        run: node --test tools/arc13/ui-copy-contract.test.mjs tests/ci/access-confirmation-copy.test.mjs tests/configurator-copy-contract.test.cjs tests/arc13-residual-consumers.test.cjs
       - name: Verify catalog-backed theme and menu labels
         run: node tests/ui-theme-contract.cjs
       - name: Verify shared technical drawing descriptions and fallback
@@ -147,6 +151,7 @@ jobs:
       - name: Validate public structure authority review
         run: |
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json
           python -B -m unittest discover -s tests -p test_arc13_public_structure_authority.py
       - name: Validate public catalog authority review
