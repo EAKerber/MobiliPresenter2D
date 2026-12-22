@@ -7,7 +7,9 @@ O registro canônico é [plan-v0.9-execution-register.json](../architecture/plan
 - Product `development@4b8b9c5820742e412be74ce534f9b257c270c29a` após #1312. #1310 integrou a seleção consultiva de testes, #1311 limitou o feedback do reparo do Admin e #1312 validou máscaras antes de alterar a cena.
 - Product `main@a9af28cd8956cb7eb7188dead00ce15a443becef` permanece separado. O candidato local `6f0b982c29a2e8604ad20994026f09fffd0b4419` antecede #1311/#1312 e não foi publicado. Reavaliar o recorte e obter a autorização específica exigida antes de qualquer promoção.
 - Design System `main@65409d92f4eddb701eddcc606c3f6acd7b00e265`. A [#152](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/152) propõe preservar links históricos e corrigir dois resíduos editoriais; segue aberta. Confirmar head, gates e autorização antes de integrar.
-- A higiene automática de #1312 terminou com sucesso no [run 51196059683](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51196059683). Reconsultar o resultado de cada nova integração pelo mecanismo autorizado.
+- A higiene automática de #1313 registrou exclusão exata e readback no [run 51197358958](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51197358958). Sete recibos antigos preservaram referências por sobreposição ou deriva de inventário. A causa específica da deriva permanece desconhecida. Reconsultar cada resultado pelo mecanismo autorizado.
+
+A leitura de PRs em 2026-12-22 não encontrou nenhuma aberta no Produto e somente #152 no Design System. Manter #152 aberta até autorização específica e confirmação dos controles aplicáveis. O head documental é a0c49bccfc169e89e0382af1955fb2c14dbf38b5. A ausência de checks não comprova aprovação. Reconsultar antes de integrar.
 
 ## Próximas ações
 

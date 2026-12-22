@@ -1946,11 +1946,11 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2012,9 +2012,14 @@
           "source": "Fresh open issue/PR and ref roster after Product PR #659",
           "sha": "9b80cf7c04ef752846072d70c3e0760d05917080",
           "detail": "Readback at 2026-11-30T01:05:49Z: Product has 16 open issues and one open PR (#634, base main, head 41439ab5c1da1777b14e64dfb0beda763cf0d6cb); Product has 5 refs. Design System has no open PR and 2 refs. Product #659 is merged to development and its temporary branch no longer exists. The exact roster is in the cited MD-001 map. This is a dated inventory, not a reusable deletion grant."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/152",
+          "sha": "a0c49bccfc169e89e0382af1955fb2c14dbf38b5",
+          "detail": "Leitura live em 2026-12-22 UTC: nenhuma PR aberta no Produto e apenas #152 no Design System. Disposição: manter aberta para integração seletiva dos links históricos após autorização específica e confirmação dos controles aplicáveis. Head exato e escopo documental verificados no corpo da PR; checks ausentes não comprovam gates. Reobservar antes de integrar."
         }
       ],
-      "nextAction": "Review the live roster before each dependent operation; do not reuse consumed grants or treat this checkpoint as current open PR status."
+      "nextAction": "Reconsultar as PRs abertas antes de cada integração e registrar qualquer nova disposição no handover vigente."
     },
     {
       "order": 24,
@@ -7913,6 +7918,11 @@
           "source": "Admin handle-repair feedback; tests/admin-publication-feedback.test.cjs; ARC-13 reviewed overlays",
           "sha": "94e728111523569f82f75550cd4fa84386a382ca",
           "detail": "Handle-repair failures now use bounded UI messages, with a distinct unsupported-schema message. Synthetic diagnostics never reach the UI and no write occurs on rejected plans or deltas. All 13 reviewed overlays passed; the 1085 inventory occurrence identities are unchanged."
+        },
+        {
+          "source": "tests/configurator-copy-contract.test.cjs",
+          "sha": "2d2d79aafb867b4b70bcfe28082c1936ae96b24f",
+          "detail": "A verificação do Configurador agora compara todas as chamadas literais de cópia em app/app.js ao catálogo pt-BR, incluindo chamadas multilinha. Doze testes locais de cópia e autoridade passaram. A revisão das demais origens permanece pendente."
         }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
@@ -8867,6 +8877,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013",
           "sha": "11f2fc263d94562d9cd51971e0a184a126dd8baa",
           "detail": "A higiene da #1164 removeu a ref autorizada com readback confirmado, mas falhou ao criar o marcador final applied. Os marcadores anteriores permanecem. A correção candidata repete uma vez somente após leitura confirmar ausência, preserva conflitos e grava o recibo de exclusão verificada mesmo se o marcador final falhar. 104 testes locais passaram; falta observar a execução hospedada do executor atualizado."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51197358958",
+          "sha": "d8abb212d04b76a703c87051511908b16e813889",
+          "detail": "A higiene de #1313 registrou exclusão exata e readback PASS. Sete runs históricos revisados concluíram a inicialização, mas três preservaram sobreposição de conteúdo e quatro registraram deriva de inventário antes do push. Nenhuma dessas sete refs foi excluída nesta revisão. Causa específica da deriva não demonstrada pelos recibos."
         }
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
