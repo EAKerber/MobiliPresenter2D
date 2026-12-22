@@ -24,9 +24,9 @@
     "unknown"
   ],
   "expectedCounts": {
-    "ui-visible": 23,
+    "ui-visible": 24,
     "v5-authorable-content": 1,
-    "unknown": 2
+    "unknown": 1
   },
   "items": [
     {
@@ -284,9 +284,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "A mensagem mistura template fixo do catálogo e rótulo derivado da entidade alvo. Mantido como unknown até a fronteira do produtor ser separada."
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "The fixed legacy-depth caption template inserts the selected target name without changing its ownership."
       }
     },
     {

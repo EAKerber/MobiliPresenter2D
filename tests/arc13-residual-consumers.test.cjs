@@ -91,3 +91,56 @@ test("pricing validation messages come only from the fixed catalog", () => {
   assert.equal(attrs.has("aria-invalid"), false);
   assert.equal((source.match(/const error = applyPricingInput\(input\)/g) || []).length, 2);
 });
+
+test("Admin hierarchy labels retain authored values and catalog defaults", () => {
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(root, "app/admin/admin.js"), "utf8");
+  const between = (a, b) => {
+    const start = source.indexOf("function " + a + "(");
+    const end = source.indexOf("function " + b + "(", start + 1);
+    assert.ok(start >= 0 && end > start);
+    return source.slice(start, end);
+  };
+  const ctx = {
+    model: { stages: [{ id: "stage", kind: "modules" }], objects: { mod: { title: "Título editado" } }, materials: [{ id: "mat", label: "Material editado" }] },
+    catalog: { modules: [{ entityId: "mod", referenceLabel: "01", title: "Título original" }],
+      accessories: [{ entityId: "accessory", title: "Acessório" }], services: [], options: { handles: [], finishes: [], stonePackages: [] } },
+    configurationCore: { itemRegistry: () => new Map([["mod", "module"], ["accessory", "accessory"], ["custom", "custom"]]) },
+    capabilityCore: { stageAllowsItem: () => true },
+    hierarchyDefaults: { stages: [{ groups: [{ sections: [{ itemIds: ["custom"], label: "Grupo publicado" }] }] }] }
+  };
+  const helpers = between("configuredHierarchyItemLabel", "getItemOptions")
+    .slice(0, between("configuredHierarchyItemLabel", "getItemOptions").indexOf("const pricingRoles"))
+    + between("getItemOptions", "sectionBehavior") + between("itemLabel", "hierarchyErrors") + between("priceLabel", "pricingInputError");
+  vm.runInNewContext(helpers + "; Object.assign(globalThis, {getItemOptions, itemLabel, priceLabel});", ctx);
+  assert.equal(ctx.itemLabel("stage", "mod"), "01 · Título editado");
+  assert.equal(ctx.itemLabel("stage", "accessory"), "Acessório");
+  assert.equal(ctx.itemLabel("stage", "custom"), "Grupo publicado");
+  assert.equal(ctx.itemLabel("stage", "missing"), "missing");
+  assert.equal(ctx.priceLabel("base", "mat"), "Material editado");
+  assert.equal(ctx.priceLabel("base", "mod"), "01 · Título original");
+  assert.equal(ctx.priceLabel("base", "missing"), "missing");
+  assert.match(source, /label\.textContent = item\.label/);
+  assert.match(source, /title\.textContent = item\.label/);
+  assert.match(source, /section\?\.label \|\| "Novo grupo"/);
+});
+
+test("Viewer section headings use interface copy while element text remains data-safe", () => {
+  const source = fs.readFileSync(path.join(root, "app/viewer/viewer.js"), "utf8");
+  const sections = source.split("\n").filter(line => line.includes("const block = section("));
+  assert.equal(sections.length, 4);
+  assert.ok(sections.some(line => line.includes('section("overview"') && !line.includes("viewerText(")));
+  assert.ok(source.includes('viewerSceneCopy("heading", "Cena interativa")'));
+  assert.ok(source.includes('viewerSceneCopy("instruction",'));
+  for (const key of ["sections.viewsTitle", "sections.viewsDescription", "sections.detailsTitle", "sections.detailsDescription"]) {
+    assert.ok(source.includes('viewerText("' + key + '"'), key);
+  }
+  const vm = require("node:vm");
+  const a = source.indexOf("function element("), b = source.indexOf("function valueFor(", a);
+  assert.ok(a >= 0 && b > a);
+  const ctx = { document: { createElement: tag => ({ tag, append() {}, textContent: "",
+    set innerHTML(_value) { throw Error("HTML interpretation is forbidden"); } }) } };
+  vm.runInNewContext(source.slice(a, b) + "; Object.assign(globalThis, {element, section});", ctx);
+  const text = "<img src=x onerror=alert(1)>";
+  assert.equal(ctx.element("span", "", text).textContent, text);
+});

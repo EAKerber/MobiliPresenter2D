@@ -24,16 +24,18 @@
     "system-message",
     "identifier-or-reference",
     "user-or-sensitive-data",
-    "unknown"
+    "unknown",
+    "v5-authorable-content"
   ],
   "expectedItemCount": 21,
   "expectedCounts": {
     "system-message": 1,
-    "unknown": 3,
+    "unknown": 2,
     "aria-accessibility": 12,
     "ui-visible": 3,
     "identifier-or-reference": 1,
-    "user-or-sensitive-data": 1
+    "user-or-sensitive-data": 1,
+    "v5-authorable-content": 1
   },
   "items": [
     {
@@ -371,9 +373,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "publicLabel combines material, catalog, local adjustment and identifier fallback sources; the displayed value has no single source authority."
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The pricing label resolves material, object, accessory, finish, stone or service names, with an identifier fallback."
       }
     },
     {
