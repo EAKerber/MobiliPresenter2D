@@ -79,9 +79,9 @@
       <div class="viewer-anchor" id="viewerAnchor">
       <section class="viewer-card" id="viewerCard" aria-label="Visualização da cozinha" data-config-copy-aria="configurator.miniScene.viewerLabel">
         <div class="viewer-pip-controls" role="group" aria-label="Controles da mini-cena" data-config-copy-aria="configurator.miniScene.controlsLabel">
-          <button class="viewer-pip-control" id="mobileScenePin" type="button" aria-pressed="true" aria-label="Liberar cena" title="Liberar cena">⌖</button>
-          <button class="viewer-pip-control" id="mobileSceneTransparency" type="button" aria-pressed="false" aria-label="Alternar transparência" title="Alternar transparência">◐</button>
-          <button class="viewer-pip-control" id="mobileSceneResize" type="button" aria-label="Alterar tamanho da mini-cena" title="Alterar tamanho">⤢</button>
+          <button class="viewer-pip-control" id="mobileScenePin" type="button" aria-pressed="true" aria-label="Liberar cena" data-config-copy-aria="configurator.miniScene.pin.release" title="Liberar cena" data-config-copy-title="configurator.miniScene.pin.release">⌖</button>
+          <button class="viewer-pip-control" id="mobileSceneTransparency" type="button" aria-pressed="false" aria-label="Alternar transparência" data-config-copy-aria="configurator.miniScene.transparency" title="Alternar transparência" data-config-copy-title="configurator.miniScene.transparency">◐</button>
+          <button class="viewer-pip-control" id="mobileSceneResize" type="button" aria-label="Alterar tamanho da mini-cena" data-config-copy-aria="configurator.miniScene.resize.ariaLabel" title="Alterar tamanho" data-config-copy-title="configurator.miniScene.resize.title">⤢</button>
         </div>
         <span id="mobileSceneResizeHandle" class="viewer-pip-resize-handle" aria-hidden="true"></span>
         <div class="viewer" id="viewer">
@@ -89,7 +89,7 @@
             id="sceneBase"
             class="scene-layer"
             src="assets/kitchen/base.png"
-            alt="Cenário da cozinha sem os módulos"
+            alt="Cenário da cozinha sem os módulos" data-config-copy-alt="configurator.miniScene.baseAlt"
             draggable="false"
           />
           <div id="sceneLayers"></div>
@@ -125,7 +125,7 @@
         <section class="panel" id="modulesPanel" aria-labelledby="modulesHeading">
           <header class="panel__header">
             <div>
-              <h2 id="modulesHeading" tabindex="-1">Módulos</h2>
+              <h2 id="modulesHeading" tabindex="-1" data-config-copy="configurator.shell.modulesTitle">Módulos</h2>
               <p data-config-copy="configurator.shell.modulesIntro">Inclua apenas o que faz sentido para o seu ambiente.</p>
             </div>
           </header>
@@ -195,7 +195,7 @@
         <section class="panel services-panel" id="servicesPanel" aria-labelledby="servicesHeading" hidden>
           <header class="finish-heading">
             <span aria-hidden="true">✓</span>
-            <div><h2 id="servicesHeading" tabindex="-1">Serviços</h2><p data-config-copy="configurator.shell.servicesIntro">Serviços globais que impactam uma vez o conjunto.</p></div>
+            <div><h2 id="servicesHeading" tabindex="-1" data-config-copy="configurator.shell.servicesTitle">Serviços</h2><p data-config-copy="configurator.shell.servicesIntro">Serviços globais que impactam uma vez o conjunto.</p></div>
           </header>
           <div class="flow-group-grid flow-group-grid--embedded" data-flow-group-grid data-flow-group-class="flow-group-shell flow-group-shell--embedded">
             <div data-flow-section-slot data-flow-section-class="config-section service-section" data-flow-slot-item="lighting-08" data-render-component="toggle-list" hidden>

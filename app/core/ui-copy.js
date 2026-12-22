@@ -439,6 +439,8 @@
         detailPanelLabel: "Detalhes do módulo",
         moduleListLabel: "Lista de módulos",
         restart: "Recomeçar",
+        modulesTitle: "Módulos",
+        servicesTitle: "Serviços",
         modulesIntro: "Inclua apenas o que faz sentido para o seu ambiente.",
         detailTitle: "Detalhes do módulo",
         detailIntro: "Selecione um módulo na cena ou na lista para consultar medidas, componentes e acabamentos.",
@@ -587,6 +589,7 @@
       }),
       stageNavigation: Object.freeze({ compactLabels: Object.freeze({ modules: "Módulos", finishes: "Acab.", services: "Serv.", summary: "Resumo" }) }),
       miniScene: Object.freeze({
+        baseAlt: "Cenário da cozinha sem os módulos",
         viewerLabel: "Visualização da cozinha",
         controlsLabel: "Controles da mini-cena",
         pin: Object.freeze({ pin: "Fixar cena", release: "Liberar cena" }),
