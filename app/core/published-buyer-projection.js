@@ -172,6 +172,21 @@
     if (!record(initial) || !recordValues(initial.entities, booleans)
       || (initial.viewerEntities != null && !recordValues(initial.viewerEntities, booleans))
       || !strings(initial.services) || !stringFields(initial, ["finishId", "handleId", "stonePackageId"])) return false;
+    const materialIds = new Set(value.materials.map(item => item.id));
+    const handleIds = new Set(value.handleProducts.map(item => item.id));
+    const groups = new Map(value.materialGroups.map(group => [group.id, group]));
+    if (materialIds.size !== value.materials.length || handleIds.size !== value.handleProducts.length
+      || groups.size !== 3 || value.materialGroups.length !== 3
+      || !["fronts-all", "handles-all", "stone-all"].every(id => groups.has(id))
+      || !value.handleProducts.every(item => item.materialIds.every(id => materialIds.has(id)))
+      || !value.materialGroups.every(group => group.materialIds.length > 0
+        && new Set(group.materialIds).size === group.materialIds.length
+        && group.materialIds.every(id => (group.id === "handles-all" ? handleIds : materialIds).has(id)))) return false;
+    if (!value.finishes.every(item => groups.get("fronts-all").materialIds.includes(item.id))
+      || !value.finishes.some(item => item.id === initial.finishId && item.enabled && item.scope === "global")
+      || (initial.handleId !== "none" && !value.handleProducts.some(item => item.priceEntryId === initial.handleId
+        && groups.get("handles-all").materialIds.includes(item.id)))
+      || !groups.get("stone-all").materialIds.includes(initial.stonePackageId)) return false;
     return value.moduleDimensions == null || recordValues(value.moduleDimensions, item => record(item)
       && ["width", "height", "depth"].every(key => Number.isFinite(item[key]) && item[key] > 0));
   }
