@@ -466,6 +466,11 @@
         excluded: "Não incluído"
       }),
       summary: Object.freeze({
+        moduleRow: "{reference} · {title} — {total}",
+        moduleRowWithAdditions: "{reference} · {title} — {total} ({additions})",
+        includedCount: "{count} incluído(s).",
+        globalColorDescription: "{label} aplicada aos módulos elegíveis.",
+        globalHandleDescription: "{label} rateado nas frentes dos módulos incluídos.",
         finishAddition: "acabamento +",
         handleAddition: "puxador rateado +",
         stoneAddition: "pedra de cooktop +",
