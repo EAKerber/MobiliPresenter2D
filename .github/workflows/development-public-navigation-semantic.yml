@@ -6,6 +6,24 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'app/how-it-works/**'
+      - 'app/about/**'
+      - 'app/core/browser-compat.js'
+      - 'app/core/scene-component.css'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/visibility.js'
+      - 'app/core/validation.js'
+      - 'app/core/finishes.js'
+      - 'app/data/scene-data.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/mask-data.js'
+      - 'tests/ci/nav005-trigger-contract.test.cjs'
+      - 'app/landing/**'
+      - 'app/viewer/**'
+      - 'app/core/technical-drawings.js'
+      - 'tests/viewer-secondary-header-browser-gate.mjs'
       - 'tests/ci/resolve-exact-netlify-preview.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
@@ -40,6 +58,24 @@ on:
       - development
     paths:
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'app/how-it-works/**'
+      - 'app/about/**'
+      - 'app/core/browser-compat.js'
+      - 'app/core/scene-component.css'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/visibility.js'
+      - 'app/core/validation.js'
+      - 'app/core/finishes.js'
+      - 'app/data/scene-data.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/mask-data.js'
+      - 'tests/ci/nav005-trigger-contract.test.cjs'
+      - 'app/landing/**'
+      - 'app/viewer/**'
+      - 'app/core/technical-drawings.js'
+      - 'tests/viewer-secondary-header-browser-gate.mjs'
       - 'tests/ci/resolve-exact-netlify-preview.mjs'
       - '.github/workflows/development-public-navigation-semantic.yml'
       - '.github/workflows/nav005-public-header-browser.yml'
@@ -97,6 +133,7 @@ jobs:
           node --check app/how-it-works/how-it-works.js
           node --check tests/ci/public-navigation-semantic-browser.mjs
           node --test tests/arc03c-source-authority.test.mjs
+          node --test tests/ci/nav005-trigger-contract.test.cjs
           npm run pages:check
           node tests/public-cutover-contract.cjs
           node tests/ui-theme-focus-token-contract.cjs

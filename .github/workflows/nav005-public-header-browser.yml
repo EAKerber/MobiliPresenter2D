@@ -8,20 +8,32 @@ on:
       - 'app/about/index.html'
       - 'app/how-it-works/**'
       - 'app/index.html'
-      - 'app/landing/**'
-      - 'app/viewer/index.html'
-      - 'app/about/about.js'
-      - 'app/about/about.css'
-      - 'app/core/ui-copy.js'
-      - 'app/core/ui-theme.js'
       - 'app/public-theme.css'
       - 'app/ui-theme.css'
-      - 'app/viewer/viewer.css'
+      - 'app/about/**'
+      - 'app/core/browser-compat.js'
+      - 'app/core/scene-component.css'
+      - 'app/core/scene-component.js'
+      - 'app/core/scene-geometry.js'
+      - 'app/core/state.js'
+      - 'app/core/visibility.js'
+      - 'app/core/validation.js'
+      - 'app/core/finishes.js'
+      - 'app/data/scene-data.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/mask-data.js'
+      - 'tests/ci/nav005-trigger-contract.test.cjs'
+      - 'app/landing/**'
+      - 'app/viewer/**'
+      - 'app/core/ui-copy.js'
+      - 'app/core/ui-theme.js'
+      - 'app/core/technical-drawings.js'
       - 'architecture/fragments/**'
       - 'architecture/pages/**'
       - 'scripts/compile-primary-pages.mjs'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'tests/viewer-secondary-header-browser-gate.mjs'
       - '.github/workflows/nav005-public-header-browser.yml'
 
 permissions:
@@ -48,11 +60,14 @@ jobs:
           node --check app/landing/header-menu.js
           node --check tests/ci/public-navigation-semantic-browser.mjs
           node --test tests/arc03c-source-authority.test.mjs
+          node --test tests/ci/nav005-trigger-contract.test.cjs
           npm run pages:check
       - name: Install Playwright package matching the container browsers
         run: |
           npm install --prefix /tmp/m2d-nav005 --no-audit --no-fund playwright@1.62.1
           node -e 'const p=require("/tmp/m2d-nav005/node_modules/playwright/package.json");if(p.version!=="1.62.1")process.exit(1)'
+          mkdir -p node_modules
+          ln -s /tmp/m2d-nav005/node_modules/playwright node_modules/playwright
       - name: Serve only the local static app
         shell: bash
         run: |
@@ -69,3 +84,5 @@ jobs:
           NODE_PATH: /tmp/m2d-nav005/node_modules
           M2D_PUBLIC_LOOPBACK_URL: http://127.0.0.1:8123
         run: node tests/ci/public-navigation-semantic-browser.mjs
+      - name: Verify Viewer copy, selection and catalog fallback in both engines
+        run: node tests/viewer-secondary-header-browser-gate.mjs
