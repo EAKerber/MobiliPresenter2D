@@ -687,15 +687,10 @@
   }
 
   function renderSceneFromData() {
-    try {
-      sceneComponent.renderLayers(scene, sceneBase, sceneLayers, inlineMasks, "", {
-        prepareEntity: configuredEntity,
-        setLayerZIndex: true
-      });
-    } catch (error) {
-      if (error?.name !== "SceneAssetUnavailableError") throw error;
-      coverSceneForUnavailableImage();
-    }
+    try { sceneComponent.renderLayers(scene, sceneBase, sceneLayers, inlineMasks, "", {
+      prepareEntity: configuredEntity,
+      setLayerZIndex: true
+    }); } catch (error) { if (error?.name !== "SceneAssetUnavailableError") throw error; coverSceneForUnavailableImage(); }
   }
 
   function renderModuleControlsFromData() {
