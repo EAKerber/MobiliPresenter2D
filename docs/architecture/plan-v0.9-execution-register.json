@@ -6602,9 +6602,14 @@
           "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json; tests/arc13-residual-consumers.test.cjs",
           "sha": "a25c9684a3843c95d9bc1082f8a0ca5e328edb0f",
           "detail": "O inventário local atual contém 1.079 ocorrências com disposição, sendo 1.054 revisadas e 25 retidas após considerar correções anteriores. A revisão preserva fontes e consumidores. A cobertura de classificação não comprova extração ou tradução integral."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json; docs/architecture/arc13/loc002-configurator-flow-review-2026-12-22.json; tests/configurator-copy-contract.test.cjs",
+          "sha": "3376a95ddde539ff76907cc27df22a863a986797",
+          "detail": "Seven Configurator helper occurrences now have caller-origin dispositions and regression coverage. Mixed price labels and details remain held. This is a bounded local review, not hosted validation."
         }
       ],
-      "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
+      "nextAction": "Resolver as ocorrências ainda retidas por origem e consumidor, incluindo os rótulos e detalhes comerciais do resumo de preços. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
     },
     {
       "order": 102,
@@ -8285,6 +8290,11 @@
           "source": "CURRENT_STATE.md",
           "sha": "45c6cbe1e56b98ff5452af088a82c058c8e1b46b",
           "detail": "Release checkpoint records #1024 main 0ba6644 and READY production 6b2507ef54355cb068f3d686, public smoke 200, development 5c9a27a, exact preview limits, pending contracts and rollback. DS #152 remains unmerged; hosted positive Identity/grant evidence remains open."
+        },
+        {
+          "source": "Product PR #1228; Netlify production deploy 6b2a40af23095c1f8e634b23",
+          "sha": "3fb5f7be402e366b49ac5ee50218c77cdf10ec08",
+          "detail": "Selective Configurator copy, safe estimate and light-theme logo promotion integrated into main. Production deploy READY and public JavaScript/CSS readback matched the promoted source. Other release obligations remain open."
         }
       ],
       "nextAction": "Refresh the live release checkpoint after the next selective promotion and verify remaining GIT-011/018/023/024 dependencies and hosted evidence before declaring release readiness."

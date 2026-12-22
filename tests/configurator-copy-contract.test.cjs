@@ -70,3 +70,69 @@ test("configurator brand images are decorative beside the accessible heading", (
   assert.ok(logos.every(logo => /alt=""/.test(logo)));
   assert.match(html, /<h1 class="visually-hidden">Casa em Módulos<\/h1>/);
 });
+
+test("configurator helper flows preserve interface, commercial and accessible owners", () => {
+  const vm = require("node:vm");
+  const between = (start, end) => {
+    const a = source.indexOf("  function " + start + "(");
+    const b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a, start);
+    return source.slice(a, b);
+  };
+  const makeNode = tag => ({
+    tag, textContent: "", children: [],
+    append(...children) { this.children.push(...children); }
+  });
+  const document = {
+    createElement: makeNode,
+    createTextNode: text => ({ textContent: text })
+  };
+  const ctx = { document, configurationAnnouncement: makeNode("p") };
+  const helpers = between("createDetailList", "createCommercialItemPriceBreakdown")
+    + between("createCarouselPage", "createModuleFocus")
+    + between("announce", "shouldReduceMotion");
+  vm.runInNewContext(helpers + "; Object.assign(globalThis, {createDetailList, createMaterialFact, appendPriceBreakdownRow, createCarouselPage, announce});", ctx);
+  const list = ctx.createDetailList(["Benefício do produto", "<componente>"], "details");
+  assert.deepEqual(list.children.map(n => n.textContent), ["Benefício do produto", "<componente>"]);
+  const fact = ctx.createMaterialFact("Frentes", "Acabamento publicado");
+  assert.deepEqual(fact.children.map(n => n.textContent), ["Frentes", "Acabamento publicado"]);
+  const prices = makeNode("dl");
+  ctx.appendPriceBreakdownRow(prices, "Módulo", "R$ 10,00", "Valor-base");
+  assert.equal(prices.children[0].children[1].children[0].textContent, "R$ 10,00");
+  assert.equal(prices.children[0].children[1].children[1].textContent, "Valor-base");
+  const page = ctx.createCarouselPage("Vista frontal", makeNode("svg"), "Dimensões nominais");
+  assert.equal(page.children[0].textContent, "Vista frontal");
+  assert.equal(page.children[2].textContent, "Dimensões nominais");
+  ctx.announce("Módulo aberto.");
+  assert.equal(ctx.configurationAnnouncement.textContent, "Módulo aberto.");
+
+  const calls = name => source.split("\n").filter(line => line.includes(name + "(") && !line.includes("function " + name + "("));
+  assert.equal(calls("createDetailList").length, 2);
+  assert.ok(calls("createDetailList").every(line => /product\.(benefits|components)/.test(line)));
+  assert.equal(calls("createMaterialFact").length, 2);
+  assert.ok(calls("createMaterialFact").every(line => line.includes("uiCopy(")));
+  assert.ok(calls("createMaterialFact").some(line => line.includes("selectedFrontFinishLabel(product)")));
+  assert.ok(calls("createMaterialFact").some(line => line.includes('"Base clara"')));
+  assert.equal(calls("appendPriceBreakdownRow").length, 9);
+  assert.ok(calls("appendPriceBreakdownRow").every(line => line.includes("formatCurrency(")));
+  assert.ok(calls("appendPriceBreakdownRow").some(line => line.includes("globalItemLabel(")));
+  assert.equal(calls("createCarouselPage").length, 5);
+  assert.ok(calls("createCarouselPage").every(line => line.includes("uiCopy(")));
+  assert.ok(source.includes("createProportionalView(product, \"front\"), frontViewNote(product)"));
+  assert.ok(source.includes("createProportionalView(product, \"side\"), sideViewNote(product)"));
+  for (const name of ["frontViewNote", "sideViewNote"]) {
+    const next = name === "frontViewNote" ? "sideViewNote" : "createModuleViewPages";
+    const a = source.indexOf("  function " + name + "(");
+    const b = source.indexOf("\n  }", a);
+    assert.ok(b > a && source.slice(a, b).includes("uiCopy("));
+    assert.doesNotMatch(source.slice(a, b), /return product\.[a-zA-Z]+;/);
+  }
+  const html = fs.readFileSync(require.resolve("../app/config/index.html"), "utf8");
+  assert.match(html, /id="configurationAnnouncement" aria-live="polite"/);
+  const announcements = source.split(/\bannounce\(/).slice(1);
+  assert.ok(announcements.length > 10);
+  for (const call of announcements) {
+    if (call.startsWith("message)")) continue;
+    assert.match(call.slice(0, 650), /^(?:\s*uiCopy\(|\s*formatDetailCopy\(uiCopy\(|\s*finishCopy\(|\s*isVisible \? formatDetailCopy\(uiCopy\(|\s*handle\.id === "none" \? uiCopy\()/);
+  }
+});
