@@ -1035,7 +1035,7 @@ assert.ok(indexHtml.includes("history=1&amp;price-boundary=1"), "buyer cache inc
 assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-history-v1"), "admin bundle includes history revalidation");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
-  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-dark-gold-1"),
+  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1"),
   true, "styles share the runtime revision or the scoped dark-gold CSS revision");
 assert.equal(appJs.includes("setModuleSelection"), false);
 assert.equal(appJs.includes("refreshMobileSceneDock"), true);
