@@ -20,6 +20,14 @@
     "partial": "Current source and scoped assertions are mapped, but the explicit gap/next slice remains open.",
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
+  "sourcePinRefresh": {
+    "scope": "Admin load error boundary and ARC-13 scanner links. Historical execution evidence below remains pinned to its original head.",
+    "previousPins": {
+      "app/admin/admin.js": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
+      "tools/arc13/scan-js-sinks.mjs": "b3bac65952b83e1cddc4bac215e7e3f365e2b333"
+    },
+    "validation": "Admin load regression tests and ARC-13 inventory validation on the candidate."
+  },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
     "observedRuns": [
@@ -894,7 +902,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d"
+          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -981,7 +989,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d"
+              "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
             },
             {
               "role": "Published projection contract",
@@ -1080,7 +1088,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d"
+          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
         },
         {
           "path": "app/access/index.html",
@@ -1167,7 +1175,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d"
+              "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1214,7 +1222,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "b3bac65952b83e1cddc4bac215e7e3f365e2b333"
+          "blobSha": "5ab32fc78b631187f5343339fc2403a5f23f8580"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1260,7 +1268,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d"
+          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
         }
       ],
       "tests": [
@@ -1378,7 +1386,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d"
+          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
