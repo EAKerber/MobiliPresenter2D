@@ -174,16 +174,27 @@
     function setGlobalFinish(id) {
       if (!allowedFinishIds.includes(id) || !finishes.some((finish) => finish.id === id)) return false;
       if (id === core.globalFinishId(sceneState)) return true;
+      // Rebuilding the surface replaces hotspot buttons. Keep keyboard focus
+      // in the scene when it was there before the update.
+      const focusedHotspot = stage?.contains(document.activeElement)
+        ? document.activeElement?.closest?.("[data-select-scene-entity]") : null;
+      const focusedId = focusedHotspot?.dataset.entityId;
       core.setGlobalSelection(sceneState, { finishId: id });
       resolvedVisibility = visibility.resolveVisibility(renderScene, sceneState);
       renderSurface();
+      if (focusedId && stage) {
+        const replacement = Array.from(stage.querySelectorAll("[data-select-scene-entity]"))
+          .find((button) => button.dataset.entityId === focusedId && !button.disabled && !button.hidden);
+        (replacement || stage).focus({ preventScroll: true });
+      }
       notifyState();
       return true;
     }
     return Object.freeze({
       contractVersion: "PublicSceneAdapter 0.5", modules,
       mount(target) {
-        if (stage && stage !== target) throw new Error("Viewer scene already mounted on another element");
+        if (stage === target) return;
+        if (stage) throw new Error("Viewer scene already mounted on another element");
         stage = target;
         renderSurface();
         if (!releaseKeyboard && visibleModules().length) {

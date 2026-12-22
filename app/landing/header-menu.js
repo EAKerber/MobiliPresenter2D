@@ -52,9 +52,9 @@
     }
   }
   syncContactPlacement();
-  if (typeof compactQuery.addEventListener === "function") {
+  if (compactQuery && typeof compactQuery.addEventListener === "function") {
     compactQuery.addEventListener("change", syncContactPlacement);
-  } else if (typeof compactQuery.addListener === "function") {
+  } else if (compactQuery && typeof compactQuery.addListener === "function") {
     compactQuery.addListener(syncContactPlacement);
   }
 

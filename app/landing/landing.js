@@ -72,6 +72,10 @@
     let apiPromise = null;
     let playerRequested = false;
     let playerAttempt = 0;
+    let playbackTimeout = null;
+    let activePlayer = null;
+    let activeFrame = null;
+    let cancelApiLoad = null;
 
     function loadYouTubeIframeApi() {
       if (window.YT && window.YT.Player) return Promise.resolve(window.YT);
@@ -82,19 +86,29 @@
         script.id = "casaYouTubeIframeApi";
         script.src = "https://www.youtube.com/iframe_api";
         script.async = true;
+        const cleanup = () => {
+          cancelApiLoad = null;
+          window.clearTimeout(timeout);
+          if (window.onYouTubeIframeAPIReady === onReady) window.onYouTubeIframeAPIReady = previousReady;
+          script.remove();
+        };
+        const fail = () => {
+          cleanup();
+          apiPromise = null;
+          reject(new Error("Não foi possível carregar o player do YouTube."));
+        };
         const onReady = () => {
+          cleanup();
           if (typeof previousReady === "function") {
             try { previousReady(); } catch (_) {}
           }
-          resolve(window.YT);
+          if (window.YT && window.YT.Player) resolve(window.YT);
+          else fail();
         };
+        const timeout = window.setTimeout(fail, 12000);
+        cancelApiLoad = fail;
         window.onYouTubeIframeAPIReady = onReady;
-        script.addEventListener("error", () => {
-          script.remove();
-          if (window.onYouTubeIframeAPIReady === onReady) window.onYouTubeIframeAPIReady = previousReady;
-          apiPromise = null;
-          reject(new Error("Não foi possível carregar o player do YouTube."));
-        }, { once: true });
+        script.addEventListener("error", fail, { once: true });
         document.head.append(script);
       });
       return apiPromise;
@@ -102,6 +116,8 @@
 
     function revealPlayingVideo() {
       if (media.classList.contains("is-playing")) return;
+      window.clearTimeout(playbackTimeout);
+      playbackTimeout = null;
       media.classList.add("is-playing");
       poster.setAttribute("aria-hidden", "true");
     }
@@ -138,18 +154,27 @@
       });
       iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?" + params.toString();
       media.append(iframe);
+      activeFrame = iframe;
 
+      let youtubePlayer = null;
       function failPlayer(event) {
         if (!isCurrent()) return;
+        window.clearTimeout(playbackTimeout);
+        playbackTimeout = null;
         restorePoster();
+        try { if (youtubePlayer && youtubePlayer !== event?.target) youtubePlayer.destroy(); } catch (_) {}
         const target = event && event.target;
         try { if (target && typeof target.destroy === "function") target.destroy(); } catch (_) {}
         iframe.remove();
+        activePlayer = null;
+        activeFrame = null;
       }
 
+      // Some blocked or stalled embeds never emit an error or PLAYING.
+      playbackTimeout = window.setTimeout(() => failPlayer(), 20000);
       loadYouTubeIframeApi().then((YT) => {
         if (!isCurrent()) return;
-        new YT.Player(iframe, {
+        youtubePlayer = new YT.Player(iframe, {
           events: {
             onReady: (event) => { if (isCurrent()) event.target.playVideo(); },
             onStateChange: (event) => {
@@ -158,7 +183,22 @@
             onError: failPlayer
           }
         });
+        activePlayer = youtubePlayer;
       }).catch(failPlayer);
+    });
+
+    window.addEventListener("pagehide", () => {
+      // A cached page can return with its listeners intact. Stop playback and
+      // invalidate pending callbacks before the document leaves the screen.
+      ++playerAttempt;
+      window.clearTimeout(playbackTimeout);
+      playbackTimeout = null;
+      cancelApiLoad?.();
+      try { activePlayer?.destroy(); } catch (_) {}
+      activeFrame?.remove();
+      activePlayer = null;
+      activeFrame = null;
+      restorePoster();
     });
 
     const fullscreen = document.getElementById("heroPhoneFullscreen");
@@ -342,7 +382,18 @@
   document.addEventListener("pointerdown", stopHint, { once: true }); document.addEventListener("keydown", stopHint, { once: true });
   applyResponsive(); select(data.environments.find((item) => item.id === selectedId));
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) { hintStartTimer = window.setTimeout(() => { if (hintStopped) return; runHint(); hintTimer = window.setInterval(runHint, 10000); }, 700); }
-  window.addEventListener("pagehide", () => { window.clearTimeout(windowEl.settleTimer); stopHint(); });
+  let resumeSelection = false;
+  window.addEventListener("pagehide", () => {
+    resumeSelection = feature.getAttribute("aria-busy") === "true";
+    ++selectionVersion;
+    window.clearTimeout(windowEl.settleTimer);
+    stopHint();
+  });
+  window.addEventListener("pageshow", () => {
+    if (!resumeSelection) return;
+    resumeSelection = false;
+    select(data.environments.find((item) => item.id === selectedId));
+  });
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (typeof motionPreference.addEventListener === "function") motionPreference.addEventListener("change", () => { if (motionPreference.matches) stopHint(); });
 })();

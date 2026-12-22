@@ -62,7 +62,7 @@ for (const file of shells) {
     file === "app/about/index.html" ? "public-editorial-1" : "shared-technical-copy-1";
   assert(html.includes(`src="/core/ui-copy.js?v=${copyRevision}"`), file + " shared copy catalog");
   assert(html.indexOf("ui-copy.js") < themeScript.index, file + " catalog loads before the theme");
-  assert(themeScript[0].includes("shared-copy-v1"), file + " refreshes the theme bootstrap");
+  assert(themeScript[0].includes("theme-history-v0002"), file + " refreshes the theme bootstrap");
   assert(themeStylesheet, file + " theme CSS");
   assert(themeScript.index < themeStylesheet.index, file + " theme before stylesheet");
   if (faviconShells.has(file)) {
@@ -270,6 +270,19 @@ assert.equal(darkDefault.attrs["data-theme"], "dark");
 darkDefault.media.matches = false;
 darkDefault.hooks["media:change"]();
 assert.equal(darkDefault.attrs["data-theme"], "light");
+const cachedTheme = harness(false);
+cachedTheme.window.CASA_UI_THEME.setMode("light");
+cachedTheme.saved["casa-ui-theme-mode-v1"] = "dark";
+cachedTheme.hooks["win:pageshow"]({ persisted: false });
+assert.equal(cachedTheme.window.CASA_UI_THEME.getMode(), "light");
+cachedTheme.hooks["win:pageshow"]({ persisted: true });
+assert.equal(cachedTheme.window.CASA_UI_THEME.getMode(), "dark");
+delete cachedTheme.saved["casa-ui-theme-mode-v1"];
+cachedTheme.hooks["win:pageshow"]({ persisted: true });
+assert.equal(cachedTheme.window.CASA_UI_THEME.getMode(), "auto");
+cachedTheme.window.CASA_UI_THEME.setMode("dark");
+cachedTheme.hooks["win:storage"]({ key: null, newValue: null });
+assert.equal(cachedTheme.window.CASA_UI_THEME.getMode(), "auto");
 const lightSaved = harness(true, "light");
 assert.equal(lightSaved.attrs["data-theme"], "light", "explicit wins over OS");
 lightSaved.media.matches = false;
