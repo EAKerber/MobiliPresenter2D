@@ -4283,8 +4283,12 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
           "detail": "Respostas de publica\u00e7\u00e3o ileg\u00edveis exigem recarga antes de nova tentativa. Login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais, sem diagn\u00f3stico bruto do provedor."
-        }
-      ],
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-handles-persistence-browser.cjs",
+          "sha": "22383593736cbcc4d7943c5efa348aa3698ec357",
+          "detail": "Publication and isolated handles persistence display only intentional local errors. Unexpected failures before a write use bounded feedback; failures after a write require readback. Four local contract tests and the synthetic Chromium Admin save and handles recovery flows passed. Other feedback consumers remain under review."
+        }],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
     },
     {
