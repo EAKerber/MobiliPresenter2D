@@ -4666,6 +4666,11 @@
           "source": "app/access/manage.js; tests/access-session-browser.cjs",
           "sha": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
           "detail": "Revogação bem-sucedida substitui a falha anterior por status anunciado. O envio por teclado restaura o foco para nova tentativa ou para o destinatário após sucesso, preservando foco movido durante a requisição. Chromium sintético reproduziu a falha anterior e validou ambos os caminhos."
+        },
+        {
+          "source": "Product PR #1273; main keyboard and mobile browser runs 51100418325, 51100418263",
+          "sha": "cad2fbbe5f006f8ca44638e4fe42dce650e956ab",
+          "detail": "Keyboard selection and focus assertions plus PiP state and accessibility labels passed on the integrated main tree. Automated browser checks do not replace the outstanding real assistive-technology review."
         }
       ],
       "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
@@ -5539,7 +5544,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "not_present",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -5557,9 +5562,14 @@
           "source": "Product PR #423 and #424; exact development push-only consumer runs",
           "sha": "2c028dcfca812038dde547c14f7cc565e64891ba",
           "detail": "PR #423 (head bb1960c70a74b5db1281c03c7b20528b160cb99f) integrou o lifecycle efêmero do Buyer V5 em c1f3be2be89c1e7f5843f568cf0d3ae38adf3541. PR #424 (head 683a1b980281b652ae23bbd5c2effcebc489bdcd) corrigiu pins de proveniência e integrou como 2c028dcfca812038dde547c14f7cc565e64891ba. Os 12 consumers push-only passaram nos SHAs exatos: 45605643315, 45605643309, 45605643132, 45605643067, 45605643058, 45605643053, 45605643039, 45608379068, 45608379245, 45608379208, 45608379087, 45608379295. Os três falsos bloqueios iniciais eram pins documentais obsoletos e foram substituídos por proveniência histórica + snapshot atual, sem alterar runtime do produto."
+        },
+        {
+          "source": "Product PRs #1270 and #1273; main browser runs 51096023002, 51096023062, 51096022832, 51096022899, 51096022839",
+          "sha": "cad2fbbe5f006f8ca44638e4fe42dce650e956ab",
+          "detail": "The five main browser consumers use the validated loopback V5 readiness and cleanup lifecycle; all passed after #1270. #1273 also passed keyboard and mobile after integration (51100418325, 51100418263). The UX04 workflow explicitly scopes execution to development. Fixture remains synthetic and cannot prove hosted authentication or publication."
         }
       ],
-      "nextAction": "DoD TST-006 concluído em development. A mudança afeta apenas a infraestrutura de testes; main não recebeu este pacote e publicação do produto não se aplica. Prosseguir para o pacote DOM-013/TST-010, mantendo prova de autenticação hospedada separada."
+      "nextAction": "Preserve the validated local V5 lifecycle on both destinations. Hosted authentication and publication remain separate obligations."
     },
     {
       "order": 84,
@@ -6227,6 +6237,11 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "a0d4e03ec2df4bc1c6d1e6dfd5be1bc5761a2186",
           "detail": "Admin stage availability, event action, price type and hierarchy edits preserve the operated control's focus when their panels are rebuilt. Native Chromium synthetic V5 browser coverage passed for all three and the existing save/readback flows. Remaining semantic families and hosted validation stay separate."
+        },
+        {
+          "source": "Product PR #1272; main Admin hierarchy browser run 51098899713",
+          "sha": "aabbd5771019284ecbc86718e643d1e6546a7127",
+          "detail": "Native checkbox names and nested tab keyboard behavior promoted to main; the Admin hierarchy, handles and native V5 save/readback suites passed on the main-based tree and the hierarchy gate passed after merge. Remaining family exceptions and hosted validation stay separate."
         }
       ],
       "nextAction": "Continue remaining Admin control families by semantic ownership. Draft structure, price validation, availability focus and asset labels are covered by the promoted native browser slice."
@@ -6418,10 +6433,10 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -6488,9 +6503,14 @@
           "source": "app/app.js",
           "sha": "eb13f1eac66c03a1cb3833464a17ab60ecab6bae",
           "detail": "The main mobile browser gate failed at the same resize assertion before and after the Buyer candidate (run 50831456247 and 50855499123). The development candidate preserves an open PiP across profile transitions and resumes automatic docking on subsequent scroll. Exact-head browser validation remains pending."
+        },
+        {
+          "source": "Product PRs #1270 and #1273; main flow, mobile and keyboard browser runs 51096023002, 51096022832, 51100418263, 51100418325",
+          "sha": "cad2fbbe5f006f8ca44638e4fe42dce650e956ab",
+          "detail": "Main now includes the shared V5 lifecycle and PiP state/estimate invariants. Chromium covers 700/701 and 1050/1051 boundaries, representative mobile and desktop, pin/unpin, resize, scrolling, focus and reduced-motion profile transitions. Keyboard waits for actual pane movement. This is scoped browser proof."
         }
       ],
-      "nextAction": "Preserve the integrated responsive and PiP coverage in development. Selectively promote the runtime and tests to main when the release is authorized and dependent contracts are ready."
+      "nextAction": "Preserve the risk-based breakpoint and PiP browser coverage on both destinations."
     },
     {
       "order": 95,
