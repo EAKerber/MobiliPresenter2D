@@ -45,7 +45,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await requirePublishedV5(page, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
 
   const settle = () => page.waitForTimeout(350);
-  const screenshot = name => page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'});
+  const screenshot = name => process.env.M2D_CAPTURE_REVIEW === '1' ? page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'}) : Promise.resolve();
   const state = () => page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
   const waitState = predicateSource => page.waitForFunction(source => {
     const current = window.CASA_EM_MODULOS_DEBUG.getState();

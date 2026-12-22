@@ -82,14 +82,26 @@ jobs:
       - name: Test keyboard shortcuts
         env:
           NODE_PATH: /tmp/keyboard-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/keyboard-browser.cjs /tmp/keyboard-browser-review
       - name: Verify local V5 geometry and focus
         if: github.event_name != 'workflow_dispatch' || !inputs.target_url
         env:
           NODE_PATH: /tmp/keyboard-browser-tools/node_modules
         run: FLOW_LAYOUT_URL="$KEYBOARD_BROWSER_URL" node tests/ci/ux04-geometry-focus-v5.cjs /tmp/ux04-geometry-focus
+      - name: Save structured keyboard results
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: keyboard-browser-result-${{ github.run_id }}
+          path: |
+            /tmp/keyboard-browser-review
+            /tmp/ux04-geometry-focus
+            !/tmp/**/*.png
+          if-no-files-found: error
+          retention-days: 14
       - name: Save keyboard review
-        if: ${{ failure() || cancelled() || (github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: keyboard-browser-${{ github.run_id }}

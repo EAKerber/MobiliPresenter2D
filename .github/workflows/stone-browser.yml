@@ -23,6 +23,11 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
     inputs:
+      publish_review:
+        description: Upload full visual review for this run
+        required: false
+        default: false
+        type: boolean
       target_url:
         description: Optional deployed URL for a production smoke test
         required: false
@@ -55,9 +60,10 @@ jobs:
       - name: Test current stone and skirting controls
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/stone-browser.cjs /tmp/stone-browser-review
       - name: Save structured review results (automatic success)
-        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: stone-browser-${{ github.run_id }}
@@ -67,7 +73,7 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Save interface review
-        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: stone-browser-${{ github.run_id }}

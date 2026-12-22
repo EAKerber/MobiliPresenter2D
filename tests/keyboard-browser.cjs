@@ -591,7 +591,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(multiDigit, true, 'Ctrl digit buffer resolves a two-digit module number');
 
   assert.deepEqual(errors, [], 'browser console must remain clean');
-  await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
+  if (process.env.M2D_CAPTURE_REVIEW === '1') await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
 
   const adminPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 760, height: 760}});
   const adminErrors = [];
@@ -633,7 +633,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(await adminPage.locator('#newPasswordInput').getAttribute('minlength'), '8',
     'new password minimum length remains unchanged');
 
-  await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
+  if (process.env.M2D_CAPTURE_REVIEW === '1') await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
   assert.deepEqual(adminErrors, [], 'admin password reveal page remains console-clean without authenticating');
   await adminPage.close();
 
