@@ -253,6 +253,24 @@ async function main() {
     const type = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const itemBase = page.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
     assert.equal(await itemBase.count(), 1, "Admin exposes the module base-price field");
+    const originalBase = await itemBase.inputValue();
+    await itemBase.fill("-1");
+    await itemBase.press("Tab");
+    const errorId = await itemBase.getAttribute("aria-describedby");
+    assert.ok(errorId, "invalid price has a field-specific description");
+    const fieldError = page.locator(".pricing-field-error").filter({ hasText: /./ });
+    assert.equal(await fieldError.count(), 1);
+    const errorText = await fieldError.textContent();
+    await publicationToggle.check();
+    assert.equal(await page.locator("#saveMessage").textContent(), publicationCopy.enabledDraft);
+    assert.equal(await fieldError.textContent(), errorText, "other notices preserve the field error");
+    assert.equal(await itemBase.getAttribute("aria-invalid"), "true");
+    await publicationToggle.uncheck();
+    await itemBase.fill(originalBase);
+    await itemBase.press("Tab");
+    assert.equal(await itemBase.getAttribute("aria-invalid"), null);
+    assert.equal(await fieldError.count(), 0);
+    assert.equal(putCount, 0, "validation never publishes");
     await type.focus();
     await type.selectOption("amount");
     assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "info",
