@@ -2158,7 +2158,7 @@
 
   function setMobileScenePinEnabled(enabled) {
     mobileScenePinEnabled = Boolean(enabled);
-    if (!mobileScenePinEnabled) mobileSceneIsMini = false;
+    if (!mobileScenePinEnabled) { mobileSceneIsMini = false; refreshMobileSceneDock.profileTransition = null; }
     syncPinnedSceneUi();
     announce(uiCopy(
       mobileScenePinEnabled ? "configurator.miniScene.status.pinned" : "configurator.miniScene.status.released",
@@ -2168,7 +2168,7 @@
 
   function refreshMobileSceneDock(profile = currentLayoutProfile()) {
     const mode = scenePipMode(profile);
-    if (!mode.available || mode.activation !== "auto-after-anchor") return;
+    if (!mode.available || mode.activation !== "auto-after-anchor" || refreshMobileSceneDock.profileTransition || currentLayoutProfile() !== document.documentElement.dataset.layoutProfile) return;
     const passedAnchor = Boolean(viewerAnchor && viewerAnchor.getBoundingClientRect().bottom < 0);
     const nextMini = Boolean(mobileScenePinEnabled && passedAnchor);
     if (nextMini === mobileSceneIsMini) return;
@@ -2195,7 +2195,7 @@
   if (viewerPinSentinel && global.IntersectionObserver) {
     const pinObserver = new global.IntersectionObserver((entries) => {
       const mode = scenePipMode();
-      if (!mode.available || mode.activation !== "auto-after-anchor") return;
+      if (!mode.available || mode.activation !== "auto-after-anchor" || refreshMobileSceneDock.profileTransition || currentLayoutProfile() !== document.documentElement.dataset.layoutProfile) return;
       const entry = entries[0];
       const passedAnchor = entry && entry.boundingClientRect.top < 0 && !entry.isIntersecting;
       const nextMini = Boolean(mobileScenePinEnabled && passedAnchor);
@@ -2222,13 +2222,13 @@
     const nextMode = scenePipMode(profile);
     const profileChanged = profile !== previousProfile;
     if (mobilePipPosition) mobilePipPosition = null;
-    if (!nextMode.available) mobileSceneIsMini = false;
-    else if (profileChanged && previousMode.available && wasOpen) mobileSceneIsMini = true;
+    if (!nextMode.available) { mobileSceneIsMini = false; refreshMobileSceneDock.profileTransition = null; }
+    else if (profileChanged && previousMode.available && wasOpen) { mobileSceneIsMini = true; preserveMobileSceneDockOnResize(); }
     else if (nextMode.activation === "auto-after-anchor") refreshMobileSceneDock(profile);
     else if (profileChanged && !previousMode.available) mobileSceneIsMini = false;
     syncPinnedSceneUi();
   });
-  global.addEventListener("scroll", () => refreshMobileSceneDock(), { passive: true });
+  global.addEventListener("scroll", onMobileSceneScroll, { passive: true });
 
   function syncFingerprint() {
     const value = fingerprint.computeFingerprint(scene, state);
@@ -2704,4 +2704,18 @@
     stageOwns: (stageId, itemId) => stageOwns(stageId, itemId),
     scene
   });
+  function preserveMobileSceneDockOnResize() {
+    const transition = { ready: false };
+    refreshMobileSceneDock.profileTransition = transition;
+    // Resize and scroll anchoring may emit scroll events while layout settles.
+    requestAnimationFrame(() => requestAnimationFrame(() => { transition.ready = true; }));
+  }
+
+  function onMobileSceneScroll() {
+    const transition = refreshMobileSceneDock.profileTransition;
+    if (transition && !transition.ready) return;
+    refreshMobileSceneDock.profileTransition = null;
+    refreshMobileSceneDock();
+  }
+
 })(window);
