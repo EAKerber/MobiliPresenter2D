@@ -1846,7 +1846,7 @@
   }
 
   function applyConfiguratorSettings(value) {
-    const prepared = buyerProjection.consume(value);
+    const prepared = validatePublishedBuyerFlow(buyerProjection.consume(value));
     // Validate the complete presentation contract before mutating local state.
     presentationCore.assertValidPolicy(prepared.presentationPolicy, layoutProfiles.PROFILES, prepared.flow);
     const normalized = prepared.displaySettings;
@@ -2651,6 +2651,7 @@
   function failClosedPublishedConfiguration(error) {
     console.error("Configuração publicada inválida:", error);
     document.documentElement.dataset.publishedConfigurationStatus = "invalid";
+    document.querySelector(".published-config-error")?.remove();
     const message = document.createElement("p");
     message.className = "published-config-error";
     message.setAttribute("role", "alert");
@@ -2667,18 +2668,70 @@
   }
 
   if (global.location?.protocol === "https:" || global.location?.protocol === "http:") {
-    fetch("/api/buyer-configuration", { credentials: "same-origin", cache: "no-store" })
-      .then((response) => {
-        if (response.ok) return response.json();
-        if (response.status === 422) throw new TypeError("invalid published configuration returned by the server");
-        throw new Error("published configuration unavailable or unauthorized");
-      })
-      .then((settings) => {
+    let generation = 0;
+    let request = null;
+    let suspendedWorkspace = null;
+    const workspace = document.querySelector(".workspace");
+
+    function suspendWorkspace() {
+      if (!workspace) return;
+      if (!suspendedWorkspace) {
+        suspendedWorkspace = { hidden: workspace.hidden, inert: workspace.inert, display: workspace.style.display };
+      }
+      workspace.hidden = true;
+      workspace.inert = true;
+      workspace.style.display = "none";
+    }
+
+    async function refreshPublishedConfiguration() {
+      const current = ++generation;
+      request?.abort();
+      request = new AbortController();
+      document.documentElement.dataset.publishedConfigurationStatus = "loading";
+      try {
+        const response = await fetch("/api/buyer-configuration", {
+          credentials: "same-origin", cache: "no-store", signal: request.signal
+        });
+        if (!response.ok) {
+          if (response.status === 422) throw new TypeError("invalid published configuration returned by the server");
+          throw new Error("published configuration unavailable or unauthorized");
+        }
+        const settings = await response.json();
+        if (current !== generation) return;
         applyConfiguratorSettings(settings);
         syncBottomDockUi();
+        document.querySelector(".published-config-error")?.remove();
+        if (suspendedWorkspace && workspace) {
+          workspace.hidden = suspendedWorkspace.hidden;
+          workspace.inert = suspendedWorkspace.inert;
+          workspace.style.display = suspendedWorkspace.display;
+          suspendedWorkspace = null;
+          syncLayoutProfileMarker();
+          syncBottomDockUi();
+          syncPinnedSceneUi();
+        }
         document.documentElement.dataset.publishedConfigurationStatus = "validated";
-      })
-      .catch(failClosedPublishedConfiguration);
+      } catch (error) {
+        if (current === generation) failClosedPublishedConfiguration(error);
+      } finally {
+        if (current === generation) request = null;
+      }
+    }
+
+    global.addEventListener("pagehide", (event) => {
+      ++generation;
+      request?.abort();
+      request = null;
+      disposeDetailCarousel();
+      if (!event.persisted) return;
+      suspendWorkspace();
+      document.documentElement.dataset.publishedConfigurationStatus = "suspended";
+    });
+    global.addEventListener("pageshow", (event) => {
+      if (event.persisted) refreshPublishedConfiguration();
+    });
+    suspendWorkspace();
+    refreshPublishedConfiguration();
   }
 
   renderStageNavigation();
@@ -2704,6 +2757,16 @@
     stageOwns: (stageId, itemId) => stageOwns(stageId, itemId),
     scene
   });
+  function validatePublishedBuyerFlow(prepared) {
+    const errors = flowCore.validateFlow(prepared.flow, configurationCore.itemRegistry(catalog));
+    if (errors.length
+      || prepared.flow.stages.length !== prepared.displaySettings.stages.length
+      || flowCore.validateSourceCoverage(prepared.flow, prepared.displaySettings).length) {
+      throw new TypeError();
+    }
+    return prepared;
+  }
+
   function preserveMobileSceneDockOnResize() {
     const transition = { ready: false };
     refreshMobileSceneDock.profileTransition = transition;

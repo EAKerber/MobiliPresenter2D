@@ -232,6 +232,23 @@ assert.equal(pricingContract.validate(invalidPricingUnknownRole).some((error) =>
 
 
 assert.deepEqual(settingsCore.validateConfiguratorSettings(defaultSettings, catalog, priceBook, scene), []);
+// Malformed historical JSON must return validation errors without throwing.
+for (const [label, mutate] of [
+  ["null stage", (value) => { value.stages[0] = null; }],
+  ["invalid stage items", (value) => { value.stages[0].items = null; }],
+  ["invalid materials", (value) => { value.materials = {}; }],
+  ["null material", (value) => { value.materials[0] = null; }],
+  ["invalid material groups", (value) => { value.materialGroups[0].materialIds = null; }],
+  ["invalid material references", (value) => { value.materials[0].groupIds = {}; }],
+  ["invalid handle products", (value) => { value.handleProducts = false; }],
+  ["null finish", (value) => { value.finishes[0] = null; }],
+  ["null dependency", (value) => { value.dependencies[0] = null; }],
+  ["invalid dependency references", (value) => { value.dependencies = [{ id: "fixture", requires: null }]; }]
+]) {
+  const invalid = structuredClone(defaultSettings);
+  mutate(invalid);
+  assert.ok(settingsCore.validateConfiguratorSettings(invalid, catalog, priceBook, scene).length, label);
+}
 const splitVisibilitySettings = structuredClone(defaultSettings);
 splitVisibilitySettings.initialState.entities["module-01"] = false;
 splitVisibilitySettings.initialState.viewerEntities["module-01"] = true;
@@ -766,7 +783,7 @@ assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v55") < index
 assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v55"), true, "typed pricing calculator cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v55"), true, "buyer cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
-assert.equal(appJs.replaceAll(" ", "").replaceAll("\r", "").replaceAll("\n", "").includes("applyConfiguratorSettings(settings);syncBottomDockUi();document.documentElement.dataset.publishedConfigurationStatus"), true, "validated policy synchronizes the dock before reporting readiness");
+assert.ok(/applyConfiguratorSettings\(settings\);\s*syncBottomDockUi\(\);[\s\S]*?dataset\.publishedConfigurationStatus = "validated"/.test(appJs), "validated policy synchronizes the dock before reporting readiness");
 ["frontFinishRatesBps", "handleEntries", "localEntries", "globalEntries"].forEach((legacyBucket) => {
   assert.equal(pricingSource.includes(legacyBucket), false, `calculator no longer reads legacy pricing bucket: ${legacyBucket}`);
 });
@@ -949,7 +966,7 @@ const runtimeScriptRevisions = [
   /data\/stone-data\.js\?v=([^\"]+)/,
   /core\/stone\.js\?v=([^\"]+)/,
   /app\.js\?v=([^\"&]+)/
-].map((pattern) => indexHtml.match(pattern)?.[1]);
+].map((pattern) => indexHtml.match(pattern)?.[1]?.split("&")[0]);
 assert.equal(indexHtml.includes("core/scene-component.js?v=scene-focus-copy-1"), true, "scene copy has an independent revision");
 assert.equal(runtimeScriptRevisions.every(Boolean), true, "scene runtime scripts require an explicit shared revision");
 assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers, renderer and app must update together");

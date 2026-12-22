@@ -60,7 +60,49 @@ assert.equal(Object.hasOwn(buyerPayload.displaySettings, "pricing"), false, "buy
 assert.deepEqual(buyerPayload.displaySettings.moduleDimensions, v5.moduleDimensions, "buyer receives published nominal module dimensions");
 assert.deepEqual(buyerProjection.consume(buyerPayload).displaySettings.moduleDimensions, v5.moduleDimensions);
 assert.deepEqual(buyerProjection.consume(buyerPayload).flow, buyerPayload.flow);
+assert.deepEqual(buyerProjection.consume(buyerProjection.project(v3, runtime)).displaySettings.stages, old.displaySettings.stages,
+  "legacy published projections remain consumable");
 assert.throws(() => buyerProjection.consume({ ...buyerPayload, schemaVersion: "unknown" }), /invalid published buyer payload/);
+
+// Reject malformed display data before any consumer can apply partial state.
+for (const corrupt of [
+  value => { value.stages[0].items = null; },
+  value => { value.dependencies[0].requires = {}; },
+  value => { value.events[0] = null; },
+  value => { value.finishes[0].moduleIds = null; },
+  value => { value.materials[0].groupIds = null; },
+  value => { value.handleProducts[0].materialIds = null; },
+  value => { value.materialGroups[0].materialIds = null; },
+  value => { value.objects["module-01"].benefits = {}; },
+  value => { value.objectAssets["module-01"] = null; },
+  value => { value.initialState.entities = []; },
+  value => { value.initialState.services = null; },
+  value => { value.moduleDimensions["module-01"].width = null; }
+]) {
+  const invalid = structuredClone(buyerPayload);
+  corrupt(invalid.displaySettings);
+  assert.throws(() => buyerProjection.consume(invalid), /invalid published buyer payload/);
+}
+
+for (const corrupt of [
+  rules => { rules.schemaVersion = "unknown"; },
+  rules => { delete rules.roles.itemBase; },
+  rules => { rules.roles.itemBase["module-01"] = { type: "amount", cents: -1 }; },
+  rules => { rules.roles.itemBase["module-01"] = { type: "percentage", bps: 1, basis: "eligible-module-base" }; },
+  rules => { rules.roles.itemBase["module-01"] = { type: "amount", cents: 1, internalNote: "private" }; },
+  rules => { rules.allocation.handleFrontTotal = 0; }
+]) {
+  const invalid = structuredClone(buyerPayload);
+  corrupt(invalid.pricingRules);
+  assert.throws(() => buyerProjection.consume(invalid), /invalid published buyer payload/,
+    "invalid typed prices must be rejected before the consumer changes state");
+}
+const zeroPrice = structuredClone(buyerPayload);
+zeroPrice.pricingRules.roles.itemBase["module-01"] = { type: "amount", cents: 0 };
+const consumedPrice = buyerProjection.consume(zeroPrice).pricingRules;
+assert.equal(consumedPrice.roles.itemBase["module-01"].cents, 0, "explicit zero remains valid");
+assert.notEqual(consumedPrice.roles.itemBase, zeroPrice.pricingRules.roles.itemBase,
+  "the consumer receives an independent normalized price contract");
 
 // A valid typed amount adjustment is not projectable through v3 but must
 // still reach the buyer without coercion to basis points.
@@ -179,3 +221,19 @@ assert.equal(Object.hasOwn(consumedRules.events.find(rule => rule.action === "se
 console.log("M2D_BUYER_RULE_DTO " + JSON.stringify({axes:["width","height","depth"],state:true,legacyDepth:true,dependency:true,unknownMetadataExcluded:true,wireRoundtrip:true}));
 
 console.log("published buyer v3/v5 projection and allowlisted DTO contract: PASS");
+
+for (const payload of [buyerProjection.project(v3, runtime), buyerProjection.project(v5, runtime)]) {
+  assert.deepEqual(flow.validateSourceCoverage(payload.flow, payload.displaySettings), [],
+    "published display metadata agrees with the normalized flow");
+  for (const field of ["kind", "label", "enabled"]) {
+    const altered = structuredClone(payload.displaySettings);
+    const stage = altered.stages[0];
+    stage[field] = field === "enabled" ? !stage[field] : "unexpected";
+    assert(flow.validateSourceCoverage(payload.flow, altered).some((entry) => entry.code === "source-stage-metadata"),
+      "conflicting display " + field + " must fail closed");
+  }
+  const reordered = structuredClone(payload.displaySettings);
+  [reordered.stages[0], reordered.stages[1]] = [reordered.stages[1], reordered.stages[0]];
+  assert(flow.validateSourceCoverage(payload.flow, reordered).some((entry) => entry.code === "source-stage-metadata"),
+    "display order cannot override normalized flow order");
+}

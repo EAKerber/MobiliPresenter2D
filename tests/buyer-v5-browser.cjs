@@ -176,6 +176,48 @@ async function main() {
 
     const old = await openFixture("v3", v3);
     const current = await openFixture("v5", v5);
+    // History restoration must revalidate access before showing cached prices.
+    const historyPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+    let releaseHistory, requestHistory;
+    let denied = false, hold = false;
+    await historyPage.route("**/api/buyer-configuration", async route => {
+      if (hold) {
+        requestHistory();
+        await new Promise(resolve => { releaseHistory = resolve; });
+      }
+      await route.fulfill(denied ? { status: 401, body: "Unauthorized" }
+        : { status: 200, contentType: "application/json", body: JSON.stringify(toPublishedBuyerPayload(v5)) });
+    });
+    await historyPage.goto(targetUrl, { waitUntil: "domcontentloaded" });
+    await historyPage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+    const toggle = historyPage.locator('#moduleList [data-module-toggle="module-01"]');
+    const previous = await toggle.isChecked();
+    await toggle.click();
+    assert.equal(await toggle.isChecked(), !previous);
+    const before = await historyPage.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
+    hold = true;
+    const received = new Promise(resolve => { requestHistory = resolve; });
+    await historyPage.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    });
+    await received;
+    assert.equal(await historyPage.locator(".workspace").isVisible(), false);
+    hold = false;
+    releaseHistory();
+    await historyPage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+    assert.deepEqual(await historyPage.evaluate(() => window.CASA_EM_MODULOS_DEBUG.getState()), before);
+    assert.equal(await historyPage.locator(".workspace").isVisible(), true);
+    denied = true;
+    await historyPage.evaluate(() => {
+      window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+      window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+    });
+    await historyPage.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "invalid");
+    assert.equal(await historyPage.locator(".workspace").isVisible(), false);
+    assert.equal(await historyPage.locator(".published-config-error[role=alert]").isVisible(), true);
+    await historyPage.close();
+    result.historyRevalidation = "PASS";
     assert.equal(old.schema, administrationV5.SCHEMA, "V3 authoring is upgraded to V5 before buyer runtime");
     assert.equal(current.schema, administrationV5.SCHEMA, "V5 authoring remains V5");
     assert.deepEqual(current.navigation, old.navigation, "same published semantics preserve navigation");
