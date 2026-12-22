@@ -2392,11 +2392,11 @@
       "chapter": "V",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -2643,9 +2643,14 @@
           "source": "tests/dom-v5-authority-boundary.test.cjs",
           "sha": "46abdb72760620e49d7142a618cc77525ccaff20",
           "detail": "Local contract tests verify explicit V4-to-V5 migration, V3 Buyer compatibility, fail-closed unsupported documents, independent authored visibility and opt-in public prices, and projection immutability. Three focused suites passed 14 tests. Hosted persistence and broader schema obligations remain separate."
+        },
+        {
+          "source": "docs/architecture/inventories/dom-001-contract-ownership.json; tests/dom001-contract-ownership.test.cjs; tests/dom-v5-authority-boundary.test.cjs",
+          "sha": "d0e811a24fff1eda40c0df6c658550a98a131d31",
+          "detail": "Mapa execut\u00e1vel de 14 autoridades de contrato, consumidores, defaults, transforma\u00e7\u00f5es, falhas, pol\u00edticas de API e propriedades comerciais. Testes de ownership, proje\u00e7\u00f5es, compatibilidade, autoriza\u00e7\u00e3o e estado de sess\u00e3o passam localmente. O mapa fixa development 2f11da856db65c1b3153352c06ea4ea6a43c8c5a e o blob can\u00f4nico do plano. Provas hospedadas e promo\u00e7\u00e3o de main permanecem separadas."
         }
       ],
-      "nextAction": "Continue remaining schema, default, price and compatibility obligations. The Modules view topology is validated before V5 acceptance and Buyer projection; hosted Identity/Blob and other consumers remain separate."
+      "nextAction": "Promote the verified contract map and ownership boundaries selectively to main; hosted persistence and access remain covered by their respective obligations."
     },
     {
       "order": 36,
@@ -2654,11 +2659,11 @@
       "chapter": "V",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -2755,9 +2760,14 @@
           "source": "app/core/configuration.js; app/app.js; app/tools/test-core.js; tests/flow-layout-browser.cjs",
           "sha": "44922160c5adbca2055af315d36796ff4f44bc22",
           "detail": "A resolu\u00e7\u00e3o de eventos de dimens\u00e3o pertence ao Core. O Configurador formata as medidas efetivas depois da aplica\u00e7\u00e3o do evento e preserva a explica\u00e7\u00e3o. Testes de contrato cobrem ativa\u00e7\u00e3o, profundidade legada e imutabilidade. O gate de navegador cobre a medida exibida com fixture sint\u00e9tica."
+        },
+        {
+          "source": "docs/architecture/inventories/dom-001-contract-ownership.json; tests/dom001-contract-ownership.test.cjs; tests/dom-v5-authority-boundary.test.cjs",
+          "sha": "d0e811a24fff1eda40c0df6c658550a98a131d31",
+          "detail": "A matriz de propriedade existente \u00e9 ligada ao mapa execut\u00e1vel DOM-001. Core resolve requisitos e dimens\u00f5es efetivas (#1203/#1204), enquanto o Configurador formata. Testes de fronteira verificam proje\u00e7\u00f5es independentes, fonte imut\u00e1vel, compatibilidade expl\u00edcita e sess\u00e3o do Viewer sem persist\u00eancia. A prova \u00e9 local e n\u00e3o substitui Identity/Blob hospedados."
         }
       ],
-      "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
+      "nextAction": "Promote the verified contract map and ownership boundaries selectively to main; hosted persistence and access remain covered by their respective obligations."
     },
     {
       "order": 37,
