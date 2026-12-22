@@ -7674,6 +7674,11 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "32f5aa578d6e9ebb9f263cf92f936de45b961852",
           "detail": "A sele\u00e7\u00e3o passa a relacionar configura\u00e7\u00e3o compartilhada aos contratos Buyer, fluxo, cena, pre\u00e7o e estado inicial. Mudan\u00e7as do controlador incluem fluxo e cena. 36 testes do seletor e a matriz de workflows passaram. Fallback conservador e gates obrigat\u00f3rios permanecem ativos; o seletor continua consultivo."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; .github/workflows/keyboard-browser.yml; tests/ci/test-impact-selector.test.mjs",
+          "sha": "97d51b99c6dea1b73bf1a704d883629cb12ae067",
+          "detail": "O novo vínculo de textos do Configurador seleciona o contrato de teclado e aciona o fluxo existente em PR e main. 37 testes do seletor passaram. A seleção permanece consultiva e preserva gates obrigatórios."
         }
       ],
       "nextAction": "Verify the exact-head gates and preserve mandatory workflows. Review remaining main integration needs before declaring the full selection obligation complete."
