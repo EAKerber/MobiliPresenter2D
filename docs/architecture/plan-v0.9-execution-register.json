@@ -2948,11 +2948,11 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
@@ -2968,9 +2968,14 @@
           "source": "Product PR #614 exact-head CI and merged-tree readback",
           "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
           "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. M2D_FOCUS_ALIAS_COMPLETE logged 16 shell/viewport cases, 96 same-element keyboard-focus measurements in light/dark, 96/96 equal before/after temporarily replacing only the historical global alias with its literal and restoring it. 0/96 match all three VIS-002 reference attributes (color/width/offset); sampled outline widths 2–3px and offsets 0–3px, contextual colors vary. This is observed computed-style equivalence in a local Chromium V5 fixture, not a raster/occlusion or all-component visual-conformity claim. No runtime CSS changed; historical synthetic proof superseded for these consumers."
+        },
+        {
+          "source": "Main e Production, alias de foco",
+          "sha": "109093237ab0e6cb602dcafc700d4c854a65ae0f",
+          "detail": "As defini\u00e7\u00f5es e os tr\u00eas consumidores do alias coincidem na \u00e1rvore publicada, main e development. Netlify informa Production ready nesse commit. O contrato local da main passou e o Chromium V5 verificou foco e controles nas oito p\u00e1ginas e duas larguras. A prova hist\u00f3rica #614 compara a declara\u00e7\u00e3o equivalente; n\u00e3o h\u00e1 aprova\u00e7\u00e3o de conformidade visual global."
         }
       ],
-      "nextAction": "Alias DoD met in development. Preserve VIS-002 focus color/width/offset differences as separate contextual visual obligations under TST-016 / relevant component review; do not change values without approval. Main promotion deferred."
+      "nextAction": "Alias integrado e validado. A conformidade visual VIS-002 permanece em TST-016 e nos componentes pertinentes."
     },
     {
       "order": 41,
@@ -6574,9 +6579,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "PR #929, isolated local ARC-03C source-authority run",
@@ -6587,9 +6592,14 @@
           "source": "Product PR #947 integrated at 6a2076723da57cfcf4b6fe68adc133d535c99d56; exact-source local readback",
           "sha": "50bad1884f4c977fb446ff7a17abe986950d50d7",
           "detail": "A suíte prioritária executa drift negativo em cópias mínimas independentes, verifica bytes ativos e limpeza em finally. O gate de #947 passou no head exato. Em 17/12, os blobs exatos executaram localmente 13/13 testes em development e 6/6 na main. A revisão dos 131 arquivos de teste de development distinguiu saídas de relatórios e fixtures temporárias de escrita no código ativo. Interrupção abrupta pode deixar arquivos temporários, sem restaurar o checkout. Na main, a leitura estática dos 77 arquivos de teste não encontrou alteração direta de fontes ativas. Execuções indiretas e gates de publicação permanecem separados."
+        },
+        {
+          "source": "Checkout local main e development, arc03c-source-authority",
+          "sha": "c0a273ae182d4176e155d474724a18d0bc622064",
+          "detail": "A su\u00edte priorit\u00e1ria passou 12/12 na main e 11/11 em development. As provas negativas usam c\u00f3pias tempor\u00e1rias independentes, verificam bytes da \u00e1rvore ativa e remo\u00e7\u00e3o em finally. Nenhum arquivo rastreado mudou ap\u00f3s a execu\u00e7\u00e3o. N\u00e3o h\u00e1 publica\u00e7\u00e3o visual espec\u00edfica."
         }
       ],
-      "nextAction": "Manter a prova negativa isolada em development e reabrir se surgirem novos escritores de fontes. Auditar separadamente os demais escritores da main antes de marcar esse destino concluído."
+      "nextAction": "Isolamento do teste priorit\u00e1rio validado em main e development. Reabrir se surgirem escritores de fontes ativos."
     },
     {
       "order": 97,
@@ -8549,12 +8559,12 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
       "technicalValidation": "not_applicable",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": ".github/workflows/branch-hygiene-bounded.yml",
@@ -8603,9 +8613,14 @@
           "source": "app/tools/test-v5-endpoint-safety.js",
           "sha": "1a02ff7d9a36cccbd0608da3fd29837d58cc1f0a",
           "detail": "Legacy recovery now also rejects a concurrent V5 migration and unverified writes. The endpoint fixture verifies that uncertain writes are not retried. Recovery after a confirmed write requires a fresh read and a new authorized revision."
+        },
+        {
+          "source": "Template e recibos PR #1275\u20131279",
+          "sha": "99ee14dba5fb6df51b3da0f7cbb7739ae9f6fa18",
+          "detail": "O template por classe \u00e9 id\u00eantico nas duas \u00e1rvores e o teste de integra\u00e7\u00e3o passou. As PRs #1275\u20131279 receberam instru\u00e7\u00f5es espec\u00edficas de revers\u00e3o e verifica\u00e7\u00e3o como registro posterior. O contrato preserva dados persistidos, exposi\u00e7\u00e3o de pre\u00e7os e objetos antes da exclus\u00e3o de refs. N\u00e3o exige publica\u00e7\u00e3o visual."
         }
       ],
-      "nextAction": "Use class-specific rollback in each applicable integration receipt; retain scoped exceptions and verify destination readback."
+      "nextAction": "Aplicar o contrato de revers\u00e3o por classe nos pr\u00f3ximos pacotes, mantendo os efeitos persistentes e o readback expl\u00edcitos."
     },
     {
       "order": 122,
