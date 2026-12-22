@@ -4376,6 +4376,11 @@
           "source": "Admin publication validation boundaries",
           "sha": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
           "detail": "Handles and legacy projection validation use bounded UI copy. Local handler tests verify no write on invalid candidates and ten ARC-13 overlays retain unchanged occurrence classifications. Hosted validation remains separate."
+        },
+        {
+          "source": "Admin handle-repair feedback; tests/admin-publication-feedback.test.cjs; ARC-13 reviewed overlays",
+          "sha": "94e728111523569f82f75550cd4fa84386a382ca",
+          "detail": "Handle-repair failures now use bounded UI messages, with a distinct unsupported-schema message. Synthetic diagnostics never reach the UI and no write occurs on rejected plans or deltas. All 13 reviewed overlays passed; the 1085 inventory occurrence identities are unchanged."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -7898,6 +7903,11 @@
           "source": "Admin publication validation boundaries",
           "sha": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
           "detail": "Handles and legacy projection validation use bounded UI copy. Local handler tests verify no write on invalid candidates and ten ARC-13 overlays retain unchanged occurrence classifications. Hosted validation remains separate."
+        },
+        {
+          "source": "Admin handle-repair feedback; tests/admin-publication-feedback.test.cjs; ARC-13 reviewed overlays",
+          "sha": "94e728111523569f82f75550cd4fa84386a382ca",
+          "detail": "Handle-repair failures now use bounded UI messages, with a distinct unsupported-schema message. Synthetic diagnostics never reach the UI and no write occurs on rejected plans or deltas. All 13 reviewed overlays passed; the 1085 inventory occurrence identities are unchanged."
         }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
@@ -8229,6 +8239,11 @@
           "source": "Admin hierarchy validation feedback and native V5 browser save",
           "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
           "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
+        },
+        {
+          "source": "Admin handle-repair feedback; tests/admin-publication-feedback.test.cjs; ARC-13 reviewed overlays",
+          "sha": "94e728111523569f82f75550cd4fa84386a382ca",
+          "detail": "Handle-repair failures now use bounded UI messages, with a distinct unsupported-schema message. Synthetic diagnostics never reach the UI and no write occurs on rejected plans or deltas. All 13 reviewed overlays passed; the 1085 inventory occurrence identities are unchanged."
         }
       ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."

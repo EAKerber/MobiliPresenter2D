@@ -2117,7 +2117,7 @@ persistHandlesButton.addEventListener("click", async () => {
     }
 
     const plan = handlesRepairPlan(fresh);
-    if (!plan?.ok) throw new AdminPublicationError(plan?.message || publicationCopy.handlesPlanFallback);
+    if (!plan?.ok) throw new AdminPublicationError(plan?.code === "unsupported_source" ? publicationCopy.handlesRequireV3 : publicationCopy.handlesPlanFallback);
     if (!plan.needed) {
       publishedSource = structuredClone(fresh);
       model = baselineHierarchyFor(fresh);
@@ -2128,7 +2128,7 @@ persistHandlesButton.addEventListener("click", async () => {
     }
 
     const delta = legacyStageRepair.verifyHandlesOnlyDelta(fresh, plan.candidate, configurationCore.SCHEMA);
-    if (!delta.ok) throw new AdminPublicationError(delta.message || publicationCopy.handlesDeltaFallback);
+    if (!delta.ok) throw new AdminPublicationError(publicationCopy.handlesDeltaFallback);
 
     const validationErrors = configurationCore.validateConfiguratorSettings(plan.candidate, catalog, priceBook, scene);
     if (validationErrors.length) throw new AdminPublicationError(publicationCopy.compatiblePayloadRejected);
