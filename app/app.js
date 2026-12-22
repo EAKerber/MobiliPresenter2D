@@ -1748,7 +1748,11 @@
       disclaimer.textContent = estimate.disclaimer;
       price.append(label, total, composition, disclaimer);
     } else {
-      price.innerHTML = "<span>" + uiCopy("configurator.valueState.title", "Valor do conjunto") + "</span><strong>" + uiCopy("configurator.moduleDetail.pending", "Em configuração") + "</strong>";
+      const pendingLabel = document.createElement("span");
+      const pendingValue = document.createElement("strong");
+      pendingLabel.textContent = uiCopy("configurator.valueState.title", "Valor do conjunto");
+      pendingValue.textContent = uiCopy("configurator.moduleDetail.pending", "Em configuração");
+      price.append(pendingLabel, pendingValue);
     }
     summaryContent.replaceChildren(list, finish, price);
   }
