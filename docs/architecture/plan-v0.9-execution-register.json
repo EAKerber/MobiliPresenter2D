@@ -6832,6 +6832,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1269",
           "sha": "0be2df7298e989a26b451cf13b9550f91f531116",
           "detail": "Behavioral checks now cover the Configurator price breakdown and Admin option rendering with authored labels, fixed interface copy and empty branches. The two generic price sinks retain mixed provenance and remain held for complete classification. The 32-test localization bundle passed."
+        },
+        {
+          "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
+          "sha": "bc0120313460d6c8a29e010457035092dfe94014",
+          "detail": "Access confirmation and management static UI copy now uses declared catalog keys. Bound fallbacks and text-only insertion are tested; recipient and service data remain separate."
         }
       ],
       "nextAction": "Resolver as ocorrências ainda retidas por origem e consumidor, incluindo os rótulos e detalhes comerciais do resumo de preços. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
@@ -6978,6 +6983,11 @@
           "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
           "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
           "detail": "The public-page catalog provenance and exact generated occurrence dispositions are checked against the authored sources. This adds classification proof to the existing extraction; other static families remain open."
+        },
+        {
+          "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
+          "sha": "bc0120313460d6c8a29e010457035092dfe94014",
+          "detail": "The two access HTML pages bind their fixed headings, labels and actions to the shared pt-BR catalog. No-script fallbacks remain in markup."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7520,6 +7530,11 @@
           "source": "tests/arc13-residual-consumers.test.cjs; reviewed Admin and Viewer overlays in docs/architecture/arc13",
           "sha": "44d27427588bfc7814d136822cf85f4dd8f7c295",
           "detail": "Caller tests establish ownership for the bounded hierarchy labels and Viewer section copy. Mixed helper inputs remain held; the evidence does not establish hosted behavior."
+        },
+        {
+          "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
+          "sha": "bc0120313460d6c8a29e010457035092dfe94014",
+          "detail": "Access static consumers now share catalog copy with their existing runtime statuses. Authentication, token removal and request ownership are unchanged."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -7811,6 +7826,11 @@
           "source": "app/app.js; tests/flow-layout-browser.cjs",
           "sha": "49c0918cfe9f0c793a2626b445dcadc55a0930f5",
           "detail": "O resumo sem preço renderiza os rótulos do catálogo de interface como texto. O teste Chromium injeta marcação nos rótulos e verifica que ela permanece literal. Os demais consumidores e a homologação assistiva permanecem separados."
+        },
+        {
+          "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
+          "sha": "bc0120313460d6c8a29e010457035092dfe94014",
+          "detail": "Regenerated ARC-13 inventory and refreshed the bounded access-source dispositions. All reviewed overlays, compiler provenance and 50 copy tests passed; local Chromium rendered both access pages. Other consumers remain open."
         }
       ],
       "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
