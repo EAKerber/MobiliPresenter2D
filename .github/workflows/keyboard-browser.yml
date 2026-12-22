@@ -54,6 +54,7 @@ on:
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/stop-local-v5-browser.sh'
       - 'tests/ci/assert-local-v5-url.cjs'
   pull_request:
@@ -109,6 +110,7 @@ on:
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/stop-local-v5-browser.sh'
       - 'tests/ci/assert-local-v5-url.cjs'
   workflow_dispatch:

@@ -10,6 +10,7 @@ on:
       - 'tests/keyboard-browser.cjs'
       - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/stop-local-v5-browser.sh'
       - 'tests/ci/assert-local-v5-url.cjs'

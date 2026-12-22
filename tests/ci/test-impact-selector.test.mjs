@@ -861,6 +861,30 @@ test('Admin and flow browsers watch the Admin resources used by their save contr
 });
 
 
+test('local Buyer browser gates watch the fixture imported by their server', () => {
+  const fixture = 'tests/ci/local-buyer-config-fixture.mjs';
+  const server = 'tests/ci/local-buyer-config-server.mjs';
+  const source = readFileSync(path.join(root, fixture), 'utf8');
+  const dependencies = [fixture, server, ...[...source.matchAll(/from ["'](\.[^"']+)["']/g)]
+    .map(match => path.posix.normalize(path.posix.join(path.posix.dirname(fixture), match[1])))];
+  for (const name of ['flow-layout-browser', 'keyboard-browser', 'mobile-browser', 'stone-browser', 'summary-pricing-browser', 'development-ux04-geometry']) {
+    const workflowPath = '.github/workflows/' + name + '.yml';
+    const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+    const events = name.startsWith('development-') ? ['push'] : ['pull_request', 'push'];
+    for (const eventName of events) {
+      const event = workflow.events.find(candidate => candidate.name === eventName);
+      assert(event, workflowPath + ' must retain ' + eventName);
+      // The historical UX-04 gate scopes product sources separately.
+      const required = name.startsWith('development-') ? [fixture, server] : dependencies;
+      for (const dependency of required) {
+        assert(event.paths.includes(dependency) || event.paths.some(pattern => pattern.endsWith('/**') && dependency.startsWith(pattern.slice(0, -3) + '/')),
+          workflowPath + ' ' + eventName + ' must watch ' + dependency);
+      }
+    }
+  }
+});
+
+
 test('keyboard browser watches the Configurator shell and loaded resources', () => {
   const workflowPath = '.github/workflows/keyboard-browser.yml';
   const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
