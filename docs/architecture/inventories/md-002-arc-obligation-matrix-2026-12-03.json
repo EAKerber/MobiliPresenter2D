@@ -21,17 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Selective recovery of browser evidence and fixture cleanup guards from main.",
+    "scope": "Bounded Admin publication validation feedback for handles and legacy projection.",
     "previousPins": {
-      "tests/ci/browser-setup-contract.test.cjs": "8f88f4d28f0a819269805410a1671d5868cd7be4",
-      ".github/workflows/development-test-impact-plan.yml": "6d6e93c88d5ffd10392bb47059f314850423e6bc"
+      "app/admin/admin.js": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
     },
     "currentPins": {
-      "tests/ci/browser-setup-contract.test.cjs": "42e8c1afae340704f8ac4924a5c415822b00e278",
-      ".github/workflows/development-test-impact-plan.yml": "36d7293d36255fb3d39666a52c5f22998f60e73c"
+      "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
     },
-    "sourceCommit": "8f089a93aa517a1131c70e7fae5430c93e93825c",
-    "validation": "Existing browser setup contract tests run in the development impact gate."
+    "sourceCommit": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
+    "validation": "Local publication handler tests cover invalid candidates without writes; ten unchanged ARC-13 overlays revalidated."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -907,7 +905,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -994,7 +992,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+              "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
             },
             {
               "role": "Published projection contract",
@@ -1093,7 +1091,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
         },
         {
           "path": "app/access/index.html",
@@ -1180,7 +1178,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+              "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1273,7 +1271,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
         }
       ],
       "tests": [
@@ -1391,7 +1389,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1786,6 +1784,19 @@
       },
       "sourceCommit": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
       "validation": "Admin browser save, feedback tests and exact ARC-13 overlays passed locally; invalid drafts never issue a PUT."
+    },
+    {
+      "scope": "Selective recovery of browser evidence and fixture cleanup guards from main.",
+      "previousPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "8f88f4d28f0a819269805410a1671d5868cd7be4",
+        ".github/workflows/development-test-impact-plan.yml": "6d6e93c88d5ffd10392bb47059f314850423e6bc"
+      },
+      "currentPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "42e8c1afae340704f8ac4924a5c415822b00e278",
+        ".github/workflows/development-test-impact-plan.yml": "36d7293d36255fb3d39666a52c5f22998f60e73c"
+      },
+      "sourceCommit": "8f089a93aa517a1131c70e7fae5430c93e93825c",
+      "validation": "Existing browser setup contract tests run in the development impact gate."
     }
   ]
 }
