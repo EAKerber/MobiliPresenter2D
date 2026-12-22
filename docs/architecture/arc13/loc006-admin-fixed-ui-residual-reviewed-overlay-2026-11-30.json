@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
-      "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
+      "gitBlob": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d",
+      "sha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df",
+        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
         "line": 54,
         "column": 3,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df",
+        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
         "line": 730,
         "column": 5,
         "sink": "property:textContent",
@@ -70,7 +70,7 @@
       "id": "1af37a1476f44d67",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df",
+        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
         "line": 1361,
         "column": 11,
         "sink": "property:textContent",
@@ -158,6 +158,19 @@
       },
       "selectedCount": 3,
       "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
+        "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
+      },
+      "current": {
+        "gitBlob": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d",
+        "sha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438"
+      },
+      "selectedCount": 3,
+      "scope": "Only null-safe error handling or its bundle cache revision changed. Selected expressions, locations, owners and routes match the regenerated inventory."
     }
   ],
   "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache."
