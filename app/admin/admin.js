@@ -1613,12 +1613,12 @@ dependenciesList.addEventListener("change", (event) => {
 eventsList.addEventListener("change", (event) => {
   const card = event.target.closest("[data-event-id]"); if (!card) return;
   const rule = model.events.find((item) => item.id === card.dataset.eventId); if (!rule) return;
-  if (event.target.matches("[data-event-action]")) {
+  if (event.target.matches("[data-event-action]")) { const restoreControl = rememberAdminControl(eventsList, event.target, "data-event-id");
     rule.action = event.target.value;
     if (rule.action === "set-dimension") { rule.targetId = "module-07"; rule.dimension = "depth"; }
     else if (rule.action === "set-enabled") { rule.targetId = "module-07"; rule.enabled = false; delete rule.dimension; delete rule.valueMm; }
     else { rule.targetId = "module-07"; delete rule.dimension; delete rule.enabled; }
-    renderEvents(); return;
+    renderEvents(); restoreControl(); return;
   }
   if (event.target.matches("[data-event-trigger]")) rule.triggerId = event.target.value;
   if (event.target.matches("[data-event-when]")) rule.when = event.target.value;
@@ -1697,7 +1697,7 @@ pricingList.addEventListener("change", (event) => {
     return;
   }
   const typeSelect = event.target.closest("[data-price-rule-type]");
-  if (typeSelect) {
+  if (typeSelect) { const restoreControl = rememberAdminControl(pricingList, typeSelect);
     const role = typeSelect.dataset.priceRole;
     const id = typeSelect.dataset.priceId;
     const capabilities = pricingContract.ROLE_CAPABILITIES[role];
@@ -1712,7 +1712,7 @@ pricingList.addEventListener("change", (event) => {
       rules[id] = { type: "amount", cents: 0 };
     }
     setMessage(saveMessage, pricingEditorCopy.typeChangedResetNotice, "success");
-    renderPricing();
+    renderPricing(); restoreControl();
     return;
   }
 
@@ -1868,7 +1868,7 @@ stagesList.addEventListener("input", (event) => {
 
 stagesList.addEventListener("change", (event) => {
   const enabled = event.target.closest("[data-stage-enabled]");
-  if (enabled) {
+  if (enabled) { const restoreControl = rememberAdminControl(stagesList, enabled);
     const stage = model.stages.find((item) => item.id === enabled.dataset.stageEnabled);
     const required = stage && ["modules", "summary"].includes(stage.kind || stage.id);
     if (!stage || (required && !enabled.checked) || (enabled.checked && !stageItemIds(stage).length)) {
@@ -1876,7 +1876,7 @@ stagesList.addEventListener("change", (event) => {
       return;
     }
     stage.enabled = enabled.checked;
-    renderAdminTabs();
+    renderAdminTabs(); restoreControl();
     return;
   }
 
@@ -2514,3 +2514,21 @@ function showAdminLoadError(error, runId) {
   adminServiceError.append(document.createTextNode(" "), retry);
 }
 
+
+// Restore focus to the same control after rebuilding its owning panel.
+function rememberAdminControl(root, control, ownerAttribute = null) {
+  const attributes = control.getAttributeNames().filter((name) => name.startsWith("data-"))
+    .map((name) => [name, control.getAttribute(name)]);
+  const owner = ownerAttribute ? control.closest("[" + ownerAttribute + "]")?.getAttribute(ownerAttribute) : null;
+  const hadFocus = document.activeElement === control;
+  return () => {
+    if (!hadFocus || !attributes.length || document.activeElement !== document.body) return;
+    const scope = ownerAttribute
+      ? [...root.querySelectorAll("[" + ownerAttribute + "]")].find((item) => item.getAttribute(ownerAttribute) === owner)
+      : root;
+    const replacement = [...(scope?.querySelectorAll("input, select, textarea") || [])]
+      .find((item) => item.tagName === control.tagName
+        && attributes.every(([name, value]) => item.getAttribute(name) === value));
+    if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+  };
+}
