@@ -946,8 +946,15 @@
 
     if (!applied.length) return nominalProduct;
 
-    const labels = { width: "largura", height: "altura", depth: "profundidade" };
-    const changes = applied.map(({ dimension, valueMm }) => `${labels[dimension]} ajustada para ${formatDimension(valueMm)} mm`).join("; ");
+    const labels = {
+      width: uiCopy("configurator.dimensionAxes.width", "largura"),
+      height: uiCopy("configurator.dimensionAxes.height", "altura"),
+      depth: uiCopy("configurator.dimensionAxes.depth", "profundidade")
+    };
+    const changes = applied.map(({ dimension, valueMm }) => formatDetailCopy(
+      uiCopy("configurator.moduleDetail.dimensionChange", "{dimension} ajustada para {value} mm"),
+      { dimension: labels[dimension], value: formatDimension(valueMm) }
+    )).join("; ");
     return {
       ...product,
       dimensions: {
@@ -956,7 +963,10 @@
         nominalMm: effectiveNominal,
         geometryMm
       },
-      configurationNote: `${changes[0].toLocaleUpperCase("pt-BR")}${changes.slice(1)} pela regra de configuração.`
+      configurationNote: formatDetailCopy(
+        uiCopy("configurator.moduleDetail.dimensionRule", "{changes} pela regra de configuração."),
+        { changes: changes[0].toLocaleUpperCase("pt-BR") + changes.slice(1) }
+      )
     };
   }
   function createDetailList(items, className) {

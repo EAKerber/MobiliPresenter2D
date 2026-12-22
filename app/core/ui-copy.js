@@ -523,6 +523,8 @@
         fronts: "Frentes",
         cabinetry: "Caixaria",
         nominalDimensions: "Medidas nominais",
+        dimensionChange: "{dimension} ajustada para {value} mm",
+        dimensionRule: "{changes} pela regra de configuração.",
         highlights: "Destaques",
         includedComponents: "Componentes inclusos",
         requirementUnavailable: "Indisponível enquanto o módulo estrutural necessário estiver fora da composição.",
@@ -535,6 +537,7 @@
         previousTitle: "Módulo anterior: {reference}",
         nextTitle: "Módulo próximo: {reference}"
       }),
+      dimensionAxes: Object.freeze({ width: "largura", height: "altura", depth: "profundidade" }),
       stageNavigation: Object.freeze({ compactLabels: Object.freeze({ modules: "Módulos", finishes: "Acab.", services: "Serv.", summary: "Resumo" }) }),
       miniScene: Object.freeze({
         viewerLabel: "Visualização da cozinha",
