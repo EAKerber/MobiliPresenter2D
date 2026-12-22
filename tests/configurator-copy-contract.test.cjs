@@ -4,6 +4,18 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const catalog = require("../app/core/ui-copy.js").configurator;
 const source = fs.readFileSync(require.resolve("../app/app.js"), "utf8");
+
+test("literal runtime copy fallbacks match the shared pt-BR catalog", () => {
+  const shared = require("../app/core/ui-copy.js");
+  const calls = [...source.matchAll(/uiCopy\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)/g)];
+  assert.ok(calls.length > 0, "runtime copy calls must be inspected");
+  for (const [, keyLiteral, fallbackLiteral] of calls) {
+    const key = JSON.parse(keyLiteral);
+    const value = key.split(".").reduce((entry, part) => entry?.[part], shared);
+    assert.equal(typeof value, "string", key + " must resolve to text");
+    assert.equal(value, JSON.parse(fallbackLiteral), key);
+  }
+});
 test("configurator detail, selection, summary and custom stage preserve catalog fallbacks", () => {
   const calls = [...source.matchAll(/uiCopy\(("(?:[^"\\]|\\.)*"),\s*("(?:[^"\\]|\\.)*")\)/g)]
     .map(match => [JSON.parse(match[1]), JSON.parse(match[2])]);

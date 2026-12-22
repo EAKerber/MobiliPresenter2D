@@ -113,3 +113,35 @@ test("invalid publication candidates use public copy and never write", async () 
   assert.deepEqual(messages.at(-1), ["Hierarquia indisponível.", "error"]);
   assert.equal(writes, 0);
 });
+test("handle repair failures use bounded UI copy and never write", async () => {
+  const handlers = source.slice(source.indexOf('persistHandlesButton.addEventListener("click"'), source.indexOf("onAuthChange((_event, user)"));
+  for (const [plan, delta, expected] of [
+    [{ ok: false, code: "unsupported_source", message: "private diagnostic" }, null, "handlesRequireV3"],
+    [{ ok: false, code: "wrong_owner", message: "private diagnostic" }, null, "handlesPlanFallback"],
+    [{ ok: true, needed: true, candidate: {} }, { ok: false, message: "private diagnostic" }, "handlesDeltaFallback"]
+  ]) {
+    let handles, writes = 0;
+    const messages = [];
+    const original = { schemaVersion: "v3" };
+    const copy = new Proxy({}, { get: (_, key) => String(key) });
+    const ctx = {
+      persistHandlesButton: { addEventListener: (_, fn) => { handles = fn; } },
+      saveButton: { addEventListener: () => {} },
+      editorPublicationState: null, publishedSource: original, model: {},
+      configurationCore: { SCHEMA: "v3" }, hierarchyCore: { SCHEMA: "v5" },
+      publicationCopy: copy, saveMessage: {}, baselineHierarchyFor: () => ({}),
+      lockEditorForPublication: () => { ctx.editorPublicationState = {}; return true; },
+      unlockEditorAfterPublication: () => { ctx.editorPublicationState = null; },
+      isCurrentPublication: () => true,
+      fetch: async () => ({ ok: true, json: async () => original }),
+      handlesRepairPlan: () => plan,
+      legacyStageRepair: { verifyHandlesOnlyDelta: () => delta },
+      setMessage: (_, message, kind) => messages.push([message, kind]),
+      requestPublication: () => { writes++; throw Error("unexpected write"); }
+    };
+    vm.runInNewContext(source.slice(start, end) + "\n" + handlers, ctx);
+    await handles();
+    assert.deepEqual(messages.at(-1), [expected, "error"]);
+    assert.equal(writes, 0);
+  }
+});
