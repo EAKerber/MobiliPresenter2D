@@ -6,11 +6,15 @@ on:
     paths:
       - 'app/**'
       - 'netlify/functions/configuration.mjs'
+      - 'docs/architecture/css-01-uncertain-cases-2026-12-02.json'
+      - 'tests/css01-uncertainty-classification.test.mjs'
       - '.github/workflows/app-build-purity.yml'
   pull_request:
     paths:
       - 'app/**'
       - 'netlify/functions/configuration.mjs'
+      - 'docs/architecture/css-01-uncertain-cases-2026-12-02.json'
+      - 'tests/css01-uncertainty-classification.test.mjs'
       - '.github/workflows/app-build-purity.yml'
   workflow_dispatch:
 
@@ -46,6 +50,8 @@ jobs:
       - name: Test current app without historical rematerialization
         working-directory: app
         run: npm test
+      - name: Verify historical CSS uncertainty classification
+        run: node --test tests/css01-uncertainty-classification.test.mjs
       - name: Verify Configurator copy and accessible shell contracts
         run: node --test tests/configurator-copy-contract.test.cjs tests/configurator-static-copy.test.cjs
       - name: Verify tests do not rewrite tracked app sources
