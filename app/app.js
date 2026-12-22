@@ -197,8 +197,8 @@
     configurationCore.requirementsForEntity(
       scene, entityId, dynamicDependencies
     );
-  const rawSelectionIsActive = (id) => Object.hasOwn(state.visibilityByEntity, id) ? Boolean(state.visibilityByEntity[id]) : Boolean(state.globalSelections?.serviceIds?.includes(id));
-  const eventIsActive = (rule) => rawSelectionIsActive(rule.triggerId) === (rule.when === "enabled");
+  const eventIsActive = (rule) =>
+    configurationCore.isEventActive(state, rule);
   const eventOverrideForTarget = (id) => dynamicEvents.find((rule) => rule.action === "set-enabled" && rule.targetId === id && eventIsActive(rule));
   const eventAdjustedState = () => configurationCore.resolveEventState(scene, state, dynamicEvents, dynamicDependencies);
   const selectionIsActive = (id) => {
@@ -932,28 +932,28 @@
     const nominalProduct = hasNominalOverride
       ? { ...product, dimensions: { ...product.dimensions, nominalMm, display } }
       : product;
-    const events = dynamicEvents.filter((rule) => rule.targetId === product.entityId
-      && eventIsActive(rule)
-      && (rule.action === "set-dimension" || rule.action === "set-depth" && product.entityId === "module-07"));
-    if (!events.length) return nominalProduct;
-    const geometryMm = { ...product.dimensions.geometryMm };
-    const applied = [];
-    events.forEach((event) => {
-      const dimension = event.action === "set-depth" ? "depth" : event.dimension;
-      if (!["width", "height", "depth"].includes(dimension) || !Number.isFinite(nominalMm[dimension])) return;
-      nominalMm[dimension] = event.valueMm;
-      geometryMm[dimension] = event.valueMm;
-      applied.push({ dimension, valueMm: event.valueMm });
-    });
+    const {
+      nominalMm: effectiveNominal,
+      geometryMm,
+      applied
+    } = configurationCore.resolveDimensionEvents(
+      product.entityId,
+      nominalMm,
+      product.dimensions.geometryMm,
+      dynamicEvents,
+      state
+    );
+
     if (!applied.length) return nominalProduct;
+
     const labels = { width: "largura", height: "altura", depth: "profundidade" };
     const changes = applied.map(({ dimension, valueMm }) => `${labels[dimension]} ajustada para ${formatDimension(valueMm)} mm`).join("; ");
     return {
       ...product,
       dimensions: {
         ...product.dimensions,
-        display,
-        nominalMm,
+        display: `${displayOrder.map((axis) => formatDimension(effectiveNominal[axis])).join(" × ")} mm`,
+        nominalMm: effectiveNominal,
         geometryMm
       },
       configurationNote: `${changes[0].toLocaleUpperCase("pt-BR")}${changes.slice(1)} pela regra de configuração.`

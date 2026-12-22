@@ -414,6 +414,23 @@ assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "target", 
 assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "missing", requirementRules), []);
 assert.equal(JSON.stringify([requirementScene, requirementRules]), requirementSnapshot, "requirements must not mutate authored data");
 assert.ok(fs.readFileSync(path.join(projectRoot, "app.js"), "utf8").includes("configurationCore.requirementsForEntity("), "the configurator uses the shared requirements contract");
+const dimensionSource = { width: 800, height: 700, depth: 500 };
+const dimensionEvents = [
+  { targetId: "module-03", triggerId: "module-04", when: "enabled", action: "set-dimension", dimension: "width", valueMm: 1100 },
+  { targetId: "module-03", triggerId: "module-04", when: "disabled", action: "set-dimension", dimension: "height", valueMm: 900 },
+  { targetId: "module-07", triggerId: "module-04", when: "enabled", action: "set-depth", valueMm: 400 }
+];
+const dimensionState = { visibilityByEntity: { "module-04": true }, globalSelections: { serviceIds: [] } };
+const effectiveDimensions = settingsCore.resolveDimensionEvents("module-03", dimensionSource, dimensionSource, dimensionEvents, dimensionState);
+assert.deepEqual(effectiveDimensions.nominalMm, { width: 1100, height: 700, depth: 500 });
+assert.deepEqual(effectiveDimensions.geometryMm, effectiveDimensions.nominalMm);
+assert.deepEqual(effectiveDimensions.applied, [{ dimension: "width", valueMm: 1100 }]);
+assert.deepEqual(settingsCore.resolveDimensionEvents("module-07", dimensionSource, dimensionSource, dimensionEvents, dimensionState).nominalMm,
+  { width: 800, height: 700, depth: 400 });
+assert.deepEqual(dimensionSource, { width: 800, height: 700, depth: 500 }, "dimension events leave authored inputs unchanged");
+assert.ok(fs.readFileSync(path.join(projectRoot, "app.js"), "utf8").includes("configurationCore.resolveDimensionEvents("),
+  "the configurator uses the domain dimension projection");
+assert.ok(fs.readFileSync(path.join(projectRoot, "config/index.html"), "utf8").includes("requirements=1&amp;dimensions=1"), "dimension projection and consumer are cache-versioned");
 
 const eventResult = settingsCore.resolveEventState(scene, eventSourceState, [{ triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-04", enabled: false }], defaultSettings.dependencies);
 assert.equal(eventResult.visibilityByEntity["module-04"], false, "active events override the module state at runtime");

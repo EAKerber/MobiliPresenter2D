@@ -41,3 +41,7 @@ O Core resolve os requisitos diretos de uma entidade pela união ordenada dos re
 O teste do Core verifica ordem, deduplicação, isolamento entre entidades e ausência de mutação da entrada. Os testes existentes de eventos e visibilidade continuam cobrindo as transições. A revisão permanece parcial para as demais fronteiras e consumidores.
 
 A normalização V3 preserva agora os campos específicos de eventos tipados. Os testes verificam dimensão e ativação antes e depois da normalização e na projeção Buyer. A correção mantém o formato legado de profundidade e não altera o schema V5.
+
+## Eventos de dimensão e apresentação
+
+O Core resolve os eventos ativos sobre as dimensões nominais e geométricas, preservando os dados de entrada. O Configurador formata o resultado efetivo e apresenta a explicação do ajuste. O teste de navegador usa uma configuração sintética para conferir a medida e a explicação exibidas. O teste do Core cobre eventos ativos, inativos e a profundidade legada.
