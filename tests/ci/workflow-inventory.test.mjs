@@ -1,11 +1,12 @@
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildInventory, countDispatchOnlyWorkflows, definition } from '../../tools/ci/build-workflow-inventory.mjs';
+import { buildInventory, countDispatchOnlyWorkflows, definition, writeInventoryOutput } from '../../tools/ci/build-workflow-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -89,6 +90,10 @@ test('TST-001 pins stable development separately from the PR candidate', () => {
     'the checkout is the candidate tree, while the inventory separately reads the exact base SHA');
   assert(push.paths.includes('.github/workflows/**'));
   assert(push.paths.includes('tools/ci/build-workflow-inventory.mjs'));
+  for (const source of ['tools/ci/select-test-bundles.mjs', 'tools/ci/test-impact-bundles.json',
+    'tests/ci/workflow-inventory.test.mjs', 'tests/ci/test-impact-selector.test.mjs']) {
+    assert(push.paths.includes(source), 'development push must observe ' + source);
+  }
   assert.equal(workflow.events.some(({ name }) => name === 'workflow_dispatch'), false,
     'the development-only workflow must not advertise an inaccessible default-branch dispatch path');
 
@@ -202,15 +207,29 @@ jobs:
   }
 });
 
-test('the inventory job emits the exact JSON to readable logs and uniquely named artifacts', () => {
+test('inventory artifacts have bounded retention and logs contain only a receipt', () => {
   const workflow = readFileSync(path.join(root, '.github/workflows/development-test-impact-plan.yml'), 'utf8');
-  const occurrences = (text, literal) => text.split(literal).length - 1;
-  assert.equal(occurrences(workflow, 'BEGIN_TST001_INVENTORY_JSON'), 1);
-  assert.equal(occurrences(workflow, 'cat artifacts/tst-001-workflow-inventory.json'), 1);
-  assert.equal(occurrences(workflow, 'END_TST001_INVENTORY_JSON'), 1);
+  assert(!workflow.includes('cat artifacts/tst-001-workflow-inventory.json'));
   assert.match(workflow, /tst-001-workflow-inventory-\$\{\{ github\.event_name \}\}-\$\{\{ github\.run_id \}\}-\$\{\{ steps\.refs\.outputs\.development_sha \}\}/);
+  assert.match(workflow, /retention-days: 3/);
 });
 
+test('inventory output retains exact JSON while the receipt identifies its bytes', () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'tst001-receipt-'));
+  try {
+    const output = path.join(directory, 'inventory.json');
+    const expected = { schema: 'M2DTSTWorkflowInventory/2', commands: ['test'], label: 'Módulos' };
+    const receipt = writeInventoryOutput(output, expected);
+    const inventory = readFileSync(output);
+    assert.deepEqual(JSON.parse(inventory), expected);
+    assert.equal(receipt.schema, expected.schema);
+    assert.equal(receipt.bytes, inventory.length);
+    assert.equal(receipt.sha256, createHash('sha256').update(inventory).digest('hex'));
+    assert.deepEqual(Object.keys(receipt).sort(), ['bytes', 'schema', 'sha256']);
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
 
 test('glass browser test changes reach both push and pull request gates', () => {
   const workflow = readFileSync(path.join(root, '.github/workflows/mobile-browser.yml'), 'utf8');

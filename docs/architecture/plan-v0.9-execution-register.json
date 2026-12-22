@@ -3304,11 +3304,16 @@
       "planState": "in_progress",
       "reconciliation": "done",
       "local": "done",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "Product PR #1295; tests/ui-theme-browser.cjs; tests/admin-v5-save-browser.cjs",
+          "sha": "53b849c3c64c86878cffb5d1239a9a5489108ea0",
+          "detail": "Correção de contraste da confirmação de acesso integrada em development. Testes locais e gates da PR passaram. A promoção seletiva para main e o registro da issue #208 permanecem pendentes."
+        },
         {
           "source": "app/access/index.html; tests/ui-theme-browser.cjs; tests/admin-v5-save-browser.cjs; tests/viewer-base-price-browser-gate.mjs",
           "sha": "2fbb1eac9c6aeac04a209e89ec77cbdc5a6ed504",
