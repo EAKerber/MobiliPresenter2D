@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
-      "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+      "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "982411aa0e0eb60d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f",
+        "sourceSha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "5499ac1b7694314c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f",
+        "sourceSha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",
@@ -183,6 +183,20 @@
       "current": {
         "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
         "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "selectedCount": 2,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "current": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
       },
       "selectedCount": 2,
       "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
