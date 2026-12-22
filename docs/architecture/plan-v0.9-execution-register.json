@@ -2750,6 +2750,11 @@
           "source": "app/core/configuration.js; app/tools/test-core.js; app/tools/test-published-buyer-projection.js",
           "sha": "f991f6740aa7c27fe340127862e0940006b2a7ca",
           "detail": "A normaliza\u00e7\u00e3o legada preserva dimension e enabled conforme a a\u00e7\u00e3o. A regress\u00e3o reproduziu a perda de dimens\u00e3o e passou ap\u00f3s a corre\u00e7\u00e3o; o teste Buyer V3 comprova a preserva\u00e7\u00e3o na proje\u00e7\u00e3o. O formato legado set-depth permanece compat\u00edvel."
+        },
+        {
+          "source": "app/core/configuration.js; app/app.js; app/tools/test-core.js; tests/flow-layout-browser.cjs",
+          "sha": "44922160c5adbca2055af315d36796ff4f44bc22",
+          "detail": "A resolu\u00e7\u00e3o de eventos de dimens\u00e3o pertence ao Core. O Configurador formata as medidas efetivas depois da aplica\u00e7\u00e3o do evento e preserva a explica\u00e7\u00e3o. Testes de contrato cobrem ativa\u00e7\u00e3o, profundidade legada e imutabilidade. O gate de navegador cobre a medida exibida com fixture sint\u00e9tica."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
@@ -6069,6 +6074,11 @@
           "source": "app/core/configuration.js; app/tools/test-core.js; app/tools/test-published-buyer-projection.js",
           "sha": "f991f6740aa7c27fe340127862e0940006b2a7ca",
           "detail": "A normaliza\u00e7\u00e3o legada preserva dimension e enabled conforme a a\u00e7\u00e3o. A regress\u00e3o reproduziu a perda de dimens\u00e3o e passou ap\u00f3s a corre\u00e7\u00e3o; o teste Buyer V3 comprova a preserva\u00e7\u00e3o na proje\u00e7\u00e3o. O formato legado set-depth permanece compat\u00edvel."
+        },
+        {
+          "source": "app/core/configuration.js; app/app.js; app/tools/test-core.js; tests/flow-layout-browser.cjs",
+          "sha": "44922160c5adbca2055af315d36796ff4f44bc22",
+          "detail": "A resolu\u00e7\u00e3o de eventos de dimens\u00e3o pertence ao Core. O Configurador formata as medidas efetivas depois da aplica\u00e7\u00e3o do evento e preserva a explica\u00e7\u00e3o. Testes de contrato cobrem ativa\u00e7\u00e3o, profundidade legada e imutabilidade. O gate de navegador cobre a medida exibida com fixture sint\u00e9tica."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
