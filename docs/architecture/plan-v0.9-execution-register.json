@@ -5838,6 +5838,11 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "d99a8fbf793d1e73f4dc6380df5a5697fb335149",
           "detail": "O Configurador preserva o foco de teclado ao reconstruir controles de acabamento global e local, pedra e serviços. O teste local com V5 sintética reproduziu a perda de foco global antes da correção e verificou os controles depois, incluindo puxadores. A seleção mantém seu escopo. A homologação visual e assistiva dos demais contextos permanece separada."
+        },
+        {
+          "source": "tests/flow-layout-browser.cjs",
+          "sha": "b3fc7912f9d22b5d08b02add7944903bdcb14d40",
+          "detail": "A fixture V5 local rastreia os proprietários de selection-list, detail-panel, toggle-list e action-list, com visibilidade e área computadas nos três perfis. A prova existente cobre os controles de escolha e o teste Buyer verifica a separação entre amostras globais e locais. A revisão hospedada permanece independente."
         }
       ],
       "nextAction": "Verificar os componentes e perfis ainda sem prova contextual de apresentação, incluindo estados desabilitados e transições. Preservar escolhas, persistência e preço; promover a prova CSSOM seletivamente após o gate do head."
