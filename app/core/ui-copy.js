@@ -13,6 +13,34 @@
       homeLinkAriaLabel: "Casa em Módulos, início",
       logoAlt: "Casa em Módulos"
     }),
+    accessPages: Object.freeze({
+      confirmation: Object.freeze({
+        title: "Acesso ao configurador | Casa em Módulos",
+        pageName: "Confirmar acesso",
+        heading: "Confirmar acesso ao configurador",
+        intro: "O link recebido por email vale por 3 horas e pode ser usado uma única vez. Confirme abaixo para abrir o configurador.",
+        confirm: "Confirmar e continuar",
+        waiting: "Aguardando confirmação do link.",
+        back: "Voltar ao início"
+      }),
+      management: Object.freeze({
+        title: "Gerenciar acessos | Casa em Módulos",
+        pageName: "Gerenciar acessos",
+        eyebrow: "Acesso do configurador",
+        heading: "Gerenciar convites temporários",
+        intro: "Envie um link de acesso individual, válido por três horas e com resgate único. Somente contas internas com papel admin ou staff podem usar esta página.",
+        loginHeading: "Entrar com Netlify Identity",
+        email: "Email",
+        password: "Senha",
+        login: "Entrar",
+        deniedHeading: "Acesso restrito",
+        denied: "Esta conta não tem o papel admin ou staff.",
+        recipient: "Email do destinatário",
+        send: "Enviar link de acesso",
+        recent: "Acessos recentes",
+        refresh: "Atualizar"
+      })
+    }),
     accessManagement: Object.freeze({
       empty: "Nenhum acesso registrado.",
       revoked: "Revogado",

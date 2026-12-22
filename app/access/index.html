@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="theme-color" content="#f7f5f2">
-  <title>Acesso ao configurador | Casa em Módulos</title>
+  <title data-access-copy="accessPages.confirmation.title">Acesso ao configurador | Casa em Módulos</title>
   <link rel="stylesheet" href="/public-theme.css">
   <link rel="stylesheet" href="/ui-theme.css?v=private-header-nav005-v2">
   <style>
@@ -23,7 +23,7 @@
 </head>
 <body class="access-page">
   <header class="private-header access-private-header" data-private-header>
-    <a class="private-header__brand" href="/" aria-label="Casa em Módulos, início"><img data-brand-variant data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png" width="380" height="136" alt="Casa em Módulos"><span class="private-header__page-name">Confirmar acesso</span></a>
+    <a class="private-header__brand" href="/" aria-label="Casa em Módulos, início"><img data-brand-variant data-src-light="/branding/logo-light-380.png" data-src-dark="/branding/logo-dark-380.png" src="/branding/logo-light-380.png" width="380" height="136" alt="Casa em Módulos"><span class="private-header__page-name" data-access-copy="accessPages.confirmation.pageName">Confirmar acesso</span></a>
     <div class="admin-topbar__actions private-header__actions">
       <button class="private-menu-toggle" style="order:3" type="button" data-private-menu-toggle aria-expanded="false" aria-controls="privateMenu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
       <nav id="privateMenu" class="private-menu" data-private-menu aria-label="Menu do site" hidden>
@@ -37,13 +37,14 @@
   </header>
   <main>
     <p class="eyebrow">Casa em Módulos</p>
-    <h1>Confirmar acesso ao configurador</h1>
-    <p>O link recebido por email vale por 3 horas e pode ser usado uma única vez. Confirme abaixo para abrir o configurador.</p>
-    <button id="confirmAccess" type="button" hidden>Confirmar e continuar</button>
-    <p id="accessStatus" role="status" aria-live="polite">Aguardando confirmação do link.</p>
+    <h1 data-access-copy="accessPages.confirmation.heading">Confirmar acesso ao configurador</h1>
+    <p data-access-copy="accessPages.confirmation.intro">O link recebido por email vale por 3 horas e pode ser usado uma única vez. Confirme abaixo para abrir o configurador.</p>
+    <button id="confirmAccess" type="button" hidden data-access-copy="accessPages.confirmation.confirm">Confirmar e continuar</button>
+    <p id="accessStatus" role="status" aria-live="polite" data-access-copy="accessPages.confirmation.waiting">Aguardando confirmação do link.</p>
     <noscript><style>#accessStatus { display: none !important; }</style><p>Ative o JavaScript para confirmar este acesso.</p></noscript>
-    <a class="back" href="/">Voltar ao início</a>
+    <a class="back" href="/" data-access-copy="accessPages.confirmation.back">Voltar ao início</a>
   </main>
+  <script src="/access/static-copy.js?v=1"></script>
   <script type="module" src="/core/private-navigation.bundle.js?v=private-menu-session-v3"></script>
   <script src="/access/access.js?v=loc006-confirmation-2" defer></script>
 </body>

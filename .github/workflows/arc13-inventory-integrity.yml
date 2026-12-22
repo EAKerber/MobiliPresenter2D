@@ -21,6 +21,7 @@ on:
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tests/configurator-copy-contract.test.cjs'
+      - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
@@ -45,6 +46,7 @@ on:
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tests/configurator-copy-contract.test.cjs'
+      - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/technical-drawings-copy.test.cjs'
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
@@ -78,6 +80,7 @@ jobs:
           node --test tests/technical-drawings-copy.test.cjs
           node --test tests/public-image-fallback.test.mjs
           node --test tests/configurator-copy-contract.test.cjs
+          node --test tests/ci/access-static-copy.test.mjs
       - name: Confirm the generated report remains tracked
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Verify authoritative static-page source and catalog contracts
