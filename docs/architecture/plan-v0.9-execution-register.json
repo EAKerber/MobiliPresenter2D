@@ -8203,12 +8203,12 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "done",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50817387371",
@@ -8265,9 +8265,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50831352013",
           "sha": "11f2fc263d94562d9cd51971e0a184a126dd8baa",
           "detail": "A higiene da #1164 removeu a ref autorizada com readback confirmado, mas falhou ao criar o marcador final applied. Os marcadores anteriores permanecem. A correção candidata repete uma vez somente após leitura confirmar ausência, preserva conflitos e grava o recibo de exclusão verificada mesmo se o marcador final falhar. 104 testes locais passaram; falta observar a execução hospedada do executor atualizado."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1265",
+          "sha": "9657f1af5dc2713104cf7364e7ae5a69ddb88a6d",
+          "detail": "The bounded marker retry and verified-deletion receipt fix are integrated in main and match development. All 106 local hygiene tests and exact-head CI passed. Hosted post-merge run 51084712715 returned DELETED, readback PASS and no unrelated ref drift for the exact PR head. Historical batches and unrelated refs remain preserved."
         }
       ],
-      "nextAction": "Verificar o próximo recibo pós-merge e manter a série histórica inativa sob revisão própria."
+      "nextAction": "Preserve consumed batch provenance and exact-SHA guards. Continue routine readback through the authorized hygiene workflow."
     },
     {
       "order": 118,
