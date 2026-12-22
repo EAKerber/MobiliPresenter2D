@@ -21,17 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve scene source and test anchors for atomic mask preflight.",
+    "scope": "Preserve Viewer startup and persisted-page lifecycle source anchors.",
     "previousPins": {
-      "app/core/scene-component.js": "85251769d22479db4fb87ef98bfe887b0a78f95e",
-      "app/viewer/scene-adapters.test.mjs": "a8e6b30710770463daad244202161714c82f2c24"
+      "app/viewer/viewer.js": "96b888c6748300955ec481c2f84c0992f0dc6064"
     },
     "currentPins": {
-      "app/core/scene-component.js": "f607a8bd5bd5391319be9e705b9adc0adb076480",
-      "app/viewer/scene-adapters.test.mjs": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+      "app/viewer/viewer.js": "45fedc0b53af33dc3166fd1fe4682bccb47c4499",
+      "tests/ci/viewer-price-wire-contract.test.cjs": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2",
+      ".github/workflows/viewer-base-price-contract-gate.yml": "ea4848988b320153175c9938b081684d7d5defe0"
     },
-    "sourceCommit": "d76024bc8575b7002fc572b4114fae1d47a6974d",
-    "validation": "Core scene and 23 Viewer adapter tests pass, including missing later masks and unchanged prior state. All 13 reviewed overlays validate."
+    "sourceCommit": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
+    "validation": "Published Viewer startup failure releases the mounted scene; the regression fails on the previous source. Viewer adapter and wire tests pass."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -111,7 +111,7 @@
         },
         {
           "path": "app/viewer/viewer.js",
-          "blobSha": "96b888c6748300955ec481c2f84c0992f0dc6064"
+          "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
         }
       ],
       "consumers": [
@@ -230,7 +230,7 @@
             },
             {
               "path": "app/viewer/viewer.js",
-              "blobSha": "96b888c6748300955ec481c2f84c0992f0dc6064"
+              "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
             }
           ],
           "assertions": [
@@ -272,7 +272,7 @@
         },
         {
           "path": "app/viewer/viewer.js",
-          "blobSha": "96b888c6748300955ec481c2f84c0992f0dc6064"
+          "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
         }
       ],
       "tests": [
@@ -527,6 +527,10 @@
         {
           "path": "app/viewer/scene-adapters.js",
           "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+        },
+        {
+          "path": "app/viewer/viewer.js",
+          "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
         }
       ],
       "consumers": [
@@ -543,17 +547,25 @@
         {
           "path": "app/viewer/scene-adapters.test.mjs",
           "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+        },
+        {
+          "path": "tests/ci/viewer-price-wire-contract.test.cjs",
+          "blobSha": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2"
         }
       ],
       "workflows": [
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
           "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        },
+        {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
         }
       ],
       "state": "partial",
-      "gap": "Viewer adapter protects repeat mount and test asserts one global keydown listener. Caller teardown and lifecycle classification across prioritized controllers are not established.",
-      "next": "Verify actual Viewer stage lifetime; record static page lifetime if no teardown exists, otherwise add narrow teardown assertion.",
+      "gap": "Viewer releases its scene on persisted pagehide and failed startup, with keyboard teardown and fresh publication on restoration. Other prioritized controller lifetimes remain to be classified.",
+      "next": "Preserve Viewer teardown coverage and classify remaining prioritized controllers by actual lifetime.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
     },
@@ -903,7 +915,7 @@
         },
         {
           "path": "app/viewer/viewer.js",
-          "blobSha": "96b888c6748300955ec481c2f84c0992f0dc6064"
+          "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
         },
         {
           "path": "app/admin/admin.js",
@@ -1014,7 +1026,7 @@
             {
               "role": "Rendered Viewer price",
               "path": "app/viewer/viewer.js",
-              "blobSha": "96b888c6748300955ec481c2f84c0992f0dc6064"
+              "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
             }
           ],
           "assertions": [
@@ -1399,7 +1411,7 @@
         },
         {
           "path": "app/viewer/viewer.js",
-          "blobSha": "96b888c6748300955ec481c2f84c0992f0dc6064"
+          "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
         },
         {
           "path": "app/core/ui-copy.js",
@@ -1856,6 +1868,19 @@
       },
       "sourceCommit": "94e728111523569f82f75550cd4fa84386a382ca",
       "validation": "All 1085 occurrence identities remain unchanged; 13 reviewed overlays and Admin feedback tests pass."
+    },
+    {
+      "scope": "Preserve scene source and test anchors for atomic mask preflight.",
+      "previousPins": {
+        "app/core/scene-component.js": "85251769d22479db4fb87ef98bfe887b0a78f95e",
+        "app/viewer/scene-adapters.test.mjs": "a8e6b30710770463daad244202161714c82f2c24"
+      },
+      "currentPins": {
+        "app/core/scene-component.js": "f607a8bd5bd5391319be9e705b9adc0adb076480",
+        "app/viewer/scene-adapters.test.mjs": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+      },
+      "sourceCommit": "d76024bc8575b7002fc572b4114fae1d47a6974d",
+      "validation": "Core scene and 23 Viewer adapter tests pass, including missing later masks and unchanged prior state. All 13 reviewed overlays validate."
     }
   ]
 }

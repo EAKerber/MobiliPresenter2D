@@ -490,6 +490,11 @@
           "source": ".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs",
           "sha": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
           "detail": "O workflow agora aciona em PR e push de development quando somente a matriz muda. Testes de alcance e os 80 ou mais pins da matriz passaram localmente. Os recibos hist\u00f3ricos permanecem no SHA original."
+        },
+        {
+          "source": "app/viewer/viewer.js; tests/ci/viewer-price-wire-contract.test.cjs; MD-002 ARC-06",
+          "sha": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
+          "detail": "O Viewer libera a cena parcialmente montada quando a inicialização falha e no pagehide persistido. A regressão falha na origem e passa na candidata. A matriz ARC-06 identifica o consumidor, o teste e o gate existentes; demais ciclos de vida continuam em revisão."
         }
       ],
       "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
@@ -6178,6 +6183,11 @@
           "source": "app/core/scene-component.js; app/viewer/scene-adapters.test.mjs",
           "sha": "d76024bc8575b7002fc572b4114fae1d47a6974d",
           "detail": "Scene rendering and finish updates preflight every required mask before modifying the existing scene. Regression tests cover a missing later structure or finish mask without partial writes. Core and 23 Viewer tests pass; 13 ARC-13 overlays validate. Hosted checks remain separate."
+        },
+        {
+          "source": "app/viewer/viewer.js; tests/ci/viewer-price-wire-contract.test.cjs",
+          "sha": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
+          "detail": "A falha de inicialização do Viewer libera os recursos da cena já montada. A prova local cobre a falha após montagem; o teste do adaptador cobre a remoção do listener de teclado. Demais estados contextuais permanecem separados."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
