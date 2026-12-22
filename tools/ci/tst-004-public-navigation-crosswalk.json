@@ -6,56 +6,56 @@
   "slice": "public-navigation",
   "scopeLimit": "This slice maps the 124-scenario public navigation browser assertions and the separate 20-case Viewer depth-2 contract to their exact current workflow routes at the pinned main and development refs. It does not map every setup/static command in those workflows or complete TST-004. The development workflow also has a separate 62-case WebKit run against the immutable Deploy Preview for the exact pull-request head. Development excludes only the generated primary-page manifest because ARC-13 validates that exact file; all other generated paths remain included.",
   "sourcePin": {
-    "mainSha": "19f6e2f6a257767af4833988950d3b04b8542f6a",
-    "developmentSha": "71d3bd77fe10cb01ee97fc41ce49f20108a622b9",
-    "developmentTree": "f42b8ac2371caeab9a8542ecf2779b92c322e498",
+    "mainSha": "e7edd0a7f80babdbdce45752ab03e19407be29c9",
+    "developmentSha": "1095d5d5dc37002065e13e664d02e7426164d73a",
+    "developmentTree": "66c730dbf7c2d88cd9dd18305ac48ea83468ba7b",
     "files": {
       "mainNavigationWorkflow": {
         "path": ".github/workflows/nav005-public-header-browser.yml",
-        "blobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48"
+        "blobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6"
       },
       "developmentNavigationWorkflow": {
         "path": ".github/workflows/development-public-navigation-semantic.yml",
-        "blobSha": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
+        "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
       },
       "developmentNav005Workflow": {
         "path": ".github/workflows/nav005-public-header-browser.yml",
-        "blobSha": "716ab468150d9e2a5455a7fc2153bb4940a5eb52"
+        "blobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6"
       },
       "browserAssertionsMain": {
         "path": "tests/ci/public-navigation-semantic-browser.mjs",
-        "blobSha": "89df67df3b8abcf79d08219fe211328f56d451c4"
+        "blobSha": "47afd443abd0c8e40cf632b3b09a6b6219865737"
       },
       "browserAssertionsDevelopment": {
         "path": "tests/ci/public-navigation-semantic-browser.mjs",
-        "blobSha": "c5dcef1a19e0073d0ba084b1d33212d3ee091f53"
+        "blobSha": "81751e23010a35c54fbf20ce9e2dd676a7efec8c"
       },
       "viewerDepth2Assertions": {
         "path": "tests/viewer-secondary-header-browser-gate.mjs",
-        "blobSha": "e57e22a97d6821812c606a327e43e934ebf97bdc"
+        "blobSha": "313a131e6001814cb06e49dc4e1ffb54c59b403f"
       },
       "developmentImpactMap": {
         "path": "tools/ci/test-impact-bundles.json",
-        "blobSha": "45031905f6456dcb173b0bd48f3e04cd5ff44fef"
+        "blobSha": "6cfefd9ada3e5096620089509ce90ae379ad6293"
       },
       "developmentWorkflow": {
         "path": ".github/workflows/development-public-navigation-semantic.yml",
-        "blobSha": "52c1b7f2319359382186db51ede4c6bc158f7fdc"
+        "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
       },
       "productionWorkflow": {
         "path": ".github/workflows/nav005-public-header-browser.yml",
-        "blobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48"
+        "blobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6"
       },
       "browserAssertions": {
         "path": "tests/ci/public-navigation-semantic-browser.mjs",
-        "blobSha": "c5dcef1a19e0073d0ba084b1d33212d3ee091f53"
+        "blobSha": "81751e23010a35c54fbf20ce9e2dd676a7efec8c"
       },
       "impactMap": {
         "path": "tools/ci/test-impact-bundles.json",
-        "blobSha": "45031905f6456dcb173b0bd48f3e04cd5ff44fef"
+        "blobSha": "6cfefd9ada3e5096620089509ce90ae379ad6293"
       }
     },
-    "mainTree": "5cf154ab8a764b2b7622062e072406cca18e92ed"
+    "mainTree": "f87900780095f7516aed1050d974d9c3a90aab8f"
   },
   "scenarioModel": {
     "count": 124,
@@ -101,6 +101,24 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "app/how-it-works/**",
+            "app/about/**",
+            "app/core/browser-compat.js",
+            "app/core/scene-component.css",
+            "app/core/scene-component.js",
+            "app/core/scene-geometry.js",
+            "app/core/state.js",
+            "app/core/visibility.js",
+            "app/core/validation.js",
+            "app/core/finishes.js",
+            "app/data/scene-data.js",
+            "app/data/catalog-data.js",
+            "app/data/mask-data.js",
+            "tests/ci/nav005-trigger-contract.test.cjs",
+            "app/landing/**",
+            "app/viewer/**",
+            "app/core/technical-drawings.js",
+            "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
@@ -139,6 +157,24 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "app/how-it-works/**",
+            "app/about/**",
+            "app/core/browser-compat.js",
+            "app/core/scene-component.css",
+            "app/core/scene-component.js",
+            "app/core/scene-geometry.js",
+            "app/core/state.js",
+            "app/core/visibility.js",
+            "app/core/validation.js",
+            "app/core/finishes.js",
+            "app/data/scene-data.js",
+            "app/data/catalog-data.js",
+            "app/data/mask-data.js",
+            "tests/ci/nav005-trigger-contract.test.cjs",
+            "app/landing/**",
+            "app/viewer/**",
+            "app/core/technical-drawings.js",
+            "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
@@ -201,31 +237,43 @@
             "app/about/index.html",
             "app/how-it-works/**",
             "app/index.html",
-            "app/landing/**",
-            "app/viewer/index.html",
-            "app/about/about.js",
-            "app/about/about.css",
-            "app/core/ui-copy.js",
-            "app/core/ui-theme.js",
             "app/public-theme.css",
             "app/ui-theme.css",
-            "app/viewer/viewer.css",
+            "app/about/**",
+            "app/core/browser-compat.js",
+            "app/core/scene-component.css",
+            "app/core/scene-component.js",
+            "app/core/scene-geometry.js",
+            "app/core/state.js",
+            "app/core/visibility.js",
+            "app/core/validation.js",
+            "app/core/finishes.js",
+            "app/data/scene-data.js",
+            "app/data/catalog-data.js",
+            "app/data/mask-data.js",
+            "tests/ci/nav005-trigger-contract.test.cjs",
+            "app/landing/**",
+            "app/viewer/**",
+            "app/core/ui-copy.js",
+            "app/core/ui-theme.js",
+            "app/core/technical-drawings.js",
             "architecture/fragments/**",
             "architecture/pages/**",
             "scripts/compile-primary-pages.mjs",
             "tests/arc03c-source-authority.test.mjs",
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "tests/viewer-secondary-header-browser-gate.mjs",
             ".github/workflows/nav005-public-header-browser.yml"
           ]
         }
       },
-      "workflowBlobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+      "workflowBlobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6",
       "additionalSteps": [
         {
           "step": "Verify Viewer secondary-header depth-2 contract",
           "command": "node tests/viewer-secondary-header-browser-gate.mjs",
           "condition": null,
-          "sourceBlobSha": "e57e22a97d6821812c606a327e43e934ebf97bdc"
+          "sourceBlobSha": "930455c18788235d23c3fd3d61490e2eff14fd48"
         }
       ]
     },
@@ -246,6 +294,24 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "app/how-it-works/**",
+            "app/about/**",
+            "app/core/browser-compat.js",
+            "app/core/scene-component.css",
+            "app/core/scene-component.js",
+            "app/core/scene-geometry.js",
+            "app/core/state.js",
+            "app/core/visibility.js",
+            "app/core/validation.js",
+            "app/core/finishes.js",
+            "app/data/scene-data.js",
+            "app/data/catalog-data.js",
+            "app/data/mask-data.js",
+            "tests/ci/nav005-trigger-contract.test.cjs",
+            "app/landing/**",
+            "app/viewer/**",
+            "app/core/technical-drawings.js",
+            "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
@@ -284,6 +350,24 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
+            "app/how-it-works/**",
+            "app/about/**",
+            "app/core/browser-compat.js",
+            "app/core/scene-component.css",
+            "app/core/scene-component.js",
+            "app/core/scene-geometry.js",
+            "app/core/state.js",
+            "app/core/visibility.js",
+            "app/core/validation.js",
+            "app/core/finishes.js",
+            "app/data/scene-data.js",
+            "app/data/catalog-data.js",
+            "app/data/mask-data.js",
+            "tests/ci/nav005-trigger-contract.test.cjs",
+            "app/landing/**",
+            "app/viewer/**",
+            "app/core/technical-drawings.js",
+            "tests/viewer-secondary-header-browser-gate.mjs",
             "tests/ci/resolve-exact-netlify-preview.mjs",
             ".github/workflows/development-public-navigation-semantic.yml",
             ".github/workflows/nav005-public-header-browser.yml",
@@ -517,7 +601,7 @@
       {
         "ref": "main",
         "workflow": ".github/workflows/nav005-public-header-browser.yml",
-        "workflowBlobSha": "a9f4b16b2fe61058233a88d6c7d326035cec8a48",
+        "workflowBlobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6",
         "job": "public-header-browser",
         "step": "node tests/viewer-secondary-header-browser-gate.mjs",
         "trigger": "Same main PR workflow trigger and path filters as the 124-case suite."

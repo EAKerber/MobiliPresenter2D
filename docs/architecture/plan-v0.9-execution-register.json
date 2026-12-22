@@ -3595,12 +3595,12 @@
       "chapter": "VI",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
@@ -3626,9 +3626,14 @@
           "source": "app/landing/header-menu.js; tests/ui-theme-contract.cjs; tests/home-hero-phone-geometry-browser.cjs; docs/architecture/cmp-018-controller-lifecycle.md",
           "sha": "8a6418aefd930617fff3f8b45050a9a2d029bee6",
           "detail": "The current public menu works without matchMedia, with fallback and normal-mode tests. Local Chromium verifies editorial panel selection, closing and row placement at mobile and desktop widths, alongside current Home video and carousel lifecycle tests. Selective recovery from draft #1183 preserves newer runtime code. Real assistive review remains separate."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1267",
+          "sha": "e7edd0a7f80babdbdce45752ab03e19407be29c9",
+          "detail": "The main NAV gate passed 124 public-navigation and 20 Viewer scenarios in Chromium and WebKit. The trigger contract now covers the shared theme, navigation and Viewer sources. The development gate uses the same source coverage and tests both PR and push paths. Human zoom and visual approval remain separate under CMP-004."
         }
       ],
-      "nextAction": "Manter o bundle existente e a nova prova de zoom real; os gates exatos passaram. Manter parcial até homologação humana explícita nos três percursos e concluir a reconciliação do DoD; não duplicar cenários já cobertos."
+      "nextAction": "Preserve the source-trigger contract and the two-engine navigation suite. Track human visual approval separately in CMP-004."
     },
     {
       "order": 57,

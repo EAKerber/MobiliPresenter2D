@@ -1,0 +1,42 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const root = path.resolve(__dirname, "../..");
+const workflow = fs.readFileSync(path.join(root, ".github/workflows/nav005-public-header-browser.yml"), "utf8");
+const paths = [...workflow.split("    paths:")[1].split("permissions:")[0].matchAll(/^\s*- '([^']+)'/gm)].map(match => match[1]);
+const covers = file => paths.some(pattern => pattern.endsWith("/**")
+  ? file.startsWith(pattern.slice(0, -2)) : file === pattern);
+
+test("public navigation and Viewer regression sources trigger the browser gate", () => {
+  const sources = [
+    "app/index.html", "app/about/index.html", "app/about/about.js", "app/about/about.css",
+    "app/how-it-works/index.html", "app/how-it-works/how-it-works.js",
+    "app/landing/header-menu.js", "app/landing/landing.css", "app/core/ui-copy.js",
+    "app/core/ui-theme.js", "app/public-theme.css", "app/ui-theme.css",
+    "app/viewer/index.html", "app/viewer/viewer.js", "app/viewer/viewer.css",
+    "app/viewer/scene-adapters.js", "app/core/scene-component.js", "app/core/scene-component.css",
+    "app/core/scene-geometry.js", "app/data/catalog-data.js", "app/data/scene-data.js",
+    "tests/ci/public-navigation-semantic-browser.mjs", "tests/viewer-secondary-header-browser-gate.mjs",
+    "tests/ci/nav005-trigger-contract.test.cjs"
+  ];
+  for (const source of sources) assert.ok(covers(source), "Missing browser gate trigger: " + source);
+  assert.ok(workflow.includes("node --test tests/ci/nav005-trigger-contract.test.cjs"));
+});
+
+const developmentWorkflow = path.join(root, ".github/workflows/development-public-navigation-semantic.yml");
+if (fs.existsSync(developmentWorkflow)) {
+  test("development navigation also triggers for the shared browser sources", () => {
+    const source = fs.readFileSync(developmentWorkflow, "utf8");
+    const pr = source.split("  pull_request:")[1].split("  push:")[0];
+    const push = source.split("  push:")[1].split("  workflow_dispatch:")[0];
+    for (const pattern of paths) {
+      assert.ok(pr.includes("'" + pattern + "'"), "Missing development PR trigger: " + pattern);
+      assert.ok(push.includes("'" + pattern + "'"), "Missing development push trigger: " + pattern);
+    }
+    assert.ok(pr.includes("'app/public-theme.css'"));
+    assert.ok(push.includes("'app/public-theme.css'"));
+  });
+}
