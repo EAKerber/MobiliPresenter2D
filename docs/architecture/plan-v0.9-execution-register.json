@@ -3458,11 +3458,11 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product primary-page compiler, generated manifest and exact-head gates of #605/#606",
@@ -3478,9 +3478,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Source authority test executes through the ARC13 gate and NAV browser; generated provenance and HTML match authorial sources, negative slot/schema/link/drift fixtures pass, new isolated --build preserves all four private shell bytes. Viewer independently authored with catalog compilation only. Actual Netlify build definition invokes the compiler. #608 previous main promotion and exact production deploy were verified. New private-shell regression and future main-bound gate definitions remain development-only."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51020640750; tests/arc03c-source-authority.test.mjs; app/viewer/scene-adapters.test.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "Os 12 testes locais de autoridade, drift e isolamento passaram na árvore da main. A compilação preserva os consumidores independentes. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "DoD met for the development buffer. Follow README authoring/sync/check convention; preserve generated artifact readback and Viewer independence. Selective main promotion deferred."
+      "nextAction": "Preserve a fonte autoral das três páginas e o isolamento do Viewer. Revalidar drift quando a fonte mudar."
     },
     {
       "order": 53,
@@ -3490,11 +3495,11 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
@@ -3505,9 +3510,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. Three primary route consumers load the same controller once; source-ownership guard excludes editorial controllers; keyboard/pointer/Escape/CTA focus/reflow and route-specific interactions pass. Added carousel regression reproduced a real WebKit pagination mismatch (run 46224608419, scroll offset 603 vs extent 1220 while last card visible); removed mobile track width:max-content, retained flex basis and both-engine page/visibility/indicator assertions."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51020640750; tests/arc03c-source-authority.test.mjs; app/viewer/scene-adapters.test.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "Os 62 cenários Chromium locais passaram. O run 51020640750 passou Chromium/WebKit no head eef08a1. Os fontes públicos, controlador e teste são idênticos aos da main atual. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "DoD met on development. Preserve controller and independent editorial interactions; defer main promotion and cache version review."
+      "nextAction": "Preserve o controlador único dos três menus públicos e seus testes de navegação."
     },
     {
       "order": 54,
@@ -3623,11 +3633,11 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Exact refs main@a2630b15ead5d6d0fa3cf50d616fb906c638592b development@98e782858da04ede0ef5bcb094d6fb0ee1e03df8; canonical plan and current source/consumer audit",
@@ -3638,9 +3648,14 @@
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
           "sha": "636c84e9b3d9e05735aa2ea2633a17906de62462",
           "detail": "PR #612 exact head 60742d0de63cafed2e609e1908d9e692129e5e06, merged tree 65e50a0429c811105cf3bbc71fd925d9bc1f84e6 integrated in development at 636c84e9b3d9e05735aa2ea2633a17906de62462. All 13 distinct PR workflows passed (14 runs), including NAV gate 46224796491, Viewer gate 46224796554, ARC13 46224796552 and impact gate 46224796467. The 20-case depth-2 Viewer matrix and additional Viewer copy/fallback/selection checks pass. Current DOM and visual order logo left, Ambientes/theme/menu right, no aria-current, single header/controller, 320–1366 widths and both palettes are proven; shared source paths now trigger the separate gate. Main remains unchanged."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51020640750; tests/arc03c-source-authority.test.mjs; app/viewer/scene-adapters.test.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "Os cenários do Viewer passaram no Chromium local e no gate Chromium/WebKit 51020640750. Os fontes relevantes são idênticos aos do head validado. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "DoD met for development's branch-target. Retain independent Viewer header and explicit publication/approval scope."
+      "nextAction": "Preserve o header secundário do Viewer e sua semântica própria. Revalidar quando o consumidor mudar."
     },
     {
       "order": 58,
@@ -5940,19 +5955,24 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product PR #930; exact-head Viewer base-price contract 48205275857 and development impact/inventory 48205275979; prior NAV005 #905",
           "sha": "70cf4a5fc7e61f04fb8a6565a1d64cbd7bc4ad75",
           "detail": "O carregador valida exclusivamente /api/public-modules e o adapter combina projeção pública allowlisted com geometria/catálogo físico; viewer.js conserva quatro renderers locais, paginação e seleção, technical-views usa primitivas compartilhadas de desenho e scene-adapters usa a cena compartilhada. Sem dependência do Admin ou app.js, sem cálculo comercial local. Chromium/WebKit: 24/24 composições responsivas e preço, 2/2 consumidores, 2/2 deep links ocultos, 2/2 não publicados, 12/12 rejeições públicas, 2/2 navegações móveis e 4/4 estados de visibilidade. Cobertura nova inclui CSSOM das quatro áreas, teclado, scroll com reduced motion, reinício de paginação, conteúdo autoral, seleção inicial por dados e projeção válida sem módulos visíveis; requisições de API limitadas ao endpoint público. Provas complementares NAV005 em 77f501b89a01d106997e0394bdc79c52fae37284 (47727594339/47731883580): 27 de 28 inputs idênticos no development base; diferença em ui-theme.js é restrita ao header privado Configurator. Main tem contrato e primitivas parciais, mas adapter, shell, renderer, CSS e gates divergem. Sem mudança de runtime, sem prova hospedada ou homologação visual integral."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51020640750; tests/arc03c-source-authority.test.mjs; app/viewer/scene-adapters.test.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "Os testes de adapters, DTO, endpoint público e autoridade passaram na main. Os renderers mantêm a projeção pública e não dependem do Admin. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "DoD satisfeito no destino development mediante integração e readback do pacote #930; manter responsabilidades dos renderers em app/viewer/INTEGRATION.md e repetir os gates pertinentes quando os consumidores mudarem. Promoção seletiva para main e validação hospedada permanecem separadas."
+      "nextAction": "Preserve os renderers independentes do Viewer e a projeção pública. Revalidar quando seus contratos mudarem."
     },
     {
       "order": 91,
