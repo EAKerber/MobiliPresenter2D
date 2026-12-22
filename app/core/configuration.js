@@ -136,10 +136,7 @@
       globalSelections: { ...state.globalSelections, serviceIds: [...(state.globalSelections?.serviceIds || [])] }
     };
     const rawIsActive = (id) => Object.hasOwn(state.visibilityByEntity, id) ? Boolean(state.visibilityByEntity[id]) : Boolean(state.globalSelections?.serviceIds?.includes(id));
-    const requirements = (id) => [...new Set([
-      ...(scene.entities.find((entity) => entity.id === id)?.requiresVisibleIds || []),
-      ...dependencies.filter((rule) => rule.dependentId === id).flatMap((rule) => rule.requires)
-    ])];
+    const requirements = (id) => requirementsForEntity(scene, id, dependencies);
     const forcedOff = new Set();
     const forcedOn = new Set();
     events.filter((rule) => rule.action === "set-enabled" && rawIsActive(rule.triggerId) === (rule.when === "enabled")).forEach((rule) => {
@@ -511,12 +508,44 @@
       materialGroups: value.materialGroups.map((group) => ({ ...group, materialIds: [...group.materialIds], ...(group.moduleIds ? { moduleIds: [...group.moduleIds] } : {}), ...(group.linkedItemIds ? { linkedItemIds: [...group.linkedItemIds] } : {}) })),
       finishes: value.finishes.map((item) => ({ id: item.id, enabled: item.enabled, scope: item.scope, moduleIds: [...item.moduleIds] })),
       dependencies: value.dependencies.map((item) => ({ id: item.id, dependentId: item.dependentId, requires: [...item.requires] })),
-      events: value.events.map((item) => ({ id: item.id, triggerId: item.triggerId, when: item.when, action: item.action, targetId: item.targetId, valueMm: item.valueMm })),
+      events: value.events.map((item) => ({
+        id: item.id, triggerId: item.triggerId, when: item.when, action: item.action, targetId: item.targetId,
+        ...(item.action === "set-enabled" ? { enabled: item.enabled }
+          : item.action === "set-dimension" ? { dimension: item.dimension, valueMm: item.valueMm }
+            : { valueMm: item.valueMm })
+      })),
       pricing: Object.fromEntries(["entries", "handleEntries", "frontFinishRatesBps", "localEntries", "globalEntries", "handleFrontTotal"].map((key) => [key, key === "handleFrontTotal" ? value.pricing[key] : { ...value.pricing[key] }]))
     };
   }
 
-  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, itemRegistry, SCHEMA });
+  function requirementsForEntity(scene, id, dependencies = []) {
+    return [...new Set([
+      ...(scene.entities.find((entity) => entity.id === id)?.requiresVisibleIds || []),
+      ...dependencies.filter((rule) => rule.dependentId === id).flatMap((rule) => rule.requires)
+    ])];
+  }
+
+  function isEventActive(state, rule) {
+    const active = Object.hasOwn(state.visibilityByEntity, rule.triggerId)
+      ? Boolean(state.visibilityByEntity[rule.triggerId])
+      : Boolean(state.globalSelections?.serviceIds?.includes(rule.triggerId));
+    return active === (rule.when === "enabled");
+  }
+
+  function resolveDimensionEvents(entityId, nominal, geometry, events, state) {
+    const nominalMm = { ...nominal }, geometryMm = { ...geometry }, applied = [];
+    events.forEach((event) => {
+      if (event.targetId !== entityId || !isEventActive(state, event)) return;
+      if (event.action !== "set-dimension" && !(event.action === "set-depth" && entityId === "module-07")) return;
+      const dimension = event.action === "set-depth" ? "depth" : event.dimension;
+      if (!["width", "height", "depth"].includes(dimension) || !Number.isFinite(nominalMm[dimension])) return;
+      nominalMm[dimension] = geometryMm[dimension] = event.valueMm;
+      applied.push({ dimension, valueMm: event.valueMm });
+    });
+    return { nominalMm, geometryMm, applied };
+  }
+
+  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, requirementsForEntity, isEventActive, resolveDimensionEvents, itemRegistry, SCHEMA });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (global && typeof global === "object") global.CasaModulesConfiguration = api;
 })(typeof globalThis === "undefined" ? this : globalThis);

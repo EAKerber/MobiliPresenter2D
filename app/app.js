@@ -193,12 +193,12 @@
   const enabledStages = () => (normalizedFlow?.stages || []).filter((stage) => stage.enabled);
   const moduleIdSet = new Set(catalog.modules.map((item) => item.entityId));
   const configuredModuleIds = () => new Set(enabledStages().flatMap(stageItemIds).filter((id) => moduleIdSet.has(id)));
-  const requirementsForEntity = (entityId) => [...new Set([
-    ...(scene.entities.find((entity) => entity.id === entityId)?.requiresVisibleIds || []),
-    ...dynamicDependencies.filter((rule) => rule.dependentId === entityId).flatMap((rule) => rule.requires)
-  ])];
-  const rawSelectionIsActive = (id) => Object.hasOwn(state.visibilityByEntity, id) ? Boolean(state.visibilityByEntity[id]) : Boolean(state.globalSelections?.serviceIds?.includes(id));
-  const eventIsActive = (rule) => rawSelectionIsActive(rule.triggerId) === (rule.when === "enabled");
+  const requirementsForEntity = (entityId) =>
+    configurationCore.requirementsForEntity(
+      scene, entityId, dynamicDependencies
+    );
+  const eventIsActive = (rule) =>
+    configurationCore.isEventActive(state, rule);
   const eventOverrideForTarget = (id) => dynamicEvents.find((rule) => rule.action === "set-enabled" && rule.targetId === id && eventIsActive(rule));
   const eventAdjustedState = () => configurationCore.resolveEventState(scene, state, dynamicEvents, dynamicDependencies);
   const selectionIsActive = (id) => {
@@ -932,28 +932,28 @@
     const nominalProduct = hasNominalOverride
       ? { ...product, dimensions: { ...product.dimensions, nominalMm, display } }
       : product;
-    const events = dynamicEvents.filter((rule) => rule.targetId === product.entityId
-      && eventIsActive(rule)
-      && (rule.action === "set-dimension" || rule.action === "set-depth" && product.entityId === "module-07"));
-    if (!events.length) return nominalProduct;
-    const geometryMm = { ...product.dimensions.geometryMm };
-    const applied = [];
-    events.forEach((event) => {
-      const dimension = event.action === "set-depth" ? "depth" : event.dimension;
-      if (!["width", "height", "depth"].includes(dimension) || !Number.isFinite(nominalMm[dimension])) return;
-      nominalMm[dimension] = event.valueMm;
-      geometryMm[dimension] = event.valueMm;
-      applied.push({ dimension, valueMm: event.valueMm });
-    });
+    const {
+      nominalMm: effectiveNominal,
+      geometryMm,
+      applied
+    } = configurationCore.resolveDimensionEvents(
+      product.entityId,
+      nominalMm,
+      product.dimensions.geometryMm,
+      dynamicEvents,
+      state
+    );
+
     if (!applied.length) return nominalProduct;
+
     const labels = { width: "largura", height: "altura", depth: "profundidade" };
     const changes = applied.map(({ dimension, valueMm }) => `${labels[dimension]} ajustada para ${formatDimension(valueMm)} mm`).join("; ");
     return {
       ...product,
       dimensions: {
         ...product.dimensions,
-        display,
-        nominalMm,
+        display: `${displayOrder.map((axis) => formatDimension(effectiveNominal[axis])).join(" × ")} mm`,
+        nominalMm: effectiveNominal,
         geometryMm
       },
       configurationNote: `${changes[0].toLocaleUpperCase("pt-BR")}${changes.slice(1)} pela regra de configuração.`
@@ -2158,7 +2158,7 @@
 
   function setMobileScenePinEnabled(enabled) {
     mobileScenePinEnabled = Boolean(enabled);
-    if (!mobileScenePinEnabled) mobileSceneIsMini = false;
+    if (!mobileScenePinEnabled) { mobileSceneIsMini = false; refreshMobileSceneDock.profileTransition = null; }
     syncPinnedSceneUi();
     announce(uiCopy(
       mobileScenePinEnabled ? "configurator.miniScene.status.pinned" : "configurator.miniScene.status.released",
@@ -2168,7 +2168,7 @@
 
   function refreshMobileSceneDock(profile = currentLayoutProfile()) {
     const mode = scenePipMode(profile);
-    if (!mode.available || mode.activation !== "auto-after-anchor") return;
+    if (!mode.available || mode.activation !== "auto-after-anchor" || refreshMobileSceneDock.profileTransition || currentLayoutProfile() !== document.documentElement.dataset.layoutProfile) return;
     const passedAnchor = Boolean(viewerAnchor && viewerAnchor.getBoundingClientRect().bottom < 0);
     const nextMini = Boolean(mobileScenePinEnabled && passedAnchor);
     if (nextMini === mobileSceneIsMini) return;
@@ -2195,7 +2195,7 @@
   if (viewerPinSentinel && global.IntersectionObserver) {
     const pinObserver = new global.IntersectionObserver((entries) => {
       const mode = scenePipMode();
-      if (!mode.available || mode.activation !== "auto-after-anchor") return;
+      if (!mode.available || mode.activation !== "auto-after-anchor" || refreshMobileSceneDock.profileTransition || currentLayoutProfile() !== document.documentElement.dataset.layoutProfile) return;
       const entry = entries[0];
       const passedAnchor = entry && entry.boundingClientRect.top < 0 && !entry.isIntersecting;
       const nextMini = Boolean(mobileScenePinEnabled && passedAnchor);
@@ -2222,13 +2222,13 @@
     const nextMode = scenePipMode(profile);
     const profileChanged = profile !== previousProfile;
     if (mobilePipPosition) mobilePipPosition = null;
-    if (!nextMode.available) mobileSceneIsMini = false;
-    else if (profileChanged && previousMode.available && wasOpen) mobileSceneIsMini = true;
+    if (!nextMode.available) { mobileSceneIsMini = false; refreshMobileSceneDock.profileTransition = null; }
+    else if (profileChanged && previousMode.available && wasOpen) { mobileSceneIsMini = true; preserveMobileSceneDockOnResize(); }
     else if (nextMode.activation === "auto-after-anchor") refreshMobileSceneDock(profile);
     else if (profileChanged && !previousMode.available) mobileSceneIsMini = false;
     syncPinnedSceneUi();
   });
-  global.addEventListener("scroll", () => refreshMobileSceneDock(), { passive: true });
+  global.addEventListener("scroll", onMobileSceneScroll, { passive: true });
 
   function syncFingerprint() {
     const value = fingerprint.computeFingerprint(scene, state);
@@ -2704,4 +2704,18 @@
     stageOwns: (stageId, itemId) => stageOwns(stageId, itemId),
     scene
   });
+  function preserveMobileSceneDockOnResize() {
+    const transition = { ready: false };
+    refreshMobileSceneDock.profileTransition = transition;
+    // Resize and scroll anchoring may emit scroll events while layout settles.
+    requestAnimationFrame(() => requestAnimationFrame(() => { transition.ready = true; }));
+  }
+
+  function onMobileSceneScroll() {
+    const transition = refreshMobileSceneDock.profileTransition;
+    if (transition && !transition.ready) return;
+    refreshMobileSceneDock.profileTransition = null;
+    refreshMobileSceneDock();
+  }
+
 })(window);

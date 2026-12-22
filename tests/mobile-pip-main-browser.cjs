@@ -146,6 +146,10 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     && document.activeElement?.id === "mobileSceneRepin"
   );
 
+  // The normal-motion interaction path above has already been exercised.
+  // Use reduced motion for the profile round trip to avoid scroll anchoring races.
+  await stackedPage.emulateMedia({ reducedMotion: "reduce" });
+  assert.equal(await stackedPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
   await stackedLauncher.click();
   await stackedPage.waitForFunction(() =>
     document.body.classList.contains("is-mobile-scene-pinned")
@@ -156,8 +160,6 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, requirePublishedV5
     document.documentElement.dataset.layoutProfile === "compact"
     && document.body.classList.contains("is-mobile-scene-pinned")
   );
-  await stackedPage.emulateMedia({ reducedMotion: "reduce" });
-  assert.equal(await stackedPage.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches), true);
   for (const [width, height, profile] of [[700, 844, "compact"], [701, 900, "stacked"], [1050, 900, "stacked"]]) {
     await stackedPage.setViewportSize({ width, height });
     await stackedPage.waitForFunction(expected => document.documentElement.dataset.layoutProfile === expected, profile);

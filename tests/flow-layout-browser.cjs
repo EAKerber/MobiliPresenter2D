@@ -680,6 +680,24 @@ const flatV3 = configuration.createDefaultAdministration(
   // intentionally mutate legacy flat stages.items using an isolated fixture;
   // each variant intercepts its own GET. No production write or seed.
   const sourceConfiguration = structuredClone(flatV3);
+  const dimensionConfiguration = structuredClone(sourceConfiguration);
+  dimensionConfiguration.events.push({
+    id: "browser-dimension-width", triggerId: "module-04",
+    when: dimensionConfiguration.initialState.entities["module-04"] ? "enabled" : "disabled",
+    action: "set-dimension", targetId: "module-03", dimension: "width", valueMm: 1100
+  });
+  const dimensionPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  await dimensionPage.route("**/api/buyer-configuration", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    await route.fulfill({ status: 200, contentType: "application/json",
+      body: JSON.stringify(projectFixtureToV5Buyer(dimensionConfiguration)) });
+  });
+  await dimensionPage.goto(targetUrl, { waitUntil: "domcontentloaded" });
+  await dimensionPage.locator('#moduleList [data-select-entity="module-03"]').click();
+  const dimensionText = await dimensionPage.locator(".module-detail__dimensions").textContent();
+  assert.match(dimensionText, /Medidas nominais:.*1\.100/, "displayed dimensions reflect the active domain event");
+  assert.match(dimensionText, /Largura ajustada para 1\.100 mm/, "the adjustment is explained");
+  await dimensionPage.close();
   const renamedCoreStages = structuredClone(sourceConfiguration);
   const renamedIdsByKind = {
     finishes: "finishes-layout",
