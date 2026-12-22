@@ -166,6 +166,15 @@ async function main() {
     ...payload, pricing: { ...payload.pricing, schemaVersion: "CommercialPricingRules 0.0" }
   }, "invalid_v5_configuration");
   await fails("missing required policy", mockStore(), { ...payload, presentationPolicy: null }, "invalid_v5_configuration");
+  for (const [label, mutate] of [
+    ["null stage", (value) => { value.stages[0] = null; }],
+    ["null group", (value) => { value.stages[0].groups[0] = null; }],
+    ["null section", (value) => { value.stages[0].groups[0].sections[0] = null; }]
+  ]) {
+    const invalid = structuredClone(payload);
+    mutate(invalid);
+    await fails(label, mockStore(), invalid, "invalid_v5_configuration");
+  }
   await fails("missing readback", mockStore(v5, "missing-readback"), payload, "readback_missing_or_invalid", 1);
   await fails("lost etag", mockStore(v5, "conflict"), payload, "source_etag_conflict", 1);
   await fails("missing etag from write", mockStore(v5, "missing-write-etag"), payload, "write_etag_missing", 1);

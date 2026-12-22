@@ -236,6 +236,16 @@
     if (!value || value.schemaVersion !== SCHEMA || !Array.isArray(value.stages)) {
       return ["unsupported current administration schema"];
     }
+    // Check the container shape before the policy and compatibility validators
+    // traverse it. Invalid JSON must produce validation errors at this boundary.
+    const record = (entry) => entry !== null && typeof entry === "object" && !Array.isArray(entry);
+    const hierarchyShapeValid = value.stages.every((stage) => record(stage) && Array.isArray(stage.groups)
+      && stage.groups.every((group) => record(group) && Array.isArray(group.sections)
+        && group.sections.every((section) => record(section) && Array.isArray(section.itemIds))));
+    if (!hierarchyShapeValid) return ["invalid current administration hierarchy shape"];
+    value.stages.forEach((stage) => {
+      if (typeof stage.enabled !== "boolean") errors.push(`invalid stage availability: ${stage.id}`);
+    });
     if (!value.presentationPolicy) errors.push("presentation policy is required");
     // Optional for legacy V5 snapshots. The only authorized persisted shape is an explicit boolean.
     if (Object.hasOwn(value, "viewerPricePublication") && (

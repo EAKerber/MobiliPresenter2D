@@ -1,7 +1,9 @@
 (() => {
   const button = document.getElementById("confirmAccess");
   const status = document.getElementById("accessStatus");
-  const token = new URLSearchParams(window.location.hash.slice(1)).get("token");
+  let generation = 0;
+  let interrupted = false;
+  let token = new URLSearchParams(window.location.hash.slice(1)).get("token");
 
   // Keep the bearer token out of the address bar/history before any interaction.
   if (window.location.hash) {
@@ -16,6 +18,7 @@
   status.textContent = copy("accessConfirmation.found", "Link encontrado. Confirme para resgatar o acesso.");
   button.hidden = false;
   button.addEventListener("click", async () => {
+    const requestGeneration = generation;
     button.disabled = true;
     status.textContent = copy("accessConfirmation.validating", "Validando o acesso…");
     try {
@@ -27,13 +30,30 @@
         body: JSON.stringify({ token }),
       });
       const result = await response.json().catch(() => ({}));
+      if (requestGeneration !== generation) return;
       if (!response.ok || !result.ok) throw new Error("invalid_or_expired_link");
       status.textContent = copy("accessConfirmation.confirmed", "Acesso confirmado. Abrindo o configurador…");
       window.location.assign("/config/");
     } catch {
+      if (requestGeneration !== generation) return;
       status.textContent = copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.");
       button.hidden = true;
     }
+  });
+  window.addEventListener?.("pagehide", (event) => {
+    if (!event.persisted) return;
+    interrupted = button.disabled;
+    ++generation;
+    token = null;
+    button.hidden = true;
+    button.disabled = true;
+    status.textContent = "";
+  });
+  window.addEventListener?.("pageshow", (event) => {
+    if (!event.persisted) return;
+    status.textContent = interrupted
+      ? copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")
+      : copy("accessConfirmation.invalid", "Este link não contém um token válido. Solicite um novo acesso à equipe.");
   });
   function copy(path, fallback) { return window.CASA_UI_THEME?.getCopy(path, fallback) ?? fallback; }
 })();
