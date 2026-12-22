@@ -522,7 +522,12 @@
       materialGroups: value.materialGroups.map((group) => ({ ...group, materialIds: [...group.materialIds], ...(group.moduleIds ? { moduleIds: [...group.moduleIds] } : {}), ...(group.linkedItemIds ? { linkedItemIds: [...group.linkedItemIds] } : {}) })),
       finishes: value.finishes.map((item) => ({ id: item.id, enabled: item.enabled, scope: item.scope, moduleIds: [...item.moduleIds] })),
       dependencies: value.dependencies.map((item) => ({ id: item.id, dependentId: item.dependentId, requires: [...item.requires] })),
-      events: value.events.map((item) => ({ id: item.id, triggerId: item.triggerId, when: item.when, action: item.action, targetId: item.targetId, valueMm: item.valueMm })),
+      events: value.events.map((item) => ({
+        id: item.id, triggerId: item.triggerId, when: item.when, action: item.action, targetId: item.targetId,
+        ...(item.action === "set-enabled" ? { enabled: item.enabled }
+          : item.action === "set-dimension" ? { dimension: item.dimension, valueMm: item.valueMm }
+            : { valueMm: item.valueMm })
+      })),
       pricing: Object.fromEntries(["entries", "handleEntries", "frontFinishRatesBps", "localEntries", "globalEntries", "handleFrontTotal"].map((key) => [key, key === "handleFrontTotal" ? value.pricing[key] : { ...value.pricing[key] }]))
     };
   }

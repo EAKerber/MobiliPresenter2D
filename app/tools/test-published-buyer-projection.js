@@ -199,6 +199,12 @@ const authoredEvents = [
   { id: "buyer-fixture-depth", triggerId: "module-04", when: "enabled", action: "set-dimension", targetId: "module-03", dimension: "depth", valueMm: 540 },
   { id: "buyer-fixture-state", triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-02", enabled: true }
 ];
+const legacyRuleCandidate = structuredClone(v3);
+legacyRuleCandidate.events.push(...structuredClone(authoredEvents));
+assert.deepEqual(configuration.validateConfiguratorSettings(legacyRuleCandidate, catalog, priceBook, scene), []);
+const legacyRulesPayload = buyerProjection.project(legacyRuleCandidate, runtime);
+assert.deepEqual(legacyRulesPayload.displaySettings.events.slice(-authoredEvents.length), authoredEvents,
+  "legacy normalization and Buyer projection preserve authored dimension and state rules");
 ruleCandidate.dependencies.push({ ...authoredDependency, adminOnlyNotes: ["fixture internal dependency note"] });
 ruleCandidate.events.push(...authoredEvents.map(rule => ({ ...rule, adminOnlyNotes: ["fixture internal event note"] })));
 assert.deepEqual(administrationV5.validate(ruleCandidate, configuration, catalog, priceBook, scene), []);

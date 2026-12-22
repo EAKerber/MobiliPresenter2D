@@ -392,11 +392,13 @@ assert.deepEqual(settingsCore.validateConfiguratorSettings(eventSettings, catalo
 const dimensionEventSettings = structuredClone(defaultSettings);
 dimensionEventSettings.events = [{ id: "module-width-change", triggerId: "module-04", when: "enabled", action: "set-dimension", targetId: "module-03", dimension: "width", valueMm: 1100 }];
 assert.deepEqual(settingsCore.validateConfiguratorSettings(dimensionEventSettings, catalog, priceBook, scene), [], "events may adjust supported dimensions on any catalog module");
+assert.deepEqual(settingsCore.normalizeConfiguratorSettings(dimensionEventSettings, catalog, priceBook, scene).events, dimensionEventSettings.events, "dimension events survive legacy normalization");
 dimensionEventSettings.events[0].dimension = "opacity";
 assert.equal(settingsCore.validateConfiguratorSettings(dimensionEventSettings, catalog, priceBook, scene).some((error) => error.includes("invalid event")), true, "events reject unsupported module properties");
 const itemStateEventSettings = structuredClone(defaultSettings);
 itemStateEventSettings.events = [{ id: "disable-fridge-side", triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-04", enabled: false }];
 assert.deepEqual(settingsCore.validateConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene), [], "events may set module or service visibility from another item's state");
+assert.deepEqual(settingsCore.normalizeConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene).events, itemStateEventSettings.events, "enabled events survive legacy normalization");
 itemStateEventSettings.events[0].targetId = "not-a-catalog-item";
 assert.equal(settingsCore.validateConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene).some((error) => error.includes("invalid event")), true, "events reject targets outside the catalog");
 itemStateEventSettings.events = [
