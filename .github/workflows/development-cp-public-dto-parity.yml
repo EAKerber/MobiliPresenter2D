@@ -7,6 +7,26 @@ on:
       - 'tests/ci/cp-public-dto-parity.test.cjs'
       - 'tests/ci/cp-public-session-contract.test.mjs'
       - 'app/core/published-buyer-projection.js'
+      - 'docs/architecture/inventories/dom-001-contract-ownership.json'
+      - 'tests/dom001-contract-ownership.test.cjs'
+      - 'tests/dom-v5-authority-boundary.test.cjs'
+      - 'app/viewer/scene-adapters.test.mjs'
+      - 'app/core/configuration.js'
+      - 'app/core/administration-v5.js'
+      - 'app/core/hierarchy-administration.js'
+      - 'app/core/flow-model.js'
+      - 'app/core/pricing-contract.js'
+      - 'app/core/pricing.js'
+      - 'app/core/state.js'
+      - 'app/core/visibility.js'
+      - 'app/core/presentation-contract.js'
+      - 'netlify/functions/configuration.mjs'
+      - 'netlify/functions/buyer-configuration.mjs'
+      - 'netlify/functions/public-modules.mjs'
+      - 'app/core/public-module-projection.js'
+      - 'app/core/published-configuration.js'
+      - 'app/core/v5-normal-save.js'
+      - 'netlify/access/identity-policy.mjs'
       - 'docs/work/DEVELOPMENT_CP_PUBLIC_DTO_PARITY_2026-10-28.md'
       - '.github/workflows/development-cp-public-dto-parity.yml'
       - '.github/actions/setup-headless-chromium/**'
@@ -29,6 +49,12 @@ jobs:
         run: node --test tests/ci/cp-public-session-contract.test.mjs
       - name: Existing V5 projection and public contract tests
         run: |
+          node --test tests/dom001-contract-ownership.test.cjs tests/dom-v5-authority-boundary.test.cjs app/viewer/scene-adapters.test.mjs
+          node app/tools/test-presentation-contract.js
+          node app/tools/test-administration-v5.js
+          node app/tools/test-hierarchy-administration.js
+          node app/tools/test-published-configuration.js
+          node app/tools/test-v5-normal-save.js
           node app/tools/test-published-buyer-projection.js
           node app/tools/test-core.js
           node app/tools/test-runtime-contracts.js
