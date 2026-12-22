@@ -6557,6 +6557,11 @@
           "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
           "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
           "detail": "Reviewed 344 catalog-authored occurrences across the four compiled public pages against 293 exact catalog keys. Distinguishes editorial, interface, accessibility and system text. Unmapped and runtime occurrences remain outside this review."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "a3abcd1aead59cfd1801fe41eabb48d26236b0bb",
+          "detail": "The 95 remaining non-catalog occurrences in the four compiled public pages were classified as references, decorative glyphs, ordered labels or editorial statistics. Together with the catalog review, all 439 occurrences in these outputs have scoped dispositions. Other routes and runtime remain open."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -7327,6 +7332,11 @@
           "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
           "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
           "detail": "The bounded public catalog test checks each occurrence, its source key and value, and its reviewed function. It does not establish complete localization or alternate-locale coverage."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "a3abcd1aead59cfd1801fe41eabb48d26236b0bb",
+          "detail": "The public structure contract verifies ARIA target uniqueness, named glyphs and the bounded classification alongside the catalog consumer test. Full locale and runtime coverage remains open."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7451,6 +7461,11 @@
           "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
           "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
           "detail": "The reviewed overlay covers 344 exact public catalog occurrences. Remaining generated candidates and dynamic consumers still require classification."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "a3abcd1aead59cfd1801fe41eabb48d26236b0bb",
+          "detail": "The two reviewed overlays cover all 439 generated occurrences in four compiled public pages, including non-translatable structure. Global ARC-13 coverage remains partial."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."

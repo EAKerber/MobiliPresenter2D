@@ -1,0 +1,22 @@
+{
+  "schema": "ARC13PublicStructureAuthorityReview/1",
+  "scope": "Non-catalog occurrences in the four compiled public pages. Other routes and runtime copy are outside this review.",
+  "rules": {
+    "references": {
+      "classification": "identifier-or-reference",
+      "reason": "ARIA relationships reference element IDs in the same document. Preserve these identifiers."
+    },
+    "ordinals": {
+      "classification": "ui-visible",
+      "reason": "Fixed chapter or stage numbers identify the order of the public content."
+    },
+    "statistic": {
+      "classification": "editorial-seo",
+      "reason": "The published production statistic and its plus suffix form editorial content."
+    },
+    "symbols": {
+      "classification": "decorative-symbol",
+      "reason": "Glyphs supplement visible text or an accessible control name and require no translation."
+    }
+  }
+}
