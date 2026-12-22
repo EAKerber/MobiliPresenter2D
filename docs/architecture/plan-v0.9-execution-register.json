@@ -4199,6 +4199,11 @@
           "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
           "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
           "detail": "Erros de pre\u00e7o agora mant\u00eam descri\u00e7\u00e3o pr\u00f3pria por campo, preservando descri\u00e7\u00f5es existentes e evitando que avisos de rascunho substituam a mensagem associada. Chromium local confirmou erro, aviso independente e recupera\u00e7\u00e3o sem grava\u00e7\u00e3o."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1286",
+          "sha": "10adfbcc4634e8b5abbc1df9fe8b8f901a66deb5",
+          "detail": "Associa\u00e7\u00e3o espec\u00edfica dos erros de pre\u00e7o no Admin publicada e confirmada por leitura dos arquivos p\u00fablicos. A homologa\u00e7\u00e3o assistiva dos demais consumidores permanece aberta."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -8084,9 +8089,14 @@
           "source": "tools/ci/test-impact-bundles.json; .github/workflows/keyboard-browser.yml; tests/ci/test-impact-selector.test.mjs",
           "sha": "97d51b99c6dea1b73bf1a704d883629cb12ae067",
           "detail": "O novo vínculo de textos do Configurador seleciona o contrato de teclado e aciona o fluxo existente em PR e main. 37 testes do seletor passaram. A seleção permanece consultiva e preserva gates obrigatórios."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "2df59cb63249d0afcbb9cca8c0841d4897d51f61",
+          "detail": "O replay dos 19 caminhos de #1285 passou de 15 caminhos desconhecidos e fallback de 16 grupos para zero desconhecidos e 7 grupos selecionados. O mapa agora inclui invent\u00e1rio de interface e registro de execu\u00e7\u00e3o. 42 testes do seletor e 55 da su\u00edte de impacto passaram. A sele\u00e7\u00e3o \u00e9 consultiva e nenhum workflow foi dispensado."
         }
       ],
-      "nextAction": "Verify the exact-head gates and preserve mandatory workflows. Review remaining main integration needs before declaring the full selection obligation complete."
+      "nextAction": "Estender a sele\u00e7\u00e3o aos demais caminhos reais ainda n\u00e3o classificados. Preservar fallback e gates obrigat\u00f3rios."
     },
     {
       "order": 113,
@@ -8320,9 +8330,14 @@
           "source": "tests/keyboard-browser.cjs; tests/stone-browser.cjs; tests/summary-pricing-browser.cjs",
           "sha": "d1427112aab0991bc4c67d4ee724cc763118efb4",
           "detail": "Os três testes mantêm as verificações funcionais e só gravam imagens quando a revisão visual é solicitada. Execuções locais com V5 sintética passaram e produziram apenas result.json. A evidência de homologação visual continua independente."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1286",
+          "sha": "10adfbcc4634e8b5abbc1df9fe8b8f901a66deb5",
+          "detail": "PR #1286 integrada em main. Netlify produ\u00e7\u00e3o 6b2abb4e831079c177a73eef READY no SHA integrado. Leitura p\u00fablica de admin/admin.js e admin/admin.css id\u00eantica aos blobs promovidos. Gates de PR passaram com estados neutros e um skip; a publica\u00e7\u00e3o n\u00e3o comprova sess\u00e3o Buyer."
         }
       ],
-      "nextAction": "Continue recording exact-head, destination and publication readback per applicable package; preserve skipped-check reasons and avoid production data fixtures."
+      "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
     },
     {
       "order": 116,
@@ -8715,9 +8730,14 @@
           "source": "Product PR #1231; Netlify production deploy 6b2a49195812b10d4e714590",
           "sha": "96159a1101ea15ba4584e67c1b1b4fd0e804d381",
           "detail": "Selective Admin load-error boundary promotion reached main. Production READY; public admin.bundle.js is byte-identical to the local candidate build, SHA-256 dbeb8e784d9a9d3dca540c1152ec90728c811da39577cb095dc52d23dddd52ba. Authenticated production behavior was not tested."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1286",
+          "sha": "10adfbcc4634e8b5abbc1df9fe8b8f901a66deb5",
+          "detail": "PR #1286 publicada no Netlify em produ\u00e7\u00e3o READY no SHA integrado. Readback p\u00fablico dos dois arquivos Admin id\u00eantico \u00e0 promo\u00e7\u00e3o. O teste de concess\u00e3o e resgate Buyer permanece separado."
         }
       ],
-      "nextAction": "Refresh the live release checkpoint after the next selective promotion and verify remaining GIT-011/018/023/024 dependencies and hosted evidence before declaring release readiness."
+      "nextAction": "Manter a prontid\u00e3o parcial at\u00e9 fechar depend\u00eancias de release e provas hospedadas restantes."
     },
     {
       "order": 123,
