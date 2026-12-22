@@ -56,3 +56,13 @@ test("catalog templates change descriptions while product data remains literal",
   const svg = localized.internalFront({widthMm:600, segments:[{label:"Vão {size} $&", spanMm:300}]});
   assert.equal(svg.attributes["aria-label"], "Interno: Vão {size} $& / 300");
 });
+
+test("Viewer view types retain only their consumed rendering kinds", () => {
+  const window = {};
+  vm.runInNewContext(fs.readFileSync(path.join(root, "app/viewer/data.js"), "utf8"), { window });
+  const types = window.CASA_PUBLIC_VIEWER.viewTypes;
+  assert.deepEqual(Object.fromEntries(Object.entries(types).map(([key, value]) => [key, value.kind])),
+    { focus: "focus", open: "isometric-open", internal: "internal", front: "front", side: "side",
+      "internal-front": "internal-front", isometric: "isometric" });
+  for (const value of Object.values(types)) assert.deepEqual(Object.keys(value), ["kind"]);
+});

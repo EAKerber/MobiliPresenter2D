@@ -82,6 +82,38 @@ async function assertPublicDataFailure(browser,{label,status,contentType,body,se
  return 1;
 }
 
+async function assertSceneFocusLifecycle(page){
+ const result=await page.evaluate(()=>{
+  const stage=document.createElement("section"),outside=document.createElement("button");
+  outside.textContent="Controle externo de teste";
+  document.body.append(stage,outside);
+  const adapter=window.CASA_PUBLIC_SCENE_ADAPTERS.createRepositoryAdapter({
+   scene:window.CASA_EM_MODULOS_SCENE,catalog:window.CASA_EM_MODULOS_CATALOG,
+   core:window.CasaModulesCore,visibility:window.CasaModulesVisibility,validation:window.CasaModulesValidation
+  });
+  try{
+   adapter.mount(stage);
+   const original=stage.querySelector('[data-select-scene-entity]:not([hidden])');
+   original.focus();
+   const id=original.dataset.entityId;
+   adapter.mount(stage);
+   const sameNode=stage.querySelector('[data-select-scene-entity="'+id+'"]')===original;
+   const focusAfterMount=document.activeElement===original;
+   const next=adapter.getFinishes().find(f=>f.id!==adapter.getState().finishId);
+   if(!next)throw new Error("A second published finish is required");
+   adapter.setGlobalFinish(next.id);
+   const replacement=stage.querySelector('[data-select-scene-entity="'+id+'"]');
+   const focusAfterUpdate=document.activeElement===replacement;
+   outside.focus();
+   const previous=adapter.getFinishes().find(f=>f.id!==next.id);
+   adapter.setGlobalFinish(previous.id);
+   return {sameNode,focusAfterMount,focusAfterUpdate,externalFocus:document.activeElement===outside};
+  }finally{adapter.unmount();stage.remove();outside.remove();}
+ });
+ assert.deepEqual(result,{sameNode:true,focusAfterMount:true,focusAfterUpdate:true,externalFocus:true},
+  "scene mount and finish updates preserve keyboard focus without stealing external focus");
+}
+
 async function assertComposition(page,width){
  const layout=await page.evaluate(()=>{
   const root=document.querySelector("#viewerLayout"),rect=root.getBoundingClientRect();
@@ -390,6 +422,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    assert.deepEqual(errors,[]);
    if(process.env.PUBLISH_REVIEW==="true"&&width===390)await page.locator(".block-overview").screenshot({path:`artifacts/viewer-base-price/${name}-${width}-${theme}-${permission}.png`,animations:"disabled"});
    if(width===390&&theme==="light"&&permission==="on"){
+    await assertSceneFocusLifecycle(page);
     await assertMobileNavigation(page,fixture);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow after navigation");
     assert.deepEqual(errors,[]);

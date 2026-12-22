@@ -21,7 +21,23 @@
   };
   const grid=document.querySelector('.economy-grid'),panel=document.getElementById('economyDetail');if(!grid||!panel)return;
   const cards=Array.from(grid.querySelectorAll('[data-economy]'));let active=null;
+
   function place(){if(!active)return;const i=cards.findIndex(c=>c.dataset.economy===active),cols=Math.max(1,getComputedStyle(grid).gridTemplateColumns.split(' ').filter(Boolean).length);cards[Math.min(cards.length-1,Math.ceil((i+1)/cols)*cols-1)].after(panel);}
-  cards.forEach(card=>card.addEventListener('click',()=>{const key=card.dataset.economy;active=active===key?null:key;cards.forEach(c=>c.setAttribute('aria-expanded',String(c.dataset.economy===active)));if(!active){panel.hidden=true;return;}const [title,description]=explanations[active];panel.replaceChildren();const heading=document.createElement('h3');heading.textContent=title;const p=document.createElement('p');p.textContent=description;panel.append(heading,p);panel.hidden=false;place();}));
-  let raf=0;window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(place);});
+  function onCardClick(event){const card=event.currentTarget,key=card.dataset.economy;active=active===key?null:key;cards.forEach(c=>c.setAttribute('aria-expanded',String(c.dataset.economy===active)));if(!active){panel.hidden=true;return;}const [title,description]=explanations[active];panel.replaceChildren();const heading=document.createElement('h3');heading.textContent=title;const p=document.createElement('p');p.textContent=description;panel.append(heading,p);panel.hidden=false;place();}
+  cards.forEach(card=>card.addEventListener('click',onCardClick));
+  let raf=0;
+  function cancelPlacement(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function schedulePlacement(){cancelPlacement();raf=requestAnimationFrame(()=>{raf=0;place();});}
+  function onPageShow(event){if(event.persisted)schedulePlacement();}
+  function onPageHide(event){
+    cancelPlacement();
+    if(event.persisted)return;
+    cards.forEach(card=>card.removeEventListener('click',onCardClick));
+    window.removeEventListener('resize',schedulePlacement);
+    window.removeEventListener('pageshow',onPageShow);
+    window.removeEventListener('pagehide',onPageHide);
+  }
+  window.addEventListener('resize',schedulePlacement);
+  window.addEventListener('pagehide',onPageHide);
+  window.addEventListener('pageshow',onPageShow);
 })();
