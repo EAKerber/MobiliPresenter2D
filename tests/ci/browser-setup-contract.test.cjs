@@ -25,3 +25,17 @@ for (const name of workflows) {
     assert.doesNotMatch(workflow, /playwright install --with-deps chromium/);
   });
 }
+
+test("full browser captures require an explicit review dispatch", () => {
+  for (const [workflowName, script] of [
+    ["keyboard-browser", "keyboard-browser.cjs"],
+    ["stone-browser", "stone-browser.cjs"],
+    ["summary-pricing-browser", "summary-pricing-browser.cjs"]
+  ]) {
+    const workflow = read(`.github/workflows/${workflowName}.yml`);
+    const source = read(`tests/${script}`);
+    assert.match(workflow, /M2D_CAPTURE_REVIEW: .*github.event_name == 'workflow_dispatch'.*inputs.publish_review/);
+    assert.match(workflow, /if: \${{ !cancelled\(\) && github.event_name == 'workflow_dispatch' && inputs.publish_review }}/);
+    assert.match(source, /process.env.M2D_CAPTURE_REVIEW/);
+  }
+});
