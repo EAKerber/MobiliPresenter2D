@@ -936,3 +936,21 @@ test('Admin publication feedback selects its existing hierarchy gate', () => {
   assert.deepEqual(ids(selection), ['admin-hierarchy-editing']);
   assert.equal(selection.fallback.enabled, false);
 });
+
+test('V5 persistence and retired migration sources select their offline safety gates', () => {
+  const normal = selectBundles(['app/core/v5-normal-save.js'], map);
+  assert.deepEqual(ids(normal), ['v5-normal-save-concurrency', 'buyer-configuration-boundary']);
+  assert.equal(normal.fallback.enabled, false);
+  for (const file of [
+    'app/core/v5-publication-inspection.js',
+    'app/core/v5-publication-migration.js',
+    'app/core/legacy-stage-repair.js',
+    'app/tools/test-v5-publication-inspection.js',
+    'app/tools/test-v5-publication-migration.js',
+    'app/tools/test-legacy-stage-repair.js'
+  ]) {
+    const selection = selectBundles([file], map);
+    assert.deepEqual(ids(selection), ['buyer-configuration-boundary'], file);
+    assert.equal(selection.fallback.enabled, false);
+  }
+});

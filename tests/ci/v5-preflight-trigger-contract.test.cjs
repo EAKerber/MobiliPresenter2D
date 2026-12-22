@@ -20,3 +20,21 @@ for (const workflow of ['buyer-configuration-boundary.yml', 'viewer-base-price-c
     assert(source.includes('node --test tests/ci/v5-preflight-trigger-contract.test.cjs'));
   });
 }
+
+test('offline V5 migration and inspection guards remain reachable on both events', () => {
+  const source = readFileSync(join(__dirname, '..', '..', '.github', 'workflows', 'buyer-configuration-boundary.yml'), 'utf8');
+  const lines = source.split(/\r?\n/);
+  const files = [
+    'app/tools/test-v5-publication-inspection.js',
+    'app/tools/test-v5-publication-migration.js',
+    'app/tools/test-legacy-stage-repair.js'
+  ];
+  for (const event of ['pull_request', 'push']) {
+    const start = lines.indexOf('  ' + event + ':');
+    assert.notEqual(start, -1);
+    let end = start + 1;
+    while (end < lines.length && !/^  [^\s#]/.test(lines[end]) && !/^[^\s#]/.test(lines[end])) end++;
+    for (const file of files) assert(lines.slice(start, end).includes("      - '" + file + "'"), event + ' must watch ' + file);
+  }
+  for (const file of files) assert(source.includes('node ' + file), 'missing execution of ' + file);
+});

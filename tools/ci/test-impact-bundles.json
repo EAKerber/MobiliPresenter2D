@@ -311,6 +311,7 @@
         "a save conflict is retried or misclassified"
       ],
       "paths": [
+          "app/core/v5-normal-save.js",
         "app/tools/v5-publication-preflight.js",
         "app/tools/test-v5-normal-save.js"
       ],
@@ -350,6 +351,13 @@
         "endpoint authorization or Buyer DTO boundaries regress"
       ],
       "paths": [
+          "app/tools/test-v5-publication-inspection.js",
+          "app/tools/test-v5-publication-migration.js",
+          "app/tools/test-legacy-stage-repair.js",
+          "app/core/v5-normal-save.js",
+          "app/core/v5-publication-inspection.js",
+          "app/core/v5-publication-migration.js",
+          "app/core/legacy-stage-repair.js",
         "tests/ci/v5-preflight-trigger-contract.test.cjs",
         "tests/core-configuration-boundaries.test.cjs",
         "app/tools/test-published-configuration.js",
@@ -382,6 +390,9 @@
             "node --test tests/core-configuration-boundaries.test.cjs",
             "node app/tools/test-published-configuration.js",
             "node app/tools/test-v5-normal-save.js",
+              "node app/tools/test-v5-publication-inspection.js",
+              "node app/tools/test-v5-publication-migration.js",
+              "node app/tools/test-legacy-stage-repair.js",
             "node app/tools/test-v5-endpoint-safety.js",
             "node app/tools/test-published-buyer-projection.js",
             "node --test tests/buyer-configuration-endpoint.test.mjs",
