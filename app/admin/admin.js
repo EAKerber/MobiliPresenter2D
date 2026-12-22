@@ -1693,7 +1693,7 @@ pricingList.addEventListener("change", (event) => {
     model.viewerPricePublication = { enabled: publicationSwitch.checked };
     setMessage(saveMessage, publicationSwitch.checked
       ? viewerBasePricePublicationCopy.enabledDraft
-      : viewerBasePricePublicationCopy.disabledDraft);
+      : viewerBasePricePublicationCopy.disabledDraft, "info");
     return;
   }
   const typeSelect = event.target.closest("[data-price-rule-type]");
@@ -1711,7 +1711,7 @@ pricingList.addEventListener("change", (event) => {
     } else {
       rules[id] = { type: "amount", cents: 0 };
     }
-    setMessage(saveMessage, pricingEditorCopy.typeChangedResetNotice, "success");
+    setMessage(saveMessage, pricingEditorCopy.typeChangedResetNotice, "info");
     renderPricing(); restoreControl();
     return;
   }
