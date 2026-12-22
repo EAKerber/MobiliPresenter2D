@@ -7527,6 +7527,11 @@
           "source": "tests/technical-drawings-copy.test.cjs",
           "sha": "89d18dd6ed8bc218370e7b5db1f3e102ffd19a90",
           "detail": "The technical drawing test now checks that Viewer view-type data contains only consumed rendering kinds, alongside the existing catalog and fallback checks."
+        },
+        {
+          "source": "app/app.js; tests/flow-layout-browser.cjs",
+          "sha": "49c0918cfe9f0c793a2626b445dcadc55a0930f5",
+          "detail": "O resumo sem preço renderiza os rótulos do catálogo de interface como texto. O teste Chromium injeta marcação nos rótulos e verifica que ela permanece literal. Os demais consumidores e a homologação assistiva permanecem separados."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7676,6 +7681,11 @@
           "source": "tests/arc13-residual-consumers.test.cjs; reviewed Admin and Viewer overlays in docs/architecture/arc13",
           "sha": "44d27427588bfc7814d136822cf85f4dd8f7c295",
           "detail": "Caller tests establish ownership for the bounded hierarchy labels and Viewer section copy. Mixed helper inputs remain held; the evidence does not establish hosted behavior."
+        },
+        {
+          "source": "app/app.js; tests/flow-layout-browser.cjs",
+          "sha": "49c0918cfe9f0c793a2626b445dcadc55a0930f5",
+          "detail": "O resumo sem preço renderiza os rótulos do catálogo de interface como texto. O teste Chromium injeta marcação nos rótulos e verifica que ela permanece literal. Os demais consumidores e a homologação assistiva permanecem separados."
         }
       ],
       "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."

@@ -93,17 +93,17 @@
     "excludedHtmlOccurrences": 14,
     "javascriptFilesScanned": 61,
     "inlineJavaScriptBlocksScanned": 3,
-    "javascriptSinkSites": 494,
+    "javascriptSinkSites": 495,
     "javascriptTextSourceRecords": 368,
     "javascriptTextSourceRecordsActive": 292,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 39,
-    "javascriptTextSourceRecordsDiagnostic": 36,
-    "javascriptTextSourceRecordsWithSinkLinks": 148,
-    "javascriptTextSourceSinkLinks": 149,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 20,
-    "javascriptTextSourceFailureFallbackLinks": 20,
+    "javascriptTextSourceRecordsNeedsFlowReview": 41,
+    "javascriptTextSourceRecordsDiagnostic": 34,
+    "javascriptTextSourceRecordsWithSinkLinks": 134,
+    "javascriptTextSourceSinkLinks": 135,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 18,
+    "javascriptTextSourceFailureFallbackLinks": 18,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -140,7 +140,7 @@
     },
     "excludedJavaScriptSinks": 21,
     "javascriptStaticValues": 18,
-    "javascriptDynamicOrMixedValues": 476,
+    "javascriptDynamicOrMixedValues": 477,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -149,13 +149,13 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 439,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1082,
+    "unreviewedOccurrences": 1083,
     "htmlReferenceOccurrences": 48,
     "altTextOccurrences": 38,
-    "distinctExactExpressions": 852,
-    "exactExpressionDuplicateGroups": 92,
-    "exactExpressionDuplicateOccurrences": 322,
-    "exactExpressionOccurrencesBeyondFirst": 230,
+    "distinctExactExpressions": 851,
+    "exactExpressionDuplicateGroups": 93,
+    "exactExpressionDuplicateOccurrences": 325,
+    "exactExpressionOccurrencesBeyondFirst": 232,
     "distinctExactStaticValues": 443,
     "exactStaticValueDuplicateGroups": 55,
     "exactStaticValueDuplicateOccurrences": 218,
@@ -427,7 +427,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244"
     },
     {
       "source": "app/config/index.html",
@@ -441,7 +441,7 @@
       "sink": "attribute:alt",
       "value": "",
       "reason": "empty-alt-text",
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259"
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2"
     },
     {
       "source": "app/config/index.html",
@@ -455,7 +455,7 @@
       "sink": "attribute:alt",
       "value": "",
       "reason": "empty-alt-text",
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259"
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2"
     },
     {
       "source": "app/core/private-navigation.js",
@@ -10475,7 +10475,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "ff3a27eaa031c27e"
     },
     {
@@ -10500,7 +10500,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "616024b3a6e200a6"
     },
     {
@@ -10525,7 +10525,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f70b38733ce08d41"
     },
     {
@@ -10550,7 +10550,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "9020515ad0df86a8"
     },
     {
@@ -10575,7 +10575,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a3b6ffda96fdbcae"
     },
     {
@@ -10600,7 +10600,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3a17129c928cc88e"
     },
     {
@@ -10625,7 +10625,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "4820e7c796dd5133"
     },
     {
@@ -10650,7 +10650,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "06e50a803cbd4634"
     },
     {
@@ -10675,7 +10675,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "8e3a3bbbcd157170"
     },
     {
@@ -10698,7 +10698,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "168da5d06fc2546c"
     },
     {
@@ -10721,7 +10721,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c9c67585e5b1fa99"
     },
     {
@@ -10743,7 +10743,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "d963aa984108a177"
     },
     {
@@ -10767,7 +10767,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "481b2916e712e748"
     },
     {
@@ -10793,7 +10793,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a5bcb32320ca3d92"
     },
     {
@@ -10819,7 +10819,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "48c78213612973cc"
     },
     {
@@ -10842,7 +10842,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f029a51bffd6abfa"
     },
     {
@@ -10865,7 +10865,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2c631fcb89bba4f9"
     },
     {
@@ -10888,7 +10888,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "839c4fddeebaacba"
     },
     {
@@ -10912,7 +10912,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "81a01f2ccd5ff130"
     },
     {
@@ -10938,7 +10938,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "b4e7d585199de0ca"
     },
     {
@@ -10963,7 +10963,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c892c255fdc04908"
     },
     {
@@ -10985,7 +10985,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "46d586ce48e69f81"
     },
     {
@@ -11010,7 +11010,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f2a1218ea053449f"
     },
     {
@@ -11036,7 +11036,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "8dac98db72e3bfcf"
     },
     {
@@ -11061,7 +11061,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "7b05018daa685152"
     },
     {
@@ -11086,7 +11086,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "688ae2dfa768f3fa"
     },
     {
@@ -11108,7 +11108,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "02fa8651c12f3825"
     },
     {
@@ -11134,7 +11134,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "e21c46e1161b57e1"
     },
     {
@@ -11159,7 +11159,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "cdf25ea18ca85acc"
     },
     {
@@ -11184,7 +11184,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "06aaf7dc1516f14d"
     },
     {
@@ -11206,7 +11206,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "d2b6344395feaa12"
     },
     {
@@ -11232,7 +11232,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "6512b129ba8aa525"
     },
     {
@@ -11258,7 +11258,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "db189376aa95f8dd"
     },
     {
@@ -11284,7 +11284,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "8470b80404fd2feb"
     },
     {
@@ -11310,7 +11310,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "fde605235c0f9306"
     },
     {
@@ -11333,7 +11333,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "d3cfb83f5764a605"
     },
     {
@@ -11356,7 +11356,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "4f1d2f022231f61d"
     },
     {
@@ -11385,7 +11385,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "6e595e3ba8ae83da"
     },
     {
@@ -11408,7 +11408,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2aa1b7f6fca6aae3"
     },
     {
@@ -11430,7 +11430,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "47f0db26b8cfdb90"
     },
     {
@@ -11452,7 +11452,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "9814e0bd35d183df"
     },
     {
@@ -11474,7 +11474,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "fa5b833c65a46262"
     },
     {
@@ -11496,7 +11496,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3a1b7a19e85e9fcf"
     },
     {
@@ -11518,7 +11518,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "547fcb366c72492f"
     },
     {
@@ -11543,7 +11543,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3f86c2684423bd14"
     },
     {
@@ -11568,7 +11568,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2aa9765c34293b59"
     },
     {
@@ -11594,7 +11594,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c391e6193bfd7299"
     },
     {
@@ -11619,7 +11619,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c2d37885444e00ad"
     },
     {
@@ -11644,7 +11644,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "130c4f2b39d35bb8"
     },
     {
@@ -11669,7 +11669,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "b3edc1c0125f9b91"
     },
     {
@@ -11694,7 +11694,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "5f3b0ceee07ce6f4"
     },
     {
@@ -11719,7 +11719,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "5f3e8e584cc1e883"
     },
     {
@@ -11744,7 +11744,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "25d78237aafda9b7"
     },
     {
@@ -11766,7 +11766,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "d475a5a2ccdb0994"
     },
     {
@@ -11788,7 +11788,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a3d15eddfb52c084"
     },
     {
@@ -11814,7 +11814,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "8b02e47d662bf7f1"
     },
     {
@@ -11841,7 +11841,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "1c430bb108bf6961"
     },
     {
@@ -11866,7 +11866,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "5fef240f1b844275"
     },
     {
@@ -11891,7 +11891,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "855b99a8755dd43f"
     },
     {
@@ -11916,7 +11916,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "5e11ce138fd7ed8d"
     },
     {
@@ -11941,7 +11941,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "e57e36cecf00bda9"
     },
     {
@@ -11966,7 +11966,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "da829c979b282c92"
     },
     {
@@ -11991,7 +11991,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c5652395c45e318c"
     },
     {
@@ -12016,7 +12016,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a10310d01af3ee90"
     },
     {
@@ -12041,7 +12041,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "4e7ad43879d05ea1"
     },
     {
@@ -12066,7 +12066,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a1e84524fdcfd743"
     },
     {
@@ -12091,7 +12091,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c958ebab083c7a9c"
     },
     {
@@ -12116,7 +12116,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "d58db49db94d9c47"
     },
     {
@@ -12141,7 +12141,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "539489d7d5d24378"
     },
     {
@@ -12166,7 +12166,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "9bce8bb765da4d9b"
     },
     {
@@ -12188,7 +12188,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "6a88c6187eabbfbf"
     },
     {
@@ -12215,7 +12215,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "950e07fd6dd61b05"
     },
     {
@@ -12242,7 +12242,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f6b8baa1c9f3d944"
     },
     {
@@ -12269,7 +12269,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "5a991cc7a705b118"
     },
     {
@@ -12296,7 +12296,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "5b4cd81776e8e62f"
     },
     {
@@ -12319,7 +12319,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "53a93b883e18fa89"
     },
     {
@@ -12342,7 +12342,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "61ed7676d3696384"
     },
     {
@@ -12368,7 +12368,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "632ad21b49cba3c0"
     },
     {
@@ -12396,7 +12396,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "71f251714cb76690"
     },
     {
@@ -12423,7 +12423,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "e38062def3042136"
     },
     {
@@ -12448,7 +12448,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "cb03a59281b21822"
     },
     {
@@ -12470,7 +12470,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f48473931b8bc319"
     },
     {
@@ -12496,7 +12496,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f7d59b6852ba1c0b"
     },
     {
@@ -12521,7 +12521,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "09bc36f348f5115c"
     },
     {
@@ -12547,7 +12547,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3afcf78ed93f73e0"
     },
     {
@@ -12570,7 +12570,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "7d3f89dc41158ac4"
     },
     {
@@ -12596,7 +12596,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "37dc78002545641d"
     },
     {
@@ -12619,7 +12619,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a578188bf3a89e43"
     },
     {
@@ -12644,7 +12644,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "824021227f85d54c"
     },
     {
@@ -12669,7 +12669,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "bacbf3e12160e898"
     },
     {
@@ -12694,7 +12694,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "dccb4513517036d6"
     },
     {
@@ -12717,7 +12717,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "b9ac73fc5cc02926"
     },
     {
@@ -12746,7 +12746,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3ad703fdee3e855d"
     },
     {
@@ -12771,7 +12771,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c00b28bc62edb4ae"
     },
     {
@@ -12796,7 +12796,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "0b3887d41c68b9d6"
     },
     {
@@ -12819,7 +12819,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "64f6d85b3a06797a"
     },
     {
@@ -12846,7 +12846,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "e729c24a474c16f6"
     },
     {
@@ -12871,7 +12871,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c6e21e7d31e01552"
     },
     {
@@ -12893,7 +12893,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "ef00b129714d4040"
     },
     {
@@ -12917,7 +12917,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3b4c40c10caad9de"
     },
     {
@@ -12942,7 +12942,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "4848e25b734d87cd"
     },
     {
@@ -12967,7 +12967,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "129c2acdc3018fcc"
     },
     {
@@ -12992,7 +12992,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "9a521504f9cfdcd5"
     },
     {
@@ -13018,7 +13018,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2229cd8bc767da75"
     },
     {
@@ -13040,7 +13040,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2d17334ee94cb0f0"
     },
     {
@@ -13063,7 +13063,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "59e071e69c4ab69d"
     },
     {
@@ -13089,7 +13089,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "353069338b954755"
     },
     {
@@ -13115,7 +13115,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "e1163ad94d454243"
     },
     {
@@ -13138,7 +13138,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "b562e20a259b4e0a"
     },
     {
@@ -13167,7 +13167,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "17ce5d3ec6f8c580"
     },
     {
@@ -13195,7 +13195,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "72d1743db15a35f8"
     },
     {
@@ -13217,7 +13217,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2a454e0285ccc412"
     },
     {
@@ -13239,7 +13239,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "c916c839002117cd"
     },
     {
@@ -13264,7 +13264,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a2221ee8dbd55180"
     },
     {
@@ -13286,7 +13286,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "fc23ceeb250fe2ba"
     },
     {
@@ -13311,7 +13311,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "116407bbd663a105"
     },
     {
@@ -13336,7 +13336,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "25b51811729912b6"
     },
     {
@@ -13367,7 +13367,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "a4236a867d9b404b"
     },
     {
@@ -13392,7 +13392,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "f66c87313fbd0e4d"
     },
     {
@@ -13417,7 +13417,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "293a154fb91157cd"
     },
     {
@@ -13439,7 +13439,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "931e71f37b8b9075"
     },
     {
@@ -13461,7 +13461,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "cc23feea2556f050"
     },
     {
@@ -13486,7 +13486,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "de57f3b2595e62ac"
     },
     {
@@ -13511,7 +13511,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "b94e6fea6e4d92ba"
     },
     {
@@ -13536,7 +13536,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "435d26e0869ba021"
     },
     {
@@ -13561,7 +13561,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "0ae117fb5f9899de"
     },
     {
@@ -13586,7 +13586,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "2ee299c81f8741a4"
     },
     {
@@ -13611,7 +13611,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "3aacd2709fe79e74"
     },
     {
@@ -13636,7 +13636,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "fec3179ba2f64977"
     },
     {
@@ -13661,7 +13661,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "8830b933fe7c48be"
     },
     {
@@ -13684,7 +13684,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "d825cd0748a8c3e5"
     },
     {
@@ -13709,7 +13709,7 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "cdb6addb9c7e61e2"
     },
     {
@@ -13731,43 +13731,62 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "4c32246370a6f1f4"
     },
     {
       "source": "app/app.js",
-      "line": 1751,
+      "line": 1753,
       "column": 7,
       "kind": "javascript-sink",
-      "sink": "property:innerHTML",
-      "attribute": "inner-h-t-m-l",
-      "expression": "\"<span>\" + uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\") + \"</span><strong>\" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\") + \"</strong>\"",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\")",
       "value": null,
       "literalSegments": [
-        "<span>",
         "configurator.valueState.title",
-        "Valor do conjunto",
-        "</span><strong>",
-        "configurator.moduleDetail.pending",
-        "Em configuração",
-        "</strong>"
+        "Valor do conjunto"
       ],
       "constantCandidates": [],
       "classification": "unreviewed",
       "classificationHints": [
-        "review-consumer",
-        "markup-needs-text-review"
+        "visible-or-accessible-ui"
       ],
       "owner": "config",
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "ac7df72e687503d1"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "78945902e7188732"
     },
     {
       "source": "app/app.js",
-      "line": 1767,
+      "line": 1754,
+      "column": 7,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
+      "value": null,
+      "literalSegments": [
+        "configurator.moduleDetail.pending",
+        "Em configuração"
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "config",
+      "routeConsumers": [
+        "/config/"
+      ],
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "58a78490d52f49be"
+    },
+    {
+      "source": "app/app.js",
+      "line": 1771,
       "column": 104,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -13785,12 +13804,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "5625bc34e9d25294"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "da9a34ceac7454b6"
     },
     {
       "source": "app/app.js",
-      "line": 1768,
+      "line": 1772,
       "column": 54,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -13810,12 +13829,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "99b8064447650b78"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "e181cd5498c1b24e"
     },
     {
       "source": "app/app.js",
-      "line": 1783,
+      "line": 1787,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:title",
@@ -13836,12 +13855,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "f9b44391e00e7003"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "69d6295945bc42ae"
     },
     {
       "source": "app/app.js",
-      "line": 1784,
+      "line": 1788,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -13859,12 +13878,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "f9413cbf67852a5a"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "bceb48c1f8891329"
     },
     {
       "source": "app/app.js",
-      "line": 1785,
+      "line": 1789,
       "column": 102,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -13882,12 +13901,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "72c1472359af5f69"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "97229eafe91b6486"
     },
     {
       "source": "app/app.js",
-      "line": 1785,
+      "line": 1789,
       "column": 196,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -13910,12 +13929,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "5116cb0c1e2d9287"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "06bb45fa3bd5c326"
     },
     {
       "source": "app/app.js",
-      "line": 1788,
+      "line": 1792,
       "column": 101,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -13935,12 +13954,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "09f9d826227a8377"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "1eef3bf6c9b4d85d"
     },
     {
       "source": "app/app.js",
-      "line": 1843,
+      "line": 1847,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -13957,12 +13976,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "312164208a9f6831"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "3d6ca8c219deda4b"
     },
     {
       "source": "app/app.js",
-      "line": 1845,
+      "line": 1849,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -13979,12 +13998,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "cfb2a7505e52fd6e"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "37e543f8afa6ea99"
     },
     {
       "source": "app/app.js",
-      "line": 1848,
+      "line": 1852,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "css-generated-content:data-compact-label",
@@ -14006,12 +14025,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "b4756fa10990b9dd"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "0a56242adb3dee72"
     },
     {
       "source": "app/app.js",
-      "line": 1849,
+      "line": 1853,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -14029,12 +14048,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "dc30d70182efb06f"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "3cf22163920df4b4"
     },
     {
       "source": "app/app.js",
-      "line": 1850,
+      "line": 1854,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -14052,12 +14071,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "454ddbcd0f3424cf"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "95f81618edd4f6eb"
     },
     {
       "source": "app/app.js",
-      "line": 1950,
+      "line": 1954,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -14082,12 +14101,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "8b4dfedefe53dbb9"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "6e9decf3cb107d40"
     },
     {
       "source": "app/app.js",
-      "line": 1955,
+      "line": 1959,
       "column": 36,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -14104,12 +14123,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "14fc5bd201c76d4e"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "ef15d06378cdfdbc"
     },
     {
       "source": "app/app.js",
-      "line": 2147,
+      "line": 2151,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "call:setAttribute",
@@ -14126,12 +14145,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "3f17321b65e9c1f1"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "55f89f69af775739"
     },
     {
       "source": "app/app.js",
-      "line": 2148,
+      "line": 2152,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:title",
@@ -14148,12 +14167,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "f5732fcbb03b9e6c"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "500431ae1105a8b6"
     },
     {
       "source": "app/app.js",
-      "line": 2171,
+      "line": 2175,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14175,12 +14194,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "f3752e508f6171b5"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "9cbc214f3bcefab6"
     },
     {
       "source": "app/app.js",
-      "line": 2185,
+      "line": 2189,
       "column": 19,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14200,12 +14219,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "ea0f0b6004983cf8"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "e1b7b56796d3d1ca"
     },
     {
       "source": "app/app.js",
-      "line": 2196,
+      "line": 2200,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14225,12 +14244,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "cbc6e4a14d963cb4"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "20005e8fd849d432"
     },
     {
       "source": "app/app.js",
-      "line": 2213,
+      "line": 2217,
       "column": 21,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14250,12 +14269,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "1d8d8e92eb17523a"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "6c7f36daaa19ef74"
     },
     {
       "source": "app/app.js",
-      "line": 2251,
+      "line": 2255,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -14272,12 +14291,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "49e9b278bf610001"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "b18e984f7cd2e3e0"
     },
     {
       "source": "app/app.js",
-      "line": 2252,
+      "line": 2256,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -14295,12 +14314,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "325413b40b64a59f"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "e001ed8694bf4bb8"
     },
     {
       "source": "app/app.js",
-      "line": 2379,
+      "line": 2383,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14323,12 +14342,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "70657a944e174843"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "b01a1bbefdf849b9"
     },
     {
       "source": "app/app.js",
-      "line": 2425,
+      "line": 2429,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14349,12 +14368,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "097e107986b7a33b"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "789cf818486dba2a"
     },
     {
       "source": "app/app.js",
-      "line": 2449,
+      "line": 2453,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14375,12 +14394,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "865a6a3d74a44621"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "ef5e462aa9d62d21"
     },
     {
       "source": "app/app.js",
-      "line": 2459,
+      "line": 2463,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14400,12 +14419,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "5275512e1205262c"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "0d3b05da2a35a2f1"
     },
     {
       "source": "app/app.js",
-      "line": 2480,
+      "line": 2484,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14425,12 +14444,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "182e102012a809ba"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "1e6c215ba07d9d4b"
     },
     {
       "source": "app/app.js",
-      "line": 2514,
+      "line": 2518,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14452,12 +14471,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "61a78b60d5cb57a9"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "9c2bff8566fddc12"
     },
     {
       "source": "app/app.js",
-      "line": 2526,
+      "line": 2530,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14483,12 +14502,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "70fb873f274b2d16"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "59b20a4620005191"
     },
     {
       "source": "app/app.js",
-      "line": 2618,
+      "line": 2622,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14511,12 +14530,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "9810cc14af44c12a"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "7d8bb1145b8d0cbe"
     },
     {
       "source": "app/app.js",
-      "line": 2631,
+      "line": 2635,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "helper:announce",
@@ -14536,12 +14555,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "d1dda64942bd75a8"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "1e21fcf65e2c0842"
     },
     {
       "source": "app/app.js",
-      "line": 2652,
+      "line": 2656,
       "column": 10,
       "kind": "javascript-sink",
       "sink": "native-dialog:confirm",
@@ -14561,12 +14580,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "6f4b97dad06f4092"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "681262891c76981b"
     },
     {
       "source": "app/app.js",
-      "line": 2666,
+      "line": 2670,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -14586,8 +14605,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "9a50f0d38b212518"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "af0ea413013384e8"
     },
     {
       "source": "app/config/index.html",
@@ -14611,7 +14630,7 @@
       "classificationHints": [
         "marketing-or-seo-copy"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "946cdaee2a2cdeac"
     },
     {
@@ -14636,7 +14655,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "74408301be7ae582"
     },
     {
@@ -14661,7 +14680,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "9d663e3db8de55c1"
     },
     {
@@ -14686,7 +14705,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "f54d957b0d57a950"
     },
     {
@@ -14711,7 +14730,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "98179b45d24f407c"
     },
     {
@@ -14736,7 +14755,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "2154c5da986226f6"
     },
     {
@@ -14761,7 +14780,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "650759ade46d5f71"
     },
     {
@@ -14786,7 +14805,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "69313a5b7a7ca498"
     },
     {
@@ -14811,7 +14830,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "a8698879e2f95eb6"
     },
     {
@@ -14836,7 +14855,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "5c12baa1e23e97cb"
     },
     {
@@ -14861,7 +14880,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "acfee075bd630752"
     },
     {
@@ -14886,7 +14905,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "6866f78fbda41c6c"
     },
     {
@@ -14911,7 +14930,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "3060327ed792dc9e"
     },
     {
@@ -14936,7 +14955,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "bbf3d1d9cd20bc4d"
     },
     {
@@ -14961,7 +14980,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "05061c946eefcc84"
     },
     {
@@ -14986,7 +15005,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "e21c486f7752cc16"
     },
     {
@@ -15011,7 +15030,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "8ea37a517afd089e"
     },
     {
@@ -15036,7 +15055,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "cd6f37f23372720c"
     },
     {
@@ -15061,7 +15080,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "9551f0f428cad9a6"
     },
     {
@@ -15086,7 +15105,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "fbe53cb807d95204"
     },
     {
@@ -15111,7 +15130,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "73d9ed7283c4db20"
     },
     {
@@ -15136,7 +15155,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "b03c53d759d18d37"
     },
     {
@@ -15161,7 +15180,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "6ed4a21ee0fb6e7c"
     },
     {
@@ -15186,7 +15205,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "e32a4d0aa56df408"
     },
     {
@@ -15211,7 +15230,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "46236e8a5596ed49"
     },
     {
@@ -15236,7 +15255,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "eb5d27117cde542b"
     },
     {
@@ -15261,7 +15280,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "17df91f8ce1fa1ad"
     },
     {
@@ -15286,7 +15305,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "18b47c82dcbab577"
     },
     {
@@ -15311,7 +15330,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "5544e7b73c6d6aee"
     },
     {
@@ -15336,7 +15355,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "744ba04b3d95b723"
     },
     {
@@ -15361,7 +15380,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "83235cea258efe30"
     },
     {
@@ -15386,7 +15405,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "75eb03ebc9a9e4a9"
     },
     {
@@ -15411,7 +15430,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "6ce65b4081f9ab3b"
     },
     {
@@ -15436,7 +15455,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "b1adfbf473a796f9"
     },
     {
@@ -15461,7 +15480,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "82ea5ca2d076107a"
     },
     {
@@ -15486,7 +15505,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "0a96037cfd136bd9"
     },
     {
@@ -15511,7 +15530,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "0243a272d283c68c"
     },
     {
@@ -15536,7 +15555,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "49b0a2bd8281b341"
     },
     {
@@ -15561,7 +15580,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "45021e89c0c1e8c3"
     },
     {
@@ -15586,7 +15605,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "0093336311c04ee3"
     },
     {
@@ -15611,7 +15630,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "4fd1989cad629426"
     },
     {
@@ -15636,7 +15655,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "d8f6fde234206278"
     },
     {
@@ -15661,7 +15680,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "b9ee161a3a96ed19"
     },
     {
@@ -15686,7 +15705,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "6d5cd4c3e48723c3"
     },
     {
@@ -15711,7 +15730,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "9423b23a15bed56c"
     },
     {
@@ -15736,7 +15755,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "480ab66a76985903"
     },
     {
@@ -15761,7 +15780,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "001f8fbd43b771e9"
     },
     {
@@ -15786,7 +15805,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "ff809889df7d6430"
     },
     {
@@ -15811,7 +15830,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "d988b9fb7fab2a3f"
     },
     {
@@ -15836,7 +15855,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "e39f527a02301a80"
     },
     {
@@ -15861,7 +15880,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "a08dcd9d45a45693"
     },
     {
@@ -15886,7 +15905,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "60804b3bae4ca359"
     },
     {
@@ -15911,7 +15930,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "89d35b8e3509dc3c"
     },
     {
@@ -15936,7 +15955,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "f2d937179f0a394d"
     },
     {
@@ -15961,7 +15980,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "fecc8f8de44210f7"
     },
     {
@@ -15986,7 +16005,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "62422654ad9a46e2"
     },
     {
@@ -16011,7 +16030,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "3300320c2dc26ee4"
     },
     {
@@ -16036,7 +16055,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "bf8321fc9d97ad81"
     },
     {
@@ -16061,7 +16080,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "99991b385af744fa"
     },
     {
@@ -16086,7 +16105,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "85c9e5b339aa5b1e"
     },
     {
@@ -16111,7 +16130,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "bf5eb5dba0b2bb25"
     },
     {
@@ -16136,7 +16155,7 @@
       "classificationHints": [
         "symbol-only-context-review"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "4791c91963753367"
     },
     {
@@ -16161,7 +16180,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "3a5dc58eebb5fe6f"
     },
     {
@@ -16186,7 +16205,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "e7debbf9381fd3d4"
     },
     {
@@ -16211,7 +16230,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259",
+      "sourceSha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2",
       "id": "5bc05a32dd4d43aa"
     },
     {
@@ -36605,12 +36624,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
       "id": "e27627fb0cdbae62"
     },
     {
       "source": "app/app.js",
-      "line": 2704,
+      "line": 2708,
       "column": 60,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -36622,14 +36641,14 @@
       "literalSegments": [
         "invalid published configuration returned by the server"
       ],
-      "classification": "diagnostic",
+      "classification": "unreviewed",
       "classificationHints": [
-        "error-literal-not-displayed-fixed-fallback-is-shown"
+        "source-needs-consumer-and-domain-review"
       ],
-      "consumerLinkStatus": "fixed-fallback-only",
-      "useStatus": "diagnostic",
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
       "consumerEvidence": [
-        "The failure handler logs the TypeError and writes a fixed alert."
+        "no bounded display flow has been linked yet; review the catch/source boundary"
       ],
       "sourceExpression": "\"invalid published configuration returned by the server\"",
       "selectionOperators": [],
@@ -36637,27 +36656,12 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "2637cc59ab51afd9",
-      "failureFallbackRefs": [
-        {
-          "sinkId": "9a50f0d38b212518",
-          "source": "app/app.js",
-          "line": 2666,
-          "sink": "property:textContent",
-          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The failure handler logs the TypeError and writes a fixed alert."
-        }
-      ],
-      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "f1b9c0975da52252"
     },
     {
       "source": "app/app.js",
-      "line": 2705,
+      "line": 2709,
       "column": 27,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -36669,14 +36673,14 @@
       "literalSegments": [
         "published configuration unavailable or unauthorized"
       ],
-      "classification": "diagnostic",
+      "classification": "unreviewed",
       "classificationHints": [
-        "error-literal-not-displayed-fixed-fallback-is-shown"
+        "source-needs-consumer-and-domain-review"
       ],
-      "consumerLinkStatus": "fixed-fallback-only",
-      "useStatus": "diagnostic",
+      "consumerLinkStatus": "manual-consumer-review",
+      "useStatus": "diagnostic-or-user-message-review",
       "consumerEvidence": [
-        "The failure handler logs the Error and writes a fixed alert."
+        "no bounded display flow has been linked yet; review the catch/source boundary"
       ],
       "sourceExpression": "\"published configuration unavailable or unauthorized\"",
       "selectionOperators": [],
@@ -36684,23 +36688,8 @@
       "routeConsumers": [
         "/config/"
       ],
-      "sourceSha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5",
-      "id": "b0a47195a55da272",
-      "failureFallbackRefs": [
-        {
-          "sinkId": "9a50f0d38b212518",
-          "source": "app/app.js",
-          "line": 2666,
-          "sink": "property:textContent",
-          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "relationship": "error-to-fixed-fallback",
-          "evidence": "The failure handler logs the Error and writes a fixed alert."
-        }
-      ],
-      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
+      "sourceSha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244",
+      "id": "4eca268ed650f41d"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -39563,7 +39552,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39580,20 +39569,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "1a992abbeed7204a",
-      "consumerRefs": [
-        {
-          "sinkId": "99b8064447650b78",
-          "source": "app/app.js",
-          "line": 1768,
-          "sink": "property:textContent",
-          "expression": "uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-selection-summary"
-        }
-      ]
+      "id": "1a992abbeed7204a"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39614,7 +39590,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39631,20 +39607,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "0e9cae46c150e0d6",
-      "consumerRefs": [
-        {
-          "sinkId": "5116cb0c1e2d9287",
-          "source": "app/app.js",
-          "line": 1785,
-          "sink": "property:textContent",
-          "expression": "catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-selection-summary"
-        }
-      ]
+      "id": "0e9cae46c150e0d6"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39665,7 +39628,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39682,20 +39645,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "ed8b89cbee566602",
-      "consumerRefs": [
-        {
-          "sinkId": "5116cb0c1e2d9287",
-          "source": "app/app.js",
-          "line": 1785,
-          "sink": "property:textContent",
-          "expression": "catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-selection-summary"
-        }
-      ]
+      "id": "ed8b89cbee566602"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39716,7 +39666,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39733,20 +39683,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "f8b1744e63e3760a",
-      "consumerRefs": [
-        {
-          "sinkId": "09f9d826227a8377",
-          "source": "app/app.js",
-          "line": 1788,
-          "sink": "property:textContent",
-          "expression": "uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-selection-summary"
-        }
-      ]
+      "id": "f8b1744e63e3760a"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40175,7 +40112,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40192,20 +40129,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "50f00ec81983ebd6",
-      "consumerRefs": [
-        {
-          "sinkId": "70657a944e174843",
-          "source": "app/app.js",
-          "line": 2379,
-          "sink": "helper:announce",
-          "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "50f00ec81983ebd6"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40226,7 +40150,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40243,20 +40167,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "b82d38474029ac1a",
-      "consumerRefs": [
-        {
-          "sinkId": "70657a944e174843",
-          "source": "app/app.js",
-          "line": 2379,
-          "sink": "helper:announce",
-          "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "b82d38474029ac1a"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40277,7 +40188,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40294,20 +40205,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "22d654ee30414850",
-      "consumerRefs": [
-        {
-          "sinkId": "097e107986b7a33b",
-          "source": "app/app.js",
-          "line": 2425,
-          "sink": "helper:announce",
-          "expression": "formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "22d654ee30414850"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40328,7 +40226,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40345,20 +40243,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "f1c6bc5b46503446",
-      "consumerRefs": [
-        {
-          "sinkId": "182e102012a809ba",
-          "source": "app/app.js",
-          "line": 2480,
-          "sink": "helper:announce",
-          "expression": "uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "f1c6bc5b46503446"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40379,7 +40264,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40396,20 +40281,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "febda1c3e8c81161",
-      "consumerRefs": [
-        {
-          "sinkId": "9810cc14af44c12a",
-          "source": "app/app.js",
-          "line": 2618,
-          "sink": "helper:announce",
-          "expression": "handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "febda1c3e8c81161"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40430,7 +40302,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40447,20 +40319,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "ced94bc5ef22c4ec",
-      "consumerRefs": [
-        {
-          "sinkId": "9810cc14af44c12a",
-          "source": "app/app.js",
-          "line": 2618,
-          "sink": "helper:announce",
-          "expression": "handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "ced94bc5ef22c4ec"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40481,7 +40340,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40498,20 +40357,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "62f86a46d6e0a513",
-      "consumerRefs": [
-        {
-          "sinkId": "6f4b97dad06f4092",
-          "source": "app/app.js",
-          "line": 2652,
-          "sink": "native-dialog:confirm",
-          "expression": "uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "62f86a46d6e0a513"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40532,7 +40378,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40549,20 +40395,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "5c4c804649ab2ecc",
-      "consumerRefs": [
-        {
-          "sinkId": "9a50f0d38b212518",
-          "source": "app/app.js",
-          "line": 2666,
-          "sink": "property:textContent",
-          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "5c4c804649ab2ecc"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40583,7 +40416,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40600,20 +40433,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "a446746838c9f52d",
-      "consumerRefs": [
-        {
-          "sinkId": "8b4dfedefe53dbb9",
-          "source": "app/app.js",
-          "line": 1950,
-          "sink": "property:textContent",
-          "expression": "activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "a446746838c9f52d"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40634,7 +40454,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
+      "consumerLinkStatus": "declared-sink-not-indexed",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40651,20 +40471,7 @@
         "/viewer/"
       ],
       "sourceSha256": "0d42173f0005d7e4919515b4272d0902c06afeaddeb634989a44882954f88981",
-      "id": "f893d6e121fbe530",
-      "consumerRefs": [
-        {
-          "sinkId": "8b4dfedefe53dbb9",
-          "source": "app/app.js",
-          "line": 1950,
-          "sink": "property:textContent",
-          "expression": "activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })",
-          "routeConsumers": [
-            "/config/"
-          ],
-          "flow": "bounded-catalog-copy-to-config-controls-feedback"
-        }
-      ]
+      "id": "f893d6e121fbe530"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -51753,11 +51560,11 @@
     },
     {
       "path": "app/app.js",
-      "sha256": "e4ea313dbad8c2cbecb2d4c13e4bbc813079e5cf31b056d4ebc062ebcc12d4b5"
+      "sha256": "9aaf59fcb38890a102d49a414575bb43bc6618260821ef686013a6a431b9f244"
     },
     {
       "path": "app/config/index.html",
-      "sha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259"
+      "sha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2"
     },
     {
       "path": "app/config/static-copy.js",
