@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<script src="/core/ui-copy.js?v=dimension-focus-config-shell-1"></script><script src="/core/ui-theme.js?v=theme-history-v0002"></script>
+<script src="/core/ui-copy.js?v=config-static-labels-2"></script><script src="/core/ui-theme.js?v=theme-history-v0002"></script>
 <link rel="icon" type="image/x-icon" href="/branding/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/branding/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/branding/android-chrome-192.png">
@@ -79,9 +79,9 @@
       <div class="viewer-anchor" id="viewerAnchor">
       <section class="viewer-card" id="viewerCard" aria-label="Visualização da cozinha" data-config-copy-aria="configurator.miniScene.viewerLabel">
         <div class="viewer-pip-controls" role="group" aria-label="Controles da mini-cena" data-config-copy-aria="configurator.miniScene.controlsLabel">
-          <button class="viewer-pip-control" id="mobileScenePin" type="button" aria-pressed="true" aria-label="Liberar cena" title="Liberar cena">⌖</button>
-          <button class="viewer-pip-control" id="mobileSceneTransparency" type="button" aria-pressed="false" aria-label="Alternar transparência" title="Alternar transparência">◐</button>
-          <button class="viewer-pip-control" id="mobileSceneResize" type="button" aria-label="Alterar tamanho da mini-cena" title="Alterar tamanho">⤢</button>
+          <button class="viewer-pip-control" id="mobileScenePin" type="button" aria-pressed="true" aria-label="Liberar cena" data-config-copy-aria="configurator.miniScene.pin.release" title="Liberar cena" data-config-copy-title="configurator.miniScene.pin.release">⌖</button>
+          <button class="viewer-pip-control" id="mobileSceneTransparency" type="button" aria-pressed="false" aria-label="Alternar transparência" data-config-copy-aria="configurator.miniScene.transparency" title="Alternar transparência" data-config-copy-title="configurator.miniScene.transparency">◐</button>
+          <button class="viewer-pip-control" id="mobileSceneResize" type="button" aria-label="Alterar tamanho da mini-cena" data-config-copy-aria="configurator.miniScene.resize.ariaLabel" title="Alterar tamanho" data-config-copy-title="configurator.miniScene.resize.title">⤢</button>
         </div>
         <span id="mobileSceneResizeHandle" class="viewer-pip-resize-handle" aria-hidden="true"></span>
         <div class="viewer" id="viewer">
@@ -89,7 +89,7 @@
             id="sceneBase"
             class="scene-layer"
             src="assets/kitchen/base.png"
-            alt="Cenário da cozinha sem os módulos"
+            alt="Cenário da cozinha sem os módulos" data-config-copy-alt="configurator.miniScene.baseAlt"
             draggable="false"
           />
           <div id="sceneLayers"></div>
@@ -125,7 +125,7 @@
         <section class="panel" id="modulesPanel" aria-labelledby="modulesHeading">
           <header class="panel__header">
             <div>
-              <h2 id="modulesHeading" tabindex="-1">Módulos</h2>
+              <h2 id="modulesHeading" tabindex="-1" data-config-copy="configurator.shell.modulesTitle">Módulos</h2>
               <p data-config-copy="configurator.shell.modulesIntro">Inclua apenas o que faz sentido para o seu ambiente.</p>
             </div>
           </header>
@@ -195,7 +195,7 @@
         <section class="panel services-panel" id="servicesPanel" aria-labelledby="servicesHeading" hidden>
           <header class="finish-heading">
             <span aria-hidden="true">✓</span>
-            <div><h2 id="servicesHeading" tabindex="-1">Serviços</h2><p data-config-copy="configurator.shell.servicesIntro">Serviços globais que impactam uma vez o conjunto.</p></div>
+            <div><h2 id="servicesHeading" tabindex="-1" data-config-copy="configurator.shell.servicesTitle">Serviços</h2><p data-config-copy="configurator.shell.servicesIntro">Serviços globais que impactam uma vez o conjunto.</p></div>
           </header>
           <div class="flow-group-grid flow-group-grid--embedded" data-flow-group-grid data-flow-group-class="flow-group-shell flow-group-shell--embedded">
             <div data-flow-section-slot data-flow-section-class="config-section service-section" data-flow-slot-item="lighting-08" data-render-component="toggle-list" hidden>
@@ -257,7 +257,7 @@
     <script src="core/keyboard-shortcuts.js?v=keyboard-v5"></script>
     <script src="data/stone-data.js?v=runtime-v55"></script>
     <script src="core/stone.js?v=runtime-v55"></script>
-    <script src="config/static-copy.js?v=1"></script>
+    <script src="config/static-copy.js?v=2"></script>
     <script src="app.js?v=runtime-v55&amp;finish-feedback=1&amp;focus=1&amp;pointer=2&amp;requirements=1&amp;dimensions=1&amp;pip-transition=1&amp;dimension-copy=1&amp;history=1&amp;price-boundary=1&amp;estimate-text=1&amp;control-focus=1&amp;summary-copy=1"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-menu-session-v3"></script>
     <script>
