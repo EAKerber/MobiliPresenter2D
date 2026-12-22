@@ -21,29 +21,18 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Configurator summary sentence templates, browser regression and reconciled ARC-13 provenance. Previous execution receipts retain their original heads.",
+    "scope": "Summary catalog source links and inventory validation. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "app/app.js": "49c0918cfe9f0c793a2626b445dcadc55a0930f5",
-      "app/core/ui-copy.js": "53a714d33b3380f3e48bfd761da16c965536d038",
-      "tools/arc13/ui-copy-contract.test.mjs": "e210bd4eb4c7ceaeda1f1f456ed72416a4233c7f",
-      "architecture/generated/primary-pages.manifest.json": "f453f13284efbfdc91f6bbfb2eba9907eecff1b4",
-      "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
-      "tests/flow-layout-browser.cjs": "4a4dbd11c53ce7e9baa45cf98563b489bb0bec9c",
-      "tools/arc13/scan-js-sinks.mjs": "1f0ae9770a1934e8d2a13fb6eb8e212416b770e5"
+      "tools/arc13/ui-copy-contract.test.mjs": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2",
+      "tools/arc13/scan-js-sinks.mjs": "c85770c21ed18441ad0e182c71ad6617eff115c6"
     },
     "currentPins": {
-      "app/app.js": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf",
-      "app/core/ui-copy.js": "5f05e4c42bdb25ec9588da5012f7ae6404fa29dc",
-      "tools/arc13/scan-js-sinks.mjs": "c85770c21ed18441ad0e182c71ad6617eff115c6",
-      "tools/arc13/ui-copy-contract.test.mjs": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2",
-      "tests/flow-layout-browser.cjs": "9f3be53487a748ad494602906fd12093eca2f13f",
-      "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
-      "architecture/generated/primary-pages.manifest.json": "34a6c9d3623a5576e5a56ae84966e75686b5a33e",
-      "architecture/arc13/ui-text-candidates.json": "06dc37653adf32fec8743516ca43a216e39521cb",
-      "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "8eddcc097b224c87b952bda1ba8354e8527c0616"
+      "tools/arc13/scan-js-sinks.mjs": "b166a79e33dc51f9c78da8a8479594e218b6a8f7",
+      "tools/arc13/ui-copy-contract.test.mjs": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924",
+      "architecture/arc13/ui-text-candidates.json": "37234f1a27f0f631f86df1fe74e0e1283e23e570"
     },
-    "sourceCommit": "455c447921a65f2bee4bdbd407e5a33c98b7be54",
-    "validation": "Thirteen reviewed overlays validated; local Chromium summary copy and text-only rendering passed."
+    "sourceCommit": "df07ebe25be5b9164bff68354ac3aaa919a618ec",
+    "validation": "Summary source links and copy contracts passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -749,7 +738,7 @@
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2"
+          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
         }
       ],
       "consumers": [
@@ -777,7 +766,7 @@
       "tests": [
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2"
+          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
         },
         {
           "path": "tests/ui-theme-contract.cjs",
@@ -1239,7 +1228,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "c85770c21ed18441ad0e182c71ad6617eff115c6"
+          "blobSha": "b166a79e33dc51f9c78da8a8479594e218b6a8f7"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1251,7 +1240,7 @@
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2"
+          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
         },
         {
           "path": "docs/architecture/metrics/md-002-arc13-register-crosswalk-2026-11-30.json",
@@ -1291,7 +1280,7 @@
       "tests": [
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
-          "blobSha": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2"
+          "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
@@ -1652,6 +1641,31 @@
       },
       "sourceCommit": "18cc92121c53e45d0432c00388bd80b7da3af2f6",
       "validation": "Native V5 Chromium regression passed with distinct names for initial state, availability and association."
+    },
+    {
+      "scope": "Configurator summary sentence templates, browser regression and reconciled ARC-13 provenance. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "app/app.js": "49c0918cfe9f0c793a2626b445dcadc55a0930f5",
+        "app/core/ui-copy.js": "53a714d33b3380f3e48bfd761da16c965536d038",
+        "tools/arc13/ui-copy-contract.test.mjs": "e210bd4eb4c7ceaeda1f1f456ed72416a4233c7f",
+        "architecture/generated/primary-pages.manifest.json": "f453f13284efbfdc91f6bbfb2eba9907eecff1b4",
+        "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
+        "tests/flow-layout-browser.cjs": "4a4dbd11c53ce7e9baa45cf98563b489bb0bec9c",
+        "tools/arc13/scan-js-sinks.mjs": "1f0ae9770a1934e8d2a13fb6eb8e212416b770e5"
+      },
+      "currentPins": {
+        "app/app.js": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf",
+        "app/core/ui-copy.js": "5f05e4c42bdb25ec9588da5012f7ae6404fa29dc",
+        "tools/arc13/scan-js-sinks.mjs": "c85770c21ed18441ad0e182c71ad6617eff115c6",
+        "tools/arc13/ui-copy-contract.test.mjs": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2",
+        "tests/flow-layout-browser.cjs": "9f3be53487a748ad494602906fd12093eca2f13f",
+        "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
+        "architecture/generated/primary-pages.manifest.json": "34a6c9d3623a5576e5a56ae84966e75686b5a33e",
+        "architecture/arc13/ui-text-candidates.json": "06dc37653adf32fec8743516ca43a216e39521cb",
+        "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "8eddcc097b224c87b952bda1ba8354e8527c0616"
+      },
+      "sourceCommit": "455c447921a65f2bee4bdbd407e5a33c98b7be54",
+      "validation": "Thirteen reviewed overlays validated; local Chromium summary copy and text-only rendering passed."
     }
   ]
 }
