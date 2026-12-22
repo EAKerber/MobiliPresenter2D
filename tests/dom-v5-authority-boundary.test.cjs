@@ -41,6 +41,22 @@ const defaultPresentationPolicy = require("../app/data/presentation-policy-defau
 const deps = { configuration, administrationV5, flow, pricingContract, catalog, scene, priceBook,
   hierarchyDefaults, defaultPresentationPolicy };
 
+test("DOM-014: presentation components consume prepared data without owning protected operations", () => {
+  const root = path.resolve(__dirname, "..");
+  for (const file of [
+    "app/core/scene-component.js", "app/core/technical-drawings.js", "app/core/flow-layout.js",
+    "app/viewer/scene-adapters.js", "app/viewer/viewer.js"
+  ]) {
+    const source = fs.readFileSync(path.join(root, file), "utf8");
+    assert.doesNotMatch(source, /\b(?:fetch|localStorage|sessionStorage)\b/, file);
+    assert.doesNotMatch(source, /\b(?:calculatePublicEstimate|itemEstimate|distributeCents|savePublishedV5|canManageAdministration)\s*\(/, file);
+  }
+  const controller = fs.readFileSync(path.join(root, "app/app.js"), "utf8");
+  assert.match(controller, /pricing\.calculatePublicEstimate\(/);
+  assert.match(controller, /configurationCore\.resolveDimensionEvents\(/);
+  assert.match(controller, /configurationCore\.requirementsForEntity\(/);
+});
+
 function fixture() {
   const legacy = configuration.createDefaultAdministration(defaults, catalog, priceBook, scene);
   return administrationV5.upgrade(legacy, configuration, flow, catalog, priceBook, scene, hierarchyDefaults);

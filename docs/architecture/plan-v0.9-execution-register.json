@@ -6003,11 +6003,11 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -6089,9 +6089,14 @@
           "source": "app/core/configuration.js; app/app.js; app/tools/test-core.js; tests/flow-layout-browser.cjs",
           "sha": "44922160c5adbca2055af315d36796ff4f44bc22",
           "detail": "A resolu\u00e7\u00e3o de eventos de dimens\u00e3o pertence ao Core. O Configurador formata as medidas efetivas depois da aplica\u00e7\u00e3o do evento e preserva a explica\u00e7\u00e3o. Testes de contrato cobrem ativa\u00e7\u00e3o, profundidade legada e imutabilidade. O gate de navegador cobre a medida exibida com fixture sint\u00e9tica."
+        },
+        {
+          "source": "tests/dom-v5-authority-boundary.test.cjs; app/viewer/scene-adapters.test.mjs",
+          "sha": "2da1e6c032033ff0a47db6f5a432c151330bbcdb",
+          "detail": "A verifica\u00e7\u00e3o dos componentes de cena, desenho, fluxo e Viewer confirma aus\u00eancia de opera\u00e7\u00f5es de persist\u00eancia, autoriza\u00e7\u00e3o e c\u00e1lculo comercial. O controlador delega pre\u00e7o, requisitos e dimens\u00f5es ao Core. Testes de proje\u00e7\u00e3o e sess\u00e3o passaram; os gates de publica\u00e7\u00e3o e hospedagem pertencem \u00e0s obriga\u00e7\u00f5es espec\u00edficas."
         }
       ],
-      "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
+      "nextAction": "Promote verified presentation boundaries selectively to main; preserve separate hosted validation obligations."
     },
     {
       "order": 93,
@@ -7519,6 +7524,11 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "fd74ef2bb614ccc6b19590fd52ce98e50f742c29",
           "detail": "O bundle shared-scene seleciona os gates existentes de Configurador e Viewer para o renderer e geometria compartilhados. CSS alcança Stone; os dois JavaScript alcançam também o gate Viewer. Os 31 testes do seletor passam, inclusive verificação dos paths e comandos reais. Seleção apenas consultiva, sem pular workflows ou alegar economia medida."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "32f5aa578d6e9ebb9f263cf92f936de45b961852",
+          "detail": "A sele\u00e7\u00e3o passa a relacionar configura\u00e7\u00e3o compartilhada aos contratos Buyer, fluxo, cena, pre\u00e7o e estado inicial. Mudan\u00e7as do controlador incluem fluxo e cena. 36 testes do seletor e a matriz de workflows passaram. Fallback conservador e gates obrigat\u00f3rios permanecem ativos; o seletor continua consultivo."
         }
       ],
       "nextAction": "Verify the exact-head gates and preserve mandatory workflows. Review remaining main integration needs before declaring the full selection obligation complete."

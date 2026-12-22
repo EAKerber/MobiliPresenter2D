@@ -234,7 +234,9 @@
         "tests/viewer-base-price*",
         "tests/viewer-price-v5-save.test.cjs",
         "tests/ci/viewer-price-wire-contract.test.cjs",
-        ".github/workflows/viewer-base-price-contract-gate.yml"
+        ".github/workflows/viewer-base-price-contract-gate.yml",
+        "docs/architecture/inventories/dom-001-contract-ownership.json",
+        "tests/dom-v5-authority-boundary.test.cjs"
       ],
       "execution": [
         {
@@ -357,7 +359,12 @@
         "tests/ci/local-buyer-config-server-contract.test.mjs",
         "tests/ci/prepare-local-v5-browser.sh",
         "tests/ci/stop-local-v5-browser.sh",
-        "tests/ci/assert-local-v5-url.cjs"
+        "tests/ci/assert-local-v5-url.cjs",
+        "app/core/configuration.js",
+        "app/tools/test-core.js",
+        "tests/dom001-contract-ownership.test.cjs",
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "docs/architecture/inventories/dom-001-contract-ownership.json"
       ],
       "execution": [
         {
@@ -372,6 +379,15 @@
             "node --test tests/ci/local-buyer-config-server-contract.test.mjs"
           ],
           "assertion": "Published-source states, V5 CAS/readback, configuration endpoint authorization and payload safety, Buyer DTO allowlist, and local V5 fixture readiness/shutdown."
+        },
+        {
+          "workflow": ".github/workflows/development-cp-public-dto-parity.yml",
+          "scope": "development push; local contract and Viewer boundary checks",
+          "commands": [
+            "node --test tests/dom001-contract-ownership.test.cjs tests/dom-v5-authority-boundary.test.cjs app/viewer/scene-adapters.test.mjs",
+            "node app/tools/test-core.js"
+          ],
+          "assertion": "Executable ownership map and independent Buyer/Viewer projections, including shared configuration rules."
         }
       ]
     },
@@ -528,7 +544,8 @@
         "app/app.js",
         "app/styles.css",
         "tests/admin-v5-save-browser.cjs",
-        "tests/buyer-v5-browser.cjs"
+        "tests/buyer-v5-browser.cjs",
+        "app/core/configuration.js"
       ],
       "execution": [
         {
@@ -564,7 +581,8 @@
         "app/core/pricing.js",
         "app/core/pricing-contract.js",
         "tests/summary-pricing-browser.cjs",
-        "tests/ci/config-target-preflight.cjs"
+        "tests/ci/config-target-preflight.cjs",
+        "app/core/configuration.js"
       ],
       "execution": [
         {
@@ -601,7 +619,9 @@
         "app/data/presentation-policy-defaults.js",
         "tests/flow-layout-browser.cjs",
         "tests/ci/nav-flow-responsive-crossbrowser.cjs",
-        "tests/ci/config-painted-backdrop.cjs"
+        "tests/ci/config-painted-backdrop.cjs",
+        "app/app.js",
+        "app/core/configuration.js"
       ],
       "execution": [
         {
@@ -674,7 +694,9 @@
         "app/core/scene-component.css",
         "app/core/scene-geometry.js",
         "tests/stone-browser.cjs",
-        "tests/viewer-base-price-browser-gate.mjs"
+        "tests/viewer-base-price-browser-gate.mjs",
+        "app/app.js",
+        "app/core/configuration.js"
       ],
       "execution": [
         {
