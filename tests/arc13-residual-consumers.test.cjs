@@ -144,3 +144,37 @@ test("Viewer section headings use interface copy while element text remains data
   const text = "<img src=x onerror=alert(1)>";
   assert.equal(ctx.element("span", "", text).textContent, text);
 });
+
+test("Admin rule selections preserve authored labels and fixed option copy as text", () => {
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(root, "app/admin/admin.js"), "utf8");
+  const start = source.indexOf("function makeRuleSelect(");
+  const end = source.indexOf("function renderMaterials(", start);
+  assert.ok(start >= 0 && end > start);
+  const document = {
+    createTextNode: text => ({ textContent: text }),
+    createElement(tag) {
+      return {
+        tag, dataset: {}, children: [], textContent: "",
+        append(...nodes) { this.children.push(...nodes); },
+        set innerHTML(_value) { throw Error("HTML interpretation is forbidden"); }
+      };
+    }
+  };
+  const context = { document };
+  vm.runInNewContext(source.slice(start, end) + "; Object.assign(globalThis, {makeRuleSelect});", context);
+  const field = context.makeRuleSelect("Acabamento inicial", "edited", "initialFinish", [
+    ["none", "Definir depois"], ["edited", "<Acabamento editado>"]
+  ]);
+  assert.equal(field.children[0].textContent, "Acabamento inicial");
+  const select = field.children[1];
+  assert.equal(select.dataset.initialFinish, "true");
+  assert.deepEqual(select.children.map(option => [option.value, option.textContent, option.selected]), [
+    ["none", "Definir depois", false], ["edited", "<Acabamento editado>", true]
+  ]);
+  const multiple = context.makeRuleSelect("Requisitos", ["a", "c"], "requires", [
+    ["a", "A"], ["b", "B"], ["c", "C"]
+  ], true).children[1];
+  assert.equal(multiple.multiple, true);
+  assert.deepEqual(multiple.children.map(option => option.selected), [true, false, true]);
+});

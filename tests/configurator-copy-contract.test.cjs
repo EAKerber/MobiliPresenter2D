@@ -136,3 +136,51 @@ test("configurator helper flows preserve interface, commercial and accessible ow
     assert.match(call.slice(0, 650), /^(?:\s*uiCopy\(|\s*formatDetailCopy\(uiCopy\(|\s*finishCopy\(|\s*isVisible \? formatDetailCopy\(uiCopy\(|\s*handle\.id === "none" \? uiCopy\()/);
   }
 });
+
+test("price breakdown keeps interface copy separate from authored option labels", () => {
+  const vm = require("node:vm");
+  const between = (start, end) => {
+    const a = source.indexOf("  function " + start + "(");
+    const b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a);
+    return source.slice(a, b);
+  };
+  const document = {
+    createElement(tag) {
+      return { tag, textContent: "", children: [], append(...nodes) { this.children.push(...nodes); } };
+    }
+  };
+  const context = {
+    document,
+    uiCopy(key, fallback) {
+      const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+      assert.equal(value, fallback, key);
+      return value;
+    },
+    formatCurrency: cents => "R$ " + cents,
+    selectedFrontFinishLabel: () => "Acabamento editado",
+    selectedHandle: () => ({ label: "<Puxador editado>" }),
+    pricing: { distributeCents: (cents, count) => count ? [cents / count, cents / count] : [] }
+  };
+  vm.runInNewContext(
+    between("formatDetailCopy", "finishCopy") +
+    between("appendPriceBreakdownRow", "createOrientativeInternalFront") +
+    "; Object.assign(globalThis, {createCommercialItemPriceBreakdown});", context
+  );
+  const rows = context.createCommercialItemPriceBreakdown({}, {
+    baseCents: 1000, finishCents: 200, handleCents: 100, handleFrontCount: 2, localCents: 300
+  }).children;
+  const read = row => [row.children[0].textContent, ...row.children[1].children.map(node => node.textContent)];
+  assert.deepEqual(rows.map(read), [
+    ["Módulo", "R$ 1000", "Valor-base do módulo."],
+    ["Acabamento", "+R$ 200", "Acabamento editado · adicional percentual do módulo."],
+    ["Puxador", "+R$ 100", "<Puxador editado> · Cota de 2 frentes: R$ 50 · R$ 50."],
+    ["Pedra cooktop", "+R$ 300", "Obrigatória neste módulo."]
+  ]);
+  const withoutExtras = context.createCommercialItemPriceBreakdown({}, { baseCents: 1000 }).children;
+  assert.deepEqual(withoutExtras.map(read), [["Módulo", "R$ 1000", "Valor-base do módulo."]]);
+  const withoutFronts = context.createCommercialItemPriceBreakdown({}, {
+    baseCents: 1000, handleCents: 100, handleFrontCount: 0
+  }).children;
+  assert.deepEqual(read(withoutFronts[1]), ["Puxador", "+R$ 100", "<Puxador editado> · Sem frentes aplicáveis."]);
+});
