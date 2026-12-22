@@ -21,17 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Configurator scene fallback and atomic resolved-mask validation.",
+    "scope": "Preserve indexed configurator source anchors for the scene fallback fix.",
     "previousPins": {
-      "app/app.js": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf",
-      ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
+      "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c"
     },
     "currentPins": {
-      "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c",
-      ".github/workflows/summary-pricing-browser.yml": "6d0881d0ec63fb2ec867a846e8c40b85e971b1e3"
+      "app/app.js": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
     },
-    "sourceCommit": "ed22eebb4aaabad02308008bea28f28b9b621b90",
-    "validation": "Local scene failure tests, core contracts and deterministic ARC-13 inventory passed; unchanged text occurrences revalidated at their new source positions."
+    "sourceCommit": "432285fd3121f493cb80ffaa9b95e00dc804c4c5",
+    "validation": "The complete UI-copy contract and scene fallback tests pass with unchanged indexed consumer links."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -91,7 +89,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+          "blobSha": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -168,7 +166,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c",
+            "blobSha": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -469,7 +467,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+          "blobSha": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -587,7 +585,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+          "blobSha": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -891,7 +889,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+          "blobSha": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -1190,7 +1188,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+              "blobSha": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
             }
           ],
           "assertions": [
@@ -1810,6 +1808,19 @@
       },
       "sourceCommit": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
       "validation": "Local publication handler tests cover invalid candidates without writes; ten unchanged ARC-13 overlays revalidated."
+    },
+    {
+      "scope": "Configurator scene fallback and atomic resolved-mask validation.",
+      "previousPins": {
+        "app/app.js": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf",
+        ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
+      },
+      "currentPins": {
+        "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c",
+        ".github/workflows/summary-pricing-browser.yml": "6d0881d0ec63fb2ec867a846e8c40b85e971b1e3"
+      },
+      "sourceCommit": "ed22eebb4aaabad02308008bea28f28b9b621b90",
+      "validation": "Local scene failure tests, core contracts and deterministic ARC-13 inventory passed; unchanged text occurrences revalidated at their new source positions."
     }
   ]
 }
