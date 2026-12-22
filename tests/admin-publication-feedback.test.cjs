@@ -42,3 +42,25 @@ test("both publication handlers distinguish unexpected failures before and after
   assert.equal((handlers.match(/writeStarted = true;/g) || []).length, 3);
   assert.doesNotMatch(handlers, /setMessage\(saveMessage, error\.message/);
 });
+
+test("invalid hierarchy feedback never exposes validator diagnostics or commits the draft", () => {
+  const start = source.indexOf("function hierarchyErrors(");
+  const end = source.indexOf("function defaultEmptyPlacement(", start);
+  assert.ok(start >= 0 && end > start);
+  const messages = [];
+  const original = { stages: [] };
+  const candidate = { stages: ["invalid"] };
+  const ctx = {
+    configurationCore: {}, catalog: {}, priceBook: {}, scene: {}, saveMessage: {},
+    model: original,
+    hierarchyCore: { validate: () => ["invalid section behavior: private-stage-id"] },
+    hierarchyStructureValidationCandidate: value => value,
+    publicationCopy: { compatiblePayloadRejected: "Confira nomes e itens selecionados." },
+    setMessage: (_element, message, kind) => messages.push([message, kind])
+  };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.commitHierarchy = commitHierarchy;", ctx);
+  assert.equal(ctx.commitHierarchy(candidate), false);
+  assert.equal(ctx.model, original);
+  assert.deepEqual(messages, [["Confira nomes e itens selecionados.", "error"]]);
+  assert.match(source, /if \(hierarchyValidation.length\) throw new AdminPublicationError\(publicationCopy.compatiblePayloadRejected\)/);
+});

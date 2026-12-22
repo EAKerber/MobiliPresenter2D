@@ -228,7 +228,7 @@ function commitHierarchy(candidate, successMessage = "") {
   if (candidate === model) return false;
   const errors = hierarchyErrors(hierarchyStructureValidationCandidate(candidate));
   if (errors.length) {
-    setMessage(saveMessage, errors[0], "error");
+    setMessage(saveMessage, publicationCopy.compatiblePayloadRejected, "error");
     return false;
   }
   const restoreControl = rememberHierarchyControl(); model = candidate;
@@ -2191,7 +2191,7 @@ saveButton.addEventListener("click", async () => {
   try {
     if (!validatePricingInputs()) return;
     const hierarchyValidation = hierarchyErrors(model);
-    if (hierarchyValidation.length) throw new AdminPublicationError(hierarchyValidation[0]);
+    if (hierarchyValidation.length) throw new AdminPublicationError(publicationCopy.compatiblePayloadRejected);
     if (!publishedSource) throw new AdminPublicationError(publicationCopy.publishedSettingsNotLoaded);
     if (!lockEditorForPublication()) return;
     publicationLock = editorPublicationState;
