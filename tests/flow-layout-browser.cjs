@@ -694,6 +694,28 @@ const flatV3 = configuration.createDefaultAdministration(
   // intentionally mutate legacy flat stages.items using an isolated fixture;
   // each variant intercepts its own GET. No production write or seed.
   const sourceConfiguration = structuredClone(flatV3);
+  const pendingCopyPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  const missingPricePayload = projectFixtureToV5Buyer(sourceConfiguration);
+  assert.ok(missingPricePayload.pricingRules.roles.itemBase["module-01"], "fixture has a module price");
+  delete missingPricePayload.pricingRules.roles.itemBase["module-01"];
+  await pendingCopyPage.route("**/api/buyer-configuration", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(missingPricePayload) });
+  });
+  await pendingCopyPage.route("**/core/ui-copy.js*", async (route) => {
+    const response = await route.fetch();
+    const copy = (await response.text()).replace('title: "Valor do conjunto"', 'title: "<em>Valor do conjunto</em>"')
+      .replace('pending: "Em configuração"', 'pending: "<b>Em configuração</b>"');
+    await route.fulfill({ response, body: copy });
+  });
+  await pendingCopyPage.goto(targetUrl, { waitUntil: "domcontentloaded" });
+  await pendingCopyPage.locator('.flow-nav [data-step="summary"]').click();
+  const pendingPrice = pendingCopyPage.locator("#summaryContent .price-state");
+  assert.equal(await pendingPrice.locator("span").textContent(), "<em>Valor do conjunto</em>", "localized labels remain text");
+  assert.equal(await pendingPrice.locator("strong").textContent(), "<b>Em configuração</b>", "localized states remain text");
+  assert.equal(await pendingPrice.locator("em, b").count(), 0, "copy is never interpreted as markup");
+  await pendingCopyPage.close();
+
   const dimensionConfiguration = structuredClone(sourceConfiguration);
   dimensionConfiguration.events.push({
     id: "browser-dimension-width", triggerId: "module-04",
