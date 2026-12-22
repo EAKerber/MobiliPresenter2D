@@ -88,7 +88,7 @@ test("menu revalidates session on open, without introducing reload or polling",(
 });
 test("admin offers explicit recovery after non-permission errors",()=>{
   const code=readFileSync(new URL("../app/admin/admin.js",import.meta.url),"utf8");
-  assert.match(code,/error\?\.code === "forbidden"/);
+  assert.match(code,/error instanceof AdminBootstrapRequestError && error\.code === "forbidden"/);
   assert.match(code,/retry\.textContent = adminLoadCopy\.retryLoad/);
   const copy = readFileSync(new URL("../app/core/ui-copy.js", import.meta.url), "utf8");
   assert.match(copy,/retryLoad: "Tentar novamente"/);
@@ -167,4 +167,27 @@ test("private menu distinguishes failed Identity from an anonymous session", asy
     "a confirmed anonymous session remains anonymous");
   await assert.rejects(create(async () => null, async () => ({ ok: false }))(), /session_lookup_failed/,
     "a failed scoped lookup remains retryable");
+});
+
+test("admin load messages never expose raw service errors", async () => {
+  const vm = await import("node:vm");
+  const source = readFileSync(new URL("../app/admin/admin.js", import.meta.url), "utf8");
+  const start = source.indexOf("function showAdminLoadError(");
+  const end = source.indexOf("\n// Restore focus", start);
+  const helper = source.indexOf("function adminLoadErrorMessage(");
+  assert.ok(start >= 0 && end > start && helper > end);
+  const messages = [];
+  const ctx = {
+    AdminBootstrapRequestError, adminViewRun: 3, adminServiceError: { append() {} },
+    adminLoadCopy: uiCopy.admin.loadState, publicationCopy: uiCopy.admin.publication,
+    setMessage: (_panel, message) => messages.push(message),
+    document: { createElement: () => ({ addEventListener() {} }), createTextNode: text => text }
+  };
+  vm.runInNewContext(source.slice(start, end) + source.slice(helper) + "; Object.assign(globalThis, {showAdminLoadError, adminLoadErrorMessage});", ctx);
+  assert.equal(ctx.adminLoadErrorMessage(new Error("private provider detail")), uiCopy.admin.loadState.adminDataLoadFallback);
+  assert.equal(ctx.adminLoadErrorMessage(new AdminBootstrapRequestError("network", "private detail")), failureMessages.network);
+  assert.equal(ctx.adminLoadErrorMessage({ code: "forbidden", message: "private detail" }), uiCopy.admin.loadState.adminDataLoadFallback);
+  ctx.showAdminLoadError(new AdminBootstrapRequestError("forbidden", "private detail"), 3);
+  assert.deepEqual(messages, [failureMessages.forbidden]);
+  assert.equal(ctx.adminLoadErrorMessage(new Error(uiCopy.admin.publication.publishConflict)), uiCopy.admin.publication.publishConflict);
 });

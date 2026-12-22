@@ -8,7 +8,7 @@ import {
   recoverPassword,
   updateUser
 } from "@netlify/identity";
-import { fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
+import { AdminBootstrapRequestError, fetchAdminBootstrap, createAdminBootstrapSession } from "../core/admin-bootstrap-retry.mjs";
 const catalog = window.CASA_EM_MODULOS_CATALOG;
 let priceBook = null;
 const pricingContract = window.CasaModulesPricingContract;
@@ -1758,8 +1758,8 @@ async function showUser(user) {
   } catch (error) {
     if (runId !== adminViewRun) return;
     adminServiceError.hidden = false;
-    setMessage(adminServiceError, error?.message || adminLoadCopy.adminDataLoadFallback, "error");
-    if (error?.code === "forbidden") return;
+    setMessage(adminServiceError, adminLoadErrorMessage(error), "error");
+    if (error instanceof AdminBootstrapRequestError && error.code === "forbidden") return;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "button button--secondary";
@@ -2499,8 +2499,8 @@ async function restoreAdminView() {
 function showAdminLoadError(error, runId) {
   if (runId !== adminViewRun) return;
   adminServiceError.hidden = false;
-  setMessage(adminServiceError, error?.message ?? adminLoadCopy.adminDataLoadFallback, "error");
-  if (error?.code === "forbidden") return;
+  setMessage(adminServiceError, adminLoadErrorMessage(error), "error");
+  if (error instanceof AdminBootstrapRequestError && error.code === "forbidden") return;
   const retry = document.createElement("button");
   retry.type = "button";
   retry.className = "button button--secondary";
@@ -2561,4 +2561,13 @@ function rememberHierarchyControl() {
       || byId("addStageButton");
     (exact || fallback)?.focus({ preventScroll: true });
   };
+}
+
+function adminLoadErrorMessage(error) {
+  const failures = adminLoadCopy.bootstrapFailures;
+  if (error instanceof AdminBootstrapRequestError && Object.prototype.hasOwnProperty.call(failures, error.code)) {
+    return failures[error.code];
+  }
+  const messages = [adminLoadCopy.configurationLoadFailure, adminLoadCopy.configurationNotPublished, publicationCopy.publicationOutcomeUnknown, publicationCopy.publishConflict];
+  return messages.includes(error?.message) ? error.message : adminLoadCopy.adminDataLoadFallback;
 }
