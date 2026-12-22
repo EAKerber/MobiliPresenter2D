@@ -799,3 +799,12 @@ test('Configurator focus and copy changes select the reachable keyboard gate', (
     }
   }
 });
+
+test('Configurator static copy retains the reachable keyboard contract', () => {
+  const selection = selectBundles(['app/config/static-copy.js'], map);
+  assert.deepEqual(ids(selection), ['configurator-keyboard']);
+  assert.equal(selection.fallback.enabled, false);
+  const workflow = readFileSync(path.join(root, '.github/workflows/keyboard-browser.yml'), 'utf8');
+  const trigger = "'app/config/static-copy.js'";
+  assert.equal(workflow.split(trigger).length - 1, 2, 'PR and main push watch the binding');
+});
