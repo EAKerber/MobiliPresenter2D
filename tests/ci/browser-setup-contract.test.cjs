@@ -25,3 +25,27 @@ for (const name of workflows) {
     assert.doesNotMatch(workflow, /playwright install --with-deps chromium/);
   });
 }
+
+
+test("full browser captures require an explicit review dispatch", () => {
+  for (const [name, script] of [
+    ["keyboard-browser", "keyboard-browser.cjs"],
+    ["stone-browser", "stone-browser.cjs"],
+    ["summary-pricing-browser", "summary-pricing-browser.cjs"]
+  ]) {
+    const workflow = read(".github/workflows/" + name + ".yml");
+    assert.match(workflow, /M2D_CAPTURE_REVIEW: .*github.event_name == 'workflow_dispatch'.*inputs.publish_review/);
+    assert.match(workflow, /if: .* !cancelled\(\) && github.event_name == 'workflow_dispatch' && inputs.publish_review/);
+    assert.match(read("tests/" + script), /process.env.M2D_CAPTURE_REVIEW/);
+  }
+});
+
+test("local browser fixtures stop even after failure and mobile uses its resolved URL", () => {
+  for (const name of ["flow-layout-browser", "keyboard-browser", "mobile-browser", "stone-browser", "summary-pricing-browser"]) {
+    const workflow = read(".github/workflows/" + name + ".yml");
+    assert.match(workflow, /if: always\(\)[\s\S]*run: bash tests\/ci\/stop-local-v5-browser\.sh/);
+  }
+  const mobile = read(".github/workflows/mobile-browser.yml");
+  assert.match(mobile, /EXPOSED_SIDES_GLASS_URL="\$MOBILE_INTERACTIONS_URL" node tests\/exposed-sides-glass\.cjs/);
+  assert.doesNotMatch(mobile, /EXPOSED_SIDES_GLASS_URL: http:\/\/127\.0\.0\.1:8123/);
+});
