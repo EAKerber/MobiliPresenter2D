@@ -444,7 +444,8 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   menu.querySelector = (selector) => selector === "[data-private-links]" ? privateLinks : FakeElement.prototype.querySelector.call(menu, selector);
   const location = { pathname: "/admin.html", origin: "https://site.test", assign(value) { this.assigned = value; } };
   const copyLookups = [];
-  const window = { location, CASA_UI_THEME: { getCopy(key, fallback) { copyLookups.push([key, fallback]); return fallback; } } };
+  const pageEvents = {};
+  const window = { location, addEventListener(name, fn) { pageEvents[name] = fn; }, CASA_UI_THEME: { getCopy(key, fallback) { copyLookups.push([key, fallback]); return fallback; } } };
   let authCallback;
   let failNextSessionLookup = true;
   let sessionResponse = { authenticated: false };
@@ -589,6 +590,22 @@ test("private menu renders authoritative roles and ignores stale asynchronous se
   assert.equal(logoutStatus.hidden, true);
   assert.equal(location.assigned, "/");
   assert.equal(listeners.length, 2, "document-level close handlers are installed once");
+  location.assigned = undefined;
+  authCallback("login", { id: "admin-3", roles: ["admin"], email: "cached@example.test" });
+  holdLogout = true;
+  const interruptedLogout = logoutButton.dispatch("click");
+  pageEvents.pagehide({ persisted: true });
+  assert.equal(account.hidden, true);
+  assert.equal(email.textContent, "");
+  authCallback("login", { id: "stale", roles: ["admin"] });
+  assert.equal(account.hidden, true, "auth callbacks cannot reopen a suspended menu");
+  releaseLogout();
+  await interruptedLogout;
+  assert.equal(location.assigned, undefined, "an interrupted logout cannot redirect a restored page");
+  deferredSessionResolve = null;
+  pageEvents.pageshow({ persisted: true });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(account.hidden, true, "restoration rechecks the current session");
 });
 
 test("static /access/ logout control receives the shared temporary-session logout handler", async () => {
@@ -690,4 +707,69 @@ test("invitation token leaves the URL before UI interaction and never appears in
   await button.dispatch("click");
   assert.deepEqual(fetchBody, { token }, "token is sent only to the redemption endpoint after URL cleanup");
   assert.equal(location.assigned, "/config/");
+});
+
+test("confirmation status uses the shared catalog while preserving token and fallback boundaries", async () => {
+  const source = await readFile(resolve(ROOT, "app/access/access.js"), "utf8");
+  const catalog = new Function("module", "window", (await readFile(resolve(ROOT, "app/core/ui-copy.js"), "utf8")) + "; return module.exports;")({ exports: {} }, {});
+  const keys = ["invalid", "found", "validating", "confirmed", "failed"];
+  for (const key of keys) assert.equal(typeof catalog.accessConfirmation[key], "string");
+  async function run(hash, ok, withTheme) {
+    const status = { textContent: "" };
+    const button = { hidden: true, disabled: false, addEventListener(_name, handler) { this.click = handler; } };
+    const seen = [];
+    const location = { hash, pathname: "/access/", search: "", assign(path) { this.assigned = path; } };
+    const window = { location };
+    if (withTheme) window.CASA_UI_THEME = { getCopy(path) {
+      const key = path.split(".").at(-1); seen.push(key); return catalog.accessConfirmation[key];
+    } };
+    let body;
+    new Function("document", "window", "history", "fetch", source)(
+      { getElementById(id) { return id === "confirmAccess" ? button : status; } }, window,
+      { replaceState() { location.hash = ""; } },
+      async (_url, options) => { body = JSON.parse(options.body); return { ok, json: async () => ({ ok }) }; }
+    );
+    const initial = status.textContent;
+    if (button.click) await button.click();
+    return { initial, final: status.textContent, seen, button, location, body };
+  }
+  const invalid = await run("", false, true);
+  assert.equal(invalid.initial, catalog.accessConfirmation.invalid);
+  assert.equal(invalid.body, undefined);
+  const success = await run("#token=synthetic", true, true);
+  assert.deepEqual(success.seen, ["found", "validating", "confirmed"]);
+  assert.deepEqual(success.body, { token: "synthetic" });
+  assert.equal(success.location.hash, "");
+  assert.equal(success.location.assigned, "/config/");
+  const failure = await run("#token=synthetic", false, true);
+  assert.deepEqual(failure.seen, ["found", "validating", "failed"]);
+  assert.equal(failure.button.hidden, true);
+  assert.equal(failure.location.assigned, undefined);
+  const fallback = await run("", false, false);
+  assert.equal(fallback.initial, catalog.accessConfirmation.invalid);
+});
+
+test("cached invitation discards its bearer and ignores an in-flight redemption", async () => {
+  const button = new FakeElement("button");
+  const status = new FakeElement("p");
+  const events = {};
+  const location = { pathname: "/access/", search: "", hash: "#token=synthetic", assign(path) { this.assigned = path; } };
+  let finish;
+  const pending = new Promise(resolve => { finish = resolve; });
+  const source = await readFile(resolve(ROOT, "app/access/access.js"), "utf8");
+  new Function("document", "window", "history", "fetch", source)(
+    { getElementById(id) { return id === "confirmAccess" ? button : status; } },
+    { location, addEventListener(name, fn) { events[name] = fn; } },
+    { replaceState() { location.hash = ""; } },
+    () => pending,
+  );
+  const redeem = button.dispatch("click");
+  events.pagehide({ persisted: true });
+  assert.equal(button.hidden, true);
+  events.pageshow({ persisted: true });
+  finish({ ok: true, json: async () => ({ ok: true }) });
+  await redeem;
+  assert.equal(location.assigned, undefined, "a stale redemption cannot navigate");
+  assert.equal(button.hidden, true, "the consumed bearer cannot be submitted again");
+  assert.ok(status.textContent.includes("Solicite um novo acesso"));
 });

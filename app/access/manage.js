@@ -7,7 +7,7 @@ const managerPanel = byId("managerPanel");
 const loginStatus = byId("loginStatus");
 const managerStatus = byId("managerStatus");
 const grantList = byId("grantList");
-let authRevision = 0;
+let authRevision = 0; let pageSuspended = false;
 let grantsRevision = 0;
 
 function rolesFor(user) {
@@ -151,7 +151,24 @@ byId("grantForm").addEventListener("submit", async (event) => {
 });
 
 byId("refreshButton").addEventListener("click", refreshGrants);
-onAuthChange((_event, user) => { void renderUser(user); });
+onAuthChange((_event, user) => {
+  if (pageSuspended) { ++authRevision; ++grantsRevision; return; }
+  void renderUser(user);
+});
+window.addEventListener?.("pagehide", (event) => {
+  if (!event.persisted) return;
+  pageSuspended = true;
+  ++authRevision; ++grantsRevision;
+  loginPanel.hidden = deniedPanel.hidden = managerPanel.hidden = true;
+  grantList.replaceChildren();
+  byId("grantForm").reset();
+  managerStatus.textContent = loginStatus.textContent = "";
+});
+window.addEventListener?.("pageshow", (event) => {
+  if (!event.persisted || !pageSuspended) return;
+  pageSuspended = false;
+  void initializeAccessManager();
+});
 async function initializeAccessManager() {
   const session = authRevision;
   try {

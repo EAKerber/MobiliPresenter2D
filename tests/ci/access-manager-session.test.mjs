@@ -28,10 +28,12 @@ function harness(theme) {
   };
   const initial = deferred();
   const requests = [];
+  const lookups = [];
+  const pageEvents = {};
   let authChanged;
   runInNewContext(source, {
     document: { getElementById: byId, createElement: element },
-    getUser: () => initial.promise,
+    getUser: () => { const lookup = lookups.length ? deferred() : initial; lookups.push(lookup); return lookup.promise; },
     onAuthChange: (callback) => { authChanged = callback; },
     login: async () => {}, logout: async () => {},
     fetch: (path, options) => {
@@ -39,10 +41,11 @@ function harness(theme) {
       requests.push({ path, options, ...pending });
       return pending.promise;
     },
-    window: { CASA_UI_THEME: theme, location: { replace() {} } }, Date, Set,
+    window: { CASA_UI_THEME: theme, location: { replace() {} }, addEventListener(name, fn) { pageEvents[name] = fn; } }, Date, Set,
   });
   return {
-    byId, initial, requests,
+    byId, initial, requests, lookups,
+    page(name) { pageEvents[name]({ persisted: true }); },
     auth(user) { authChanged("change", user); },
     respond(index, grants) { requests[index].resolve({ ok: true, json: async () => ({ grants }) }); },
   };
@@ -134,4 +137,28 @@ test("management statuses resolve catalog copy without changing grant data or er
   await pendingRevoke;
   assert.equal(h.byId("managerStatus").textContent, catalog.accessManagement.revokeFailed);
   assert.ok(seen.includes("pending") && seen.includes("revokeFailed"));
+});
+
+test("cached access manager clears private data and rechecks identity before restoring", async () => {
+  const h = harness();
+  h.initial.resolve(admin);
+  await tick();
+  h.respond(0, [grant("private@example.test")]);
+  await tick();
+  assert.equal(recipient(h), "private@example.test");
+  void h.byId("refreshButton").listeners.click();
+  h.page("pagehide");
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(h.byId("grantList").children.length, 0);
+  h.auth(admin);
+  h.respond(1, [grant("stale@example.test")]);
+  await tick();
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(h.byId("grantList").children.length, 0);
+  h.page("pageshow");
+  h.lookups[1].resolve(null);
+  await tick();
+  assert.equal(h.byId("loginPanel").hidden, false);
+  assert.equal(h.byId("managerPanel").hidden, true);
+  assert.equal(h.requests.length, 2);
 });

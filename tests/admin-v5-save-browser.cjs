@@ -34,7 +34,7 @@ let tamperNextReadback = false;
 let configurationGetStatus = null;
 const stub = [
   'const admin = { email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] } };',
-  'export async function getUser() { if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
+  'export async function getUser() { if (Object.hasOwn(window, "__currentAdminUser")) return window.__currentAdminUser; if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
   'export async function handleAuthCallback() { return null; }',
   'export async function login() { return admin; }',
   'export async function logout() { return null; }',
@@ -728,8 +728,14 @@ async function main() {
     await openTargets();
     assert.equal(await materialTarget("fronts-all").isChecked(), true);
     await materialTarget("stone-all").check();
+    assert.equal(await materialTarget("stone-all").evaluate(el => el === document.activeElement), true,
+      "material target retains keyboard focus after dependent controls render");
+    assert.equal(await materialCard.locator("details.material-targets").evaluate(el => el.open), true,
+      "material targets stay expanded after a selection");
     await openTargets();
     await materialTarget("handle:" + handleId).check();
+    assert.equal(await materialTarget("handle:" + handleId).evaluate(el => el === document.activeElement), true,
+      "the next target remains focused after the update");
     assert.equal(putCount, 8, "creation and target changes stay in the draft");
     assert.deepEqual(current, beforeMaterial, "material draft does not mutate persistence");
 
@@ -889,6 +895,8 @@ async function main() {
     assert.equal(await handleAvailabilityToggle.isChecked(), true);
     const handleAvailabilityWriteCount = putCount;
     await handleAvailabilityToggle.uncheck();
+    assert.equal(await handleAvailabilityToggle.evaluate(el => el === document.activeElement), true,
+      "handle availability retains focus after the material panels update");
     assert.equal(await handleAvailabilityToggle.isChecked(), false);
     await findInitialHandleSelector();
     assert.equal(await initialHandleSelector.inputValue(), "none", "unavailable initial handle reconciles to Definir depois");
@@ -1819,6 +1827,77 @@ async function main() {
       console.log("M2D_ADMIN_RETRY_IDENTITY_RACE PASS");
     } finally {
       await retryPage.close();
+    }
+
+    // CMP-018: a cached editor rechecks identity and published inputs before restoring a draft.
+    const historyPage = await browser.newPage();
+    historyPage.setDefaultTimeout(10000);
+    try {
+      await historyPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await historyPage.locator('[data-admin-tab="pricing"]').click();
+      const price = historyPage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
+      await price.fill("7654.32");
+      await price.press("Tab");
+      const writesBefore = putCount;
+      await historyPage.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true })));
+      assert.equal(await historyPage.locator("#editorPanel").isHidden(), true, "cached editor is hidden before leaving");
+      await historyPage.evaluate(() => window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true })));
+      await historyPage.locator("#editorPanel").waitFor({ state: "visible" });
+      assert.equal(await price.inputValue(), "7654.32", "same authorized session retains its draft");
+      assert.equal(putCount, writesBefore, "restoring never publishes");
+      await historyPage.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.__currentAdminUser = null;
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await historyPage.locator("#loginPanel").waitFor({ state: "visible" });
+      assert.equal(await historyPage.locator("#editorPanel").isHidden(), true, "signed-out session cannot restore the editor");
+    } finally {
+      await historyPage.close();
+    }
+
+    const changedHistoryPage = await browser.newPage();
+    let changedPublication = false;
+    await changedHistoryPage.route("**/api/configuration", async route => {
+      if (changedPublication && route.request().method() === "GET") {
+        return route.fulfill({ json: { ...current, revision: current.revision + 1 } });
+      }
+      return route.continue();
+    });
+    try {
+      await changedHistoryPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
+      await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
+      changedPublication = true;
+      await changedHistoryPage.evaluate(() => {
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await changedHistoryPage.locator("#adminServiceError button").waitFor();
+      assert.equal(await changedHistoryPage.locator("#editorPanel").isHidden(), true, "changed publication cannot restore a stale draft");
+      await changedHistoryPage.locator("#adminServiceError button").click();
+      await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
+      // A provider may reject without an Error object. The editor must stay
+      // closed and expose a retry instead of throwing while rendering feedback.
+      await changedHistoryPage.evaluate(() => {
+        const fetch = window.fetch;
+        window.fetch = (...args) => {
+          if (String(args[0]) === "/api/configuration") {
+            window.fetch = fetch;
+            return Promise.reject(null);
+          }
+          return fetch(...args);
+        };
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await changedHistoryPage.locator("#adminServiceError button").waitFor();
+      assert.equal(await changedHistoryPage.locator("#editorPanel").isHidden(), true);
+      changedPublication = false;
+      await changedHistoryPage.locator("#adminServiceError button").click();
+      await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
+      console.log("M2D_ADMIN_HISTORY_REVALIDATION PASS");
+    } finally {
+      await changedHistoryPage.close();
     }
 
     // CMP-018: an older configuration response cannot overwrite a later session's draft.

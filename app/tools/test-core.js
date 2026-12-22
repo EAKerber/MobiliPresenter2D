@@ -827,9 +827,9 @@ assert.equal(
   "admin pricing contract loads before the v3 compatibility core"
 );
 
-assert.equal(adminHtml.includes("core/administration-v5.js?v=module-policy-v2"), true, "admin v5 cache revision declares typed pricing ownership");
+assert.equal(adminHtml.includes("core/administration-v5.js?v=administration-view-behavior-v2"), true, "admin v5 cache revision declares typed pricing ownership");
 assert.equal(
-  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/administration-v5.js?v=module-policy-v2"),
+  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/administration-v5.js?v=administration-view-behavior-v2"),
   true,
   "typed pricing contract loads before administration v5"
 );

@@ -1566,7 +1566,7 @@ materialsList.addEventListener("input", (event) => {
   if (event.target.matches("[data-material-color]")) { material.color = event.target.value; updateMaterialPresentation(card, material); }
   if (event.target.matches("[data-material-label]")) { material.label = event.target.value; updateMaterialPresentation(card, material); }
 });
-materialsList.addEventListener("change", (event) => {
+materialsList.addEventListener("change", (event) => { const restoreControl = rememberMaterialControl(materialsList, event.target);
   const card = event.target.closest("[data-material-id]"); if (!card || event.target.matches("[data-material-label],[data-material-color]")) return;
   const material = model.materials.find((item) => item.id === card.dataset.materialId); if (!material) return;
   if (event.target.matches("[data-material-texture]")) material.textureAsset = event.target.value;
@@ -1579,7 +1579,7 @@ materialsList.addEventListener("change", (event) => {
     if (material.kind === "color" && material.color === null) material.color = "#b7b0a7";
   }
   if (event.target.matches("[data-material-target]")) setMaterialTarget(event.target.dataset.materialTargetId, event.target.dataset.materialTarget, event.target.checked);
-  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing();
+  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing(); restoreControl();
 });
 
 materialGroupsList.addEventListener("input", (event) => {
@@ -1587,7 +1587,7 @@ materialGroupsList.addEventListener("input", (event) => {
   const group = model.materialGroups.find((item) => item.id === card.dataset.materialGroupId); if (!group) return;
   if (event.target.matches("[data-material-group-label]")) { group.label = event.target.value; materialPresentationDirty = true; }
 });
-materialGroupsList.addEventListener("change", (event) => {
+materialGroupsList.addEventListener("change", (event) => { const restoreControl = rememberMaterialControl(materialGroupsList, event.target);
   const card = event.target.closest("[data-material-group-id]"); if (event.target.matches("[data-material-group-label]")) return;
   const group = model.materialGroups.find((item) => item.id === card?.dataset.materialGroupId);
   if (event.target.matches("[data-target-material]")) setMaterialTarget(event.target.dataset.materialId, event.target.dataset.targetMaterial, event.target.checked);
@@ -1601,7 +1601,7 @@ materialGroupsList.addEventListener("change", (event) => {
   if (event.target.matches("[data-initial-finish]")) model.initialState.finishId = event.target.value;
   if (event.target.matches("[data-initial-handle]")) model.initialState.handleId = event.target.value;
   if (event.target.matches("[data-initial-stone]")) model.initialState.stonePackageId = event.target.value;
-  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing();
+  renderFinishes(); renderMaterials(); renderMaterialGroups(); renderPricing(); restoreControl();
 });
 
 dependenciesList.addEventListener("change", (event) => {
@@ -1758,8 +1758,8 @@ async function showUser(user) {
   } catch (error) {
     if (runId !== adminViewRun) return;
     adminServiceError.hidden = false;
-    setMessage(adminServiceError, error.message || adminLoadCopy.adminDataLoadFallback, "error");
-    if (error.code === "forbidden") return;
+    setMessage(adminServiceError, error?.message || adminLoadCopy.adminDataLoadFallback, "error");
+    if (error?.code === "forbidden") return;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "button button--secondary";
@@ -2285,7 +2285,7 @@ saveButton.addEventListener("click", async () => {
   }
 });
 
-onAuthChange((_event, user) => { void showUser(user); });
+onAuthChange((_event, user) => { handleAdminAuthChange(user); });
 
 async function initializeAdminAccess() {
   const session = adminViewRun;
@@ -2366,8 +2366,8 @@ async function requestPublication(options) {
 
 function beginAdminView(user) {
   const runId = ++adminViewRun;
-  const owner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
-  if (adminBootstrapSession.select(owner)) {
+  const owner = activeAdminOwner = user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
+  if (adminBootstrapSession.select(owner) || !owner) {
     priceBook = null;
     catalogPricing = null;
     publishedSource = null;
@@ -2394,6 +2394,126 @@ function refreshMaterialPresentation() {
   renderPricing();
   materialPresentationDirty = false;
 }
+
+// Rendering updates related material controls together. Restore the operated
+// control and its disclosure so keyboard users can continue editing.
+function rememberMaterialControl(root, control) {
+  const attributes = control.getAttributeNames().filter((name) => name.startsWith("data-"))
+    .map((name) => [name, control.getAttribute(name)]);
+  if (!attributes.length) return () => {};
+  const materialId = control.closest("article[data-material-id]")?.dataset.materialId;
+  const wasOpen = Boolean(control.closest("details")?.open);
+  const hadFocus = document.activeElement === control;
+  return () => {
+    const scope = materialId
+      ? [...root.querySelectorAll("article[data-material-id]")].find((card) => card.dataset.materialId === materialId)
+      : root;
+    const replacement = [...(scope?.querySelectorAll("input, select, textarea") || [])]
+      .find((candidate) => candidate.tagName === control.tagName
+        && attributes.every(([name, value]) => candidate.getAttribute(name) === value));
+    if (!replacement) return;
+    if (wasOpen && replacement.closest("details")) replacement.closest("details").open = true;
+    if (hadFocus && !replacement.disabled && document.activeElement === document.body) {
+      replacement.focus({ preventScroll: true });
+    }
+  };
+}
+
+var activeAdminOwner;
+var adminSuspended;
+var adminRestoring;
+var suspendedEditorReady;
+var suspendedPublication;
+
+function adminOwner(user) {
+  return user && isAdmin(user) ? (user.id ? "id:" + user.id : user.email ? "email:" + user.email.toLowerCase() : user) : null;
+}
+function handleAdminAuthChange(user) {
+  if (adminSuspended) {
+    ++adminViewRun;
+    adminBootstrapSession.select(null);
+    if (adminOwner(user) !== activeAdminOwner) {
+      activeAdminOwner = null;
+      suspendedEditorReady = false;
+      priceBook = catalogPricing = publishedSource = model = null;
+    }
+    if (adminRestoring) void restoreAdminView();
+    return;
+  }
+  void showUser(user);
+}
+
+// A cached editor must be hidden before navigation and reauthorized on return.
+// Preserve its draft only when the principal and both published inputs match.
+window.addEventListener("pagehide", (event) => {
+  if (!event.persisted) return;
+  adminSuspended = true;
+  adminRestoring = false;
+  suspendedEditorReady = !editorPanel.hidden && Boolean(model && publishedSource && activeAdminOwner);
+  suspendedPublication = Boolean(editorPublicationState);
+  ++adminViewRun;
+  adminBootstrapSession.select(null);
+  unlockEditorAfterPublication(editorPublicationState, false);
+  editorPanel.hidden = true;
+  adminServiceError.hidden = true;
+  deniedPanel.hidden = true;
+});
+
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted && adminSuspended) void restoreAdminView();
+});
+
+async function restoreAdminView() {
+  adminRestoring = true;
+  const runId = ++adminViewRun;
+  let user = null;
+  try { user = await getUser(); } catch { /* Require a confirmed session. */ }
+  if (runId !== adminViewRun) return;
+  if (!suspendedEditorReady || !user || adminOwner(user) !== activeAdminOwner) {
+    adminSuspended = adminRestoring = false;
+    await showUser(user);
+    return;
+  }
+  try {
+    const previousPriceBook = JSON.stringify(priceBook);
+    adminBootstrapSession.select(activeAdminOwner);
+    await ensureAdminData();
+    if (runId !== adminViewRun) return;
+    const response = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
+    if (!response.ok) throw new Error(adminLoadCopy.configurationLoadFailure);
+    const fresh = await response.json();
+    if (runId !== adminViewRun) return;
+    if (suspendedPublication) throw new Error(publicationCopy.publicationOutcomeUnknown);
+    if (JSON.stringify(fresh) !== JSON.stringify(publishedSource) || JSON.stringify(priceBook) !== previousPriceBook) {
+      throw new Error(publicationCopy.publishConflict);
+    }
+    adminSuspended = adminRestoring = false;
+    editorPanel.hidden = false;
+  } catch (error) {
+    if (runId !== adminViewRun) return;
+    adminSuspended = adminRestoring = false;
+    showAdminLoadError(error, runId);
+  }
+}
+
+function showAdminLoadError(error, runId) {
+  if (runId !== adminViewRun) return;
+  adminServiceError.hidden = false;
+  setMessage(adminServiceError, error?.message ?? adminLoadCopy.adminDataLoadFallback, "error");
+  if (error?.code === "forbidden") return;
+  const retry = document.createElement("button");
+  retry.type = "button";
+  retry.className = "button button--secondary";
+  retry.textContent = adminLoadCopy.retryLoad;
+  retry.addEventListener("click", async () => {
+    retry.disabled = true;
+    let currentUser = null;
+    try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
+    if (runId === adminViewRun) await showUser(currentUser);
+  }, { once: true });
+  adminServiceError.append(document.createTextNode(" "), retry);
+}
+
 
 // Restore focus to the same control after rebuilding its owning panel.
 function rememberAdminControl(root, control, ownerAttribute = null) {
