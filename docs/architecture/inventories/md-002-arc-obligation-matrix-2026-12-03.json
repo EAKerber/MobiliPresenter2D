@@ -21,18 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Bounded Admin publication feedback and recovery checks. Previous execution receipts retain their original heads.",
+    "scope": "Offline V5 migration safety gate and impact selection. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "app/admin/admin.js": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
-      ".github/workflows/admin-hierarchy-browser.yml": "24d1f499426abd243386ee0aaf404561c3b1ac2a"
+      ".github/workflows/buyer-configuration-boundary.yml": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
     },
     "currentPins": {
-      "app/admin/admin.js": "21dc180adc16e79a0d5217f8779f574f3fc4968d",
-      ".github/workflows/admin-hierarchy-browser.yml": "c8d51fdbcc1e24c399407ff809cfd2ab8c9cde91",
-      "tests/admin-handles-persistence-browser.cjs": "f62dc481a01d603e81dc320510d2f54d970f79c0"
+      ".github/workflows/buyer-configuration-boundary.yml": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
     },
-    "sourceCommit": "22383593736cbcc4d7943c5efa348aa3698ec357",
-    "validation": "Exact unchanged ARC-13 occurrences and two bounded feedback classifications revalidated; local Chromium Admin and handles checks passed."
+    "sourceCommit": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
+    "validation": "Offline migration, inspection and legacy repair tests passed; existing gate triggers and impact selection verified."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -970,7 +967,7 @@
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
+          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -1139,7 +1136,7 @@
       "workflows": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
+          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1370,7 +1367,7 @@
       "sources": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
+          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1440,7 +1437,7 @@
       "workflows": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
+          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1693,6 +1690,20 @@
       },
       "sourceCommit": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
       "validation": "Local configuration and workflow trigger contract tests passed."
+    },
+    {
+      "scope": "Bounded Admin publication feedback and recovery checks. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "app/admin/admin.js": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        ".github/workflows/admin-hierarchy-browser.yml": "24d1f499426abd243386ee0aaf404561c3b1ac2a"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "21dc180adc16e79a0d5217f8779f574f3fc4968d",
+        ".github/workflows/admin-hierarchy-browser.yml": "c8d51fdbcc1e24c399407ff809cfd2ab8c9cde91",
+        "tests/admin-handles-persistence-browser.cjs": "f62dc481a01d603e81dc320510d2f54d970f79c0"
+      },
+      "sourceCommit": "22383593736cbcc4d7943c5efa348aa3698ec357",
+      "validation": "Exact unchanged ARC-13 occurrences and two bounded feedback classifications revalidated; local Chromium Admin and handles checks passed."
     }
   ]
 }
