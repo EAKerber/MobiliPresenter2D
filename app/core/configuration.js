@@ -14,6 +14,7 @@
   const PREVIOUS_SCHEMA = "ConfiguratorAdministration2D 2.0";
   const LEGACY_SCHEMA = "ConfiguratorAdministration2D 1.0";
   const CORE_STAGES = Object.freeze([...itemCapabilities.CORE_STAGE_KINDS]);
+  const validAssetPath = asset => typeof asset === "string" && /^assets\/[A-Za-z0-9_./-]+\.(png|webp|jpe?g)$/i.test(asset) && !asset.includes("..") && !asset.includes("//");
   const STAGE_KINDS = new Set(itemCapabilities.STAGE_KINDS);
 
   function legacyPriceBookPricing(priceBook) {
@@ -365,7 +366,6 @@
       });
     }
 
-    const validAssetPath = (asset) => /^assets\/[A-Za-z0-9_./-]+\.(png|webp|jpe?g)$/i.test(asset) && !asset.includes("..") && !asset.includes("//");
     const objectIds = new Set(Object.keys(createDefaultAdministration({ stages: [] }, catalog, priceBook, scene).objects));
     if (!value.objects || typeof value.objects !== "object" || Array.isArray(value.objects)) errors.push("object data is required");
     else {
@@ -559,7 +559,7 @@
     return { nominalMm, geometryMm, applied };
   }
 
-  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, requirementsForEntity, isEventActive, resolveDimensionEvents, itemRegistry, SCHEMA });
+  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, requirementsForEntity, isEventActive, resolveDimensionEvents, itemRegistry, validAssetPath, SCHEMA });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (global && typeof global === "object") global.CasaModulesConfiguration = api;
 })(typeof globalThis === "undefined" ? this : globalThis);
