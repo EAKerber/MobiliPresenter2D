@@ -39,3 +39,22 @@ test("full browser captures require an explicit review dispatch", () => {
     assert.match(source, /process.env.M2D_CAPTURE_REVIEW/);
   }
 });
+
+
+test("keyboard browser watches the Configurator shell and its loaded resources", () => {
+  const workflow = read(".github/workflows/keyboard-browser.yml");
+  const html = read("app/config/index.html");
+  assert.ok(html.includes('<base href="/"'));
+  const resources = new Set(["app/config/index.html"]);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(match[1].replaceAll("&amp;", "&"), "https://local.invalid/");
+    if (url.origin !== "https://local.invalid" || !/\.(js|css)$/.test(url.pathname)) continue;
+    const source = ("app" + url.pathname).replace(/\.bundle\.js$/, ".js");
+    assert.ok(fs.existsSync(path.join(root, source)), source);
+    resources.add(source);
+  }
+  for (const source of resources) {
+    const trigger = "      - '" + source + "'";
+    assert.equal(workflow.split(trigger).length - 1, 2, source + " must trigger PR and push");
+  }
+});
