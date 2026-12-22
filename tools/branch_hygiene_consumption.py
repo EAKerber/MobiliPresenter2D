@@ -7,6 +7,7 @@ import json
 import os
 import re
 import subprocess
+import time
 import uuid
 from typing import Any
 
@@ -124,16 +125,22 @@ def write_marker(
     message = json.dumps(expected, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     create_annotated_tag(local_tag, message, commit_sha)
     try:
-        proc = subprocess.run(
-            ["git", "push", "--force-with-lease=" + remote_ref + ":", "origin",
-             "refs/tags/" + local_tag + ":" + remote_ref],
-            text=True, capture_output=True, check=False,
-        )
-        if proc.returncode:
-            # A concurrent writer may have created the identical marker.
+        for attempt in range(2):
+            proc = subprocess.run(
+                ["git", "push", "--force-with-lease=" + remote_ref + ":", "origin",
+                 "refs/tags/" + local_tag + ":" + remote_ref],
+                text=True, capture_output=True, check=False,
+            )
+            if not proc.returncode:
+                break
+            # A push can succeed remotely even when its response is lost.
+            # Re-read before retrying and never overwrite a different marker.
             existing = read_marker(key, stage, pin)
-            if existing != expected:
-                raise RuntimeError("CONSUMPTION_MARKER_CREATE_FAILED")
+            if existing == expected:
+                break
+            if existing is not None or attempt == 1:
+                raise RuntimeError("CONSUMPTION_MARKER_CREATE_FAILED:" + stage)
+            time.sleep(1)
     finally:
         _git("tag", "-d", local_tag, check=False)
     recorded = read_marker(key, stage, pin)
