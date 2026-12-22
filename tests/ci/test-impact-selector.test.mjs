@@ -858,3 +858,25 @@ test('admin browser watches its loaded resources and bundled bootstrap dependenc
     }
   }
 });
+
+
+test('keyboard browser watches the Configurator shell and loaded resources', () => {
+  const workflowPath = '.github/workflows/keyboard-browser.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const html = readFileSync(path.join(root, 'app/config/index.html'), 'utf8');
+  assert(html.includes('<base href="/"'), 'resource paths are resolved at the application root');
+  const resources = new Set(['app/config/index.html']);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(match[1].replaceAll('&amp;', '&'), 'https://local.invalid/');
+    if (url.origin !== 'https://local.invalid' || !/\.(js|css)$/.test(url.pathname)) continue;
+    const source = ('app' + url.pathname).replace(/\.bundle\.js$/, '.js');
+    assert(existsSync(path.join(root, source)), 'loaded resource source must exist: ' + source);
+    resources.add(source);
+  }
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event, workflowPath + ' must retain ' + eventName);
+    for (const source of resources)
+      assert(event.paths.includes(source), workflowPath + ' ' + eventName + ' must watch ' + source);
+  }
+});

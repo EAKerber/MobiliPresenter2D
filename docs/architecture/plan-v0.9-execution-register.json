@@ -1750,6 +1750,11 @@
           "source": ".github/workflows/admin-hierarchy-browser.yml; tests/ci/test-impact-selector.test.mjs",
           "sha": "24d1f499426abd243386ee0aaf404561c3b1ac2a",
           "detail": "Os gatilhos do navegador do Admin incluem os recursos carregados e a dependência local de autenticação importada pelo editor. O teste do seletor verifica pull_request e push. A cobertura dos demais workflows permanece parcial."
+        },
+        {
+          "source": ".github/workflows/keyboard-browser.yml; tests/ci/test-impact-selector.test.mjs; Product PR #1255",
+          "sha": "aa6aa29d5c2688b61ba931691dab9f88d7b3d6bd",
+          "detail": "O candidato inclui 19 fontes JS/CSS carregadas pelo Configurador que não acionavam o gate de teclado. O teste verifica os recursos do shell em PR e push. A cobertura do Admin foi integrada em #1255 (5fab78d48b40cbfa9422698ea5d49588302c7906). O head do candidato ainda exige gates e integração; isto não comprova revisão assistiva."
         }
       ],
       "nextAction": "Preserve candidate-assets and variant-fidelity as distinct gates. Consider their repeated render only after confirming whether either review artifact can be safely derived from the other; continue mapping the remaining critical workflows."
@@ -8530,7 +8535,7 @@
         {
           "source": "Design System main, canonical v0.9 plan, Annex A and editorial reference review 2026-12-21",
           "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
-          "detail": "Os 125 IDs, sua sequência e os 125 títulos correspondem ao registro. Os 15 links internos resolvem para âncoras. Dos 98 destinos únicos, 59 arquivos existem nos refs main/development indicados, 10 PRs/issues existem e mantêm seu estado próprio, dois repositórios e duas páginas Netlify respondem e o handover relativo existe em docs/HANDOVER_CURRENT.md. Nove links de arquivos apontam a branches históricas ausentes. Oito têm arquivo correspondente na main do Design System: Crosswalk ARC/G, Checkpoint G0–G8, ARC-15 verificações, DS-05A, G3, UI-ADR-004, ownership DOM/JS e matriz V5/API. A referência Produto inventory-reconciliation-post-277-2026-11-16.md permanece histórica e não foi localizada na main/development nem no histórico principal consultado. Não serve como prova atual. Os estados e números antigos são fotografias da edição de 17/11/2026 conforme o prefácio. A preservação literal dos oito originais continua em DOC-002."
+          "detail": "Os 125 IDs, sua sequência e os 125 títulos correspondem ao registro. Os 15 links internos resolvem para âncoras. Dos 98 destinos únicos, 59 arquivos existem nos refs main/development indicados, 10 PRs/issues existem e mantêm seu estado próprio, dois repositórios e duas páginas Netlify respondem e o handover relativo existe em docs/HANDOVER_CURRENT.md. Nove links de arquivos apontam a branches históricas ausentes. Oito têm arquivo correspondente na main do Design System: Crosswalk ARC/G, Checkpoint G0–G8, ARC-15 verificações, DS-05A, G3, UI-ADR-004, ownership DOM/JS e matriz V5/API. A referência Produto inventory-reconciliation-post-277-2026-11-16.md não está nas árvores atuais. Em 22/12, o arquivo foi localizado e confirmado pela API no commit dc3e55f4b930e241d0c921eb95055c8a97429543, blob 92d92d491d63370beb42db82cc41cf673dcb1559, em docs/architecture/arc13/. É evidência histórica, não prova do estado atual. Os estados e números antigos são fotografias da edição de 17/11/2026 conforme o prefácio. A preservação literal dos oito originais continua em DOC-002."
         }
       ],
       "nextAction": "Reabrir apenas se a edição canônica ou suas referências mudarem. A preservação dos arquivos originais permanece em DOC-002."
