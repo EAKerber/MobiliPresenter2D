@@ -231,9 +231,9 @@ function commitHierarchy(candidate, successMessage = "") {
     setMessage(saveMessage, errors[0], "error");
     return false;
   }
-  model = candidate;
+  const restoreControl = rememberHierarchyControl(); model = candidate;
   if (successMessage) setMessage(saveMessage, successMessage, "success");
-  renderStages();
+  renderStages(); restoreControl();
   return true;
 }
 
@@ -2530,5 +2530,35 @@ function rememberAdminControl(root, control, ownerAttribute = null) {
       .find((item) => item.tagName === control.tagName
         && attributes.every(([name, value]) => item.getAttribute(name) === value));
     if (replacement && !replacement.disabled) replacement.focus({ preventScroll: true });
+  };
+}
+
+// A hierarchy edit can move or remove its initiating control. Keep focus in
+// the edited stage, falling back to its name when the action no longer exists.
+function rememberHierarchyControl() {
+  const control = document.activeElement;
+  if (!control || !stagesList.contains(control)) return () => {};
+  const attributes = control.getAttributeNames().filter((name) => name.startsWith("data-"))
+    .map((name) => [name, control.getAttribute(name)]);
+  const stageId = control.closest("[data-hierarchy-stage]")?.dataset.hierarchyStage;
+  const groupId = control.closest("[data-hierarchy-group]")?.dataset.hierarchyGroup;
+  const sectionId = control.closest("[data-hierarchy-section]")?.dataset.hierarchySection;
+  const stageIndex = [...stagesList.querySelectorAll("[data-hierarchy-stage]")]
+    .findIndex((stage) => stage.dataset.hierarchyStage === stageId);
+  return () => {
+    if (document.activeElement !== document.body) return;
+    const exact = [...stagesList.querySelectorAll("button, input, select")]
+      .find((item) => item.tagName === control.tagName && !item.disabled && attributes.length
+        && attributes.every(([name, value]) => item.getAttribute(name) === value));
+    const findValue = (attribute, value) => [...stagesList.querySelectorAll("[" + attribute + "]")]
+      .find((item) => item.getAttribute(attribute) === value);
+    const stages = [...stagesList.querySelectorAll("[data-hierarchy-stage]")];
+    const fallbackStage = stages[Math.min(Math.max(stageIndex, 0), stages.length - 1)]?.dataset.hierarchyStage;
+    const fallback = (sectionId && findValue("data-section-label", [stageId, groupId, sectionId].join("|")))
+      || (groupId && findValue("data-group-label", [stageId, groupId].join("|")))
+      || findValue("data-stage-label", stageId || fallbackStage)
+      || findValue("data-stage-label", fallbackStage)
+      || byId("addStageButton");
+    (exact || fallback)?.focus({ preventScroll: true });
   };
 }

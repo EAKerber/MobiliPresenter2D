@@ -1701,6 +1701,10 @@ async function main() {
     await page.locator('[data-group-span="finishes|stone"]').selectOption(String(nextSpan));
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos autorais");
     await page.locator('[data-move-hierarchy-group="finishes|stone|1"]').click();
+    assert.equal(await page.evaluate(() => {
+      const active = document.activeElement;
+      return active?.closest('[data-hierarchy-group="stone"]') !== null;
+    }), true, "reordering a group keeps focus in that group");
     assert.equal(putCount, hierarchyWriteCount, "hierarchy edits remain in the draft");
     assert.deepEqual(current, beforeHierarchyAuthoring, "hierarchy edits cannot mutate stored V5");
     authoredStage.label = "Acabamentos autorais";
