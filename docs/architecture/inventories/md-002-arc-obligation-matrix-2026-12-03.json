@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve indexed configurator source anchors for the scene fallback fix.",
+    "scope": "Refresh the eight affected Configurator feedback sink anchors.",
     "previousPins": {
-      "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+      "tools/arc13/scan-js-sinks.mjs": "b166a79e33dc51f9c78da8a8479594e218b6a8f7"
     },
     "currentPins": {
-      "app/app.js": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
+      "tools/arc13/scan-js-sinks.mjs": "e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"
     },
-    "sourceCommit": "432285fd3121f493cb80ffaa9b95e00dc804c4c5",
-    "validation": "The complete UI-copy contract and scene fallback tests pass with unchanged indexed consumer links."
+    "sourceCommit": "d4508ae9bd9443123e71fe7f7eb4c9c32239c008",
+    "validation": "UI-copy contract and reviewed ARC-13 occurrences passed locally."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -1225,7 +1225,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "b166a79e33dc51f9c78da8a8479594e218b6a8f7"
+          "blobSha": "e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1821,6 +1821,17 @@
       },
       "sourceCommit": "ed22eebb4aaabad02308008bea28f28b9b621b90",
       "validation": "Local scene failure tests, core contracts and deterministic ARC-13 inventory passed; unchanged text occurrences revalidated at their new source positions."
+    },
+    {
+      "scope": "Preserve indexed configurator source anchors for the scene fallback fix.",
+      "previousPins": {
+        "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c"
+      },
+      "currentPins": {
+        "app/app.js": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc"
+      },
+      "sourceCommit": "432285fd3121f493cb80ffaa9b95e00dc804c4c5",
+      "validation": "The complete UI-copy contract and scene fallback tests pass with unchanged indexed consumer links."
     }
   ]
 }
