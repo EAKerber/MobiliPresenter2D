@@ -117,6 +117,7 @@ jobs:
       - name: Test hierarchy-driven buyer layout
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
+          CAPTURE_FLOW_VISUAL_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/flow-layout-browser.cjs /tmp/flow-layout-review
       - name: Verify buyer v3/v5 response parity and invalid-v5 failure
         env:
@@ -142,13 +143,8 @@ jobs:
           name: flow-layout-browser-${{ github.run_id }}
           path: |
             /tmp/config-painted-backdrop.json.gz
-            /tmp/flow-layout-review
-            /tmp/buyer-v5-review
-            /tmp/admin-authored-v5.json
-            /tmp/admin-authored-v5-rules.json
-            /tmp/admin-authored-v5-hierarchy.json
-            !/tmp/flow-layout-review/**/*.png
-            !/tmp/buyer-v5-review/**/*.png
+            /tmp/flow-layout-review/result.json
+            /tmp/buyer-v5-review/result.json
           if-no-files-found: warn
           retention-days: 14
       - name: Save flow layout review

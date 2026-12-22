@@ -983,6 +983,11 @@
           "source": "D02 approved policy; MD-006 authenticated fixture strategy; PR #634 and #768",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. D02 explicitly distinguishes isolated first integration from hosted identity/authorization and release proof. MD-006 maps offline vs hosted paths; #768 local Admin→Buyer fixture and #634 exact non-production preview are separately scoped. Full level-by-package acceptance criteria have not been audited against full RM prose; no hosted proof for current development inferred. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "tests/flow-layout-browser.cjs; .github/workflows/flow-layout-browser.yml",
+          "sha": "2e75f31143775fecd6c362f987d55c84695bd486",
+          "detail": "A revisão visual do Configurador é opt-in. A execução normal local mantém verificações funcionais e CSSOM sem produzir imagens completas descartadas. Evidência visual solicitada e prova hospedada continuam distintas."
         }
       ],
       "nextAction": "Preserve explicit proof boundaries; verify full RM-04 section and missing protected-consumer scope when needed. Do not make hosted smoke mandatory for unrelated local work."
@@ -4375,6 +4380,11 @@
           "detail": [
             "O smoke público hospedado só grava imagens quando a descrição da PR contém [visual-review]. Sem essa solicitação, executa as asserções sem criar arquivos de imagem. As capturas solicitadas expiram em três dias."
           ]
+        },
+        {
+          "source": "tests/flow-layout-browser.cjs; .github/workflows/flow-layout-browser.yml",
+          "sha": "2e75f31143775fecd6c362f987d55c84695bd486",
+          "detail": "O fluxo local completo passou sem gerar imagens por padrão. Capturas completas e seu manifesto só são criados quando a revisão visual é solicitada. O upload automático preserva resultados estruturados e contraste, sem repetir fixtures intermediárias."
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
@@ -7975,6 +7985,11 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
           "sha": "1c8c3437192a2cd293570ce6397c8ae45d126ed7",
           "detail": "The access-management session gate now covers duplicate invitations, revocation during list refresh, retry and session changes. The local access lifecycle and public source contracts passed. This does not establish hosted Identity/Blob or production verification."
+        },
+        {
+          "source": "tests/flow-layout-browser.cjs; .github/workflows/flow-layout-browser.yml",
+          "sha": "2e75f31143775fecd6c362f987d55c84695bd486",
+          "detail": "O gate funcional do Configurador continua executando com V5 sintética. A captura visual completa fica restrita à revisão manual; o envio automático mantém os resultados estruturados e a prova de contraste. O teste local confirmou a ausência de PNG no fluxo normal."
         }
       ],
       "nextAction": "Continue recording exact-head, destination and publication readback per applicable package; preserve skipped-check reasons and avoid production data fixtures."
