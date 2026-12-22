@@ -256,8 +256,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await authPage.locator("#emailInput").fill("admin@example.test");
   await authPage.locator("#passwordInput").fill("not-a-real-password");
   await authPage.locator('#loginForm button[type="submit"]').click();
-  await authPage.waitForFunction(() => document.getElementById("loginMessage").textContent === "Provider-owned identity error");
-  assert.equal(await authPage.locator("#loginMessage").textContent(), "Provider-owned identity error", "Identity errors remain pass-through instead of being reclassified");
+  await authPage.waitForFunction(message => document.getElementById("loginMessage").textContent === message, authCopy.loginFallback);
+  assert.equal(await authPage.locator("#loginMessage").textContent(), authCopy.loginFallback, "Identity errors use the localized fallback without exposing provider diagnostics");
   await authPage.goto("http://127.0.0.1:" + server.address().port + "/admin-test.html#recovery_token=test-recovery-token", { waitUntil: "networkidle" });
   assert.equal(await authPage.locator("#passwordActionTitle").textContent(), authCopy.recoveryTitle, "recovery token selects the existing password recovery presentation");
   assert.equal(await authPage.locator("#passwordActionButton").textContent(), authCopy.updatePassword, "recovery uses the catalog-backed update action");
