@@ -1715,7 +1715,7 @@
       if (itemEstimate.finishCents) additions.push(uiCopy("configurator.summary.finishAddition", "acabamento +") + formatCurrency(itemEstimate.finishCents));
       if (itemEstimate.handleCents) additions.push(uiCopy("configurator.summary.handleAddition", "puxador rateado +") + formatCurrency(itemEstimate.handleCents));
       if (itemEstimate.localCents) additions.push(uiCopy("configurator.summary.stoneAddition", "pedra de cooktop +") + formatCurrency(itemEstimate.localCents));
-      itemRow.textContent = formatDetailCopy(additions.length ? uiCopy("configurator.summary.moduleRowWithAdditions", "{reference} · {title} — {total} ({additions})") : uiCopy("configurator.summary.moduleRow", "{reference} · {title} — {total}"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(", ") });
+      itemRow.textContent = additions.length ? formatDetailCopy(uiCopy("configurator.summary.moduleRowWithAdditions", "{reference} · {title} — {total} ({additions})"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(", ") }) : formatDetailCopy(uiCopy("configurator.summary.moduleRow", "{reference} · {title} — {total}"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) });
       list.append(itemRow);
     });
     if (!estimate.moduleEstimates?.length) {

@@ -477,11 +477,8 @@
         empty: "Nenhum módulo incluído.",
         note: "As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.",
         modules: "Módulos",
-        includedSuffix: " incluído(s).",
         globalColor: "Cor global",
-        globalColorDetail: " aplicada aos módulos elegíveis.",
         globalHandle: "Puxador global",
-        globalHandleDetail: " rateado nas frentes dos módulos incluídos.",
         cooktopStone: "Pedra cooktop",
         cooktopDetail: "Inclusa no Módulo 02.",
         globalImpact: "Impacto global aplicado uma única vez à composição."
