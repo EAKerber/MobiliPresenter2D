@@ -253,9 +253,17 @@ async function main() {
     const requiredStagePolicy = await page.evaluate(() =>
       window.CASA_UI_COPY.admin.stages.requiredAvailabilityPolicy
     );
+    const assertNamedCheckbox = async (control, name) => {
+      assert.equal(await control.getAttribute("aria-label"), name, "control has the domain-specific accessible name");
+      assert.equal(await page.getByRole("checkbox", { name, exact: true }).count(), 1,
+        "the named control is exposed once as a checkbox");
+    };
+    const stageCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.stages);
     for (const stageId of ["modules", "summary"]) {
       const toggle = page.locator(`[data-stage-enabled="${stageId}"]`);
       assert.equal(await toggle.isDisabled(), true, `${stageId} stage availability is required`);
+      const stage = current.stages.find(item => item.id === stageId);
+      await assertNamedCheckbox(toggle, stageCopy.availabilityAriaLabel.replace("{stage}", stage.label));
       const reasonId = await toggle.getAttribute("aria-describedby");
       assert.ok(reasonId, `${stageId} disabled availability explains its policy to assistive technology`);
       assert.equal(await page.locator(`#${reasonId}`).textContent(), requiredStagePolicy,
@@ -267,6 +275,9 @@ async function main() {
     const publicationCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.pricing.viewerBasePricePublication);
     const publicationToggle = page.locator('[data-viewer-base-price-publication]');
     const publicationNote = page.locator("#viewer-base-price-publication-note");
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status");
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite");
+    assert.equal(await publicationToggle.getAttribute("aria-describedby"), "viewer-base-price-publication-note");
     assert.equal(await publicationToggle.isDisabled(), false, "a validated V5 source enables editing the publication draft");
     assert.equal(await publicationToggle.isChecked(), false, "base-price publication remains off by default");
     assert.equal(await page.getByRole("checkbox", { name: publicationCopy.label, exact: true }).count(), 1,
@@ -487,7 +498,16 @@ async function main() {
       moduleIds: cocoaFinishBefore.moduleIds.filter((id) => id !== removedModuleId)
     };
     await page.locator('[data-finish-scope="cocoa"]').selectOption("local");
-    await page.locator(`[data-finish-module="cocoa:${removedModuleId}"]`).uncheck();
+    const moduleAssociation = page.locator(`[data-finish-module="cocoa:${removedModuleId}"]`);
+    const finishLabel = current.materials.find(item => item.id === "cocoa").label;
+    const moduleLabel = catalog.modules.find(item => item.entityId === removedModuleId).referenceLabel;
+    const windowCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes);
+    const associationName = windowCopy.moduleAvailabilityAriaLabel
+      .replace("{finish}", finishLabel).replace("{module}", moduleLabel);
+    await assertNamedCheckbox(moduleAssociation, associationName);
+    assert.notEqual(associationName, windowCopy.customerAvailabilityAriaLabel.replace("{finish}", finishLabel),
+      "module association and customer availability have different meanings");
+    await moduleAssociation.uncheck();
     assert.equal(putCount, 5, "changing finish scope and module availability remains an unsaved draft");
     await page.locator("#saveButton").click();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
@@ -638,6 +658,16 @@ async function main() {
     const serviceControl = page.locator(`[data-initial-service="${serviceId}"]`);
     const axisControl = (axis) => page.locator(`[data-module-dimension="${moduleId}"][data-dimension-axis="${axis}"]`);
     const initialCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
+    const stateCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.initialState);
+    const entityLabel = async control => control.evaluate(element =>
+      element.closest("[data-hierarchy-item]").querySelector(".hierarchy-item__heading strong").textContent);
+    const configName = stateCopy.entityVisibilityAriaLabel.replace("{item}", await entityLabel(configControl(moduleId)));
+    const viewerName = stateCopy.viewerVisibilityAriaLabel.replace("{item}", await entityLabel(viewerControl(viewerModuleId)));
+    const serviceName = stateCopy.serviceActiveAriaLabel.replace("{item}", await entityLabel(serviceControl));
+    assert.equal(new Set([configName, viewerName, serviceName]).size, 3, "initial-state meanings have distinct names");
+    await assertNamedCheckbox(configControl(moduleId), configName);
+    await assertNamedCheckbox(viewerControl(viewerModuleId), viewerName);
+    await assertNamedCheckbox(serviceControl, serviceName);
     const nextConfig = !beforeInitialEdit.initialState.entities[moduleId];
     const nextViewer = !beforeInitialEdit.initialState.viewerEntities[viewerModuleId];
     const nextService = !beforeInitialEdit.initialState.services.includes(serviceId);
@@ -888,6 +918,9 @@ async function main() {
     await page.locator('[data-admin-tab="finishes"]').click();
     await findFinish();
     const initialSelector = page.locator("[data-initial-finish]");
+    const finishCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes);
+    const finishName = current.materials.find(item => item.id === originalFinishId).label;
+    await assertNamedCheckbox(availabilityToggle, finishCopy.customerAvailabilityAriaLabel.replace("{finish}", finishName));
     assert.equal(await initialSelector.inputValue(), originalFinishId);
     await availabilityToggle.uncheck();
     assert.equal(await initialSelector.inputValue(), fallbackFinishId, "disabled default reconciles immediately");

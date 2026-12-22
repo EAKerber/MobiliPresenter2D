@@ -1074,6 +1074,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "Product PR #1296; Actions run 51151277149",
+          "sha": "3579561e78f8e12d6ac3ba0f9b3686de4f50afe9",
+          "detail": "O run integrado passou. O artefato de 568156 bytes corresponde ao SHA-256 do recibo do log e expira em 25/12/2026. O seletor e os gatilhos foram testados; a seleção permanece consultiva."
+        },
+        {
           "source": "tools/ci/test-impact-bundles.json",
           "sha": "0fe3f7cb25ca30f7af979a443e206787c5d7b27c",
           "detail": [
@@ -1629,6 +1634,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "Product PR #1296; Actions run 51151277149",
+          "sha": "3579561e78f8e12d6ac3ba0f9b3686de4f50afe9",
+          "detail": "O run integrado passou. O artefato de 568156 bytes corresponde ao SHA-256 do recibo do log e expira em 25/12/2026. O seletor e os gatilhos foram testados; a seleção permanece consultiva."
+        },
         {
           "source": "tools/ci/test-impact-bundles.json",
           "sha": "0fe3f7cb25ca30f7af979a443e206787c5d7b27c",
@@ -3305,10 +3315,15 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "Product PR #1297; issue #208 comment 7965121710; Netlify 6b2ad23033223fcac66b37e7",
+          "sha": "a9af28cd8956cb7eb7188dead00ce15a443becef",
+          "detail": "Promoção seletiva publicada e página pública de acesso idêntica à fonte. A issue registra a disposição individual dos 16 subitens e os limites das provas contextuais."
+        },
         {
           "source": "Product PR #1295; tests/ui-theme-browser.cjs; tests/admin-v5-save-browser.cjs",
           "sha": "53b849c3c64c86878cffb5d1239a9a5489108ea0",
@@ -3360,7 +3375,7 @@
           "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
-      "nextAction": "Integrar a correção de contraste da confirmação de acesso nos destinos requeridos e registrar o readback na issue #208. Preservar as exceções e os limites de CSS-01."
+      "nextAction": "Concluído para os 16 subitens DS-04 no escopo documentado. Preservar as exceções e manter CSS-01 separado."
     },
     {
       "order": 48,
@@ -6167,12 +6182,17 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "partial",
+      "local": "done",
       "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
+          "sha": "18cc92121c53e45d0432c00388bd80b7da3af2f6",
+          "detail": "Fixture V5 nativa: nomes acessíveis distintos para estado inicial do Configurador, Viewer e serviço, disponibilidade de etapa e acabamento, associação por módulo e publicação de preço. Testes existentes verificam teclado, motivos de bloqueio, rascunho, ação explícita e readback integral. Chromium local passou. A autorização de preço permanece independente da seleção visual."
+        },
         {
           "source": "app/admin/admin.js",
           "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
@@ -8158,6 +8178,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "Product PR #1296; Actions run 51151277149",
+          "sha": "3579561e78f8e12d6ac3ba0f9b3686de4f50afe9",
+          "detail": "O run integrado passou. O artefato de 568156 bytes corresponde ao SHA-256 do recibo do log e expira em 25/12/2026. O seletor e os gatilhos foram testados; a seleção permanece consultiva."
+        },
         {
           "source": "tools/ci/test-impact-bundles.json",
           "sha": "0fe3f7cb25ca30f7af979a443e206787c5d7b27c",
