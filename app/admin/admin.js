@@ -1831,7 +1831,7 @@ loginForm.addEventListener("submit", async (event) => {
     await login(byId("emailInput").value.trim(), byId("passwordInput").value);
     setMessage(loginMessage, "");
   } catch (error) {
-    setMessage(loginMessage, error.message || authenticationCopy.loginFallback, "error");
+    setMessage(loginMessage, authenticationCopy.loginFallback, "error");
   } finally {
     submit.disabled = false;
   }
@@ -1844,7 +1844,7 @@ byId("recoveryButton").addEventListener("click", async () => {
     await requestPasswordRecovery(email);
     setMessage(loginMessage, authenticationCopy.recoverySuccess, "success");
   } catch (error) {
-    setMessage(loginMessage, error.message || authenticationCopy.recoveryFallback, "error");
+    setMessage(loginMessage, authenticationCopy.recoveryFallback, "error");
   }
 });
 
@@ -1858,7 +1858,7 @@ passwordActionForm.addEventListener("submit", async (event) => {
     window.location.hash = "";
     window.location.reload();
   } catch (error) {
-    setMessage(loginMessage, error.message || authenticationCopy.updatePasswordFallback, "error");
+    setMessage(loginMessage, authenticationCopy.updatePasswordFallback, "error");
   }
 });
 
@@ -2323,7 +2323,7 @@ async function initializeAdminAccess() {
     }
   } catch (error) {
     if (session !== adminViewRun) return;
-    setMessage(loginMessage, error.message || authenticationCopy.accessInitializationFallback, "error");
+    setMessage(loginMessage, authenticationCopy.accessInitializationFallback, "error");
     let user = null;
     try { user = await getUser(); } catch { /* Session remains signed out. */ }
     if (session === adminViewRun) await showUser(user);
