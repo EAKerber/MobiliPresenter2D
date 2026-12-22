@@ -478,7 +478,7 @@
         },
         {
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs",
-          "sha": "04a6dbc72e271e5bfef692118bc2e79869cbf55e",
+          "sha": "158e3b0b4cfd2829d8f60c6debbfedb8e2231862",
           "detail": "O consumidor de gerenciamento de acessos separa o erro de carregamento da lista do status da ação, com teste local de recuperação e sem alteração de autorização ou persistência. A evidência não substitui o ciclo positivo hospedado de Identity/Blob e grant/session."
         }
       ],
@@ -4057,7 +4057,7 @@
         },
         {
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs",
-          "sha": "04a6dbc72e271e5bfef692118bc2e79869cbf55e",
+          "sha": "158e3b0b4cfd2829d8f60c6debbfedb8e2231862",
           "detail": "O gerenciamento de acessos agora mantém a falha de carregamento da lista em alerta próprio, preservando o resultado de envio ou revogação. O alerta é limpo na nova tentativa. O teste local cobre falha, recuperação e separação dos anúncios. Os demais consumidores e a revisão assistiva continuam pendentes."
         }
       ],
@@ -4539,7 +4539,7 @@
         },
         {
           "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs",
-          "sha": "04a6dbc72e271e5bfef692118bc2e79869cbf55e",
+          "sha": "158e3b0b4cfd2829d8f60c6debbfedb8e2231862",
           "detail": "Os testes locais do gerenciador de acessos verificam o alerta específico da lista, a preservação do status da ação e a recuperação. A revisão assistiva real dos estados prioritários permanece pendente."
         }
       ],

@@ -93,7 +93,7 @@
     "excludedHtmlOccurrences": 14,
     "javascriptFilesScanned": 61,
     "inlineJavaScriptBlocksScanned": 3,
-    "javascriptSinkSites": 494,
+    "javascriptSinkSites": 493,
     "javascriptTextSourceRecords": 368,
     "javascriptTextSourceRecordsActive": 292,
     "javascriptTextSourceRecordsPassedButUnused": 0,
@@ -138,9 +138,9 @@
       "technical-drawing-copy": 8,
       "video-title": 1
     },
-    "excludedJavaScriptSinks": 21,
+    "excludedJavaScriptSinks": 20,
     "javascriptStaticValues": 18,
-    "javascriptDynamicOrMixedValues": 476,
+    "javascriptDynamicOrMixedValues": 475,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -149,10 +149,10 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 439,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1082,
+    "unreviewedOccurrences": 1081,
     "htmlReferenceOccurrences": 48,
     "altTextOccurrences": 38,
-    "distinctExactExpressions": 852,
+    "distinctExactExpressions": 851,
     "exactExpressionDuplicateGroups": 92,
     "exactExpressionDuplicateOccurrences": 322,
     "exactExpressionOccurrencesBeyondFirst": 230,
@@ -315,7 +315,7 @@
     {
       "source": "app/access/manage.js",
       "line": 32,
-      "column": 31,
+      "column": 3,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
       "reason": "empty-value-clears-sink",
@@ -323,7 +323,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2"
     },
     {
       "source": "app/access/manage.js",
@@ -336,20 +336,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
-    },
-    {
-      "source": "app/access/manage.js",
-      "line": 65,
-      "column": 3,
-      "kind": "javascript-excluded-sink",
-      "sink": "property:textContent",
-      "reason": "empty-value-clears-sink",
-      "owner": "access",
-      "routeConsumers": [
-        "/access/manage"
-      ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2"
     },
     {
       "source": "app/access/manage.js",
@@ -362,7 +349,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2"
     },
     {
       "source": "app/admin/admin.js",
@@ -4448,31 +4435,6 @@
     },
     {
       "source": "app/access/manage.js",
-      "line": 32,
-      "column": 3,
-      "kind": "javascript-sink",
-      "sink": "property:textContent",
-      "attribute": "text-content",
-      "expression": "byId(\"grantsLoadStatus\").textContent = \"\"",
-      "value": null,
-      "literalSegments": [
-        "grantsLoadStatus",
-        ""
-      ],
-      "constantCandidates": [],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "visible-or-accessible-ui"
-      ],
-      "owner": "access",
-      "routeConsumers": [
-        "/access/manage"
-      ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
-      "id": "f0a4232899428685"
-    },
-    {
-      "source": "app/access/manage.js",
       "line": 71,
       "column": 7,
       "kind": "javascript-sink",
@@ -4493,7 +4455,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "d1677b1e39eda4f6"
     },
     {
@@ -4515,7 +4477,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "a1285ae159eae98b"
     },
     {
@@ -4548,7 +4510,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "b22d60b55710b0c5"
     },
     {
@@ -4573,7 +4535,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "97ff4b284dae82ee"
     },
     {
@@ -4598,7 +4560,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "bbf25dc6dfdc77b7"
     },
     {
@@ -4623,7 +4585,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "17a7a62b19bf70d6"
     },
     {
@@ -4648,7 +4610,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "758c776802b9f2a6"
     },
     {
@@ -4673,7 +4635,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "df9535e17b56b21c"
     },
     {
@@ -4698,7 +4660,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "ce1fdc12ee8e4788"
     },
     {
@@ -4723,7 +4685,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "8975b414eb2f72da"
     },
     {
@@ -4752,7 +4714,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "b7e091a4cc93916a"
     },
     {
@@ -4777,7 +4739,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "0162a4ac5fa50a82"
     },
     {
@@ -36573,7 +36535,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "sourceSha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2",
       "id": "f799cb38c1dafd4c"
     },
     {
@@ -51740,7 +51702,7 @@
     },
     {
       "path": "app/access/manage.js",
-      "sha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
+      "sha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2"
     },
     {
       "path": "app/admin.html",

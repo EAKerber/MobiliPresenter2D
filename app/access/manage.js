@@ -29,7 +29,7 @@ async function renderUser(user) {
   grantsRevision += 1;
   clearPendingActions();
   grantList.replaceChildren();
-  managerStatus.textContent = byId("grantsLoadStatus").textContent = "";
+  managerStatus.textContent = "";
   byId("sendButton").disabled = false;
   loginStatus.textContent = "";
   loginPanel.hidden = Boolean(user);
@@ -62,7 +62,7 @@ async function refreshGrants() {
   const request = ++grantsRevision;
   const isCurrent = () => session === authRevision && request === grantsRevision && !managerPanel.hidden;
   grantList.replaceChildren();
-  byId("grantsLoadStatus").textContent = "";
+  byId("grantsLoadStatus").replaceChildren();
   try {
     const { grants } = await api("/api/access/grants");
     if (!isCurrent()) return;

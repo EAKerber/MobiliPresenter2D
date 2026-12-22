@@ -16,7 +16,7 @@ function harness(theme) {
   function element() {
     return {
       hidden: false, disabled: false, textContent: "", children: [], listeners: {},
-      replaceChildren(...children) { this.children = children; },
+      replaceChildren(...children) { this.children = children; this.textContent = ""; },
       append(...children) { this.children.push(...children); },
       addEventListener(event, callback) { this.listeners[event] = callback; },
       reset() {},
