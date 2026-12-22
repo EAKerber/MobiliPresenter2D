@@ -57,7 +57,7 @@ for (const file of shells) {
     file === "app/access/manage.html" ? "loc006-access-management-2" :
     file === "app/config/index.html" ? "dimension-copy-1&amp;focus-copy=1" :
     file === "app/viewer/index.html" ? "public-editorial-1" :
-    file === "app/index.html" ? "video-feedback-0000000" :
+    file === "app/index.html" ? "home-environment-copy-1" :
     file === "app/how-it-works/index.html" ? "video-feedback-000" :
     file === "app/about/index.html" ? "public-editorial-1" : "shared-technical-copy-1";
   assert(html.includes(`src="/core/ui-copy.js?v=${copyRevision}"`), file + " shared copy catalog");
@@ -163,8 +163,20 @@ assert(landing.includes('id="featureAvailability"') &&
   "coming-soon and fallback present");
 const landingJS = read("app/landing/landing.js");
 const landingData = read("app/landing/data.js");
-const landingSandbox = { window: {} };
+const landingSandbox = { window: { CASA_UI_COPY: copy } };
 vm.runInNewContext(landingData, landingSandbox);
+const landingCatalog = landingSandbox.window.CASA_PUBLIC_LANDING;
+assert.equal(landingCatalog.title, copy.publicPages.home.title);
+assert.equal(landingCatalog.tagline, copy.home.hero.lead);
+for (const environment of landingCatalog.environments) {
+  const canonical = copy.home.environments.items[environment.id];
+  for (const key of ["name", "alt", "description", "action"]) {
+    assert.equal(environment[key], canonical[key], environment.id + " " + key);
+  }
+}
+for (const [index, key] of ["quality", "modularity", "price", "installation"].entries()) {
+  assert.equal(landingCatalog.benefits[index].label, copy.home.environments.benefitLabels[key]);
+}
 assert.deepEqual(Array.from(landingSandbox.window.CASA_PUBLIC_LANDING.environments)
   .filter((environment) => Boolean(environment.destination)).map((environment) => environment.id),
   ["cozinha"], "only kitchen has an actual viewer destination");
