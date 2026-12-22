@@ -708,6 +708,11 @@
           "source": "Flow/Admin browser workflow and tests/ci/test-impact-selector.test.mjs",
           "sha": "8ac9f47d880cbf47549c271e68676fab8c973c46",
           "detail": "The integrated Flow gate executes Admin V5 save/readback. Its PR and main-push filters now include hierarchy-editor, legacy-stage-repair and admin-bootstrap-retry, previously omitted. The existing resource reachability test covers both Admin and Flow workflows; 46 selector tests passed locally. Hosted execution remains separate."
+        },
+        {
+          "source": "Shared local Buyer fixture browser triggers; tests/ci/test-impact-selector.test.mjs",
+          "sha": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
+          "detail": "Five browser workflows and the UX-04 diagnostic now watch the local Buyer fixture imported by their server. The existing selector test verifies PR/push reachability and direct fixture dependencies for the five general gates. 47 selector tests passed locally. Hosted results remain separate."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -1638,6 +1643,11 @@
           "source": "Flow/Admin browser workflow and tests/ci/test-impact-selector.test.mjs",
           "sha": "8ac9f47d880cbf47549c271e68676fab8c973c46",
           "detail": "The integrated Flow gate executes Admin V5 save/readback. Its PR and main-push filters now include hierarchy-editor, legacy-stage-repair and admin-bootstrap-retry, previously omitted. The existing resource reachability test covers both Admin and Flow workflows; 46 selector tests passed locally. Hosted execution remains separate."
+        },
+        {
+          "source": "Shared local Buyer fixture browser triggers; tests/ci/test-impact-selector.test.mjs",
+          "sha": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
+          "detail": "Five browser workflows and the UX-04 diagnostic now watch the local Buyer fixture imported by their server. The existing selector test verifies PR/push reachability and direct fixture dependencies for the five general gates. 47 selector tests passed locally. Hosted results remain separate."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -1838,6 +1848,11 @@
           "source": "Flow/Admin browser workflow and tests/ci/test-impact-selector.test.mjs",
           "sha": "8ac9f47d880cbf47549c271e68676fab8c973c46",
           "detail": "The integrated Flow gate executes Admin V5 save/readback. Its PR and main-push filters now include hierarchy-editor, legacy-stage-repair and admin-bootstrap-retry, previously omitted. The existing resource reachability test covers both Admin and Flow workflows; 46 selector tests passed locally. Hosted execution remains separate."
+        },
+        {
+          "source": "Shared local Buyer fixture browser triggers; tests/ci/test-impact-selector.test.mjs",
+          "sha": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
+          "detail": "Five browser workflows and the UX-04 diagnostic now watch the local Buyer fixture imported by their server. The existing selector test verifies PR/push reachability and direct fixture dependencies for the five general gates. 47 selector tests passed locally. Hosted results remain separate."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."

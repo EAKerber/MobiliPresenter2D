@@ -21,15 +21,21 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Admin resources reach the integrated Flow save browser gate on PR and push.",
+    "scope": "Shared local Buyer fixture reaches five browser workflows and the UX-04 diagnostic.",
     "previousPins": {
-      ".github/workflows/flow-layout-browser.yml": "df7f1bb9025705dba49ea76d2cf15459afb4aa1f"
+      ".github/workflows/flow-layout-browser.yml": "c59c1a721a15c27ffc04873267d4091e35ce1e7e",
+      ".github/workflows/stone-browser.yml": "994c740494e141c27aadf5eb19efdd2dde4104a8",
+      ".github/workflows/mobile-browser.yml": "08546ff3b54cd5a6c756d7043508f79e8344789b",
+      ".github/workflows/summary-pricing-browser.yml": "c59e67d0e0802424ab267d9789a6dfabc1df7d32"
     },
     "currentPins": {
-      ".github/workflows/flow-layout-browser.yml": "c59c1a721a15c27ffc04873267d4091e35ce1e7e"
+      ".github/workflows/flow-layout-browser.yml": "e9eb5618d0675a75aad591bbd8fdf36809da9e00",
+      ".github/workflows/stone-browser.yml": "18dcbaa0c817f865c4d21e73cd502abd44f35470",
+      ".github/workflows/mobile-browser.yml": "1be947a16ff41229bd3ef8cb33a6dad505a6bab0",
+      ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
     },
-    "sourceCommit": "8ac9f47d880cbf47549c271e68676fab8c973c46",
-    "validation": "The existing selector test checks Admin shell and bundled imports against both browser workflows."
+    "sourceCommit": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
+    "validation": "Existing selector regression checks fixture and direct dependencies against browser workflow filters."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -971,7 +977,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "c59c1a721a15c27ffc04873267d4091e35ce1e7e"
+          "blobSha": "e9eb5618d0675a75aad591bbd8fdf36809da9e00"
         }
       ],
       "state": "partial",
@@ -1148,7 +1154,7 @@
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
-          "blobSha": "c59c1a721a15c27ffc04873267d4091e35ce1e7e"
+          "blobSha": "e9eb5618d0675a75aad591bbd8fdf36809da9e00"
         }
       ],
       "state": "partial",
@@ -1453,15 +1459,15 @@
         },
         {
           "path": ".github/workflows/stone-browser.yml",
-          "blobSha": "994c740494e141c27aadf5eb19efdd2dde4104a8"
+          "blobSha": "18dcbaa0c817f865c4d21e73cd502abd44f35470"
         },
         {
           "path": ".github/workflows/mobile-browser.yml",
-          "blobSha": "08546ff3b54cd5a6c756d7043508f79e8344789b"
+          "blobSha": "1be947a16ff41229bd3ef8cb33a6dad505a6bab0"
         },
         {
           "path": ".github/workflows/summary-pricing-browser.yml",
-          "blobSha": "c59e67d0e0802424ab267d9789a6dfabc1df7d32"
+          "blobSha": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
         },
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
@@ -1743,6 +1749,17 @@
       },
       "sourceCommit": "1eb81f0a0064e8e072cc9fbdd8e8200011faac9c",
       "validation": "Synthetic access manager session and Chromium keyboard recovery checks passed."
+    },
+    {
+      "scope": "Admin resources reach the integrated Flow save browser gate on PR and push.",
+      "previousPins": {
+        ".github/workflows/flow-layout-browser.yml": "df7f1bb9025705dba49ea76d2cf15459afb4aa1f"
+      },
+      "currentPins": {
+        ".github/workflows/flow-layout-browser.yml": "c59c1a721a15c27ffc04873267d4091e35ce1e7e"
+      },
+      "sourceCommit": "8ac9f47d880cbf47549c271e68676fab8c973c46",
+      "validation": "The existing selector test checks Admin shell and bundled imports against both browser workflows."
     }
   ]
 }
