@@ -392,11 +392,13 @@ assert.deepEqual(settingsCore.validateConfiguratorSettings(eventSettings, catalo
 const dimensionEventSettings = structuredClone(defaultSettings);
 dimensionEventSettings.events = [{ id: "module-width-change", triggerId: "module-04", when: "enabled", action: "set-dimension", targetId: "module-03", dimension: "width", valueMm: 1100 }];
 assert.deepEqual(settingsCore.validateConfiguratorSettings(dimensionEventSettings, catalog, priceBook, scene), [], "events may adjust supported dimensions on any catalog module");
+assert.deepEqual(settingsCore.normalizeConfiguratorSettings(dimensionEventSettings, catalog, priceBook, scene).events, dimensionEventSettings.events, "dimension events survive legacy normalization");
 dimensionEventSettings.events[0].dimension = "opacity";
 assert.equal(settingsCore.validateConfiguratorSettings(dimensionEventSettings, catalog, priceBook, scene).some((error) => error.includes("invalid event")), true, "events reject unsupported module properties");
 const itemStateEventSettings = structuredClone(defaultSettings);
 itemStateEventSettings.events = [{ id: "disable-fridge-side", triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-04", enabled: false }];
 assert.deepEqual(settingsCore.validateConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene), [], "events may set module or service visibility from another item's state");
+assert.deepEqual(settingsCore.normalizeConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene).events, itemStateEventSettings.events, "enabled events survive legacy normalization");
 itemStateEventSettings.events[0].targetId = "not-a-catalog-item";
 assert.equal(settingsCore.validateConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene).some((error) => error.includes("invalid event")), true, "events reject targets outside the catalog");
 itemStateEventSettings.events = [
@@ -405,6 +407,31 @@ itemStateEventSettings.events = [
 ];
 assert.equal(settingsCore.validateConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene).some((error) => error.includes("conflicting event target")), true, "events reject ambiguous state overrides");
 const eventSourceState = core.createInitialState(scene);
+const requirementScene = { entities: [{ id: "target", requiresVisibleIds: ["base", "shared"] }] };
+const requirementRules = [{ dependentId: "target", requires: ["shared", "extra"] }, { dependentId: "other", requires: ["ignored"] }];
+const requirementSnapshot = JSON.stringify([requirementScene, requirementRules]);
+assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "target", requirementRules), ["base", "shared", "extra"]);
+assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "missing", requirementRules), []);
+assert.equal(JSON.stringify([requirementScene, requirementRules]), requirementSnapshot, "requirements must not mutate authored data");
+assert.ok(fs.readFileSync(path.join(projectRoot, "app.js"), "utf8").includes("configurationCore.requirementsForEntity("), "the configurator uses the shared requirements contract");
+const dimensionSource = { width: 800, height: 700, depth: 500 };
+const dimensionEvents = [
+  { targetId: "module-03", triggerId: "module-04", when: "enabled", action: "set-dimension", dimension: "width", valueMm: 1100 },
+  { targetId: "module-03", triggerId: "module-04", when: "disabled", action: "set-dimension", dimension: "height", valueMm: 900 },
+  { targetId: "module-07", triggerId: "module-04", when: "enabled", action: "set-depth", valueMm: 400 }
+];
+const dimensionState = { visibilityByEntity: { "module-04": true }, globalSelections: { serviceIds: [] } };
+const effectiveDimensions = settingsCore.resolveDimensionEvents("module-03", dimensionSource, dimensionSource, dimensionEvents, dimensionState);
+assert.deepEqual(effectiveDimensions.nominalMm, { width: 1100, height: 700, depth: 500 });
+assert.deepEqual(effectiveDimensions.geometryMm, effectiveDimensions.nominalMm);
+assert.deepEqual(effectiveDimensions.applied, [{ dimension: "width", valueMm: 1100 }]);
+assert.deepEqual(settingsCore.resolveDimensionEvents("module-07", dimensionSource, dimensionSource, dimensionEvents, dimensionState).nominalMm,
+  { width: 800, height: 700, depth: 400 });
+assert.deepEqual(dimensionSource, { width: 800, height: 700, depth: 500 }, "dimension events leave authored inputs unchanged");
+assert.ok(fs.readFileSync(path.join(projectRoot, "app.js"), "utf8").includes("configurationCore.resolveDimensionEvents("),
+  "the configurator uses the domain dimension projection");
+assert.ok(fs.readFileSync(path.join(projectRoot, "config/index.html"), "utf8").includes("requirements=1&amp;dimensions=1"), "dimension projection and consumer are cache-versioned");
+
 const eventResult = settingsCore.resolveEventState(scene, eventSourceState, [{ triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-04", enabled: false }], defaultSettings.dependencies);
 assert.equal(eventResult.visibilityByEntity["module-04"], false, "active events override the module state at runtime");
 assert.equal(eventSourceState.visibilityByEntity["module-04"], true, "event overrides leave the user's saved module selection untouched");
@@ -703,6 +730,34 @@ const syntheticPercentageEstimate = pricing.calculatePublicEstimate(
 );
 assert.equal(syntheticPercentageEstimate.breakdown.finishesCents, 4, "percentage rounding occurs per eligible module before summation");
 assert.equal(syntheticPercentageEstimate.totalCents, 24, "per-module rounding differs from subtotal percentage rounding");
+
+// Exercise the inclusive percentage bounds and per-module half-cent rounding.
+for (const [bps, expectedFinish, expectedTotal] of [[0, 0, 20], [500, 2, 22], [10000, 20, 40]]) {
+  const rules = structuredClone(syntheticPercentageRules);
+  rules.roles.frontFinishAdjustment.cocoa.bps = bps;
+  assert.deepEqual(pricingContract.validate(rules), []);
+  const result = pricing.calculatePublicEstimate(syntheticScene, syntheticState, syntheticCatalog, syntheticVisibility, rules);
+  assert.equal(result.status, "estimate");
+  assert.equal(result.breakdown.finishesCents, expectedFinish, `finish adjustment at ${bps} bps`);
+  assert.equal(result.totalCents, expectedTotal, `total at ${bps} bps`);
+}
+
+const syntheticMissingBaseRules = structuredClone(syntheticPercentageRules);
+delete syntheticMissingBaseRules.roles.itemBase["synthetic-b"];
+const syntheticMissingBaseEstimate = pricing.calculatePublicEstimate(
+  syntheticScene,
+  syntheticState,
+  syntheticCatalog,
+  syntheticVisibility,
+  syntheticMissingBaseRules
+);
+assert.equal(syntheticMissingBaseEstimate.status, "unavailable", "visible modules without a base price make the estimate unavailable");
+assert.equal(syntheticMissingBaseEstimate.totalCents, null, "an unavailable estimate never exposes a partial total");
+assert.deepEqual(
+  Array.from(syntheticMissingBaseEstimate.missingPriceIds),
+  ["synthetic-b"],
+  "the unavailable result identifies each visible module missing a base price"
+);
 
 // Missing or invalid selected rules never turn into a zero-valued quote.
 for (const [role, id, replacement, expected] of [
