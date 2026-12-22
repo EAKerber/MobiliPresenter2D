@@ -4224,6 +4224,11 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
           "detail": "Falhas de login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais por finalidade. Chromium sint\u00e9tico confirmou que diagn\u00f3sticos de identidade n\u00e3o s\u00e3o exibidos."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+          "detail": "Respostas de publica\u00e7\u00e3o ileg\u00edveis exigem recarga antes de nova tentativa. Login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais, sem diagn\u00f3stico bruto do provedor."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -4751,6 +4756,11 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
           "detail": "Chromium com identidade sint\u00e9tica verificou mensagens distintas para login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha. A revis\u00e3o assistiva real permanece separada."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+          "detail": "Chromium sint\u00e9tico cobre falhas de identidade e respostas de publica\u00e7\u00e3o ileg\u00edveis, preservando a mensagem acess\u00edvel e impedindo repeti\u00e7\u00e3o autom\u00e1tica. Revis\u00e3o assistiva real segue separada."
         }
       ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
@@ -7680,6 +7690,11 @@
           "source": "app/admin/admin.js; architecture/arc13/ui-text-candidates.json",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
           "detail": "Quatro mensagens de autentica\u00e7\u00e3o passam a usar o cat\u00e1logo. Invent\u00e1rio regenerado e 13 overlays validados, incluindo remapeamento por origem das ocorr\u00eancias preservadas."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+          "detail": "Mensagens de autentica\u00e7\u00e3o e resultado incerto de publica\u00e7\u00e3o usam o cat\u00e1logo. Invent\u00e1rio ARC-13 e overlays foram revalidados por ocorr\u00eancia."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos consumidores do Admin e Configurador por origem."
@@ -8780,9 +8795,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1290",
           "sha": "bd28a6df7f7c2a9e1e3271b50d7cbaabe3b77907",
           "detail": "Netlify produ\u00e7\u00e3o 6b2ac34e8f30c4be1f0ff7cd READY no SHA integrado. Leitura p\u00fablica de admin/admin.js id\u00eantica aos bytes de main. O teste autenticado de produ\u00e7\u00e3o n\u00e3o foi realizado."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1292",
+          "sha": "81b7f4290fad04d7fd372f4abef95bf77801d76a",
+          "detail": "PR #1292 integrada em main. Netlify 6b2ac5b7f2a9cef7f5543d1c publicou o SHA exato e a leitura p\u00fablica de admin/admin.js correspondeu aos bytes de main."
         }
       ],
-      "nextAction": "Manter a prontid\u00e3o parcial at\u00e9 fechar depend\u00eancias de release e provas hospedadas restantes."
+      "nextAction": "Manter publica\u00e7\u00e3o e readback separados das valida\u00e7\u00f5es locais."
     },
     {
       "order": 123,
