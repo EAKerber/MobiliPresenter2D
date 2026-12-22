@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "ee42bf827bd909ab000f17dc61ed0747e2ed00881a101ddf2153e9b0a4797705"
+      "sha256": "40a197f79a818a8240dafc7fed8364d044a7a27dd1afbed5bf0a6a38aacb30b4"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 42,
     "javascriptTextSourceRecordsDiagnostic": 34,
-    "javascriptTextSourceRecordsWithSinkLinks": 142,
-    "javascriptTextSourceSinkLinks": 143,
+    "javascriptTextSourceRecordsWithSinkLinks": 150,
+    "javascriptTextSourceSinkLinks": 151,
     "javascriptTextSourceRecordsWithFailureFallbacks": 18,
     "javascriptTextSourceFailureFallbackLinks": 18,
     "javascriptTextSourceRoles": {
@@ -40340,7 +40340,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40357,7 +40357,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "699716e71966275d"
+      "id": "699716e71966275d",
+      "consumerRefs": [
+        {
+          "sinkId": "d35892cfc2a579a3",
+          "source": "app/app.js",
+          "line": 2391,
+          "sink": "helper:announce",
+          "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40378,7 +40391,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40395,7 +40408,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "1fb1bc9682414069"
+      "id": "1fb1bc9682414069",
+      "consumerRefs": [
+        {
+          "sinkId": "d35892cfc2a579a3",
+          "source": "app/app.js",
+          "line": 2391,
+          "sink": "helper:announce",
+          "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40416,7 +40442,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40433,7 +40459,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "a9d17945d4d4c86b"
+      "id": "a9d17945d4d4c86b",
+      "consumerRefs": [
+        {
+          "sinkId": "b2517206ffdb5981",
+          "source": "app/app.js",
+          "line": 2437,
+          "sink": "helper:announce",
+          "expression": "formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40454,7 +40493,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40471,7 +40510,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "073bd0404b1388fe"
+      "id": "073bd0404b1388fe",
+      "consumerRefs": [
+        {
+          "sinkId": "d72eb22196f0cadc",
+          "source": "app/app.js",
+          "line": 2492,
+          "sink": "helper:announce",
+          "expression": "uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40492,7 +40544,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40509,7 +40561,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "46dd4e935d06e059"
+      "id": "46dd4e935d06e059",
+      "consumerRefs": [
+        {
+          "sinkId": "967f390a33d1569e",
+          "source": "app/app.js",
+          "line": 2630,
+          "sink": "helper:announce",
+          "expression": "handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40530,7 +40595,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40547,7 +40612,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "b9f65f7decdd1788"
+      "id": "b9f65f7decdd1788",
+      "consumerRefs": [
+        {
+          "sinkId": "967f390a33d1569e",
+          "source": "app/app.js",
+          "line": 2630,
+          "sink": "helper:announce",
+          "expression": "handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40568,7 +40646,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40585,7 +40663,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "3614750d2229e643"
+      "id": "3614750d2229e643",
+      "consumerRefs": [
+        {
+          "sinkId": "67999eeb5c3312dc",
+          "source": "app/app.js",
+          "line": 2664,
+          "sink": "native-dialog:confirm",
+          "expression": "uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40606,7 +40697,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40623,7 +40714,20 @@
         "/viewer/"
       ],
       "sourceSha256": "8de4bd43f4ccf3b4d9c3ca3322f18a9dde1f71d35f1991b02f94cfeabdec3eba",
-      "id": "e0013e5651e521d3"
+      "id": "e0013e5651e521d3",
+      "consumerRefs": [
+        {
+          "sinkId": "e0ae8f50e3de0845",
+          "source": "app/app.js",
+          "line": 2678,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
