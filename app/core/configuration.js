@@ -136,10 +136,7 @@
       globalSelections: { ...state.globalSelections, serviceIds: [...(state.globalSelections?.serviceIds || [])] }
     };
     const rawIsActive = (id) => Object.hasOwn(state.visibilityByEntity, id) ? Boolean(state.visibilityByEntity[id]) : Boolean(state.globalSelections?.serviceIds?.includes(id));
-    const requirements = (id) => [...new Set([
-      ...(scene.entities.find((entity) => entity.id === id)?.requiresVisibleIds || []),
-      ...dependencies.filter((rule) => rule.dependentId === id).flatMap((rule) => rule.requires)
-    ])];
+    const requirements = (id) => requirementsForEntity(scene, id, dependencies);
     const forcedOff = new Set();
     const forcedOn = new Set();
     events.filter((rule) => rule.action === "set-enabled" && rawIsActive(rule.triggerId) === (rule.when === "enabled")).forEach((rule) => {
@@ -530,7 +527,14 @@
     };
   }
 
-  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, itemRegistry, SCHEMA });
+  function requirementsForEntity(scene, id, dependencies = []) {
+    return [...new Set([
+      ...(scene.entities.find((entity) => entity.id === id)?.requiresVisibleIds || []),
+      ...dependencies.filter((rule) => rule.dependentId === id).flatMap((rule) => rule.requires)
+    ])];
+  }
+
+  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, requirementsForEntity, itemRegistry, SCHEMA });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (global && typeof global === "object") global.CasaModulesConfiguration = api;
 })(typeof globalThis === "undefined" ? this : globalThis);

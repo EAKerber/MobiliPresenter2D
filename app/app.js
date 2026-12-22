@@ -193,10 +193,10 @@
   const enabledStages = () => (normalizedFlow?.stages || []).filter((stage) => stage.enabled);
   const moduleIdSet = new Set(catalog.modules.map((item) => item.entityId));
   const configuredModuleIds = () => new Set(enabledStages().flatMap(stageItemIds).filter((id) => moduleIdSet.has(id)));
-  const requirementsForEntity = (entityId) => [...new Set([
-    ...(scene.entities.find((entity) => entity.id === entityId)?.requiresVisibleIds || []),
-    ...dynamicDependencies.filter((rule) => rule.dependentId === entityId).flatMap((rule) => rule.requires)
-  ])];
+  const requirementsForEntity = (entityId) =>
+    configurationCore.requirementsForEntity(
+      scene, entityId, dynamicDependencies
+    );
   const rawSelectionIsActive = (id) => Object.hasOwn(state.visibilityByEntity, id) ? Boolean(state.visibilityByEntity[id]) : Boolean(state.globalSelections?.serviceIds?.includes(id));
   const eventIsActive = (rule) => rawSelectionIsActive(rule.triggerId) === (rule.when === "enabled");
   const eventOverrideForTarget = (id) => dynamicEvents.find((rule) => rule.action === "set-enabled" && rule.targetId === id && eventIsActive(rule));

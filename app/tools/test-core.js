@@ -405,6 +405,13 @@ itemStateEventSettings.events = [
 ];
 assert.equal(settingsCore.validateConfiguratorSettings(itemStateEventSettings, catalog, priceBook, scene).some((error) => error.includes("conflicting event target")), true, "events reject ambiguous state overrides");
 const eventSourceState = core.createInitialState(scene);
+const requirementScene = { entities: [{ id: "target", requiresVisibleIds: ["base", "shared"] }] };
+const requirementRules = [{ dependentId: "target", requires: ["shared", "extra"] }, { dependentId: "other", requires: ["ignored"] }];
+const requirementSnapshot = JSON.stringify([requirementScene, requirementRules]);
+assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "target", requirementRules), ["base", "shared", "extra"]);
+assert.deepEqual(settingsCore.requirementsForEntity(requirementScene, "missing", requirementRules), []);
+assert.equal(JSON.stringify([requirementScene, requirementRules]), requirementSnapshot, "requirements must not mutate authored data");
+
 const eventResult = settingsCore.resolveEventState(scene, eventSourceState, [{ triggerId: "move-stone", when: "enabled", action: "set-enabled", targetId: "module-04", enabled: false }], defaultSettings.dependencies);
 assert.equal(eventResult.visibilityByEntity["module-04"], false, "active events override the module state at runtime");
 assert.equal(eventSourceState.visibilityByEntity["module-04"], true, "event overrides leave the user's saved module selection untouched");
@@ -813,6 +820,8 @@ assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v58") < index
 assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v58") < indexHtml.indexOf("core/pricing.js?v=runtime-v58"), true, "pricing contract loads before calculator");
 assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v58"), true, "typed pricing calculator cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v58"), true, "buyer cache revision is explicit");
+assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1"), "shared requirements core is cache-versioned");
+assert.ok(indexHtml.includes("focus=1&amp;requirements=1"), "consumer loads the matching requirements revision");
 assert.equal(indexHtml.includes("app.js?v=runtime-v58&amp;finish-feedback=1&amp;focus=1"), true, "finish feedback cache revision is explicit");
 ["frontFinishRatesBps", "handleEntries", "localEntries", "globalEntries"].forEach((legacyBucket) => {
   assert.equal(pricingSource.includes(legacyBucket), false, `calculator no longer reads legacy pricing bucket: ${legacyBucket}`);
