@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - 'app/admin.html'
+      - 'app/core/ui-theme.js'
+      - 'app/ui-theme.css'
+      - 'app/core/browser-compat.js'
+      - 'app/core/pricing-contract.js'
+      - 'app/core/runtime-contracts.js'
+      - 'app/core/admin-bootstrap-retry.mjs'
       - 'app/core/ui-copy.js'
       - 'app/admin/**'
       - 'app/core/private-navigation.js'
@@ -31,6 +37,12 @@ on:
   pull_request:
     paths:
       - 'app/admin.html'
+      - 'app/core/ui-theme.js'
+      - 'app/ui-theme.css'
+      - 'app/core/browser-compat.js'
+      - 'app/core/pricing-contract.js'
+      - 'app/core/runtime-contracts.js'
+      - 'app/core/admin-bootstrap-retry.mjs'
       - 'app/core/ui-copy.js'
       - 'app/admin/**'
       - 'app/core/private-navigation.js'

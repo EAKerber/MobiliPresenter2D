@@ -831,3 +831,30 @@ test('flow browser watches the Configurator shell and its loaded scripts and sty
     }
   }
 });
+
+
+test('admin browser watches its loaded resources and bundled bootstrap dependency', () => {
+  const workflowPath = '.github/workflows/admin-hierarchy-browser.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const html = readFileSync(path.join(root, 'app/admin.html'), 'utf8');
+  const resources = new Set(['app/admin.html']);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(match[1].replaceAll('&amp;', '&'), 'https://local.invalid/');
+    if (url.origin !== 'https://local.invalid' || !/\.(js|css)$/.test(url.pathname)) continue;
+    const source = ('app' + url.pathname).replace(/\.bundle\.js$/, '.js');
+    assert(existsSync(path.join(root, source)), 'loaded resource source must exist: ' + source);
+    resources.add(source);
+  }
+  const admin = readFileSync(path.join(root, 'app/admin/admin.js'), 'utf8');
+  for (const match of admin.matchAll(/from ["'](\.[^"']+)["']/g)) {
+    resources.add(path.posix.normalize(path.posix.join('app/admin', match[1])));
+  }
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event, workflowPath + ' must retain ' + eventName);
+    for (const source of resources) {
+      assert(event.paths.includes(source) || (source.startsWith('app/admin/') && event.paths.includes('app/admin/**')),
+        workflowPath + ' ' + eventName + ' must watch ' + source);
+    }
+  }
+});
