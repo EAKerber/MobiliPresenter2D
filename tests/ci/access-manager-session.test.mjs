@@ -16,7 +16,7 @@ function harness(theme) {
   function element() {
     return {
       hidden: false, disabled: false, textContent: "", children: [], listeners: {},
-      replaceChildren(...children) { this.children = children; },
+      replaceChildren(...children) { this.children = children; this.textContent = ""; },
       append(...children) { this.children.push(...children); },
       addEventListener(event, callback) { this.listeners[event] = callback; },
       reset() {},
@@ -212,4 +212,27 @@ test("duplicate invitations are suppressed without blocking a later session", as
   h.respond(4, []);
   await second;
   assert.equal(h.byId("sendButton").disabled, false);
+});
+
+
+test("grant-list failure is separate from action feedback and clears after a successful retry", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.byId("managerStatus").textContent = "Link enviado.";
+  h.requests[0].reject(new Error("offline"));
+  await tick();
+  assert.equal(h.byId("managerStatus").textContent, "Link enviado.");
+  assert.match(h.byId("grantsLoadStatus").textContent, /carregar os acessos/);
+  void h.byId("refreshButton").listeners.click();
+  h.respond(1, [grant("buyer@example.test")]);
+  await tick();
+  assert.equal(h.byId("grantsLoadStatus").textContent, "");
+  assert.equal(h.byId("managerStatus").textContent, "Link enviado.");
+  assert.equal(recipient(h), "buyer@example.test");
+});
+
+test("the grant-list error has a dedicated accessible alert", async () => {
+  const html = await readFile(new URL("../../app/access/manage.html", import.meta.url), "utf8");
+  assert.match(html, /<p id="grantsLoadStatus" role="alert" aria-atomic="true"><\/p>/);
+  assert.match(html, /<p id="managerStatus" role="status" aria-live="polite"><\/p>/);
 });
