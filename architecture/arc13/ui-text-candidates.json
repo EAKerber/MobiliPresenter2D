@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "575406850d34304318ead5d950d57a0bafade2fd80b131f6a0471de34e490dc5"
+      "sha256": "ee42bf827bd909ab000f17dc61ed0747e2ed00881a101ddf2153e9b0a4797705"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 41,
     "javascriptTextSourceRecordsDiagnostic": 34,
-    "javascriptTextSourceRecordsWithSinkLinks": 145,
-    "javascriptTextSourceSinkLinks": 146,
+    "javascriptTextSourceRecordsWithSinkLinks": 150,
+    "javascriptTextSourceSinkLinks": 151,
     "javascriptTextSourceRecordsWithFailureFallbacks": 18,
     "javascriptTextSourceFailureFallbackLinks": 18,
     "javascriptTextSourceRoles": {
@@ -38878,7 +38878,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -38895,7 +38895,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ce8f8305331de9053e26c5f3197856694fbc8c6429b3637771c5eafb8dd190a0",
-      "id": "7823ddcc07c92736"
+      "id": "7823ddcc07c92736",
+      "consumerRefs": [
+        {
+          "sinkId": "0d58bf05d83428f8",
+          "source": "app/app.js",
+          "line": 1718,
+          "sink": "property:textContent",
+          "expression": "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -38916,7 +38929,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -38933,7 +38946,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ce8f8305331de9053e26c5f3197856694fbc8c6429b3637771c5eafb8dd190a0",
-      "id": "cc9bdad15de20894"
+      "id": "cc9bdad15de20894",
+      "consumerRefs": [
+        {
+          "sinkId": "0d58bf05d83428f8",
+          "source": "app/app.js",
+          "line": 1718,
+          "sink": "property:textContent",
+          "expression": "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39107,7 +39133,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39124,7 +39150,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ce8f8305331de9053e26c5f3197856694fbc8c6429b3637771c5eafb8dd190a0",
-      "id": "eb3f2f3a57319697"
+      "id": "eb3f2f3a57319697",
+      "consumerRefs": [
+        {
+          "sinkId": "0d58bf05d83428f8",
+          "source": "app/app.js",
+          "line": 1718,
+          "sink": "property:textContent",
+          "expression": "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39145,7 +39184,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39162,7 +39201,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ce8f8305331de9053e26c5f3197856694fbc8c6429b3637771c5eafb8dd190a0",
-      "id": "963db9d74a45e5e4"
+      "id": "963db9d74a45e5e4",
+      "consumerRefs": [
+        {
+          "sinkId": "0d58bf05d83428f8",
+          "source": "app/app.js",
+          "line": 1718,
+          "sink": "property:textContent",
+          "expression": "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -39183,7 +39235,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39200,7 +39252,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ce8f8305331de9053e26c5f3197856694fbc8c6429b3637771c5eafb8dd190a0",
-      "id": "ccb3c7a0176d70d1"
+      "id": "ccb3c7a0176d70d1",
+      "consumerRefs": [
+        {
+          "sinkId": "0d58bf05d83428f8",
+          "source": "app/app.js",
+          "line": 1718,
+          "sink": "property:textContent",
+          "expression": "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",

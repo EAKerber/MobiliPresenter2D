@@ -513,6 +513,15 @@ test("configurator module detail copy preserves every catalog fallback", () => {
   }
 });
 
+test("summary sentence and addition sources link to the rendered consumer", () => {
+  const inventory = JSON.parse(readFileSync(new URL("../../architecture/arc13/ui-text-candidates.json", import.meta.url), "utf8"));
+  for (const key of ["moduleRow", "moduleRowWithAdditions", "finishAddition", "handleAddition", "stoneAddition"]) {
+    const matches = inventory.sourceEntries.filter(entry => entry.valuePath === "configurator.summary." + key);
+    assert.equal(matches.length, 1, key + " has one catalog source");
+    assert.equal(matches[0].consumerLinkStatus, "bounded-catalog-copy-to-config-selection-summary", key + " reaches the summary");
+  }
+});
+
 test("configurator selection, controls and feedback preserve catalog fallbacks", () => {
   const catalog = require("../../app/core/ui-copy.js").configurator;
   const scopes = ["selectionState", "summary", "customStage", "controls", "feedback", "navigation", "valueState"];
