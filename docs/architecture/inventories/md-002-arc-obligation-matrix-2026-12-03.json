@@ -21,17 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Bounded Admin hierarchy validation feedback and synthetic browser readback.",
+    "scope": "Selective recovery of browser evidence and fixture cleanup guards from main.",
     "previousPins": {
-      "app/admin/admin.js": "21dc180adc16e79a0d5217f8779f574f3fc4968d",
-      "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910"
+      "tests/ci/browser-setup-contract.test.cjs": "8f88f4d28f0a819269805410a1671d5868cd7be4",
+      ".github/workflows/development-test-impact-plan.yml": "6d6e93c88d5ffd10392bb47059f314850423e6bc"
     },
     "currentPins": {
-      "app/admin/admin.js": "e5afad6aeea97efaec2a09fd670df32b3ed97e83",
-      "tests/admin-v5-save-browser.cjs": "7b9e0c0005eeb1cf57f59ad0099551233f880abb"
+      "tests/ci/browser-setup-contract.test.cjs": "42e8c1afae340704f8ac4924a5c415822b00e278",
+      ".github/workflows/development-test-impact-plan.yml": "36d7293d36255fb3d39666a52c5f22998f60e73c"
     },
-    "sourceCommit": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
-    "validation": "Admin browser save, feedback tests and exact ARC-13 overlays passed locally; invalid drafts never issue a PUT."
+    "sourceCommit": "8f089a93aa517a1131c70e7fae5430c93e93825c",
+    "validation": "Existing browser setup contract tests run in the development impact gate."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -64,7 +64,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "6d6e93c88d5ffd10392bb47059f314850423e6bc",
+      "blobSha": "36d7293d36255fb3d39666a52c5f22998f60e73c",
       "triggers": [
         "pull_request",
         "push"
@@ -1429,7 +1429,7 @@
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
-          "blobSha": "8f88f4d28f0a819269805410a1671d5868cd7be4"
+          "blobSha": "42e8c1afae340704f8ac4924a5c415822b00e278"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -1507,7 +1507,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "6d6e93c88d5ffd10392bb47059f314850423e6bc"
+          "blobSha": "36d7293d36255fb3d39666a52c5f22998f60e73c"
         }
       ],
       "state": "partial",
@@ -1773,6 +1773,19 @@
       },
       "sourceCommit": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
       "validation": "Existing selector regression checks fixture and direct dependencies against browser workflow filters."
+    },
+    {
+      "scope": "Bounded Admin hierarchy validation feedback and synthetic browser readback.",
+      "previousPins": {
+        "app/admin/admin.js": "21dc180adc16e79a0d5217f8779f574f3fc4968d",
+        "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "e5afad6aeea97efaec2a09fd670df32b3ed97e83",
+        "tests/admin-v5-save-browser.cjs": "7b9e0c0005eeb1cf57f59ad0099551233f880abb"
+      },
+      "sourceCommit": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
+      "validation": "Admin browser save, feedback tests and exact ARC-13 overlays passed locally; invalid drafts never issue a PUT."
     }
   ]
 }

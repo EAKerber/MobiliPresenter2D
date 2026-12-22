@@ -1858,6 +1858,11 @@
           "source": "Shared local Buyer fixture browser triggers; tests/ci/test-impact-selector.test.mjs",
           "sha": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
           "detail": "Five browser workflows and the UX-04 diagnostic now watch the local Buyer fixture imported by their server. The existing selector test verifies PR/push reachability and direct fixture dependencies for the five general gates. 47 selector tests passed locally. Hosted results remain separate."
+        },
+        {
+          "source": "Selective main browser evidence guard; tests/ci/browser-setup-contract.test.cjs",
+          "sha": "8f089a93aa517a1131c70e7fae5430c93e93825c",
+          "detail": "Recovered the main contract for explicit visual-review dispatch, fixture cleanup on failure and the resolved mobile glass URL. The existing development impact gate now executes and watches the contract. Seven local tests passed; other divergent paths remain under review."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
@@ -2354,6 +2359,11 @@
           "source": "tools/m2d_ops/ops.py; pilot-v5-notes.json; MD-003 procedure; snapshot 46826469925",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Graph implementation validates declared edges/cycles and proposes bounded slices; pilot covers five objectives, ten declared edges and no global hard-dependency inference. Semantic review and full critical path are not proven. GIT-003/004 remain partial. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Selective main browser evidence guard; tests/ci/browser-setup-contract.test.cjs",
+          "sha": "8f089a93aa517a1131c70e7fae5430c93e93825c",
+          "detail": "Recovered the main contract for explicit visual-review dispatch, fixture cleanup on failure and the resolved mobile glass URL. The existing development impact gate now executes and watches the contract. Seven local tests passed; other divergent paths remain under review."
         }
       ],
       "nextAction": "Use existing graph on relevant real dependencies; complete the critical-path and independent-package dispositions from GIT-003/004. No new graph engine or mechanical per-PR bookkeeping."
@@ -4672,6 +4682,11 @@
           "source": "tests/keyboard-browser.cjs; tests/stone-browser.cjs; tests/summary-pricing-browser.cjs",
           "sha": "d1427112aab0991bc4c67d4ee724cc763118efb4",
           "detail": "Os três testes mantêm as verificações funcionais e só gravam imagens quando a revisão visual é solicitada. Execuções locais com V5 sintética passaram e produziram apenas result.json. A evidência de homologação visual continua independente."
+        },
+        {
+          "source": "Selective main browser evidence guard; tests/ci/browser-setup-contract.test.cjs",
+          "sha": "8f089a93aa517a1131c70e7fae5430c93e93825c",
+          "detail": "Recovered the main contract for explicit visual-review dispatch, fixture cleanup on failure and the resolved mobile glass URL. The existing development impact gate now executes and watches the contract. Seven local tests passed; other divergent paths remain under review."
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
