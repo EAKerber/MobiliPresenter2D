@@ -1007,3 +1007,13 @@ test('core runtime changes select the workflows that actually watch each source'
     }
   }
 });
+test('the shared scene regression test selects its actual consumer contracts', () => {
+  const file = 'app/viewer/scene-adapters.test.mjs';
+  const selection = selectBundles([file], map);
+  assert.equal(selection.fallback.enabled, false);
+  assert(ids(selection).includes('shared-scene'));
+  assert(ids(selection).includes('viewer-pricing'));
+  const workflow = readFileSync(path.join(root, '.github/workflows/viewer-base-price-contract-gate.yml'), 'utf8');
+  assert(workflow.includes("'app/viewer/**'"));
+  assert(workflow.includes('app/viewer/scene-adapters.test.mjs'));
+});
