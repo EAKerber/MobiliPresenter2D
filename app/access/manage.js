@@ -9,6 +9,13 @@ const managerStatus = byId("managerStatus");
 const grantList = byId("grantList");
 let authRevision = 0; let pageSuspended = false;
 let grantsRevision = 0;
+let pendingSend = null;
+const pendingRevocations = new Map();
+
+function clearPendingActions() {
+  pendingSend = null;
+  pendingRevocations.clear();
+}
 
 function rolesFor(user) {
   return new Set([
@@ -20,6 +27,7 @@ function rolesFor(user) {
 async function renderUser(user) {
   authRevision += 1;
   grantsRevision += 1;
+  clearPendingActions();
   grantList.replaceChildren();
   managerStatus.textContent = "";
   byId("sendButton").disabled = false;
@@ -85,19 +93,33 @@ async function refreshGrants() {
         revoke.className = "secondary";
         revoke.type = "button";
         revoke.textContent = accessCopy("revoke", "Revogar");
+        const pending = pendingRevocations.get(grant.id);
+        if (pending) {
+          pending.button = revoke;
+          revoke.disabled = true;
+        }
         revoke.addEventListener("click", async () => {
+          if (managerPanel.hidden || pendingRevocations.has(grant.id)) return;
           const session = authRevision;
+          const action = { button: revoke };
+          pendingRevocations.set(grant.id, action);
           revoke.disabled = true;
           try {
             await api("/api/access/grants", {
               method: "DELETE",
               body: JSON.stringify({ grantId: grant.id }),
             });
-            if (session === authRevision) await refreshGrants();
+            if (session !== authRevision) return;
+            pendingRevocations.delete(grant.id);
+            await refreshGrants();
           } catch {
             if (session !== authRevision) return;
             managerStatus.textContent = accessCopy("revokeFailed", "Não foi possível revogar agora. Tente novamente.");
-            revoke.disabled = false;
+          } finally {
+            if (pendingRevocations.get(grant.id) === action) {
+              pendingRevocations.delete(grant.id);
+              action.button.disabled = false;
+            }
           }
         });
         item.append(revoke);
@@ -129,6 +151,9 @@ byId("grantForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const session = authRevision;
   const button = byId("sendButton");
+  if (managerPanel.hidden || pendingSend) return;
+  const action = {};
+  pendingSend = action;
   button.disabled = true;
   managerStatus.textContent = accessCopy("sending", "Enviando…");
   try {
@@ -146,7 +171,10 @@ byId("grantForm").addEventListener("submit", async (event) => {
       ? accessCopy("unavailable", "O envio ainda não está configurado neste ambiente.")
       : accessCopy("sendFailed", "Não foi possível enviar o link. Verifique o email e tente novamente.");
   } finally {
-    if (session === authRevision) button.disabled = false;
+    if (pendingSend === action) {
+      pendingSend = null;
+      button.disabled = false;
+    }
   }
 });
 
@@ -159,6 +187,7 @@ window.addEventListener?.("pagehide", (event) => {
   if (!event.persisted) return;
   pageSuspended = true;
   ++authRevision; ++grantsRevision;
+  clearPendingActions();
   loginPanel.hidden = deniedPanel.hidden = managerPanel.hidden = true;
   grantList.replaceChildren();
   byId("grantForm").reset();

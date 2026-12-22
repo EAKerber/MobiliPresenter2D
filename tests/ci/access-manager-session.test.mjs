@@ -162,3 +162,54 @@ test("cached access manager clears private data and rechecks identity before res
   assert.equal(h.byId("managerPanel").hidden, true);
   assert.equal(h.requests.length, 2);
 });
+
+test("refreshing the list cannot submit the same revocation twice", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, [grant("buyer@example.test")]);
+  await tick();
+  const first = h.byId("grantList").children[0].children[1].listeners.click();
+  assert.equal(h.requests[1].options.method, "DELETE");
+  void h.byId("refreshButton").listeners.click();
+  h.respond(2, [grant("buyer@example.test")]);
+  await tick();
+  const replacement = h.byId("grantList").children[0].children[1];
+  assert.equal(replacement.disabled, true);
+  await replacement.listeners.click();
+  assert.equal(h.requests.length, 3);
+  h.requests[1].reject(new Error("offline"));
+  await first;
+  assert.equal(replacement.disabled, false);
+  const retry = replacement.listeners.click();
+  h.requests[3].resolve({ ok: true, json: async () => ({}) });
+  await tick();
+  h.respond(4, []);
+  await retry;
+  assert.equal(h.byId("grantList").children.length, 1);
+});
+
+test("duplicate invitations are suppressed without blocking a later session", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "buyer@example.test";
+  const submit = () => h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  const first = submit();
+  await submit();
+  assert.equal(h.requests.length, 2);
+  h.auth(null);
+  h.auth(admin);
+  h.respond(2, []);
+  await tick();
+  const second = submit();
+  assert.equal(h.requests.length, 4);
+  h.requests[1].resolve({ ok: true, json: async () => ({}) });
+  await first;
+  assert.equal(h.byId("sendButton").disabled, true);
+  h.requests[3].resolve({ ok: true, json: async () => ({}) });
+  await tick();
+  h.respond(4, []);
+  await second;
+  assert.equal(h.byId("sendButton").disabled, false);
+});
