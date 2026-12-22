@@ -688,6 +688,11 @@
           "source": "Summary pricing browser gate local clean-build and published-allocation readback",
           "sha": "90ac09d885e0bb33388ee6a7b00e222e37050160",
           "detail": "On the development baseline, the clean local fixture produced a 404 for core/private-navigation.bundle.js. Building the application removed the resource failure and the existing summary browser suite passed. The candidate builds bundles before the summary workflow browser run and checks displayed handle allocation against the local published Buyer DTO. npm install/build, browser setup contract 5/5 and core checks passed locally. This covers one workflow and synthetic local data; hosted behavior and the wider MD-004 map remain partial."
+        },
+        {
+          "source": ".github/workflows/flow-layout-browser.yml; tests/ci/test-impact-selector.test.mjs",
+          "sha": "df7f1bb9025705dba49ea76d2cf15459afb4aa1f",
+          "detail": "Os gatilhos do navegador do Configurador incluem a página e os scripts e estilos que ela carrega. A verificação do seletor compara recursos resolvidos pelo base da página com os filtros de pull_request e push. O teste local passou. A cobertura dos demais workflows permanece parcial."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -1730,6 +1735,11 @@
           "source": "Product ARC-13 scanner anchor regression",
           "sha": "2b48f2b9d55bba519868a62d4086015f01dad6c0",
           "detail": "The mini-scene change shifted ten exact scanner anchors. The regenerated inventory restores bounded copy-to-sink links. The workflow provenance assertion and nine reviewed overlays pass locally against canonical Git bytes. Hosted rerun pending."
+        },
+        {
+          "source": ".github/workflows/flow-layout-browser.yml; tests/ci/test-impact-selector.test.mjs",
+          "sha": "df7f1bb9025705dba49ea76d2cf15459afb4aa1f",
+          "detail": "Os gatilhos do navegador do Configurador incluem a página e os scripts e estilos que ela carrega. A verificação do seletor compara recursos resolvidos pelo base da página com os filtros de pull_request e push. O teste local passou. A cobertura dos demais workflows permanece parcial."
         }
       ],
       "nextAction": "Preserve candidate-assets and variant-fidelity as distinct gates. Consider their repeated render only after confirming whether either review artifact can be safely derived from the other; continue mapping the remaining critical workflows."
