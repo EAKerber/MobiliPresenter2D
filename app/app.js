@@ -687,10 +687,15 @@
   }
 
   function renderSceneFromData() {
-    sceneComponent.renderLayers(scene, sceneBase, sceneLayers, inlineMasks, "", {
-      prepareEntity: configuredEntity,
-      setLayerZIndex: true
-    });
+    try {
+      sceneComponent.renderLayers(scene, sceneBase, sceneLayers, inlineMasks, "", {
+        prepareEntity: configuredEntity,
+        setLayerZIndex: true
+      });
+    } catch (error) {
+      if (error?.name !== "SceneAssetUnavailableError") throw error;
+      coverSceneForUnavailableImage();
+    }
   }
 
   function renderModuleControlsFromData() {
@@ -2258,16 +2263,24 @@
   }
 
   function syncFinishMasks(resolved) {
-    finishLayers.forEach((layer) => {
+    if (sceneViewer?.dataset.sceneImageUnavailable === "true") return;
+    const updates = [];
+    for (const layer of finishLayers) {
       const group = layer.closest(".layer-group");
       const entity = entitiesById.get(group?.dataset.entityId);
       const maskAsset = finishes.resolveMaskAsset(entity, resolved);
-      if (!maskAsset || layer.dataset.maskAsset === maskAsset) return;
+      if (!maskAsset || layer.dataset.maskAsset === maskAsset) continue;
       const maskSource = inlineMasks[maskAsset];
-      if (!maskSource) throw new Error(`Máscara incorporada ausente: ${maskAsset}`);
+      if (!maskSource) {
+        coverSceneForUnavailableImage();
+        return;
+      }
+      updates.push({ layer, maskAsset, maskSource });
+    }
+    for (const { layer, maskAsset, maskSource } of updates) {
       layer.style.setProperty("--mask-image", `url("${maskSource}")`);
       layer.dataset.maskAsset = maskAsset;
-    });
+    }
   }
 
   function syncFinishAppearance() {
