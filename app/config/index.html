@@ -118,7 +118,7 @@
       </div>
 
       <aside class="controls">
-        <nav class="flow-nav" aria-label="Etapas da configuração">
+        <nav class="flow-nav" aria-label="Etapas da configuração" data-config-copy-aria="configurator.shell.stageNavigationLabel">
           <button class="flow-nav__scene-pin" id="mobileSceneRepin" type="button" hidden aria-label="Fixar cena durante a configuração">⌖ Fixar cena</button>
         </nav>
 
@@ -131,14 +131,14 @@
           </header>
 
           <div class="module-stage-panes" data-stage-view-layout="modules">
-            <section class="module-stage-pane module-stage-pane--detail" data-stage-pane="detail" data-stage-view-id="modules-detail" data-render-component="detail-panel" aria-label="Detalhes do módulo selecionado">
+            <section class="module-stage-pane module-stage-pane--detail" data-stage-pane="detail" data-stage-view-id="modules-detail" data-render-component="detail-panel" aria-label="Detalhes do módulo selecionado" data-config-copy-aria="configurator.shell.selectedDetailLabel">
               <div class="module-detail-placeholder" id="moduleDetailPlaceholder">
                 <strong data-config-copy="configurator.shell.detailTitle">Detalhes do módulo</strong>
                 <p data-config-copy="configurator.shell.detailIntro">Selecione um módulo na cena ou na lista para consultar medidas, componentes e acabamentos.</p>
               </div>
-              <section id="moduleDetail" class="module-detail" aria-label="Detalhes do módulo"></section>
+              <section id="moduleDetail" class="module-detail" aria-label="Detalhes do módulo" data-config-copy-aria="configurator.shell.detailPanelLabel"></section>
             </section>
-            <section class="module-stage-pane module-stage-pane--list" data-stage-pane="list" data-stage-view-id="modules-list" data-render-component="selection-list" aria-label="Lista de módulos">
+            <section class="module-stage-pane module-stage-pane--list" data-stage-pane="list" data-stage-view-id="modules-list" data-render-component="selection-list" aria-label="Lista de módulos" data-config-copy-aria="configurator.shell.moduleListLabel">
               <div class="module-list" id="moduleList"></div>
             </section>
           </div>

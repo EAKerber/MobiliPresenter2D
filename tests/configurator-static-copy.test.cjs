@@ -12,7 +12,7 @@ test("static Configurator fallbacks match their semantic catalog keys", () => {
   const text = [...html.matchAll(/<([a-z][\w-]*)\b([^<>]*\bdata-config-copy="([^"]+)"[^<>]*)>([^<>]*)</g)];
   const labels = [...html.matchAll(/<[a-z][\w-]*\b([^<>]*\bdata-config-copy-aria="([^"]+)"[^<>]*)>/g)];
   assert.equal(text.length, 14);
-  assert.equal(labels.length, 5);
+  assert.equal(labels.length, 9);
   for (const [, , , key, fallback] of text) assert.equal(resolve(key), fallback, key);
   for (const [, attributes, key] of labels) {
     const fallback = attributes.match(/\baria-label="([^"]+)"/)?.[1];

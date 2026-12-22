@@ -406,6 +406,10 @@
     configurator: Object.freeze({
       shell: Object.freeze({
         pageName: "Monte sua cozinha por módulos",
+        stageNavigationLabel: "Etapas da configuração",
+        selectedDetailLabel: "Detalhes do módulo selecionado",
+        detailPanelLabel: "Detalhes do módulo",
+        moduleListLabel: "Lista de módulos",
         restart: "Recomeçar",
         modulesIntro: "Inclua apenas o que faz sentido para o seu ambiente.",
         detailTitle: "Detalhes do módulo",
