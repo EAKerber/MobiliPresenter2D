@@ -1715,7 +1715,7 @@
       if (itemEstimate.finishCents) additions.push(uiCopy("configurator.summary.finishAddition", "acabamento +") + formatCurrency(itemEstimate.finishCents));
       if (itemEstimate.handleCents) additions.push(uiCopy("configurator.summary.handleAddition", "puxador rateado +") + formatCurrency(itemEstimate.handleCents));
       if (itemEstimate.localCents) additions.push(uiCopy("configurator.summary.stoneAddition", "pedra de cooktop +") + formatCurrency(itemEstimate.localCents));
-      itemRow.textContent = item.referenceLabel + " · " + item.title + " — " + formatCurrency(itemEstimate.totalCents) + (additions.length ? " (" + additions.join(", ") + ")" : "");
+      itemRow.textContent = additions.length ? formatDetailCopy(uiCopy("configurator.summary.moduleRowWithAdditions", "{reference} · {title} — {total} ({additions})"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(", ") }) : formatDetailCopy(uiCopy("configurator.summary.moduleRow", "{reference} · {title} — {total}"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) });
       list.append(itemRow);
     });
     if (!estimate.moduleEstimates?.length) {
@@ -1737,9 +1737,9 @@
       total.textContent = formatCurrency(estimate.totalCents);
       const composition = document.createElement("dl");
       composition.className = "price-state__breakdown";
-      appendPriceBreakdownRow(composition, uiCopy("configurator.summary.modules", "Módulos"), formatCurrency(estimate.breakdown.modulesCents), estimate.moduleEstimates.length + uiCopy("configurator.summary.includedSuffix", " incluído(s)."));
-      if (estimate.breakdown.finishesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalColor", "Cor global"), "+" + formatCurrency(estimate.breakdown.finishesCents), selectedFrontFinishLabel() + uiCopy("configurator.summary.globalColorDetail", " aplicada aos módulos elegíveis."));
-      if (estimate.breakdown.handlesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalHandle", "Puxador global"), "+" + formatCurrency(estimate.breakdown.handlesCents), selectedHandle().label + uiCopy("configurator.summary.globalHandleDetail", " rateado nas frentes dos módulos incluídos."));
+      appendPriceBreakdownRow(composition, uiCopy("configurator.summary.modules", "Módulos"), formatCurrency(estimate.breakdown.modulesCents), formatDetailCopy(uiCopy("configurator.summary.includedCount", "{count} incluído(s)."), { count: estimate.moduleEstimates.length }));
+      if (estimate.breakdown.finishesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalColor", "Cor global"), "+" + formatCurrency(estimate.breakdown.finishesCents), formatDetailCopy(uiCopy("configurator.summary.globalColorDescription", "{label} aplicada aos módulos elegíveis."), { label: selectedFrontFinishLabel() }));
+      if (estimate.breakdown.handlesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalHandle", "Puxador global"), "+" + formatCurrency(estimate.breakdown.handlesCents), formatDetailCopy(uiCopy("configurator.summary.globalHandleDescription", "{label} rateado nas frentes dos módulos incluídos."), { label: selectedHandle().label }));
       if (estimate.breakdown.localCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.cooktopStone", "Pedra cooktop"), "+" + formatCurrency(estimate.breakdown.localCents), uiCopy("configurator.summary.cooktopDetail", "Inclusa no Módulo 02."));
       estimate.global.items.filter((item) => item.cents).forEach((item) => {
         appendPriceBreakdownRow(composition, globalItemLabel(item.id), "+" + formatCurrency(item.cents), uiCopy("configurator.summary.globalImpact", "Impacto global aplicado uma única vez à composição."));

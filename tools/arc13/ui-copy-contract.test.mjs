@@ -252,7 +252,7 @@ test("every current parameterized catalog leaf matches actual consumer argument 
   function detailLookups(node) {
     if (node?.type === "ConditionalExpression") return [...detailLookups(node.consequent), ...detailLookups(node.alternate)];
     if (node?.type === "CallExpression" && node.callee.name === "uiCopy" &&
-        (node.arguments[0]?.value?.startsWith("configurator.moduleDetail.") || node.arguments[0]?.value?.startsWith("configurator.moduleViews.") || node.arguments[0]?.value?.startsWith("configurator.controls.") || node.arguments[0]?.value?.startsWith("configurator.feedback.") || node.arguments[0]?.value?.startsWith("configurator.navigation."))) return [node];
+        (node.arguments[0]?.value?.startsWith("configurator.summary.") || node.arguments[0]?.value?.startsWith("configurator.moduleDetail.") || node.arguments[0]?.value?.startsWith("configurator.moduleViews.") || node.arguments[0]?.value?.startsWith("configurator.controls.") || node.arguments[0]?.value?.startsWith("configurator.feedback.") || node.arguments[0]?.value?.startsWith("configurator.navigation."))) return [node];
     return [];
   }
   for (const call of detailSource.filter(node => node.type === "CallExpression" && node.callee.name === "formatDetailCopy")) {
@@ -510,6 +510,15 @@ test("configurator module detail copy preserves every catalog fallback", () => {
   for (const call of lookups) {
     const key = call.arguments[0].value.split(".").at(-1);
     assert.equal(call.arguments[1]?.value, catalog[key], key + " preserves its pt-BR fallback");
+  }
+});
+
+test("summary sentence and addition sources link to the rendered consumer", () => {
+  const inventory = JSON.parse(readFileSync(new URL("../../architecture/arc13/ui-text-candidates.json", import.meta.url), "utf8"));
+  for (const key of ["moduleRow", "moduleRowWithAdditions", "finishAddition", "handleAddition", "stoneAddition"]) {
+    const matches = inventory.sourceEntries.filter(entry => entry.valuePath === "configurator.summary." + key);
+    assert.equal(matches.length, 1, key + " has one catalog source");
+    assert.equal(matches[0].consumerLinkStatus, "bounded-catalog-copy-to-config-selection-summary", key + " reaches the summary");
   }
 });
 
