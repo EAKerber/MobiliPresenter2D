@@ -40,6 +40,7 @@ const flatV3 = configuration.createDefaultAdministration(
   const browser = await chromium.launch({ headless: true });
   const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,  viewport: { width: 1366, height: 900 }, colorScheme: "light", reducedMotion: "no-preference" });
   const visualCaptures = [];
+  const captureVisualReview = process.env.CAPTURE_FLOW_VISUAL_REVIEW === "1";
   // Captures document a specific rendered state. Behavioral assertions remain separate.
   async function captureVisual(name, contract) {
     await page.evaluate(async () => {
@@ -63,6 +64,7 @@ const flatV3 = configuration.createDefaultAdministration(
     assert.equal(context.theme, "light", name + " uses the fixed reference theme");
     assert.equal(context.reducedMotion, false, name + " uses the fixed motion preference");
     assert.equal(context.step, name.startsWith("modules-") ? "modules" : "finishes", name + " captures the intended visible stage");
+    if (!captureVisualReview) return;
     await page.screenshot({ path: path.join(output, name), fullPage: true, animations: "disabled" });
     visualCaptures.push({ name, ...context, fullPage: true, engine: "chromium", browserVersion: browser.version(),
       dataSource: ["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname) ? "local Buyer V5 fixture" : "explicit remote target; data not controlled",
@@ -1386,7 +1388,8 @@ const flatV3 = configuration.createDefaultAdministration(
       componentCssom.push({ width, profile, styles });
     }
   }
-  fs.writeFileSync(path.join(output, "visual-captures.json"), JSON.stringify(visualCaptures, null, 2));
+  assert.equal(visualCaptures.length, captureVisualReview ? 5 : 0, "visual captures are limited to requested reviews");
+  if (captureVisualReview) fs.writeFileSync(path.join(output, "visual-captures.json"), JSON.stringify(visualCaptures, null, 2));
   fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, uniqueness, errors, renamedErrors, reorderErrors, negativeErrors, lightingNegativeErrors, frontsNegativeErrors, handlesNegativeErrors, cabinetNegativeErrors, stoneNegativeErrors, skirtingNegativeErrors, componentCssom }, null, 2));
   await browser.close();
   console.log("flow layout browser: PASS");
