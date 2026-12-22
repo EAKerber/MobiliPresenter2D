@@ -21,15 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Bounded Admin publication validation feedback for handles and legacy projection.",
+    "scope": "Configurator scene fallback and atomic resolved-mask validation.",
     "previousPins": {
-      "app/admin/admin.js": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+      "app/app.js": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf",
+      ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
     },
     "currentPins": {
-      "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+      "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c",
+      ".github/workflows/summary-pricing-browser.yml": "6d0881d0ec63fb2ec867a846e8c40b85e971b1e3"
     },
-    "sourceCommit": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
-    "validation": "Local publication handler tests cover invalid candidates without writes; ten unchanged ARC-13 overlays revalidated."
+    "sourceCommit": "ed22eebb4aaabad02308008bea28f28b9b621b90",
+    "validation": "Local scene failure tests, core contracts and deterministic ARC-13 inventory passed; unchanged text occurrences revalidated at their new source positions."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -89,7 +91,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf"
+          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -166,7 +168,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf",
+            "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -467,7 +469,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf"
+          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -585,7 +587,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf"
+          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -889,7 +891,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf"
+          "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -1188,7 +1190,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "1c9e2f7f72e5f15f7d58b2f43680b15e80264ccf"
+              "blobSha": "448bc759844d88d968beca7177dc0ce090e7bc8c"
             }
           ],
           "assertions": [
@@ -1461,7 +1463,7 @@
         },
         {
           "path": ".github/workflows/summary-pricing-browser.yml",
-          "blobSha": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
+          "blobSha": "6d0881d0ec63fb2ec867a846e8c40b85e971b1e3"
         },
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
@@ -1797,6 +1799,17 @@
       },
       "sourceCommit": "8f089a93aa517a1131c70e7fae5430c93e93825c",
       "validation": "Existing browser setup contract tests run in the development impact gate."
+    },
+    {
+      "scope": "Bounded Admin publication validation feedback for handles and legacy projection.",
+      "previousPins": {
+        "app/admin/admin.js": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+      },
+      "sourceCommit": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
+      "validation": "Local publication handler tests cover invalid candidates without writes; ten unchanged ARC-13 overlays revalidated."
     }
   ]
 }
