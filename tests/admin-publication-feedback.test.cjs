@@ -1,0 +1,44 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+
+const source = fs.readFileSync(require.resolve("../app/admin/admin.js"), "utf8");
+const start = source.indexOf("class AdminPublicationError extends Error");
+const end = source.indexOf("function beginAdminView(", start);
+assert.ok(start >= 0 && end > start);
+const publicationCopy = {
+  publicationOutcomeUnknown: "Resultado não confirmado. Recarregue antes de tentar novamente.",
+  configurationReadFailed: "Não foi possível ler a configuração."
+};
+const context = vm.createContext({ publicationCopy, fetch: async () => { throw Error("private network diagnostic"); } });
+vm.runInContext(source.slice(start, end) + "; globalThis.api = { AdminPublicationError, publicationFeedback, publicationPayload, publicationResponseFailure, requestPublication };", context);
+const api = context.api;
+
+test("only intentional publication errors can provide visible feedback", () => {
+  assert.equal(api.publicationFeedback(new api.AdminPublicationError("Conflito de revisão."), "fallback"), "Conflito de revisão.");
+  for (const error of [new Error("private network diagnostic"), { message: "private response" }, null]) {
+    assert.equal(api.publicationFeedback(error, "fallback"), "fallback");
+  }
+});
+
+test("transport and unreadable successful responses require a readback", async () => {
+  await assert.rejects(api.requestPublication({ method: "PUT" }), error =>
+    api.publicationFeedback(error, "fallback") === publicationCopy.publicationOutcomeUnknown);
+  await assert.rejects(api.publicationPayload({ ok: true, json: async () => { throw Error("private JSON diagnostic"); } }), error =>
+    api.publicationFeedback(error, "fallback") === publicationCopy.publicationOutcomeUnknown);
+  assert.equal(await api.publicationPayload({ ok: false, json: async () => { throw Error("private JSON diagnostic"); } }), null);
+});
+
+test("server diagnostics are never returned as publication feedback", () => {
+  assert.equal(api.publicationResponseFailure({ status: 500 }, { error: "private server diagnostic" }, "fallback"), publicationCopy.publicationOutcomeUnknown);
+  assert.equal(api.publicationResponseFailure({ status: 400 }, { error: "private server diagnostic" }, "fallback"), "fallback");
+});
+
+test("both publication handlers distinguish unexpected failures before and after a write", () => {
+  const handlers = source.slice(source.indexOf('persistHandlesButton.addEventListener("click"'), source.indexOf("onAuthChange((_event, user)"));
+  assert.equal((handlers.match(/publicationFeedback\(error, writeStarted \?/g) || []).length, 2);
+  assert.equal((handlers.match(/writeStarted = true;/g) || []).length, 3);
+  assert.doesNotMatch(handlers, /setMessage\(saveMessage, error\.message/);
+});

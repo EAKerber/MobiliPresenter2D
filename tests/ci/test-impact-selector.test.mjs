@@ -930,3 +930,9 @@ test('shared V5 preflight and configuration tests select their reachable contrac
     assert.deepEqual(selection.unknownPaths, []);
   }
 });
+
+test('Admin publication feedback selects its existing hierarchy gate', () => {
+  const selection = selectBundles(['tests/admin-publication-feedback.test.cjs'], map);
+  assert.deepEqual(ids(selection), ['admin-hierarchy-editing']);
+  assert.equal(selection.fallback.enabled, false);
+});

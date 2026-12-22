@@ -21,17 +21,18 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Selective V5 preflight and configuration boundary gate port. Previous execution receipts retain their original heads.",
+    "scope": "Bounded Admin publication feedback and recovery checks. Previous execution receipts retain their original heads.",
     "previousPins": {
-      ".github/workflows/viewer-base-price-contract-gate.yml": "facf7ebff6c91c26f38dabe901440f8b7c449735",
-      ".github/workflows/buyer-configuration-boundary.yml": "73b63c007aea4aa792a23f652135ec681074c99c"
+      "app/admin/admin.js": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+      ".github/workflows/admin-hierarchy-browser.yml": "24d1f499426abd243386ee0aaf404561c3b1ac2a"
     },
     "currentPins": {
-      ".github/workflows/buyer-configuration-boundary.yml": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca",
-      ".github/workflows/viewer-base-price-contract-gate.yml": "ea4848988b320153175c9938b081684d7d5defe0"
+      "app/admin/admin.js": "21dc180adc16e79a0d5217f8779f574f3fc4968d",
+      ".github/workflows/admin-hierarchy-browser.yml": "c8d51fdbcc1e24c399407ff809cfd2ab8c9cde91",
+      "tests/admin-handles-persistence-browser.cjs": "f62dc481a01d603e81dc320510d2f54d970f79c0"
     },
-    "sourceCommit": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
-    "validation": "Local configuration and workflow trigger contract tests passed."
+    "sourceCommit": "22383593736cbcc4d7943c5efa348aa3698ec357",
+    "validation": "Exact unchanged ARC-13 occurrences and two bounded feedback classifications revalidated; local Chromium Admin and handles checks passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -907,7 +908,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "27cb05e91503c8e9cab172f1de30ffe086ed1330"
+          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -994,7 +995,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "27cb05e91503c8e9cab172f1de30ffe086ed1330"
+              "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
             },
             {
               "role": "Published projection contract",
@@ -1093,7 +1094,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "27cb05e91503c8e9cab172f1de30ffe086ed1330"
+          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
         },
         {
           "path": "app/access/index.html",
@@ -1146,7 +1147,7 @@
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
-          "blobSha": "24d1f499426abd243386ee0aaf404561c3b1ac2a"
+          "blobSha": "c8d51fdbcc1e24c399407ff809cfd2ab8c9cde91"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -1180,7 +1181,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "27cb05e91503c8e9cab172f1de30ffe086ed1330"
+              "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1273,7 +1274,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "27cb05e91503c8e9cab172f1de30ffe086ed1330"
+          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
         }
       ],
       "tests": [
@@ -1391,7 +1392,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "27cb05e91503c8e9cab172f1de30ffe086ed1330"
+          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1679,6 +1680,19 @@
       },
       "sourceCommit": "df07ebe25be5b9164bff68354ac3aaa919a618ec",
       "validation": "Summary source links and copy contracts passed."
+    },
+    {
+      "scope": "Selective V5 preflight and configuration boundary gate port. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        ".github/workflows/viewer-base-price-contract-gate.yml": "facf7ebff6c91c26f38dabe901440f8b7c449735",
+        ".github/workflows/buyer-configuration-boundary.yml": "73b63c007aea4aa792a23f652135ec681074c99c"
+      },
+      "currentPins": {
+        ".github/workflows/buyer-configuration-boundary.yml": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca",
+        ".github/workflows/viewer-base-price-contract-gate.yml": "ea4848988b320153175c9938b081684d7d5defe0"
+      },
+      "sourceCommit": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
+      "validation": "Local configuration and workflow trigger contract tests passed."
     }
   ]
 }
