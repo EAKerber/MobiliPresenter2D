@@ -134,9 +134,11 @@ test("management statuses resolve catalog copy without changing grant data or er
   const revoke = item.children[1];
   const pendingRevoke = revoke.listeners.click();
   h.requests[1].reject(new Error("private transport detail"));
+  await tick();
+  h.respond(2, [grant("buyer@example.test")]);
   await pendingRevoke;
-  assert.equal(h.byId("managerStatus").textContent, catalog.accessManagement.revokeFailed);
-  assert.ok(seen.includes("pending") && seen.includes("revokeFailed"));
+  assert.equal(h.byId("managerStatus").textContent, catalog.accessManagement.revokeUnconfirmed);
+  assert.ok(seen.includes("pending") && seen.includes("revokeUnconfirmed"));
 });
 
 test("cached access manager clears private data and rechecks identity before restoring", async () => {
@@ -178,12 +180,15 @@ test("refreshing the list cannot submit the same revocation twice", async () => 
   await replacement.listeners.click();
   assert.equal(h.requests.length, 3);
   h.requests[1].reject(new Error("offline"));
-  await first;
-  assert.equal(replacement.disabled, false);
-  const retry = replacement.listeners.click();
-  h.requests[3].resolve({ ok: true, json: async () => ({}) });
   await tick();
-  h.respond(4, []);
+  h.respond(3, [grant("buyer@example.test")]);
+  await first;
+  const current = h.byId("grantList").children[0].children[1];
+  assert.equal(current.disabled, false);
+  const retry = current.listeners.click();
+  h.requests[4].resolve({ ok: true, json: async () => ({ ok: true }) });
+  await tick();
+  h.respond(5, []);
   await retry;
   assert.equal(h.byId("grantList").children.length, 1);
 });
@@ -207,7 +212,7 @@ test("duplicate invitations are suppressed without blocking a later session", as
   h.requests[1].resolve({ ok: true, json: async () => ({}) });
   await first;
   assert.equal(h.byId("sendButton").disabled, true);
-  h.requests[3].resolve({ ok: true, json: async () => ({}) });
+  h.requests[3].resolve({ ok: true, json: async () => ({ ok: true, grantId: "new-grant" }) });
   await tick();
   h.respond(4, []);
   await second;
@@ -235,4 +240,41 @@ test("the grant-list error has a dedicated accessible alert", async () => {
   const html = await readFile(new URL("../../app/access/manage.html", import.meta.url), "utf8");
   assert.match(html, /<p id="grantsLoadStatus" role="alert" aria-atomic="true"><\/p>/);
   assert.match(html, /<p id="managerStatus" role="status" aria-live="polite"><\/p>/);
+});
+
+test("an unreadable invitation receipt never announces success and refreshes without resending", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "buyer@example.test";
+  let resets = 0;
+  h.byId("grantForm").reset = () => { resets++; };
+  const pending = h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  h.requests[1].resolve({ ok: true, json: async () => { throw new Error("private proxy detail"); } });
+  await tick();
+  assert.equal(h.requests[2].options.method, undefined);
+  assert.equal(h.requests[2].path, "/api/access/grants");
+  assert.match(h.byId("managerStatus").textContent, /confirmar o envio/);
+  assert.equal(h.byId("sendButton").disabled, true);
+  h.respond(2, [grant("buyer@example.test")]);
+  await pending;
+  assert.equal(resets, 0);
+  assert.equal(h.requests.length, 3);
+  assert.equal(h.byId("sendButton").disabled, false);
+});
+
+test("an uncertain revocation rereads the list and does not claim success", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, [grant("buyer@example.test")]);
+  await tick();
+  const pending = h.byId("grantList").children[0].children[1].listeners.click();
+  h.requests[1].reject(new Error("private transport detail"));
+  await tick();
+  assert.match(h.byId("managerStatus").textContent, /confirmar a revoga\u00e7\u00e3o/);
+  assert.equal(h.requests[2].path, "/api/access/grants");
+  h.respond(2, []);
+  await pending;
+  assert.equal(h.requests.length, 3);
 });
