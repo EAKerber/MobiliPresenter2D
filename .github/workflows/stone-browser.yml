@@ -8,7 +8,9 @@ on:
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/stone-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
       - '.github/actions/setup-headless-chromium/**'
       - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
@@ -18,7 +20,9 @@ on:
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/stone-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
       - '.github/actions/setup-headless-chromium/**'
       - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
@@ -80,3 +84,7 @@ jobs:
           path: /tmp/stone-browser-review
           if-no-files-found: ignore
           retention-days: 14
+      - name: Stop local Buyer V5 fixture
+        if: always()
+        shell: bash
+        run: bash tests/ci/stop-local-v5-browser.sh

@@ -14,7 +14,9 @@ on:
       - 'tests/ui-theme-contract.cjs'
       - '.github/workflows/mobile-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
       - '.github/actions/setup-headless-chromium/**'
       - 'tests/ci/browser-setup-contract.test.cjs'
   pull_request:
@@ -29,7 +31,9 @@ on:
       - 'tests/ui-theme-contract.cjs'
       - '.github/workflows/mobile-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
       - '.github/actions/setup-headless-chromium/**'
       - 'tests/ci/browser-setup-contract.test.cjs'
   workflow_dispatch:
@@ -87,8 +91,7 @@ jobs:
         if: ${{ !inputs.target_url }}
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
-          EXPOSED_SIDES_GLASS_URL: http://127.0.0.1:8123/config/
-        run: node tests/exposed-sides-glass.cjs /tmp/glass-occlusion-review
+        run: EXPOSED_SIDES_GLASS_URL="$MOBILE_INTERACTIONS_URL" node tests/exposed-sides-glass.cjs /tmp/glass-occlusion-review
       - name: Save structured review results (automatic success)
         if: ${{ success() && github.event_name != 'workflow_dispatch' }}
         uses: actions/upload-artifact@v4
@@ -111,3 +114,7 @@ jobs:
             /tmp/glass-occlusion-review
           if-no-files-found: ignore
           retention-days: 14
+      - name: Stop local Buyer V5 fixture
+        if: always()
+        shell: bash
+        run: bash tests/ci/stop-local-v5-browser.sh
