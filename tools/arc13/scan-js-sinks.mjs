@@ -141,7 +141,7 @@ const viewerPublicFailureTarget = {
 };
 const configuratorPublishedFailureTarget = {
   source: "app/app.js",
-  line: 2651,
+  line: 2655,
   sink: "property:textContent",
   expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
   relationship: "error-to-fixed-fallback",
@@ -191,7 +191,7 @@ const knownBoundedServerFailureFlows = new Map([
   }]]),
   ["app/core/published-buyer-projection.js::100", [{
     ...configuratorPublishedFailureTarget,
-    evidence: "app/app.js:1774 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2651 renders this fixed alert.",
+    evidence: "app/app.js:1861 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2655 renders this fixed alert.",
   }]],
   ...[174, 212, 218, 221, 231, 247, 249, 267, 273, 279, 288, 299, 310].map((line) => [`app/viewer/scene-adapters.js::${line}`, [{
     ...viewerPublicFailureTarget,
@@ -310,16 +310,16 @@ const knownCatalogSourcePaths = new Map([
       ["controls","lightingBlocked",1640,"property:title","override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : blocked ? uiCopy(\"configurator.controls.lightingBlocked\", \"Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.\") : \"\""],
       ["controls","inspect",742,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.inspect\", \"Ver detalhes de {title}\"), { title: product.title })"],
       ["controls","include",718,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.include\", \"Incluir {title}\"), { title: product.title })"],
-      ["feedback","supportAdded",2379,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
-      ["feedback","supportRemoved",2379,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
-      ["feedback","detailOpened",2425,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
-      ["feedback","detailClosed",2480,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
-      ["feedback","handlePending",2618,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
-      ["feedback","applied",2618,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
-      ["feedback","reset",2652,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
-      ["feedback","configurationUnavailable",2666,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
-      ["navigation","edit",1950,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
-      ["navigation","continue",1950,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
+      ["feedback","supportAdded",2383,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
+      ["feedback","supportRemoved",2383,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
+      ["feedback","detailOpened",2429,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
+      ["feedback","detailClosed",2484,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
+      ["feedback","handlePending",2622,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","applied",2622,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","reset",2656,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
+      ["feedback","configurationUnavailable",2670,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["navigation","edit",1954,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
+      ["navigation","continue",1954,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
       ["valueState","estimate",1690,"property:textContent","uiCopy(\"configurator.valueState.estimate\", \"Estimativa\")"],
       ["valueState","title",1695,"property:textContent","uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\")"],
     ].map(([group, key, line, sink, expression]) => ({
@@ -386,10 +386,10 @@ const knownCatalogSourcePaths = new Map([
       ["summary","cooktopStone",984,"property:textContent","label"],
       ["summary","cooktopDetail",991,"property:textContent","detail"],
       ["summary","globalImpact",991,"property:textContent","detail"],
-      ["customStage","description",1768,"property:textContent","uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")"],
-      ["customStage","module",1785,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
-      ["customStage","optional",1785,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
-      ["customStage","empty",1788,"property:textContent","uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")"]
+      ["customStage","description",1772,"property:textContent","uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")"],
+      ["customStage","module",1789,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
+      ["customStage","optional",1789,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
+      ["customStage","empty",1792,"property:textContent","uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")"]
 ].map(([group, key, line, sink, expression]) => ({
       path: ["configurator", group, key], role: "fixed-configurator-copy",
       binding: "uiCopy.configurator." + group,
