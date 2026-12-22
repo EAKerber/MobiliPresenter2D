@@ -113,7 +113,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         },
         {
           "path": "app/viewer/index.html",
@@ -159,7 +159,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+            "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -475,7 +475,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         },
         {
           "path": "app/viewer/index.html",
@@ -579,7 +579,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         },
         {
           "path": "app/app.js",
@@ -609,7 +609,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         }
       ],
       "tests": [
@@ -678,7 +678,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         },
         {
           "path": "app/admin.html",
@@ -755,7 +755,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         }
       ],
       "tests": [
@@ -806,7 +806,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         }
       ],
       "consumers": [
@@ -828,7 +828,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         }
       ],
       "tests": [
@@ -859,7 +859,7 @@
       "sources": [
         {
           "path": "app/core/configuration.js",
-          "blobSha": "b76c3590b1313620e4ba0e5f42b9e22cf189ada2"
+          "blobSha": "dcb60b2f84f7283558552b2b03056bd02ba3a1f4"
         },
         {
           "path": "app/core/state.js",
@@ -883,7 +883,7 @@
         },
         {
           "path": "app/core/published-buyer-projection.js",
-          "blobSha": "d9b9eeaa7a717cf04106738ded878477ba593b1b"
+          "blobSha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24"
         },
         {
           "path": "app/app.js",
@@ -917,7 +917,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         },
         {
           "path": "app/viewer/index.html",
@@ -935,7 +935,7 @@
         },
         {
           "path": "app/tools/test-published-buyer-projection.js",
-          "blobSha": "c30634bf27d76d52a6388daf256022f78c4b4996"
+          "blobSha": "d13f899a3a13b3a4fc5c70f8c8ca59d04fdcb8c0"
         },
         {
           "path": "app/tools/test-presentation-contract.js",
@@ -995,7 +995,7 @@
             {
               "role": "Published projection contract",
               "path": "app/core/published-buyer-projection.js",
-              "blobSha": "d9b9eeaa7a717cf04106738ded878477ba593b1b"
+              "blobSha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24"
             },
             {
               "role": "Public module endpoint",
@@ -1021,7 +1021,7 @@
             },
             {
               "path": "app/tools/test-published-buyer-projection.js",
-              "blobSha": "c30634bf27d76d52a6388daf256022f78c4b4996",
+              "blobSha": "d13f899a3a13b3a4fc5c70f8c8ca59d04fdcb8c0",
               "scope": "Projection contract assertions; not hosted Admin-to-Viewer behavior."
             },
             {
@@ -1101,7 +1101,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         }
       ],
       "tests": [
@@ -1181,7 +1181,7 @@
             {
               "role": "Published Buyer allowlist for saved initial material choices",
               "path": "app/core/published-buyer-projection.js",
-              "blobSha": "d9b9eeaa7a717cf04106738ded878477ba593b1b"
+              "blobSha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24"
             },
             {
               "role": "Buyer initial-state controls",
@@ -1261,7 +1261,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "79f2d9628a7ca25eb93a1922d430b8fd140455e4"
+          "blobSha": "31a0454c72a4f04fa97bca64396e874f7e4c54da"
         },
         {
           "path": "app/admin.html",

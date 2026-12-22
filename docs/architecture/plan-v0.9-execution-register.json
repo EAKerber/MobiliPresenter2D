@@ -5393,6 +5393,11 @@
           "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
           "sha": "d9b9eeaa7a717cf04106738ded878477ba593b1b",
           "detail": "A validação do DTO Buyer rejeita grupos ausentes ou duplicados, referências de materiais e puxadores inválidas e seleções iniciais inexistentes antes de aplicar estado ao configurador. O teste de contrato local cobre V3/V5 válidos e os casos corrompidos. Não comprova persistência hospedada ou sessão Buyer real."
+        },
+        {
+          "source": "app/core/configuration.js; app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
+          "sha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24",
+          "detail": "A projeção Buyer reutiliza a validação canônica de caminhos de imagem e rejeita URLs externas, travessia, separadores duplicados e formatos não permitidos antes de aplicar estado. Os testes V3/V5 e a regressão de caminhos inválidos passaram, assim como o fluxo Chromium local com V5 sintética. Persistência hospedada e sessão Buyer real permanecem separadas."
         }
       ],
       "nextAction": "Preserve the promoted Buyer event-dimension and authorization projection coverage. Hosted readback and remaining price obligations require separate evidence."
@@ -5435,6 +5440,11 @@
           "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
           "sha": "d9b9eeaa7a717cf04106738ded878477ba593b1b",
           "detail": "A validação do DTO Buyer rejeita grupos ausentes ou duplicados, referências de materiais e puxadores inválidas e seleções iniciais inexistentes antes de aplicar estado ao configurador. O teste de contrato local cobre V3/V5 válidos e os casos corrompidos. Não comprova persistência hospedada ou sessão Buyer real."
+        },
+        {
+          "source": "app/core/configuration.js; app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
+          "sha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24",
+          "detail": "A projeção Buyer reutiliza a validação canônica de caminhos de imagem e rejeita URLs externas, travessia, separadores duplicados e formatos não permitidos antes de aplicar estado. Os testes V3/V5 e a regressão de caminhos inválidos passaram, assim como o fluxo Chromium local com V5 sintética. Persistência hospedada e sessão Buyer real permanecem separadas."
         }
       ],
       "nextAction": "Confirm corrected DTO and browser evidence, preserve existing authorization and hosted limitations."

@@ -3,6 +3,8 @@
 
   const pricingContract = typeof module !== "undefined" && module.exports && typeof require === "function"
     ? require("./pricing-contract.js") : global?.CasaModulesPricingContract;
+  const configurationContract = typeof module !== "undefined" && module.exports && typeof require === "function"
+    ? require("./configuration.js") : global?.CasaModulesConfiguration;
   // Pure Buyer boundary. The normalized hierarchy retains semantic authority.
   function prepare(value, {
     configuration, administrationV5, flow, catalog, priceBook, scene,
@@ -164,9 +166,12 @@
       || !records(value.materialGroups) || !value.materialGroups.every(item => stringFields(item, ["id", "label"]) && strings(item.materialIds)
         && (item.moduleIds == null || strings(item.moduleIds))
         && (item.linkedItemIds == null || strings(item.linkedItemIds)))) return false;
-    if (!recordValues(value.objects, item => record(item) && stringFields(item, ["title", "description"])
+    const assetPath = path => typeof path === "string" && (path === "" || configurationContract?.validAssetPath(path) === true);
+    if (!configurationContract?.validAssetPath
+      || !recordValues(value.objects, item => record(item) && stringFields(item, ["title", "description"])
       && ["benefits", "components", "requirements"].every(key => strings(item[key])))
-      || !recordValues(value.objectAssets, item => record(item) && stringFields(item, ["imageAsset", "detailImageAsset", "maskAsset"]))) return false;
+      || !recordValues(value.objectAssets, item => record(item) && ["imageAsset", "detailImageAsset", "maskAsset"].every(key => assetPath(item[key])))
+      || !value.materials.every(item => assetPath(item.textureAsset))) return false;
     const initial = value.initialState;
     const booleans = entry => typeof entry === "boolean";
     if (!record(initial) || !recordValues(initial.entities, booleans)
