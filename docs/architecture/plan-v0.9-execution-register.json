@@ -475,6 +475,11 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
           "sha": "1c8c3437192a2cd293570ce6397c8ae45d126ed7",
           "detail": "Product access-management consumer now serializes invitation submission and per-grant revocation across list refreshes. Local session tests cover duplicate actions, failure retry and session changes. Source 1c8c3437 is bounded client evidence; hosted Identity/Blob and positive Buyer grant/session remain unproven."
+        },
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs",
+          "sha": "04a6dbc72e271e5bfef692118bc2e79869cbf55e",
+          "detail": "O consumidor de gerenciamento de acessos separa o erro de carregamento da lista do status da ação, com teste local de recuperação e sem alteração de autorização ou persistência. A evidência não substitui o ciclo positivo hospedado de Identity/Blob e grant/session."
         }
       ],
       "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."
@@ -4049,6 +4054,11 @@
           "source": "app/admin/admin.js; app/admin.html; tests/admin-v5-save-browser.cjs",
           "sha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
           "detail": "O Admin distingue publicação em andamento, sucesso confirmado e erro no status educado. A falha de carga mantém alerta e nova tentativa. Após recuperar, o foco volta ao título do editor se ficou no corpo da página. O navegador local verificou progresso, bloqueio, erro, sucesso e foco com V5 sintética. Revisão com tecnologia assistiva e publicação permanecem separadas."
+        },
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs",
+          "sha": "04a6dbc72e271e5bfef692118bc2e79869cbf55e",
+          "detail": "O gerenciamento de acessos agora mantém a falha de carregamento da lista em alerta próprio, preservando o resultado de envio ou revogação. O alerta é limpo na nova tentativa. O teste local cobre falha, recuperação e separação dos anúncios. Os demais consumidores e a revisão assistiva continuam pendentes."
         }
       ],
       "nextAction": "Mapear os demais consumidores de feedback por finalidade, urgência, anúncio e recuperação. Preservar a distinção entre status do editor e alerta de carga; validar os demais contextos antes de compartilhar estilos."
@@ -4526,6 +4536,11 @@
           "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
           "sha": "a0d4e03ec2df4bc1c6d1e6dfd5be1bc5761a2186",
           "detail": "Local native keyboard-focus assertions cover Admin stage availability, event action, price type and hierarchy edits after rerender. The complete synthetic V5 browser suite passed. Assistive-technology review of remaining priority states is still outstanding."
+        },
+        {
+          "source": "app/access/manage.js; app/access/manage.html; tests/ci/access-manager-session.test.mjs",
+          "sha": "04a6dbc72e271e5bfef692118bc2e79869cbf55e",
+          "detail": "Os testes locais do gerenciador de acessos verificam o alerta específico da lista, a preservação do status da ação e a recuperação. A revisão assistiva real dos estados prioritários permanece pendente."
         }
       ],
       "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."

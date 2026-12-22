@@ -93,7 +93,7 @@
     "excludedHtmlOccurrences": 14,
     "javascriptFilesScanned": 61,
     "inlineJavaScriptBlocksScanned": 3,
-    "javascriptSinkSites": 493,
+    "javascriptSinkSites": 494,
     "javascriptTextSourceRecords": 368,
     "javascriptTextSourceRecordsActive": 292,
     "javascriptTextSourceRecordsPassedButUnused": 0,
@@ -138,9 +138,9 @@
       "technical-drawing-copy": 8,
       "video-title": 1
     },
-    "excludedJavaScriptSinks": 20,
+    "excludedJavaScriptSinks": 21,
     "javascriptStaticValues": 18,
-    "javascriptDynamicOrMixedValues": 475,
+    "javascriptDynamicOrMixedValues": 476,
     "javascriptParseErrors": 0,
     "javascriptNotScannedSources": 0,
     "javascriptNotScannedInlineBlocks": 0,
@@ -149,10 +149,10 @@
     "unassignedRouteSites": 0,
     "primaryPageAuthoringMappedOccurrences": 439,
     "primaryPageAuthoringUnresolvedOccurrences": 0,
-    "unreviewedOccurrences": 1081,
+    "unreviewedOccurrences": 1082,
     "htmlReferenceOccurrences": 48,
     "altTextOccurrences": 38,
-    "distinctExactExpressions": 851,
+    "distinctExactExpressions": 852,
     "exactExpressionDuplicateGroups": 92,
     "exactExpressionDuplicateOccurrences": 322,
     "exactExpressionOccurrencesBeyondFirst": 230,
@@ -315,7 +315,7 @@
     {
       "source": "app/access/manage.js",
       "line": 32,
-      "column": 3,
+      "column": 31,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
       "reason": "empty-value-clears-sink",
@@ -323,7 +323,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
     },
     {
       "source": "app/access/manage.js",
@@ -336,11 +336,24 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
     },
     {
       "source": "app/access/manage.js",
-      "line": 194,
+      "line": 65,
+      "column": 3,
+      "kind": "javascript-excluded-sink",
+      "sink": "property:textContent",
+      "reason": "empty-value-clears-sink",
+      "owner": "access",
+      "routeConsumers": [
+        "/access/manage"
+      ],
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
+    },
+    {
+      "source": "app/access/manage.js",
+      "line": 195,
       "column": 31,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -349,7 +362,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
     },
     {
       "source": "app/admin/admin.js",
@@ -3880,7 +3893,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "2fe8d1244c25ea9c"
     },
     {
@@ -3905,7 +3918,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "9b58b813ef35cc0d"
     },
     {
@@ -3930,7 +3943,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "844da098aee76163"
     },
     {
@@ -3955,7 +3968,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "230b3648137e23e1"
     },
     {
@@ -3980,7 +3993,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "18eecb5b44dd9e49"
     },
     {
@@ -4005,7 +4018,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "0b703274abf18263"
     },
     {
@@ -4030,7 +4043,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "85b071a8392c440d"
     },
     {
@@ -4055,7 +4068,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "d21fa86fb2824c3a"
     },
     {
@@ -4080,7 +4093,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "9261ab6d9e371f86"
     },
     {
@@ -4105,7 +4118,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "6465886a96b192a1"
     },
     {
@@ -4130,7 +4143,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "44d87880e1e330e8"
     },
     {
@@ -4155,7 +4168,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "bef0268fd29a7c4c"
     },
     {
@@ -4180,7 +4193,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "50575e1861f56d2b"
     },
     {
@@ -4205,7 +4218,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "9a6a3c635614d128"
     },
     {
@@ -4230,7 +4243,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "a568cd65f3b189a6"
     },
     {
@@ -4255,7 +4268,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "55b5b854066f8ba8"
     },
     {
@@ -4280,7 +4293,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "b862a6ace5ca63de"
     },
     {
@@ -4305,7 +4318,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "716fab451853fd63"
     },
     {
@@ -4330,7 +4343,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "b6d25011eed72cbd"
     },
     {
@@ -4355,7 +4368,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "b0851528f0bfc5d3"
     },
     {
@@ -4380,7 +4393,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "000c670c89e77bfb"
     },
     {
@@ -4405,7 +4418,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "54baebb233e2dda9"
     },
     {
@@ -4430,12 +4443,37 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621",
+      "sourceSha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b",
       "id": "0cd39141c759aedb"
     },
     {
       "source": "app/access/manage.js",
-      "line": 70,
+      "line": 32,
+      "column": 3,
+      "kind": "javascript-sink",
+      "sink": "property:textContent",
+      "attribute": "text-content",
+      "expression": "byId(\"grantsLoadStatus\").textContent = \"\"",
+      "value": null,
+      "literalSegments": [
+        "grantsLoadStatus",
+        ""
+      ],
+      "constantCandidates": [],
+      "classification": "unreviewed",
+      "classificationHints": [
+        "visible-or-accessible-ui"
+      ],
+      "owner": "access",
+      "routeConsumers": [
+        "/access/manage"
+      ],
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "f0a4232899428685"
+    },
+    {
+      "source": "app/access/manage.js",
+      "line": 71,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4455,12 +4493,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "395c3728284d16dd"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "d1677b1e39eda4f6"
     },
     {
       "source": "app/access/manage.js",
-      "line": 79,
+      "line": 80,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4477,12 +4515,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "8928ba9e08bb493e"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "a1285ae159eae98b"
     },
     {
       "source": "app/access/manage.js",
-      "line": 82,
+      "line": 83,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4510,12 +4548,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "d1561b718e316460"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "b22d60b55710b0c5"
     },
     {
       "source": "app/access/manage.js",
-      "line": 95,
+      "line": 96,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4535,12 +4573,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "37b664f3e688ed4f"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "97ff4b284dae82ee"
     },
     {
       "source": "app/access/manage.js",
-      "line": 117,
+      "line": 118,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4560,12 +4598,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "d9cc4fd3ac7f49ec"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "bbf25dc6dfdc77b7"
     },
     {
       "source": "app/access/manage.js",
-      "line": 131,
+      "line": 132,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4585,12 +4623,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "4f5928ed64b0f6bd"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "17a7a62b19bf70d6"
     },
     {
       "source": "app/access/manage.js",
-      "line": 138,
+      "line": 139,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4610,12 +4648,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "bcffe0dd74b3d9f8"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "758c776802b9f2a6"
     },
     {
       "source": "app/access/manage.js",
-      "line": 146,
+      "line": 147,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4635,12 +4673,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "2cbdd22979b14aa6"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "df9535e17b56b21c"
     },
     {
       "source": "app/access/manage.js",
-      "line": 158,
+      "line": 159,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4660,12 +4698,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "7302fdca1a730cc7"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "ce1fdc12ee8e4788"
     },
     {
       "source": "app/access/manage.js",
-      "line": 166,
+      "line": 167,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4685,12 +4723,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "478c6f30e4091670"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "8975b414eb2f72da"
     },
     {
       "source": "app/access/manage.js",
-      "line": 170,
+      "line": 171,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4714,12 +4752,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "ae914a3e50feef12"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "b7e091a4cc93916a"
     },
     {
       "source": "app/access/manage.js",
-      "line": 194,
+      "line": 195,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4739,8 +4777,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
-      "id": "1e7b32f8c2f821a1"
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
+      "id": "0162a4ac5fa50a82"
     },
     {
       "source": "app/admin.html",
@@ -36535,7 +36573,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300",
+      "sourceSha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3",
       "id": "f799cb38c1dafd4c"
     },
     {
@@ -51698,11 +51736,11 @@
     },
     {
       "path": "app/access/manage.html",
-      "sha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621"
+      "sha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b"
     },
     {
       "path": "app/access/manage.js",
-      "sha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300"
+      "sha256": "c86a3624be2616708f365fb0535022d7390589fcf9ca0ff6319d18bd4c519bc3"
     },
     {
       "path": "app/admin.html",

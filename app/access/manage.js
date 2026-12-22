@@ -29,7 +29,7 @@ async function renderUser(user) {
   grantsRevision += 1;
   clearPendingActions();
   grantList.replaceChildren();
-  managerStatus.textContent = "";
+  managerStatus.textContent = byId("grantsLoadStatus").textContent = "";
   byId("sendButton").disabled = false;
   loginStatus.textContent = "";
   loginPanel.hidden = Boolean(user);
@@ -62,6 +62,7 @@ async function refreshGrants() {
   const request = ++grantsRevision;
   const isCurrent = () => session === authRevision && request === grantsRevision && !managerPanel.hidden;
   grantList.replaceChildren();
+  byId("grantsLoadStatus").textContent = "";
   try {
     const { grants } = await api("/api/access/grants");
     if (!isCurrent()) return;
@@ -128,7 +129,7 @@ async function refreshGrants() {
     });
   } catch {
     if (!isCurrent()) return;
-    managerStatus.textContent = accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
+    byId("grantsLoadStatus").textContent = accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
   }
 }
 
