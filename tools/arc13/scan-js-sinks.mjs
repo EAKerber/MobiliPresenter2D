@@ -527,12 +527,6 @@ const textDataSchemas = new Map([
       { path: ["benefits", "*", "label"], role: "benefit-label", use: "active", evidence: ["app/landing/landing.js:37 -> textContent"] },
     ],
   }],
-  ["app/viewer/data.js", {
-    globalName: "CASA_PUBLIC_VIEWER",
-    fields: [
-      { path: ["viewTypes", "*", "label"], role: "view-label", use: "passed-but-unused", evidence: ["app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"] },
-    ],
-  }],
 ]);
 
 function memberName(node) {

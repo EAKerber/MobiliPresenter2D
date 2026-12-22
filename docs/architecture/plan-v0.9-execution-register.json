@@ -6562,6 +6562,11 @@
           "source": "docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json",
           "sha": "a3abcd1aead59cfd1801fe41eabb48d26236b0bb",
           "detail": "The 95 remaining non-catalog occurrences in the four compiled public pages were classified as references, decorative glyphs, ordered labels or editorial statistics. Together with the catalog review, all 439 occurrences in these outputs have scoped dispositions. Other routes and runtime remain open."
+        },
+        {
+          "source": "tests/technical-drawings-copy.test.cjs",
+          "sha": "89d18dd6ed8bc218370e7b5db1f3e102ffd19a90",
+          "detail": "The seven passed-but-unused Viewer labels were removed after confirming the actual technical captions are catalog-owned. Other unreviewed runtime sources remain open."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -6856,6 +6861,11 @@
           "source": "app/app.js; app/core/ui-copy.js; tests/flow-layout-browser.cjs",
           "sha": "29c3ebc1472b73d4de3271ac1ac0e49cfd559b2b",
           "detail": "Effective dimension explanations now resolve axis labels and sentence templates through the shared pt-BR catalog. Local Chromium and copy contracts passed. This is a bounded Configurator family; broader localization remains partial."
+        },
+        {
+          "source": "tests/technical-drawings-copy.test.cjs",
+          "sha": "89d18dd6ed8bc218370e7b5db1f3e102ffd19a90",
+          "detail": "Removed seven unused Viewer view-label literals. The technical renderer already owns visible and accessible copy through the catalog; the view-type data retains only the consumed kind. The contract test verifies the bounded data shape."
         }
       ],
       "nextAction": "Continue remaining dynamic consumer families by semantic owner."
@@ -7337,6 +7347,11 @@
           "source": "docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json",
           "sha": "a3abcd1aead59cfd1801fe41eabb48d26236b0bb",
           "detail": "The public structure contract verifies ARIA target uniqueness, named glyphs and the bounded classification alongside the catalog consumer test. Full locale and runtime coverage remains open."
+        },
+        {
+          "source": "tests/technical-drawings-copy.test.cjs",
+          "sha": "89d18dd6ed8bc218370e7b5db1f3e102ffd19a90",
+          "detail": "The technical drawing test now checks that Viewer view-type data contains only consumed rendering kinds, alongside the existing catalog and fallback checks."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
