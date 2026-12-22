@@ -4361,6 +4361,11 @@
           "source": "Admin hierarchy validation feedback and native V5 browser save",
           "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
           "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
+        },
+        {
+          "source": "Admin publication validation boundaries",
+          "sha": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
+          "detail": "Handles and legacy projection validation use bounded UI copy. Local handler tests verify no write on invalid candidates and ten ARC-13 overlays retain unchanged occurrence classifications. Hosted validation remains separate."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -7868,6 +7873,11 @@
           "source": "Admin hierarchy validation feedback and native V5 browser save",
           "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
           "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
+        },
+        {
+          "source": "Admin publication validation boundaries",
+          "sha": "8964d308f4d9b8d0261b4d84b21c8d8a407c8757",
+          "detail": "Handles and legacy projection validation use bounded UI copy. Local handler tests verify no write on invalid candidates and ten ARC-13 overlays retain unchanged occurrence classifications. Hosted validation remains separate."
         }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."

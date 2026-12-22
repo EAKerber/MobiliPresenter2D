@@ -2131,7 +2131,7 @@ persistHandlesButton.addEventListener("click", async () => {
     if (!delta.ok) throw new AdminPublicationError(delta.message || publicationCopy.handlesDeltaFallback);
 
     const validationErrors = configurationCore.validateConfiguratorSettings(plan.candidate, catalog, priceBook, scene);
-    if (validationErrors.length) throw new AdminPublicationError(validationErrors[0]);
+    if (validationErrors.length) throw new AdminPublicationError(publicationCopy.compatiblePayloadRejected);
 
     setMessage(saveMessage, publicationCopy.handlesPersisting, "progress");
     writeStarted = true;
@@ -2276,7 +2276,7 @@ saveButton.addEventListener("click", async () => {
         );
         return;
       }
-      throw new AdminPublicationError(projection.errors?.[0] || publicationCopy.hierarchyProjectionFallback);
+      throw new AdminPublicationError(publicationCopy.hierarchyProjectionFallback);
     }
 
     setMessage(saveMessage, publicationCopy.compatiblePublishing, "progress");
