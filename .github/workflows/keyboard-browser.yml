@@ -51,7 +51,9 @@ on:
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
   pull_request:
     paths:
       - 'app/data/hierarchy-defaults.js'
@@ -102,7 +104,9 @@ on:
       - 'tests/ci/config-target-preflight.cjs'
       - '.github/workflows/keyboard-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
   workflow_dispatch:
     inputs:
       target_url:
@@ -171,3 +175,7 @@ jobs:
             /tmp/keyboard-browser-review
             /tmp/ux04-geometry-focus
           if-no-files-found: ignore
+      - name: Stop local Buyer V5 fixture
+        if: always()
+        shell: bash
+        run: bash tests/ci/stop-local-v5-browser.sh

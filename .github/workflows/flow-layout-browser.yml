@@ -8,6 +8,16 @@ on:
       - 'app/core/layout-profiles.js'
       - 'app/core/presentation-contract.js'
       - 'app/data/presentation-policy-defaults.js'
+      - 'app/core/configuration.js'
+      - 'app/core/administration-v5.js'
+      - 'app/core/published-configuration.js'
+      - 'app/core/published-buyer-projection.js'
+      - 'app/core/pricing-contract.js'
+      - 'app/data/configurator-settings.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/mock-price-book.js'
+      - 'app/data/scene-data.js'
+      - 'package.json'
       - 'app/core/flow-layout.js'
       - 'app/app.js'
       - 'app/config/index.html'
@@ -16,10 +26,6 @@ on:
       - 'app/core/browser-compat.js'
       - 'app/core/scene-component.css'
       - 'app/ui-theme.css'
-      - 'app/data/scene-data.js'
-      - 'app/data/catalog-data.js'
-      - 'app/data/configurator-settings.js'
-      - 'app/data/mock-price-book.js'
       - 'app/data/mask-data.js'
       - 'app/core/state.js'
       - 'app/core/visibility.js'
@@ -29,29 +35,31 @@ on:
       - 'app/core/scene-geometry.js'
       - 'app/core/technical-drawings.js'
       - 'app/core/scene-component.js'
-      - 'app/core/pricing-contract.js'
       - 'app/core/pricing.js'
       - 'app/core/item-capabilities.js'
-      - 'app/core/configuration.js'
       - 'app/core/hierarchy-administration.js'
-      - 'app/core/administration-v5.js'
-      - 'app/core/published-buyer-projection.js'
       - 'app/core/runtime-contracts.js'
       - 'app/core/keyboard-shortcuts.js'
       - 'app/data/stone-data.js'
       - 'app/core/stone.js'
       - 'app/config/static-copy.js'
       - 'app/core/private-navigation.js'
+      - 'app/admin/**'
+      - 'app/admin.html'
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/flow-layout-browser.cjs'
       - 'tests/ci/config-painted-backdrop.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
+      - 'tests/admin-v5-save-browser.cjs'
       - 'tests/ci/nav-flow-responsive-crossbrowser.cjs'
       - '.github/workflows/flow-layout-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
+      - 'tests/ci/assert-local-v5-url.cjs'
   pull_request:
     paths:
       - 'app/data/hierarchy-defaults.js'
@@ -59,6 +67,16 @@ on:
       - 'app/core/layout-profiles.js'
       - 'app/core/presentation-contract.js'
       - 'app/data/presentation-policy-defaults.js'
+      - 'app/core/configuration.js'
+      - 'app/core/administration-v5.js'
+      - 'app/core/published-configuration.js'
+      - 'app/core/published-buyer-projection.js'
+      - 'app/core/pricing-contract.js'
+      - 'app/data/configurator-settings.js'
+      - 'app/data/catalog-data.js'
+      - 'app/data/mock-price-book.js'
+      - 'app/data/scene-data.js'
+      - 'package.json'
       - 'app/core/flow-layout.js'
       - 'app/app.js'
       - 'app/config/index.html'
@@ -67,10 +85,6 @@ on:
       - 'app/core/browser-compat.js'
       - 'app/core/scene-component.css'
       - 'app/ui-theme.css'
-      - 'app/data/scene-data.js'
-      - 'app/data/catalog-data.js'
-      - 'app/data/configurator-settings.js'
-      - 'app/data/mock-price-book.js'
       - 'app/data/mask-data.js'
       - 'app/core/state.js'
       - 'app/core/visibility.js'
@@ -80,29 +94,31 @@ on:
       - 'app/core/scene-geometry.js'
       - 'app/core/technical-drawings.js'
       - 'app/core/scene-component.js'
-      - 'app/core/pricing-contract.js'
       - 'app/core/pricing.js'
       - 'app/core/item-capabilities.js'
-      - 'app/core/configuration.js'
       - 'app/core/hierarchy-administration.js'
-      - 'app/core/administration-v5.js'
-      - 'app/core/published-buyer-projection.js'
       - 'app/core/runtime-contracts.js'
       - 'app/core/keyboard-shortcuts.js'
       - 'app/data/stone-data.js'
       - 'app/core/stone.js'
       - 'app/config/static-copy.js'
       - 'app/core/private-navigation.js'
+      - 'app/admin/**'
+      - 'app/admin.html'
       - 'app/index.html'
       - 'app/styles.css'
       - 'tests/flow-layout-browser.cjs'
       - 'tests/ci/config-painted-backdrop.cjs'
       - 'tests/ci/config-target-preflight.cjs'
       - 'tests/buyer-v5-browser.cjs'
+      - 'tests/admin-v5-save-browser.cjs'
       - 'tests/ci/nav-flow-responsive-crossbrowser.cjs'
       - '.github/workflows/flow-layout-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
+      - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
+      - 'tests/ci/stop-local-v5-browser.sh'
+      - 'tests/ci/assert-local-v5-url.cjs'
   workflow_dispatch:
     inputs:
       publish_review:
@@ -118,6 +134,9 @@ permissions:
 jobs:
   browser:
     runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.62.1-noble
+      options: --ipc=host
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
@@ -137,7 +156,14 @@ jobs:
       - name: Install browser test tooling
         run: |
           npm install --prefix /tmp/flow-layout-tools --no-audit --no-fund playwright@1.62.1
-          /tmp/flow-layout-tools/node_modules/.bin/playwright install --with-deps chromium webkit
+      - name: Save and read back an Admin-authored V5 base price
+        env:
+          NODE_PATH: /tmp/flow-layout-tools/node_modules
+          ADMIN_V5_FIXTURE_OUTPUT: /tmp/admin-authored-v5.json
+          ADMIN_V5_COMMERCIAL_DEFAULTS_FIXTURE_OUTPUT: /tmp/admin-authored-v5-commercial-defaults.json
+          ADMIN_V5_RULES_FIXTURE_OUTPUT: /tmp/admin-authored-v5-rules.json
+          ADMIN_V5_HIERARCHY_FIXTURE_OUTPUT: /tmp/admin-authored-v5-hierarchy.json
+        run: node tests/admin-v5-save-browser.cjs
       - name: Test hierarchy-driven buyer layout
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
@@ -146,6 +172,10 @@ jobs:
       - name: Verify buyer v3/v5 response parity and invalid-v5 failure
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
+          ADMIN_AUTHORED_V5_FIXTURE: /tmp/admin-authored-v5.json
+          ADMIN_AUTHORED_V5_COMMERCIAL_DEFAULTS_FIXTURE: /tmp/admin-authored-v5-commercial-defaults.json
+          ADMIN_AUTHORED_V5_RULES_FIXTURE: /tmp/admin-authored-v5-rules.json
+          ADMIN_AUTHORED_V5_HIERARCHY_FIXTURE: /tmp/admin-authored-v5-hierarchy.json
         run: node tests/buyer-v5-browser.cjs /tmp/buyer-v5-review
       - name: Test dynamic navigation across 700/701 and 1050/1051 breakpoints
         env:
@@ -176,5 +206,13 @@ jobs:
             /tmp/config-painted-backdrop.json.gz
             /tmp/flow-layout-review
             /tmp/buyer-v5-review
+            /tmp/admin-authored-v5.json
+            /tmp/admin-authored-v5-rules.json
+            /tmp/admin-authored-v5-hierarchy.json
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: Stop local Buyer V5 fixture
+        if: always()
+        shell: bash
+        run: bash tests/ci/stop-local-v5-browser.sh

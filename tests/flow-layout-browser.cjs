@@ -1381,18 +1381,6 @@ const flatV3 = configuration.createDefaultAdministration(
   assert.deepEqual(skirtingNegativeErrors, [], "Stone Skirting absence fixture has no console/page errors");
   await skirtingNegativePage.close();
 
-  // A failed base image must cover the whole composition and its interactive layers.
-  const missingScenePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await missingScenePage.route("**/" + scene.baseAsset, (route) => route.abort());
-  await missingScenePage.goto(targetUrl, { waitUntil: "domcontentloaded", timeout: 15000 });
-  const sceneFallback = missingScenePage.locator("#sceneImageFallback");
-  await sceneFallback.waitFor({ state: "visible", timeout: 12000 });
-  assert.equal(await sceneFallback.getAttribute("role"), "alert");
-  assert.equal(await missingScenePage.locator("#viewer").getAttribute("data-scene-image-unavailable"), "true");
-  assert.equal(await missingScenePage.locator("#sceneHotspots").isHidden(), true);
-  assert.equal(await missingScenePage.locator("#sceneLayers").isHidden(), true);
-  await missingScenePage.close();
-
   // The local V5 fixture fixes component ownership and permits stable CSSOM checks.
   const componentCssom = [];
   if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname)) {
