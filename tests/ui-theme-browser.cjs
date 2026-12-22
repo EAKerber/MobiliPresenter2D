@@ -339,6 +339,17 @@ async function main() {
             if (shell.path === "/config/") {
               await assertConsumerToken(page.locator(".viewer-card__footer"), "color", "--muted", "Configurator footer uses the muted text token");
               await assertConsumerToken(page.locator(".config-section > h3").first(), "color", "--text", "Configurator section headings use the text token");
+              await assertConsumerToken(page.locator("#configurationValue strong"), "color", "--text", "Configurator dock value uses the text token");
+              await page.locator('.flow-nav [data-step="summary"]').evaluate(el => el.click());
+              const breakdown = page.locator("#summaryContent .price-state__breakdown dt").first();
+              await breakdown.waitFor({ state: "visible", timeout: 10000 });
+              if (palette === "light") {
+                assert.equal(await breakdown.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)",
+                  "Summary breakdown labels retain dark text on the light surface");
+                assert.equal(await page.locator("#summaryContent .price-state").evaluate(el => getComputedStyle(el).backgroundColor),
+                  "rgb(240, 237, 232)", "Summary breakdown uses its light surface");
+              }
+              await page.locator('.flow-nav [data-step="modules"]').evaluate(el => el.click());
               const swatch = page.locator(".swatch.is-selected").first();
               await swatch.waitFor({ state: "attached", timeout: 10000 });
               assert.equal(await swatch.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(41, 39, 35)", "Selected swatches retain their dark outline");
