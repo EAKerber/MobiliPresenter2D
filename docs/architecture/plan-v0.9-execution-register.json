@@ -8422,6 +8422,11 @@
           "source": "Product PR #1310; tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "7ebcfd21b1b36fe312826f95364437007b8eda8f",
           "detail": "Sele\u00e7\u00e3o consultiva de development explic\u00e1vel por contrato, consumidor, risco e comandos. Os 48 testes do seletor passaram, incluindo gatilhos reais dos 11 arquivos de runtime, caminhos desconhecidos e fallback para todos os bundles. O head da #1310 e a integra\u00e7\u00e3o foram verificados; gates obrigat\u00f3rios permanecem independentes. A sele\u00e7\u00e3o n\u00e3o \u00e9 um componente servido em main."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "0a47b9dd980793f4ce2ccf7137d9adab77b34168",
+          "detail": "A regress\u00e3o de m\u00e1scaras compartilhadas tamb\u00e9m seleciona os contratos reais de cena e Viewer. 49 testes do seletor passaram localmente, incluindo a correspond\u00eancia com o workflow execut\u00e1vel."
         }
       ],
       "nextAction": "Preservar a seleção consultiva de development, os gatilhos obrigatórios e o fallback conservador para caminhos desconhecidos. A seleção não modifica os gates de main."
