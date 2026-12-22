@@ -5902,12 +5902,12 @@
       "chapter": "IV",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "app/app.js; tests/flow-layout-browser.cjs",
@@ -5973,9 +5973,14 @@
           "source": "tests/flow-layout-browser.cjs",
           "sha": "b3fc7912f9d22b5d08b02add7944903bdcb14d40",
           "detail": "A fixture V5 local rastreia os proprietários de selection-list, detail-panel, toggle-list e action-list, com visibilidade e área computadas nos três perfis. A prova existente cobre os controles de escolha e o teste Buyer verifica a separação entre amostras globais e locais. A revisão hospedada permanece independente."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1270",
+          "sha": "2460f28abe30a0dfcc0e7bcbe71707a4ef6730e0",
+          "detail": "Selective main integration of the presentation browser suite and validated ephemeral V5 fixture. Local Chromium on main and development passed Admin native V5 save/readback, all six component owners, three responsive profiles, disabled and invalid states, global/local choices and unchanged pricing. Exact-head hosted browser gates passed after migrating the shared mobile fixture consumer to its assigned port. No runtime or visual changes were introduced, so new publication approval is not applicable."
         }
       ],
-      "nextAction": "Verificar os componentes e perfis ainda sem prova contextual de apresentação, incluindo estados desabilitados e transições. Preservar escolhas, persistência e preço; promover a prova CSSOM seletivamente após o gate do head."
+      "nextAction": "Preserve the six component contracts and responsive V5 browser coverage. Hosted review remains applicable when a change affects hosted behavior."
     },
     {
       "order": 90,
@@ -6802,6 +6807,11 @@
           "source": "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json; docs/architecture/arc13/loc002-configurator-flow-review-2026-12-22.json; tests/configurator-copy-contract.test.cjs",
           "sha": "3376a95ddde539ff76907cc27df22a863a986797",
           "detail": "Seven Configurator helper occurrences now have caller-origin dispositions and regression coverage. Mixed price labels and details remain held. This is a bounded local review, not hosted validation."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1269",
+          "sha": "0be2df7298e989a26b451cf13b9550f91f531116",
+          "detail": "Behavioral checks now cover the Configurator price breakdown and Admin option rendering with authored labels, fixed interface copy and empty branches. The two generic price sinks retain mixed provenance and remain held for complete classification. The 32-test localization bundle passed."
         }
       ],
       "nextAction": "Resolver as ocorrências ainda retidas por origem e consumidor, incluindo os rótulos e detalhes comerciais do resumo de preços. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
