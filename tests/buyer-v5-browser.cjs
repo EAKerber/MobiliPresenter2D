@@ -77,6 +77,21 @@ async function main() {
         policy: window.CASA_EM_MODULOS_DEBUG?.getPresentationPolicy()
       }));
     if (name === "v5") {
+      await page.locator('.flow-nav [data-step="finishes"]').click();
+      for (const selector of ["#finishSwatches [data-finish-id]", "#handleOptions [data-handle-id]", "#stonePackageOptions [data-stone-package-id]"]) {
+        const choice = page.locator(selector).first();
+        await choice.focus();
+        await page.keyboard.press("Space");
+        assert.equal(await choice.evaluate(element => document.activeElement === element), true,
+          selector + " keeps keyboard focus after selection");
+      }
+      await page.locator('.flow-nav [data-step="services"]').click();
+      const service = page.locator("#servicesChecklist [data-global-service-id]:enabled").first();
+      await service.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await service.evaluate(element => document.activeElement === element), true,
+        "service keeps keyboard focus after selection");
+      await page.locator('.flow-nav [data-step="modules"]').click();
       const module = catalog.modules[0];
       await page.locator('#moduleList [data-select-entity="' + module.entityId + '"]').click();
       const detail = page.locator("#moduleDetail");

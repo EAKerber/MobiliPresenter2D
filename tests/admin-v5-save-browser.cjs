@@ -1189,6 +1189,10 @@ async function main() {
       && !document.getElementById("editorPanel")?.hidden
       && document.getElementById("saveMessage")?.textContent === copy,
     loadStateCopy.version5Loaded);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "adminEditorHeading",
+      "successful retry returns keyboard focus to the editor heading");
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status");
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-atomic"), "true");
     const fixtureOutput = process.env.ADMIN_V5_FIXTURE_OUTPUT;
     if (fixtureOutput) {
       assert.equal(current.schemaVersion, administrationV5.SCHEMA);
