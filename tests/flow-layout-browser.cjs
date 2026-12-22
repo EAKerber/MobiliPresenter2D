@@ -694,6 +694,31 @@ const flatV3 = configuration.createDefaultAdministration(
   // intentionally mutate legacy flat stages.items using an isolated fixture;
   // each variant intercepts its own GET. No production write or seed.
   const sourceConfiguration = structuredClone(flatV3);
+  const summaryCopyPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  await summaryCopyPage.route("**/api/buyer-configuration", async (route) => {
+    if (route.request().method() !== "GET") return route.continue();
+    await route.fulfill({ status: 200, contentType: "application/json",
+      body: JSON.stringify(projectFixtureToV5Buyer(sourceConfiguration)) });
+  });
+  await summaryCopyPage.route("**/core/ui-copy.js*", async (route) => {
+    const response = await route.fetch();
+    const copy = (await response.text())
+      .replace('moduleRow: "{reference} · {title} — {total}"', 'moduleRow: "<row>{total} | {title} | {reference}</row>"')
+      .replace('moduleRowWithAdditions: "{reference} · {title} — {total} ({additions})"', 'moduleRowWithAdditions: "<row>{total} | {title} | {reference} | {additions}</row>"')
+      .replace('includedCount: "{count} incluído(s)."', 'includedCount: "<count>{count}</count>"');
+    await route.fulfill({ response, body: copy });
+  });
+  await summaryCopyPage.goto(targetUrl, { waitUntil: "domcontentloaded" });
+  await summaryCopyPage.locator('.flow-nav [data-step="summary"]').click();
+  const summaryRows = summaryCopyPage.locator("#summaryContent .summary-list li");
+  assert.ok(await summaryRows.count() > 0, "summary has included modules");
+  assert.match(await summaryRows.first().textContent(), /^<row>.*<\/row>$/, "module sentence uses the catalog template");
+  assert.equal(await summaryCopyPage.locator("#summaryContent row, #summaryContent count").count(), 0,
+    "catalog templates remain text");
+  assert.match(await summaryCopyPage.locator("#summaryContent .price-state__breakdown").textContent(), /<count>\d+<\/count>/,
+    "included module count uses the catalog template");
+  await summaryCopyPage.close();
+
   const pendingCopyPage = await browser.newPage({ viewport: { width: 1366, height: 900 } });
   const missingPricePayload = projectFixtureToV5Buyer(sourceConfiguration);
   assert.ok(missingPricePayload.pricingRules.roles.itemBase["module-01"], "fixture has a module price");
