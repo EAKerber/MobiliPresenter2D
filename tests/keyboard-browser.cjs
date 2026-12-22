@@ -282,7 +282,7 @@ async function saveKeyboardFailure(error) {
   });
   assert.ok(moduleScrollBefore.paneMax > 0, 'stacked Modules list exposes an independent vertical scroller');
   await page.keyboard.press('ArrowDown');
-  await page.waitForTimeout(260);
+  await page.waitForFunction((before) => document.querySelector('[data-stage-pane="list"]').scrollTop > before, moduleScrollBefore.paneTop, {timeout:5000});
   const moduleScrollAfterDown = await page.evaluate(() => ({
     windowY: window.scrollY,
     paneTop: document.querySelector('[data-stage-pane="list"]').scrollTop
@@ -290,7 +290,7 @@ async function saveKeyboardFailure(error) {
   assert.ok(Math.abs(moduleScrollAfterDown.windowY - moduleScrollBefore.windowY) < 2, 'ArrowDown in Modules does not scroll the window');
   assert.ok(moduleScrollAfterDown.paneTop > moduleScrollBefore.paneTop, 'ArrowDown scrolls the focused Modules column instead');
   await page.keyboard.press('ArrowUp');
-  await page.waitForTimeout(260);
+  await page.waitForFunction((before) => document.querySelector('[data-stage-pane="list"]').scrollTop < before, moduleScrollAfterDown.paneTop, {timeout:5000});
   const moduleScrollAfterUp = await page.evaluate(() => ({
     windowY: window.scrollY,
     paneTop: document.querySelector('[data-stage-pane="list"]').scrollTop

@@ -6837,6 +6837,11 @@
           "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
           "sha": "bc0120313460d6c8a29e010457035092dfe94014",
           "detail": "Access confirmation and management static UI copy now uses declared catalog keys. Bound fallbacks and text-only insertion are tested; recipient and service data remain separate."
+        },
+        {
+          "source": "Product PR #1276; main inventory run 51106052016 and access run 51106051822",
+          "sha": "94ce81f20ffc7ac19ce8ce355a3828978c6f1024",
+          "detail": "Access-page fixed copy and scoped catalog bindings are integrated on main. Both post-merge gates passed. Remaining localization consumers and hosted authorization remain separate."
         }
       ],
       "nextAction": "Resolver as ocorrências ainda retidas por origem e consumidor, incluindo os rótulos e detalhes comerciais do resumo de preços. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
@@ -6988,6 +6993,11 @@
           "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
           "sha": "bc0120313460d6c8a29e010457035092dfe94014",
           "detail": "The two access HTML pages bind their fixed headings, labels and actions to the shared pt-BR catalog. No-script fallbacks remain in markup."
+        },
+        {
+          "source": "Product PR #1276; main inventory run 51106052016 and access run 51106051822",
+          "sha": "94ce81f20ffc7ac19ce8ce355a3828978c6f1024",
+          "detail": "Access-page fixed copy and scoped catalog bindings are integrated on main. Both post-merge gates passed. Remaining localization consumers and hosted authorization remain separate."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7535,6 +7545,11 @@
           "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
           "sha": "bc0120313460d6c8a29e010457035092dfe94014",
           "detail": "Access static consumers now share catalog copy with their existing runtime statuses. Authentication, token removal and request ownership are unchanged."
+        },
+        {
+          "source": "Product PR #1276; main inventory run 51106052016 and access run 51106051822",
+          "sha": "94ce81f20ffc7ac19ce8ce355a3828978c6f1024",
+          "detail": "Access-page fixed copy and scoped catalog bindings are integrated on main. Both post-merge gates passed. Remaining localization consumers and hosted authorization remain separate."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -7831,6 +7846,11 @@
           "source": "app/access/index.html; app/access/manage.html; tests/ci/access-static-copy.test.mjs",
           "sha": "bc0120313460d6c8a29e010457035092dfe94014",
           "detail": "Regenerated ARC-13 inventory and refreshed the bounded access-source dispositions. All reviewed overlays, compiler provenance and 50 copy tests passed; local Chromium rendered both access pages. Other consumers remain open."
+        },
+        {
+          "source": "Product PR #1276; main inventory run 51106052016 and access run 51106051822",
+          "sha": "94ce81f20ffc7ac19ce8ce355a3828978c6f1024",
+          "detail": "Access-page fixed copy and scoped catalog bindings are integrated on main. Both post-merge gates passed. Remaining localization consumers and hosted authorization remain separate."
         }
       ],
       "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
