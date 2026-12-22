@@ -2083,7 +2083,7 @@ async function main() {
     }
 
     // A lost response or confirmation must never cause a second write.
-    for (const failure of ["put", "readback"]) {
+    for (const failure of ["put", "readback", "invalid-put", "invalid-readback"]) {
       const uncertainPage = await browser.newPage();
       let written = false;
       await uncertainPage.route("**/api/configuration", async route => {
@@ -2092,7 +2092,12 @@ async function main() {
           assert.equal(response.status(), 200);
           written = true;
           if (failure === "put") return route.abort("failed");
+          if (failure === "invalid-put") return route.fulfill({ status: 200, contentType: "application/json", body: "{" });
           return route.fulfill({ response });
+        }
+        if (written && failure === "invalid-readback") {
+          written = false;
+          return route.fulfill({ status: 200, contentType: "application/json", body: "{" });
         }
         if (written && failure === "readback") {
           written = false;
@@ -2104,7 +2109,7 @@ async function main() {
         await uncertainPage.goto(base + "/admin-test.html", { waitUntil: "domcontentloaded" });
         await uncertainPage.locator('[data-admin-tab="pricing"]').click();
         const price = uncertainPage.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
-        const amount = failure === "put" ? "3456.78" : "4567.89";
+        const amount = { put: "3456.78", readback: "4567.89", "invalid-put": "5678.90", "invalid-readback": "6789.01" }[failure];
         await price.fill(amount);
         await price.press("Tab");
         const writesBefore = putCount;

@@ -76,7 +76,7 @@ Para disposições de divergência, a reutilização entre observações exige f
 
 `tools/m2d_ops/sync_readback.py --output-only` emite JSON no schema `M2DOpsReadback/1` a partir do artefato de snapshot validado. O modo verifica a consistência do pacote, o selo da observação, as contagens, os IDs e os relatórios de dependência; escreve apenas em stdout, sem alterar o registro ou `GITHUB_OUTPUT`.
 
-O workflow em `development` usa somente essa projeção. Confirma a identidade e a validade do artefato, mantém registro e `GITHUB_OUTPUT` inalterados e publica o resumo corrente no resumo do próprio run. O artefato auxiliar expira após 14 dias. A projeção não autentica a origem, não captura refs atuais por si só, não representa aprovação, integração ou publicação.
+O workflow em `development` usa somente essa projeção. Confirma a identidade e a validade do artefato, mantém registro e `GITHUB_OUTPUT` inalterados e publica o resumo corrente no resumo do próprio run. O artefato auxiliar expira após 3 dias; projeções não consumidas pelo readback ficam apenas no run. A projeção não autentica a origem, não captura refs atuais por si só, não representa aprovação, integração ou publicação.
 
 O estado corrente e as métricas derivadas são calculados a cada captura; não são gravados no registro nem geram commits automáticos. Decisões e evidências que precisem permanecer disponíveis são preservadas na PR ou no recibo versionado da unidade correspondente. O artefato temporário serve para revisão e reprodução dentro da janela de retenção, não como única prova durável.
 

@@ -926,20 +926,25 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "execution register; M2D Operations README; pilot procedure; PR template",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. 125-ID authority and on-demand candidate/context/impact projections support cohesive delivery, but the graph remains bounded/advisory and not a complete executable package dependency/rollback map. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Design System #150; Product #897, #1292 and #1293; M2D Operations execution and test-impact readback",
+          "sha": "5e884b32dc059356c9daa30a373c419539e9af5d",
+          "detail": "A unidade operacional \u00e9 o registro dos 125 IDs com a vis\u00e3o execut\u00e1vel M2D Operations. Contexto, afinidade, consumidores, depend\u00eancias e gates s\u00e3o consultados sob demanda. A PR #1293 re\u00fane objetivo, baseline, valida\u00e7\u00e3o, promo\u00e7\u00e3o e revers\u00e3o. A autoridade permanente do m\u00e9todo est\u00e1 no Design System #150; a ferramenta de planejamento do Produto permanece em development."
         }
       ],
-      "nextAction": "Reconcile remaining criteria against the authoritative RM-01 section and real package delivery; reuse existing register and PRs, no parallel roadmap."
+      "nextAction": "Aplicar o protocolo vigente aos pr\u00f3ximos pacotes e reabrir somente se os contratos operacionais mudarem."
     },
     {
       "order": 15,
@@ -948,20 +953,25 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product #777 and read-only workflow run 46826469925; CURRENT_STATE",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. #777 removed automatic derived-register commits after three live equivalence captures, separates versioned decisions/evidence from derived snapshots, and preserves historical authority. Repeated narrative PRs still occurred #787–#792, so repo-wide consolidation is not established. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Design System #150; Product #897, #1292 and #1293; M2D Operations execution and test-impact readback",
+          "sha": "5e884b32dc059356c9daa30a373c419539e9af5d",
+          "detail": "O registro can\u00f4nico guarda decis\u00f5es e evid\u00eancias dur\u00e1veis. O readback e as vis\u00f5es s\u00e3o derivados sob demanda sem commits autom\u00e1ticos, conforme #777 e #897. O protocolo #150 preserva recibos hist\u00f3ricos e elimina a necessidade de di\u00e1rios por checkpoint. O pacote #1293 atualiza o registro existente."
         }
       ],
-      "nextAction": "Keep current read-only projections, use existing durable evidence, and consolidate only demonstrably redundant narrative as normal work. No new reporting obligation."
+      "nextAction": "Aplicar o protocolo vigente aos pr\u00f3ximos pacotes e reabrir somente se os contratos operacionais mudarem."
     },
     {
       "order": 16,
@@ -970,20 +980,25 @@
       "chapter": "I",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "tools/ci/test-impact-bundles.json; development test impact plan; artifact 15577567518",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. Nine catalogued domain bundles with paths, contract, consumers, workflows and assertions; impact plan advisory, existing gates preserved. Catalog is not a complete mapping of every plan-domain bundle or equivalent gate selector. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Design System #150; Product #897, #1292 and #1293; M2D Operations execution and test-impact readback",
+          "sha": "5e884b32dc059356c9daa30a373c419539e9af5d",
+          "detail": "O mapa existente associa dom\u00ednio, contratos, consumidores, riscos, caminhos e comandos de workflows. O seletor \u00e9 consultivo e mant\u00e9m fallback e gates obrigat\u00f3rios. Os testes do seletor e da matriz passaram juntos, 44 testes. O m\u00e9todo #150 mant\u00e9m os gates especializados."
         }
       ],
-      "nextAction": "Extend only where concrete coverage gaps arise; reconcile plan bundle coverage with TST-001/002/004/MD-004, no gate reduction or duplicate engine."
+      "nextAction": "Aplicar o protocolo vigente aos pr\u00f3ximos pacotes e reabrir somente se os contratos operacionais mudarem."
     },
     {
       "order": 17,
@@ -992,11 +1007,11 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -1008,9 +1023,14 @@
           "source": "tests/flow-layout-browser.cjs; .github/workflows/flow-layout-browser.yml",
           "sha": "2e75f31143775fecd6c362f987d55c84695bd486",
           "detail": "A revisão visual do Configurador é opt-in. A execução normal local mantém verificações funcionais e CSSOM sem produzir imagens completas descartadas. Evidência visual solicitada e prova hospedada continuam distintas."
+        },
+        {
+          "source": "Design System #150; Product #897, #1292 and #1293; M2D Operations execution and test-impact readback",
+          "sha": "5e884b32dc059356c9daa30a373c419539e9af5d",
+          "detail": "O protocolo #150 separa prova local, hospedada e p\u00f3s-release. #1292 usou testes locais e gates no SHA, e o Netlify 6b2ac5b7f2a9cef7f5543d1c publicou 81b7f429 com leitura p\u00fablica id\u00eantica. #1283 comprova apenas a sess\u00e3o administrativa no preview, sem provar sess\u00e3o Buyer. Revis\u00e3o assistiva humana segue no ID pr\u00f3prio."
         }
       ],
-      "nextAction": "Preserve explicit proof boundaries; verify full RM-04 section and missing protected-consumer scope when needed. Do not make hosted smoke mandatory for unrelated local work."
+      "nextAction": "Aplicar o protocolo vigente aos pr\u00f3ximos pacotes e reabrir somente se os contratos operacionais mudarem."
     },
     {
       "order": 18,
@@ -1019,20 +1039,25 @@
       "chapter": "I",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "D01–D04 policy; ADR 0002; CURRENT_STATE; #291/#512",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. The same validated observation identifies this RM section but extracts no explicit completion criterion; the full v0.9 prose was not independently retrieved in this audit. Evidence supports a bounded partial disposition only. Integration is planned through bounded changes, live refs, gates, explicit destination and readback; actual selective promotions #291/#512 prove practice. Complete package-level integration/rollback/release obligations are not shown; related GIT-005/010/011/024 remain open. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "Design System #150; Product #897, #1292 and #1293; M2D Operations execution and test-impact readback",
+          "sha": "5e884b32dc059356c9daa30a373c419539e9af5d",
+          "detail": "A promo\u00e7\u00e3o seletiva #1292 preservou a base de main, executou testes no destino e confirmou o deploy no SHA integrado. O pacote #1293 declara baseline, gates, promo\u00e7\u00e3o seletiva e revers\u00e3o do squash antes da integra\u00e7\u00e3o. A pol\u00edtica D01\u2013D04 e o protocolo #150 permanecem vigentes."
         }
       ],
-      "nextAction": "Keep integration in the existing delivery unit; verify residual criteria alongside related Git IDs, no extra checklist."
+      "nextAction": "Aplicar o protocolo vigente aos pr\u00f3ximos pacotes e reabrir somente se os contratos operacionais mudarem."
     },
     {
       "order": 19,
@@ -4224,6 +4249,11 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
           "detail": "Falhas de login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais por finalidade. Chromium sint\u00e9tico confirmou que diagn\u00f3sticos de identidade n\u00e3o s\u00e3o exibidos."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+          "detail": "Respostas de publica\u00e7\u00e3o ileg\u00edveis exigem recarga antes de nova tentativa. Login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha usam mensagens locais, sem diagn\u00f3stico bruto do provedor."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -4751,6 +4781,11 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
           "detail": "Chromium com identidade sint\u00e9tica verificou mensagens distintas para login, recupera\u00e7\u00e3o e atualiza\u00e7\u00e3o de senha. A revis\u00e3o assistiva real permanece separada."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+          "detail": "Chromium sint\u00e9tico cobre falhas de identidade e respostas de publica\u00e7\u00e3o ileg\u00edveis, preservando a mensagem acess\u00edvel e impedindo repeti\u00e7\u00e3o autom\u00e1tica. Revis\u00e3o assistiva real segue separada."
         }
       ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
@@ -7680,6 +7715,11 @@
           "source": "app/admin/admin.js; architecture/arc13/ui-text-candidates.json",
           "sha": "3a249cd4d78c8787fa85c20296f989b2292eed68",
           "detail": "Quatro mensagens de autentica\u00e7\u00e3o passam a usar o cat\u00e1logo. Invent\u00e1rio regenerado e 13 overlays validados, incluindo remapeamento por origem das ocorr\u00eancias preservadas."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+          "detail": "Mensagens de autentica\u00e7\u00e3o e resultado incerto de publica\u00e7\u00e3o usam o cat\u00e1logo. Invent\u00e1rio ARC-13 e overlays foram revalidados por ocorr\u00eancia."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos consumidores do Admin e Configurador por origem."
@@ -8780,9 +8820,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1290",
           "sha": "bd28a6df7f7c2a9e1e3271b50d7cbaabe3b77907",
           "detail": "Netlify produ\u00e7\u00e3o 6b2ac34e8f30c4be1f0ff7cd READY no SHA integrado. Leitura p\u00fablica de admin/admin.js id\u00eantica aos bytes de main. O teste autenticado de produ\u00e7\u00e3o n\u00e3o foi realizado."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1292",
+          "sha": "81b7f4290fad04d7fd372f4abef95bf77801d76a",
+          "detail": "PR #1292 integrada em main. Netlify 6b2ac5b7f2a9cef7f5543d1c publicou o SHA exato e a leitura p\u00fablica de admin/admin.js correspondeu aos bytes de main."
         }
       ],
-      "nextAction": "Manter a prontid\u00e3o parcial at\u00e9 fechar depend\u00eancias de release e provas hospedadas restantes."
+      "nextAction": "Manter publica\u00e7\u00e3o e readback separados das valida\u00e7\u00f5es locais."
     },
     {
       "order": 123,

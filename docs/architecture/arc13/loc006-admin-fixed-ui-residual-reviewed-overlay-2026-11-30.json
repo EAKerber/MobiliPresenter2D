@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
-      "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+      "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4",
+        "sourceSha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3",
         "line": 54,
         "column": 3,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4",
+        "sourceSha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3",
         "line": 730,
         "column": 5,
         "sink": "property:textContent",
@@ -70,7 +70,7 @@
       "id": "e4236d0a5b1894d4",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4",
+        "sourceSha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3",
         "line": 1371,
         "column": 11,
         "sink": "property:textContent",
@@ -224,6 +224,20 @@
       },
       "selectedCount": 3,
       "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "current": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "selectedCount": 3,
+      "scope": "Respostas de publicação ilegíveis exigem confirmação por recarga. Ocorrências preservadas foram conferidas por linha e expressão.",
       "mappedIds": []
     }
   ],

@@ -159,5 +159,22 @@ class ReadbackProjectionTests(unittest.TestCase):
                 self.unchanged()
 
 
+class WorkflowRetentionTests(unittest.TestCase):
+    def test_only_readback_inputs_are_uploaded_for_a_bounded_period(self):
+        import re
+        import runpy
+
+        inputs = runpy.run_path(str(SCRIPT))["FILES"]
+        workflow = SCRIPT.parents[2] / ".github/workflows/development-m2d-ops-live-snapshot.yml"
+        text = workflow.read_text(encoding="utf-8")
+        upload = text.split("      - name: Upload M2D Operations shadow-pilot evidence", 1)[1]
+        upload = upload.split("\n  project-validated-readback:", 1)[0]
+        files = re.findall(r"(?m)^            \$\{\{ runner\.temp \}\}/([^\s]+)", upload)
+        self.assertCountEqual(files, [*inputs.values(), "m2d-operations-captured-at.txt"])
+        retention = re.search(r"(?m)^          retention-days: (\d+)\s*$", upload)
+        self.assertIsNotNone(retention)
+        self.assertGreaterEqual(int(retention.group(1)), 1)
+        self.assertLessEqual(int(retention.group(1)), 3)
+
 if __name__ == "__main__":
     unittest.main()

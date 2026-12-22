@@ -2143,7 +2143,7 @@ persistHandlesButton.addEventListener("click", async () => {
       body: JSON.stringify(plan.candidate)
     });
     if (!isCurrentPublication(publicationLock)) return;
-    const payload = await response.json().catch(() => null);
+    const payload = await publicationPayload(response);
     if (!isCurrentPublication(publicationLock)) return;
     if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.handlesForbidden);
     if (response.status === 409) throw new Error(publicationCopy.handlesConflict);
@@ -2208,7 +2208,7 @@ saveButton.addEventListener("click", async () => {
         body: JSON.stringify(candidate)
       });
       if (!isCurrentPublication(publicationLock)) return;
-      const payload = await response.json().catch(() => null);
+      const payload = await publicationPayload(response);
       if (!isCurrentPublication(publicationLock)) return;
       if (response.status === 401 || response.status === 403) {
         throw new Error(publicationCopy.publishForbidden);
@@ -2285,7 +2285,7 @@ saveButton.addEventListener("click", async () => {
     if (!isCurrentPublication(publicationLock)) return;
     if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.publishForbidden);
     if (response.status === 409) { const conflict = await response.clone().json().catch(() => null); if (conflict?.error !== "readback_etag_mismatch") throw new Error(publicationCopy.publishConflict); }
-    const payload = await response.json().catch(() => null);
+    const payload = await publicationPayload(response);
     if (!isCurrentPublication(publicationLock)) return;
     if (!response.ok) { if (payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing") throw new Error(publicationCopy.publicationOutcomeUnknown);
       if (payload?.error === "hierarchy_publication_required") throw new Error(publicationCopy.hierarchyCheckpointBlocked);
@@ -2386,6 +2386,17 @@ function publicationResponseFailure(response, payload, fallback) {
   }
   if (code === "published_configuration_unavailable") return publicationCopy.configurationReadFailed;
   return fallback;
+}
+
+// An unreadable successful response cannot confirm a committed write.
+async function publicationPayload(response) {
+  try {
+    const payload = await response.json();
+    if (payload !== null || !response.ok) return payload;
+  } catch {
+    if (!response.ok) return null;
+  }
+  throw new Error(publicationCopy.publicationOutcomeUnknown);
 }
 
 // A transport failure can happen after the server has committed a write.
