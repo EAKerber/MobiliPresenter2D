@@ -121,3 +121,43 @@ test("configurator helper flows preserve interface, commercial and accessible ow
     assert.match(call.slice(0, 650), /^(?:\s*uiCopy\(|\s*formatDetailCopy\(uiCopy\(|\s*finishCopy\(|\s*isVisible \? formatDetailCopy\(uiCopy\(|\s*handle\.id === "none" \? uiCopy\()/);
   }
 });
+
+test("summary uses complete templates while preserving commercial values as text", () => {
+  const vm = require("node:vm");
+  const slice = (start, end) => {
+    const a = source.indexOf("  function " + start + "(");
+    const b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a, start);
+    return source.slice(a, b);
+  };
+  const node = tag => ({ tag, children: [], textContent: "", append(...children) { this.children.push(...children); } });
+  const target = { replaceChildren(...children) { this.children = children; } };
+  const rows = [];
+  const translations = {
+    "configurator.summary.moduleRowWithAdditions": "{title} / {reference} / {total} / {additions}",
+    "configurator.summary.moduleRow": "{title} / {reference} / {total}",
+    "configurator.summary.includedCount": "Count: {count}",
+    "configurator.summary.globalColorDescription": "Color: {label}",
+    "configurator.summary.globalHandleDescription": "Handle: {label}"
+  };
+  const context = {
+    document: { createElement: node }, summaryContent: target,
+    uiCopy: (key, fallback) => translations[key] || fallback,
+    formatCurrency: cents => "R$ " + cents,
+    selectedFrontFinishLabel: () => "Cocoa", selectedHandle: () => ({ label: "Ponto" }),
+    appendPriceBreakdownRow: (_parent, label, amount, detail) => rows.push({ label, amount, detail }),
+    getEstimate: () => ({ status: "estimate", label: "Estimativa", totalCents: 300,
+      moduleEstimates: [
+        { item: { referenceLabel: "01", title: "<Módulo>" }, estimate: { totalCents: 200, finishCents: 10 } },
+        { item: { referenceLabel: "02", title: "Outro" }, estimate: { totalCents: 100 } }
+      ], breakdown: { modulesCents: 300, finishesCents: 10, handlesCents: 20 }, global: { items: [] } })
+  };
+  const start = source.indexOf("  function formatDetailCopy(");
+  const end = source.indexOf(String.fromCharCode(10) + "  }", start) + 4;
+  assert.ok(start >= 0 && end > start);
+  vm.runInNewContext(source.slice(start, end) + slice("renderSummary", "customStageItemLabel") + "; renderSummary({});", context);
+  assert.deepEqual(target.children[0].children.map(n => n.textContent), [
+    "<Módulo> / 01 / R$ 200 / acabamento +R$ 10", "Outro / 02 / R$ 100"
+  ]);
+  assert.deepEqual(rows.map(row => row.detail), ["Count: 2", "Color: Cocoa", "Handle: Ponto"]);
+});
