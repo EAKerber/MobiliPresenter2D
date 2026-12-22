@@ -979,3 +979,31 @@ test('V5 persistence and retired migration sources select their offline safety g
     assert.equal(selection.fallback.enabled, false);
   }
 });
+test('core runtime changes select the workflows that actually watch each source', () => {
+  const sources = ['browser-compat', 'fingerprint', 'finishes', 'item-capabilities',
+    'published-configuration', 'runtime-contracts', 'state', 'stone',
+    'technical-drawings', 'validation', 'visibility'];
+  const workflows = {
+    'configurator-flow-layout': '.github/workflows/flow-layout-browser.yml',
+    'configurator-keyboard': '.github/workflows/keyboard-browser.yml',
+    'admin-hierarchy-editing': '.github/workflows/admin-hierarchy-browser.yml',
+    'public-navigation': '.github/workflows/development-public-navigation-semantic.yml',
+    'buyer-configuration-boundary': '.github/workflows/development-cp-public-dto-parity.yml',
+    'viewer-pricing': '.github/workflows/viewer-base-price-contract-gate.yml'
+  };
+  for (const source of sources) {
+    const file = `app/core/${source}.js`;
+    const selection = selectBundles([file], map);
+    assert.equal(selection.fallback.enabled, false, file);
+    assert.deepEqual(selection.unknownPaths, [], file);
+    assert(ids(selection).includes('configurator-flow-layout'), file);
+    assert(ids(selection).includes('configurator-keyboard'), file);
+    for (const [bundle, workflow] of Object.entries(workflows)) {
+      if (!ids(selection).includes(bundle)) continue;
+      const trigger = readFileSync(path.join(root, workflow), 'utf8');
+      assert(trigger.includes(`'${file}'`), `${workflow} must watch ${file}`);
+      const selected = selection.selectedBundles.find((entry) => entry.id === bundle);
+      assert(selected.execution.some((entry) => entry.workflow === workflow), bundle);
+    }
+  }
+});

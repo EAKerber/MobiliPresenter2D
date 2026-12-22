@@ -44,7 +44,13 @@
         "app/viewer/viewer.css",
         "app/core/ui-theme.js",
         "app/public-theme.css",
-        "app/ui-theme.css"
+        "app/ui-theme.css",
+        "app/core/browser-compat.js",
+        "app/core/finishes.js",
+        "app/core/state.js",
+        "app/core/technical-drawings.js",
+        "app/core/validation.js",
+        "app/core/visibility.js"
       ],
       "execution": [
         {
@@ -238,7 +244,13 @@
         "tests/ci/viewer-price-wire-contract.test.cjs",
         ".github/workflows/viewer-base-price-contract-gate.yml",
         "docs/architecture/inventories/dom-001-contract-ownership.json",
-        "tests/dom-v5-authority-boundary.test.cjs"
+        "tests/dom-v5-authority-boundary.test.cjs",
+        "app/core/browser-compat.js",
+        "app/core/finishes.js",
+        "app/core/state.js",
+        "app/core/technical-drawings.js",
+        "app/core/validation.js",
+        "app/core/visibility.js"
       ],
       "execution": [
         {
@@ -280,7 +292,10 @@
         "app/core/administration-v5.js",
         "tests/admin-hierarchy-browser.cjs",
         "tests/admin-v5-save-browser.cjs",
-        "docs/architecture/ci/tst-002-admin-hierarchy-roundtrip-crosswalk-2026-11-25.md"
+        "docs/architecture/ci/tst-002-admin-hierarchy-roundtrip-crosswalk-2026-11-25.md",
+        "app/core/browser-compat.js",
+        "app/core/item-capabilities.js",
+        "app/core/runtime-contracts.js"
       ],
       "execution": [
         {
@@ -379,7 +394,10 @@
         "app/tools/test-core.js",
         "tests/dom001-contract-ownership.test.cjs",
         "tests/dom-v5-authority-boundary.test.cjs",
-        "docs/architecture/inventories/dom-001-contract-ownership.json"
+        "docs/architecture/inventories/dom-001-contract-ownership.json",
+        "app/core/published-configuration.js",
+        "app/core/state.js",
+        "app/core/visibility.js"
       ],
       "execution": [
         {
@@ -641,7 +659,18 @@
         "tests/ci/nav-flow-responsive-crossbrowser.cjs",
         "tests/ci/config-painted-backdrop.cjs",
         "app/app.js",
-        "app/core/configuration.js"
+        "app/core/configuration.js",
+        "app/core/browser-compat.js",
+        "app/core/fingerprint.js",
+        "app/core/finishes.js",
+        "app/core/item-capabilities.js",
+        "app/core/published-configuration.js",
+        "app/core/runtime-contracts.js",
+        "app/core/state.js",
+        "app/core/stone.js",
+        "app/core/technical-drawings.js",
+        "app/core/validation.js",
+        "app/core/visibility.js"
       ],
       "execution": [
         {
@@ -792,7 +821,18 @@
         "app/core/keyboard-shortcuts.js",
         "app/core/ui-copy.js",
         "tests/keyboard-browser.cjs",
-        "tests/ci/ux04-geometry-focus-v5.cjs"
+        "tests/ci/ux04-geometry-focus-v5.cjs",
+        "app/core/browser-compat.js",
+        "app/core/fingerprint.js",
+        "app/core/finishes.js",
+        "app/core/item-capabilities.js",
+        "app/core/published-configuration.js",
+        "app/core/runtime-contracts.js",
+        "app/core/state.js",
+        "app/core/stone.js",
+        "app/core/technical-drawings.js",
+        "app/core/validation.js",
+        "app/core/visibility.js"
       ],
       "execution": [
         {
