@@ -1183,6 +1183,7 @@ async function main() {
     const serviceAlert = page.getByRole("alert");
     assert.equal(await serviceAlert.count(), 1, "service load failure is exposed as one accessible alert");
     assert.equal(await serviceAlert.isVisible(), true, "service load alert is visible");
+    assert.equal(await serviceAlert.getAttribute("aria-atomic"), "true", "the full load error is announced");
     assert.ok((await serviceAlert.textContent()).includes(loadStateCopy.configurationLoadFailure),
       "accessible service alert contains the catalog error copy");
     const retryButton = page.locator("#adminServiceError button");
@@ -1196,8 +1197,9 @@ async function main() {
     loadStateCopy.version5Loaded);
     assert.equal(await page.evaluate(() => document.activeElement?.id), "adminEditorHeading",
       "successful retry returns keyboard focus to the editor heading");
-    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status");
-    assert.equal(await page.locator("#saveMessage").getAttribute("aria-atomic"), "true");
+    assert.equal(await page.locator("#saveMessage").getAttribute("role"), "status", "save feedback has status semantics");
+    assert.equal(await page.locator("#saveMessage").getAttribute("aria-atomic"), "true",
+      "save feedback is announced as a complete message");
     const fixtureOutput = process.env.ADMIN_V5_FIXTURE_OUTPUT;
     if (fixtureOutput) {
       assert.equal(current.schemaVersion, administrationV5.SCHEMA);
@@ -1233,8 +1235,29 @@ async function main() {
     assert.equal(putCount, publicationWriteCount + 1, "the rejected attempt performs exactly one request");
     assert.deepEqual(lastPut, expectedPublicationCandidate, "the server receives the exact draft candidate");
     assert.deepEqual(current, beforePricePublication, "a rejected save leaves the stored V5 document untouched");
+    let releasePublication;
+    let publicationRequested;
+    const publicationHeld = new Promise(resolve => { publicationRequested = resolve; });
+    const publicationRelease = new Promise(resolve => { releasePublication = resolve; });
+    const holdPublication = async route => {
+      if (route.request().method() === "PUT") {
+        publicationRequested();
+        await publicationRelease;
+      }
+      await route.continue();
+    };
+    await page.route("**/api/configuration", holdPublication);
     await page.locator("#saveButton").click();
+    await publicationHeld;
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "progress",
+      "a pending publication is exposed as progress");
+    assert.equal(await page.locator("#saveButton").isDisabled(), true,
+      "publication remains locked while the request is pending");
+    releasePublication();
     await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("v5 publicada e verificada"));
+    assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "success",
+      "confirmed publication replaces progress with success");
+    await page.unroute("**/api/configuration", holdPublication);
     assert.equal(putCount, publicationWriteCount + 2, "retrying the same draft persists the permission once");
     assert.deepEqual(lastPut, expectedPublicationCandidate, "the save changes only the publication permission in the authored V5 document");
     const expectedPublishedPermission = administrationV5.normalize({
