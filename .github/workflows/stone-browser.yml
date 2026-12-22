@@ -69,6 +69,7 @@ jobs:
       - name: Test current stone and skirting controls
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/stone-browser.cjs /tmp/stone-browser-review
       - name: Save structured review results (automatic success)
         if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}

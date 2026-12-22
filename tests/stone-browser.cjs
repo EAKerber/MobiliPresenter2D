@@ -79,7 +79,10 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   }
 
   const settle = () => page.waitForTimeout(350);
-  const screenshot = name => page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'});
+  const screenshot = async name => {
+    if (process.env.M2D_CAPTURE_REVIEW !== "1") return;
+    await page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'});
+  };
   const inspectSceneCss = async sceneSelector => {
     const result = await page.evaluate(sceneSelector => {
       const contextualSkinRules = [];

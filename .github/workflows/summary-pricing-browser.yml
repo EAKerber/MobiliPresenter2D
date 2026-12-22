@@ -82,6 +82,7 @@ jobs:
       - name: Test summary and pricing ownership
         env:
           NODE_PATH: ${{ runner.temp }}/m2d-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/summary-pricing-browser.cjs /tmp/summary-pricing-review
       - name: Save structured review results (automatic success)
         if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
