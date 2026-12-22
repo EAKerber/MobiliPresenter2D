@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "9cee6546416568397ada9e8ee8fc45f8862ef504",
-      "sha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6"
+      "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+      "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "982411aa0e0eb60d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6",
+        "sourceSha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "5499ac1b7694314c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6",
+        "sourceSha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",
@@ -173,6 +173,20 @@
       },
       "selectedCount": 2,
       "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+        "sha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6"
+      },
+      "current": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "selectedCount": 2,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
     }
   ],
   "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache.",

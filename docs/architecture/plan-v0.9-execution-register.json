@@ -4214,6 +4214,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1286",
           "sha": "10adfbcc4634e8b5abbc1df9fe8b8f901a66deb5",
           "detail": "Associa\u00e7\u00e3o espec\u00edfica dos erros de pre\u00e7o no Admin publicada e confirmada por leitura dos arquivos p\u00fablicos. A homologa\u00e7\u00e3o assistiva dos demais consumidores permanece aberta."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
+          "detail": "Publica\u00e7\u00e3o do Admin preserva mensagens distintas para rejei\u00e7\u00e3o, conflito e resultado incerto. Diagn\u00f3sticos do provedor deixam de aparecer no feedback. Chromium sint\u00e9tico confirmou rejei\u00e7\u00e3o, recupera\u00e7\u00e3o e preserva\u00e7\u00e3o do rascunho."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
@@ -4731,6 +4736,11 @@
           "source": "tests/admin-v5-save-browser.cjs",
           "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
           "detail": "Chromium local verificou descri\u00e7\u00e3o espec\u00edfica do erro de pre\u00e7o e sua remo\u00e7\u00e3o ap\u00f3s corre\u00e7\u00e3o. A revis\u00e3o com tecnologia assistiva continua separada."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
+          "detail": "Chromium sint\u00e9tico verificou que a resposta de erro n\u00e3o exp\u00f5e diagn\u00f3stico do provedor, que o resultado incerto orienta a recarga e que o rascunho permanece dispon\u00edvel. Revis\u00e3o com tecnologia assistiva segue separada."
         }
       ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
@@ -7650,6 +7660,11 @@
           "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
           "detail": "A associa\u00e7\u00e3o de erro usa a mensagem de valida\u00e7\u00e3o do cat\u00e1logo e mant\u00e9m refer\u00eancias como identificadores. Ocorr\u00eancias preservadas foram reconciliadas por linha e express\u00e3o id\u00eanticas; a associa\u00e7\u00e3o antiga foi retirada."
+        },
+        {
+          "source": "app/admin/admin.js; architecture/arc13/ui-text-candidates.json",
+          "sha": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
+          "detail": "Falhas de publica\u00e7\u00e3o usam o cat\u00e1logo local. Invent\u00e1rio regenerado e 13 overlays validados. Quatro IDs de ocorr\u00eancias preservadas foram reconciliados por linha e express\u00e3o. Cobertura global permanece parcial."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos consumidores do Admin e Configurador por origem."
