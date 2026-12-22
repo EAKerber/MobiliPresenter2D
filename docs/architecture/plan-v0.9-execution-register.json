@@ -713,6 +713,11 @@
           "source": "Shared local Buyer fixture browser triggers; tests/ci/test-impact-selector.test.mjs",
           "sha": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
           "detail": "Five browser workflows and the UX-04 diagnostic now watch the local Buyer fixture imported by their server. The existing selector test verifies PR/push reachability and direct fixture dependencies for the five general gates. 47 selector tests passed locally. Hosted results remain separate."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "d3c32ef11d559e3bfd9b812579a99c2d54a83da6",
+          "detail": "The core runtime crosswalk now connects 11 previously unclassified source files to their existing browser workflow contracts. Local selector suite passed 48 tests. No required workflow was removed or made conditional."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -1863,6 +1868,11 @@
           "source": "Selective main browser evidence guard; tests/ci/browser-setup-contract.test.cjs",
           "sha": "8f089a93aa517a1131c70e7fae5430c93e93825c",
           "detail": "Recovered the main contract for explicit visual-review dispatch, fixture cleanup on failure and the resolved mobile glass URL. The existing development impact gate now executes and watches the contract. Seven local tests passed; other divergent paths remain under review."
+        },
+        {
+          "source": "tests/ci/test-impact-selector.test.mjs; tools/ci/test-impact-bundles.json",
+          "sha": "d3c32ef11d559e3bfd9b812579a99c2d54a83da6",
+          "detail": "Core runtime source classifications are checked against the actual paths of the selected workflows for PR and push triggers. Local selector suite passed 48 tests. Hosted execution and other workflow families remain separate."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
@@ -8377,6 +8387,11 @@
           "source": "Configurator scene missing-mask fallback",
           "sha": "ed22eebb4aaabad02308008bea28f28b9b621b90",
           "detail": "Local tests verify missing initial and resolved masks cover the scene, preserve other configurator operations and prevent partial mask updates. Existing ARC-13 occurrences were mapped to unchanged source lines. Hosted checks remain separate."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "d3c32ef11d559e3bfd9b812579a99c2d54a83da6",
+          "detail": "Classified 11 core runtime sources against the existing flow, keyboard, Admin, public navigation, Buyer and Viewer browser workflows. All 48 selector tests pass locally, including literal trigger reachability. Unknown paths and CI changes still select every bundle. Advisory selection never skips required gates."
         }
       ],
       "nextAction": "Estender a sele\u00e7\u00e3o aos demais caminhos reais ainda n\u00e3o classificados. Preservar fallback e gates obrigat\u00f3rios."
