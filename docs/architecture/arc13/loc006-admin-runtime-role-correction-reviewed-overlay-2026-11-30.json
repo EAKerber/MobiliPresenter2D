@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "e5afad6aeea97efaec2a09fd670df32b3ed97e83",
-      "sha256": "b1ea70b082115b6f7dd62d107ae4f7ef7a40932747faa71d1722dd212a02e185"
+      "gitBlob": "8b7368ea36a3ee245a7a36e71bd405203b551cec",
+      "sha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "b1ea70b082115b6f7dd62d107ae4f7ef7a40932747faa71d1722dd212a02e185",
+        "sourceSha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "b1ea70b082115b6f7dd62d107ae4f7ef7a40932747faa71d1722dd212a02e185",
+        "sourceSha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "b1ea70b082115b6f7dd62d107ae4f7ef7a40932747faa71d1722dd212a02e185",
+        "sourceSha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -251,8 +251,8 @@
         "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
       },
       "current": {
-        "gitBlob": "e5afad6aeea97efaec2a09fd670df32b3ed97e83",
-        "sha256": "b1ea70b082115b6f7dd62d107ae4f7ef7a40932747faa71d1722dd212a02e185"
+        "gitBlob": "8b7368ea36a3ee245a7a36e71bd405203b551cec",
+        "sha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b"
       },
       "selectedCount": 3,
       "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
