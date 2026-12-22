@@ -519,6 +519,12 @@ async function main() {
       assert.equal(await fallbackSwatch.getAttribute("aria-pressed"), "true",
         "Buyer renders the V5-authored eligible global default");
 
+      await page.locator('.flow-nav [data-step="finishes"]').click();
+      await fallbackSwatch.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await fallbackSwatch.evaluate(element => document.activeElement === element), true,
+        "global finish keeps keyboard focus after selection");
+      await page.locator('.flow-nav [data-step="modules"]').click();
       await page.locator('#moduleList [data-select-entity="' + removedAssociationModuleId + '"]').click();
       const removedAssociationChoice = page.locator('.module-detail__local-finish-options [data-local-finish-id="' + localFinish.id + '"]');
       assert.equal(await removedAssociationChoice.count(), 0,
@@ -535,7 +541,10 @@ async function main() {
       assert.equal(await fallbackSwatch.getAttribute("aria-label"),
         "Aplicar " + catalog.options.finishes.find(item => item.id === fallbackFinish.id).publicLabel + " ao conjunto",
         "global name identifies the full composition");
-      await retainedAssociationChoice.click();
+      await retainedAssociationChoice.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await retainedAssociationChoice.evaluate(element => document.activeElement === element), true,
+        "local finish keeps keyboard focus after selection");
       assert.equal(await retainedAssociationChoice.getAttribute("aria-pressed"), "true",
         "retained local finish remains selectable in its module detail");
       assert.equal(await fallbackSwatch.getAttribute("aria-pressed"), "true",
@@ -551,6 +560,20 @@ async function main() {
       await page.locator('#moduleList [data-select-entity="' + retainedAssociationModuleId + '"]').click();
       assert.equal(await retainedAssociationChoice.getAttribute("aria-pressed"), "true",
         "local finish is retained when returning to the module");
+      await page.locator('.flow-nav [data-step="finishes"]').click();
+      for (const selector of ["#handleOptions [data-handle-id]", "#stonePackageOptions [data-stone-package-id]"]) {
+        const choice = page.locator(selector).first();
+        await choice.focus();
+        await page.keyboard.press("Space");
+        assert.equal(await choice.evaluate(element => document.activeElement === element), true,
+          selector + " keeps keyboard focus after selection");
+      }
+      await page.locator('.flow-nav [data-step="services"]').click();
+      const service = page.locator("#servicesChecklist [data-global-service-id]:enabled").first();
+      await service.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await service.evaluate(element => document.activeElement === element), true,
+        "service keeps keyboard focus after selection");
       console.log("M2D_BUYER_FINISH_AVAILABILITY PASS");
       return {
         disabledGlobalAbsent: true,

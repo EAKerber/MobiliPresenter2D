@@ -2330,6 +2330,7 @@
       layer.setAttribute("aria-hidden", String(!isVisible));
       layer.dataset.visibilityReason = result?.reason || "default-hidden";
     });
+    const controlFocus = captureRebuiltControlFocus();
     updateModuleCards(resolved);
     updateSceneHotspots(resolved);
     updateAccessoryControls(resolved);
@@ -2341,6 +2342,7 @@
     renderCurrentValue(resolved);
     syncStep(resolved);
     syncPinnedSceneUi();
+    restoreRebuiltControlFocus(controlFocus);
     const visibleImages = [
       sceneBase,
       ...Array.from(sceneLayers.querySelectorAll(".layer-group:not(.is-hidden):not([hidden]) img"))
@@ -2820,6 +2822,30 @@
       uiCopy("configurator.moduleDetail.dimensionRule", "{changes} pela regra de configuração."),
       { changes: changes[0].toLocaleUpperCase("pt-BR") + changes.slice(1) }
     );
+  }
+
+  function captureRebuiltControlFocus() {
+    const element = document.activeElement;
+    const controls = [
+      ["#finishSwatches [data-finish-id]", ["data-finish-id"]],
+      ["#moduleDetail [data-local-finish-id]", ["data-local-finish-id", "data-local-finish-module"]],
+      ["#stonePackageOptions [data-stone-package-id]", ["data-stone-package-id"]],
+      ["#servicesChecklist [data-global-service-id]", ["data-global-service-id"]]
+    ];
+    const match = controls.find(([selector]) => element?.matches(selector));
+    if (!match) return null;
+    const [selector, attributes] = match;
+    return { element, selector, attributes: attributes.map(name => [name, element.getAttribute(name)]) };
+  }
+
+  function restoreRebuiltControlFocus(focus) {
+    if (!focus || focus.element.isConnected || document.activeElement !== document.body) return;
+    const replacement = [...document.querySelectorAll(focus.selector)].find(element =>
+      focus.attributes.every(([name, value]) => element.getAttribute(name) === value)
+    );
+    if (replacement && !replacement.disabled && replacement.getClientRects().length) {
+      replacement.focus({ preventScroll: true });
+    }
   }
 
 })(window);
