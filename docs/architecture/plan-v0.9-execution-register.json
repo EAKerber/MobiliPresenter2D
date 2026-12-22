@@ -2740,6 +2740,16 @@
           "source": "tests/dom-v5-authority-boundary.test.cjs",
           "sha": "46abdb72760620e49d7142a618cc77525ccaff20",
           "detail": "Local contract tests verify explicit V4-to-V5 migration, V3 Buyer compatibility, fail-closed unsupported documents, independent authored visibility and opt-in public prices, and projection immutability. Three focused suites passed 14 tests. Hosted persistence and broader schema obligations remain separate."
+        },
+        {
+          "source": "app/core/configuration.js; app/app.js; app/tools/test-core.js; docs/architecture/dom-002-authority-ownership-matrix-2026-12-01.md",
+          "sha": "1168eb4eb6686ada9f3c3134634b80e4177cf509",
+          "detail": "O Configurador passou a consumir a mesma resolu\u00e7\u00e3o de requisitos diretos que o Core usa nas transi\u00e7\u00f5es. O teste cobre ordem, deduplica\u00e7\u00e3o e aus\u00eancia de muta\u00e7\u00e3o; a matriz documenta a fronteira. Demais consumidores e compatibilidades permanecem em revis\u00e3o."
+        },
+        {
+          "source": "app/core/configuration.js; app/tools/test-core.js; app/tools/test-published-buyer-projection.js",
+          "sha": "f991f6740aa7c27fe340127862e0940006b2a7ca",
+          "detail": "A normaliza\u00e7\u00e3o legada preserva dimension e enabled conforme a a\u00e7\u00e3o. A regress\u00e3o reproduziu a perda de dimens\u00e3o e passou ap\u00f3s a corre\u00e7\u00e3o; o teste Buyer V3 comprova a preserva\u00e7\u00e3o na proje\u00e7\u00e3o. O formato legado set-depth permanece compat\u00edvel."
         }
       ],
       "nextAction": "Continue remaining private header ownership and hosted session validation. Shared logout ownership and retry are locally covered across private routes."
@@ -6049,6 +6059,16 @@
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
           "sha": "c13a702f57a1cd45472902eb060ff16fa040c42f",
           "detail": "The Configurator suspends its workspace and aborts stale publication requests on history departure. Restored pages revalidate the authorized Buyer payload before revealing the workspace; a denied response stays closed. Local Chromium verifies successful restoration with choices preserved and revoked access with no visible workspace. Hosted Identity and storage remain separate."
+        },
+        {
+          "source": "app/core/configuration.js; app/app.js; app/tools/test-core.js; docs/architecture/dom-002-authority-ownership-matrix-2026-12-01.md",
+          "sha": "1168eb4eb6686ada9f3c3134634b80e4177cf509",
+          "detail": "Eliminada a c\u00f3pia da regra de composi\u00e7\u00e3o de requisitos entre o Configurador e o Core. Testes do Core verificam o contrato e o consumo; os gates de navegador verificam o fluxo. Outras fronteiras seguem em revis\u00e3o."
+        },
+        {
+          "source": "app/core/configuration.js; app/tools/test-core.js; app/tools/test-published-buyer-projection.js",
+          "sha": "f991f6740aa7c27fe340127862e0940006b2a7ca",
+          "detail": "A normaliza\u00e7\u00e3o legada preserva dimension e enabled conforme a a\u00e7\u00e3o. A regress\u00e3o reproduziu a perda de dimens\u00e3o e passou ap\u00f3s a corre\u00e7\u00e3o; o teste Buyer V3 comprova a preserva\u00e7\u00e3o na proje\u00e7\u00e3o. O formato legado set-depth permanece compat\u00edvel."
         }
       ],
       "nextAction": "Preserve the public price authority boundary and existing core price rules. Continue remaining consumer and compatibility obligations, including hosted publication/storage where applicable."
