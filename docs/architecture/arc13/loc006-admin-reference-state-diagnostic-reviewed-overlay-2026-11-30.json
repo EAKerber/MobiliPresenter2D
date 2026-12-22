@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "bbdee1d7050f66376cce09780b60279b3d7d5e6d",
-      "sha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81"
+      "gitBlob": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a",
+      "sha256": "426ec00d3d2015823c2d69cf4463a1b61606e276ba8fc34fab5d14e6bc113318"
     },
     "app/admin/admin.js": {
       "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
+        "sourceSha256": "426ec00d3d2015823c2d69cf4463a1b61606e276ba8fc34fab5d14e6bc113318",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
+        "sourceSha256": "426ec00d3d2015823c2d69cf4463a1b61606e276ba8fc34fab5d14e6bc113318",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
+        "sourceSha256": "426ec00d3d2015823c2d69cf4463a1b61606e276ba8fc34fab5d14e6bc113318",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
+        "sourceSha256": "426ec00d3d2015823c2d69cf4463a1b61606e276ba8fc34fab5d14e6bc113318",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -633,6 +633,19 @@
       },
       "selectedCount": 4,
       "scope": "Linhas, expressões, proprietários e rotas revisados permanecem iguais; mudanças de sessão e versões de cache foram verificadas fora dos textos selecionados."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "bbdee1d7050f66376cce09780b60279b3d7d5e6d",
+        "sha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81"
+      },
+      "current": {
+        "gitBlob": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a",
+        "sha256": "426ec00d3d2015823c2d69cf4463a1b61606e276ba8fc34fab5d14e6bc113318"
+      },
+      "selectedCount": 4,
+      "scope": "Only Admin stylesheet cache query changed. Selected expressions, locations, sinks, owners and routes rechecked against regenerated inventory."
     }
   ],
   "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",

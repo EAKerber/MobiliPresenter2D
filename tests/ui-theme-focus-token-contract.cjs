@@ -72,4 +72,19 @@ for (const [token, previous] of [["--public-accent", "#d8bc7c"], ["--public-acce
     assert.ok(contrast(match[1], surface) >= contrast(previous, surface), token + " contrast on " + surface);
 }
 
+// Configurator and Admin dark surfaces use warmer gold while preserving contrast.
+const configCss = fs.readFileSync(path.resolve(__dirname, "../app/styles.css"), "utf8");
+const adminCss = fs.readFileSync(path.resolve(__dirname, "../app/admin/admin.css"), "utf8");
+for (const [sheet, token, previous] of [
+  [configCss, "--accent", "#cbbcaa"], [configCss, "--accent-strong", "#d8cbbb"],
+  [adminCss, "--accent", "#cbbcaa"], [adminCss, "--primary-bg", "#d6c9b9"]
+]) {
+  const root = sheet.match(/:root\s*\{([^}]*)\}/)[1];
+  const match = root.match(new RegExp("(?:^|;)\\s*" + token + ":\\s*(#[0-9a-f]{6})", "i"));
+  assert.ok(match, token + " dark default exists");
+  assert.ok(hue(match[1]) > hue(previous), token + " moves toward yellow");
+  for (const surface of ["#111210", "#1b1c1a", "#20211f", "#28241f"])
+    assert.ok(contrast(match[1], surface) >= contrast(previous, surface), token + " preserves contrast on " + surface);
+}
+
 console.log("P-TOKEN-02A1 focus token contract: PASS");

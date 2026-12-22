@@ -104,7 +104,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         },
         {
           "path": "app/viewer/index.html",
@@ -114,7 +114,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "162241dccd81f26c035c621e7efcb21a4894a803"
+          "blobSha": "e5394afd75f14a4662fb371e97f7dc89dce1254a"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -150,7 +150,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+            "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -180,7 +180,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "162241dccd81f26c035c621e7efcb21a4894a803",
+              "blobSha": "e5394afd75f14a4662fb371e97f7dc89dce1254a",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -265,7 +265,7 @@
       "tests": [
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
-          "blobSha": "e49c244280dee39a65465e9e9883a28952baafa3"
+          "blobSha": "44b1b72cf04882725b6ceba7c81d67561e85f777"
         }
       ],
       "workflows": [
@@ -466,7 +466,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         },
         {
           "path": "app/viewer/index.html",
@@ -476,7 +476,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "162241dccd81f26c035c621e7efcb21a4894a803"
+          "blobSha": "e5394afd75f14a4662fb371e97f7dc89dce1254a"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -570,7 +570,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         },
         {
           "path": "app/app.js",
@@ -600,7 +600,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         }
       ],
       "tests": [
@@ -669,11 +669,11 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "bbdee1d7050f66376cce09780b60279b3d7d5e6d"
+          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
         }
       ],
       "tests": [
@@ -687,7 +687,7 @@
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
-          "blobSha": "e49c244280dee39a65465e9e9883a28952baafa3"
+          "blobSha": "44b1b72cf04882725b6ceba7c81d67561e85f777"
         }
       ],
       "workflows": [
@@ -746,7 +746,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         }
       ],
       "tests": [
@@ -797,7 +797,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         }
       ],
       "consumers": [
@@ -819,7 +819,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         }
       ],
       "tests": [
@@ -908,7 +908,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         },
         {
           "path": "app/viewer/index.html",
@@ -916,7 +916,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "bbdee1d7050f66376cce09780b60279b3d7d5e6d"
+          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
         }
       ],
       "tests": [
@@ -946,7 +946,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "162241dccd81f26c035c621e7efcb21a4894a803"
+          "blobSha": "e5394afd75f14a4662fb371e97f7dc89dce1254a"
         }
       ],
       "workflows": [
@@ -1076,7 +1076,7 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "bbdee1d7050f66376cce09780b60279b3d7d5e6d"
+          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
         },
         {
           "path": "app/admin/admin.js",
@@ -1092,7 +1092,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         }
       ],
       "tests": [
@@ -1252,11 +1252,11 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "774917dd90404a183fe67e7ee7a6b7db0a1258ee"
+          "blobSha": "a38d06148fa94b2dfd10d2c60250c4ce9b76b366"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "bbdee1d7050f66376cce09780b60279b3d7d5e6d"
+          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
         },
         {
           "path": "app/admin/admin.js",
@@ -1325,7 +1325,7 @@
         },
         {
           "path": "app/styles.css",
-          "blobSha": "22d9cfe8247ed3363562b138747cb96b74c9be0f"
+          "blobSha": "328a488af67ea30a4220a948e328ff0aad110271"
         },
         {
           "path": "app/public-theme.css",

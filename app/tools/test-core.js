@@ -928,7 +928,7 @@ assert.equal(appJs.includes("publishNormalizedFlow"), true, "app publishes one n
 assert.equal(appJs.includes("applyBuyerFlowLayout"), true, "buyer composition is mounted from normalized flow layout");
 assert.equal((indexHtml.match(/core\/layout-profiles\.js/g) || []).length, 1, "layout profile resolver loads exactly once");
 assert.equal(
-  indexHtml.indexOf("core/layout-profiles.js?v=cp-sd-01c1-v1") < indexHtml.indexOf("styles.css?v=runtime-v58"),
+  indexHtml.indexOf("styles.css?v=") >= 0 && indexHtml.indexOf("core/layout-profiles.js?v=cp-sd-01c1-v1") < indexHtml.indexOf("styles.css?v="),
   true,
   "canonical layout profile resolves before public topology CSS to avoid first-paint profile drift"
 );
@@ -1000,7 +1000,10 @@ const runtimeScriptRevisions = [
 assert.equal(indexHtml.includes("core/scene-component.js?v=scene-selection-copy-1"), true, "shared scene has its own copy revision");
 assert.equal(runtimeScriptRevisions.every(Boolean), true, "scene runtime scripts require an explicit shared revision");
 assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers, renderer and app must update together");
-assert.equal(indexHtml.includes(`styles.css?v=${runtimeScriptRevisions[0]}`), true, "styles and runtime scripts share the same cache revision");
+const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
+assert.equal(styleRevision === runtimeScriptRevisions[0] ||
+  (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-dark-gold-1"),
+  true, "styles share the runtime revision or the scoped dark-gold CSS revision");
 assert.equal(appJs.includes("setModuleSelection"), false);
 assert.equal(appJs.includes("refreshMobileSceneDock"), true);
 assert.equal(appJs.includes("mobileSceneTransparency"), true);

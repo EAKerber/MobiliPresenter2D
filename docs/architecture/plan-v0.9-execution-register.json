@@ -3267,6 +3267,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/970",
           "sha": "90ba4b7e7a20746bd877a1487473f2fc2a5f34ef",
           "detail": "Development integration of the scoped Home CTA hover fix. All 12 exact-head checks passed; the hosted preview confirmed light and dark hover. This does not establish global visual approval or a main promotion."
+        },
+        {
+          "source": "app/styles.css; app/admin/admin.css; tests/ui-theme-focus-token-contract.cjs",
+          "sha": "e8c42a8e1c3d08fd9a391ccbcdccbd20d83b9eba",
+          "detail": "Configurador e Admin usam dourado mais amarelo no tema escuro. Contratos de matiz e contraste passaram nas superf\u00edcies verificadas; Chromium local confirmou tokens e isolamento do tema claro. Sem aprova\u00e7\u00e3o visual global ou publica\u00e7\u00e3o em main."
         }
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
@@ -3341,6 +3346,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1081",
           "sha": "31a81ed0c7f08f81ce005741d3ea6023df0ebe44",
           "detail": "Development squash of #1081 matches the validated head e2228193. Public static and interactive copy, scoped dark gold contrast, and visual evidence retention controls passed 33 checks with 2 neutral and 3 skipped; Netlify preview reported success. Full ID completion and main publication are not inferred."
+        },
+        {
+          "source": "app/styles.css; app/admin/admin.css; tests/ui-theme-focus-token-contract.cjs",
+          "sha": "e8c42a8e1c3d08fd9a391ccbcdccbd20d83b9eba",
+          "detail": "Configurador e Admin usam dourado mais amarelo no tema escuro. Contratos de matiz e contraste passaram nas superf\u00edcies verificadas; Chromium local confirmou tokens e isolamento do tema claro. Sem aprova\u00e7\u00e3o visual global ou publica\u00e7\u00e3o em main."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
