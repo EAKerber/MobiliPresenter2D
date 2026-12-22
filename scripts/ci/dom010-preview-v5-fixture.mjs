@@ -16,6 +16,10 @@ export const STORE = "configurator-settings";
 export const KEY = "published";
 export const MARKER_SCHEMA = "M2DDom010PreviewFixture/1";
 export const APPROVED_TARGETS = Object.freeze({
+  "codex/dom010-current-hosted-validation-20261222": Object.freeze({
+    reviewId: "1283",
+    siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"
+  }),
   "codex/dom010-hosted-lifecycle-20261217": Object.freeze({
     reviewId: "996",
     siteId: "20c0dc08-2490-4418-8eec-b298c90cfcce"

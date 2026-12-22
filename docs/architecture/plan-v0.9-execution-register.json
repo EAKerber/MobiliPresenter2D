@@ -767,9 +767,14 @@
           "source": "Product PR #996; isolated Netlify deploy 6b24063fff3b028985f99ef3",
           "sha": "8be9c5f6a00901bb570c389719ab366ab1527a85",
           "detail": "Exact-head hosted marker DOM010_DEPLOY_STORE_V5_VERIFIED confirms isolated deploy-store fixture initialization, schema V5 and initialPricePublication=false. It does not prove positive Identity, buyer grant or session lifecycle. Integrated in development by #996 at 4d32e4611aa54650710b1cbb9d505394e74a9770."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
+          "sha": "d033d745db80d674e86944ca6d9634b0c270dfd8",
+          "detail": "Preview 6b2aaefed8353315d0df4378: Identity administrativa autenticada, Configurador carregado e endpoint Buyer 200. Em contexto an\u00f4nimo isolado, endpoint Buyer 401. A base de concess\u00f5es usa DATABASE_URL compartilhada sem isolamento demonstrado; n\u00e3o houve emiss\u00e3o, envio nem resgate de convite."
         }
       ],
-      "nextAction": "Anonymous grant/config denial and method boundaries now have exact-preview proof. Continue only with a safe non-production positive Identity/session/grant fixture; do not use Production or claim local mocks as hosted evidence."
+      "nextAction": "Manter o bloqueio de emiss\u00e3o e resgate positivos at\u00e9 haver base de teste isolada e destinat\u00e1rio autorizado. A sess\u00e3o administrativa e a recusa an\u00f4nima foram verificadas no preview."
     },
     {
       "order": 10,
@@ -5513,9 +5518,14 @@
           "source": "app/core/configuration.js; app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
           "sha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24",
           "detail": "A projeção Buyer reutiliza a validação canônica de caminhos de imagem e rejeita URLs externas, travessia, separadores duplicados e formatos não permitidos antes de aplicar estado. Os testes V3/V5 e a regressão de caminhos inválidos passaram, assim como o fluxo Chromium local com V5 sintética. Persistência hospedada e sessão Buyer real permanecem separadas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
+          "sha": "d033d745db80d674e86944ca6d9634b0c270dfd8",
+          "detail": "Deploy 6b2aaefed8353315d0df4378: marcador V5 e SHA conferidos. Admin autenticado ativou pre\u00e7os, publicou, recarregou e confirmou ON. Proje\u00e7\u00e3o negociada 0.2 retornou sete pre\u00e7os positivos, Viewer exibiu valor base. OFF publicado e recarregado, proje\u00e7\u00e3o voltou a 0.1 sem pre\u00e7os e Viewer n\u00e3o exibiu valor. Nenhuma grava\u00e7\u00e3o em produ\u00e7\u00e3o. Sess\u00e3o tempor\u00e1ria positiva permanece separada."
         }
       ],
-      "nextAction": "Preserve the promoted Buyer event-dimension and authorization projection coverage. Hosted readback and remaining price obligations require separate evidence."
+      "nextAction": "Preservar o ciclo hospedado em preview isolado. A sess\u00e3o tempor\u00e1ria positiva e a promo\u00e7\u00e3o aplic\u00e1vel ainda precisam de comprova\u00e7\u00e3o pr\u00f3pria."
     },
     {
       "order": 82,
@@ -5560,9 +5570,14 @@
           "source": "app/core/configuration.js; app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
           "sha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24",
           "detail": "A projeção Buyer reutiliza a validação canônica de caminhos de imagem e rejeita URLs externas, travessia, separadores duplicados e formatos não permitidos antes de aplicar estado. Os testes V3/V5 e a regressão de caminhos inválidos passaram, assim como o fluxo Chromium local com V5 sintética. Persistência hospedada e sessão Buyer real permanecem separadas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
+          "sha": "d033d745db80d674e86944ca6d9634b0c270dfd8",
+          "detail": "Preview 6b2aaefed8353315d0df4378 com V5 sint\u00e9tica atestada. Sess\u00e3o Identity administrativa carregou /config/ e /api/buyer-configuration retornou BuyerConfiguratorPayload 1.0; contexto an\u00f4nimo recebeu 401. N\u00e3o comprova concess\u00e3o nem sess\u00e3o tempor\u00e1ria de comprador."
         }
       ],
-      "nextAction": "Confirm corrected DTO and browser evidence, preserve existing authorization and hosted limitations."
+      "nextAction": "Preservar a prova hospedada de leitura administrativa e recusa an\u00f4nima. Validar concess\u00e3o e sess\u00e3o tempor\u00e1ria somente com armazenamento de acesso isolado."
     },
     {
       "order": 83,
