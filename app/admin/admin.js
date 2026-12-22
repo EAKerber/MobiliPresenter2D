@@ -1277,20 +1277,30 @@ function pricingInputError(input) {
   return "";
 }
 
-function applyPricingInput(input) {
-  const error = pricingInputError(input);
-  if (error) {
+function setPricingInputError(input, message) {
+  const id = input.dataset.priceErrorId;
+  const note = input.ownerDocument.getElementById(id);
+  const descriptions = new Set((input.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean));
+  if (message) {
     input.setAttribute("aria-invalid", "true");
-    input.setAttribute("aria-describedby", saveMessage.id);
-    return error;
+    descriptions.add(id);
+  } else {
+    input.removeAttribute("aria-invalid");
+    descriptions.delete(id);
   }
+  if (descriptions.size) input.setAttribute("aria-describedby", [...descriptions].join(" "));
+  else input.removeAttribute("aria-describedby");
+  note.textContent = message;
+  note.hidden = !message;
+}
 
-  input.removeAttribute("aria-invalid");
-  if (input.getAttribute("aria-describedby") === saveMessage.id) input.removeAttribute("aria-describedby");
+function applyPricingInput(input) {
   const rule = model.pricing.roles[input.dataset.priceRole]?.[input.dataset.priceId];
-  if (!rule) return input.dataset.priceType === "percentage"
-    ? pricingEditorCopy.invalidPercentageValue
-    : pricingEditorCopy.invalidAmountValue;
+  const error = pricingInputError(input) || (!rule
+    ? (input.dataset.priceType === "percentage" ? pricingEditorCopy.invalidPercentageValue : pricingEditorCopy.invalidAmountValue)
+    : "");
+  setPricingInputError(input, error);
+  if (error) return error;
   const storedValue = Math.round(input.valueAsNumber * 100);
   if (rule.type === "percentage") rule.bps = storedValue;
   else rule.cents = storedValue;
@@ -1378,11 +1388,16 @@ function renderPricing() {
       input.dataset.priceId = id;
       input.dataset.priceType = rule.type;
       input.setAttribute("aria-label", formatAdminCopy(pricingEditorCopy.valueAriaLabel, { label: publicLabel }));
+      const errorNote = document.createElement("small");
+      errorNote.id = `pricing-error-${encodeURIComponent(role)}:${encodeURIComponent(id)}`;
+      errorNote.className = "pricing-field-error";
+      errorNote.hidden = true;
+      input.dataset.priceErrorId = errorNote.id;
 
       const unit = document.createElement("small");
       unit.className = "pricing-unit";
       unit.textContent = percentage ? "%" : "R$";
-      row.append(input, unit);
+      row.append(input, unit, errorNote);
 
       if (percentage && rule.basis) {
         const basis = document.createElement("small");

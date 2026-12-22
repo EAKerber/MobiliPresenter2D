@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
-      "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+      "gitBlob": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+      "sha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e",
+        "sourceSha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6",
         "line": 54,
         "column": 3,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e",
+        "sourceSha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6",
         "line": 730,
         "column": 5,
         "sink": "property:textContent",
@@ -67,11 +67,11 @@
       }
     },
     {
-      "id": "1af37a1476f44d67",
+      "id": "e4236d0a5b1894d4",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e",
-        "line": 1361,
+        "sourceSha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6",
+        "line": 1371,
         "column": 11,
         "sink": "property:textContent",
         "expression": "pricingTypeLabels[type] || type",
@@ -199,5 +199,19 @@
       "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
     }
   ],
-  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache."
+  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache.",
+  "revisionProvenance": {
+    "previousSource": {
+      "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+      "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+    },
+    "method": "Exact unchanged source-line and sink expression mapping; original review remains pinned above.",
+    "mappedIds": [
+      [
+        "1af37a1476f44d67",
+        "e4236d0a5b1894d4"
+      ]
+    ],
+    "retired": []
+  }
 }

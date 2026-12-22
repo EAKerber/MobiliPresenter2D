@@ -1065,7 +1065,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await module01Price.fill("");
   await module01Price.press("Tab");
   assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "empty required amount remains marked invalid");
-  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "empty amount points to the live validation message");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "empty amount points to its field error");
+  assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
   await page.locator("#saveButton").click();
   assert.equal(putCount, 0, "empty amount cannot save the previous valid model value");
@@ -1078,7 +1079,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await module01Price.fill("1000000.01");
   await module01Price.press("Tab");
   assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "over-limit amount remains marked invalid");
-  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "over-limit amount points to the live validation message");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "over-limit amount points to its field error");
+  assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "over-limit amount uses the catalog validation message");
   await page.locator("#saveButton").click();
   assert.equal(putCount, 0, "invalid visible amount cannot save the previous valid model value");
@@ -1091,7 +1093,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await module01Price.fill("-0.01");
   await module01Price.press("Tab");
   assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "negative amount remains marked invalid");
-  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "negative amount points to the live validation message");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "pricing-error-itemBase:module-01", "negative amount points to its field error");
+  assert.equal(await module01Price.evaluate(el => el.ownerDocument.getElementById(el.getAttribute("aria-describedby"))?.textContent), pricingEditorCopy.invalidAmountValue, "field error remains associated");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "negative amount uses the catalog validation message");
   await page.locator("#saveButton").click();
   assert.equal(putCount, 0, "negative amount cannot save the previous valid model value");
@@ -1104,7 +1107,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await cocoaPrice.fill("100.01");
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "over-limit percentage remains marked invalid");
-  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "invalid pricing points to the live validation message");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "pricing-error-frontFinishAdjustment:cocoa", "invalid pricing points to its field validation message");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "percentage validation message comes from shared Admin copy");
   await page.locator("#saveButton").click();
   assert.equal(putCount, 0, "invalid visible percentage cannot save the previous valid model value");
@@ -1129,7 +1132,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await cocoaPrice.fill("-0.01");
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "negative percentage remains invalid");
-  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "negative percentage references the live validation message");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "pricing-error-frontFinishAdjustment:cocoa", "negative percentage references its field validation message");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "negative percentage uses the catalog validation message");
   await page.locator("#saveButton").click();
   assert.equal(putCount, 0, "negative percentage cannot save the prior valid model value");
@@ -1142,7 +1145,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await cocoaPrice.fill("15.001");
   await cocoaPrice.press("Tab");
   assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "fractional precision beyond basis points remains invalid");
-  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "step-mismatched percentage points to the live validation message");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "pricing-error-frontFinishAdjustment:cocoa", "step-mismatched percentage points to its field validation message");
   assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "step mismatch uses the catalog percentage message");
   await page.locator("#saveButton").click();
   assert.equal(putCount, 0, "step-mismatched percentage cannot save the previous valid model value");
