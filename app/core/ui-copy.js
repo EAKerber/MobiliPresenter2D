@@ -404,6 +404,23 @@
       homeLink: "Voltar ao início ↑"
     }),
     configurator: Object.freeze({
+      shell: Object.freeze({
+        pageName: "Monte sua cozinha por módulos",
+        stageNavigationLabel: "Etapas da configuração",
+        selectedDetailLabel: "Detalhes do módulo selecionado",
+        detailPanelLabel: "Detalhes do módulo",
+        moduleListLabel: "Lista de módulos",
+        restart: "Recomeçar",
+        modulesIntro: "Inclua apenas o que faz sentido para o seu ambiente.",
+        detailTitle: "Detalhes do módulo",
+        detailIntro: "Selecione um módulo na cena ou na lista para consultar medidas, componentes e acabamentos.",
+        finishesIntro: "Uma cor e um puxador para a composição. A caixaria permanece clara.",
+        stoneIntro: "Uma escolha global, aplicada uma vez à composição.",
+        servicesIntro: "Serviços globais que impactam uma vez o conjunto.",
+        summaryTitle: "Sua composição",
+        handleIntro: "Escolha global; o valor é rateado somente nas frentes aplicáveis de cada módulo.",
+        summaryIntro: "Revise antes de solicitar a proposta."
+      }),
       finishSwatches: Object.freeze({
         globalAria: "Aplicar {finish} ao conjunto",
         localAria: "Aplicar {finish} somente em {module}",

@@ -1681,12 +1681,20 @@
   function renderCurrentValue(resolved) {
     const estimate = getEstimate(resolved);
     if (!configurationValue) return;
+    const label = document.createElement("span");
+    const value = document.createElement("strong");
     if (estimate.status === "estimate") {
-      configurationValue.innerHTML = "<span>" + estimate.label + "</span><strong>" + formatCurrency(estimate.totalCents) + "</strong><small>" + uiCopy("configurator.valueState.estimate", "Estimativa") + "</small>";
+      const qualifier = document.createElement("small");
+      label.textContent = estimate.label;
+      value.textContent = formatCurrency(estimate.totalCents);
+      qualifier.textContent = uiCopy("configurator.valueState.estimate", "Estimativa");
+      configurationValue.replaceChildren(label, value, qualifier);
       configurationValue.title = estimate.disclaimer;
       return;
     }
-    configurationValue.innerHTML = "<span>" + uiCopy("configurator.valueState.title", "Valor do conjunto") + "</span><strong>" + uiCopy("configurator.moduleDetail.pending", "Em configuração") + "</strong>";
+    label.textContent = uiCopy("configurator.valueState.title", "Valor do conjunto");
+    value.textContent = uiCopy("configurator.moduleDetail.pending", "Em configuração");
+    configurationValue.replaceChildren(label, value);
     configurationValue.removeAttribute("title");
   }
 
