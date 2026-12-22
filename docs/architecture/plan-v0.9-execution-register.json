@@ -2445,9 +2445,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js",
@@ -2698,9 +2698,14 @@
           "source": "docs/architecture/inventories/dom-001-contract-ownership.json; tests/dom001-contract-ownership.test.cjs; tests/dom-v5-authority-boundary.test.cjs",
           "sha": "d0e811a24fff1eda40c0df6c658550a98a131d31",
           "detail": "Mapa execut\u00e1vel de 14 autoridades de contrato, consumidores, defaults, transforma\u00e7\u00f5es, falhas, pol\u00edticas de API e propriedades comerciais. Testes de ownership, proje\u00e7\u00f5es, compatibilidade, autoriza\u00e7\u00e3o e estado de sess\u00e3o passam localmente. O mapa fixa development 2f11da856db65c1b3153352c06ea4ea6a43c8c5a e o blob can\u00f4nico do plano. Provas hospedadas e promo\u00e7\u00e3o de main permanecem separadas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1262",
+          "sha": "ab78d5ae4b93db88a7758cc9cb488a8eacdef29c",
+          "detail": "The canonical ownership map and executable contract tests were integrated into main. Nine focused local tests and the exact-head configuration boundary gate passed. The map uses the current Buyer endpoint test for session authority. This internal inventory has no separate publication step. Hosted access remains independently tracked."
         }
       ],
-      "nextAction": "Promote the verified contract map and ownership boundaries selectively to main; hosted persistence and access remain covered by their respective obligations."
+      "nextAction": "Preserve the executable ownership map. Hosted persistence and access remain tracked by their respective obligations."
     },
     {
       "order": 36,
@@ -3667,9 +3672,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
@@ -3921,9 +3926,14 @@
           "source": "docs/architecture/cmp-018-controller-lifecycle.md; tests/home-hero-phone-geometry-browser.cjs",
           "sha": "49616fd5e2148b550177dd01269106ab29617671",
           "detail": "Mapa dos controladores priorit\u00e1rios L1\u2013L5 e testes coerentes por comportamento. O painel editorial cancela frames pendentes ao sair, retoma no cache e remove listeners no descarte. Chromium local verificou ciclos e larguras; 53 testes de cena e acesso passaram. A revis\u00e3o assistiva humana continua em TST-021. Integra\u00e7\u00e3o em development sujeita aos gates desta PR."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1263",
+          "sha": "b163394dc33bd98c7f2fde8951eb92e640c5f742",
+          "detail": "The L1-L5 controller lifecycle audit and existing Admin and Viewer browser regressions are integrated in main. Synthetic Admin and 10 local Chromium Viewer scenarios passed. Exact-head CI passed Admin and both browser engines for navigation and Viewer. No runtime changes were made; main runtime matches the previously verified production deploy. Human assistive review remains in TST-021."
         }
       ],
-      "nextAction": "Preservar a cobertura de ciclo de vida ao alterar os controladores. Homologacao assistiva real permanece em TST-021."
+      "nextAction": "Preserve lifecycle coverage when controllers change. Human assistive review remains in TST-021."
     },
     {
       "order": 59,
