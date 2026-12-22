@@ -4,13 +4,13 @@ window.CASA_PUBLIC_VIEWER = {
   sourceContracts: { scene: "Scene2D 1.0", catalog: "ProductCatalog2D 1.0" },
   layout: ["overview", "scene", "views", "details"],
   viewTypes: {
-    focus: { label: "Detalhe do módulo", kind: "focus" },
-    open: { label: "Perspectiva aberta", kind: "isometric-open" },
-    internal: { label: "Vista interna", kind: "internal" },
-    front: { label: "Vista frontal", kind: "front" },
-    side: { label: "Vista lateral", kind: "side" },
-    "internal-front": { label: "Vista interna / frontal", kind: "internal-front" },
-    isometric: { label: "Vista isométrica", kind: "isometric" }
+    focus: { kind: "focus" },
+    open: { kind: "isometric-open" },
+    internal: { kind: "internal" },
+    front: { kind: "front" },
+    side: { kind: "side" },
+    "internal-front": { kind: "internal-front" },
+    isometric: { kind: "isometric" }
   },
   detailLayout: [
     { id: "components", source: "components", placeholder: "assets/icon-placeholder.svg" },

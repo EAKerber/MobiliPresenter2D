@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "ac378c9a339c88ba284c64cd7d949aa9ab24050a0db7b8e6467e1a2e057303f9"
+      "sha256": "0beadc76413d49ba726c40a7a441663a7efeda273a3e25c5b36f437c3e4bb7c4"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -94,9 +94,9 @@
     "javascriptFilesScanned": 60,
     "inlineJavaScriptBlocksScanned": 3,
     "javascriptSinkSites": 488,
-    "javascriptTextSourceRecords": 375,
+    "javascriptTextSourceRecords": 368,
     "javascriptTextSourceRecordsActive": 292,
-    "javascriptTextSourceRecordsPassedButUnused": 7,
+    "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 36,
     "javascriptTextSourceRecordsDiagnostic": 39,
@@ -136,8 +136,7 @@
       "public-image-fallback-copy": 1,
       "scene-entity-label": 17,
       "technical-drawing-copy": 8,
-      "video-title": 1,
-      "view-label": 7
+      "video-title": 1
     },
     "excludedJavaScriptSinks": 20,
     "javascriptStaticValues": 18,
@@ -50815,216 +50814,6 @@
       "id": "403d346d1939a9f6"
     },
     {
-      "source": "app/viewer/data.js",
-      "line": 7,
-      "column": 21,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.focus.label",
-      "expression": "\"Detalhe do módulo\"",
-      "value": "Detalhe do módulo",
-      "literalSegments": [
-        "Detalhe do módulo"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "2d6d7c6df940db67"
-    },
-    {
-      "source": "app/viewer/data.js",
-      "line": 8,
-      "column": 20,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.open.label",
-      "expression": "\"Perspectiva aberta\"",
-      "value": "Perspectiva aberta",
-      "literalSegments": [
-        "Perspectiva aberta"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "e555f99c951e364b"
-    },
-    {
-      "source": "app/viewer/data.js",
-      "line": 9,
-      "column": 24,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.internal.label",
-      "expression": "\"Vista interna\"",
-      "value": "Vista interna",
-      "literalSegments": [
-        "Vista interna"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "f63e08bbb2e17b94"
-    },
-    {
-      "source": "app/viewer/data.js",
-      "line": 10,
-      "column": 21,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.front.label",
-      "expression": "\"Vista frontal\"",
-      "value": "Vista frontal",
-      "literalSegments": [
-        "Vista frontal"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "d435b5975f2b23e2"
-    },
-    {
-      "source": "app/viewer/data.js",
-      "line": 11,
-      "column": 20,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.side.label",
-      "expression": "\"Vista lateral\"",
-      "value": "Vista lateral",
-      "literalSegments": [
-        "Vista lateral"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "513a942b944239e2"
-    },
-    {
-      "source": "app/viewer/data.js",
-      "line": 12,
-      "column": 32,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.internal-front.label",
-      "expression": "\"Vista interna / frontal\"",
-      "value": "Vista interna / frontal",
-      "literalSegments": [
-        "Vista interna / frontal"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "fe139bb7033613a2"
-    },
-    {
-      "source": "app/viewer/data.js",
-      "line": 13,
-      "column": 25,
-      "kind": "javascript-text-source",
-      "sink": "source:view-label",
-      "sourceRole": "view-label",
-      "sourceBinding": "CASA_PUBLIC_VIEWER",
-      "valuePath": "viewTypes.isometric.label",
-      "expression": "\"Vista isométrica\"",
-      "value": "Vista isométrica",
-      "literalSegments": [
-        "Vista isométrica"
-      ],
-      "classification": "unreviewed",
-      "classificationHints": [
-        "source-needs-consumer-and-domain-review"
-      ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "passed-but-unused",
-      "consumerEvidence": [
-        "app/viewer/viewer.js:89 -> render argument; app/viewer/technical-views.js does not render label"
-      ],
-      "owner": "viewer",
-      "routeConsumers": [
-        "/viewer/"
-      ],
-      "sourceSha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f",
-      "id": "f7d62fe1a383b54a"
-    },
-    {
       "source": "app/viewer/public-data.js",
       "line": 24,
       "column": 39,
@@ -52059,7 +51848,7 @@
     },
     {
       "path": "app/viewer/data.js",
-      "sha256": "f1f4d9603d1509983d322411a09ac08af49247f3782aeb9dc889cbe581c96b1f"
+      "sha256": "f9dd5c3ceb35a7acff31efc448d3a01e16b5f111291786aafe16aeea4cb3430b"
     },
     {
       "path": "app/viewer/index.html",
