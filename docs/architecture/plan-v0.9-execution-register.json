@@ -7285,6 +7285,11 @@
           "source": "app/config/index.html; app/core/ui-copy.js; tests/configurator-static-copy.test.cjs",
           "sha": "6f4c45b65a98bcd461093fa65a4367e3f14ce36b",
           "detail": "Quatro nomes acessíveis de navegação e painéis usam o catálogo compartilhado com fallback. Testes verificam os rótulos e a cobertura do fluxo de teclado. Dados comerciais permanecem separados."
+        },
+        {
+          "source": "app/admin/admin.js; app/core/admin-bootstrap-retry.mjs; tests/arc13-residual-consumers.test.cjs",
+          "sha": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+          "detail": "Admin load and restore now display bounded catalog messages. Typed forbidden failures suppress retry; unknown provider errors use the generic fallback. Local regression checks cover stale runs and untrusted messages."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -7556,6 +7561,11 @@
           "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json; tests/arc13-residual-consumers.test.cjs",
           "sha": "a25c9684a3843c95d9bc1082f8a0ca5e328edb0f",
           "detail": "O inventário local atual contém 1.079 ocorrências com disposição, sendo 1.054 revisadas e 25 retidas após considerar correções anteriores. A revisão preserva fontes e consumidores. A cobertura de classificação não comprova extração ou tradução integral."
+        },
+        {
+          "source": "app/admin/admin.js; app/core/admin-bootstrap-retry.mjs; tests/arc13-residual-consumers.test.cjs",
+          "sha": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+          "detail": "Admin load and restore now display bounded catalog messages. Typed forbidden failures suppress retry; unknown provider errors use the generic fallback. Local regression checks cover stale runs and untrusted messages."
         }
       ],
       "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
