@@ -5378,6 +5378,11 @@
           "source": "Product PR #986, main production readback",
           "sha": "55e4e0b676b229a13cbc5568ef2b5131d8b98921",
           "detail": "The selective Modules view topology and Buyer event-dimension projection promotion passed exact-head gates and the Deploy Preview. Netlify production deploy 6b23e566e84068e97d71e86d was ready at this squash. Synthetic Buyer browser and contract tests cover the selected boundaries. Hosted provider and other component obligations remain open."
+        },
+        {
+          "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
+          "sha": "d9b9eeaa7a717cf04106738ded878477ba593b1b",
+          "detail": "A validação do DTO Buyer rejeita grupos ausentes ou duplicados, referências de materiais e puxadores inválidas e seleções iniciais inexistentes antes de aplicar estado ao configurador. O teste de contrato local cobre V3/V5 válidos e os casos corrompidos. Não comprova persistência hospedada ou sessão Buyer real."
         }
       ],
       "nextAction": "Preserve the promoted Buyer event-dimension and authorization projection coverage. Hosted readback and remaining price obligations require separate evidence."
@@ -5415,6 +5420,11 @@
           "source": "PR #621 unchanged-runtime red head 4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4; run 46229246480, job 141241130007",
           "sha": "4584b2194bfb8120f3c227bf7e3edad4d6c5f9e4",
           "detail": "Actual Buyer DTO comparison fails solely on absent dimension fields width/height/depth; V5 validation and dependency metadata filtering passed before failure. Candidate correction adds only the existing authored dimension field to the explicit event allowlist. Runtime consumer already reads event.dimension; tests unchanged. Exact-head green CI, including ARC-13 and actual Configurator detail browser, required before merge."
+        },
+        {
+          "source": "app/core/published-buyer-projection.js; app/tools/test-published-buyer-projection.js",
+          "sha": "d9b9eeaa7a717cf04106738ded878477ba593b1b",
+          "detail": "A validação do DTO Buyer rejeita grupos ausentes ou duplicados, referências de materiais e puxadores inválidas e seleções iniciais inexistentes antes de aplicar estado ao configurador. O teste de contrato local cobre V3/V5 válidos e os casos corrompidos. Não comprova persistência hospedada ou sessão Buyer real."
         }
       ],
       "nextAction": "Confirm corrected DTO and browser evidence, preserve existing authorization and hosted limitations."
