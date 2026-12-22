@@ -1623,6 +1623,12 @@
             "sha": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
             "detail": "Existing mock-store and retired-endpoint assertions now run in the configuration boundary gate on relevant PRs and pushes. All three offline checks passed locally. Hosted production state is unchanged."
           }
+      ,
+        {
+            "source": "tests/ci/access-manager-session.test.mjs; tests/access-session-browser.cjs",
+            "sha": "1eb81f0a",
+            "detail": "Synthetic tests cover unreadable invitation receipts, uncertain revocation, list readback and keyboard focus recovery. No hosted grant or production write is implied."
+          }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
@@ -4300,7 +4306,13 @@
           "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/admin-handles-persistence-browser.cjs",
           "sha": "22383593736cbcc4d7943c5efa348aa3698ec357",
           "detail": "Publication and isolated handles persistence display only intentional local errors. Unexpected failures before a write use bounded feedback; failures after a write require readback. Four local contract tests and the synthetic Chromium Admin save and handles recovery flows passed. Other feedback consumers remain under review."
-        }],
+        },
+        {
+            "source": "app/access/manage.js; tests/access-session-browser.cjs",
+            "sha": "1eb81f0a",
+            "detail": "Access management validates response receipts and rereads the grant list after uncertain send or revoke outcomes. Local synthetic Chromium keyboard recovery and session tests pass. No live invitations were issued."
+          }
+      ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
     },
     {
@@ -7791,6 +7803,12 @@
           "sha": "8758b92084d897f3b498050935135522def2f2f4",
           "detail": "Resumo do Configurador usa frases parametrizadas do catálogo para módulos, contagem, cor e puxador. Valores e nomes comerciais permanecem na origem. Chromium com fixture local verificou texto literal e ordem dos campos. Treze overlays ARC-13 validados; homologação hospedada e assistiva seguem separadas."
         }
+      ,
+        {
+            "source": "app/access/manage.js; app/core/ui-copy.js; tests/ci/access-manager-session.test.mjs",
+            "sha": "1eb81f0a",
+            "detail": "Access management uses bounded catalog messages for uncertain outcomes, preserving recipient data and avoiding automatic resends. Twelve local session tests and Chromium recovery passed. Other consumers remain pending."
+          }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
     },

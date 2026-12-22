@@ -21,15 +21,19 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Offline V5 migration safety gate and impact selection. Previous execution receipts retain their original heads.",
+    "scope": "Access manager outcome verification and recovery. Previous execution receipts retain their original heads.",
     "previousPins": {
-      ".github/workflows/buyer-configuration-boundary.yml": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
+      "app/core/ui-copy.js": "3fddf9f804e563f6fe2997db67db88838755dbcb",
+      "architecture/generated/primary-pages.manifest.json": "ba1f4b18924dcb5c27f154d55626a026c35fd832",
+      "app/access/manage.html": "bf6bc9bd25078bbbc445158d6c2823b41846a0e1"
     },
     "currentPins": {
-      ".github/workflows/buyer-configuration-boundary.yml": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+      "app/core/ui-copy.js": "3fddf9f804e563f6fe2997db67db88838755dbcb",
+      "architecture/generated/primary-pages.manifest.json": "ba1f4b18924dcb5c27f154d55626a026c35fd832",
+      "app/access/manage.html": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597"
     },
-    "sourceCommit": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
-    "validation": "Offline migration, inspection and legacy repair tests passed; existing gate triggers and impact selection verified."
+    "sourceCommit": "1eb81f0a0064e8e072cc9fbdd8e8200011faac9c",
+    "validation": "Synthetic access manager session and Chromium keyboard recovery checks passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -723,7 +727,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "5f05e4c42bdb25ec9588da5012f7ae6404fa29dc"
+          "blobSha": "3fddf9f804e563f6fe2997db67db88838755dbcb"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -792,7 +796,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "34a6c9d3623a5576e5a56ae84966e75686b5a33e"
+          "blobSha": "ba1f4b18924dcb5c27f154d55626a026c35fd832"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1099,7 +1103,7 @@
         },
         {
           "path": "app/access/manage.html",
-          "blobSha": "bf6bc9bd25078bbbc445158d6c2823b41846a0e1"
+          "blobSha": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597"
         },
         {
           "path": "app/config/index.html",
@@ -1217,7 +1221,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "5f05e4c42bdb25ec9588da5012f7ae6404fa29dc"
+          "blobSha": "3fddf9f804e563f6fe2997db67db88838755dbcb"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1401,7 +1405,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "5f05e4c42bdb25ec9588da5012f7ae6404fa29dc"
+          "blobSha": "3fddf9f804e563f6fe2997db67db88838755dbcb"
         },
         {
           "path": "app/core/scene-component.js",
@@ -1704,6 +1708,30 @@
       },
       "sourceCommit": "22383593736cbcc4d7943c5efa348aa3698ec357",
       "validation": "Exact unchanged ARC-13 occurrences and two bounded feedback classifications revalidated; local Chromium Admin and handles checks passed."
+    },
+    {
+      "scope": "Offline V5 migration safety gate and impact selection. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        ".github/workflows/buyer-configuration-boundary.yml": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
+      },
+      "currentPins": {
+        ".github/workflows/buyer-configuration-boundary.yml": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+      },
+      "sourceCommit": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
+      "validation": "Offline migration, inspection and legacy repair tests passed; existing gate triggers and impact selection verified."
+    },
+    {
+      "scope": "Access management uncertain action feedback and session regression tests. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "app/core/ui-copy.js": "5f05e4c42bdb25ec9588da5012f7ae6404fa29dc",
+        "architecture/generated/primary-pages.manifest.json": "34a6c9d3623a5576e5a56ae84966e75686b5a33e"
+      },
+      "currentPins": {
+        "app/core/ui-copy.js": "3fddf9f804e563f6fe2997db67db88838755dbcb",
+        "architecture/generated/primary-pages.manifest.json": "ba1f4b18924dcb5c27f154d55626a026c35fd832"
+      },
+      "sourceCommit": "8dd610da4cc1bc3fd035868d2c3ec10c9be9fdcc",
+      "validation": "Access manager tests pass with synthetic request outcomes; list readback follows uncertain actions."
     }
   ]
 }

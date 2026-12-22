@@ -27,7 +27,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === "DELETE") {
       if (failRevocation) failRevocation = false;
       else grantAvailable = false;
-      response.end(JSON.stringify({}));
+      response.end(JSON.stringify({ ok: true }));
     } else {
       response.end(JSON.stringify({ grants: grantAvailable ? [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] : [] }));
     }
@@ -90,7 +90,8 @@ async function main() {
     await revoke.waitFor();
     await revoke.focus();
     await page.keyboard.press("Space");
-    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("revogar"));
+    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("revoga\u00e7\u00e3o"));
+    await page.waitForFunction(() => document.activeElement === document.querySelector("#grantList button"));
     assert.equal(await revoke.evaluate(el => document.activeElement === el), true, "failed revocation returns focus to the retry button");
     await page.keyboard.press("Space");
     await page.waitForFunction(() => document.querySelector("#grantList").textContent.includes("Nenhum acesso"));
@@ -103,7 +104,7 @@ async function main() {
       if (route.request().method() === "DELETE") {
         await pendingDelete;
         removed = true;
-        await route.fulfill({ json: {} });
+        await route.fulfill({ json: { ok: true } });
       } else {
         await route.fulfill({ json: { grants: removed ? [] : [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] } });
       }
@@ -123,7 +124,7 @@ async function main() {
       if (route.request().method() === "POST") {
         sendAttempts++;
         if (holdSend) await new Promise(resolve => { releaseSend = resolve; });
-        await route.fulfill({ status: sendAttempts === 1 ? 503 : 200, json: {} });
+        await route.fulfill({ status: sendAttempts === 1 ? 503 : 200, json: { ok: true, grantId: "fixture" } });
       } else {
         await route.fulfill({ json: { grants: [] } });
       }
@@ -131,7 +132,7 @@ async function main() {
     await page.locator("#recipient").fill("buyer@example.test");
     await page.locator("#sendButton").focus();
     await page.keyboard.press("Enter");
-    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("Não foi possível enviar"));
+    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("confirmar o envio"));
     assert.equal(await page.locator("#sendButton").evaluate(el => document.activeElement === el), true, "failed send returns focus to retry");
     await page.keyboard.press("Enter");
     await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("Link enviado"));

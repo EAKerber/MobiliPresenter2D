@@ -55,6 +55,8 @@
       sending: "Enviando…",
       sent: "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.",
       unavailable: "O envio ainda não está configurado neste ambiente.",
+      revokeUnconfirmed: "Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.",
+      sendUnconfirmed: "Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.",
       sendFailed: "Não foi possível enviar o link. Verifique o email e tente novamente."
     }),
     accessConfirmation: Object.freeze({
