@@ -33,3 +33,9 @@ No head exato da PR #767 (`6fb713843aa7e65b76cfa12aae1ab34d6bb27014`), o Stone b
 O DoD de DOM-002 pede que novas implementações de apresentação usem uma projeção adequada sem conhecer ou modificar o documento administrativo completo. O código revisado e o teste novo sustentam essa fronteira para o Viewer. Isso **não fecha DOM-002**: DOM-001 continua parcial, a matriz integral de todos os controles Admin e compatibilidades ainda precisa ser reconciliada contra a árvore atual, e as provas locais do Viewer e do Configurador não provam persistência hospedada, Identity, Blob, autorização real ou comportamento de produção.
 
 Próximo recorte: integrar o candidato #767 após os gates aprovados e confirmar o readback; depois reconciliar consumidores remanescentes e as fronteiras hospedadas. Manter DOM-001/DOM-002 parciais sem ampliar o esquema V5.
+
+## Fronteira compartilhada de dependências
+
+O Core resolve os requisitos diretos de uma entidade pela união ordenada dos requisitos da cena e das regras V5, removendo duplicatas. O Configurador usa o mesmo contrato nas ações de inclusão e remoção e na apresentação dos impedimentos. A resolução de visibilidade e as transições continuam no Core.
+
+O teste do Core verifica ordem, deduplicação, isolamento entre entidades e ausência de mutação da entrada. Os testes existentes de eventos e visibilidade continuam cobrindo as transições. A revisão permanece parcial para as demais fronteiras e consumidores.
