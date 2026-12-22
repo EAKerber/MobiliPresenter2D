@@ -4194,9 +4194,14 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
           "detail": "Avisos de alteração de tipo de preço e de autorização de preço no Viewer são informativos enquanto permanecem no rascunho. O teste Chromium V5 verifica ausência de PUT nas mudanças, progresso durante publicação e sucesso somente após readback. Outros consumidores e validação assistiva permanecem separados."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
+          "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
+          "detail": "Erros de pre\u00e7o agora mant\u00eam descri\u00e7\u00e3o pr\u00f3pria por campo, preservando descri\u00e7\u00f5es existentes e evitando que avisos de rascunho substituam a mensagem associada. Chromium local confirmou erro, aviso independente e recupera\u00e7\u00e3o sem grava\u00e7\u00e3o."
         }
       ],
-      "nextAction": "Mapear os demais consumidores de feedback por finalidade, urgência, anúncio e recuperação. Preservar a distinção entre status do editor e alerta de carga; validar os demais contextos antes de compartilhar estilos."
+      "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
     },
     {
       "order": 64,
@@ -4706,9 +4711,14 @@
           "source": "Product PR #1273; main keyboard and mobile browser runs 51100418325, 51100418263",
           "sha": "cad2fbbe5f006f8ca44638e4fe42dce650e956ab",
           "detail": "Keyboard selection and focus assertions plus PiP state and accessibility labels passed on the integrated main tree. Automated browser checks do not replace the outstanding real assistive-technology review."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
+          "detail": "Chromium local verificou descri\u00e7\u00e3o espec\u00edfica do erro de pre\u00e7o e sua remo\u00e7\u00e3o ap\u00f3s corre\u00e7\u00e3o. A revis\u00e3o com tecnologia assistiva continua separada."
         }
       ],
-      "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
+      "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
     },
     {
       "order": 72,
@@ -5430,9 +5440,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #506, gate de preço em development",
@@ -5523,9 +5533,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
           "sha": "d033d745db80d674e86944ca6d9634b0c270dfd8",
           "detail": "Deploy 6b2aaefed8353315d0df4378: marcador V5 e SHA conferidos. Admin autenticado ativou pre\u00e7os, publicou, recarregou e confirmou ON. Proje\u00e7\u00e3o negociada 0.2 retornou sete pre\u00e7os positivos, Viewer exibiu valor base. OFF publicado e recarregado, proje\u00e7\u00e3o voltou a 0.1 sem pre\u00e7os e Viewer n\u00e3o exibiu valor. Nenhuma grava\u00e7\u00e3o em produ\u00e7\u00e3o. Sess\u00e3o tempor\u00e1ria positiva permanece separada."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1284; https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
+          "sha": "105fc6716393732afd839eb5439dc806281a5586",
+          "detail": "Main publicado no Netlify em 105fc671. Testes de allowlist, proje\u00e7\u00e3o, autoriza\u00e7\u00e3o e apresenta\u00e7\u00e3o de pre\u00e7os passaram localmente; os arquivos centrais de proje\u00e7\u00e3o e Viewer s\u00e3o iguais aos de development. Preview #1283 comprovou ON/OFF com Admin autenticado e Viewer. O ID trata de cobertura de testes e dispensa aprova\u00e7\u00e3o visual pr\u00f3pria; sess\u00e3o Buyer tempor\u00e1ria permanece em DOM-011."
         }
       ],
-      "nextAction": "Preservar o ciclo hospedado em preview isolado. A sess\u00e3o tempor\u00e1ria positiva e a promo\u00e7\u00e3o aplic\u00e1vel ainda precisam de comprova\u00e7\u00e3o pr\u00f3pria."
+      "nextAction": "Cobertura da proje\u00e7\u00e3o e pre\u00e7os integrada nas duas vers\u00f5es. Manter a sess\u00e3o Buyer tempor\u00e1ria positiva em DOM-011."
     },
     {
       "order": 82,
@@ -7615,9 +7630,14 @@
           "source": "tests/configurator-static-copy.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "fca9f5543dccc6c8bfb825c9d917e24da83d644b",
           "detail": "Nomes acess\u00edveis, t\u00edtulos dos controles da mini-cena e texto alternativo do cen\u00e1rio inicial usam o cat\u00e1logo, com fallback no HTML. A atualiza\u00e7\u00e3o din\u00e2mica dos controles continua respons\u00e1vel pelos estados posteriores."
+        },
+        {
+          "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+          "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
+          "detail": "A associa\u00e7\u00e3o de erro usa a mensagem de valida\u00e7\u00e3o do cat\u00e1logo e mant\u00e9m refer\u00eancias como identificadores. Ocorr\u00eancias preservadas foram reconciliadas por linha e express\u00e3o id\u00eanticas; a associa\u00e7\u00e3o antiga foi retirada."
         }
       ],
-      "nextAction": "Manter a cobertura deste recorte e continuar a revis\u00e3o dos demais consumidores e da homologa\u00e7\u00e3o pendente."
+      "nextAction": "Continuar a revis\u00e3o dos consumidores do Admin e Configurador por origem."
     },
     {
       "order": 107,
@@ -7926,9 +7946,14 @@
           "source": "tests/configurator-static-copy.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "fca9f5543dccc6c8bfb825c9d917e24da83d644b",
           "detail": "A revis\u00e3o das ocorr\u00eancias do HTML e do vinculador est\u00e1tico do Configurador foi reconciliada com os novos blobs e hashes. A classifica\u00e7\u00e3o global permanece parcial."
+        },
+        {
+          "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+          "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
+          "detail": "Invent\u00e1rio regenerado e dez overlays validados ap\u00f3s a altera\u00e7\u00e3o do Admin. Duas ocorr\u00eancias novas foram classificadas e a refer\u00eancia antiga ao status compartilhado foi retirada. A cobertura global permanece parcial."
         }
       ],
-      "nextAction": "Manter a cobertura deste recorte e continuar a revis\u00e3o dos demais consumidores e da homologa\u00e7\u00e3o pendente."
+      "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."
     },
     {
       "order": 110,
