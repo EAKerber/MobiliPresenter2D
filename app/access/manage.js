@@ -62,6 +62,7 @@ async function refreshGrants() {
   const request = ++grantsRevision;
   const isCurrent = () => session === authRevision && request === grantsRevision && !managerPanel.hidden;
   grantList.replaceChildren();
+  byId("grantsLoadStatus").replaceChildren();
   try {
     const { grants } = await api("/api/access/grants");
     if (!isCurrent()) return;
@@ -101,7 +102,7 @@ async function refreshGrants() {
         revoke.addEventListener("click", async () => {
           if (managerPanel.hidden || pendingRevocations.has(grant.id)) return;
           const session = authRevision;
-          const action = { button: revoke };
+          const action = { button: revoke, hadFocus: document.activeElement === revoke, completed: false };
           pendingRevocations.set(grant.id, action);
           revoke.disabled = true;
           try {
@@ -112,6 +113,7 @@ async function refreshGrants() {
             if (session !== authRevision) return;
             pendingRevocations.delete(grant.id);
             await refreshGrants();
+            action.completed = true;
           } catch {
             if (session !== authRevision) return;
             managerStatus.textContent = accessCopy("revokeFailed", "Não foi possível revogar agora. Tente novamente.");
@@ -119,6 +121,10 @@ async function refreshGrants() {
             if (pendingRevocations.get(grant.id) === action) {
               pendingRevocations.delete(grant.id);
               action.button.disabled = false;
+            }
+            if (session === authRevision && action.hadFocus &&
+                [document.body, revoke, action.button].includes(document.activeElement)) {
+              (action.completed ? byId("refreshButton") : action.button).focus();
             }
           }
         });
@@ -128,7 +134,7 @@ async function refreshGrants() {
     });
   } catch {
     if (!isCurrent()) return;
-    managerStatus.textContent = accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
+    byId("grantsLoadStatus").textContent = accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
   }
 }
 

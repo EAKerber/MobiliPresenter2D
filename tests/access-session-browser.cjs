@@ -7,8 +7,32 @@ const { chromium } = require("playwright");
 const accessScript = fs.readFileSync(path.join(__dirname, "../app/access/access.js"), "utf8");
 const token = "synthetic-one-time-grant-token";
 const redemptionBodies = [];
+const managerScript = fs.readFileSync(path.join(__dirname, "../app/access/manage.js"), "utf8").replace(/^import[^\n]+\n/, "");
+let grantAvailable = true;
+let failRevocation = true;
 const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
+  if (url.pathname === "/manager-fixture/") {
+    response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
+    response.end('<!doctype html><html><body><section id="loginPanel"><form id="loginForm"></form><input id="email"><input id="password"></section><section id="deniedPanel"></section><section id="managerPanel"><form id="grantForm"><input id="recipient"><button id="sendButton">Enviar</button></form><p id="managerStatus" role="status"></p><button id="refreshButton">Atualizar</button><p id="grantsLoadStatus" role="alert"></p><ul id="grantList"></ul></section><p id="loginStatus"></p><script>window.getUser=async()=>({roles:["admin"]});window.onAuthChange=()=>{};window.login=async()=>{};</script><script src="/manager-fixture.js"></script></body></html>');
+    return;
+  }
+  if (url.pathname === "/manager-fixture.js") {
+    response.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+    response.end(managerScript);
+    return;
+  }
+  if (url.pathname === "/api/access/grants") {
+    response.writeHead(request.method === "DELETE" && failRevocation ? 503 : 200, { "Content-Type": "application/json" });
+    if (request.method === "DELETE") {
+      if (failRevocation) failRevocation = false;
+      else grantAvailable = false;
+      response.end(JSON.stringify({}));
+    } else {
+      response.end(JSON.stringify({ grants: grantAvailable ? [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] : [] }));
+    }
+    return;
+  }
   if (url.pathname === "/access/") {
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
     response.end(`<!doctype html><html><body><p id="accessStatus"></p><button id="confirmAccess" hidden>Confirmar acesso</button><script src="/access.js"></script></body></html>`);
@@ -61,7 +85,38 @@ async function main() {
     await page.waitForURL("**/config/");
     assert.deepEqual(redemptionBodies, [{ token }], "the token is sent only to the same-origin redemption endpoint");
     assert.equal(new URL(page.url()).hash, "");
-    console.log("access invitation token-free browser state: PASS");
+    await page.goto("http://127.0.0.1:" + address.port + "/manager-fixture/");
+    const revoke = page.locator("#grantList button");
+    await revoke.waitFor();
+    await revoke.focus();
+    await page.keyboard.press("Space");
+    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("revogar"));
+    assert.equal(await revoke.evaluate(el => document.activeElement === el), true, "failed revocation returns focus to the retry button");
+    await page.keyboard.press("Space");
+    await page.waitForFunction(() => document.querySelector("#grantList").textContent.includes("Nenhum acesso"));
+    assert.equal(await page.locator("#refreshButton").evaluate(el => document.activeElement === el), true, "successful revocation returns focus to refresh");
+    let releaseDelete;
+    const pendingDelete = new Promise(resolve => { releaseDelete = resolve; });
+    let removed = false;
+    await page.route("**/api/access/grants", async route => {
+      if (route.request().method() === "DELETE") {
+        await pendingDelete;
+        removed = true;
+        await route.fulfill({ json: {} });
+      } else {
+        await route.fulfill({ json: { grants: removed ? [] : [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] } });
+      }
+    });
+    await page.goto("http://127.0.0.1:" + address.port + "/manager-fixture/");
+    const nextRevoke = page.locator("#grantList button");
+    await nextRevoke.focus();
+    await page.keyboard.press("Space");
+    await page.locator("#recipient").focus();
+    releaseDelete();
+    await page.waitForFunction(() => document.querySelector("#grantList").textContent.includes("Nenhum acesso"));
+    assert.equal(await page.locator("#recipient").evaluate(el => document.activeElement === el), true, "revocation does not steal focus moved during the request");
+    await page.unroute("**/api/access/grants");
+    console.log("access invitation and manager keyboard browser state: PASS");
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));
