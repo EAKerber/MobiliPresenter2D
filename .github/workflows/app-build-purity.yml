@@ -46,6 +46,8 @@ jobs:
       - name: Test current app without historical rematerialization
         working-directory: app
         run: npm test
+      - name: Verify Configurator copy and accessible shell contracts
+        run: node --test tests/configurator-copy-contract.test.cjs tests/configurator-static-copy.test.cjs
       - name: Verify tests do not rewrite tracked app sources
         run: |
           set -euo pipefail
