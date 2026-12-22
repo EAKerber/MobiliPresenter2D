@@ -49,8 +49,8 @@
   let initialStateApplied = false;
 
   function amountPricingCents(role, id) {
-    const rule = pricingRules?.roles?.[role]?.[id];
-    return rule?.type === "amount" && Number.isSafeInteger(rule.cents) ? rule.cents : 0;
+    const rule = pricing.amountRule(pricingRules, role, id);
+    return rule?.cents ?? null;
   }
 
   function handleFrontTotal() {
@@ -309,7 +309,7 @@
     const expectedSectionIds = new Set(plan.groups.flatMap((group) => group.sections.map((section) => section.id)));
     const allSectionElements = [...grid.querySelectorAll("[data-keyboard-section]")];
     const sectionSlots = [...grid.querySelectorAll("[data-flow-section-slot]")];
-
+    if (shellById.size !== shells.length) return duplicateGroupBindingErrors(shells, stageId);
     allSectionElements.forEach((element) => {
       const expected = expectedSectionIds.has(element.dataset.keyboardSection);
       if (!expected && element.dataset.flowGeneratedSection === "true") {
@@ -825,7 +825,7 @@
       const value = amountPricingCents("handleChoiceTotal", handle.id);
       const fronts = handleFrontTotal();
       const perFront = value && fronts ? [...new Set(pricing.distributeCents(value, fronts))].sort((a, b) => a - b).map(formatCurrency).join(" – ") : "";
-      description.textContent = value
+      if (value === null) description.textContent = handle.description + " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração"); else description.textContent = value
         ? formatDetailCopy(uiCopy("configurator.controls.handlePrice", "{description} · {perFront} por frente; {total} no conjunto completo."), { description: handle.description, perFront, total: formatCurrency(value) })
         : handle.description;
       copy.append(label, description);
@@ -856,7 +856,7 @@
       title.textContent = stone.label;
       const description = document.createElement("small");
       const value = amountPricingCents("globalAdjustment", stone.id);
-      description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : uiCopy("configurator.controls.stoneNoExtra", " · sem adicional."));
+      if (value === null) description.textContent = stone.description + " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração"); else description.textContent = stone.description + (value ? " · +" + formatCurrency(value) : uiCopy("configurator.controls.stoneNoExtra", " · sem adicional."));
       button.append(swatch, title, description);
       stonePackageOptions.append(button);
     });
@@ -891,7 +891,7 @@
       title.textContent = service.title;
       const description = document.createElement("small");
       const value = amountPricingCents("globalAdjustment", service.id);
-      description.textContent = service.description + (value ? " · +" + formatCurrency(value) : "");
+      description.textContent = service.description + (value === null ? " · " + uiCopy("configurator.moduleDetail.pending", "Em configuração") : value ? " · +" + formatCurrency(value) : "");
       copy.append(title, description);
       card.append(input, copy);
       servicesChecklist.append(card);
@@ -1059,7 +1059,7 @@
     const image = document.createElement("img");
     image.className = "module-detail__focus-image";
     image.src = configuredObjectAssets[entity.id]?.detailImageAsset || entity.asset;
-    image.alt = `Recorte isolado de ${product.title}`;
+    image.alt = formatDetailCopy(uiCopy("configurator.moduleDetail.focusAria", "Recorte isolado de {title}"), { title: product.title });
     image.draggable = false;
     image.style.width = `${(scene.canvas.width / bounds.width) * 100}%`;
     image.style.left = `${-(bounds.x / bounds.width) * 100}%`;
@@ -2779,6 +2779,20 @@
     if (transition && !transition.ready) return;
     refreshMobileSceneDock.profileTransition = null;
     refreshMobileSceneDock();
+  }
+
+  function duplicateGroupBindingErrors(shells, stageId) {
+    const seen = new Set();
+    const duplicates = new Set();
+    shells.forEach((shell) => {
+      const id = shell.dataset.flowGroupShell;
+      if (seen.has(id)) duplicates.add(id);
+      seen.add(id);
+    });
+    return [...duplicates].map((groupId) => ({
+      code: "duplicate-group-binding", stageId, groupId,
+      message: `multiple renderer groups: ${stageId}/${groupId}`
+    }));
   }
 
   function dimensionConfigurationChanges(applied) {

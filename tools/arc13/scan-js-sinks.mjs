@@ -412,6 +412,7 @@ const knownCatalogSourcePaths = new Map([
       ["selectAria",1413,"call:setAttribute","formatDetailCopy(isVisible\n      ? uiCopy(\"configurator.moduleDetail.deselectAria\", \"Desselecionar {label}\")\n      : uiCopy(\"configurator.moduleDetail.selectAria\", \"Selecionar {label}\"), { label: entity.label })"],
       ["selectedLabel",1417,"property:textContent","isVisible ? uiCopy(\"configurator.moduleDetail.selectedLabel\", \"Selecionado\") : uiCopy(\"configurator.moduleDetail.select\", \"Selecionar\")"],
       ["select",1417,"property:textContent","isVisible ? uiCopy(\"configurator.moduleDetail.selectedLabel\", \"Selecionado\") : uiCopy(\"configurator.moduleDetail.select\", \"Selecionar\")"],
+      ["focusAria",1062,"property:alt","formatDetailCopy(uiCopy(\"configurator.moduleDetail.focusAria\", \"Recorte isolado de {title}\"), { title: product.title })"],
       ["emptyScene",1467,"property:textContent","uiCopy(\"configurator.moduleDetail.emptyScene\", \"Selecione um módulo na cena para abrir sua ficha.\")"],
       ["selected",1474,"property:textContent","formatDetailCopy(uiCopy(\"configurator.moduleDetail.selected\", \"Ficha selecionada: {title}\"), { title: product.title })"],
       ["dimensionWidth",1538,"property:textContent","` · ${product.configurationNote}`"],
