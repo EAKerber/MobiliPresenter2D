@@ -6597,9 +6597,14 @@
           "source": "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json; app/app.js; tests/configurator-copy-contract.test.cjs",
           "sha": "9df6e9491333487fcd5ff8cdd13501160a843109",
           "detail": "Revisão local de 167 ocorrências do runtime do Configurador, com 158 classificadas e 9 entradas de fluxo genérico retidas. O valor persistente usa nós de texto para rótulos autorados. Contratos locais passaram. A cobertura é restrita a app/app.js e a homologação em development ainda depende dos gates da PR."
+        },
+        {
+          "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json; tests/arc13-residual-consumers.test.cjs",
+          "sha": "a25c9684a3843c95d9bc1082f8a0ca5e328edb0f",
+          "detail": "O inventário local atual contém 1.079 ocorrências com disposição, sendo 1.054 revisadas e 25 retidas após considerar correções anteriores. A revisão preserva fontes e consumidores. A cobertura de classificação não comprova extração ou tradução integral."
         }
       ],
-      "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
+      "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
     },
     {
       "order": 102,
@@ -7489,7 +7494,7 @@
       "title": "Fechar cobertura integral ARC-13 por classificação",
       "chapter": "V",
       "priority": "P1",
-      "planState": "not_started",
+      "planState": "in_progress",
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
@@ -7531,9 +7536,14 @@
           "source": "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json; app/app.js; tests/configurator-copy-contract.test.cjs",
           "sha": "9df6e9491333487fcd5ff8cdd13501160a843109",
           "detail": "Revisão local de 167 ocorrências do runtime do Configurador, com 158 classificadas e 9 entradas de fluxo genérico retidas. O valor persistente usa nós de texto para rótulos autorados. Contratos locais passaram. A cobertura é restrita a app/app.js e a homologação em development ainda depende dos gates da PR."
+        },
+        {
+          "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json; tests/arc13-residual-consumers.test.cjs",
+          "sha": "a25c9684a3843c95d9bc1082f8a0ca5e328edb0f",
+          "detail": "O inventário local atual contém 1.079 ocorrências com disposição, sendo 1.054 revisadas e 25 retidas após considerar correções anteriores. A revisão preserva fontes e consumidores. A cobertura de classificação não comprova extração ou tradução integral."
         }
       ],
-      "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
+      "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
     },
     {
       "order": 110,

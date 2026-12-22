@@ -1,0 +1,16 @@
+{
+  "schema": "ARC13ResidualConsumersReview/1",
+  "scope": "Remaining occurrences in the current inventory after existing reviewed overlays. Generic helpers are held. Source ownership and route boundaries remain distinct.",
+  "rules": {
+    "aria-accessibility": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source.",
+    "catalog-commercial": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting.",
+    "decorative-symbol": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels.",
+    "editorial-seo": "Published page metadata or editorial text from the public copy model. Maintain editorial ownership.",
+    "identifier-or-reference": "An internal element relationship or attribute reference. Preserve the exact identifier.",
+    "system-message": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors.",
+    "ui-visible": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer.",
+    "unknown": "The generic helper accepts caller-supplied values. A complete origin-to-consumer review remains necessary.",
+    "user-or-sensitive-data": "The recipient email is private user data. Render as text only and never translate or log it."
+  },
+  "limits": "This is a source-level classification, not proof of complete localization or hosted behavior. Static text still requires extraction where indicated by LOC-004/006."
+}
