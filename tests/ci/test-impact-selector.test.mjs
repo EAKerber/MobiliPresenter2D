@@ -908,3 +908,16 @@ test('register-only changes do not select unrelated pricing and unknown paths st
   assert.deepEqual(ids(unknown), allBundleIds);
   assert.deepEqual(unknown.unknownPaths, ['app/unclassified-new-consumer.js']);
 });
+
+
+test('MD-002 matrix changes reach their exact-source validation on PRs and development pushes', () => {
+  const workflowPath = '.github/workflows/development-test-impact-plan.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const matrix = 'docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json';
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes(matrix), eventName + ' must validate matrix-only changes');
+  }
+  assert(workflow.commands.some(route =>
+    route.command.includes('node --test tests/md002-arc-obligation-matrix.test.mjs') && route.jobId === 'inventory'));
+});
