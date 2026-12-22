@@ -34,6 +34,8 @@ on:
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json'
       - 'tools/arc13/validate-reviewed-dispositions.py'
+      - 'docs/architecture/arc13/loc002-public-catalog-authority-*.json'
+      - 'tests/arc13-public-copy-authority.test.mjs'
       - 'docs/architecture/arc13/loc002-ui-control-copy-2026-11-22.json'
       - 'scripts/compile-primary-pages.mjs'
       - 'tools/arc13/package.json'
@@ -82,6 +84,8 @@ on:
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json'
       - 'docs/architecture/arc13/loc006-admin-runtime-role-correction-reviewed-overlay-2026-11-30.json'
       - 'tools/arc13/validate-reviewed-dispositions.py'
+      - 'docs/architecture/arc13/loc002-public-catalog-authority-*.json'
+      - 'tests/arc13-public-copy-authority.test.mjs'
       - 'docs/architecture/arc13/loc002-ui-control-copy-2026-11-22.json'
       - 'scripts/compile-primary-pages.mjs'
       - 'tools/arc13/package.json'
@@ -134,6 +138,10 @@ jobs:
         run: git ls-files --error-unmatch architecture/arc13/ui-text-candidates.json
       - name: Regenerate the candidate inventory
         run: npm run inventory --prefix tools/arc13
+      - name: Validate public catalog authority review
+        run: |
+          python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json
+          node --test tests/arc13-public-copy-authority.test.mjs
       - name: Validate bounded reviewed dispositions against the generated inventory and pinned source
         run: |
           python tools/arc13/validate-reviewed-dispositions.py --overlay docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json

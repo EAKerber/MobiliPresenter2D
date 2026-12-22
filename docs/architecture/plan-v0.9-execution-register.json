@@ -6552,6 +6552,11 @@
           "source": "Product PR #1024; Netlify production 6b2507ef54355cb068f3d686",
           "sha": "0ba6644d69671fea27ae4a528979ed1ff8b30756",
           "detail": "Selective main promotion of #1022/#1023 Configurator visualization, controls and feedback copy. Exact head c3e0f2a passed 16 applicable checks, four skipped; production deploy READY and public home/API readback 200. Full localization remains partial."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
+          "detail": "Reviewed 344 catalog-authored occurrences across the four compiled public pages against 293 exact catalog keys. Distinguishes editorial, interface, accessibility and system text. Unmapped and runtime occurrences remain outside this review."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -6688,6 +6693,11 @@
           "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
           "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
           "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
+          "detail": "The public-page catalog provenance and exact generated occurrence dispositions are checked against the authored sources. This adds classification proof to the existing extraction; other static families remain open."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7312,6 +7322,11 @@
           "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
           "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
           "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
+          "detail": "The bounded public catalog test checks each occurrence, its source key and value, and its reviewed function. It does not establish complete localization or alternate-locale coverage."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7431,6 +7446,11 @@
           "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
           "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
           "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-public-catalog-authority-reviewed-overlay-2026-12-22.json",
+          "sha": "071c7e644b55c22eda3735480f0fa3a22bf88a21",
+          "detail": "The reviewed overlay covers 344 exact public catalog occurrences. Remaining generated candidates and dynamic consumers still require classification."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
