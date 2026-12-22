@@ -74,12 +74,17 @@ test("pricing validation messages come only from the fixed catalog", () => {
   };
   vm.runInNewContext(source.slice(a, b) + "; Object.assign(globalThis, {pricingInputError, applyPricingInput});", ctx);
   const attrs = new Map();
+  const note = { textContent: "", hidden: true };
+  attrs.set("aria-describedby", "existing-help");
   const input = { value: "", valueAsNumber: 12.34, validity: { valid: false },
-    dataset: { priceType: "percentage", priceRole: "base", priceId: "a" },
+    dataset: { priceType: "percentage", priceRole: "base", priceId: "a", priceErrorId: "field-error" },
+    ownerDocument: { getElementById: id => id === "field-error" ? note : null },
     setAttribute: (k, v) => attrs.set(k, v), getAttribute: k => attrs.get(k),
     removeAttribute: k => attrs.delete(k) };
   assert.equal(ctx.applyPricingInput(input), "Percentual inválido");
   assert.equal(attrs.get("aria-invalid"), "true");
+  assert.equal(attrs.get("aria-describedby"), "existing-help field-error");
+  assert.deepEqual(note, { textContent: "Percentual inválido", hidden: false });
   input.dataset.priceType = "amount";
   assert.equal(ctx.applyPricingInput(input), "Valor inválido");
   input.value = "12.34"; input.validity.valid = true;
@@ -89,6 +94,8 @@ test("pricing validation messages come only from the fixed catalog", () => {
   assert.equal(ctx.applyPricingInput(input), "");
   assert.equal(ctx.model.pricing.roles.base.a.cents, 1234);
   assert.equal(attrs.has("aria-invalid"), false);
+  assert.equal(attrs.get("aria-describedby"), "existing-help");
+  assert.deepEqual(note, { textContent: "", hidden: true });
   assert.equal((source.match(/const error = applyPricingInput\(input\)/g) || []).length, 2);
 });
 
