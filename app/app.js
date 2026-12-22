@@ -2303,7 +2303,7 @@
     };
   }
 
-  function syncLayerVisibility() {
+  function syncConfigurationState() {
     const effectiveState = eventAdjustedState();
     const resolved = visibility.resolveVisibility(scene, effectiveState);
     scene.entities.forEach((entity) => {
@@ -2820,6 +2820,36 @@
       uiCopy("configurator.moduleDetail.dimensionRule", "{changes} pela regra de configuração."),
       { changes: changes[0].toLocaleUpperCase("pt-BR") + changes.slice(1) }
     );
+  }
+
+  function syncLayerVisibility() {
+    const focus = captureRebuiltControlFocus();
+    syncConfigurationState();
+    restoreRebuiltControlFocus(focus);
+  }
+
+  function captureRebuiltControlFocus() {
+    const element = document.activeElement;
+    const controls = [
+      ["#finishSwatches [data-finish-id]", ["data-finish-id"]],
+      ["#moduleDetail [data-local-finish-id]", ["data-local-finish-id", "data-local-finish-module"]],
+      ["#stonePackageOptions [data-stone-package-id]", ["data-stone-package-id"]],
+      ["#servicesChecklist [data-global-service-id]", ["data-global-service-id"]]
+    ];
+    const match = controls.find(([selector]) => element?.matches(selector));
+    if (!match) return null;
+    const [selector, attributes] = match;
+    return { element, selector, attributes: attributes.map(name => [name, element.getAttribute(name)]) };
+  }
+
+  function restoreRebuiltControlFocus(focus) {
+    if (!focus || focus.element.isConnected || document.activeElement !== document.body) return;
+    const replacement = [...document.querySelectorAll(focus.selector)].find(element =>
+      focus.attributes.every(([name, value]) => element.getAttribute(name) === value)
+    );
+    if (replacement && !replacement.disabled && replacement.getClientRects().length) {
+      replacement.focus({ preventScroll: true });
+    }
   }
 
 })(window);

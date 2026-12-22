@@ -5793,9 +5793,14 @@
           "source": "app/styles.css; tests/keyboard-browser.cjs",
           "sha": "22d9cfe8247ed3363562b138747cb96b74c9be0f",
           "detail": "O Configurador distingue foco de seleção nos hotspots com contorno e fundo local, acima do quadro selecionado. Chromium local confirmou foco visível nos temas claro e escuro. O teste de teclado existente verifica o estilo computado. O Viewer mantém sua variante contextual."
+        },
+        {
+          "source": "app/app.js; tests/buyer-v5-browser.cjs",
+          "sha": "d99a8fbf793d1e73f4dc6380df5a5697fb335149",
+          "detail": "O Configurador preserva o foco de teclado ao reconstruir controles de acabamento global e local, pedra e serviços. O teste local com V5 sintética reproduziu a perda de foco global antes da correção e verificou os controles depois, incluindo puxadores. A seleção mantém seu escopo. A homologação visual e assistiva dos demais contextos permanece separada."
         }
       ],
-      "nextAction": "Ampliar a verificação dos componentes restantes por contrato e perfil, preservando as regras de negócio. Promover a prova CSSOM seletivamente após o gate do head."
+      "nextAction": "Verificar os componentes e perfis ainda sem prova contextual de apresentação, incluindo estados desabilitados e transições. Preservar escolhas, persistência e preço; promover a prova CSSOM seletivamente após o gate do head."
     },
     {
       "order": 90,
