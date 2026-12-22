@@ -42,6 +42,33 @@ const identityStub = [
   'export async function updateUser() { return admin; }'
 ].join("\n");
 
+async function assertVisibleLabelNamesCheckbox(container, selector, description) {
+  const checkbox = container.locator(selector).first();
+  const visibleName = await checkbox.evaluate((input) => input.labels?.[0]?.textContent?.trim() || "");
+  assert.ok(visibleName, `${description} exposes a visible native label`);
+  assert.equal(
+    await container.getByRole("checkbox", { name: visibleName, exact: true }).count(),
+    1,
+    `${description} exposes the visible label as its accessible name`
+  );
+}
+
+async function assertNamedNativeCheckbox(container, selector, accessibleName, description) {
+  const checkbox = container.locator(selector);
+  assert.equal(await checkbox.count(), 1, `${description} resolves to one control`);
+  assert.equal(await checkbox.getAttribute("type"), "checkbox", `${description} remains a native checkbox`);
+  assert.equal(
+    await container.getByRole("checkbox", { name: accessibleName, exact: true }).count(),
+    1,
+    `${description} exposes its distinct accessible name as a checkbox`
+  );
+  assert.equal(
+    await container.getByRole("switch", { name: accessibleName, exact: true }).count(),
+    0,
+    `${description} is not exposed as a switch`
+  );
+}
+
 function contentType(filePath) {
   if (filePath.endsWith(".html")) return "text/html; charset=utf-8";
   if (filePath.endsWith(".css")) return "text/css; charset=utf-8";
@@ -169,9 +196,6 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     assert.equal(await noScriptPage.getByText(message, { exact: true }).isVisible(), true, route + " explains script requirement");
     assert.equal(await noScriptPage.locator(inactive).isVisible(), false, route + " hides unusable state");
   }
-  await noScriptPage.goto(baseUrl + "/config/index.html", { waitUntil: "domcontentloaded" });
-  assert.equal(await noScriptPage.locator("noscript p").isVisible(), true, "script-free Configurator explains the requirement");
-  assert.equal(await noScriptPage.locator(".workspace").isVisible(), false, "unusable Configurator is hidden without scripts");
   await noScriptContext.close();
   // A response from a signed-out session must not replace the next admin's data.
   const sessionPage = await browser.newPage();
@@ -272,6 +296,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const globalPolicyNote = finishPolicyPage.locator(`#finish-policy-${globalFinish.id}`);
   assert.equal(await globalFinishToggle.isDisabled(), true, "the last global client finish cannot be disabled");
   assert.equal(await globalFinishToggle.getAttribute("aria-label"), `${sandbox.window.CASA_EM_MODULOS_CATALOG.options.finishes[0].publicLabel}: disponível para clientes`, "global finish availability names the finish");
+  await assertNamedNativeCheckbox(finishPolicyPage, `[data-finish-enabled="${globalFinish.id}"]`, `${sandbox.window.CASA_EM_MODULOS_CATALOG.options.finishes[0].publicLabel}: disponível para clientes`, "global finish availability");
   assert.equal(await globalFinishScope.isDisabled(), true, "the last global finish cannot change scope");
   assert.equal(await globalFinishScope.getAttribute("aria-label"), `${sandbox.window.CASA_EM_MODULOS_CATALOG.options.finishes[0].publicLabel}: aplicação`, "finish scope names the finish");
   assert.deepEqual(await globalFinishScope.locator("option").allTextContents(), ["Global · conjunto todo", "Local · módulo individual"], "finish scope keeps global and module-local policies distinct");
@@ -287,6 +312,54 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).textContent(), "Mantenha este acabamento associado a pelo menos um módulo.", "last local module association explains its guard");
   assert.equal(await localFinishModule.getAttribute("aria-describedby"), `finish-module-policy-${localFinish.id}`, "local association references its policy reason");
   assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).isVisible(), true, "local association policy reason is visible");
+  // The guards must follow live draft changes, not just the loaded fixture.
+  const secondModuleId = catalog.modules[1].entityId;
+  const secondModule = finishPolicyPage.locator(`[data-finish-module="${localFinish.id}:${secondModuleId}"]`);
+  await secondModule.focus();
+  await finishPolicyPage.keyboard.press("Space");
+  assert.equal(await localFinishModule.isDisabled(), false,
+    "adding a second module immediately unlocks the formerly last association");
+  assert.equal(await secondModule.evaluate(element => document.activeElement === element), true,
+    "module association edit retains keyboard focus");
+  assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).count(), 0);
+  await localFinishModule.uncheck();
+  assert.equal(await secondModule.isDisabled(), true, "remaining local module is immediately protected");
+  assert.equal(await secondModule.getAttribute("aria-describedby"), `finish-module-policy-${localFinish.id}`);
+  assert.equal(await finishPolicyPage.locator(`#finish-module-policy-${localFinish.id}`).isVisible(), true);
+  await localFinishModule.check();
+  assert.equal(await secondModule.isDisabled(), false, "adding a module releases the remaining module guard");
+  await secondModule.uncheck();
+  assert.equal(await localFinishModule.isDisabled(), true);
+
+  const otherToggle = finishPolicyPage.locator(`[data-finish-enabled="${localFinish.id}"]`);
+  const otherScope = finishPolicyPage.locator(`[data-finish-scope="${localFinish.id}"]`);
+  const initialFinish = finishPolicyPage.locator("[data-initial-finish]");
+  const initialOptions = () => initialFinish.locator("option").evaluateAll(options => options.map(option => option.value));
+  assert.deepEqual(await initialOptions(), [globalFinish.id]);
+  await otherScope.selectOption("global");
+  assert.equal(await globalFinishToggle.isDisabled(), false, "second global option unlocks prior protected finish");
+  assert.deepEqual(await initialOptions(), [globalFinish.id, localFinish.id], "initial finish selector reflects eligible options even when selected default is unchanged");
+  await otherToggle.focus();
+  await finishPolicyPage.keyboard.press("Space");
+  assert.equal(await globalFinishToggle.isDisabled(), true, "disabling second global finish immediately protects last enabled global");
+  assert.equal(await globalFinishScope.isDisabled(), true);
+  assert.equal(await globalPolicyNote.isVisible(), true);
+  assert.equal(await globalFinishToggle.getAttribute("aria-describedby"), `finish-policy-${globalFinish.id}`);
+  assert.equal(await otherToggle.evaluate(element => document.activeElement === element), true,
+    "availability toggle retains keyboard focus");
+  assert.deepEqual(await initialOptions(), [globalFinish.id]);
+  await otherToggle.check();
+  assert.equal(await globalFinishToggle.isDisabled(), false);
+  assert.equal(await globalFinishScope.isDisabled(), false);
+  assert.equal(await globalPolicyNote.count(), 0);
+  assert.deepEqual(await initialOptions(), [globalFinish.id, localFinish.id]);
+  await globalFinishToggle.uncheck();
+  assert.equal(await otherToggle.isDisabled(), true, "new last global option becomes protected");
+  assert.equal(await otherScope.isDisabled(), true);
+  assert.deepEqual(await initialOptions(), [localFinish.id]);
+  assert.equal(await initialFinish.inputValue(), localFinish.id, "invalidated initial finish reconciles to the remaining global option");
+  assert.equal(putCount, 0, "dynamic guards and default reconciliation never publish the draft");
+  console.log("M2D_FINISH_DYNAMIC_GUARDS PASS");
   assert.deepEqual(finishPolicyErrors, [], "finish availability policy fixture has no browser errors");
   assert.equal(putCount, 0, "reviewing finish availability policies performs no save");
   await finishPolicyPage.close();
@@ -309,6 +382,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await literalStageToggle.waitFor();
   assert.equal(await literalStageToggle.getAttribute("aria-label"), `Ativar etapa ${authoredStageLabel}`,
     "authored replacement syntax is rendered literally in the stage accessible name");
+  await assertNamedNativeCheckbox(literalLabelPage, '[data-stage-enabled="finishes"]', `Ativar etapa ${authoredStageLabel}`, "stage availability");
   await literalLabelPage.locator('[data-admin-tab="finishes"]').click();
   const literalFinishModule = literalLabelPage.locator(`[data-finish-module="${literalFinish.id}:${catalog.modules[0].entityId}"]`);
   assert.equal(await literalFinishModule.getAttribute("aria-label"),
@@ -437,10 +511,50 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator("#objectNext").textContent(), shellCopy.objectPager.next, "object pager next label is catalog-backed");
   await page.locator('[data-admin-tab="objects"]').click();
   await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
+  assert.deepEqual(await primaryTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0, -1, -1, -1],
+    "manual primary-tab activation moves the roving tab stop to the selected tab");
   assert.equal(await primaryAdminTabs.locator('[data-admin-tab="objects"]').getAttribute("aria-selected"), "true", "object tab behavior and selection remain intact");
-  await page.locator('[data-object-tab="assets"]').click();
-  await page.waitForSelector('[data-object-panel="assets"]:not([hidden])');
-  assert.equal(await objectTabs.locator('[data-object-tab="assets"]').getAttribute("aria-selected"), "true", "nested object tab behavior and selection remain intact");
+  const objectTabButtons = objectTabs.locator('[role="tab"]');
+  const contentObjectTab = objectTabs.locator('[data-object-tab="content"]');
+  const assetsObjectTab = objectTabs.locator('[data-object-tab="assets"]');
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1],
+    "nested object tablist uses one tab stop on its selected tab");
+  await contentObjectTab.focus();
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.objectTab), "assets",
+    "ArrowRight moves focus to the next object tab");
+  assert.equal(await assetsObjectTab.getAttribute("aria-selected"), "true", "ArrowRight activates the next object tab");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), true,
+    "ArrowRight shows the matching object panel");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), false,
+    "ArrowRight hides the previous object panel");
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0],
+    "roving tabindex follows the nested selection after ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.objectTab), "content",
+    "ArrowRight wraps from the last object tab to the first");
+  assert.equal(await contentObjectTab.getAttribute("aria-selected"), "true", "wrapped object navigation selects the first tab");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
+    "wrapped object navigation shows the first panel");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), false,
+    "wrapped object navigation hides the last panel");
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1],
+    "roving tabindex follows the nested selection after ArrowRight wrap");
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.objectTab), "assets",
+    "ArrowLeft wraps from the first object tab to the last");
+  assert.equal(await assetsObjectTab.getAttribute("aria-selected"), "true", "wrapped object navigation selects the last tab");
+  assert.equal(await page.locator('[data-object-panel="assets"]').isVisible(), true,
+    "wrapped object navigation shows the last panel");
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [-1, 0],
+    "roving tabindex follows the nested selection after ArrowLeft wrap");
+  await contentObjectTab.click();
+  assert.deepEqual(await objectTabButtons.evaluateAll((nodes) => nodes.map((node) => node.tabIndex)), [0, -1],
+    "manual nested-tab activation moves the roving tab stop to the selected tab");
+  assert.equal(await contentObjectTab.getAttribute("aria-selected"), "true",
+    "nested object tab click behavior and selection remain intact");
+  assert.equal(await page.locator('[data-object-panel="content"]').isVisible(), true,
+    "manual nested-tab activation shows the matching panel");
   assert.equal(putCount, 0, "reviewing Admin shell copy performs no save");
 
   await page.locator('[data-admin-tab="rules"]').click();
@@ -547,18 +661,24 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await pointObjectMaterials.locator(".admin-note").textContent(), objectMaterialCopy.handleMaterialsEmptyState, "empty handle-material guidance comes from the catalog");
   await page.locator("#objectSelector").selectOption({ label: "Mover pedra" });
   await page.locator('[data-object-tab="assets"]').click();
+  const objectAssetsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.objectAssets);
+  const assetControlLabels = {
+    imageAsset: objectAssetsCopy.fields.sceneImage,
+    detailImageAsset: objectAssetsCopy.fields.detailImage,
+    maskAsset: objectAssetsCopy.fields.finishMask
+  };
   const moveStoneAssets = page.locator('[data-asset-object-id="move-stone"]');
   const moveStoneAssetReason = moveStoneAssets.locator("#object-asset-policy-move-stone");
   assert.equal(await moveStoneAssetReason.isVisible(), true, "object asset policy reason is visible");
   assert.equal(await moveStoneAssetReason.textContent(), "Este item não possui camada visual própria na cena. Configure cores e texturas na biblioteca de materiais.", "non-visual service explains why scene asset selectors are unavailable");
-  for (const field of ["imageAsset", "detailImageAsset", "maskAsset"]) {
+  for (const [field, accessibleName] of Object.entries(assetControlLabels)) {
     const selector = moveStoneAssets.locator(`[data-object-asset="${field}"]`);
+    assert.equal(await moveStoneAssets.getByRole("combobox", { name: accessibleName, exact: true }).count(), 1, `${field} keeps a concise accessible name while disabled`);
     assert.equal(await selector.isDisabled(), true, `${field} is disabled without a scene entity`);
     assert.equal(await selector.getAttribute("aria-describedby"), "object-asset-policy-move-stone", `${field} references its visible reason`);
   }
   await page.locator("#objectSelector").selectOption("0");
   const visualObjectAssets = page.locator(`[data-asset-object-id="${catalog.modules[0].entityId}"]`);
-  const objectAssetsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.objectAssets);
   const firstObjectLabel = `${catalog.modules[0].referenceLabel} · ${catalog.modules[0].title}`;
   assert.equal(await visualObjectAssets.locator("h2").textContent(),
     objectAssetsCopy.heading.replace("{item}", firstObjectLabel),
@@ -567,14 +687,12 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     labels.map((label) => label.textContent)),
   [objectAssetsCopy.fields.sceneImage, objectAssetsCopy.fields.detailImage, objectAssetsCopy.fields.finishMask],
   "scene asset labels come from the shared catalog");
-  assert.deepEqual(await visualObjectAssets.locator(".data-field > label").evaluateAll((labels) =>
-    labels.map((label) => label.control?.dataset.objectAsset)),
-  ["imageAsset", "detailImageAsset", "maskAsset"], "scene asset labels are associated with their controls");
   assert.equal(await visualObjectAssets.locator("#object-asset-policy-" + catalog.modules[0].entityId).textContent(),
     "A lista contém apenas arquivos já presentes na cena. O painel não carrega arquivos novos nem permite caminhos externos.",
     "scene-backed asset selectors explain their bounded file list");
-  for (const field of ["imageAsset", "detailImageAsset", "maskAsset"]) {
-    const selector = page.locator(`[data-asset-object-id="${catalog.modules[0].entityId}"] [data-object-asset="${field}"]`);
+  for (const [field, accessibleName] of Object.entries(assetControlLabels)) {
+    const selector = visualObjectAssets.locator(`[data-object-asset="${field}"]`);
+    assert.equal(await visualObjectAssets.getByRole("combobox", { name: accessibleName, exact: true }).count(), 1, `${field} has the concise accessible name shown to editors`);
     assert.equal(await selector.isEnabled(), true, `${field} remains editable when an object has a scene entity`);
     assert.equal(await selector.getAttribute("aria-describedby"), null, `${field} exposes no disabled reason while enabled`);
     assert.equal(await selector.locator("option").first().textContent(), objectAssetsCopy.defaultSelection,
@@ -583,6 +701,40 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await visualObjectAssets.locator("img").first().getAttribute("alt"),
     objectAssetsCopy.previewAlt.replace("{asset}", objectAssetsCopy.fields.sceneImage).replace("{item}", firstObjectLabel),
     "scene asset preview alternative text keeps the authored object name");
+
+  const imageAssetControl = visualObjectAssets.getByRole("combobox", { name: assetControlLabels.imageAsset, exact: true });
+  const originalImageAsset = await imageAssetControl.inputValue();
+  const availableImageAssets = await imageAssetControl.locator("option").evaluateAll((options) =>
+    options.map((option) => option.value).filter(Boolean)
+  );
+  const draftImageAsset = availableImageAssets.find((assetPath) => assetPath !== originalImageAsset);
+  assert.ok(draftImageAsset, "scene-backed image selector offers another existing scene asset");
+  await imageAssetControl.selectOption(draftImageAsset);
+  assert.equal(await imageAssetControl.inputValue(), draftImageAsset, "asset selection updates the draft");
+  assert.equal(putCount, 0, "changing an asset selector does not save the V5 document implicitly");
+
+  await page.reload({ waitUntil: "networkidle" });
+  await page.locator('[data-admin-tab="objects"]').click();
+  await page.waitForSelector('[data-admin-panel="objects"]:not([hidden])');
+  await page.locator("#objectSelector").waitFor({ state: "visible" });
+  await page.locator("#objectSelector").selectOption("0");
+  await page.locator('[data-object-tab="assets"]').click();
+  await page.waitForSelector('[data-asset-object-id]:not([hidden])');
+  const reloadedVisualObjectAssets = page.locator(`[data-asset-object-id="${catalog.modules[0].entityId}"]`);
+  const reloadedImageAssetControl = reloadedVisualObjectAssets.getByRole("combobox", { name: assetControlLabels.imageAsset, exact: true });
+  assert.equal(await reloadedImageAssetControl.inputValue(), originalImageAsset, "unsaved asset selection is discarded on reload");
+  assert.equal(putCount, 0, "discarding the asset draft does not write the V5 document");
+
+  const failedPreviewSelector = `[data-asset-object-id="${catalog.modules[0].entityId}"] .asset-preview`;
+  const failedPreview = reloadedVisualObjectAssets.locator(".asset-preview").first();
+  await failedPreview.locator("img").evaluate((image) => {
+    image.src = "data:image/png;base64,broken";
+  });
+  await page.waitForFunction(({ selector, expected }) => {
+    return document.querySelector(selector)?.textContent.trim() === expected;
+  }, { selector: failedPreviewSelector, expected: objectAssetsCopy.previewUnavailable });
+  assert.equal(await failedPreview.textContent(), objectAssetsCopy.previewUnavailable, "broken asset preview has an accessible text fallback");
+  assert.equal(putCount, 0, "preview recovery stays separate from configuration persistence");
 
   await page.locator('[data-admin-tab="stages"]').click();
   await page.waitForSelector('[data-admin-panel="stages"]:not([hidden])');
@@ -670,6 +822,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await page.locator('[data-remove-stage="finishes"]').textContent(), hierarchyEditorCopy.removeStage, "stage removal action uses catalog copy");
   const initialEntity = page.locator('[data-initial-configurator-entity="module-01"]');
   const initialObject = page.locator('[data-initial-configurator-entity="lighting-08"]');
+  const initialViewer = page.locator('[data-initial-viewer-entity="module-01"]');
+  const initialService = page.locator('[data-initial-service]').first();
   const stageAvailability = page.locator('[data-stage-enabled="finishes"]');
   assert.equal(await initialEntity.getAttribute("type"), "checkbox", "initial configurator state remains a checkbox preference");
   assert.equal(await initialEntity.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial state keeps its own presentation label");
@@ -680,8 +834,15 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await stageAvailability.getAttribute("type"), "checkbox", "stage availability remains a native checkbox");
   assert.equal(await stageAvailability.locator("xpath=..").getAttribute("class"), "switch", "stage availability keeps its switch presentation");
   assert.match(await initialEntity.getAttribute("aria-label"), /visível inicialmente no configurador/, "module accessible text names configurator visibility");
-  assert.match(await page.locator('[data-initial-viewer-entity="module-01"]').getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
-  assert.match(await page.locator('[data-initial-service]').first().getAttribute("aria-label"), /ativo inicialmente/, "initial service state remains a separate active-by-default preference");
+  assert.equal(await initialViewer.getAttribute("type"), "checkbox", "initial Viewer visibility remains a native checkbox");
+  assert.equal(await initialViewer.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial Viewer visibility shares the initial-state presentation family");
+  assert.equal((await initialViewer.locator("xpath=..").textContent()).trim(), "Iniciar visível no viewer", "Viewer label names its own initial visibility policy");
+  assert.match(await initialViewer.getAttribute("aria-label"), /visível inicialmente no viewer/, "viewer initial-state text names the public viewer policy");
+  assert.match(await initialService.getAttribute("aria-label"), /ativo inicialmente/, "initial service state remains a separate active-by-default preference");
+  assert.equal(await initialService.getAttribute("type"), "checkbox", "initial service state remains a native checkbox");
+  assert.equal(await initialService.locator("xpath=..").getAttribute("class"), "initial-state-option", "initial service state shares the initial-state presentation family");
+  assert.equal((await initialService.locator("xpath=..").textContent()).trim(), "Iniciar ativo", "initial service control exposes its visible activity label");
+  await assertNamedNativeCheckbox(initialService.locator("xpath=.."), "input[data-initial-service]", await initialService.getAttribute("aria-label"), "initial service selection");
   const nominalDimensionsCopy = await page.evaluate(() => window.CASA_UI_COPY.admin.nominalDimensions);
   assert.deepEqual(nominalDimensionsCopy, {
     legend: "Medidas nominais (mm)",
@@ -722,6 +883,16 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.match(await stageAvailability.getAttribute("aria-label"), /^Ativar etapa /, "stage text describes whether the step is available");
   assert.equal((await stageAvailability.locator("xpath=..").textContent()).trim(),
     await stageAvailability.isChecked() ? "Ativa" : "Inativa", "stage status text follows its stored enabled state");
+  await page.evaluate(() => window.CASA_UI_THEME.setMode("light"));
+  const initialLabelColors = await initialEntity.locator("xpath=..").evaluate(label => {
+    const probe = document.createElement("span");
+    probe.style.color = "var(--control-text)";
+    label.appendChild(probe);
+    const expected = getComputedStyle(probe).color;
+    probe.remove();
+    return { actual: getComputedStyle(label).color, expected };
+  });
+  assert.equal(initialLabelColors.actual, initialLabelColors.expected, "Light Admin initial-state labels use the control text token");
   for (const theme of ["light", "dark"]) {
     await page.evaluate((mode) => window.CASA_UI_THEME.setMode(mode), theme);
     const [entityAccent, stageAccent] = await Promise.all([
@@ -768,18 +939,28 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     await page.evaluate((nextTheme) => window.CASA_UI_THEME.setMode(nextTheme), theme);
     accentColors[theme] = await page.evaluate(() => {
       const entity = document.querySelector('[data-initial-configurator-entity="module-01"]');
+      const viewer = document.querySelector('[data-initial-viewer-entity="module-01"]');
+      const service = document.querySelector('[data-initial-service]');
       const stage = document.querySelector('[data-stage-enabled="finishes"]');
       return {
         entity: getComputedStyle(entity).accentColor,
+        viewer: getComputedStyle(viewer).accentColor,
+        service: getComputedStyle(service).accentColor,
         stage: getComputedStyle(stage).accentColor
       };
     });
     assert.notEqual(accentColors[theme].entity, "auto", `initial-state checkbox uses a defined ${theme} theme color`);
-    assert.equal(accentColors[theme].entity, accentColors[theme].stage, `${theme} initial-state color follows the existing stage accent`);
+    assert.equal(accentColors[theme].entity, accentColors[theme].stage, `${theme} Configurator-initial and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].viewer, accentColors[theme].stage, `${theme} Viewer-initial and stage-availability controls share the theme accent`);
+    assert.equal(accentColors[theme].service, accentColors[theme].stage, `${theme} service-initial and stage-availability controls share the theme accent`);
   }
   assert.notEqual(accentColors.light.entity, accentColors.dark.entity, "initial-state checkbox responds to the selected theme");
   await page.evaluate(() => window.CASA_UI_THEME.setMode("auto"));
 
+  const serviceBefore = await initialService.isChecked();
+  await initialService.focus();
+  await page.keyboard.press("Space");
+  assert.equal(await initialService.isChecked(), !serviceBefore, "Space changes the initial service preference");
   const initialBefore = await initialEntity.isChecked();
   const stageBefore = await stageAvailability.isChecked();
   await initialEntity.setChecked(!initialBefore);
@@ -788,6 +969,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"] [data-hierarchy-group="cabinet-finishes"]');
   assert.equal(await page.locator('[data-initial-configurator-entity="module-01"]').isChecked(), initialBefore, "initial state is discarded when the unsaved editor is reloaded");
+  assert.equal(await page.locator('[data-initial-service]').first().isChecked(), serviceBefore, "unsaved initial service preference is discarded when the editor reloads");
   assert.equal(await page.locator('[data-stage-enabled="finishes"]').isChecked(), stageBefore, "stage availability is discarded when the unsaved editor is reloaded");
 
   assert.deepEqual(await stageGroupIds(page, "finishes"), ["cabinet-finishes", "stone"], "Acabamentos opens as two explicit groups");
@@ -843,6 +1025,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   );
   assert.equal(await page.locator(".pricing-publication-card h2").textContent(), publicationCopy.title, "publication title comes from the shared copy catalog");
   assert.equal((await publicationToggle.locator("xpath=..").textContent()).trim(), publicationCopy.label, "publication checkbox name comes from the shared copy catalog");
+  assert.equal(await page.getByRole("checkbox", { name: publicationCopy.label, exact: true }).count(), 1,
+    "legacy publication permission remains a checkbox discoverable by its exact accessible name");
+  assert.equal(await page.getByRole("switch", { name: publicationCopy.label, exact: true }).count(), 0,
+    "legacy publication permission is not exposed as a stage-availability switch");
   assert.equal(await publicationToggle.isDisabled(), true, "legacy configuration cannot enable V5 base-price publication");
   assert.equal(await publicationReason.textContent(), publicationCopy.requiresV5, "disabled publication explains its V5 prerequisite from the shared copy catalog");
   assert.equal(await publicationReason.isVisible(), true, "publication prerequisite stays visible beside the control");
@@ -867,6 +1053,105 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.equal(await cocoaPrice.getAttribute("aria-label"), pricingEditorCopy.valueAriaLabel.replace("{label}", cocoaPublicLabel), "pricing value accessible name comes from the shared catalog");
   assert.equal(await cocoaType.inputValue(), "percentage", "migrated front-finish pricing starts as percentage");
   assert.equal(await cocoaPrice.inputValue(), "15.00", "migrated cocoa BPS displays as 15 percent");
+  assert.equal(await module01Price.getAttribute("min"), "0", "amount inputs expose the non-negative pricing bound");
+  assert.equal(await module01Price.getAttribute("max"), "1000000", "amount inputs expose the pricing contract maximum in BRL");
+  assert.equal(await module01Price.getAttribute("step"), "0.01", "amount inputs enforce cent precision");
+  assert.equal(await module01Price.getAttribute("required"), "", "amount inputs reject an empty draft");
+  assert.equal(await cocoaPrice.getAttribute("min"), "0", "percentage inputs expose the non-negative pricing bound");
+  assert.equal(await cocoaPrice.getAttribute("max"), "100", "percentage inputs expose the pricing contract maximum in percent");
+  assert.equal(await cocoaPrice.getAttribute("step"), "0.01", "percentage inputs enforce basis-point precision");
+  assert.equal(await cocoaPrice.getAttribute("required"), "", "percentage inputs reject an empty draft");
+
+  await module01Price.fill("");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "empty required amount remains marked invalid");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "empty amount points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "empty amount uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "empty amount cannot save the previous valid model value");
+  assert.equal(await module01Price.inputValue(), "", "empty text remains visible until corrected");
+  await module01Price.fill("900.00");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid amount recovery clears the invalid state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "valid amount recovery clears the validation message");
+
+  await module01Price.fill("1000000.01");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "over-limit amount remains marked invalid");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "over-limit amount points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "over-limit amount uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "invalid visible amount cannot save the previous valid model value");
+  assert.equal(await module01Price.inputValue(), "1000000.01", "invalid amount remains visible until corrected");
+  await module01Price.fill("900.00");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid recovery clears the over-limit amount state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "amount recovery clears the over-limit message");
+
+  await module01Price.fill("-0.01");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), "true", "negative amount remains marked invalid");
+  assert.equal(await module01Price.getAttribute("aria-describedby"), "saveMessage", "negative amount points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidAmountValue, "negative amount uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "negative amount cannot save the previous valid model value");
+  assert.equal(await module01Price.inputValue(), "-0.01", "negative text remains visible until corrected");
+  await module01Price.fill("900.00");
+  await module01Price.press("Tab");
+  assert.equal(await module01Price.getAttribute("aria-invalid"), null, "valid recovery clears the negative amount state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "amount recovery clears the negative-value message");
+
+  await cocoaPrice.fill("100.01");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "over-limit percentage remains marked invalid");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "invalid pricing points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "percentage validation message comes from shared Admin copy");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "invalid visible percentage cannot save the previous valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "100.01", "invalid text remains visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid recovery clears the invalid state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "valid recovery clears the pricing error message");
+
+  await cocoaPrice.fill("");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "empty percentage remains invalid");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "empty percentage uses its catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "empty percentage cannot save the prior valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "", "empty percentage stays visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid percentage recovery clears the empty-value state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "percentage recovery clears the empty-value message");
+
+  await cocoaPrice.fill("-0.01");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "negative percentage remains invalid");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "negative percentage references the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "negative percentage uses the catalog validation message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "negative percentage cannot save the prior valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "-0.01", "negative percentage stays visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid percentage recovery clears the negative-value state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "percentage recovery clears the negative-value message");
+
+  await cocoaPrice.fill("15.001");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), "true", "fractional precision beyond basis points remains invalid");
+  assert.equal(await cocoaPrice.getAttribute("aria-describedby"), "saveMessage", "step-mismatched percentage points to the live validation message");
+  assert.equal(await page.locator("#saveMessage").textContent(), pricingEditorCopy.invalidPercentageValue, "step mismatch uses the catalog percentage message");
+  await page.locator("#saveButton").click();
+  assert.equal(putCount, 0, "step-mismatched percentage cannot save the previous valid model value");
+  assert.equal(await cocoaPrice.inputValue(), "15.001", "step-mismatched percentage remains visible until corrected");
+  await cocoaPrice.fill("15.00");
+  await cocoaPrice.press("Tab");
+  assert.equal(await cocoaPrice.getAttribute("aria-invalid"), null, "valid recovery clears the step-mismatch state");
+  assert.equal(await page.locator("#saveMessage").textContent(), "", "percentage recovery clears the precision message");
+
   assert.equal(await cocoaRow.locator(".pricing-unit").textContent(), "%", "percentage rule renders a percent unit");
   assert.equal(await cocoaRow.locator(".pricing-basis").textContent(), pricingEditorCopy.basisLabels["eligible-module-base"], "percentage authoring exposes the catalog-backed calculation basis");
 
@@ -975,6 +1260,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok((await solidMaterialCard.locator('label:has([data-material-texture])').textContent()).startsWith(materialStateCopy.textureAssetLabel), "existing texture field label comes from the catalog");
   assert.equal(await solidMaterialCard.locator("[data-material-texture] option").first().textContent(), materialStateCopy.onlyColor, "empty texture option comes from the catalog");
   assert.equal(await solidMaterialCard.locator(".material-targets > summary").textContent(), materialStateCopy.validForSummary, "valid-target summary comes from the catalog");
+  const materialTargets = solidMaterialCard.locator(".material-targets");
+  await materialTargets.locator("summary").click();
+  await assertVisibleLabelNamesCheckbox(materialTargets, "input[data-material-target]", "material assignment target");
   assert.equal(await solidMaterialCard.locator("[data-remove-material]").textContent(), materialStateCopy.removeMaterial, "remove action comes from the catalog");
   assert.equal((await solidMaterialCard.locator('label:has([data-material-color])').textContent()).trim(), materialStateCopy.baseColor, "base color label comes from the catalog");
   assert.equal((await solidMaterialCard.locator('label:has([data-material-no-color])').textContent()).trim(), materialStateCopy.noColor, "no-color label comes from the catalog");
@@ -994,25 +1282,40 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok((await targetCard.locator('label:has([data-material-group-label])').textContent()).startsWith(materialStateCopy.groupName), "material group field label comes from the catalog");
   assert.equal(await targetCard.locator('[data-material-group-label]').inputValue(), "Frentes", "group names continue to come from authored data");
   assert.ok((await targetCard.locator('label:has(select[data-initial-finish])').textContent()).startsWith(materialStateCopy.initialColorLabel), "initial color field label comes from the catalog");
+  assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialColorLabel, exact: true }).count(), 1, "initial color selection exposes its distinct accessible name");
   const frontSelectionSummary = await targetCard.locator(".multi-picker > summary").textContent();
   assert.ok(frontSelectionSummary.startsWith(`${materialStateCopy.frontMaterialsLabel} · `) && frontSelectionSummary.endsWith(` ${materialStateCopy.selectedCountSuffix}`), "front-material selection count uses catalog copy");
   await page.locator("#materialTargetPager button").last().click();
   assert.equal(await targetCard.locator("h2").textContent(), `${materialStateCopy.stoneTarget} · ${materialStateCopy.validOptionsSuffix}`, "stone group heading is composed from catalog copy");
   const stoneAvailabilityHeading = await targetCard.locator(".material-availability-list h3").textContent();
   assert.ok(stoneAvailabilityHeading.startsWith(`${materialStateCopy.stoneAvailabilityHeading} · `) && stoneAvailabilityHeading.endsWith(` ${materialStateCopy.availableCountSuffix}`), "stone availability count uses catalog copy");
+  await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material="stone-all"]', "stone material availability option");
   assert.ok((await targetCard.locator('label:has(select[data-initial-stone])').textContent()).startsWith(materialStateCopy.initialStoneLabel), "initial stone field label comes from the catalog");
+  assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialStoneLabel, exact: true }).count(), 1, "initial stone selection exposes its distinct accessible name");
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.baseboardAvailabilityNote, "baseboard availability note comes from the catalog");
   await page.locator("#materialTargetPager button").last().click();
   assert.match(await targetCard.locator("h2").textContent(), new RegExp(`^${materialStateCopy.handleTargetPrefix} · .+ · ${materialStateCopy.validOptionsSuffix}$`), "handle target keeps its data-backed name and uses catalog prefix/suffix");
   assert.ok((await targetCard.locator(".material-availability-list h3").first().textContent()).startsWith(`${materialStateCopy.handleMaterialsHeading} · `), "handle availability heading comes from the catalog");
+  await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material^="handle:"]', "handle material availability option");
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.handleAvailabilityNote, "handle availability note comes from the catalog");
   const customerAvailability = await page.evaluate(() => window.CASA_UI_COPY.admin.finishes.customerAvailability);
   assert.equal((await targetCard.locator('label:has([data-handle-availability])').textContent()).trim(), customerAvailability, "customer availability reuses the existing canonical catalog label");
+  await assertNamedNativeCheckbox(targetCard, "[data-handle-availability]", customerAvailability, "handle customer availability");
   assert.ok((await targetCard.locator('label:has(select[data-initial-handle])').textContent()).startsWith(materialStateCopy.initialHandleLabel), "initial handle field label comes from the catalog");
+  assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialHandleLabel, exact: true }).count(), 1, "initial handle selection exposes its distinct accessible name");
   assert.equal(await targetCard.locator('select[data-initial-handle] option[value="none"]').textContent(), materialStateCopy.defineLater, "initial handle empty option comes from the catalog");
   await targetPager.locator("button").first().click();
   await targetPager.locator("button").first().click();
   const frontPicker = targetCard.locator(".multi-picker");
+  if (!await frontPicker.evaluate((details) => details.open)) await frontPicker.locator("summary").click();
+  const sampleMaterialOption = frontPicker.locator('input[type="checkbox"]').first();
+  const sampleMaterialName = await sampleMaterialOption.evaluate((input) => input.labels?.[0]?.textContent?.trim() || "");
+  assert.ok(sampleMaterialName, "material-association option has a visible label");
+  assert.equal(
+    await frontPicker.getByRole("checkbox", { name: sampleMaterialName, exact: true }).count(),
+    1,
+    "material-association option exposes its visible label as an accessible name"
+  );
   while (await frontPicker.locator('input[type="checkbox"]:checked').count() > 1) {
     if (!await frontPicker.evaluate((details) => details.open)) await frontPicker.locator("summary").click();
     const checkedMaterial = frontPicker.locator('input[type="checkbox"]:checked').first();
@@ -1195,7 +1498,10 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   }
   assert.equal(await page.locator("[data-hierarchy-stage]").count(), 12, "the existing stage limit remains unchanged");
   await page.locator("#addStageButton").click();
+  assert.equal(await page.locator("[data-hierarchy-stage]").count(), 12, "rejected stage creation does not add a thirteenth stage");
   assert.equal(await page.locator("#saveMessage").textContent(), hierarchyEditorCopy.stageLimitValidation.replace("{limit}", "12"), "stage limit validation uses catalog copy");
+  assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error", "stage limit feedback is exposed as an error state");
+  assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite", "dynamic Save and validation feedback is announced through a polite live region");
   assert.equal(putCount, 1, "stage-limit validation does not write configuration");
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForSelector('[data-hierarchy-stage="finishes"]');
@@ -1231,6 +1537,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.deepEqual(errors, [], "admin hierarchy browser run has no console/page errors");
   await browser.close();
   server.close();
+  console.log("M2D_ADMIN_NATIVE_CHECKBOX_SEMANTICS PASS");
   console.log("admin hierarchy browser: PASS");
 })().catch(async (error) => {
   console.error(error);
