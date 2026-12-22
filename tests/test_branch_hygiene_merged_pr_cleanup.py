@@ -70,10 +70,13 @@ class MergedHeadIdentityTests(unittest.TestCase):
 
 
 class RuntimeCleanupTests(unittest.TestCase):
+    def test_final_marker_failure_preserves_deletion_readback(self):
+        self.run_case(marker_failure=True)
+
     def run_case(self, mutate=None, proof_error=None, drift=False, ruleset=False,
                  fresh_mutate=None, fresh_ruleset=False, fresh_proof_error=None,
                  remote_drift=False, trusted_drift=False, delete_error=None,
-                 observation_error=None, retry_mutate=None):
+                 observation_error=None, retry_mutate=None, marker_failure=False):
         payload=event()
         payload["pull_request"]["base"]["ref"]="development"
         pr=copy.deepcopy(payload["pull_request"])
@@ -112,7 +115,7 @@ class RuntimeCleanupTests(unittest.TestCase):
                    reserve_operation=lambda *args:("key",None),
                    pin_marker=lambda *args:None,
                    write_pin_marker=lambda *args:{},
-                   mark_applied=lambda *args:{}), \
+                   mark_applied=lambda *args: (_ for _ in ()).throw(RuntimeError("marker failed")) if marker_failure else {}), \
                  patch.object(subject,"observe",side_effect=(
                      RuntimeError(observation_error) if observation_error else [obs,fresh,retry])), \
                  patch.object(subject.subprocess,"run",return_value=SimpleNamespace(stdout="9"*40 if trusted_drift else refs["main"],returncode=0)), \
@@ -151,6 +154,16 @@ class RuntimeCleanupTests(unittest.TestCase):
                     reserve.assert_not_called()
                     marker.assert_not_called()
                     return None
+                if marker_failure:
+                    with self.assertRaisesRegex(RuntimeError, "marker failed"):
+                        cleanup(e,r)
+                    receipt=json.loads(r.read_text())
+                    self.assertEqual(receipt["result"],"DELETED_RECEIPT_PENDING")
+                    self.assertEqual(receipt["status"],"FAIL")
+                    self.assertTrue(receipt["deleted"])
+                    self.assertEqual(receipt["readback"],"PASS")
+                    delete.assert_called_once()
+                    return receipt
                 result=cleanup(e,r)
                 self.assertEqual(result,json.loads(r.read_text()))
                 if delete_error and not retry_mutate:
