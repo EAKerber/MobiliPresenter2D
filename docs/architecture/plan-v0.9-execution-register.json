@@ -7275,6 +7275,11 @@
           "source": "app/config/static-copy.js; app/core/ui-copy.js; app/config/index.html; tests/configurator-static-copy.test.cjs",
           "sha": "ca96564906da1e0f4c9e4bcbe4701c1d2b35ca5c",
           "detail": "14 textos e 5 nomes acessíveis estáticos do Configurador usam o catálogo compartilhado com fallback. Testes locais e navegador sintético verificaram texto literal e rótulos. Dados comerciais permanecem dinâmicos. Recorte parcial."
+        },
+        {
+          "source": "app/config/index.html; app/core/ui-copy.js; tests/configurator-static-copy.test.cjs",
+          "sha": "6f4c45b65a98bcd461093fa65a4367e3f14ce36b",
+          "detail": "Quatro nomes acessíveis de navegação e painéis usam o catálogo compartilhado com fallback. Testes verificam os rótulos e a cobertura do fluxo de teclado. Dados comerciais permanecem separados."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
