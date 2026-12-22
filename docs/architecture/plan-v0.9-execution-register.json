@@ -4509,8 +4509,8 @@
         },
         {
           "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
-          "sha": "98e8cb3c80565b3a887d5101c75dd5603a57b",
-          "detail": "Local native keyboard-focus assertions cover Admin stage availability, event action and price type after rerender. The complete synthetic V5 browser suite passed. Assistive-technology review of remaining priority states is still outstanding."
+          "sha": "a0d4e03ec2df4bc1c6d1e6dfd5be1bc5761a2186",
+          "detail": "Local native keyboard-focus assertions cover Admin stage availability, event action, price type and hierarchy edits after rerender. The complete synthetic V5 browser suite passed. Assistive-technology review of remaining priority states is still outstanding."
         }
       ],
       "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
@@ -6005,8 +6005,8 @@
         },
         {
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
-          "sha": "98e8cb3c80565b3a887d5101c75dd5603a57b",
-          "detail": "Admin stage availability, event action and price type preserve the operated control's focus when their panels are rebuilt. Native Chromium synthetic V5 browser coverage passed for all three and the existing save/readback flows. Remaining semantic families and hosted validation stay separate."
+          "sha": "a0d4e03ec2df4bc1c6d1e6dfd5be1bc5761a2186",
+          "detail": "Admin stage availability, event action, price type and hierarchy edits preserve the operated control's focus when their panels are rebuilt. Native Chromium synthetic V5 browser coverage passed for all three and the existing save/readback flows. Remaining semantic families and hosted validation stay separate."
         }
       ],
       "nextAction": "Continue remaining Admin control families by semantic ownership. Draft structure, price validation, availability focus and asset labels are covered by the promoted native browser slice."
