@@ -2147,7 +2147,7 @@ persistHandlesButton.addEventListener("click", async () => {
     if (!isCurrentPublication(publicationLock)) return;
     if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.handlesForbidden);
     if (response.status === 409) throw new Error(publicationCopy.handlesConflict);
-    if (!response.ok) throw new Error(payload?.message || publicationCopy.handlesWriteFallback);
+    if (!response.ok) throw new Error(publicationResponseFailure(response, payload, publicationCopy.handlesWriteFallback));
 
     const expected = configurationCore.normalizeConfiguratorSettings(plan.candidate, catalog, priceBook, scene);
     expected.revision = fresh.revision + 1;
@@ -2216,7 +2216,7 @@ saveButton.addEventListener("click", async () => {
       if (response.status === 409 && payload?.error !== "readback_etag_mismatch") {
         throw new Error(publicationCopy.publishConflict);
       }
-      if (!response.ok) throw new Error(payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing" ? publicationCopy.publicationOutcomeUnknown : payload?.error === "published_configuration_unavailable" ? publicationCopy.configurationReadFailed : payload?.message || payload?.error || publicationCopy.hierarchyPublishFallback);
+      if (!response.ok) throw new Error(publicationResponseFailure(response, payload, publicationCopy.hierarchyPublishFallback));
       if (JSON.stringify(payload) !== JSON.stringify(expected)) {
         throw new Error(publicationCopy.hierarchyWriteMismatch);
       }
@@ -2289,7 +2289,7 @@ saveButton.addEventListener("click", async () => {
     if (!isCurrentPublication(publicationLock)) return;
     if (!response.ok) { if (payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing") throw new Error(publicationCopy.publicationOutcomeUnknown);
       if (payload?.error === "hierarchy_publication_required") throw new Error(publicationCopy.hierarchyCheckpointBlocked);
-      throw new Error(payload?.error === "published_configuration_unavailable" ? publicationCopy.configurationReadFailed : payload?.message || publicationCopy.compatiblePayloadRejected);
+      throw new Error(publicationResponseFailure(response, payload, publicationCopy.compatiblePayloadRejected));
     }
     model = hierarchyCore.upgrade(payload, configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
     publishedSource = structuredClone(payload);
@@ -2375,6 +2375,17 @@ function hierarchyStructureValidationCandidate(candidate) {
     }
   }
   return validation;
+}
+
+// Provider diagnostics are not user-facing copy. A server failure may follow a write.
+function publicationResponseFailure(response, payload, fallback) {
+  const code = typeof payload?.error === "string" ? payload.error : "";
+  if (response.status >= 500 || code === "publication_outcome_unknown" ||
+      code.startsWith("readback_") || code === "write_etag_missing") {
+    return publicationCopy.publicationOutcomeUnknown;
+  }
+  if (code === "published_configuration_unavailable") return publicationCopy.configurationReadFailed;
+  return fallback;
 }
 
 // A transport failure can happen after the server has committed a write.
