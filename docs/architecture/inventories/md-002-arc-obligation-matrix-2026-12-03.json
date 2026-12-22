@@ -21,17 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Admin price-field error association and synthetic browser regression. Previous execution receipts retain their original heads.",
+    "scope": "Retain bounded Admin bootstrap copy-to-status links after the field feedback change.",
     "previousPins": {
-      "app/admin/admin.js": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
-      "tests/admin-v5-save-browser.cjs": "7fffe95af04406eb44be47343b0f41107824acc4"
+      "tools/arc13/scan-js-sinks.mjs": "97d742e036b973b273c8fb1bdab84837da353e39"
     },
     "currentPins": {
-      "app/admin/admin.js": "9cee6546416568397ada9e8ee8fc45f8862ef504",
-      "tests/admin-v5-save-browser.cjs": "8d585ded75c19923fbc010088a37079dfe268f69"
+      "tools/arc13/scan-js-sinks.mjs": "1f0ae9770a1934e8d2a13fb6eb8e212416b770e5"
     },
-    "sourceCommit": "c8a85175181e572ab5cd053e119c69d9469f9439",
-    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium price-field regression passed."
+    "sourceCommit": "785aa326e81793dc8cb4b9de0cfea6a2ea868b7b",
+    "validation": "Regenerated ARC-13 inventory restores all five exact bootstrap copy links."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -1227,7 +1225,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "97d742e036b973b273c8fb1bdab84837da353e39"
+          "blobSha": "1f0ae9770a1934e8d2a13fb6eb8e212416b770e5"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1526,6 +1524,19 @@
         "tests/buyer-v5-browser.cjs": "71bf65339890fdc9da731e2931988c14f630ac75"
       },
       "validation": "Local synthetic Buyer V5 browser and exact-head MD-002 checks."
+    },
+    {
+      "scope": "Admin price-field error association and synthetic browser regression. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "app/admin/admin.js": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+        "tests/admin-v5-save-browser.cjs": "7fffe95af04406eb44be47343b0f41107824acc4"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+        "tests/admin-v5-save-browser.cjs": "8d585ded75c19923fbc010088a37079dfe268f69"
+      },
+      "sourceCommit": "c8a85175181e572ab5cd053e119c69d9469f9439",
+      "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium price-field regression passed."
     }
   ]
 }
