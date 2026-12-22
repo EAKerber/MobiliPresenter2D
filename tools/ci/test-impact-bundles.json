@@ -273,6 +273,7 @@
         "hierarchy changes fall back to the general advisory bundle set"
       ],
       "paths": [
+        "tests/admin-publication-feedback.test.cjs",
         "app/admin/admin.js",
         "app/core/hierarchy-editor.js",
         "app/core/hierarchy-administration.js",
@@ -286,6 +287,7 @@
           "workflow": ".github/workflows/admin-hierarchy-browser.yml",
           "scope": "pull_request on all bases; push on main (path-filtered)",
           "commands": [
+            "node --test tests/admin-publication-feedback.test.cjs",
             "node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review",
             "node tests/admin-handles-persistence-browser.cjs",
             "node tests/admin-v5-save-browser.cjs"
