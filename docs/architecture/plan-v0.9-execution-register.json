@@ -470,6 +470,11 @@
           "source": "Product PR #996; isolated Netlify deploy 6b24063fff3b028985f99ef3",
           "sha": "8be9c5f6a00901bb570c389719ab366ab1527a85",
           "detail": "Exact-head hosted marker DOM010_DEPLOY_STORE_V5_VERIFIED confirms isolated deploy-store fixture initialization, schema V5 and initialPricePublication=false. It does not prove positive Identity, buyer grant or session lifecycle. Integrated in development by #996 at 4d32e4611aa54650710b1cbb9d505394e74a9770."
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
+          "sha": "1c8c3437192a2cd293570ce6397c8ae45d126ed7",
+          "detail": "Product access-management consumer now serializes invitation submission and per-grant revocation across list refreshes. Local session tests cover duplicate actions, failure retry and session changes. Source 1c8c3437 is bounded client evidence; hosted Identity/Blob and positive Buyer grant/session remain unproven."
         }
       ],
       "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."
@@ -7865,6 +7870,11 @@
           "detail": [
             "O gate público preserva a homologação funcional e restringe upload de imagens à revisão visual solicitada explicitamente. O contrato estático verifica a política."
           ]
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
+          "sha": "1c8c3437192a2cd293570ce6397c8ae45d126ed7",
+          "detail": "The access-management session gate now covers duplicate invitations, revocation during list refresh, retry and session changes. The local access lifecycle and public source contracts passed. This does not establish hosted Identity/Blob or production verification."
         }
       ],
       "nextAction": "Continue recording exact-head, destination and publication readback per applicable package; preserve skipped-check reasons and avoid production data fixtures."
