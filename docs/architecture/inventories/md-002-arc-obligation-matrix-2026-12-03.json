@@ -673,7 +673,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
+          "blobSha": "02bfe7f51b3c94d5fddf3e14774ef8b79c1e5440"
         }
       ],
       "tests": [
@@ -894,7 +894,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "d4212b3049ff6711d880b9d321be762c86082c64"
+          "blobSha": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -916,7 +916,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
+          "blobSha": "02bfe7f51b3c94d5fddf3e14774ef8b79c1e5440"
         }
       ],
       "tests": [
@@ -934,7 +934,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "4ac0b77108032c9d7f2afeb57e908e739609720b"
+          "blobSha": "a4b89a88ef56346f0e6404b859d6fbc2bfce729e"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -981,7 +981,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "d4212b3049ff6711d880b9d321be762c86082c64"
+              "blobSha": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d"
             },
             {
               "role": "Published projection contract",
@@ -1007,7 +1007,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "4ac0b77108032c9d7f2afeb57e908e739609720b",
+              "blobSha": "a4b89a88ef56346f0e6404b859d6fbc2bfce729e",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1076,11 +1076,11 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
+          "blobSha": "02bfe7f51b3c94d5fddf3e14774ef8b79c1e5440"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "d4212b3049ff6711d880b9d321be762c86082c64"
+          "blobSha": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d"
         },
         {
           "path": "app/access/index.html",
@@ -1114,7 +1114,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "4ac0b77108032c9d7f2afeb57e908e739609720b",
+          "blobSha": "a4b89a88ef56346f0e6404b859d6fbc2bfce729e",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1167,7 +1167,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "d4212b3049ff6711d880b9d321be762c86082c64"
+              "blobSha": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1188,7 +1188,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "4ac0b77108032c9d7f2afeb57e908e739609720b",
+              "blobSha": "a4b89a88ef56346f0e6404b859d6fbc2bfce729e",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1256,11 +1256,11 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "35e45b94ef33a3eaa5dba1a8312a21af3c98e77a"
+          "blobSha": "02bfe7f51b3c94d5fddf3e14774ef8b79c1e5440"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "d4212b3049ff6711d880b9d321be762c86082c64"
+          "blobSha": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d"
         }
       ],
       "tests": [
@@ -1378,7 +1378,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "d4212b3049ff6711d880b9d321be762c86082c64"
+          "blobSha": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",

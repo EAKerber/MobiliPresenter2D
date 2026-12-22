@@ -4912,11 +4912,11 @@
       "chapter": "V",
       "priority": "P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
         {
@@ -5074,9 +5074,14 @@
           "source": "app/admin/admin.js e tests/admin-v5-save-browser.cjs",
           "sha": "0ed703c5a1bc83f062e67571d2226057994f7179",
           "detail": "A nova regressão reproduziu uma tentativa de recuperação que reabria a identidade antiga após sair. A resposta é descartada quando a geração muda; Chromium confirmou login visível e editor fechado. Fluxo V5 completo passou com dados sintéticos."
+        },
+        {
+          "source": "docs/architecture/dom-009-admin-v5-authoring.md; app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "270150527111147020e63d85a2fa2e6f0788c0dc",
+          "detail": "O mapa de autoria separa campos V5, valores derivados, controles visuais e autoriza\u00e7\u00e3o. A regress\u00e3o de rejei\u00e7\u00e3o sem objeto de erro confirma mensagem e nova tentativa no Chromium local. O fluxo sint\u00e9tico completo verifica materiais, associa\u00e7\u00f5es, estrutura, regras, pre\u00e7os, edi\u00e7\u00e3o em abas, Save expl\u00edcito, valida\u00e7\u00e3o, conflito e readback. O contrato de autoria est\u00e1 reconciliado; Identity e Blob hospedados permanecem em seus gates pr\u00f3prios. Integra\u00e7\u00e3o em development sujeita aos gates desta PR."
         }
       ],
-      "nextAction": "Preserve the promoted native V5 draft and explicit Save validation. Continue remaining authored fields and hosted provider paths with their own evidence."
+      "nextAction": "Preservar a autoria V5 e os gates de Save. Identity, Blob e concorrencia hospedados seguem nos contratos proprios."
     },
     {
       "order": 80,
