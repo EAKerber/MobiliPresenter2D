@@ -21,15 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Matrix-only changes reach the existing exact-source gate. Previous execution receipts retain their original heads.",
+    "scope": "Admin publication feedback uses canonical messages and synthetic browser regression. Previous execution receipts retain their original heads.",
     "previousPins": {
-      ".github/workflows/development-test-impact-plan.yml": "9236c2c40a9d0d333a78f6919b75636717344c22"
+      "app/admin/admin.js": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+      "tests/admin-v5-save-browser.cjs": "8d585ded75c19923fbc010088a37079dfe268f69"
     },
     "currentPins": {
-      ".github/workflows/development-test-impact-plan.yml": "2e85c18711fb72badefa614c322bf2dd34afa962"
+      "app/admin/admin.js": "410ab5874a64b4f356e529288299c604be281337",
+      "tests/admin-v5-save-browser.cjs": "23a11bfefc206ba49f7e22866c73d438c00ee41c"
     },
-    "sourceCommit": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
-    "validation": "Local selector and MD-002 matrix tests passed."
+    "sourceCommit": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
+    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium publication failure and recovery passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -905,7 +907,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
+          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -945,7 +947,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69"
+          "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -992,7 +994,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
+              "blobSha": "410ab5874a64b4f356e529288299c604be281337"
             },
             {
               "role": "Published projection contract",
@@ -1018,7 +1020,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69",
+              "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1091,7 +1093,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
+          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
         },
         {
           "path": "app/access/index.html",
@@ -1125,7 +1127,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69",
+          "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1178,7 +1180,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
+              "blobSha": "410ab5874a64b4f356e529288299c604be281337"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1199,7 +1201,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69",
+              "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1271,7 +1273,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
+          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
         }
       ],
       "tests": [
@@ -1389,7 +1391,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
+          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1548,6 +1550,17 @@
       },
       "sourceCommit": "785aa326e81793dc8cb4b9de0cfea6a2ea868b7b",
       "validation": "Regenerated ARC-13 inventory restores all five exact bootstrap copy links."
+    },
+    {
+      "scope": "Matrix-only changes reach the existing exact-source gate. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        ".github/workflows/development-test-impact-plan.yml": "9236c2c40a9d0d333a78f6919b75636717344c22"
+      },
+      "currentPins": {
+        ".github/workflows/development-test-impact-plan.yml": "2e85c18711fb72badefa614c322bf2dd34afa962"
+      },
+      "sourceCommit": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
+      "validation": "Local selector and MD-002 matrix tests passed."
     }
   ]
 }
