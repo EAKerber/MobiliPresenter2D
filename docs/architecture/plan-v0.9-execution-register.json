@@ -7270,6 +7270,11 @@
           "source": "app/app.js; app/core/ui-copy.js; tests/flow-layout-browser.cjs",
           "sha": "29c3ebc1472b73d4de3271ac1ac0e49cfd559b2b",
           "detail": "Configurator effective-dimension notes use catalog templates with unchanged rendered text. Local browser and copy contracts passed. Commercial content and remaining consumers retain their existing ownership."
+        },
+        {
+          "source": "app/config/static-copy.js; app/core/ui-copy.js; app/config/index.html; tests/configurator-static-copy.test.cjs",
+          "sha": "ca96564906da1e0f4c9e4bcbe4701c1d2b35ca5c",
+          "detail": "14 textos e 5 nomes acessíveis estáticos do Configurador usam o catálogo compartilhado com fallback. Testes locais e navegador sintético verificaram texto literal e rótulos. Dados comerciais permanecem dinâmicos. Recorte parcial."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."

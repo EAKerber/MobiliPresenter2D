@@ -1,6 +1,6 @@
 {
   "schema": "ARC13ResidualConsumersReview/1",
-  "scope": "Remaining occurrences in the current inventory after existing reviewed overlays. Generic helpers are held. Source ownership and route boundaries remain distinct.",
+  "scope": "Residual consumer occurrences and the Configurator static-copy bindings. Generic helpers are held. Source ownership and route boundaries remain distinct.",
   "rules": {
     "aria-accessibility": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source.",
     "catalog-commercial": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting.",
@@ -12,5 +12,5 @@
     "unknown": "The generic helper accepts caller-supplied values. A complete origin-to-consumer review remains necessary.",
     "user-or-sensitive-data": "The recipient email is private user data. Render as text only and never translate or log it."
   },
-  "limits": "This is a source-level classification, not proof of complete localization or hosted behavior. Static text still requires extraction where indicated by LOC-004/006."
+  "limits": "Source-level classification does not prove complete localization or hosted behavior. Static Configurator copy is bound only to declared UI keys; domain-authored content remains separate."
 }
