@@ -1245,7 +1245,10 @@ async function main() {
     });
     rejectNextV5Save = true;
     await page.locator("#saveButton").click();
-    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("fixture rejected this V5 save"));
+    await page.waitForFunction(message => document.querySelector("#saveMessage")?.textContent === message,
+      await page.evaluate(() => window.CASA_UI_COPY.admin.publication.hierarchyPublishFallback));
+    assert.ok(!(await page.locator("#saveMessage").textContent()).includes("fixture rejected"),
+      "provider diagnostics are never shown as publication feedback");
     assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
       "server-side V5 rejection is exposed as an error, not success");
     assert.equal(await pricePublicationToggle.isChecked(), true,
@@ -1304,7 +1307,8 @@ async function main() {
 
     failNextV5SaveWithServiceUnavailable = true;
     await page.locator("#saveButton").click();
-    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("temporariamente indisponível"));
+    await page.waitForFunction(message => document.querySelector("#saveMessage")?.textContent === message,
+      await page.evaluate(() => window.CASA_UI_COPY.admin.publication.publicationOutcomeUnknown));
     assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
       "a transient service failure is exposed as an error, not success");
     assert.equal(await pricePublicationToggle.isChecked(), false,
@@ -1617,7 +1621,8 @@ async function main() {
     console.log("M2D_ADMIN_AUTHORED_TAB_DRAFT_PRESERVATION PASS");
     failNextV5SaveWithServiceUnavailable = true;
     await page.locator("#saveButton").click();
-    await page.waitForFunction(() => document.querySelector("#saveMessage")?.textContent.includes("temporariamente indisponível"));
+    await page.waitForFunction(message => document.querySelector("#saveMessage")?.textContent === message,
+      await page.evaluate(() => window.CASA_UI_COPY.admin.publication.publicationOutcomeUnknown));
     assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "polite",
       "authored-save feedback remains exposed through the existing live status region");
     assert.equal(await page.locator("#saveMessage").getAttribute("data-kind"), "error",
