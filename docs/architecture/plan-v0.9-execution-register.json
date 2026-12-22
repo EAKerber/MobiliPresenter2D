@@ -6168,6 +6168,11 @@
           "source": "Configurator scene missing-mask fallback",
           "sha": "ed22eebb4aaabad02308008bea28f28b9b621b90",
           "detail": "Local tests verify missing initial and resolved masks cover the scene, preserve other configurator operations and prevent partial mask updates. Existing ARC-13 occurrences were mapped to unchanged source lines. Hosted checks remain separate."
+        },
+        {
+          "source": "app/core/scene-component.js; app/viewer/scene-adapters.test.mjs",
+          "sha": "d76024bc8575b7002fc572b4114fae1d47a6974d",
+          "detail": "Scene rendering and finish updates preflight every required mask before modifying the existing scene. Regression tests cover a missing later structure or finish mask without partial writes. Core and 23 Viewer tests pass; 13 ARC-13 overlays validate. Hosted checks remain separate."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
@@ -8244,6 +8249,11 @@
           "source": "Admin handle-repair feedback; tests/admin-publication-feedback.test.cjs; ARC-13 reviewed overlays",
           "sha": "94e728111523569f82f75550cd4fa84386a382ca",
           "detail": "Handle-repair failures now use bounded UI messages, with a distinct unsupported-schema message. Synthetic diagnostics never reach the UI and no write occurs on rejected plans or deltas. All 13 reviewed overlays passed; the 1085 inventory occurrence identities are unchanged."
+        },
+        {
+          "source": "app/core/scene-component.js; app/viewer/scene-adapters.test.mjs",
+          "sha": "d76024bc8575b7002fc572b4114fae1d47a6974d",
+          "detail": "Scene rendering and finish updates preflight every required mask before modifying the existing scene. Regression tests cover a missing later structure or finish mask without partial writes. Core and 23 Viewer tests pass; 13 ARC-13 overlays validate. Hosted checks remain separate."
         }
       ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."

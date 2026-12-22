@@ -21,15 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve indexed Admin source anchors for bounded handle repair feedback.",
+    "scope": "Preserve scene source and test anchors for atomic mask preflight.",
     "previousPins": {
-      "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+      "app/core/scene-component.js": "85251769d22479db4fb87ef98bfe887b0a78f95e",
+      "app/viewer/scene-adapters.test.mjs": "a8e6b30710770463daad244202161714c82f2c24"
     },
     "currentPins": {
-      "app/admin/admin.js": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+      "app/core/scene-component.js": "f607a8bd5bd5391319be9e705b9adc0adb076480",
+      "app/viewer/scene-adapters.test.mjs": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
     },
-    "sourceCommit": "94e728111523569f82f75550cd4fa84386a382ca",
-    "validation": "All 1085 occurrence identities remain unchanged; 13 reviewed overlays and Admin feedback tests pass."
+    "sourceCommit": "d76024bc8575b7002fc572b4114fae1d47a6974d",
+    "validation": "Core scene and 23 Viewer adapter tests pass, including missing later masks and unchanged prior state. All 13 reviewed overlays validate."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -81,7 +83,7 @@
       "sources": [
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
+          "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
         },
         {
           "path": "app/core/scene-component.css",
@@ -129,7 +131,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a8e6b30710770463daad244202161714c82f2c24"
+          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
@@ -173,7 +175,7 @@
           "editableSources": [
             {
               "path": "app/core/scene-component.js",
-              "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
+              "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
             },
             {
               "path": "app/core/scene-component.css",
@@ -212,7 +214,7 @@
           "editableSources": [
             {
               "path": "app/core/scene-component.js",
-              "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
+              "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
             },
             {
               "path": "app/core/scene-component.css",
@@ -234,7 +236,7 @@
           "assertions": [
             {
               "path": "app/viewer/scene-adapters.test.mjs",
-              "blobSha": "a8e6b30710770463daad244202161714c82f2c24",
+              "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f",
               "scope": "Viewer adapter mount, selection and remount assertions; not hosted rendering or complete visual equivalence."
             },
             {
@@ -459,7 +461,7 @@
       "sources": [
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
+          "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
         },
         {
           "path": "app/core/scene-component.css",
@@ -491,7 +493,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a8e6b30710770463daad244202161714c82f2c24"
+          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
         }
       ],
       "workflows": [
@@ -520,7 +522,7 @@
         },
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
+          "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -540,7 +542,7 @@
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a8e6b30710770463daad244202161714c82f2c24"
+          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
         }
       ],
       "workflows": [
@@ -621,7 +623,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a8e6b30710770463daad244202161714c82f2c24"
+          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -933,7 +935,7 @@
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a8e6b30710770463daad244202161714c82f2c24"
+          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
         },
         {
           "path": "app/tools/test-published-buyer-projection.js",
@@ -1405,7 +1407,7 @@
         },
         {
           "path": "app/core/scene-component.js",
-          "blobSha": "85251769d22479db4fb87ef98bfe887b0a78f95e"
+          "blobSha": "f607a8bd5bd5391319be9e705b9adc0adb076480"
         }
       ],
       "tests": [
@@ -1423,7 +1425,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "a8e6b30710770463daad244202161714c82f2c24"
+          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
@@ -1843,6 +1845,17 @@
       },
       "sourceCommit": "d4508ae9bd9443123e71fe7f7eb4c9c32239c008",
       "validation": "UI-copy contract and reviewed ARC-13 occurrences passed locally."
+    },
+    {
+      "scope": "Preserve indexed Admin source anchors for bounded handle repair feedback.",
+      "previousPins": {
+        "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+      },
+      "sourceCommit": "94e728111523569f82f75550cd4fa84386a382ca",
+      "validation": "All 1085 occurrence identities remain unchanged; 13 reviewed overlays and Admin feedback tests pass."
     }
   ]
 }
