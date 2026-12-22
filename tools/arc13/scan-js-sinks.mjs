@@ -203,24 +203,8 @@ const knownBoundedServerFailureFlows = new Map([
     { source: "app/access/manage.js", line: 124, sink: "property:textContent", expression: "error.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")", relationship: "error-to-fixed-fallback", evidence: "The grant handler maps the request_failed fallback code to the generic branch of this fixed conditional status; it does not display error.message." },
   ]],
 ]);
-const knownErrorConsumerTargets = new Map([
-  ["app/core/administration-v5.js::305", {
-    classification: "diagnostic",
-    classificationHints: ["conditional-diagnostic-message-reaches-visible-error-sink"],
-    useStatus: "active",
-    consumerLinkStatus: "manual-consumer-review",
-    consumerConfidence: "conditional",
-    consumerEvidence: ["Exact chain: loadSettings calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1761. The normal published payload is non-null, so keep this conditional and diagnostic."],
-    target: {
-      source: "app/admin/admin.js",
-      line: 1761,
-      sink: "helper:setMessage",
-      expression: "error?.message || adminLoadCopy.adminDataLoadFallback",
-      flow: "bounded-admin-load-settings-to-set-message",
-    },
-  }],
-]);
 const knownManualErrorReviews = new Map([
+  ["app/core/administration-v5.js::305", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The Admin load path masks this validation error with bounded copy. The raw message is not displayed by the load status."], classificationHints: ["error-to-generic-admin-status"] }],
   ["app/app.js::63", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
   ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
   ...[23, 24, 25, 26, 27, 28].map((line) => [`app/core/administration-v5.js::${line}`, { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Module-initialization dependency guard; no bounded catch or UI message sink for this thrown literal."], classificationHints: ["module-dependency-diagnostic"] }]),
@@ -244,10 +228,10 @@ const knownCustomErrorMessages = new Map([
       source: "app/admin/admin.js",
       line: 1761,
       sink: "helper:setMessage",
-      expression: "error?.message || adminLoadCopy.adminDataLoadFallback",
+      expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
     },
-    evidence: "AdminBootstrapRequestError(code, message) is rethrown by ensureAdminData(); showUser() displays error.message through the fixed Admin status helper.",
+    evidence: "AdminBootstrapRequestError(code, message) is rethrown by ensureAdminData(); the Admin status helper resolves its code to fixed catalog copy.",
   }],
 ]);
 const drawingTargets = {
@@ -308,12 +292,12 @@ const knownCatalogSourcePaths = new Map([
     path: ["admin", "loadState", "bootstrapFailures", code],
     role: "error-message-source",
     binding: "uiCopy.admin.loadState.bootstrapFailures",
-    evidence: "Exact fixed bootstrap failure copy is passed to AdminBootstrapRequestError and displayed by showUser() through the Admin status helper.",
+    evidence: "Exact fixed bootstrap failure copy is selected by code in adminLoadErrorMessage() for the Admin status.",
     target: {
       source: "app/admin/admin.js",
       line: 1761,
       sink: "helper:setMessage",
-      expression: "error?.message || adminLoadCopy.adminDataLoadFallback",
+      expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
     },
     })),
@@ -941,7 +925,6 @@ function visitSources(node, file) {
         ...(knownBoundedServerFailureFlows.get(sourceKey) || []),
       ];
       const manualReview = knownManualErrorReviews.get(sourceKey) || {};
-      const consumerPolicy = knownErrorConsumerTargets.get(sourceKey);
       const metadata = {
         useStatus: "diagnostic-or-user-message-review",
         consumerEvidence: ["no bounded display flow has been linked yet; review the catch/source boundary"],
@@ -956,10 +939,6 @@ function visitSources(node, file) {
         metadata.consumerLinkStatus = "fixed-fallback-only";
         metadata.consumerEvidence = fallbackTargets.map((target) => target.evidence);
         metadata.failureFallbackTargets = fallbackTargets;
-      }
-      if (consumerPolicy) {
-        const { target, ...reviewMetadata } = consumerPolicy;
-        Object.assign(metadata, reviewMetadata, { consumerTargets: [target] });
       }
       addSourceNode(file, item.node, "error-message-source", calleeName(node.callee) + " constructor", item.path.join("."), item.value, metadata);
     }
