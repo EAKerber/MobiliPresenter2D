@@ -21,13 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Configurator control focus after DOM reconstruction and browser regression. Prior execution receipts retain their original heads.",
+    "scope": "Admin price-field error association and synthetic browser regression. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "app/app.js": "04fea4e88c5fe70e4e79e8ed4ef5f440884e7ea5",
-      "app/config/index.html": "471d461ffc4c9b586c8135585ae387e27d3459e6",
-      "tests/buyer-v5-browser.cjs": "71bf65339890fdc9da731e2931988c14f630ac75"
+      "app/admin/admin.js": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+      "tests/admin-v5-save-browser.cjs": "7fffe95af04406eb44be47343b0f41107824acc4"
     },
-    "validation": "Local synthetic Buyer V5 browser and exact-head MD-002 checks."
+    "currentPins": {
+      "app/admin/admin.js": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+      "tests/admin-v5-save-browser.cjs": "8d585ded75c19923fbc010088a37079dfe268f69"
+    },
+    "sourceCommit": "c8a85175181e572ab5cd053e119c69d9469f9439",
+    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium price-field regression passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -903,7 +907,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e"
+          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -943,7 +947,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "7fffe95af04406eb44be47343b0f41107824acc4"
+          "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -990,7 +994,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e"
+              "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
             },
             {
               "role": "Published projection contract",
@@ -1016,7 +1020,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "7fffe95af04406eb44be47343b0f41107824acc4",
+              "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1089,7 +1093,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e"
+          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
         },
         {
           "path": "app/access/index.html",
@@ -1123,7 +1127,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "7fffe95af04406eb44be47343b0f41107824acc4",
+          "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1176,7 +1180,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e"
+              "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1197,7 +1201,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "7fffe95af04406eb44be47343b0f41107824acc4",
+              "blobSha": "8d585ded75c19923fbc010088a37079dfe268f69",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1269,7 +1273,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e"
+          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
         }
       ],
       "tests": [
@@ -1387,7 +1391,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e"
+          "blobSha": "9cee6546416568397ada9e8ee8fc45f8862ef504"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1511,6 +1515,17 @@
       "next": "Apply closeout fields to one concrete package in its normal delivery PR; do not run a product-wide duplication census.",
       "implementationStatus": "closeout_template_and_narrow_duplicate_review_present",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
+    }
+  ],
+  "sourcePinRefreshHistory": [
+    {
+      "scope": "Configurator control focus after DOM reconstruction and browser regression. Prior execution receipts retain their original heads.",
+      "previousPins": {
+        "app/app.js": "04fea4e88c5fe70e4e79e8ed4ef5f440884e7ea5",
+        "app/config/index.html": "471d461ffc4c9b586c8135585ae387e27d3459e6",
+        "tests/buyer-v5-browser.cjs": "71bf65339890fdc9da731e2931988c14f630ac75"
+      },
+      "validation": "Local synthetic Buyer V5 browser and exact-head MD-002 checks."
     }
   ]
 }
