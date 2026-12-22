@@ -2869,7 +2869,7 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "partial",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -2904,9 +2904,14 @@
           "source": "Product PR #498 exact-head gate, selective main integration, and Production deploy readback",
           "sha": "94560aa9c4dfc2871a6eb1035b6ecaa283224453",
           "detail": "PR #498 exact head 837468649095a41ff03e9c4727cb74b304308e92 passed workflow 45833613512 (verify-pinned-consumers and scoped-raster), then was squash-integrated into main at 94560aa. Diff was limited to the lifecycle pin/gate/tests/docs; no app/CSS/runtime files changed. Netlify Production deploy 6b083a82b6dff365f89fa2bf is READY on this exact main commit. Existing live CSSOM evidence remains valid because the release was non-runtime. Local checkout validation remains partial."
+        },
+        {
+          "source": "Verifica\u00e7\u00e3o local de pin e contrato VIS-002",
+          "sha": "c03eec4530fe2747b98b5609b6fd0078db55c028",
+          "detail": "Em checkout equivalente ao development integrado, verify-design-system-reference-pin e seus dois testes passaram. Os quatro blobs can\u00f4nicos do Design System no commit fixado foram conferidos diretamente pelo Git. O CSS de refer\u00eancia permanece fora do runtime."
         }
       ],
-      "nextAction": "TOK-00's lifecycle DoD is satisfied on exact Product development and main refs; keep the local dimension partial because the active workspace was not used for this source-pinned change. Continue with GIT-002 and the next P0 work."
+      "nextAction": "Contrato de proveni\u00eancia validado localmente. Preservar o artefato de refer\u00eancia fora do runtime e a autoriza\u00e7\u00e3o contextual existente."
     },
     {
       "order": 39,
@@ -2916,7 +2921,7 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -2926,9 +2931,14 @@
           "source": "Product PR #514, exact-head VIS-002C gate, current Production readback, and Netlify deploy receipt",
           "sha": "af40a4782f9cd61402fa248e2f4d24cd7b39a69a",
           "detail": "PR #514 added the solid-background assertion and was squash-integrated into development at af40a4782f9cd61402fa248e2f4d24cd7b39a69a; test source blob f694c6671ded54dbe9391ae9e8766de741dc0116. Exact PR-head 092263c064f3bc7ce513f9d25be3bca2db425a66 passed workflow 45880712584: verify-pinned-consumers and scoped-raster, including 12 Chromium/WebKit × viewport × route scenarios, 40 mapped selector cases, declared solid-background equality, synthetic-state containment, and the existing 19-fallback checks. Artifact 15145874246. Current main is 9f422ffe2112c06efd296425adb84dcb607bb563; Netlify Production deploy 6b087a681f3c99dd67c32fb9 is READY on that exact commit. Anonymous runtime readback on 2026-11-26 observed all ten mapped colors rgb(41,39,35), nine opaque backgrounds rgb(240,237,232) and the story-section background rgb(232,227,220); dark-theme controls returned rgb(196,188,178) for all ten. Mapping, artifact and manifest blobs match the pinned Design System source; the global reference palette remains inactive. Limit: local dimension stays UNKNOWN because this source-pinned gate was executed remotely, not in the dirty local checkout; this check is not human visual approval or historical-site comparison."
+        },
+        {
+          "source": "Verifica\u00e7\u00e3o local de VIS-002C",
+          "sha": "c03eec4530fe2747b98b5609b6fd0078db55c028",
+          "detail": "Verificador do pin e blobs can\u00f4nicos DS passaram. Chromium local verificou os dez contextos em tr\u00eas rotas, duas larguras e temas claro/escuro (40 combinacoes de contexto). A prova raster e WebKit permanece nos gates remotos anteriores."
         }
       ],
-      "nextAction": "DoD reconciled on current main, development and Production. Keep the local dimension UNKNOWN; proceed with the next priority family without broadening VIS-002C or changing the global reference palette."
+      "nextAction": "Contrato contextual validado nas duas vers\u00f5es. Reabrir ao alterar o pin, os consumidores ou a autoriza\u00e7\u00e3o."
     },
     {
       "order": 40,
@@ -2996,7 +3006,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "CSS-00 read-only cross-ref audit of Product main@5c6e652 and development@ef943910",
@@ -3052,9 +3062,14 @@
           "source": "CSS-00 exact current source refresh and selector-consumer matrix",
           "sha": "ce7e435fb35f39e5109437a9dce4da1033de9511",
           "detail": "2026-12-02 readback fixed Product main@7ed8afca/tree 7049a004, Product development@ce7e435/tree f998b1dc, Design System main@9613116 and plan blob 59bb530b. Ten CSS leaves and eight route shells were fetched directly from both Product refs and their Git blob SHAs match the report; development-only scene-component.css is explicitly recorded. Diff 4ee626b..ce7e435 contains no app source path changes. Semantic attribution is bounded: #612 is the environment-rail visual/layout delta; #755/#760 are shared-geometry ownership extraction with consumer skin rules retained and no visual-equivalence claim; ui-theme.css differs by trailing whitespace only with exact origin UNKNOWN. Added representative selector→sheet→route→state/theme→consumer map beyond CSS-03/CSS-04 focal selectors, without duplicating CSS-01's 98 uncertain pairs. Authenticated/token-gated runtime remains UNKNOWN by design; no main code change or promotion."
+        },
+        {
+          "source": "Crit\u00e9rio CSS-00 do Plano Diretor v0.9",
+          "sha": "c0a273ae182d4176e155d474724a18d0bc622064",
+          "detail": "Auditoria de baseline com hashes, imports e folhas co-carregadas conclu\u00edda. O plano declara expressamente que n\u00e3o h\u00e1 necessidade de Preview. N\u00e3o h\u00e1 aprova\u00e7\u00e3o ou publica\u00e7\u00e3o visual pr\u00f3pria a obter para esta auditoria."
         }
       ],
-      "nextAction": "Nenhuma lacuna do baseline estático CSS-00 identificada. Reabrir apenas se uma folha, rota, import ou owner de CSS mudar; conduzir incertezas de pintura e estados protegidos pelos IDs próprios, sem reclassificá-los aqui.",
+      "nextAction": "Baseline est\u00e1tica conclu\u00edda. Reabrir quando folhas, imports, rotas ou owners mudarem.",
       "statusSummary": "static baseline, co-loaded sheets and selector consumers are reconciled; protected CSSOM and 98 paint-pair work remain in separate IDs"
     },
     {
@@ -3067,7 +3082,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -3115,9 +3130,14 @@
           "source": "tests/ci/config-painted-backdrop.cjs; app/styles.css; .github/workflows/flow-layout-browser.yml",
           "sha": "b7ef5f1f08ee14e3a66922dac2144e2ccc3f6966",
           "detail": "A prova Chromium local de navegação e dock cobre 24 estados em light/dark, três larguras, módulos/serviços e rolagem. Uma amostra do número inativo em dark mediu 4,37:1. A cor contextual foi ajustada e duas repetições mediram 232 amostras sem falha, mínimo 4,89:1. O gate existente verifica cobertura e limite de contraste, com artefato de pintura local. A amostragem geométrica não certifica WCAG nem cobre Admin ou todas as superfícies."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1278",
+          "sha": "c0a273ae182d4176e155d474724a18d0bc622064",
+          "detail": "PR #1278 integrada em main ap\u00f3s gate exato de build e teste. Invent\u00e1rio das 98 observa\u00e7\u00f5es e teste de integridade preservados sem alterar runtime. A classifica\u00e7\u00e3o n\u00e3o comprova pintura completa."
         }
       ],
-      "nextAction": "Classificação histórica de 98 observações concluída em #1159. Manter a prova de pixels limitada aos estados medidos; resolver a publicação do inventário conforme o destino e continuar as superfícies em CSS-05."
+      "nextAction": "Classifica\u00e7\u00e3o hist\u00f3rica integrada em main e development. Medi\u00e7\u00f5es de pintura permanecem limitadas aos estados efetivamente verificados."
     },
     {
       "order": 44,
@@ -3295,7 +3315,7 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "partial",
+      "local": "done",
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
@@ -3325,9 +3345,14 @@
           "source": "Product PR #797 exact-head browser gate and development integration",
           "sha": "30cedd477b4dedbc4a2839c54ca275ccff9367ec",
           "detail": "PR #797 head 35394d1b4726e7b579eb9dd48b64b08107b98d96 restored the Configurator shared-utility ownership assertion without changing runtime CSS. Its exact Mobile browser run #46886397504 passed, including Verify theme controls across all shells; exact impact plan #46886397255 passed. The tested tests/ui-theme-browser.cjs blob 88c30c62222a85eecf5cc5329e913f2d4bd99385 and mobile-browser workflow blob c228a92f067457ed8400c78716228051394fba83 match current development. This fulfills the prior candidate's final-gate and integration condition; it is not a fresh run on current full tree or a before/after raster comparison."
+        },
+        {
+          "source": "Chromium local V5, contrato de utilidade compartilhada",
+          "sha": "c03eec4530fe2747b98b5609b6fd0078db55c028",
+          "detail": "Gate local ui-theme-browser passou em oito shells e duas larguras. Admin e Config confirmaram clipping, texto acess\u00edvel e aus\u00eancia de foco na utilidade. ui-theme-contract e contrato de alias tamb\u00e9m passaram. Resultados focais, sem compara\u00e7\u00e3o raster integral."
         }
       ],
-      "nextAction": "Preserve sole ownership in ui-theme.css, the separate Config-only .sr-only rule and non-focusable accessible consumers. Reopen only on a relevant shared utility, consumer or gate change."
+      "nextAction": "Utilidade compartilhada validada localmente e integrada. Preservar a exce\u00e7\u00e3o Config .sr-only."
     },
     {
       "order": 49,
@@ -6885,7 +6910,7 @@
       "development": "done",
       "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product app/core/ui-copy.js and scripts/compile-primary-pages.mjs; PRs #605/#606 exact-head gates",
@@ -6906,9 +6931,14 @@
           "source": "Verificação local e readback das integrações",
           "sha": "3363068278824d57cc883d28ba06f3cdf4aa1f12",
           "detail": "Teste local do catálogo pt-BR e dos consumidores passou, incluindo assinaturas de parâmetros, chaves nomeadas e fallbacks. Matriz ARC-13 também passou."
+        },
+        {
+          "source": "Crit\u00e9rio de funda\u00e7\u00e3o LOC-003 e readback existente",
+          "sha": "c0a273ae182d4176e155d474724a18d0bc622064",
+          "detail": "O cat\u00e1logo pt-BR versionado e seus consumidores foram integrados e testados conforme evid\u00eancias anteriores. O ID de funda\u00e7\u00e3o n\u00e3o exige aprova\u00e7\u00e3o visual ou publica\u00e7\u00e3o separada. A cobertura completa segue em LOC-002/007."
         }
       ],
-      "nextAction": "Fundação validada nas duas versões. Acompanhar classificação e cobertura completa em LOC-002/007."
+      "nextAction": "Cat\u00e1logo can\u00f4nico validado nas duas vers\u00f5es. Acompanhar cobertura de consumidores em LOC-002/007."
     },
     {
       "order": 104,
