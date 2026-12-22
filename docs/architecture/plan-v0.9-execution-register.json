@@ -703,6 +703,11 @@
           "source": ".github/workflows/admin-hierarchy-browser.yml; tests/ci/test-impact-selector.test.mjs",
           "sha": "24d1f499426abd243386ee0aaf404561c3b1ac2a",
           "detail": "Os gatilhos do navegador do Admin incluem os recursos carregados e a dependência local de autenticação importada pelo editor. O teste do seletor verifica pull_request e push. A cobertura dos demais workflows permanece parcial."
+        },
+        {
+          "source": "Flow/Admin browser workflow and tests/ci/test-impact-selector.test.mjs",
+          "sha": "8ac9f47d880cbf47549c271e68676fab8c973c46",
+          "detail": "The integrated Flow gate executes Admin V5 save/readback. Its PR and main-push filters now include hierarchy-editor, legacy-stage-repair and admin-bootstrap-retry, previously omitted. The existing resource reachability test covers both Admin and Flow workflows; 46 selector tests passed locally. Hosted execution remains separate."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -1628,7 +1633,12 @@
             "source": "tests/ci/access-manager-session.test.mjs; tests/access-session-browser.cjs",
             "sha": "1eb81f0a",
             "detail": "Synthetic tests cover unreadable invitation receipts, uncertain revocation, list readback and keyboard focus recovery. No hosted grant or production write is implied."
-          }
+          },
+        {
+          "source": "Flow/Admin browser workflow and tests/ci/test-impact-selector.test.mjs",
+          "sha": "8ac9f47d880cbf47549c271e68676fab8c973c46",
+          "detail": "The integrated Flow gate executes Admin V5 save/readback. Its PR and main-push filters now include hierarchy-editor, legacy-stage-repair and admin-bootstrap-retry, previously omitted. The existing resource reachability test covers both Admin and Flow workflows; 46 selector tests passed locally. Hosted execution remains separate."
+        }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
@@ -1823,7 +1833,12 @@
             "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/v5-preflight-trigger-contract.test.cjs",
             "sha": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
             "detail": "The configuration boundary gate watches all three offline safety tests on both events and executes them. Trigger and selector regression tests passed; other workflow families remain under review."
-          }
+          },
+        {
+          "source": "Flow/Admin browser workflow and tests/ci/test-impact-selector.test.mjs",
+          "sha": "8ac9f47d880cbf47549c271e68676fab8c973c46",
+          "detail": "The integrated Flow gate executes Admin V5 save/readback. Its PR and main-push filters now include hierarchy-editor, legacy-stage-repair and admin-bootstrap-retry, previously omitted. The existing resource reachability test covers both Admin and Flow workflows; 46 selector tests passed locally. Hosted execution remains separate."
+        }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
     },

@@ -833,9 +833,7 @@ test('flow browser watches the Configurator shell and its loaded scripts and sty
 });
 
 
-test('admin browser watches its loaded resources and bundled bootstrap dependency', () => {
-  const workflowPath = '.github/workflows/admin-hierarchy-browser.yml';
-  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+test('Admin and flow browsers watch the Admin resources used by their save contract', () => {
   const html = readFileSync(path.join(root, 'app/admin.html'), 'utf8');
   const resources = new Set(['app/admin.html']);
   for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
@@ -849,12 +847,15 @@ test('admin browser watches its loaded resources and bundled bootstrap dependenc
   for (const match of admin.matchAll(/from ["'](\.[^"']+)["']/g)) {
     resources.add(path.posix.normalize(path.posix.join('app/admin', match[1])));
   }
-  for (const eventName of ['pull_request', 'push']) {
-    const event = workflow.events.find(candidate => candidate.name === eventName);
-    assert(event, workflowPath + ' must retain ' + eventName);
-    for (const source of resources) {
-      assert(event.paths.includes(source) || (source.startsWith('app/admin/') && event.paths.includes('app/admin/**')),
-        workflowPath + ' ' + eventName + ' must watch ' + source);
+  for (const workflowPath of ['.github/workflows/admin-hierarchy-browser.yml', '.github/workflows/flow-layout-browser.yml']) {
+    const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+    for (const eventName of ['pull_request', 'push']) {
+      const event = workflow.events.find(candidate => candidate.name === eventName);
+      assert(event, workflowPath + ' must retain ' + eventName);
+      for (const source of resources) {
+        assert(event.paths.includes(source) || (source.startsWith('app/admin/') && event.paths.includes('app/admin/**')),
+          workflowPath + ' ' + eventName + ' must watch ' + source);
+      }
     }
   }
 });
