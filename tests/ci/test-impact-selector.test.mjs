@@ -880,3 +880,31 @@ test('keyboard browser watches the Configurator shell and loaded resources', () 
       assert(event.paths.includes(source), workflowPath + ' ' + eventName + ' must watch ' + source);
   }
 });
+
+
+test('reviewed copy and execution evidence select bounded contracts without global fallback', () => {
+  const selection = selectBundles([
+    'architecture/arc13/ui-text-candidates.json',
+    'docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json',
+    'tools/arc13/scan-js-sinks.mjs',
+    'tests/arc13-residual-consumers.test.cjs',
+    'docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json',
+    'docs/architecture/plan-v0.9-execution-register.json'
+  ], map);
+  assert.equal(selection.fallback.enabled, false);
+  assert.deepEqual(selection.unknownPaths, []);
+  assert(ids(selection).includes('interface-copy-inventory'));
+  assert(ids(selection).includes('execution-register'));
+  assert(selection.advisoryOnly);
+});
+
+test('register-only changes do not select unrelated pricing and unknown paths still fall back', () => {
+  const register = 'docs/architecture/plan-v0.9-execution-register.json';
+  const selection = selectBundles([register], map);
+  assert.deepEqual(ids(selection), ['execution-register']);
+  assert.equal(selection.fallback.enabled, false);
+  const unknown = selectBundles([register, 'app/unclassified-new-consumer.js'], map);
+  assert.equal(unknown.fallback.enabled, true);
+  assert.deepEqual(ids(unknown), allBundleIds);
+  assert.deepEqual(unknown.unknownPaths, ['app/unclassified-new-consumer.js']);
+});
