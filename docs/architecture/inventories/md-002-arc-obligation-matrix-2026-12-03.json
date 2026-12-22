@@ -21,18 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Summary catalog source links and inventory validation. Previous execution receipts retain their original heads.",
+    "scope": "Selective V5 preflight and configuration boundary gate port. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "tools/arc13/ui-copy-contract.test.mjs": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2",
-      "tools/arc13/scan-js-sinks.mjs": "c85770c21ed18441ad0e182c71ad6617eff115c6"
+      ".github/workflows/viewer-base-price-contract-gate.yml": "facf7ebff6c91c26f38dabe901440f8b7c449735",
+      ".github/workflows/buyer-configuration-boundary.yml": "73b63c007aea4aa792a23f652135ec681074c99c"
     },
     "currentPins": {
-      "tools/arc13/scan-js-sinks.mjs": "b166a79e33dc51f9c78da8a8479594e218b6a8f7",
-      "tools/arc13/ui-copy-contract.test.mjs": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924",
-      "architecture/arc13/ui-text-candidates.json": "37234f1a27f0f631f86df1fe74e0e1283e23e570"
+      ".github/workflows/buyer-configuration-boundary.yml": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca",
+      ".github/workflows/viewer-base-price-contract-gate.yml": "ea4848988b320153175c9938b081684d7d5defe0"
     },
-    "sourceCommit": "df07ebe25be5b9164bff68354ac3aaa919a618ec",
-    "validation": "Summary source links and copy contracts passed."
+    "sourceCommit": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
+    "validation": "Local configuration and workflow trigger contract tests passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -151,7 +150,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "facf7ebff6c91c26f38dabe901440f8b7c449735"
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
         }
       ],
       "state": "partial",
@@ -966,11 +965,11 @@
       "workflows": [
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "facf7ebff6c91c26f38dabe901440f8b7c449735"
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "73b63c007aea4aa792a23f652135ec681074c99c"
+          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -1139,7 +1138,7 @@
       "workflows": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "73b63c007aea4aa792a23f652135ec681074c99c"
+          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1370,7 +1369,7 @@
       "sources": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "73b63c007aea4aa792a23f652135ec681074c99c"
+          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1378,7 +1377,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "facf7ebff6c91c26f38dabe901440f8b7c449735"
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -1440,7 +1439,7 @@
       "workflows": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "73b63c007aea4aa792a23f652135ec681074c99c"
+          "blobSha": "6e8f11780cbfd9ddd7e02acc3e60ef8e30d7c6ca"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1448,7 +1447,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "facf7ebff6c91c26f38dabe901440f8b7c449735"
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -1666,6 +1665,20 @@
       },
       "sourceCommit": "455c447921a65f2bee4bdbd407e5a33c98b7be54",
       "validation": "Thirteen reviewed overlays validated; local Chromium summary copy and text-only rendering passed."
+    },
+    {
+      "scope": "Summary catalog source links and inventory validation. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "tools/arc13/ui-copy-contract.test.mjs": "d8f22e87a3c6a73b0fa5c82ba6fa5a51639c96f2",
+        "tools/arc13/scan-js-sinks.mjs": "c85770c21ed18441ad0e182c71ad6617eff115c6"
+      },
+      "currentPins": {
+        "tools/arc13/scan-js-sinks.mjs": "b166a79e33dc51f9c78da8a8479594e218b6a8f7",
+        "tools/arc13/ui-copy-contract.test.mjs": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924",
+        "architecture/arc13/ui-text-candidates.json": "37234f1a27f0f631f86df1fe74e0e1283e23e570"
+      },
+      "sourceCommit": "df07ebe25be5b9164bff68354ac3aaa919a618ec",
+      "validation": "Summary source links and copy contracts passed."
     }
   ]
 }

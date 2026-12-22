@@ -2275,8 +2275,12 @@
           "source": "Product PR #1082 development integration readback",
           "sha": "e838139247f477d2da92901563ec95c405533c8c",
           "detail": "PR #1082 integrated the two main copy-contract tests and existing ARC-13 workflow into development. The selective port preserves development-specific runtime and historical branch ledgers. Remaining shared paths still require classification."
-        }
-      ],
+        },
+        {
+          "source": "tests/core-configuration-boundaries.test.cjs; tests/ci/v5-preflight-trigger-contract.test.cjs",
+          "sha": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
+          "detail": "Selective main-to-development port of the V5 preflight trigger and shared configuration derivation tests. Both workflows watch the tests on pull requests and pushes; development-specific gates remain intact. Eight local contract tests passed. Other divergent paths remain under classification."
+        }],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
     {
