@@ -2712,9 +2712,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "app/core/published-buyer-projection.js and app/tools/test-published-buyer-projection.js",
@@ -2820,9 +2820,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1206",
           "sha": "906a8bea500f2226a6b96c8ceedcb4739c12d0f5",
           "detail": "Selective Core dimension and layout package integrated into main. Netlify production deploy 6b29d3d91884c2f8c4239ad6 is ready on this SHA; public app.js and core/configuration.js match the integrated source. This scoped readback does not establish hosted persistence."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1260",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "O contrato executável verifica projeções independentes, rejeição de esquemas inválidos e preservação da autoria. Sete testes passaram no runtime da main. PR #1260 integrou a prova de autoridade sem alterar runtime. O deploy de produção 6b2a7cf7a50af16654c9764e ficou READY em 109093237ab0e6cb602dcafc700d4c854a65ae0f. app/ e netlify/ têm os mesmos blobs na main de #1260."
         }
       ],
-      "nextAction": "Promote the verified contract map and ownership boundaries selectively to main; hosted persistence and access remain covered by their respective obligations."
+      "nextAction": "Preserve as projeções Buyer e pública independentes da autoria V5. Revalidar quando seus contratos ou consumidores mudarem."
     },
     {
       "order": 37,
@@ -5055,9 +5060,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "app/admin/admin.js",
@@ -5224,9 +5229,14 @@
           "source": "docs/architecture/dom-009-admin-v5-authoring.md; app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "270150527111147020e63d85a2fa2e6f0788c0dc",
           "detail": "O mapa de autoria separa campos V5, valores derivados, controles visuais e autoriza\u00e7\u00e3o. A regress\u00e3o de rejei\u00e7\u00e3o sem objeto de erro confirma mensagem e nova tentativa no Chromium local. O fluxo sint\u00e9tico completo verifica materiais, associa\u00e7\u00f5es, estrutura, regras, pre\u00e7os, edi\u00e7\u00e3o em abas, Save expl\u00edcito, valida\u00e7\u00e3o, conflito e readback. O contrato de autoria est\u00e1 reconciliado; Identity e Blob hospedados permanecem em seus gates pr\u00f3prios. Integra\u00e7\u00e3o em development sujeita aos gates desta PR."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1260",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "O Chrome local executou o fluxo Admin V5 sintético completo, incluindo edição, falha, reintento, concorrência e readback. A autoria e as regras comerciais permanecem separadas. Não comprova Identity ou Blob hospedados. PR #1260 integrou a prova de autoridade sem alterar runtime. O deploy de produção 6b2a7cf7a50af16654c9764e ficou READY em 109093237ab0e6cb602dcafc700d4c854a65ae0f. app/ e netlify/ têm os mesmos blobs na main de #1260."
         }
       ],
-      "nextAction": "Preservar a autoria V5 e os gates de Save. Identity, Blob e concorrencia hospedados seguem nos contratos proprios."
+      "nextAction": "Preserve a autoria V5 e o Save explícito. Persistência e sessão hospedadas continuam nos contratos próprios."
     },
     {
       "order": 80,
@@ -5516,9 +5526,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "docs/architecture/ci/dom-012-viewer-public-consumer-crosswalk-2026-11-30.md; Product PR #694 exact-head and post-merge gates",
@@ -5594,9 +5604,14 @@
           "source": "Product PR #983; main production readback",
           "sha": "5be0eb398416484c6ccaec6e45a2e9244aceb0e2",
           "detail": "Selective Viewer public visibility/finish boundaries and scene lifecycle disposal integrated into main. Exact-head gates passed and Netlify production deploy 6b23dd03e31f02e356a7ea29 was ready at this squash. This does not establish hosted Identity or every Viewer/price obligation."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1260",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "Os testes do adapter, projeção pública e endpoint confirmam allowlist, estados inválidos e ausência de regras privadas. A projeção e o Viewer não ampliam a superfície pública. PR #1260 integrou a prova de autoridade sem alterar runtime. O deploy de produção 6b2a7cf7a50af16654c9764e ficou READY em 109093237ab0e6cb602dcafc700d4c854a65ae0f. app/ e netlify/ têm os mesmos blobs na main de #1260."
         }
       ],
-      "nextAction": "DOM-012 conclui o contrato do Viewer em development após o gate e a integração deste pacote. A projeção, visibilidade, acabamentos, dimensões, preço, deep links, estados de erro e restauração estão cobertos pelos testes existentes e novos. Avaliar promoção e readback hospedado separadamente."
+      "nextAction": "Preserve o Viewer restrito ao DTO público válido e os gates de projeção. Revalidar quando o consumidor ou endpoint mudar."
     },
     {
       "order": 85,
@@ -6171,9 +6186,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "app/core/pricing.js and tests/stone-browser.cjs",
@@ -6264,9 +6279,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1206",
           "sha": "906a8bea500f2226a6b96c8ceedcb4739c12d0f5",
           "detail": "Selective dimension and PiP layout correction integrated into main. Exact-head gates passed and the ready production deploy matches the public source. Remaining Core/presentation boundaries are still partial."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1260",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "O teste de autoridade confirma que cena, desenho, layout e Viewer não executam persistência, autorização ou cálculo comercial. O controlador delega essas operações ao Core. PR #1260 integrou a prova de autoridade sem alterar runtime. O deploy de produção 6b2a7cf7a50af16654c9764e ficou READY em 109093237ab0e6cb602dcafc700d4c854a65ae0f. app/ e netlify/ têm os mesmos blobs na main de #1260."
         }
       ],
-      "nextAction": "Promote verified presentation boundaries selectively to main; preserve separate hosted validation obligations."
+      "nextAction": "Preserve as fronteiras entre Core e apresentação. Revalidar quando os componentes ou autoridades mudarem."
     },
     {
       "order": 93,
