@@ -485,9 +485,14 @@
           "source": "app/access/manage.js; tests/access-session-browser.cjs",
           "sha": "ff4fb2e70a178eec0e45753f897da9cdc3abe6a9",
           "detail": "O fluxo de revogação recupera o foco após falha ou sucesso, com teste Chromium sintético. A autorização, o armazenamento e a prova hospedada positiva permanecem separados."
+        },
+        {
+          "source": ".github/workflows/development-test-impact-plan.yml; tests/ci/test-impact-selector.test.mjs",
+          "sha": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
+          "detail": "O workflow agora aciona em PR e push de development quando somente a matriz muda. Testes de alcance e os 80 ou mais pins da matriz passaram localmente. Os recibos hist\u00f3ricos permanecem no SHA original."
         }
       ],
-      "nextAction": "After this exact-source Admin V5 slice is integrated, keep ARC-12 partial until hosted Identity/Blob persistence and the positive Buyer grant/session lifecycle are proven on an isolated Development Deploy Preview; then continue the remaining 125-ID reconciliation."
+      "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
     },
     {
       "order": 6,
@@ -1760,9 +1765,14 @@
           "source": ".github/workflows/keyboard-browser.yml; tests/ci/test-impact-selector.test.mjs; Product PR #1255",
           "sha": "aa6aa29d5c2688b61ba931691dab9f88d7b3d6bd",
           "detail": "O candidato inclui 19 fontes JS/CSS carregadas pelo Configurador que não acionavam o gate de teclado. O teste verifica os recursos do shell em PR e push. A cobertura do Admin foi integrada em #1255 (5fab78d48b40cbfa9422698ea5d49588302c7906). O head do candidato ainda exige gates e integração; isto não comprova revisão assistiva."
+        },
+        {
+          "source": "tests/ci/test-impact-selector.test.mjs; .github/workflows/development-test-impact-plan.yml",
+          "sha": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
+          "detail": "Corrigido o alcance para altera\u00e7\u00f5es isoladas na matriz MD-002 em PR e push. O teste verifica ambos os eventos e o comando de valida\u00e7\u00e3o do job inventory. N\u00e3o altera os crit\u00e9rios do gate."
         }
       ],
-      "nextAction": "Preserve candidate-assets and variant-fidelity as distinct gates. Consider their repeated render only after confirming whether either review artifact can be safely derived from the other; continue mapping the remaining critical workflows."
+      "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
     },
     {
       "order": 22,
