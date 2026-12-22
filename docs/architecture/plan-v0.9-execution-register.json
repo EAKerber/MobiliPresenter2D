@@ -5796,7 +5796,7 @@
         },
         {
           "source": "app/app.js; tests/buyer-v5-browser.cjs",
-          "sha": "04fea4e88c5fe70e4e79e8ed4ef5f440884e7ea5",
+          "sha": "d99a8fbf793d1e73f4dc6380df5a5697fb335149",
           "detail": "O Configurador preserva o foco de teclado ao reconstruir controles de acabamento global e local, pedra e serviços. O teste local com V5 sintética reproduziu a perda de foco global antes da correção e verificou os controles depois, incluindo puxadores. A seleção mantém seu escopo. A homologação visual e assistiva dos demais contextos permanece separada."
         }
       ],

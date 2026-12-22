@@ -2303,7 +2303,7 @@
     };
   }
 
-  function syncLayerVisibility() {
+  function syncConfigurationState() {
     const effectiveState = eventAdjustedState();
     const resolved = visibility.resolveVisibility(scene, effectiveState);
     scene.entities.forEach((entity) => {
@@ -2330,7 +2330,6 @@
       layer.setAttribute("aria-hidden", String(!isVisible));
       layer.dataset.visibilityReason = result?.reason || "default-hidden";
     });
-    const controlFocus = captureRebuiltControlFocus();
     updateModuleCards(resolved);
     updateSceneHotspots(resolved);
     updateAccessoryControls(resolved);
@@ -2342,7 +2341,6 @@
     renderCurrentValue(resolved);
     syncStep(resolved);
     syncPinnedSceneUi();
-    restoreRebuiltControlFocus(controlFocus);
     const visibleImages = [
       sceneBase,
       ...Array.from(sceneLayers.querySelectorAll(".layer-group:not(.is-hidden):not([hidden]) img"))
@@ -2822,6 +2820,12 @@
       uiCopy("configurator.moduleDetail.dimensionRule", "{changes} pela regra de configuração."),
       { changes: changes[0].toLocaleUpperCase("pt-BR") + changes.slice(1) }
     );
+  }
+
+  function syncLayerVisibility() {
+    const focus = captureRebuiltControlFocus();
+    syncConfigurationState();
+    restoreRebuiltControlFocus(focus);
   }
 
   function captureRebuiltControlFocus() {
