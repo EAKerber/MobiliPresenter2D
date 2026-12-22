@@ -204,10 +204,7 @@ async function main() {
             const c = rgb.map((v) => { const n = v / 255; return n <= 0.04045 ? n / 12.92 : ((n + 0.055) / 1.055) ** 2.4; });
             return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
           };
-          return [".stage-card__number", ".hierarchy-name", ".hierarchy-choice-options summary",
-            ".admin-tab.is-active", ".admin-tab:not(.is-active)",
-            'details[open] .hierarchy-choice-option[data-available="true"]',
-            'details[open] .hierarchy-choice-option[data-available="true"] small'].map((selector) => {
+          const measure = (selector) => {
             const el = [...document.querySelectorAll(selector)].find((node) => {
               const s = getComputedStyle(node), b = node.getBoundingClientRect();
               return s.visibility === "visible" && b.width > 0 && b.height > 0;
@@ -222,7 +219,25 @@ async function main() {
             if (!fg) return { selector, missing: true };
             const a = luminance(bg), b = luminance(blend(fg, bg));
             return { selector, uncertain, ratio: (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) };
-          });
+          };
+          const pairs = [".stage-card__number", ".hierarchy-name", ".hierarchy-choice-options summary",
+            ".admin-tab.is-active", ".admin-tab:not(.is-active)",
+            'details[open] .hierarchy-choice-option[data-available="true"]',
+            'details[open] .hierarchy-choice-option[data-available="true"] small'].map(measure);
+
+          const status = document.querySelector("#saveMessage");
+          if (!status) throw new Error("Admin status surface missing");
+          const originalKind = status.getAttribute("data-kind");
+          try {
+            for (const kind of ["info", "success", "error"]) {
+              status.setAttribute("data-kind", kind);
+              pairs.push({ ...measure("#saveMessage"), selector: "#saveMessage[" + kind + "]" });
+            }
+          } finally {
+            if (originalKind === null) status.removeAttribute("data-kind");
+            else status.setAttribute("data-kind", originalKind);
+          }
+          return pairs;
         });
         console.log("M2D_ADMIN_EDITOR_CONTRAST", theme, JSON.stringify(pairs));
         for (const pair of pairs) {

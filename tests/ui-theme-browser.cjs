@@ -339,9 +339,42 @@ async function main() {
             if (shell.path === "/config/") {
               await assertConsumerToken(page.locator(".viewer-card__footer"), "color", "--muted", "Configurator footer uses the muted text token");
               await assertConsumerToken(page.locator(".config-section > h3").first(), "color", "--text", "Configurator section headings use the text token");
+              await assertConsumerToken(page.locator("#configurationValue strong"), "color", "--text", "Configurator dock value uses the text token");
+              await page.locator('.flow-nav [data-step="summary"]').evaluate(el => el.click());
+              const breakdown = page.locator("#summaryContent .price-state__breakdown dt").first();
+              await breakdown.waitFor({ state: "visible", timeout: 10000 });
+              if (palette === "light") {
+                assert.equal(await breakdown.evaluate(el => getComputedStyle(el).color), "rgb(41, 39, 35)",
+                  "Summary breakdown labels retain dark text on the light surface");
+                assert.equal(await page.locator("#summaryContent .price-state").evaluate(el => getComputedStyle(el).backgroundColor),
+                  "rgb(240, 237, 232)", "Summary breakdown uses its light surface");
+              }
+              await page.locator('.flow-nav [data-step="modules"]').evaluate(el => el.click());
               const swatch = page.locator(".swatch.is-selected").first();
               await swatch.waitFor({ state: "attached", timeout: 10000 });
               assert.equal(await swatch.evaluate(el => getComputedStyle(el).borderTopColor), "rgb(41, 39, 35)", "Selected swatches retain their dark outline");
+            }
+            if (shell.path === "/access/") {
+              const confirm = page.locator("#confirmAccess");
+              await assertConsumerToken(confirm, "backgroundColor", "--public-accent-dark", "Access confirmation uses the accent background");
+              const colors = await confirm.evaluate(el => {
+                const style = getComputedStyle(el);
+                return { text: style.color, background: style.backgroundColor };
+              });
+              assert.equal(colors.text, palette === "dark" ? "rgb(41, 39, 35)" : "rgb(255, 255, 255)",
+                "Access confirmation text follows the palette");
+              const luminance = rgb => {
+                const values = rgb.match(/^rgb\(([^)]+)\)$/);
+                assert(values, "Confirmation contrast requires opaque RGB colors");
+                const [r, g, b] = values[1].split(",").map(Number).map(v => {
+                  const c = v / 255;
+                  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+                });
+                return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+              };
+              const a = luminance(colors.text), b = luminance(colors.background);
+              assert((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
+                "Access confirmation text meets 4.5:1 in " + palette);
             }
             if (shell.path === "/access/manage.html" && palette === "dark") {
               await page.waitForFunction(() => {
