@@ -2765,6 +2765,11 @@
           "source": "docs/architecture/inventories/dom-001-contract-ownership.json; tests/dom001-contract-ownership.test.cjs; tests/dom-v5-authority-boundary.test.cjs",
           "sha": "d0e811a24fff1eda40c0df6c658550a98a131d31",
           "detail": "A matriz de propriedade existente \u00e9 ligada ao mapa execut\u00e1vel DOM-001. Core resolve requisitos e dimens\u00f5es efetivas (#1203/#1204), enquanto o Configurador formata. Testes de fronteira verificam proje\u00e7\u00f5es independentes, fonte imut\u00e1vel, compatibilidade expl\u00edcita e sess\u00e3o do Viewer sem persist\u00eancia. A prova \u00e9 local e n\u00e3o substitui Identity/Blob hospedados."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1206",
+          "sha": "906a8bea500f2226a6b96c8ceedcb4739c12d0f5",
+          "detail": "Selective Core dimension and layout package integrated into main. Netlify production deploy 6b29d3d91884c2f8c4239ad6 is ready on this SHA; public app.js and core/configuration.js match the integrated source. This scoped readback does not establish hosted persistence."
         }
       ],
       "nextAction": "Promote the verified contract map and ownership boundaries selectively to main; hosted persistence and access remain covered by their respective obligations."
@@ -6094,6 +6099,11 @@
           "source": "tests/dom-v5-authority-boundary.test.cjs; app/viewer/scene-adapters.test.mjs",
           "sha": "2da1e6c032033ff0a47db6f5a432c151330bbcdb",
           "detail": "A verifica\u00e7\u00e3o dos componentes de cena, desenho, fluxo e Viewer confirma aus\u00eancia de opera\u00e7\u00f5es de persist\u00eancia, autoriza\u00e7\u00e3o e c\u00e1lculo comercial. O controlador delega pre\u00e7o, requisitos e dimens\u00f5es ao Core. Testes de proje\u00e7\u00e3o e sess\u00e3o passaram; os gates de publica\u00e7\u00e3o e hospedagem pertencem \u00e0s obriga\u00e7\u00f5es espec\u00edficas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1206",
+          "sha": "906a8bea500f2226a6b96c8ceedcb4739c12d0f5",
+          "detail": "Selective dimension and PiP layout correction integrated into main. Exact-head gates passed and the ready production deploy matches the public source. Remaining Core/presentation boundaries are still partial."
         }
       ],
       "nextAction": "Promote verified presentation boundaries selectively to main; preserve separate hosted validation obligations."
@@ -6816,6 +6826,11 @@
           "source": "app/app.js; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
           "sha": "0167d6e9ef1b0406d056c19ad7c03351aed688ee",
           "detail": "O nome acessível da imagem de detalhe do Configurador usa o catálogo pt-BR e interpola o título autoral sem alteração. O teste Chromium local verificou o alt com o título do produto; catálogo, build, manifesto e vínculo ARC-13 passaram. A cobertura integral permanece parcial."
+        },
+        {
+          "source": "app/app.js; app/core/ui-copy.js; tests/flow-layout-browser.cjs",
+          "sha": "29c3ebc1472b73d4de3271ac1ac0e49cfd559b2b",
+          "detail": "Effective dimension explanations now resolve axis labels and sentence templates through the shared pt-BR catalog. Local Chromium and copy contracts passed. This is a bounded Configurator family; broader localization remains partial."
         }
       ],
       "nextAction": "Continue remaining dynamic consumer families by semantic owner."
@@ -7165,6 +7180,11 @@
           "source": "app/app.js; app/core/ui-copy.js; tests/buyer-v5-browser.cjs",
           "sha": "0167d6e9ef1b0406d056c19ad7c03351aed688ee",
           "detail": "O nome acessível da imagem de detalhe do Configurador usa o catálogo pt-BR e interpola o título autoral sem alteração. O teste Chromium local verificou o alt com o título do produto; catálogo, build, manifesto e vínculo ARC-13 passaram. A cobertura integral permanece parcial."
+        },
+        {
+          "source": "app/app.js; app/core/ui-copy.js; tests/flow-layout-browser.cjs",
+          "sha": "29c3ebc1472b73d4de3271ac1ac0e49cfd559b2b",
+          "detail": "Configurator effective-dimension notes use catalog templates with unchanged rendered text. Local browser and copy contracts passed. Commercial content and remaining consumers retain their existing ownership."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
