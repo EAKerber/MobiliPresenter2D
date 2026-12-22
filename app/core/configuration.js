@@ -539,7 +539,27 @@
     ])];
   }
 
-  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, requirementsForEntity, itemRegistry, SCHEMA });
+  function isEventActive(state, rule) {
+    const active = Object.hasOwn(state.visibilityByEntity, rule.triggerId)
+      ? Boolean(state.visibilityByEntity[rule.triggerId])
+      : Boolean(state.globalSelections?.serviceIds?.includes(rule.triggerId));
+    return active === (rule.when === "enabled");
+  }
+
+  function resolveDimensionEvents(entityId, nominal, geometry, events, state) {
+    const nominalMm = { ...nominal }, geometryMm = { ...geometry }, applied = [];
+    events.forEach((event) => {
+      if (event.targetId !== entityId || !isEventActive(state, event)) return;
+      if (event.action !== "set-dimension" && !(event.action === "set-depth" && entityId === "module-07")) return;
+      const dimension = event.action === "set-depth" ? "depth" : event.dimension;
+      if (!["width", "height", "depth"].includes(dimension) || !Number.isFinite(nominalMm[dimension])) return;
+      nominalMm[dimension] = geometryMm[dimension] = event.valueMm;
+      applied.push({ dimension, valueMm: event.valueMm });
+    });
+    return { nominalMm, geometryMm, applied };
+  }
+
+  const api = Object.freeze({ createDefaultAdministration, validateConfiguratorSettings, normalizeConfiguratorSettings, resolveEventState, requirementsForEntity, isEventActive, resolveDimensionEvents, itemRegistry, SCHEMA });
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   if (global && typeof global === "object") global.CasaModulesConfiguration = api;
 })(typeof globalThis === "undefined" ? this : globalThis);
