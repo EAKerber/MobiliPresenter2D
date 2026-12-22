@@ -335,3 +335,6 @@ assert.equal(attributes.src, "/branding/logo-light-380.png");
 defaultBrand.load();
 assert.equal(defaultBrand.style.visibility, "");
 console.log("DS-01 asset hashes, eight shells, theme auto/explicit/sync and image switching: PASS");
+
+assert(/data-src-light="\/branding\/logo-light-380.png"[^>]*src="\/branding\/logo-light-380.png"/.test(read("app/admin.html")),
+  "Admin has a light logo fallback before theme synchronization");
