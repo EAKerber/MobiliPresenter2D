@@ -41,6 +41,10 @@ on:
       - 'tests/ci/local-buyer-config-server.mjs'
   workflow_dispatch:
     inputs:
+      publish_review:
+        description: Upload full visual review for this run
+        type: boolean
+        default: false
       target_url:
         description: Optional deployed URL for a smoke test
         required: false
@@ -73,6 +77,7 @@ jobs:
       - name: Test hierarchy-driven buyer layout
         env:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
+          CAPTURE_FLOW_VISUAL_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/flow-layout-browser.cjs /tmp/flow-layout-review
       - name: Verify buyer v3/v5 response parity and invalid-v5 failure
         env:
@@ -88,20 +93,18 @@ jobs:
           NODE_PATH: /tmp/flow-layout-tools/node_modules
         run: node tests/ci/config-painted-backdrop.cjs /tmp/config-painted-backdrop.json.gz
       - name: Save structured review results (automatic success)
-        if: ${{ success() && github.event_name != 'workflow_dispatch' }}
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.publish_review) }}
         uses: actions/upload-artifact@v4
         with:
           name: flow-layout-browser-${{ github.run_id }}
           path: |
             /tmp/config-painted-backdrop.json.gz
-            /tmp/flow-layout-review
-            /tmp/buyer-v5-review
-            !/tmp/flow-layout-review/**/*.png
-            !/tmp/buyer-v5-review/**/*.png
-          if-no-files-found: error
+            /tmp/flow-layout-review/result.json
+            /tmp/buyer-v5-review/result.json
+          if-no-files-found: warn
           retention-days: 14
       - name: Save flow layout review
-        if: ${{ failure() || cancelled() || github.event_name == 'workflow_dispatch' }}
+        if: ${{ !cancelled() && github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         uses: actions/upload-artifact@v4
         with:
           name: flow-layout-browser-${{ github.run_id }}
