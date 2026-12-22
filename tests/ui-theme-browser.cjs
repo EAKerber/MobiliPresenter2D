@@ -118,6 +118,26 @@ async function assertBrandSwapDuringSlowLoad(browser, origin) {
   }
 }
 
+async function assertAccessConfirmationContrast(page, palette) {
+  const colors = await page.locator("#confirmAccess").evaluate(element => {
+    const style = getComputedStyle(element);
+    return [style.color, style.backgroundColor];
+  });
+  assert.equal(colors[0], palette === "dark" ? "rgb(41, 39, 35)" : "rgb(255, 255, 255)");
+  const luminance = rgb => {
+    const match = rgb.match(/^rgb\(([^)]+)\)$/);
+    assert(match, "Confirmation contrast requires opaque RGB colors");
+    const [r, g, b] = match[1].split(",").map(Number).map(value => {
+      const c = value / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const [a, b] = colors.map(luminance);
+  assert((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) >= 4.5,
+    "Access confirmation text meets 4.5:1 in " + palette);
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
@@ -153,6 +173,7 @@ async function main() {
             return root.dataset.theme === "dark" &&
               getComputedStyle(root).getPropertyValue("--ui-theme-focus").trim() === "#e0c478";
           }, undefined, { timeout: 5000 });
+          if (shell.path === "/access/") await assertAccessConfirmationContrast(page, "dark");
           const hiddenSelector = shell.path === "/admin.html"
             ? ".private-header__brand strong.visually-hidden"
             : shell.path === "/config/"
@@ -281,6 +302,7 @@ async function main() {
           assert.equal(activated.mode, "light", shell.path + " keyboard activation selects light mode after automatic");
           assert.equal(activated.stored, "light", shell.path + " keyboard activation persists light mode");
           assert(activated.label.includes("Ativar Escuro"), shell.path + " announces the next mode from light");
+          if (shell.path === "/access/") await assertAccessConfirmationContrast(page, "light");
 
 
 
