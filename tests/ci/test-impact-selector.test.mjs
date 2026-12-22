@@ -921,3 +921,12 @@ test('MD-002 matrix changes reach their exact-source validation on PRs and devel
   assert(workflow.commands.some(route =>
     route.command.includes('node --test tests/md002-arc-obligation-matrix.test.mjs') && route.jobId === 'inventory'));
 });
+
+test('shared V5 preflight and configuration tests select their reachable contract bundles', () => {
+  for (const file of ['tests/ci/v5-preflight-trigger-contract.test.cjs', 'tests/core-configuration-boundaries.test.cjs']) {
+    const selection = selectBundles([file], map);
+    assert.deepEqual(ids(selection), ['viewer-pricing', 'buyer-configuration-boundary']);
+    assert.equal(selection.fallback.enabled, false);
+    assert.deepEqual(selection.unknownPaths, []);
+  }
+});

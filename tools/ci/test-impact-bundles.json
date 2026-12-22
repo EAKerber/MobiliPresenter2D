@@ -221,6 +221,8 @@
         "Viewer derives a price from an invalid source"
       ],
       "paths": [
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
         "app/admin/**",
         "app/admin.html",
         "app/core/administration-v5.js",
@@ -243,6 +245,7 @@
           "workflow": ".github/workflows/viewer-base-price-contract-gate.yml",
           "scope": "pull_request on main and development; push on main and development",
           "commands": [
+            "node --test tests/ci/v5-preflight-trigger-contract.test.cjs tests/core-configuration-boundaries.test.cjs",
             "node --test tests/viewer-base-price-publication.test.cjs tests/viewer-price-v5-save.test.cjs",
             "node app/tools/test-administration-v5.js",
             "node app/tools/test-v5-normal-save.js",
@@ -345,6 +348,8 @@
         "endpoint authorization or Buyer DTO boundaries regress"
       ],
       "paths": [
+        "tests/ci/v5-preflight-trigger-contract.test.cjs",
+        "tests/core-configuration-boundaries.test.cjs",
         "app/tools/test-published-configuration.js",
         "app/tools/test-published-buyer-projection.js",
         "app/tools/test-v5-endpoint-safety.js",
@@ -371,6 +376,8 @@
           "workflow": ".github/workflows/buyer-configuration-boundary.yml",
           "scope": "pull_request and push on main/development (path filtered)",
           "commands": [
+            "node --test tests/ci/v5-preflight-trigger-contract.test.cjs",
+            "node --test tests/core-configuration-boundaries.test.cjs",
             "node app/tools/test-published-configuration.js",
             "node app/tools/test-v5-normal-save.js",
             "node app/tools/test-v5-endpoint-safety.js",

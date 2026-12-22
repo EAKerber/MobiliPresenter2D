@@ -2275,8 +2275,12 @@
           "source": "Product PR #1082 development integration readback",
           "sha": "e838139247f477d2da92901563ec95c405533c8c",
           "detail": "PR #1082 integrated the two main copy-contract tests and existing ARC-13 workflow into development. The selective port preserves development-specific runtime and historical branch ledgers. Remaining shared paths still require classification."
-        }
-      ],
+        },
+        {
+          "source": "tests/core-configuration-boundaries.test.cjs; tests/ci/v5-preflight-trigger-contract.test.cjs",
+          "sha": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
+          "detail": "Selective main-to-development port of the V5 preflight trigger and shared configuration derivation tests. Both workflows watch the tests on pull requests and pushes; development-specific gates remain intact. Eight local contract tests passed. Other divergent paths remain under classification."
+        }],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
     {
@@ -8239,8 +8243,12 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "2df59cb63249d0afcbb9cca8c0841d4897d51f61",
           "detail": "O replay dos 19 caminhos de #1285 passou de 15 caminhos desconhecidos e fallback de 16 grupos para zero desconhecidos e 7 grupos selecionados. O mapa agora inclui invent\u00e1rio de interface e registro de execu\u00e7\u00e3o. 42 testes do seletor e 55 da su\u00edte de impacto passaram. A sele\u00e7\u00e3o \u00e9 consultiva e nenhum workflow foi dispensado."
-        }
-      ],
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "12e90ae3911d5d204089a7b228751e090e2b1b44",
+          "detail": "The recovered V5 preflight and configuration tests select the bounded Buyer and Viewer pricing bundles without global fallback. The selector and integration contract suite passed 45 tests; existing workflow gates remain mandatory."
+        }],
       "nextAction": "Estender a sele\u00e7\u00e3o aos demais caminhos reais ainda n\u00e3o classificados. Preservar fallback e gates obrigat\u00f3rios."
     },
     {

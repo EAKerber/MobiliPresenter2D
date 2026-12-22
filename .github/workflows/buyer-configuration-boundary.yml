@@ -12,6 +12,8 @@ on:
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-published-configuration.js'
       - 'app/tools/v5-publication-preflight.js'
+      - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
+      - 'tests/core-configuration-boundaries.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
@@ -41,6 +43,8 @@ on:
       - 'app/tools/test-v5-endpoint-safety.js'
       - 'app/tools/test-published-configuration.js'
       - 'app/tools/v5-publication-preflight.js'
+      - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
+      - 'tests/core-configuration-boundaries.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
       - 'netlify/functions/buyer-configuration.mjs'
@@ -95,5 +99,9 @@ jobs:
         run: node --test tests/access-buyer-grant-lifecycle.test.mjs
       - name: Verify local Buyer V5 fixture readiness and shutdown
         run: node --test tests/ci/local-buyer-config-server-contract.test.mjs
+      - name: Verify shared V5 preflight gate triggers
+        run: node --test tests/ci/v5-preflight-trigger-contract.test.cjs
+      - name: Verify shared configuration derivation boundaries
+        run: node --test tests/core-configuration-boundaries.test.cjs
       - name: Verify Configurator browser target diagnostics
         run: node --test tests/ci/config-target-preflight.test.cjs
