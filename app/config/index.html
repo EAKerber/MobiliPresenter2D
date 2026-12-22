@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR">
   <head>
-<script src="/core/ui-copy.js?v=dimension-focus-copy-1"></script><script src="/core/ui-theme.js?v=theme-history-v0002"></script>
+<script src="/core/ui-copy.js?v=dimension-focus-copy-1&amp;config-shell=1"></script><script src="/core/ui-theme.js?v=theme-history-v0002"></script>
 <link rel="icon" type="image/x-icon" href="/branding/favicon.ico">
 <link rel="icon" type="image/png" sizes="32x32" href="/branding/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/branding/android-chrome-192.png">
@@ -52,16 +52,16 @@
           <img class="brand__logo brand__logo--dark" src="/branding/logo-dark-380.png" width="380" height="136" alt="">
           <div>
             <h1 class="visually-hidden">Casa em Módulos</h1>
-            <p class="private-header__page-name">Monte sua cozinha por módulos</p>
+            <p class="private-header__page-name" data-config-copy="configurator.shell.pageName">Monte sua cozinha por módulos</p>
           </div>
         </div>
 
         <div class="topbar__actions private-header__actions">
-          <button class="button button--secondary" id="restoreButton" type="button" aria-label="Recomeçar">
+          <button class="button button--secondary" id="restoreButton" type="button" aria-label="Recomeçar" data-config-copy-aria="configurator.shell.restart">
             <span aria-hidden="true">↺</span>
-            <span class="button__wide-label">Recomeçar</span>
+            <span class="button__wide-label" data-config-copy="configurator.shell.restart">Recomeçar</span>
           </button>
-          <button class="private-menu-toggle" style="order:3" type="button" data-private-menu-toggle aria-expanded="false" aria-controls="privateMenu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+          <button class="private-menu-toggle" style="order:3" type="button" data-private-menu-toggle aria-expanded="false" aria-controls="privateMenu" aria-label="Abrir menu" data-config-copy-aria="navigation.menu.open"><span></span><span></span><span></span></button>
           <nav id="privateMenu" class="private-menu" data-private-menu aria-label="Menu do site" hidden>
             <div data-private-links></div>
             <div class="private-menu__account" data-private-account hidden>
@@ -77,8 +77,8 @@
 
     <main class="workspace">
       <div class="viewer-anchor" id="viewerAnchor">
-      <section class="viewer-card" id="viewerCard" aria-label="Visualização da cozinha">
-        <div class="viewer-pip-controls" role="group" aria-label="Controles da mini-cena">
+      <section class="viewer-card" id="viewerCard" aria-label="Visualização da cozinha" data-config-copy-aria="configurator.miniScene.viewerLabel">
+        <div class="viewer-pip-controls" role="group" aria-label="Controles da mini-cena" data-config-copy-aria="configurator.miniScene.controlsLabel">
           <button class="viewer-pip-control" id="mobileScenePin" type="button" aria-pressed="true" aria-label="Liberar cena" title="Liberar cena">⌖</button>
           <button class="viewer-pip-control" id="mobileSceneTransparency" type="button" aria-pressed="false" aria-label="Alternar transparência" title="Alternar transparência">◐</button>
           <button class="viewer-pip-control" id="mobileSceneResize" type="button" aria-label="Alterar tamanho da mini-cena" title="Alterar tamanho">⤢</button>
@@ -96,13 +96,13 @@
 
           <canvas id="stoneCanvas" class="scene-layer stone-color-layer" width="1536" height="1024" aria-hidden="true"></canvas>
           <canvas id="plinthCanvas" class="scene-layer stone-color-layer" width="1536" height="1024" aria-hidden="true"></canvas>
-          <div id="sceneHotspots" class="scene-hotspots" aria-label="Módulos selecionáveis na cena"></div>
+          <div id="sceneHotspots" class="scene-hotspots" aria-label="Módulos selecionáveis na cena" data-config-copy-aria="viewer.scene.hotspotsLabel"></div>
           <div class="alignment-grid" id="alignmentGrid" aria-hidden="true"></div>
           <div class="selection-frame" id="selectionFrame" aria-hidden="true"></div>
           <div id="sceneImageFallback" class="scene-image-fallback" role="alert" hidden>
             <span class="scene-image-fallback__icon" aria-hidden="true">▧</span>
-            <span class="scene-image-fallback__status">Imagem indisponível</span>
-            <span class="scene-image-fallback__description">A composição completa da cozinha não pôde ser exibida.</span>
+            <span class="scene-image-fallback__status" data-config-copy="viewer.scene.fallbackStatus">Imagem indisponível</span>
+            <span class="scene-image-fallback__description" data-config-copy="viewer.scene.fallbackDescription">A composição completa da cozinha não pôde ser exibida.</span>
           </div>
         </div>
 
@@ -111,7 +111,7 @@
             <span class="layer-status__indicator" aria-hidden="true"></span>
             <strong id="visibleCount">—</strong> de <span id="totalCount">—</span> módulos visíveis
           </p>
-          <p id="viewerHint">Selecione um módulo na cena para abrir sua ficha.</p>
+          <p id="viewerHint" data-config-copy="configurator.moduleDetail.emptyScene">Selecione um módulo na cena para abrir sua ficha.</p>
         </footer>
       </section>
       <div class="viewer-pin-sentinel" id="viewerPinSentinel" aria-hidden="true"></div>
@@ -126,15 +126,15 @@
           <header class="panel__header">
             <div>
               <h2 id="modulesHeading" tabindex="-1">Módulos</h2>
-              <p>Inclua apenas o que faz sentido para o seu ambiente.</p>
+              <p data-config-copy="configurator.shell.modulesIntro">Inclua apenas o que faz sentido para o seu ambiente.</p>
             </div>
           </header>
 
           <div class="module-stage-panes" data-stage-view-layout="modules">
             <section class="module-stage-pane module-stage-pane--detail" data-stage-pane="detail" data-stage-view-id="modules-detail" data-render-component="detail-panel" aria-label="Detalhes do módulo selecionado">
               <div class="module-detail-placeholder" id="moduleDetailPlaceholder">
-                <strong>Detalhes do módulo</strong>
-                <p>Selecione um módulo na cena ou na lista para consultar medidas, componentes e acabamentos.</p>
+                <strong data-config-copy="configurator.shell.detailTitle">Detalhes do módulo</strong>
+                <p data-config-copy="configurator.shell.detailIntro">Selecione um módulo na cena ou na lista para consultar medidas, componentes e acabamentos.</p>
               </div>
               <section id="moduleDetail" class="module-detail" aria-label="Detalhes do módulo"></section>
             </section>
@@ -151,7 +151,7 @@
               <span aria-hidden="true">◐</span>
               <div>
                 <h2 id="frontFinishHeading" tabindex="-1" data-flow-group-label></h2>
-                <p>Uma cor e um puxador para a composição. A caixaria permanece clara.</p>
+                <p data-config-copy="configurator.shell.finishesIntro">Uma cor e um puxador para a composição. A caixaria permanece clara.</p>
               </div>
             </header>
   
@@ -165,14 +165,14 @@
   
               <div data-flow-section-slot data-flow-section-class="config-section finish-section" data-flow-slot-item="handles-all" data-render-component="choice-grid" hidden>
                 <div class="handle-fieldset" data-configurable-item="handles-all" data-flow-item-id="handles-all">
-                  <p class="finish-help" id="handleHelp">Escolha global; o valor é rateado somente nas frentes aplicáveis de cada módulo.</p>
+                  <p class="finish-help" id="handleHelp" data-config-copy="configurator.shell.handleIntro">Escolha global; o valor é rateado somente nas frentes aplicáveis de cada módulo.</p>
                   <div class="handle-options" id="handleOptions"></div>
                 </div>
               </div>
             </div>
           </section>
           <section class="panel flow-group-shell" id="stonePanel" data-flow-group-slot="stone" aria-labelledby="stoneHeading" hidden>
-            <header class="finish-heading"><div><h2 id="stoneHeading" tabindex="-1" data-flow-group-label></h2><p>Uma escolha global, aplicada uma vez à composição.</p></div></header>
+            <header class="finish-heading"><div><h2 id="stoneHeading" tabindex="-1" data-flow-group-label></h2><p data-config-copy="configurator.shell.stoneIntro">Uma escolha global, aplicada uma vez à composição.</p></div></header>
             <div class="finish-controls">
               <div data-flow-section-slot data-flow-section-class="config-section finish-section" data-flow-slot-item="stone-all" data-render-component="choice-cards" hidden>
                 <div data-flow-item-id="stone-all">
@@ -195,7 +195,7 @@
         <section class="panel services-panel" id="servicesPanel" aria-labelledby="servicesHeading" hidden>
           <header class="finish-heading">
             <span aria-hidden="true">✓</span>
-            <div><h2 id="servicesHeading" tabindex="-1">Serviços</h2><p>Serviços globais que impactam uma vez o conjunto.</p></div>
+            <div><h2 id="servicesHeading" tabindex="-1">Serviços</h2><p data-config-copy="configurator.shell.servicesIntro">Serviços globais que impactam uma vez o conjunto.</p></div>
           </header>
           <div class="flow-group-grid flow-group-grid--embedded" data-flow-group-grid data-flow-group-class="flow-group-shell flow-group-shell--embedded">
             <div data-flow-section-slot data-flow-section-class="config-section service-section" data-flow-slot-item="lighting-08" data-render-component="toggle-list" hidden>
@@ -211,7 +211,7 @@
         <section class="panel summary-panel" id="summaryPanel" aria-labelledby="summaryHeading" hidden>
           <header class="finish-heading">
             <span aria-hidden="true">✓</span>
-            <div><h2 id="summaryHeading" tabindex="-1">Sua composição</h2><p>Revise antes de solicitar a proposta.</p></div>
+            <div><h2 id="summaryHeading" tabindex="-1" data-config-copy="configurator.shell.summaryTitle">Sua composição</h2><p data-config-copy="configurator.shell.summaryIntro">Revise antes de solicitar a proposta.</p></div>
           </header>
           <div class="flow-group-grid" data-flow-group-grid data-flow-group-class="flow-group-shell">
             <div data-flow-section-slot data-flow-section-class="summary-flow-section" data-flow-section-heading-class="sr-only" data-flow-slot-item="summary" data-render-component="action-list" hidden>
@@ -257,6 +257,7 @@
     <script src="core/keyboard-shortcuts.js?v=keyboard-v5"></script>
     <script src="data/stone-data.js?v=runtime-v58"></script>
     <script src="core/stone.js?v=runtime-v58"></script>
+    <script src="config/static-copy.js?v=1"></script>
     <script src="app.js?v=runtime-v58&amp;finish-feedback=1&amp;focus=1&amp;requirements=1&amp;dimensions=1&amp;dimension-copy=1&amp;history=1&amp;price-boundary=1&amp;estimate-text=1"></script>
     <script type="module" src="/core/private-navigation.bundle.js?v=private-menu-session-v3"></script>
     <script>
