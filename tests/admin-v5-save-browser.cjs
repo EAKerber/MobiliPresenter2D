@@ -36,11 +36,11 @@ const stub = [
   'const admin = { email: "admin@example.test", roles: ["admin"], app_metadata: { roles: ["admin"] } };',
   'export async function getUser() { if (Object.hasOwn(window, "__currentAdminUser")) return window.__currentAdminUser; if (window.__holdInitialAdminUser) { window.__initialUserRequested = true; return await new Promise(resolve => { window.__releaseInitialAdminUser = () => resolve(admin); }); } return admin; }',
   'export async function handleAuthCallback() { return null; }',
-  'export async function login() { return admin; }',
+  'export async function login() { if (window.__rejectIdentity) throw new Error("private provider diagnostic"); return admin; }',
   'export async function logout() { return null; }',
   'export function onAuthChange(callback) { window.__adminAuthChange = callback; return () => {}; }',
-  'export async function requestPasswordRecovery() { return null; }',
-  'export async function recoverPassword() { return admin; }',
+  'export async function requestPasswordRecovery() { if (window.__rejectIdentity) throw new Error("private provider diagnostic"); return null; }',
+  'export async function recoverPassword() { if (window.__rejectIdentity) throw new Error("private provider diagnostic"); return admin; }',
   'export async function acceptInvite() { return admin; }',
   'export async function updateUser() { return admin; }'
 ].join("\n");
@@ -153,6 +153,24 @@ async function main() {
       ? { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH } : {})
   });
   try {
+    const authPage = await browser.newPage();
+    try {
+      await authPage.addInitScript(() => { window.__currentAdminUser = null; window.__rejectIdentity = true; });
+      await authPage.goto(base + "/admin-test.html", { waitUntil: "networkidle" });
+      const copy = await authPage.evaluate(() => window.CASA_UI_COPY.admin.authentication);
+      await authPage.locator("#emailInput").fill("admin@example.test");
+      await authPage.locator("#passwordInput").fill("synthetic-password");
+      await authPage.locator('#loginForm button[type="submit"]').click();
+      await authPage.waitForFunction(message => document.querySelector("#loginMessage")?.textContent === message, copy.loginFallback);
+      await authPage.locator("#recoveryButton").click();
+      await authPage.waitForFunction(message => document.querySelector("#loginMessage")?.textContent === message, copy.recoveryFallback);
+      await authPage.goto(base + "/admin-test.html?auth-test=1#recovery_token=synthetic", { waitUntil: "networkidle" });
+      await authPage.locator("#newPasswordInput").fill("synthetic-password");
+      await authPage.locator('#passwordActionForm button[type="submit"]').click();
+      await authPage.waitForFunction(message => document.querySelector("#loginMessage")?.textContent === message, copy.updatePasswordFallback);
+    } finally {
+      await authPage.close();
+    }
     const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
     const errors = [];
     page.on("pageerror", (err) => errors.push(err.message));

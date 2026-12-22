@@ -21,17 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Admin publication feedback uses canonical messages and synthetic browser regression. Previous execution receipts retain their original heads.",
+    "scope": "Admin authentication feedback uses canonical copy. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "app/admin/admin.js": "9cee6546416568397ada9e8ee8fc45f8862ef504",
-      "tests/admin-v5-save-browser.cjs": "8d585ded75c19923fbc010088a37079dfe268f69"
-    },
-    "currentPins": {
       "app/admin/admin.js": "410ab5874a64b4f356e529288299c604be281337",
       "tests/admin-v5-save-browser.cjs": "23a11bfefc206ba49f7e22866c73d438c00ee41c"
     },
-    "sourceCommit": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
-    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium publication failure and recovery passed."
+    "currentPins": {
+      "app/admin/admin.js": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+      "tests/admin-v5-save-browser.cjs": "e6f830d7ea634644430e44f89ed7f0d0789dd582"
+    },
+    "sourceCommit": "3a249cd4d78c8787fa85c20296f989b2292eed68",
+    "validation": "Local Chromium login, recovery and publication regression passed; ARC-13 source links revalidated."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -907,7 +907,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
+          "blobSha": "f779aaa5977f4ba5cd129b7c3c38491964ff91be"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -947,7 +947,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c"
+          "blobSha": "e6f830d7ea634644430e44f89ed7f0d0789dd582"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -994,7 +994,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "410ab5874a64b4f356e529288299c604be281337"
+              "blobSha": "f779aaa5977f4ba5cd129b7c3c38491964ff91be"
             },
             {
               "role": "Published projection contract",
@@ -1020,7 +1020,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c",
+              "blobSha": "e6f830d7ea634644430e44f89ed7f0d0789dd582",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1093,7 +1093,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
+          "blobSha": "f779aaa5977f4ba5cd129b7c3c38491964ff91be"
         },
         {
           "path": "app/access/index.html",
@@ -1127,7 +1127,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c",
+          "blobSha": "e6f830d7ea634644430e44f89ed7f0d0789dd582",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1180,7 +1180,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "410ab5874a64b4f356e529288299c604be281337"
+              "blobSha": "f779aaa5977f4ba5cd129b7c3c38491964ff91be"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1201,7 +1201,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "23a11bfefc206ba49f7e22866c73d438c00ee41c",
+              "blobSha": "e6f830d7ea634644430e44f89ed7f0d0789dd582",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1273,7 +1273,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
+          "blobSha": "f779aaa5977f4ba5cd129b7c3c38491964ff91be"
         }
       ],
       "tests": [
@@ -1391,7 +1391,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "410ab5874a64b4f356e529288299c604be281337"
+          "blobSha": "f779aaa5977f4ba5cd129b7c3c38491964ff91be"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1561,6 +1561,19 @@
       },
       "sourceCommit": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
       "validation": "Local selector and MD-002 matrix tests passed."
+    },
+    {
+      "scope": "Admin publication feedback uses canonical messages and synthetic browser regression. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "app/admin/admin.js": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+        "tests/admin-v5-save-browser.cjs": "8d585ded75c19923fbc010088a37079dfe268f69"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "410ab5874a64b4f356e529288299c604be281337",
+        "tests/admin-v5-save-browser.cjs": "23a11bfefc206ba49f7e22866c73d438c00ee41c"
+      },
+      "sourceCommit": "18caa2e8752a0d8f9ca4795325755963c8cd3ed9",
+      "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium publication failure and recovery passed."
     }
   ]
 }
