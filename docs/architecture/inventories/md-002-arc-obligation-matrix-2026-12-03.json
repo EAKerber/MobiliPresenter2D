@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Refresh the eight affected Configurator feedback sink anchors.",
+    "scope": "Preserve indexed Admin source anchors for bounded handle repair feedback.",
     "previousPins": {
-      "tools/arc13/scan-js-sinks.mjs": "b166a79e33dc51f9c78da8a8479594e218b6a8f7"
+      "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
     },
     "currentPins": {
-      "tools/arc13/scan-js-sinks.mjs": "e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"
+      "app/admin/admin.js": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
     },
-    "sourceCommit": "d4508ae9bd9443123e71fe7f7eb4c9c32239c008",
-    "validation": "UI-copy contract and reviewed ARC-13 occurrences passed locally."
+    "sourceCommit": "94e728111523569f82f75550cd4fa84386a382ca",
+    "validation": "All 1085 occurrence identities remain unchanged; 13 reviewed overlays and Admin feedback tests pass."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -905,7 +905,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -992,7 +992,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+              "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
             },
             {
               "role": "Published projection contract",
@@ -1091,7 +1091,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
         },
         {
           "path": "app/access/index.html",
@@ -1178,7 +1178,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+              "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1271,7 +1271,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
         }
       ],
       "tests": [
@@ -1389,7 +1389,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
+          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1832,6 +1832,17 @@
       },
       "sourceCommit": "432285fd3121f493cb80ffaa9b95e00dc804c4c5",
       "validation": "The complete UI-copy contract and scene fallback tests pass with unchanged indexed consumer links."
+    },
+    {
+      "scope": "Refresh the eight affected Configurator feedback sink anchors.",
+      "previousPins": {
+        "tools/arc13/scan-js-sinks.mjs": "b166a79e33dc51f9c78da8a8479594e218b6a8f7"
+      },
+      "currentPins": {
+        "tools/arc13/scan-js-sinks.mjs": "e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"
+      },
+      "sourceCommit": "d4508ae9bd9443123e71fe7f7eb4c9c32239c008",
+      "validation": "UI-copy contract and reviewed ARC-13 occurrences passed locally."
     }
   ]
 }
