@@ -120,8 +120,8 @@ const knownForEachTextTargets = new Map([
 const knownErrorFallbackTargets = new Map([
   ["app/core/private-navigation.js::227", [{ source: "app/core/private-navigation.js", line: 131, sink: "property:textContent", expression: 'copy("navigation.privateAccessState.lookupFailure", "Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.")', relationship: "error-to-fixed-fallback", evidence: "A failed session lookup is caught by syncFromAuth(), which renders a generic retry note instead of exposing the internal error." }]],
   ["app/access/access.js::34", [{ source: "app/access/access.js", line: 39, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
-  ["app/app.js::2696", [{ source: "app/app.js", line: 2658, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
-  ["app/app.js::2697", [{ source: "app/app.js", line: 2658, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
+  ["app/app.js::2704", [{ source: "app/app.js", line: 2666, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
+  ["app/app.js::2705", [{ source: "app/app.js", line: 2666, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
   ["app/landing/landing.js::54", [{ source: "app/index.html", line: 48, sink: "text:p", expression: "Imagem temporariamente indisponível.", relationship: "error-to-fixed-fallback", evidence: "The rejected image load reaches the static HTML fallback; the Error text is discarded." }]],
   ["app/viewer/public-data.js::11", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The catch ignores the Error and appends a fixed viewer alert." }]],
   ["app/viewer/public-data.js::18", [{ source: "app/viewer/viewer.js", line: 191, sink: "property:textContent", expression: "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")", relationship: "error-to-fixed-fallback", evidence: "The load rejection is caught by the viewer start chain; the TypeError text is discarded." }]],
@@ -141,7 +141,7 @@ const viewerPublicFailureTarget = {
 };
 const configuratorPublishedFailureTarget = {
   source: "app/app.js",
-  line: 2658,
+  line: 2651,
   sink: "property:textContent",
   expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
   relationship: "error-to-fixed-fallback",
@@ -189,9 +189,9 @@ const knownBoundedServerFailureFlows = new Map([
     },
     evidence: "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert.",
   }]]),
-  ["app/core/published-buyer-projection.js::184", [{
+  ["app/core/published-buyer-projection.js::100", [{
     ...configuratorPublishedFailureTarget,
-    evidence: "app/app.js:1776 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2558 renders this fixed alert.",
+    evidence: "app/app.js:1774 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2651 renders this fixed alert.",
   }]],
   ...[174, 212, 218, 221, 231, 247, 249, 267, 273, 279, 288, 299, 310].map((line) => [`app/viewer/scene-adapters.js::${line}`, [{
     ...viewerPublicFailureTarget,
@@ -210,7 +210,7 @@ const knownErrorConsumerTargets = new Map([
     useStatus: "active",
     consumerLinkStatus: "manual-consumer-review",
     consumerConfidence: "conditional",
-    consumerEvidence: ["Exact chain: admin.js:1467 calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade at :1416; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1761. The normal published payload is non-null, so keep this conditional and diagnostic."],
+    consumerEvidence: ["Exact chain: loadSettings calls baselineHierarchyFor(published), which calls AdministrationV5.upgrade; if the API decodes a null JSON body, this throw rejects loadSettings(), awaited by showUser() and displayed at admin.js:1761. The normal published payload is non-null, so keep this conditional and diagnostic."],
     target: {
       source: "app/admin/admin.js",
       line: 1761,
@@ -221,8 +221,8 @@ const knownErrorConsumerTargets = new Map([
   }],
 ]);
 const knownManualErrorReviews = new Map([
-  ["app/app.js::47", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
-  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1779 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
+  ["app/app.js::63", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
+  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
   ...[23, 24, 25, 26, 27, 28].map((line) => [`app/core/administration-v5.js::${line}`, { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Module-initialization dependency guard; no bounded catch or UI message sink for this thrown literal."], classificationHints: ["module-dependency-diagnostic"] }]),
   ["app/core/administration-v5.js::164", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The fallback in projectedLegacyPricing() is reached only when toV4() has no explicit legacy-pricing argument; both current call sites pass one, and no current Product runtime caller invokes toV4() without it."], classificationHints: ["dormant-error-fallback"] }],
   ["app/core/browser-compat.js::6", { classification: "system-message", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Compatibility-polyfill TypeError for an invalid nullish argument; no bounded UI consumer or message sink is associated with the polyfill error."], classificationHints: ["system-contract-error"] }],
@@ -275,6 +275,15 @@ const drawingTargets = {
 };
 const knownCatalogSourcePaths = new Map([
   ["app/core/ui-copy.js", [
+    {
+      path: ["video", "presentationTitle"], role: "video-title", binding: "uiCopy.video",
+      evidence: "The fixed title names the institutional video iframe on Home and in the compiled How it works page.",
+      target: {
+        source: "app/landing/landing.js", line: 141, sink: "property:title",
+        expression: "window.CASA_UI_COPY.video.presentationTitle",
+        flow: "bounded-catalog-copy-to-video-iframe-title",
+      },
+    },
     ...[
       ["side", ["elevation"]], ["front", ["elevation"]],
       ["elevationAria", ["elevation"]], ["isometric", ["isometric"]],
@@ -317,18 +326,18 @@ const knownCatalogSourcePaths = new Map([
       ["controls","lightingBlocked",1640,"property:title","override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : blocked ? uiCopy(\"configurator.controls.lightingBlocked\", \"Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.\") : \"\""],
       ["controls","inspect",742,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.inspect\", \"Ver detalhes de {title}\"), { title: product.title })"],
       ["controls","include",718,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.include\", \"Incluir {title}\"), { title: product.title })"],
-      ["feedback","supportAdded",2371,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
-      ["feedback","supportRemoved",2371,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
-      ["feedback","detailOpened",2417,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
-      ["feedback","detailClosed",2472,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
-      ["feedback","handlePending",2610,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
-      ["feedback","applied",2610,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
-      ["feedback","reset",2644,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
-      ["feedback","configurationUnavailable",2658,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
-      ["navigation","edit",1942,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
-      ["navigation","continue",1942,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
-      ["valueState","estimate",1685,"property:innerHTML","\"<span>\" + estimate.label + \"</span><strong>\" + formatCurrency(estimate.totalCents) + \"</strong><small>\" + uiCopy(\"configurator.valueState.estimate\", \"Estimativa\") + \"</small>\""],
-      ["valueState","title",1689,"property:innerHTML","\"<span>\" + uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\") + \"</span><strong>\" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\") + \"</strong>\""]
+      ["feedback","supportAdded",2379,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
+      ["feedback","supportRemoved",2379,"helper:announce","isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"{names} incluído como suporte necessário.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"{names} removido porque depende deste módulo.\"), { names: names.join(\", \") })"],
+      ["feedback","detailOpened",2425,"helper:announce","formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })"],
+      ["feedback","detailClosed",2480,"helper:announce","uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")"],
+      ["feedback","handlePending",2618,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","applied",2618,"helper:announce","handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })"],
+      ["feedback","reset",2652,"native-dialog:confirm","uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")"],
+      ["feedback","configurationUnavailable",2666,"property:textContent","uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")"],
+      ["navigation","edit",1950,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
+      ["navigation","continue",1950,"property:textContent","activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })"],
+      ["valueState","estimate",1690,"property:textContent","uiCopy(\"configurator.valueState.estimate\", \"Estimativa\")"],
+      ["valueState","title",1695,"property:textContent","uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\")"],
     ].map(([group, key, line, sink, expression]) => ({
       path: ["configurator", group, key], role: "fixed-configurator-copy",
       binding: "uiCopy.configurator." + group,
@@ -379,11 +388,11 @@ const knownCatalogSourcePaths = new Map([
       ["selectionState","blocked",1624,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
       ["selectionState","included",1624,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
       ["selectionState","excluded",1624,"property:textContent","blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")"],
-      ["summary","finishAddition",1710,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
-      ["summary","handleAddition",1710,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
-      ["summary","stoneAddition",1710,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
-      ["summary","empty",1715,"property:textContent","uiCopy(\"configurator.summary.empty\", \"Nenhum módulo incluído.\")"],
-      ["summary","note",1721,"property:textContent","uiCopy(\"configurator.summary.note\", \"As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.\")"],
+      ["summary","finishAddition",1718,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
+      ["summary","handleAddition",1718,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
+      ["summary","stoneAddition",1718,"property:textContent","item.referenceLabel + \" · \" + item.title + \" — \" + formatCurrency(itemEstimate.totalCents) + (additions.length ? \" (\" + additions.join(\", \") + \")\" : \"\")"],
+      ["summary","empty",1723,"property:textContent","uiCopy(\"configurator.summary.empty\", \"Nenhum módulo incluído.\")"],
+      ["summary","note",1729,"property:textContent","uiCopy(\"configurator.summary.note\", \"As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.\")"],
       ["summary","modules",984,"property:textContent","label"],
       ["summary","includedSuffix",991,"property:textContent","detail"],
       ["summary","globalColor",984,"property:textContent","label"],
@@ -393,10 +402,10 @@ const knownCatalogSourcePaths = new Map([
       ["summary","cooktopStone",984,"property:textContent","label"],
       ["summary","cooktopDetail",991,"property:textContent","detail"],
       ["summary","globalImpact",991,"property:textContent","detail"],
-      ["customStage","description",1760,"property:textContent","uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")"],
-      ["customStage","module",1777,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
-      ["customStage","optional",1777,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
-      ["customStage","empty",1780,"property:textContent","uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")"]
+      ["customStage","description",1768,"property:textContent","uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")"],
+      ["customStage","module",1785,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
+      ["customStage","optional",1785,"property:textContent","catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")"],
+      ["customStage","empty",1788,"property:textContent","uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")"]
 ].map(([group, key, line, sink, expression]) => ({
       path: ["configurator", group, key], role: "fixed-configurator-copy",
       binding: "uiCopy.configurator." + group,
@@ -767,8 +776,8 @@ function visitSources(node, file) {
             : config.role === "technical-drawing-copy"
               ? ["accessible-technical-drawing-copy", "catalog-copy-to-shared-renderer"]
               : config.role === "fixed-configurator-copy"
-                ? ["user-visible-configurator-copy", ["controls", "feedback", "navigation", "valueState"].includes(config.path[1]) ? "catalog-copy-to-config-controls-feedback" : config.path[1] === "moduleViews" ? "catalog-copy-to-config-module-views" : config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : "catalog-copy-to-config-selection-summary"]
-              : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
+                ? ["user-visible-configurator-copy", ["controls", "feedback", "navigation", "valueState"].includes(config.path[1]) ? "catalog-copy-to-config-controls-feedback" : config.path[1] === "moduleDetail" ? "catalog-copy-to-config-module-detail" : config.path[1] === "moduleViews" ? "catalog-copy-to-config-module-views" : "catalog-copy-to-config-selection-summary"]
+                : ["user-visible-viewer-copy", "catalog-copy-to-viewer"],
       });
     }
   }
