@@ -6592,6 +6592,11 @@
           "source": "tests/technical-drawings-copy.test.cjs",
           "sha": "89d18dd6ed8bc218370e7b5db1f3e102ffd19a90",
           "detail": "The seven passed-but-unused Viewer labels were removed after confirming the actual technical captions are catalog-owned. Other unreviewed runtime sources remain open."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json; app/app.js; tests/configurator-copy-contract.test.cjs",
+          "sha": "9df6e9491333487fcd5ff8cdd13501160a843109",
+          "detail": "Revisão local de 167 ocorrências do runtime do Configurador, com 158 classificadas e 9 entradas de fluxo genérico retidas. O valor persistente usa nós de texto para rótulos autorados. Contratos locais passaram. A cobertura é restrita a app/app.js e a homologação em development ainda depende dos gates da PR."
         }
       ],
       "nextAction": "Continue the highest-impact unresolved ARC-13 families by semantic owner and consumer. Keep candidate inventory entries unreviewed until the approved overlay workflow consumes them; preserve uncertain cases and do not infer localization solely from a visible sink."
@@ -7521,6 +7526,11 @@
           "source": "docs/architecture/arc13/loc002-public-structure-authority-reviewed-overlay-2026-12-22.json",
           "sha": "a3abcd1aead59cfd1801fe41eabb48d26236b0bb",
           "detail": "The two reviewed overlays cover all 439 generated occurrences in four compiled public pages, including non-translatable structure. Global ARC-13 coverage remains partial."
+        },
+        {
+          "source": "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json; app/app.js; tests/configurator-copy-contract.test.cjs",
+          "sha": "9df6e9491333487fcd5ff8cdd13501160a843109",
+          "detail": "Revisão local de 167 ocorrências do runtime do Configurador, com 158 classificadas e 9 entradas de fluxo genérico retidas. O valor persistente usa nós de texto para rótulos autorados. Contratos locais passaram. A cobertura é restrita a app/app.js e a homologação em development ainda depende dos gates da PR."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
