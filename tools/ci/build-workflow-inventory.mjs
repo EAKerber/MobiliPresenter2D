@@ -457,6 +457,16 @@ export function buildInventory({
   };
 }
 
+export function writeInventoryOutput(output, inventory) {
+  const json = `${JSON.stringify(inventory, null, 2)}\n`;
+  writeFileSync(output, json, 'utf8');
+  return {
+    schema: inventory.schema,
+    bytes: Buffer.byteLength(json, 'utf8'),
+    sha256: createHash('sha256').update(json).digest('hex')
+  };
+}
+
 function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
@@ -466,9 +476,10 @@ function main() {
   const inventory = buildInventory(options);
   const json = `${JSON.stringify(inventory, null, 2)}\n`;
   if (options.output) {
-    writeFileSync(options.output, json, 'utf8');
+    process.stdout.write(JSON.stringify(writeInventoryOutput(options.output, inventory)) + '\n');
+  } else {
+    process.stdout.write(json);
   }
-  process.stdout.write(json);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

@@ -6,6 +6,10 @@ on:
     paths:
       - '.github/workflows/**'
       - 'tools/ci/build-workflow-inventory.mjs'
+      - 'tools/ci/select-test-bundles.mjs'
+      - 'tools/ci/test-impact-bundles.json'
+      - 'tests/ci/workflow-inventory.test.mjs'
+      - 'tests/ci/test-impact-selector.test.mjs'
       - 'tools/m2d_ops/**'
       - 'docs/architecture/ci/**'
       - 'docs/architecture/plan-v0.9-execution-register.json'
@@ -136,13 +140,8 @@ jobs:
             )
           fi
           node tools/ci/build-workflow-inventory.mjs "${inventory_args[@]}"
-      - name: Emit exact inventory JSON for readback
-        run: |
-          echo 'BEGIN_TST001_INVENTORY_JSON'
-          cat artifacts/tst-001-workflow-inventory.json
-          echo 'END_TST001_INVENTORY_JSON'
       - uses: actions/upload-artifact@v4
         with:
           name: tst-001-workflow-inventory-${{ github.event_name }}-${{ github.run_id }}-${{ steps.refs.outputs.development_sha }}
           path: artifacts/tst-001-workflow-inventory.json
-          retention-days: 30
+          retention-days: 3
