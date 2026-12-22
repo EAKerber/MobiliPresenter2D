@@ -226,7 +226,7 @@ const knownCustomErrorMessages = new Map([
     messageArgumentIndex: 1,
     target: {
       source: "app/admin/admin.js",
-      line: 1761,
+      line: 1776,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",
@@ -295,7 +295,7 @@ const knownCatalogSourcePaths = new Map([
     evidence: "Exact fixed bootstrap failure copy is selected by code in adminLoadErrorMessage() for the Admin status.",
     target: {
       source: "app/admin/admin.js",
-      line: 1761,
+      line: 1776,
       sink: "helper:setMessage",
       expression: "adminLoadErrorMessage(error)",
       flow: "bounded-custom-error-to-admin-status",

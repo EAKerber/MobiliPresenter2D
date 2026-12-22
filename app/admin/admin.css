@@ -94,6 +94,7 @@ textarea { min-height:76px; resize:vertical; line-height:1.45; }
 .pricing-field input { text-align:right; }
 .pricing-field select { min-width:0; }
 .pricing-field small { color:var(--muted); }
+.pricing-field .pricing-field-error { grid-column:1 / -1; color:var(--error); font-size:12px; }
 .pricing-basis { grid-column:2 / -1; font-size:11px; line-height:1.4; font-weight:500; }
 .admin-note { grid-column:1 / -1; color:var(--muted); font-size:12px; line-height:1.5; }
 .panel-toolbar { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:12px; }
