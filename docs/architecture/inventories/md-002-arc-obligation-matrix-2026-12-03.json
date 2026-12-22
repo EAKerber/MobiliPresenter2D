@@ -21,12 +21,13 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Admin load error boundary and ARC-13 scanner links. Historical execution evidence below remains pinned to its original head.",
+    "scope": "Admin feedback status, retry focus and browser contract. Historical executions remain pinned to their original heads.",
     "previousPins": {
-      "app/admin/admin.js": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
-      "tools/arc13/scan-js-sinks.mjs": "b3bac65952b83e1cddc4bac215e7e3f365e2b333"
+      "app/admin.html": "f4c5402843f6e7fe65e913593de69674a9ee247a",
+      "app/admin/admin.js": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+      "tests/admin-v5-save-browser.cjs": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e"
     },
-    "validation": "Admin load regression tests and ARC-13 inventory validation on the candidate."
+    "validation": "Existing Admin V5 browser gate and exact-head MD-002 checks."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -681,7 +682,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "f4c5402843f6e7fe65e913593de69674a9ee247a"
+          "blobSha": "8c0e16a7aabe901559561def8cb42b173a3c66ec"
         }
       ],
       "tests": [
@@ -902,7 +903,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
+          "blobSha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -924,7 +925,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "f4c5402843f6e7fe65e913593de69674a9ee247a"
+          "blobSha": "8c0e16a7aabe901559561def8cb42b173a3c66ec"
         }
       ],
       "tests": [
@@ -942,7 +943,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e"
+          "blobSha": "5c9f326e481ec8bbfd5216364f0505c4cdf89752"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -989,7 +990,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
+              "blobSha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9"
             },
             {
               "role": "Published projection contract",
@@ -1015,7 +1016,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e",
+              "blobSha": "5c9f326e481ec8bbfd5216364f0505c4cdf89752",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1084,11 +1085,11 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "f4c5402843f6e7fe65e913593de69674a9ee247a"
+          "blobSha": "8c0e16a7aabe901559561def8cb42b173a3c66ec"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
+          "blobSha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9"
         },
         {
           "path": "app/access/index.html",
@@ -1122,7 +1123,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e",
+          "blobSha": "5c9f326e481ec8bbfd5216364f0505c4cdf89752",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1175,7 +1176,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
+              "blobSha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1196,7 +1197,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e",
+              "blobSha": "5c9f326e481ec8bbfd5216364f0505c4cdf89752",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1264,11 +1265,11 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "f4c5402843f6e7fe65e913593de69674a9ee247a"
+          "blobSha": "8c0e16a7aabe901559561def8cb42b173a3c66ec"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
+          "blobSha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9"
         }
       ],
       "tests": [
@@ -1386,7 +1387,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "57bdc3e82397b5593c3312c01a3326ec14566deb"
+          "blobSha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",

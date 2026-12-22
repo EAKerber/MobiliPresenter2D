@@ -4044,9 +4044,14 @@
           "detail": [
             "A leitura confirmou feedbacks de sucesso/erro, bloqueio e fallback com donos/finalidades distintas; não houve runtime de todos os estados."
           ]
+        },
+        {
+          "source": "app/admin/admin.js; app/admin.html; tests/admin-v5-save-browser.cjs",
+          "sha": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+          "detail": "O Admin distingue publicação em andamento, sucesso confirmado e erro no status educado. A falha de carga mantém alerta e nova tentativa. Após recuperar, o foco volta ao título do editor se ficou no corpo da página. O navegador local verificou progresso, bloqueio, erro, sucesso e foco com V5 sintética. Revisão com tecnologia assistiva e publicação permanecem separadas."
         }
       ],
-      "nextAction": "Continue mapping remaining feedback families by purpose, urgency, announcement and recovery before sharing styles."
+      "nextAction": "Mapear os demais consumidores de feedback por finalidade, urgência, anúncio e recuperação. Preservar a distinção entre status do editor e alerta de carga; validar os demais contextos antes de compartilhar estilos."
     },
     {
       "order": 64,
