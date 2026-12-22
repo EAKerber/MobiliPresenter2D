@@ -64,3 +64,52 @@ test("invalid hierarchy feedback never exposes validator diagnostics or commits 
   assert.deepEqual(messages, [["Confira nomes e itens selecionados.", "error"]]);
   assert.match(source, /if \(hierarchyValidation.length\) throw new AdminPublicationError\(publicationCopy.compatiblePayloadRejected\)/);
 });
+
+test("publication validation never presents raw schema diagnostics", () => {
+  const handles = source.slice(source.indexOf('const validationErrors = configurationCore.validateConfiguratorSettings'), source.indexOf('setMessage(saveMessage, publicationCopy.handlesPersisting'));
+  assert.match(handles, /validationErrors\.length\) throw new AdminPublicationError\(publicationCopy\.compatiblePayloadRejected\)/);
+  const projection = source.slice(source.indexOf('if (!projection.ok)'), source.indexOf('setMessage(saveMessage, publicationCopy.compatiblePublishing'));
+  assert.match(projection, /new AdminPublicationError\(publicationCopy\.hierarchyProjectionFallback\)/);
+  assert.doesNotMatch(projection, /projection\.errors/);
+  assert.match(projection, /hierarchyDraftBlocked/);
+  assert.match(projection, /pricePublicationBlocked/);
+});
+
+test("invalid publication candidates use public copy and never write", async () => {
+  const handlers = source.slice(source.indexOf('persistHandlesButton.addEventListener("click"'), source.indexOf("onAuthChange((_event, user)"));
+  const feedback = source.slice(start, end);
+  const messages = [];
+  let handles, save, writes = 0;
+  const copy = new Proxy({
+    compatiblePayloadRejected: "Confira os dados.",
+    hierarchyProjectionFallback: "Hierarquia indisponível.",
+    hierarchyDraftBlocked: "Hierarquia alterada.",
+    pricePublicationBlocked: "Preço bloqueado."
+  }, { get: (target, key) => target[key] || String(key) });
+  const original = { schemaVersion: "v3" };
+  const ctx = {
+    persistHandlesButton: { addEventListener: (_, fn) => { handles = fn; } },
+    saveButton: { addEventListener: (_, fn) => { save = fn; } },
+    editorPublicationState: null, publishedSource: original, model: {},
+    configurationCore: { SCHEMA: "v3", validateConfiguratorSettings: () => ["private validator diagnostic"] },
+    hierarchyCore: { SCHEMA: "v5", projectToLegacy: () => ({ ok: false, code: "invalid_hierarchy", errors: ["private validator diagnostic"] }) },
+    catalog: {}, priceBook: {}, scene: {}, flowCore: {}, hierarchyDefaults: {},
+    publicationCopy: copy, saveMessage: {},
+    lockEditorForPublication: () => { ctx.editorPublicationState = {}; return true; },
+    unlockEditorAfterPublication: () => { ctx.editorPublicationState = null; },
+    isCurrentPublication: () => true,
+    baselineHierarchyFor: () => ({}),
+    fetch: async () => ({ ok: true, json: async () => original }),
+    handlesRepairPlan: () => ({ ok: true, needed: true, candidate: {} }),
+    legacyStageRepair: { verifyHandlesOnlyDelta: () => ({ ok: true }) },
+    validatePricingInputs: () => true, hierarchyErrors: () => [],
+    setMessage: (_, message, kind) => messages.push([message, kind]),
+    requestPublication: () => { writes++; throw Error("unexpected write"); }
+  };
+  vm.runInNewContext(feedback + "\n" + handlers, ctx);
+  await handles();
+  assert.deepEqual(messages.at(-1), ["Confira os dados.", "error"]);
+  await save();
+  assert.deepEqual(messages.at(-1), ["Hierarquia indisponível.", "error"]);
+  assert.equal(writes, 0);
+});
