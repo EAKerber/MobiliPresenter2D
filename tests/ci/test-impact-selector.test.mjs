@@ -123,6 +123,24 @@ test('Buyer endpoint access and DTO changes keep both authorization contracts re
   assert.deepEqual(selection.unknownPaths, []);
 });
 
+test('configuration rules select their Buyer, flow, scene and pricing consumers', () => {
+  const selection = selectBundles(['app/core/configuration.js'], map);
+  assert.equal(selection.fallback.enabled, false);
+  for (const id of ['buyer-configuration-boundary', 'admin-initial-state-buyer-consumer',
+    'buyer-summary-pricing', 'configurator-flow-layout', 'shared-scene']) {
+    assert(ids(selection).includes(id), id);
+  }
+  const controller = selectBundles(['app/app.js'], map);
+  assert(ids(controller).includes('configurator-flow-layout'));
+  assert(ids(controller).includes('shared-scene'));
+});
+
+test('contract ownership changes select both Buyer and public projection verification', () => {
+  const selection = selectBundles(['docs/architecture/inventories/dom-001-contract-ownership.json'], map);
+  assert.equal(selection.fallback.enabled, false);
+  assert.deepEqual(ids(selection), ['viewer-pricing', 'buyer-configuration-boundary']);
+});
+
 test('V5 normal-save test is excluded from unrelated broad app gates', () => {
   const unrelated = [
     '.github/workflows/app-build-purity.yml',
