@@ -291,11 +291,13 @@ const shells = [
   "app/viewer/index.html", "app/access/index.html", "app/access/manage.html",
   "app/config/index.html", "app/admin.html"
 ];
+const themeBootstrapRevisions = new Set();
 for (const file of shells) {
   const html = read(file);
   const catalogTag = versionedTag(html, "script", "src", "/core/ui-copy.js", file);
   const themeTag = versionedTag(html, "script", "src", "/core/ui-theme.js", file);
   const themeStyle = versionedTag(html, "link", "href", "/ui-theme.css", file);
+  themeBootstrapRevisions.add(themeTag.value);
   assert(catalogTag.index < themeTag.index && themeTag.index < themeStyle.index,
     file + " initializes the catalog, then the theme, before the theme stylesheet");
   for (const tag of [catalogTag, themeTag]) {
@@ -327,6 +329,7 @@ for (const file of shells) {
       file + " brand image " + index + " initially matches the light palette before theme bootstrap");
   }
 }
+assert.equal(themeBootstrapRevisions.size, 1, "all shells share the theme bootstrap revision");
 const themeCSS = read("app/ui-theme.css");
 const adminCSS = read("app/admin/admin.css");
 const configCSS = read("app/styles.css");
