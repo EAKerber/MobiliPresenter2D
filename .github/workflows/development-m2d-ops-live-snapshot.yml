@@ -204,7 +204,7 @@ jobs:
               f"- Reviewed edges: {len(pilot.get('edges', []))}; invalid edges: {len(pilot.get('invalid_edges', []))}; dependency cycles: {len(pilot.get('dependency_cycles', []))}",
               *[f"- Bite `{b['proposal'].get('id')}`: **{b['state']}**; objective dependency warnings: {b.get('blocked_members', {})}; external blockers: {b.get('external_blockers', [])}" for b in pilot.get('bites', [])],
               "- A reviewable proposal is not approval, readiness, or an execution instruction.",
-              "- Observation, context, candidate report, and notes are attached as a 14-day artifact; they are not committed.",
+              "- The validated observation and readback inputs are retained for 3 days; other projections remain in the run only.",
               ""
           ]
           pathlib.Path(sys.argv[2]).write_text("\n".join(lines), encoding="utf-8")
@@ -229,14 +229,12 @@ jobs:
             ${{ runner.temp }}/m2d-operations-observation.json
             ${{ runner.temp }}/m2d-operations-validation.json
             ${{ runner.temp }}/m2d-operations-status.json
-            ${{ runner.temp }}/m2d-operations-reconciliation.json
             ${{ runner.temp }}/m2d-operations-pilot-candidates.json
-            ${{ runner.temp }}/m2d-operations-pilot-context-TST-002.json
             ${{ runner.temp }}/m2d-operations-pilot-notes.json
             ${{ runner.temp }}/m2d-operations-unit-test-count.txt
             ${{ runner.temp }}/m2d-operations-captured-at.txt
           if-no-files-found: error
-          retention-days: 14
+          retention-days: 3
 
 
   project-validated-readback:
@@ -368,7 +366,7 @@ jobs:
               f"- Registered IDs: {counts['registeredIds']}; recorded states: {counts['done']} done, {counts['partial']} partial, {counts['unreviewed']} unreviewed.",
               f"- M2D Operations unit tests passed: {readback['unitTestsPassed']}.",
               "- The readback is derived from this validated capture. The job does not write the execution register, emit a changed flag, or create a commit.",
-              "- The attached observation is retained for 14 days to support review; durable decisions and evidence needed beyond that window belong in the relevant PR or versioned receipt.",
+              "- The attached observation is retained for 3 days for readback and review; durable evidence belongs in the relevant PR or versioned receipt.",
               ""
           ]
           pathlib.Path(sys.argv[2]).write_text("\n".join(lines), encoding="utf-8")
