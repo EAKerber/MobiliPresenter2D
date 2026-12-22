@@ -550,7 +550,7 @@ test("public economy panels resolve the published headings and catalog descripti
   const cards = keys.map(key => ({
     dataset: { economy: key }, attributes: {},
     setAttribute(name, value) { this.attributes[name] = value; },
-    addEventListener(name, callback) { this[name] = callback; },
+    addEventListener(name, callback) { this[name] = () => callback({ currentTarget: this }); },
     after() {}
   }));
   const panel = { hidden: true, children: [], replaceChildren() { this.children = []; },

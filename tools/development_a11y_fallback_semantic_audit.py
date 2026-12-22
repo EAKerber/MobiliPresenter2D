@@ -100,6 +100,35 @@ def verify() -> dict:
         require(bool(start_sep and end_sep), label + ":FULLSCREEN_SCOPE_BOUNDARY_MISSING")
         normalized = before + "    [shared fullscreen control]\n  }\n" + after
         require(normalized == normalized_main_first, label + ":PAGE_PREFIX_DIFFERS_FROM_HISTORICAL_BASELINE")
+        # The editorial panel now releases its listeners and pending frame on
+        # page exit. Normalize only this exact, browser-tested lifecycle change.
+        if "  function onCardClick(event){" in explanation:
+            changes = [
+                ("let active=null;\n\n  function place", "let active=null;\n  function place"),
+                ("  function onCardClick(event){const card=event.currentTarget,key=card.dataset.economy;",
+                 "  cards.forEach(card=>card.addEventListener('click',()=>{const key=card.dataset.economy;"),
+                ("panel.hidden=false;place();}\n  cards.forEach(card=>card.addEventListener('click',onCardClick));",
+                 "panel.hidden=false;place();}));"),
+                ("""  let raf=0;
+  function cancelPlacement(){if(raf)cancelAnimationFrame(raf);raf=0;}
+  function schedulePlacement(){cancelPlacement();raf=requestAnimationFrame(()=>{raf=0;place();});}
+  function onPageShow(event){if(event.persisted)schedulePlacement();}
+  function onPageHide(event){
+    cancelPlacement();
+    if(event.persisted)return;
+    cards.forEach(card=>card.removeEventListener('click',onCardClick));
+    window.removeEventListener('resize',schedulePlacement);
+    window.removeEventListener('pageshow',onPageShow);
+    window.removeEventListener('pagehide',onPageHide);
+  }
+  window.addEventListener('resize',schedulePlacement);
+  window.addEventListener('pagehide',onPageHide);
+  window.addEventListener('pageshow',onPageShow);""",
+                 "  let raf=0;window.addEventListener('resize',()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(place);});"),
+            ]
+            for current, historical in changes:
+                require(explanation.count(current) == 1, label + ":PANEL_LIFECYCLE_SCOPE_DRIFT")
+                explanation = explanation.replace(current, historical, 1)
         require(explanation == trailing, label + ":LEGACY_EXPLANATION_CONTENT_CHANGED")
         require('document.querySelectorAll("[data-image-fallback]")' not in prefix,
                 label + ":LEGACY_PAGE_HANDLER_NOT_REMOVED")

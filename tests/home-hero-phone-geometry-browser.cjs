@@ -752,6 +752,38 @@ async function main() {
         entered: { active: true, pressed: "true", label: fullscreenLabels.copy.close, focusRetained: true },
         exited: { active: true, pressed: "false", label: fullscreenLabels.copy.open, focusRetained: true }
       }, "How it works Enter and Space fullscreen actions retain state and focus");
+      const panelLifecycle = await howPage.evaluate(() => {
+        const card = document.querySelector("[data-economy]");
+        const panel = document.getElementById("economyDetail");
+        card.click();
+        const request = window.requestAnimationFrame, cancel = window.cancelAnimationFrame;
+        const frames = new Map();
+        let next = 0;
+        window.requestAnimationFrame = callback => { frames.set(++next, callback); return next; };
+        window.cancelAnimationFrame = id => frames.delete(id);
+        try {
+          window.dispatchEvent(new Event("resize"));
+          window.dispatchEvent(new Event("resize"));
+          const coalesced = frames.size === 1;
+          window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+          const cancelled = frames.size === 0;
+          window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+          const resumed = frames.size === 1;
+          for (const callback of frames.values()) callback();
+          frames.clear();
+          const visible = !panel.hidden;
+          window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: false }));
+          card.click();
+          window.dispatchEvent(new Event("resize"));
+          return { coalesced, cancelled, resumed, visible, disposed: !panel.hidden && frames.size === 0 };
+        } finally {
+          window.requestAnimationFrame = request;
+          window.cancelAnimationFrame = cancel;
+        }
+      });
+      assert.deepEqual(panelLifecycle, {
+        coalesced: true, cancelled: true, resumed: true, visible: true, disposed: true
+      }, "editorial panel cancels pending placement, resumes from history and disposes listeners");
       console.log("HOME_HERO_PHONE_FULLSCREEN_COPY_CASE PASS");
       console.log("HOW_IT_WORKS_FULLSCREEN_COPY_CASE PASS");
     } finally {
