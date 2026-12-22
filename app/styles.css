@@ -7,8 +7,8 @@
   --text: #f4f1eb;
   --muted: rgba(255, 255, 255, 0.48);
   --border: rgba(255, 255, 255, 0.1);
-  --accent: #cbbcaa;
-  --accent-strong: #d8cbbb;
+  --accent: #d0c3a5;
+  --accent-strong: #dfd1b0;
 }
 
 * { box-sizing: border-box; }
@@ -446,12 +446,12 @@ html:not([data-theme="light"]) .flow-step:not(.is-active) > span:first-child { c
 .module-detail__selection-toggle.is-navigation-attention::after { content: ""; position: absolute; z-index: -1; inset: -4px; padding: 2px; border-radius: inherit; background: conic-gradient(from -90deg, #e2c991 var(--module-detail-attention-angle), transparent 0); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; animation: module-detail-selection-trace 980ms cubic-bezier(.2,.8,.2,1) forwards; pointer-events: none; }
 @keyframes module-detail-selection-trace { 0% { --module-detail-attention-angle: 0deg; opacity: 0; } 12% { opacity: 1; } 82% { --module-detail-attention-angle: 360deg; opacity: 1; } 100% { --module-detail-attention-angle: 360deg; opacity: .42; } }
 .module-detail__price { display: grid; gap: 2px; padding: 12px 14px; border-radius: 10px; background: #28241f; color: #f6f2e9; }
-.module-detail__price span { color: #d8cbbb; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.module-detail__price span { color: #dfd1b0; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
 .module-detail__price strong { font-size: 24px; letter-spacing: -.04em; line-height: 1.05; }
 .module-detail__price p { color: rgba(246,242,233,.68); font-size: 11px; line-height: 1.35; }
 .module-detail__price-breakdown { display: grid; gap: 6px; margin: 5px 0 0; padding: 8px 0 0; border-top: 1px solid rgba(246,242,233,.18); }
 .module-detail__price-breakdown > div { display: grid; grid-template-columns: minmax(70px, .65fr) minmax(0, 1.35fr); gap: 8px; align-items: baseline; }
-.module-detail__price-breakdown dt { color: #d8cbbb; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+.module-detail__price-breakdown dt { color: #dfd1b0; font-size: 10px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
 .module-detail__price-breakdown dd { display: grid; min-width: 0; gap: 1px; margin: 0; text-align: right; }
 .module-detail__price-breakdown dd strong { font-size: 12px; letter-spacing: 0; line-height: 1.2; }
 .module-detail__price-breakdown dd small { color: rgba(246,242,233,.64); font-size: 10px; line-height: 1.25; }
