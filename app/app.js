@@ -946,15 +946,8 @@
 
     if (!applied.length) return nominalProduct;
 
-    const labels = {
-      width: uiCopy("configurator.moduleDetail.dimensionWidth", "largura"),
-      height: uiCopy("configurator.moduleDetail.dimensionHeight", "altura"),
-      depth: uiCopy("configurator.moduleDetail.dimensionDepth", "profundidade")
-    };
-    const changes = applied.map(({ dimension, valueMm }) => formatDetailCopy(
-      uiCopy("configurator.moduleDetail.dimensionChange", "{dimension} ajustada para {value} mm"),
-      { dimension: labels[dimension], value: formatDimension(valueMm) }
-    )).join("; ");
+    const changes = dimensionConfigurationChanges(applied);
+
     return {
       ...product,
       dimensions: {
@@ -963,10 +956,7 @@
         nominalMm: effectiveNominal,
         geometryMm
       },
-      configurationNote: formatDetailCopy(
-        uiCopy("configurator.moduleDetail.dimensionRule", "{changes} pela regra de configuração."),
-        { changes: changes[0].toLocaleUpperCase("pt-BR") + changes.slice(1) }
-      )
+      configurationNote: formatDimensionRule(changes)
     };
   }
   function createDetailList(items, className) {
@@ -2803,6 +2793,25 @@
       code: "duplicate-group-binding", stageId, groupId,
       message: `multiple renderer groups: ${stageId}/${groupId}`
     }));
+  }
+
+  function dimensionConfigurationChanges(applied) {
+    const labels = {
+      width: uiCopy("configurator.moduleDetail.dimensionWidth", "largura"),
+      height: uiCopy("configurator.moduleDetail.dimensionHeight", "altura"),
+      depth: uiCopy("configurator.moduleDetail.dimensionDepth", "profundidade")
+    };
+    return applied.map(({ dimension, valueMm }) => formatDetailCopy(
+      uiCopy("configurator.moduleDetail.dimensionChange", "{dimension} ajustada para {value} mm"),
+      { dimension: labels[dimension], value: formatDimension(valueMm) }
+    )).join("; ");
+  }
+
+  function formatDimensionRule(changes) {
+    return formatDetailCopy(
+      uiCopy("configurator.moduleDetail.dimensionRule", "{changes} pela regra de configuração."),
+      { changes: changes[0].toLocaleUpperCase("pt-BR") + changes.slice(1) }
+    );
   }
 
 })(window);
