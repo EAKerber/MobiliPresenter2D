@@ -6148,6 +6148,11 @@
           "source": "app/viewer/scene-adapters.js; app/viewer/scene-adapters.test.mjs; tests/viewer-base-price-browser-gate.mjs",
           "sha": "b806624d8dbbdf3c4da6594bd9aa033ab9a6fe25",
           "detail": "O ciclo de atualiza\u00e7\u00e3o da cena Viewer preserva o foco do m\u00f3dulo durante troca de acabamento e a montagem repetida mant\u00e9m os n\u00f3s existentes. O teste do renderizador compartilhado verifica estado selecionado e foco. A cobertura contextual restante permanece parcial."
+        },
+        {
+          "source": "Configurator scene missing-mask fallback",
+          "sha": "ed22eebb4aaabad02308008bea28f28b9b621b90",
+          "detail": "Local tests verify missing initial and resolved masks cover the scene, preserve other configurator operations and prevent partial mask updates. Existing ARC-13 occurrences were mapped to unchanged source lines. Hosted checks remain separate."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
@@ -7109,6 +7114,11 @@
           "source": "app/app.js; tests/flow-layout-browser.cjs; ARC-13 reviewed overlays",
           "sha": "8758b92084d897f3b498050935135522def2f2f4",
           "detail": "Resumo do Configurador usa frases parametrizadas do catálogo para módulos, contagem, cor e puxador. Valores e nomes comerciais permanecem na origem. Chromium com fixture local verificou texto literal e ordem dos campos. Treze overlays ARC-13 validados; homologação hospedada e assistiva seguem separadas."
+        },
+        {
+          "source": "Configurator scene missing-mask fallback",
+          "sha": "ed22eebb4aaabad02308008bea28f28b9b621b90",
+          "detail": "Local tests verify missing initial and resolved masks cover the scene, preserve other configurator operations and prevent partial mask updates. Existing ARC-13 occurrences were mapped to unchanged source lines. Hosted checks remain separate."
         }
       ],
       "nextAction": "Continuar a revisão de origens e consumidores ainda retidos, preservando dados comerciais e os contratos do resumo."
@@ -8362,7 +8372,12 @@
             "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
             "sha": "a35ad4d13a4a6bcd4c311c0018eaf62ed65da053",
             "detail": "V5 normal save, offline inspection, migration and legacy repair now select their existing bounded configuration gate. Unknown paths still use conservative fallback; selection remains advisory."
-          }
+          },
+        {
+          "source": "Configurator scene missing-mask fallback",
+          "sha": "ed22eebb4aaabad02308008bea28f28b9b621b90",
+          "detail": "Local tests verify missing initial and resolved masks cover the scene, preserve other configurator operations and prevent partial mask updates. Existing ARC-13 occurrences were mapped to unchanged source lines. Hosted checks remain separate."
+        }
       ],
       "nextAction": "Estender a sele\u00e7\u00e3o aos demais caminhos reais ainda n\u00e3o classificados. Preservar fallback e gates obrigat\u00f3rios."
     },
