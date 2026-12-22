@@ -1,9 +1,9 @@
 (function registerPublishedBuyerProjection(global) {
   "use strict";
 
-  // Pure input boundary for the buyer. No request, DOM, state or fallback.
-  // The validated source and normalized hierarchical flow retain semantic
-  // authority; a flat stage view is derived only for legacy visual widgets.
+  const pricingContract = typeof module !== "undefined" && module.exports && typeof require === "function"
+    ? require("./pricing-contract.js") : global?.CasaModulesPricingContract;
+  // Pure Buyer boundary. The normalized hierarchy retains semantic authority.
   function prepare(value, {
     configuration, administrationV5, flow, catalog, priceBook, scene,
     hierarchyDefaults, pricingContract, defaultPresentationPolicy
@@ -146,23 +146,41 @@
     };
   }
 
+  // Validate the wire containers used by the renderer before it applies any state.
+  // Flow and presentation semantics are checked by their respective contracts.
+  const record = value => value !== null && typeof value === "object" && !Array.isArray(value);
+  const strings = value => Array.isArray(value) && value.every(item => typeof item === "string");
+  const records = value => Array.isArray(value) && value.every(record);
+  const recordValues = (value, predicate) => record(value) && Object.values(value).every(predicate);
+  const stringFields = (value, fields) => fields.every(key => typeof value[key] === "string");
+  function validDisplayShape(value) {
+    if (!record(value) || !records(value.stages) || !value.stages.every(stage =>
+      stringFields(stage, ["id", "label"]) && typeof stage.enabled === "boolean" && strings(stage.items))) return false;
+    if (!records(value.dependencies) || !value.dependencies.every(rule => stringFields(rule, ["id", "dependentId"]) && strings(rule.requires))
+      || !records(value.events) || !value.events.every(rule => stringFields(rule, ["id", "triggerId", "when", "action", "targetId"]))
+      || !records(value.finishes) || !value.finishes.every(item => stringFields(item, ["id", "scope"]) && typeof item.enabled === "boolean" && strings(item.moduleIds))
+      || !records(value.materials) || !value.materials.every(item => stringFields(item, ["id", "label", "kind"]) && strings(item.groupIds))
+      || !records(value.handleProducts) || !value.handleProducts.every(item => stringFields(item, ["id", "label", "description", "priceEntryId"]) && strings(item.materialIds))
+      || !records(value.materialGroups) || !value.materialGroups.every(item => stringFields(item, ["id", "label"]) && strings(item.materialIds)
+        && (item.moduleIds == null || strings(item.moduleIds))
+        && (item.linkedItemIds == null || strings(item.linkedItemIds)))) return false;
+    if (!recordValues(value.objects, item => record(item) && stringFields(item, ["title", "description"])
+      && ["benefits", "components", "requirements"].every(key => strings(item[key])))
+      || !recordValues(value.objectAssets, item => record(item) && stringFields(item, ["imageAsset", "detailImageAsset", "maskAsset"]))) return false;
+    const initial = value.initialState;
+    const booleans = entry => typeof entry === "boolean";
+    if (!record(initial) || !recordValues(initial.entities, booleans)
+      || (initial.viewerEntities != null && !recordValues(initial.viewerEntities, booleans))
+      || !strings(initial.services) || !stringFields(initial, ["finishId", "handleId", "stonePackageId"])) return false;
+    return value.moduleDimensions == null || recordValues(value.moduleDimensions, item => record(item)
+      && ["width", "height", "depth"].every(key => Number.isFinite(item[key]) && item[key] > 0));
+  }
+
   function consume(payload) {
-    if (!payload || payload.schemaVersion !== BUYER_SCHEMA
-      || !payload.displaySettings || typeof payload.displaySettings !== "object"
-      || !Array.isArray(payload.displaySettings.stages)
-      || !Array.isArray(payload.displaySettings.dependencies)
-      || !Array.isArray(payload.displaySettings.events)
-      || !Array.isArray(payload.displaySettings.finishes)
-      || !Array.isArray(payload.displaySettings.materials)
-      || !Array.isArray(payload.displaySettings.handleProducts)
-      || !Array.isArray(payload.displaySettings.materialGroups)
-      || !payload.displaySettings.initialState || typeof payload.displaySettings.initialState !== "object"
-      || (payload.displaySettings.moduleDimensions != null && (typeof payload.displaySettings.moduleDimensions !== "object" || Array.isArray(payload.displaySettings.moduleDimensions)))
-      || !payload.displaySettings.objectAssets || typeof payload.displaySettings.objectAssets !== "object"
-      || !payload.displaySettings.objects || typeof payload.displaySettings.objects !== "object"
-      || !payload.flow || !Array.isArray(payload.flow.stages)
-      || !payload.pricingRules || typeof payload.pricingRules !== "object"
-      || !payload.presentationPolicy || typeof payload.presentationPolicy !== "object") {
+    if (!record(payload) || payload.schemaVersion !== BUYER_SCHEMA || !validDisplayShape(payload.displaySettings)
+      || !record(payload.flow) || !records(payload.flow.stages)
+      || !pricingContract || pricingContract.validate(payload.pricingRules).length
+      || !record(payload.presentationPolicy)) {
       throw new TypeError("invalid published buyer payload");
     }
     const displaySettings = Object.fromEntries(BUYER_SETTING_FIELDS
@@ -170,7 +188,7 @@
     return Object.freeze({
       displaySettings,
       flow: structuredClone(payload.flow),
-      pricingRules: structuredClone(payload.pricingRules),
+      pricingRules: pricingContract.normalize(payload.pricingRules),
       presentationPolicy: structuredClone(payload.presentationPolicy)
     });
   }

@@ -213,3 +213,22 @@ assert.deepEqual(
 );
 
 console.log("flow model: PASS");
+
+const duplicateDisplayStages = { stages: flow.stages.map((stage) => ({
+  id: stage.id,
+  items: stage.groups.flatMap((group) => group.sections.flatMap((section) => section.itemIds))
+})) };
+duplicateDisplayStages.stages[1] = structuredClone(duplicateDisplayStages.stages[0]);
+const duplicateCoverage = flowCore.validateSourceCoverage(flow, duplicateDisplayStages);
+assert(duplicateCoverage.some((entry) => entry.code === "duplicate-source-stage"),
+  "duplicate display stages cannot replace a missing stage");
+assert(duplicateCoverage.some((entry) => entry.code === "missing-source-stage"),
+  "every normalized stage must have a display source");
+const repeatedDisplayItem = { stages: flow.stages.map((stage) => ({
+  id: stage.id,
+  items: stage.groups.flatMap((group) => group.sections.flatMap((section) => section.itemIds))
+})) };
+const populatedDisplay = repeatedDisplayItem.stages.find((stage) => stage.items.length);
+populatedDisplay.items.push(populatedDisplay.items[0]);
+assert(flowCore.validateSourceCoverage(flow, repeatedDisplayItem).some((entry) => entry.code === "duplicate-source-item"),
+  "duplicate display items cannot pass set-based coverage");
