@@ -101,14 +101,14 @@
     "unknown",
     "user-or-sensitive-data"
   ],
-  "expectedItemCount": 230,
+  "expectedItemCount": 231,
   "expectedCounts": {
     "aria-accessibility": 54,
     "catalog-commercial": 20,
     "decorative-symbol": 14,
     "editorial-seo": 14,
     "identifier-or-reference": 12,
-    "system-message": 34,
+    "system-message": 35,
     "ui-visible": 79,
     "unknown": 2,
     "user-or-sensitive-data": 1
@@ -343,7 +343,8 @@
     {"id":"d16b1ee51f4d8f37","expected":{"source":"app/viewer/viewer.js","sourceSha256":"df20bb27d6521d6f8ce7855eb058dcfd9713231edfeafd8c6ae8fd1e85304181","line":181,"column":5,"sink":"property:textContent","expression":"viewerCopy(\"loading\", \"Carregando informações publicadas…\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
     {"id":"5ab2e3465f18f5a0","expected":{"source":"app/viewer/viewer.js","sourceSha256":"df20bb27d6521d6f8ce7855eb058dcfd9713231edfeafd8c6ae8fd1e85304181","line":191,"column":9,"sink":"property:textContent","expression":"viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
     {"id":"db3b19bc7e7e8e43","expected":{"source":"app/config/static-copy.js","sourceSha256":"57260b5df8b89413548447b8537ef8a3dd11e0050a493386e1320d6c75411324","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.configCopy, element.textContent)","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Configurator binds a declared static text key to a leaf element using textContent."}},
-    {"id":"c34011a5ba38d6a1","expected":{"source":"app/config/static-copy.js","sourceSha256":"57260b5df8b89413548447b8537ef8a3dd11e0050a493386e1320d6c75411324","line":9,"column":5,"sink":"call:setAttribute","expression":"theme.getCopy(element.dataset.configCopyAria, element.getAttribute(\"aria-label\"))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The Configurator binds a declared accessible name to aria-label. Markup supplies the fallback."}}
+    {"id":"c34011a5ba38d6a1","expected":{"source":"app/config/static-copy.js","sourceSha256":"57260b5df8b89413548447b8537ef8a3dd11e0050a493386e1320d6c75411324","line":9,"column":5,"sink":"call:setAttribute","expression":"theme.getCopy(element.dataset.configCopyAria, element.getAttribute(\"aria-label\"))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The Configurator binds a declared accessible name to aria-label. Markup supplies the fallback."}},
+    {"id":"7286f31862b15cc9","expected":{"source":"app/access/manage.js","sourceSha256":"4ff075eed05bc7098f3973d7e4783605a2ae8e0f488ace50c4f3cb880d8a606b","line":116,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}}
   ],
   "sourceRevalidations": [
     {
@@ -447,7 +448,7 @@
         "gitBlob": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
         "sha256": "4ff075eed05bc7098f3973d7e4783605a2ae8e0f488ace50c4f3cb880d8a606b"
       },
-      "selectedCount": 12,
+      "selectedCount": 13,
       "scope": "O feedback e o foco das ações de acesso foram revalidados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
     },
     {
