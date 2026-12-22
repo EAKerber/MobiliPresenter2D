@@ -1,0 +1,383 @@
+{
+  "schema": "Dom001ContractOwnership/1",
+  "scope": "Contratos prioritários e consumidores do Product; execução local não comprova provedores hospedados.",
+  "contracts": [
+    {
+      "id": "administration-v5",
+      "schema": "ConfiguratorAdministration2D 5.0",
+      "owner": "app/core/administration-v5.js",
+      "exports": [
+        "validate",
+        "normalize",
+        "upgrade",
+        "projectToLegacy"
+      ],
+      "consumers": [
+        "app/admin/admin.js",
+        "app/core/published-configuration.js",
+        "app/core/published-buyer-projection.js",
+        "app/core/public-module-projection.js"
+      ],
+      "tests": [
+        "app/tools/test-administration-v5.js",
+        "tests/admin-v5-save-browser.cjs"
+      ],
+      "transform": "V5 normaliza hierarquia e preço tipado; a publicação mantém o documento validado.",
+      "defaults": [
+        "app/data/presentation-policy-defaults.js",
+        "app/data/hierarchy-defaults.js"
+      ],
+      "failure": "Validação rejeita hierarquia, política e preço inválidos."
+    },
+    {
+      "id": "legacy-configuration",
+      "schema": "ConfiguratorAdministration2D 3.0",
+      "owner": "app/core/configuration.js",
+      "exports": [
+        "validateConfiguratorSettings",
+        "normalizeConfiguratorSettings",
+        "requirementsForEntity",
+        "resolveDimensionEvents"
+      ],
+      "consumers": [
+        "app/core/hierarchy-administration.js",
+        "app/core/published-configuration.js",
+        "app/core/published-buyer-projection.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "app/tools/test-core.js",
+        "app/tools/test-published-configuration.js"
+      ],
+      "defaults": [
+        "app/data/configurator-settings.js",
+        "app/data/catalog-data.js",
+        "app/data/mock-price-book.js"
+      ],
+      "transform": "Normaliza V3 e preserva campos tipados de eventos; projeção de compatibilidade depende de validação.",
+      "failure": "Schema ou referências inválidas são rejeitados."
+    },
+    {
+      "id": "flow",
+      "schema": "normalized flow",
+      "owner": "app/core/flow-model.js",
+      "exports": [
+        "normalizeFlow",
+        "validateFlow",
+        "validateSourceCoverage"
+      ],
+      "consumers": [
+        "app/core/published-buyer-projection.js",
+        "app/app.js",
+        "app/admin/admin.js"
+      ],
+      "tests": [
+        "app/tools/test-hierarchy-administration.js",
+        "tests/flow-layout-browser.cjs"
+      ],
+      "defaults": [
+        "app/data/hierarchy-defaults.js"
+      ],
+      "transform": "Hierarquia autoral produz grupos e seções para navegação.",
+      "failure": "Cobertura e ordem divergentes são rejeitadas."
+    },
+    {
+      "id": "pricing",
+      "schema": "CommercialPricingRules 1.0",
+      "owner": "app/core/pricing-contract.js",
+      "exports": [
+        "validate",
+        "normalize",
+        "upgradeLegacy",
+        "projectToLegacy"
+      ],
+      "consumers": [
+        "app/core/administration-v5.js",
+        "app/core/published-buyer-projection.js",
+        "app/core/pricing.js"
+      ],
+      "tests": [
+        "app/tools/test-core.js",
+        "app/tools/test-administration-v5.js"
+      ],
+      "defaults": [
+        "app/data/mock-price-book.js"
+      ],
+      "transform": "Regras tipadas em centavos e pontos-base alimentam o cálculo no Core; UI formata resultados.",
+      "failure": "Tipos incompatíveis e valores fora dos limites são rejeitados."
+    },
+    {
+      "id": "buyer",
+      "schema": "BuyerConfiguratorPayload 1.0",
+      "owner": "app/core/published-buyer-projection.js",
+      "exports": [
+        "prepare",
+        "project",
+        "consume"
+      ],
+      "consumers": [
+        "netlify/functions/buyer-configuration.mjs",
+        "app/app.js"
+      ],
+      "tests": [
+        "app/tools/test-published-buyer-projection.js",
+        "tests/buyer-v5-browser.cjs"
+      ],
+      "defaults": [],
+      "transform": "Allowlist retém campos necessários ao Buyer, deriva fluxo e omite metadados administrativos.",
+      "failure": "Schema, fluxo e payload incompatíveis falham fechado."
+    },
+    {
+      "id": "public-viewer",
+      "schema": "PublicModulePresentation2D 0.1 / 0.2",
+      "owner": "app/core/public-module-projection.js",
+      "exports": [
+        "project",
+        "forLegacyViewer"
+      ],
+      "consumers": [
+        "netlify/functions/public-modules.mjs",
+        "app/viewer/public-data.js",
+        "app/viewer/scene-adapters.js"
+      ],
+      "tests": [
+        "tests/public-module-projection.test.cjs",
+        "app/tools/test-public-modules-endpoint.js"
+      ],
+      "defaults": [],
+      "transform": "DTO público omite dados administrativos; preço base positivo exige permissão explícita V5.",
+      "failure": "Fonte inválida não autoriza projeção nem preço."
+    },
+    {
+      "id": "published-read",
+      "schema": "raw published snapshot",
+      "owner": "app/core/published-configuration.js",
+      "exports": [
+        "readRawPublished",
+        "inspectPublishedRaw"
+      ],
+      "consumers": [
+        "netlify/functions/configuration.mjs",
+        "netlify/functions/buyer-configuration.mjs",
+        "netlify/functions/public-modules.mjs"
+      ],
+      "tests": [
+        "app/tools/test-published-configuration.js",
+        "app/tools/test-v5-endpoint-safety.js"
+      ],
+      "defaults": [],
+      "transform": "Leitura forte preserva ETag e fonte bruta para verificação de gravação.",
+      "failure": "Schema desconhecido e V5 inválido são rejeitados; fallback legado é limitado ao Admin."
+    },
+    {
+      "id": "save",
+      "schema": "V5 explicit save",
+      "owner": "app/core/v5-normal-save.js",
+      "exports": [
+        "savePublishedV5"
+      ],
+      "consumers": [
+        "netlify/functions/configuration.mjs",
+        "app/admin/admin.js"
+      ],
+      "tests": [
+        "app/tools/test-v5-normal-save.js",
+        "tests/admin-v5-save-browser.cjs"
+      ],
+      "defaults": [],
+      "transform": "Valida revisão, grava com condição de ETag e confere readback.",
+      "failure": "Conflito, escrita incerta ou readback divergente não são sucesso."
+    },
+    {
+      "id": "hierarchy-legacy",
+      "schema": "ConfiguratorAdministration2D 4.0",
+      "owner": "app/core/hierarchy-administration.js",
+      "exports": [
+        "upgradeToHierarchy",
+        "normalizeHierarchyAdministration",
+        "validateHierarchyAdministration",
+        "projectHierarchyToLegacy"
+      ],
+      "consumers": [
+        "app/core/administration-v5.js",
+        "app/core/published-buyer-projection.js"
+      ],
+      "tests": [
+        "app/tools/test-hierarchy-administration.js",
+        "app/tools/test-administration-v5.js"
+      ],
+      "defaults": [
+        "app/data/hierarchy-defaults.js"
+      ],
+      "transform": "Compatibilidade de hierarquia V4 e projeção com verificação de perda.",
+      "failure": "Projeção incompatível com a hierarquia é bloqueada."
+    },
+    {
+      "id": "authorization",
+      "schema": "Identity and scoped access policy",
+      "owner": "netlify/access/identity-policy.mjs",
+      "exports": [
+        "canManageAdministration",
+        "canUseInternalPages",
+        "canUseConfigurator",
+        "canIssueOrRevokeGrants"
+      ],
+      "consumers": [
+        "netlify/functions/configuration.mjs",
+        "netlify/functions/buyer-configuration.mjs"
+      ],
+      "tests": [
+        "app/tools/test-v5-endpoint-safety.js",
+        "tests/buyer-configuration-endpoint.test.mjs"
+      ],
+      "defaults": [],
+      "transform": "Identidade e sessão temporária são avaliadas por política de acesso no servidor.",
+      "failure": "Ausência de principal ou escopo autorizado impede a operação."
+    },
+    {
+      "id": "price-calculation",
+      "schema": "commercial estimate projection",
+      "global": "CasaModulesPricing",
+      "owner": "app/core/pricing.js",
+      "exports": [
+        "calculatePublicEstimate",
+        "itemEstimate",
+        "distributeCents",
+        "amountRule"
+      ],
+      "consumers": [
+        "app/app.js"
+      ],
+      "tests": [
+        "app/tools/test-core.js",
+        "tests/flow-layout-browser.cjs"
+      ],
+      "defaults": [
+        "app/data/mock-price-book.js"
+      ],
+      "transform": "O Core calcula valores em centavos a partir das regras tipadas e da visibilidade.",
+      "failure": "Preço ausente ou inválido mantém a estimativa indisponível."
+    },
+    {
+      "id": "scene-state",
+      "schema": "transient scene state",
+      "global": "CasaModulesCore",
+      "owner": "app/core/state.js",
+      "exports": [
+        "createInitialState",
+        "setEntityVisibility",
+        "setGlobalSelection",
+        "setLocalFinish"
+      ],
+      "consumers": [
+        "app/app.js",
+        "app/viewer/scene-adapters.js"
+      ],
+      "tests": [
+        "app/tools/test-core.js",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "defaults": [
+        "app/data/scene-data.js"
+      ],
+      "transform": "O estado de sessão parte dos defaults e recebe transições em memória.",
+      "failure": "A interface não persiste o estado transitório como documento autoral."
+    },
+    {
+      "id": "visibility",
+      "schema": "resolved scene visibility",
+      "global": "CasaModulesVisibility",
+      "owner": "app/core/visibility.js",
+      "exports": [
+        "resolveVisibility",
+        "getVisibleEntities",
+        "getVisibleControllableEntities"
+      ],
+      "consumers": [
+        "app/app.js",
+        "app/viewer/scene-adapters.js"
+      ],
+      "tests": [
+        "app/tools/test-core.js",
+        "app/viewer/scene-adapters.test.mjs"
+      ],
+      "defaults": [
+        "app/data/scene-data.js"
+      ],
+      "transform": "O Core resolve host, substituição, requisitos e oclusão para os renderers.",
+      "failure": "Referências ausentes ficam ocultas e ciclos são rejeitados."
+    },
+    {
+      "id": "presentation-policy",
+      "schema": "presentation policy",
+      "owner": "app/core/presentation-contract.js",
+      "exports": [
+        "validatePolicy",
+        "assertValidPolicy",
+        "componentSupportsBehavior"
+      ],
+      "consumers": [
+        "app/core/administration-v5.js",
+        "app/core/flow-layout.js",
+        "app/app.js"
+      ],
+      "tests": [
+        "app/tools/test-presentation-contract.js",
+        "tests/flow-layout-browser.cjs"
+      ],
+      "defaults": [
+        "app/data/presentation-policy-defaults.js"
+      ],
+      "transform": "A política seleciona componentes e projeções de apresentação validados.",
+      "failure": "Políticas e componentes incompatíveis são rejeitados."
+    }
+  ],
+  "baseline": {
+    "productDevelopment": "2f11da856db65c1b3153352c06ea4ea6a43c8c5a",
+    "planBlob": "59bb530b14172eb9772b9f89bb62272173f4381c"
+  },
+  "authorityReferences": [
+    "docs/architecture/dom-001-admin-v5-form-field-map-2026-11-26.md",
+    "docs/architecture/dom-001-admin-v5-persistence-subinventory-2026-11-26.md",
+    "docs/architecture/dom-002-authority-ownership-matrix-2026-12-01.md"
+  ],
+  "apiBoundaries": [
+    {
+      "endpoint": "netlify/functions/configuration.mjs",
+      "policy": "canManageAdministration",
+      "transport": "validated administrative configuration",
+      "policyOwner": "netlify/access/identity-policy.mjs"
+    },
+    {
+      "endpoint": "netlify/functions/buyer-configuration.mjs",
+      "policy": "canUseConfigurator",
+      "transport": "BuyerConfiguratorPayload 1.0",
+      "policyOwner": "netlify/access/identity-policy.mjs"
+    },
+    {
+      "endpoint": "netlify/functions/public-modules.mjs",
+      "policy": "public allowlist and persisted viewerPricePublication.enabled",
+      "transport": "PublicModulePresentation2D 0.1 / 0.2",
+      "policyOwner": "app/core/public-module-projection.js"
+    }
+  ],
+  "commercialProperties": [
+    {
+      "source": "pricing.roles.itemBase",
+      "calculatedBy": "app/core/pricing.js",
+      "formattedBy": "app/app.js",
+      "publicRule": "Only positive bounded amount and explicit viewerPricePublication.enabled; other price roles omitted."
+    },
+    {
+      "source": "pricing.roles",
+      "calculatedBy": "app/core/pricing.js",
+      "formattedBy": "app/app.js",
+      "publicRule": "Buyer projection uses validated rules; public Viewer receives only the permitted base scalar."
+    }
+  ],
+  "exceptions": [
+    "V3/V4 compatibility projections are read-only derivatives; V5 remains the authoring authority.",
+    "Hosted Identity, Blob persistence and human approval require separate evidence.",
+    "Admin form details and session state are mapped in the referenced field map and ownership matrix."
+  ]
+}
