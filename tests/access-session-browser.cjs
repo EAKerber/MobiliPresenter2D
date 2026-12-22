@@ -95,6 +95,7 @@ async function main() {
     await page.keyboard.press("Space");
     await page.waitForFunction(() => document.querySelector("#grantList").textContent.includes("Nenhum acesso"));
     assert.equal(await page.locator("#refreshButton").evaluate(el => document.activeElement === el), true, "successful revocation returns focus to refresh");
+    assert.equal(await page.locator("#managerStatus").textContent(), "Revogado", "successful retry replaces the stale failure announcement");
     let releaseDelete;
     const pendingDelete = new Promise(resolve => { releaseDelete = resolve; });
     let removed = false;
@@ -115,7 +116,38 @@ async function main() {
     releaseDelete();
     await page.waitForFunction(() => document.querySelector("#grantList").textContent.includes("Nenhum acesso"));
     assert.equal(await page.locator("#recipient").evaluate(el => document.activeElement === el), true, "revocation does not steal focus moved during the request");
+    let sendAttempts = 0;
+    let releaseSend;
+    let holdSend = false;
+    await page.route("**/api/access/grants", async route => {
+      if (route.request().method() === "POST") {
+        sendAttempts++;
+        if (holdSend) await new Promise(resolve => { releaseSend = resolve; });
+        await route.fulfill({ status: sendAttempts === 1 ? 503 : 200, json: {} });
+      } else {
+        await route.fulfill({ json: { grants: [] } });
+      }
+    });
+    await page.locator("#recipient").fill("buyer@example.test");
+    await page.locator("#sendButton").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("Não foi possível enviar"));
+    assert.equal(await page.locator("#sendButton").evaluate(el => document.activeElement === el), true, "failed send returns focus to retry");
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelector("#managerStatus").textContent.includes("Link enviado"));
+    await page.waitForFunction(() => document.activeElement === document.querySelector("#recipient"));
+    await page.locator("#recipient").fill("another@example.test");
+    holdSend = true;
+    await page.locator("#sendButton").focus();
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => document.querySelector("#sendButton").disabled);
+    await page.locator("#refreshButton").focus();
+    while (!releaseSend) await new Promise(resolve => setTimeout(resolve, 10));
+    releaseSend();
+    await page.waitForFunction(() => !document.querySelector("#sendButton").disabled);
+    assert.equal(await page.locator("#refreshButton").evaluate(el => document.activeElement === el), true, "send does not steal focus moved during the request");
     await page.unroute("**/api/access/grants");
+
     console.log("access invitation and manager keyboard browser state: PASS");
   } finally {
     await browser.close();

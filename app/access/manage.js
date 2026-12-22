@@ -104,6 +104,7 @@ async function refreshGrants() {
           const session = authRevision;
           const action = { button: revoke, hadFocus: document.activeElement === revoke, completed: false };
           pendingRevocations.set(grant.id, action);
+          managerStatus.textContent = "";
           revoke.disabled = true;
           try {
             await api("/api/access/grants", {
@@ -112,6 +113,7 @@ async function refreshGrants() {
             });
             if (session !== authRevision) return;
             pendingRevocations.delete(grant.id);
+            managerStatus.textContent = accessCopy("revoked", "Revogado");
             await refreshGrants();
             action.completed = true;
           } catch {
@@ -158,7 +160,7 @@ byId("grantForm").addEventListener("submit", async (event) => {
   const session = authRevision;
   const button = byId("sendButton");
   if (managerPanel.hidden || pendingSend) return;
-  const action = {};
+  const action = { hadFocus: document.activeElement === button, sent: false };
   pendingSend = action;
   button.disabled = true;
   managerStatus.textContent = accessCopy("sending", "Enviando…");
@@ -168,6 +170,7 @@ byId("grantForm").addEventListener("submit", async (event) => {
       body: JSON.stringify({ email: byId("recipient").value.trim() }),
     });
     if (session !== authRevision) return;
+    action.sent = true;
     byId("grantForm").reset();
     managerStatus.textContent = accessCopy("sent", "Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.");
     await refreshGrants();
@@ -180,6 +183,9 @@ byId("grantForm").addEventListener("submit", async (event) => {
     if (pendingSend === action) {
       pendingSend = null;
       button.disabled = false;
+      if (session === authRevision && action.hadFocus && [document.body, button].includes(document.activeElement)) {
+        (action.sent ? byId("recipient") : button).focus();
+      }
     }
   }
 });

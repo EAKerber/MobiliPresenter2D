@@ -4074,6 +4074,11 @@
           "source": "app/access/manage.js; tests/access-session-browser.cjs",
           "sha": "ff4fb2e70a178eec0e45753f897da9cdc3abe6a9",
           "detail": "A revogação de acesso preserva o foco no botão para nova tentativa após falha e retorna ao controle Atualizar após sucesso. O foco não é deslocado se o usuário já mudou de elemento. Chromium local verificou falha e sucesso com dados sintéticos."
+        },
+        {
+          "source": "app/access/manage.js; tests/access-session-browser.cjs",
+          "sha": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
+          "detail": "Revogação bem-sucedida substitui a falha anterior por status anunciado. O envio por teclado restaura o foco para nova tentativa ou para o destinatário após sucesso, preservando foco movido durante a requisição. Chromium sintético reproduziu a falha anterior e validou ambos os caminhos."
         }
       ],
       "nextAction": "Mapear os demais consumidores de feedback por finalidade, urgência, anúncio e recuperação. Preservar a distinção entre status do editor e alerta de carga; validar os demais contextos antes de compartilhar estilos."
@@ -4566,6 +4571,11 @@
           "source": "app/access/manage.js; tests/access-session-browser.cjs",
           "sha": "ff4fb2e70a178eec0e45753f897da9cdc3abe6a9",
           "detail": "O navegador local verificou ativação por teclado e retorno de foco na falha e no sucesso da revogação. A revisão com tecnologia assistiva real continua pendente."
+        },
+        {
+          "source": "app/access/manage.js; tests/access-session-browser.cjs",
+          "sha": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
+          "detail": "Revogação bem-sucedida substitui a falha anterior por status anunciado. O envio por teclado restaura o foco para nova tentativa ou para o destinatário após sucesso, preservando foco movido durante a requisição. Chromium sintético reproduziu a falha anterior e validou ambos os caminhos."
         }
       ],
       "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
