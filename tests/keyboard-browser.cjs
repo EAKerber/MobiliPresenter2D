@@ -5,9 +5,21 @@ const {chromium} = require('playwright');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
 let keyboardDiagnosticPage;
+let keyboardDiagnosticBrowser;
+let keyboardDiagnosticErrors = [];
 async function saveKeyboardFailure(error) {
   const output = process.argv[2] || '/tmp/keyboard-browser';
-  const report = { status: 'FAIL', errorType: error?.name || 'Error', page: null };
+  const location = String(error?.stack || "").split("\n").find(line => line.includes(path.basename(process.argv[1] || "keyboard-browser.cjs")))?.match(/:(\d+):(\d+)\)?$/);
+  const scalar = value => typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value)) ? value : null;
+  const report = {
+    status: "FAIL", errorType: error?.name || "Error", code: error?.code || null,
+    assertion: { operator: error?.operator || null, line: location ? Number(location[1]) : null,
+      column: location ? Number(location[2]) : null, actual: scalar(error?.actual), expected: scalar(error?.expected) },
+    run: { sha: process.env.GITHUB_SHA || null, workflow: process.env.GITHUB_WORKFLOW || null,
+      runId: process.env.GITHUB_RUN_ID || null, attempt: process.env.GITHUB_RUN_ATTEMPT || null, job: process.env.GITHUB_JOB || null },
+    browser: keyboardDiagnosticBrowser?.version() || null, browserErrorCount: keyboardDiagnosticErrors.length,
+    page: null, screenshot: null
+  };
   try {
     if (keyboardDiagnosticPage && !keyboardDiagnosticPage.isClosed()) {
       report.page = await keyboardDiagnosticPage.evaluate(() => {
@@ -26,6 +38,13 @@ async function saveKeyboardFailure(error) {
           detailClose: describe(document.querySelector('#moduleDetail [data-close-module-detail]'))
         };
       });
+      const localFixture = process.env.CI_EXPECT_PUBLISHED_V5 === "1" && !process.env.PLAYWRIGHT_AUTH_STATE_FILE
+        && ["127.0.0.1", "localhost", "[::1]"].includes(new URL(keyboardDiagnosticPage.url()).hostname);
+      if (localFixture && process.env.M2D_CAPTURE_REVIEW === "1") {
+        fs.mkdirSync(output, { recursive: true });
+        await keyboardDiagnosticPage.screenshot({ path: path.join(output, "failure-local-fixture.png"), timeout: 5000 });
+        report.screenshot = "failure-local-fixture.png";
+      }
     }
   } catch { report.capture = "unavailable"; }
   try {
@@ -38,9 +57,9 @@ async function saveKeyboardFailure(error) {
   const output = process.argv[2] || '/tmp/keyboard-browser';
   fs.mkdirSync(output, {recursive: true});
   const targetUrl = requireConfiguratorTarget(process.env.KEYBOARD_BROWSER_URL, 'KEYBOARD_BROWSER_URL');
-  const browser = await chromium.launch({headless: true});
+  const browser = keyboardDiagnosticBrowser = await chromium.launch({headless: true});
   const page = keyboardDiagnosticPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
-  const errors = [];
+  const errors = keyboardDiagnosticErrors = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
 
@@ -134,6 +153,10 @@ async function saveKeyboardFailure(error) {
   await page.waitForFunction(() => document.body.classList.contains('has-module-detail'));
   assert.equal(await selectedNumber(), 1, 'ArrowRight with no current module opens module 01');
   const sceneFirst = page.locator('#sceneHotspots [data-select-scene-entity="module-01"]');
+  assert.equal(await sceneFirst.getAttribute('aria-pressed'), 'true', 'Configurator scene reflects the keyboard selection');
+  assert.equal(await sceneFirst.isDisabled(), false, 'visible Configurator hotspot remains enabled');
+  assert.equal(await sceneFirst.getAttribute('tabindex'), '0', 'visible Configurator hotspot is keyboard reachable');
+
   // A selected hotspot still needs a distinct keyboard focus indicator over the photo.
   const previousFocus = await page.evaluateHandle(() => document.activeElement);
   const originalTheme = await page.evaluate(() => document.documentElement.dataset.theme);
@@ -158,9 +181,11 @@ async function saveKeyboardFailure(error) {
     await previousFocus.dispose();
   }
 
-
   await page.keyboard.press('ArrowRight');
   assert.equal(await selectedNumber(), 2, 'ArrowRight advances to the next module');
+  assert.equal(await sceneFirst.getAttribute('aria-pressed'), 'false', 'previous Configurator hotspot is unselected');
+  assert.equal(await page.locator('#sceneHotspots [data-select-scene-entity="module-02"]').getAttribute('aria-pressed'), 'true',
+    'next Configurator hotspot reflects the keyboard selection');
 
   await page.keyboard.press('ArrowLeft');
   assert.equal(await selectedNumber(), 1, 'ArrowLeft returns to the previous module');
@@ -184,8 +209,45 @@ async function saveKeyboardFailure(error) {
     'the local V5 fixture exposes the first module checkbox as enabled');
   await firstModuleToggle.focus();
   await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  assert.equal(await firstModuleToggle.evaluate((element) => element === document.activeElement), true,
-    'keyboard test starts with focus on the first module inclusion checkbox');
+  const focusPreTabDiagnostic = await page.evaluate(() => {
+    const target = document.querySelector('#moduleList .module-card [data-module-toggle]');
+    const active = document.activeElement;
+    const describe = element => element instanceof HTMLElement ? {
+      tag: element.tagName.toLowerCase(),
+      id: element.id || null,
+      className: typeof element.className === 'string' ? element.className : null,
+      role: element.getAttribute('role'),
+      ariaLabel: element.getAttribute('aria-label'),
+      disabled: 'disabled' in element ? element.disabled : null,
+      tabIndex: element.tabIndex
+    } : null;
+    const firstCard = document.querySelector('#moduleList .module-card');
+    return {
+      url: location.href,
+      documentHasFocus: document.hasFocus(),
+      visibilityState: document.visibilityState,
+      activeElement: describe(active),
+      targetFocused: active === target,
+      target: target ? {
+        ...describe(target),
+        checked: target.checked,
+        rect: (() => {
+          const rect = target.getBoundingClientRect();
+          return {x: rect.x, y: rect.y, width: rect.width, height: rect.height};
+        })()
+      } : null,
+      viewport: {width: innerWidth, height: innerHeight, devicePixelRatio},
+      configuratorState: {
+        layoutProfile: document.documentElement.dataset.layoutProfile || null,
+        activeStage: document.querySelector('.flow-nav [data-step][aria-current="step"]')?.dataset.step || null,
+        selectedModule: document.querySelector('#moduleList .module-card.is-selected .module-number')?.textContent?.trim() || null,
+        moduleCount: document.querySelectorAll('#moduleList .module-card').length
+      },
+      firstModuleCardHtml: firstCard?.outerHTML.slice(0, 1600) || null
+    };
+  });
+  assert.equal(focusPreTabDiagnostic.targetFocused, true,
+    `keyboard test starts with focus on the first module inclusion checkbox; pre-Tab diagnostic=${JSON.stringify(focusPreTabDiagnostic)}`);
   await page.keyboard.press('Tab');
   const focusAfterTab = await page.evaluate(() => {
     const element = document.activeElement;
@@ -220,7 +282,7 @@ async function saveKeyboardFailure(error) {
   });
   assert.ok(moduleScrollBefore.paneMax > 0, 'stacked Modules list exposes an independent vertical scroller');
   await page.keyboard.press('ArrowDown');
-  await page.waitForTimeout(260);
+  await page.waitForFunction((before) => document.querySelector('[data-stage-pane="list"]').scrollTop > before, moduleScrollBefore.paneTop, {timeout:5000});
   const moduleScrollAfterDown = await page.evaluate(() => ({
     windowY: window.scrollY,
     paneTop: document.querySelector('[data-stage-pane="list"]').scrollTop
@@ -228,7 +290,7 @@ async function saveKeyboardFailure(error) {
   assert.ok(Math.abs(moduleScrollAfterDown.windowY - moduleScrollBefore.windowY) < 2, 'ArrowDown in Modules does not scroll the window');
   assert.ok(moduleScrollAfterDown.paneTop > moduleScrollBefore.paneTop, 'ArrowDown scrolls the focused Modules column instead');
   await page.keyboard.press('ArrowUp');
-  await page.waitForTimeout(260);
+  await page.waitForFunction((before) => document.querySelector('[data-stage-pane="list"]').scrollTop < before, moduleScrollAfterDown.paneTop, {timeout:5000});
   const moduleScrollAfterUp = await page.evaluate(() => ({
     windowY: window.scrollY,
     paneTop: document.querySelector('[data-stage-pane="list"]').scrollTop
@@ -591,7 +653,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(multiDigit, true, 'Ctrl digit buffer resolves a two-digit module number');
 
   assert.deepEqual(errors, [], 'browser console must remain clean');
-  if (process.env.M2D_CAPTURE_REVIEW === '1') await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
+  if (process.env.M2D_CAPTURE_REVIEW === "1") await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
 
   const adminPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 760, height: 760}});
   const adminErrors = [];
@@ -633,7 +695,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(await adminPage.locator('#newPasswordInput').getAttribute('minlength'), '8',
     'new password minimum length remains unchanged');
 
-  if (process.env.M2D_CAPTURE_REVIEW === '1') await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
+  if (process.env.M2D_CAPTURE_REVIEW === "1") await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
   assert.deepEqual(adminErrors, [], 'admin password reveal page remains console-clean without authenticating');
   await adminPage.close();
 
