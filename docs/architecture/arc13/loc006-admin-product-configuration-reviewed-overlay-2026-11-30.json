@@ -23,14 +23,16 @@
     "catalog-commercial",
     "identifier-or-reference",
     "ui-visible",
-    "unknown"
+    "unknown",
+    "v5-authorable-content"
   ],
   "expectedCounts": {
     "aria-accessibility": 6,
     "ui-visible": 2,
     "catalog-commercial": 1,
     "identifier-or-reference": 1,
-    "unknown": 5
+    "unknown": 0,
+    "v5-authorable-content": 5
   },
   "items": [
     {
@@ -88,9 +90,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Dynamic item label may resolve to catalog reference/title, V5 object title, hierarchy default, or ID fallback; mixed data authority."
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Item labels come from editable object titles, with catalog and hierarchy defaults and an identifier fallback."
       }
     },
     {
@@ -108,9 +110,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Native prompt default chooses an editable hierarchy section label or fixed fallback 'Novo grupo'; mixed data and interface copy."
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The prompt defaults to the selected section label, with a fixed fallback."
       }
     },
     {
@@ -128,9 +130,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Dynamic item label may resolve to catalog reference/title, V5 object title, hierarchy default, or ID fallback; mixed data authority."
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Unassigned items reuse getItemOptions labels, including authored titles and catalog defaults."
       }
     },
     {
@@ -248,9 +250,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Joins editable V5 material labels with literal punctuation and falls back to fixed UI copy; keep data and separator outside fixed copy catalog."
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The note lists labels from the Admin material model for the selected handle."
       }
     },
     {
@@ -328,9 +330,9 @@
         ]
       },
       "disposition": {
-        "classification": "unknown",
-        "state": "held",
-        "rationale": "Dynamic hierarchy item label can resolve to V5 title, catalog value, configured hierarchy default, or ID; fixed prompt label is a separate argument."
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The prompt defaults to the selected item label, resolved from editable content or catalog defaults."
       }
     }
   ],

@@ -7290,6 +7290,11 @@
           "source": "app/admin/admin.js; app/core/admin-bootstrap-retry.mjs; tests/arc13-residual-consumers.test.cjs",
           "sha": "57bdc3e82397b5593c3312c01a3326ec14566deb",
           "detail": "Admin load and restore now display bounded catalog messages. Typed forbidden failures suppress retry; unknown provider errors use the generic fallback. Local regression checks cover stale runs and untrusted messages."
+        },
+        {
+          "source": "tests/arc13-residual-consumers.test.cjs; reviewed Admin and Viewer overlays in docs/architecture/arc13",
+          "sha": "44d27427588bfc7814d136822cf85f4dd8f7c295",
+          "detail": "Caller tests establish ownership for the bounded hierarchy labels and Viewer section copy. Mixed helper inputs remain held; the evidence does not establish hosted behavior."
         }
       ],
       "nextAction": "Keep the nine mixed or technical LOC-006 candidates held unless a source boundary or requirement changes. Resume the next highest-priority open v0.9 item rather than repeating already bounded reviews. Preserve LOC-006 as partial and the generated inventory as unreviewed."
@@ -7566,6 +7571,11 @@
           "source": "app/admin/admin.js; app/core/admin-bootstrap-retry.mjs; tests/arc13-residual-consumers.test.cjs",
           "sha": "57bdc3e82397b5593c3312c01a3326ec14566deb",
           "detail": "Admin load and restore now display bounded catalog messages. Typed forbidden failures suppress retry; unknown provider errors use the generic fallback. Local regression checks cover stale runs and untrusted messages."
+        },
+        {
+          "source": "tests/arc13-residual-consumers.test.cjs; reviewed Admin and Viewer overlays in docs/architecture/arc13",
+          "sha": "44d27427588bfc7814d136822cf85f4dd8f7c295",
+          "detail": "Caller tests establish ownership for the bounded hierarchy labels and Viewer section copy. Mixed helper inputs remain held; the evidence does not establish hosted behavior."
         }
       ],
       "nextAction": "Resolver as 25 ocorrências ainda retidas por origem e consumidor. Extrair os textos fixos restantes conforme LOC-004/006 e validar os contratos de idiomas aplicáveis."
@@ -8305,6 +8315,11 @@
           "source": "Product PR #1228; Netlify production deploy 6b2a40af23095c1f8e634b23",
           "sha": "3fb5f7be402e366b49ac5ee50218c77cdf10ec08",
           "detail": "Selective Configurator copy, safe estimate and light-theme logo promotion integrated into main. Production deploy READY and public JavaScript/CSS readback matched the promoted source. Other release obligations remain open."
+        },
+        {
+          "source": "Product PR #1231; Netlify production deploy 6b2a49195812b10d4e714590",
+          "sha": "96159a1101ea15ba4584e67c1b1b4fd0e804d381",
+          "detail": "Selective Admin load-error boundary promotion reached main. Production READY; public admin.bundle.js is byte-identical to the local candidate build, SHA-256 dbeb8e784d9a9d3dca540c1152ec90728c811da39577cb095dc52d23dddd52ba. Authenticated production behavior was not tested."
         }
       ],
       "nextAction": "Refresh the live release checkpoint after the next selective promotion and verify remaining GIT-011/018/023/024 dependencies and hosted evidence before declaring release readiness."
