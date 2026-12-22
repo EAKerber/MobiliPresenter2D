@@ -1032,7 +1032,7 @@ assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers,
 assert.ok(indexHtml.includes("core/pricing.js?v=runtime-v58&amp;amount-rule=1"), "pricing cache includes the amount boundary");
 assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1&amp;dimensions=1&amp;validation=1"), "configuration cache includes validation");
 assert.ok(indexHtml.includes("history=1&amp;price-boundary=1"), "buyer cache includes history and price boundaries");
-assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-history-v1"), "admin bundle includes history revalidation");
+assert.ok(adminHtml.includes("admin/admin.bundle.js?v=admin-feedback-v1"), "admin bundle includes history revalidation");
 const styleRevision = indexHtml.match(/styles\.css\?v=([^"]+)/)?.[1];
 assert.equal(styleRevision === runtimeScriptRevisions[0] ||
   (runtimeScriptRevisions[0] === "runtime-v58" && styleRevision === "runtime-v59-nav-contrast-1"),

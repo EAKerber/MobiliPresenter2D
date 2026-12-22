@@ -25,7 +25,8 @@
     "previousPins": {
       "app/admin.html": "f4c5402843f6e7fe65e913593de69674a9ee247a",
       "app/admin/admin.js": "57bdc3e82397b5593c3312c01a3326ec14566deb",
-      "tests/admin-v5-save-browser.cjs": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e"
+      "tests/admin-v5-save-browser.cjs": "8ea3613b8cfffaa247bec05dcb2cc7fcd7b2c34e",
+      "app/tools/test-core.js": "79325b9215633b8b397995584dc2aae074c77d3b"
     },
     "validation": "Existing Admin V5 browser gate and exact-head MD-002 checks."
   },
@@ -123,7 +124,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "79325b9215633b8b397995584dc2aae074c77d3b"
+          "blobSha": "72a2c575973059ec4e3ba81445138b5fa14ca4e1"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -189,7 +190,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "79325b9215633b8b397995584dc2aae074c77d3b",
+              "blobSha": "72a2c575973059ec4e3ba81445138b5fa14ca4e1",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -485,7 +486,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "79325b9215633b8b397995584dc2aae074c77d3b"
+          "blobSha": "72a2c575973059ec4e3ba81445138b5fa14ca4e1"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -955,7 +956,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "79325b9215633b8b397995584dc2aae074c77d3b"
+          "blobSha": "72a2c575973059ec4e3ba81445138b5fa14ca4e1"
         }
       ],
       "workflows": [
