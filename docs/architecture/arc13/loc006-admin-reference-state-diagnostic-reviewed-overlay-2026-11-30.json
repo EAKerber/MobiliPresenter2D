@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "86ccd1ab5f0afed0186c778655f817f7f3161c4e",
-      "sha256": "42fd2310b7fba5fe7c059ccd637c5704fb6e005d2a79193449007739a3277742"
+      "gitBlob": "bbdee1d7050f66376cce09780b60279b3d7d5e6d",
+      "sha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81"
     },
     "app/admin/admin.js": {
       "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "42fd2310b7fba5fe7c059ccd637c5704fb6e005d2a79193449007739a3277742",
+        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "42fd2310b7fba5fe7c059ccd637c5704fb6e005d2a79193449007739a3277742",
+        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "42fd2310b7fba5fe7c059ccd637c5704fb6e005d2a79193449007739a3277742",
+        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "42fd2310b7fba5fe7c059ccd637c5704fb6e005d2a79193449007739a3277742",
+        "sourceSha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -399,9 +399,9 @@
   ],
   "provenanceCorrection": "The approved keyboard module was added as a single script include. The selected HTML text expressions and locations are unchanged; only the whole-file HTML source digest was refreshed. Revalidated against the exact package diff: app/admin.html changed only the img src asset from logo-dark to logo-light (blob 067656ac04037de849ad64b813775edbf6bb2dfc to 37f7a7a32b28a9f879516df063fd8d779f4aa774); selected expressions, locations, sinks and reviewed classifications remain unchanged.",
   "sourceRevalidation": {
-    "source": "app/admin/admin.js",
-    "sourceCommit": "21b5fbc56ba2b23fc2aa741c6fc216fd4b5f8a45",
-    "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+    "source": "app/admin.html",
+    "sourceCommit": "de06fcac103ff814ff20ba5393c440b8fa90455d",
+    "scope": "Linhas, expressões, proprietários e rotas revisados permanecem iguais; mudanças de sessão e versões de cache foram verificadas fora dos textos selecionados."
   },
   "sourceRevalidations": [
     {
@@ -620,6 +620,19 @@
       },
       "selectedCount": 14,
       "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "86ccd1ab5f0afed0186c778655f817f7f3161c4e",
+        "sha256": "42fd2310b7fba5fe7c059ccd637c5704fb6e005d2a79193449007739a3277742"
+      },
+      "current": {
+        "gitBlob": "bbdee1d7050f66376cce09780b60279b3d7d5e6d",
+        "sha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81"
+      },
+      "selectedCount": 4,
+      "scope": "Linhas, expressões, proprietários e rotas revisados permanecem iguais; mudanças de sessão e versões de cache foram verificadas fora dos textos selecionados."
     }
   ],
   "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",

@@ -3791,6 +3791,11 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "21b5fbc56ba2b23fc2aa741c6fc216fd4b5f8a45",
           "detail": "O Admin oculta o editor ao entrar no cache do hist\u00f3rico e revalida identidade, dados administrativos e configura\u00e7\u00e3o antes de restaurar o rascunho. O Chromium local confirmou preserva\u00e7\u00e3o para a mesma sess\u00e3o, sa\u00edda sem acesso e bloqueio de configura\u00e7\u00e3o concorrente. A publica\u00e7\u00e3o em andamento permanece de resultado incerto at\u00e9 recarga. Revis\u00e3o assistiva real continua pendente."
+        },
+        {
+          "source": "app/access/access.js; app/access/manage.js; app/core/private-navigation.js; tests/ci/access-manager-session.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+          "sha": "de06fcac103ff814ff20ba5393c440b8fa90455d",
+          "detail": "O gerenciador de acessos e o menu privado limpam dados ao entrar no cache do hist\u00f3rico e revalidam a sess\u00e3o ao retornar. O convite descarta o token e ignora respostas tardias. Os testes locais cobrem sess\u00e3o revogada, resposta atrasada e logout interrompido. Homologa\u00e7\u00e3o assistiva permanece separada."
         }
       ],
       "nextAction": "Preservar foco na atualização do menu privado; continuar os demais controladores e a revisão com tecnologia assistiva real."
