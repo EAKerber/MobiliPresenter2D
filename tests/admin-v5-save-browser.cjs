@@ -1866,6 +1866,25 @@ async function main() {
       assert.equal(await changedHistoryPage.locator("#editorPanel").isHidden(), true, "changed publication cannot restore a stale draft");
       await changedHistoryPage.locator("#adminServiceError button").click();
       await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
+      // A provider may reject without an Error object. The editor must stay
+      // closed and expose a retry instead of throwing while rendering feedback.
+      await changedHistoryPage.evaluate(() => {
+        const fetch = window.fetch;
+        window.fetch = (...args) => {
+          if (String(args[0]) === "/api/configuration") {
+            window.fetch = fetch;
+            return Promise.reject(null);
+          }
+          return fetch(...args);
+        };
+        window.dispatchEvent(new PageTransitionEvent("pagehide", { persisted: true }));
+        window.dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }));
+      });
+      await changedHistoryPage.locator("#adminServiceError button").waitFor();
+      assert.equal(await changedHistoryPage.locator("#editorPanel").isHidden(), true);
+      changedPublication = false;
+      await changedHistoryPage.locator("#adminServiceError button").click();
+      await changedHistoryPage.locator("#editorPanel").waitFor({ state: "visible" });
       console.log("M2D_ADMIN_HISTORY_REVALIDATION PASS");
     } finally {
       await changedHistoryPage.close();

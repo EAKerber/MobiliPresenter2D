@@ -1758,8 +1758,8 @@ async function showUser(user) {
   } catch (error) {
     if (runId !== adminViewRun) return;
     adminServiceError.hidden = false;
-    setMessage(adminServiceError, error.message || adminLoadCopy.adminDataLoadFallback, "error");
-    if (error.code === "forbidden") return;
+    setMessage(adminServiceError, error?.message || adminLoadCopy.adminDataLoadFallback, "error");
+    if (error?.code === "forbidden") return;
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "button button--secondary";
@@ -2500,7 +2500,7 @@ function showAdminLoadError(error, runId) {
   if (runId !== adminViewRun) return;
   adminServiceError.hidden = false;
   setMessage(adminServiceError, error?.message ?? adminLoadCopy.adminDataLoadFallback, "error");
-  if (error.code === "forbidden") return;
+  if (error?.code === "forbidden") return;
   const retry = document.createElement("button");
   retry.type = "button";
   retry.className = "button button--secondary";
