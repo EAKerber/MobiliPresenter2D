@@ -1,0 +1,15 @@
+{
+  "schema": "ARC13ConfiguratorRuntimeReview/1",
+  "scope": "Only occurrences in app/app.js. Generic helper inputs remain held until all caller origins are proven. This review does not cover other sources or establish hosted behavior.",
+  "rules": {
+    "aria-accessibility": "The formatted control name combines interface copy with a product title or reference. Preserve both the accessible name and the domain value.",
+    "catalog-commercial": "The value comes from the product, option, scene, pricing or configuration data and its formatting. Preserve domain ownership and format for the active locale at the consumer.",
+    "decorative-symbol": "The glyph supplies a visual separator, navigation arrow or close mark. The control name is supplied separately.",
+    "identifier-or-reference": "The expression supplies an element ID, relationship or internal reference. Preserve its exact value.",
+    "ui-visible": "The value presents a fixed interface label or a computed count. Preserve the interface meaning and format counts for the active locale.",
+    "unknown": "This generic helper receives caller-supplied content. Its complete set of origins requires a separate flow review.",
+    "v5-authorable-content": "Stage, group or view labels originate in configuration or view definitions. Preserve their authored values and localize at their owner."
+  },
+  "catalogCopy": "uiCopy and finishCopy supply catalogued interface copy. Accessible names and tooltips are reviewed separately from visible text. Dynamic product and option values retain their owners.",
+  "validation": "Exact source bytes, occurrence identity, route ownership and category counts are checked by the existing reviewed-disposition validator."
+}
