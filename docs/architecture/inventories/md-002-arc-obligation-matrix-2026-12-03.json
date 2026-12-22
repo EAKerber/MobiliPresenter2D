@@ -21,17 +21,19 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Admin publication receipt handling and synthetic browser regression. Previous execution receipts retain their original heads.",
+    "scope": "Access confirmation contrast and scoped Admin/Configurator browser checks. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "app/admin/admin.js": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
-      "tests/admin-v5-save-browser.cjs": "e6f830d7ea634644430e44f89ed7f0d0789dd582"
+      "tests/ui-theme-browser.cjs": "99f2702e21a034d4674d70a18a959e33be4cde3b",
+      "tests/admin-v5-save-browser.cjs": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f",
+      "app/access/index.html": "72392eee232d497b86deee54e16147adbb696040"
     },
     "currentPins": {
-      "app/admin/admin.js": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
-      "tests/admin-v5-save-browser.cjs": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f"
+      "app/access/index.html": "386fadd489304051de501a8e327ca6f371fa7b0d",
+      "tests/ui-theme-browser.cjs": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3",
+      "tests/admin-v5-save-browser.cjs": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76"
     },
-    "sourceCommit": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
-    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium malformed receipt regression passed."
+    "sourceCommit": "2fbb1eac9c6aeac04a209e89ec77cbdc5a6ed504",
+    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium theme and Admin regressions passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -692,7 +694,7 @@
       "tests": [
         {
           "path": "tests/ui-theme-browser.cjs",
-          "blobSha": "99f2702e21a034d4674d70a18a959e33be4cde3b"
+          "blobSha": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3"
         },
         {
           "path": "tests/ui-theme-contract.cjs",
@@ -947,7 +949,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f"
+          "blobSha": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -1020,7 +1022,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f",
+              "blobSha": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1097,7 +1099,7 @@
         },
         {
           "path": "app/access/index.html",
-          "blobSha": "72392eee232d497b86deee54e16147adbb696040"
+          "blobSha": "386fadd489304051de501a8e327ca6f371fa7b0d"
         },
         {
           "path": "app/access/manage.html",
@@ -1127,7 +1129,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f",
+          "blobSha": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1201,7 +1203,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f",
+              "blobSha": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1587,6 +1589,19 @@
       },
       "sourceCommit": "3a249cd4d78c8787fa85c20296f989b2292eed68",
       "validation": "Local Chromium login, recovery and publication regression passed; ARC-13 source links revalidated."
+    },
+    {
+      "scope": "Admin publication receipt handling and synthetic browser regression. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "app/admin/admin.js": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "tests/admin-v5-save-browser.cjs": "e6f830d7ea634644430e44f89ed7f0d0789dd582"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "tests/admin-v5-save-browser.cjs": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f"
+      },
+      "sourceCommit": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
+      "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium malformed receipt regression passed."
     }
   ]
 }

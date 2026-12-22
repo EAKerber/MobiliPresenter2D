@@ -3303,12 +3303,17 @@
       "priority": "P1",
       "planState": "in_progress",
       "reconciliation": "done",
-      "local": "unknown",
-      "development": "done",
-      "main": "done",
-      "technicalValidation": "partial",
+      "local": "done",
+      "development": "partial",
+      "main": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {
+          "source": "app/access/index.html; tests/ui-theme-browser.cjs; tests/admin-v5-save-browser.cjs; tests/viewer-base-price-browser-gate.mjs",
+          "sha": "2fbb1eac9c6aeac04a209e89ec77cbdc5a6ed504",
+          "detail": "DS04-01…16 reconciliados por consumidor na issue #208. Chromium local confirmou confirmação de acesso >=4,5:1 em ambos os temas, valores do dock e rótulos do resumo no claro, e estados info/sucesso/erro do Admin sobre superfícies sólidas. O gate existente do Viewer mede indicadores >=3:1; exceções 11 e 13…16 preservadas. Prova contextual, sem certificação de pintura ou acessibilidade global. Correção ainda candidata para integração."
+        },
         {
           "source": "tests/viewer-base-price-browser-gate.mjs",
           "sha": "f6e7a160c555bbc58012fffb6c3f64fd04eec0e4",
@@ -3350,7 +3355,7 @@
           "detail": "The selective main promotion of module detail, selection/summary copy and Admin CSSOM checks was merged at this SHA. All 17 applicable checks passed on the exact PR head; Netlify reports the production deploy ready. The scope remains bounded and does not establish full localization or painted accessibility coverage."
         }
       ],
-      "nextAction": "Preserve the navigation/dock and Admin CSSOM proofs. Review remaining composed and unavailable states only where applicable; CSS-01 remains partial for unmeasured painted surfaces."
+      "nextAction": "Integrar a correção de contraste da confirmação de acesso nos destinos requeridos e registrar o readback na issue #208. Preservar as exceções e os limites de CSS-01."
     },
     {
       "order": 48,
