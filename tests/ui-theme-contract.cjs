@@ -55,7 +55,7 @@ for (const file of shells) {
   const copyRevision = file === "app/admin.html" ? "publication-outcome-1" :
     file === "app/access/index.html" ? "loc006-access-confirmation-1" :
     file === "app/access/manage.html" ? "loc006-access-management-1" :
-    file === "app/config/index.html" ? "dimension-copy-1" :
+    file === "app/config/index.html" ? "dimension-copy-1&amp;focus-copy=1" :
     file === "app/viewer/index.html" ? "public-editorial-1" :
     file === "app/index.html" ? "video-feedback-0000000" :
     file === "app/how-it-works/index.html" ? "video-feedback-000" :
