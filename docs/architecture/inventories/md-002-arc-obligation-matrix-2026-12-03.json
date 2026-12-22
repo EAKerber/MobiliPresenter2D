@@ -21,19 +21,18 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Access confirmation contrast and scoped Admin/Configurator browser checks. Previous execution receipts retain their original heads.",
+    "scope": "Bounded workflow inventory retention and digest receipt. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "tests/ui-theme-browser.cjs": "99f2702e21a034d4674d70a18a959e33be4cde3b",
-      "tests/admin-v5-save-browser.cjs": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f",
-      "app/access/index.html": "72392eee232d497b86deee54e16147adbb696040"
+      "tests/ci/workflow-inventory.test.mjs": "8b505ab02a11d05e6f443a71bdb49e7648a8d528",
+      ".github/workflows/development-test-impact-plan.yml": "2e85c18711fb72badefa614c322bf2dd34afa962"
     },
     "currentPins": {
-      "app/access/index.html": "386fadd489304051de501a8e327ca6f371fa7b0d",
-      "tests/ui-theme-browser.cjs": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3",
-      "tests/admin-v5-save-browser.cjs": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76"
+      ".github/workflows/development-test-impact-plan.yml": "6d6e93c88d5ffd10392bb47059f314850423e6bc",
+      "tools/ci/build-workflow-inventory.mjs": "f65ebcd871c924e5c627cb0ff3ec5efbf024d324",
+      "tests/ci/workflow-inventory.test.mjs": "2fcf341912f9158f5dfcfdb98a11a82e7703a86d"
     },
-    "sourceCommit": "2fbb1eac9c6aeac04a209e89ec77cbdc5a6ed504",
-    "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium theme and Admin regressions passed."
+    "sourceCommit": "fcc7a0ddb70c02a2dd727a38a9c729e1bafb7358",
+    "validation": "Workflow inventory and impact-selector tests passed, including retention and trigger coverage."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -66,7 +65,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "2e85c18711fb72badefa614c322bf2dd34afa962",
+      "blobSha": "6d6e93c88d5ffd10392bb47059f314850423e6bc",
       "triggers": [
         "pull_request",
         "push"
@@ -1503,13 +1502,13 @@
         },
         {
           "path": "tests/ci/workflow-inventory.test.mjs",
-          "blobSha": "8b505ab02a11d05e6f443a71bdb49e7648a8d528"
+          "blobSha": "2fcf341912f9158f5dfcfdb98a11a82e7703a86d"
         }
       ],
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "2e85c18711fb72badefa614c322bf2dd34afa962"
+          "blobSha": "6d6e93c88d5ffd10392bb47059f314850423e6bc"
         }
       ],
       "state": "partial",
@@ -1602,6 +1601,21 @@
       },
       "sourceCommit": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
       "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium malformed receipt regression passed."
+    },
+    {
+      "scope": "Access confirmation contrast and scoped Admin/Configurator browser checks. Previous execution receipts retain their original heads.",
+      "previousPins": {
+        "tests/ui-theme-browser.cjs": "99f2702e21a034d4674d70a18a959e33be4cde3b",
+        "tests/admin-v5-save-browser.cjs": "daeba89dd84a431c3c6c0fd382125ea22ba4a46f",
+        "app/access/index.html": "72392eee232d497b86deee54e16147adbb696040"
+      },
+      "currentPins": {
+        "app/access/index.html": "386fadd489304051de501a8e327ca6f371fa7b0d",
+        "tests/ui-theme-browser.cjs": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3",
+        "tests/admin-v5-save-browser.cjs": "f83e2b76e2d79bba8e5806ee8cecc3fa1db79f76"
+      },
+      "sourceCommit": "2fbb1eac9c6aeac04a209e89ec77cbdc5a6ed504",
+      "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium theme and Admin regressions passed."
     }
   ]
 }
