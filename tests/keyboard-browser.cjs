@@ -40,7 +40,7 @@ async function saveKeyboardFailure(error) {
       });
       const localFixture = process.env.CI_EXPECT_PUBLISHED_V5 === "1" && !process.env.PLAYWRIGHT_AUTH_STATE_FILE
         && ["127.0.0.1", "localhost", "[::1]"].includes(new URL(keyboardDiagnosticPage.url()).hostname);
-      if (localFixture) {
+      if (localFixture && process.env.M2D_CAPTURE_REVIEW === "1") {
         fs.mkdirSync(output, { recursive: true });
         await keyboardDiagnosticPage.screenshot({ path: path.join(output, "failure-local-fixture.png"), timeout: 5000 });
         report.screenshot = "failure-local-fixture.png";
@@ -653,7 +653,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(multiDigit, true, 'Ctrl digit buffer resolves a two-digit module number');
 
   assert.deepEqual(errors, [], 'browser console must remain clean');
-  await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
+  if (process.env.M2D_CAPTURE_REVIEW === "1") await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
 
   const adminPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 760, height: 760}});
   const adminErrors = [];
@@ -695,7 +695,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(await adminPage.locator('#newPasswordInput').getAttribute('minlength'), '8',
     'new password minimum length remains unchanged');
 
-  await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
+  if (process.env.M2D_CAPTURE_REVIEW === "1") await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
   assert.deepEqual(adminErrors, [], 'admin password reveal page remains console-clean without authenticating');
   await adminPage.close();
 

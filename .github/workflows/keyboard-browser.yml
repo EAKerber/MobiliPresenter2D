@@ -114,6 +114,7 @@ jobs:
       - name: Test keyboard shortcuts
         env:
           NODE_PATH: /tmp/keyboard-browser-tools/node_modules
+          M2D_CAPTURE_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '1' || '0' }}
         run: node tests/keyboard-browser.cjs /tmp/keyboard-browser-review
       - name: Verify local V5 geometry and focus
         if: github.event_name != 'workflow_dispatch' || !inputs.target_url

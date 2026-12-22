@@ -4390,6 +4390,11 @@
           "source": "tests/flow-layout-browser.cjs; .github/workflows/flow-layout-browser.yml",
           "sha": "2e75f31143775fecd6c362f987d55c84695bd486",
           "detail": "O fluxo local completo passou sem gerar imagens por padrão. Capturas completas e seu manifesto só são criados quando a revisão visual é solicitada. O upload automático preserva resultados estruturados e contraste, sem repetir fixtures intermediárias."
+        },
+        {
+          "source": "tests/keyboard-browser.cjs; tests/stone-browser.cjs; tests/summary-pricing-browser.cjs",
+          "sha": "d1427112aab0991bc4c67d4ee724cc763118efb4",
+          "detail": "Os três testes mantêm as verificações funcionais e só gravam imagens quando a revisão visual é solicitada. Execuções locais com V5 sintética passaram e produziram apenas result.json. A evidência de homologação visual continua independente."
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
@@ -8005,6 +8010,11 @@
           "source": "tests/flow-layout-browser.cjs; .github/workflows/flow-layout-browser.yml",
           "sha": "2e75f31143775fecd6c362f987d55c84695bd486",
           "detail": "O gate funcional do Configurador continua executando com V5 sintética. A captura visual completa fica restrita à revisão manual; o envio automático mantém os resultados estruturados e a prova de contraste. O teste local confirmou a ausência de PNG no fluxo normal."
+        },
+        {
+          "source": "tests/keyboard-browser.cjs; tests/stone-browser.cjs; tests/summary-pricing-browser.cjs",
+          "sha": "d1427112aab0991bc4c67d4ee724cc763118efb4",
+          "detail": "Os três testes mantêm as verificações funcionais e só gravam imagens quando a revisão visual é solicitada. Execuções locais com V5 sintética passaram e produziram apenas result.json. A evidência de homologação visual continua independente."
         }
       ],
       "nextAction": "Continue recording exact-head, destination and publication readback per applicable package; preserve skipped-check reasons and avoid production data fixtures."
