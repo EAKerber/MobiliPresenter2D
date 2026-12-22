@@ -1388,9 +1388,43 @@ const flatV3 = configuration.createDefaultAdministration(
       componentCssom.push({ width, profile, styles });
     }
   }
+  // Trace the remaining presentation components in the same synthetic fixture.
+  const presentationTrace = [];
+  if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname)) {
+    async function traceComponent(profile, selector, ownerSelector, component) {
+      const target = page.locator(selector).first();
+      assert.equal(await target.isVisible(), true, profile + " " + selector + " is visible");
+      const trace = await target.evaluate((node, ownerSelector) => {
+        const owner = node.closest(ownerSelector);
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        return { component: owner?.dataset.flowComponent, display: style.display,
+          visibility: style.visibility, width: box.width, height: box.height };
+      }, ownerSelector);
+      assert.equal(trace.component, component, profile + " " + selector + " contract owner");
+      assert.equal(trace.visibility, "visible", profile + " " + selector + " visibility");
+      assert.ok(trace.width > 0 && trace.height > 0, profile + " " + selector + " has area");
+      presentationTrace.push({ profile, selector, ...trace });
+    }
+    for (const [width, profile] of [[1366, "side-rail"], [1050, "stacked"], [390, "compact"]]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.waitForFunction((expected) => document.documentElement.dataset.layoutProfile === expected, profile);
+      await page.locator('.flow-nav [data-step="modules"]').click();
+      const close = page.locator("#moduleDetail [data-close-module-detail]");
+      if (await close.isVisible()) await close.click();
+      await traceComponent(profile, "#moduleList .module-card", '[data-stage-view-id="modules-list"]', "selection-list");
+      await page.locator("#moduleList [data-select-entity]").first().click();
+      await traceComponent(profile, "#moduleDetail", '[data-stage-view-id="modules-detail"]', "detail-panel");
+      await page.locator('.flow-nav [data-step="services"]').click();
+      await traceComponent(profile, "#servicesChecklist", '[data-keyboard-section="additional-services"]', "toggle-list");
+      await page.locator('.flow-nav [data-step="summary"]').click();
+      await traceComponent(profile, "#summaryContent", '[data-keyboard-section="summary"]', "action-list");
+    }
+    assert.equal(presentationTrace.length, 12, "all remaining components have a trace in each profile");
+  }
   assert.equal(visualCaptures.length, captureVisualReview ? 5 : 0, "visual captures are limited to requested reviews");
   if (captureVisualReview) fs.writeFileSync(path.join(output, "visual-captures.json"), JSON.stringify(visualCaptures, null, 2));
-  fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, uniqueness, errors, renamedErrors, reorderErrors, negativeErrors, lightingNegativeErrors, frontsNegativeErrors, handlesNegativeErrors, cabinetNegativeErrors, stoneNegativeErrors, skirtingNegativeErrors, componentCssom }, null, 2));
+  fs.writeFileSync(path.join(output, "result.json"), JSON.stringify({ targetUrl, uniqueness, errors, renamedErrors, reorderErrors, negativeErrors, lightingNegativeErrors, frontsNegativeErrors, handlesNegativeErrors, cabinetNegativeErrors, stoneNegativeErrors, skirtingNegativeErrors, componentCssom, presentationTrace }, null, 2));
   await browser.close();
   console.log("flow layout browser: PASS");
 })().catch((error) => {
