@@ -8329,12 +8329,12 @@
       "chapter": "VI",
       "priority": "P0/P1",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "not_present",
-      "technicalValidation": "partial",
-      "approvalPublication": "unknown",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "not_applicable",
+      "technicalValidation": "done",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product PR #1296; Actions run 51151277149",
@@ -8417,9 +8417,19 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "d3c32ef11d559e3bfd9b812579a99c2d54a83da6",
           "detail": "Classified 11 core runtime sources against the existing flow, keyboard, Admin, public navigation, Buyer and Viewer browser workflows. All 48 selector tests pass locally, including literal trigger reachability. Unknown paths and CI changes still select every bundle. Advisory selection never skips required gates."
+        },
+        {
+          "source": "Product PR #1310; tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "7ebcfd21b1b36fe312826f95364437007b8eda8f",
+          "detail": "Sele\u00e7\u00e3o consultiva de development explic\u00e1vel por contrato, consumidor, risco e comandos. Os 48 testes do seletor passaram, incluindo gatilhos reais dos 11 arquivos de runtime, caminhos desconhecidos e fallback para todos os bundles. O head da #1310 e a integra\u00e7\u00e3o foram verificados; gates obrigat\u00f3rios permanecem independentes. A sele\u00e7\u00e3o n\u00e3o \u00e9 um componente servido em main."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "0a47b9dd980793f4ce2ccf7137d9adab77b34168",
+          "detail": "A regress\u00e3o de m\u00e1scaras compartilhadas tamb\u00e9m seleciona os contratos reais de cena e Viewer. 49 testes do seletor passaram localmente, incluindo a correspond\u00eancia com o workflow execut\u00e1vel."
         }
       ],
-      "nextAction": "Estender a sele\u00e7\u00e3o aos demais caminhos reais ainda n\u00e3o classificados. Preservar fallback e gates obrigat\u00f3rios."
+      "nextAction": "Preservar a seleção consultiva de development, os gatilhos obrigatórios e o fallback conservador para caminhos desconhecidos. A seleção não modifica os gates de main."
     },
     {
       "order": 113,
@@ -9027,11 +9037,11 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "in_progress",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
         {
@@ -9068,9 +9078,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1292",
           "sha": "81b7f4290fad04d7fd372f4abef95bf77801d76a",
           "detail": "PR #1292 integrada em main. Netlify 6b2ac5b7f2a9cef7f5543d1c publicou o SHA exato e a leitura p\u00fablica de admin/admin.js correspondeu aos bytes de main."
+        },
+        {
+          "source": "docs/handoffs/HANDOVER_V09_CURRENT.md; docs/architecture/plan-v0.9-execution-register.json",
+          "sha": "240602fec7ddb734839faac6644bc01c5f1c2110",
+          "detail": "Handover \u00fanico vincula o registro de 125 IDs, protocolo, refs verificadas, PRs integradas, candidatos locais n\u00e3o publicados e a\u00e7\u00f5es pendentes. As refs s\u00e3o hist\u00f3ricas e exigem nova leitura antes de a\u00e7\u00f5es. Publica\u00e7\u00e3o e revis\u00e3o humana permanecem separadas."
         }
       ],
-      "nextAction": "Manter publica\u00e7\u00e3o e readback separados das valida\u00e7\u00f5es locais."
+      "nextAction": "Retomar pelo handover v0.9 e pelo registro canônico, atualizando refs e verificações antes de cada integração. Publicação permanece uma decisão e prova separadas."
     },
     {
       "order": 123,

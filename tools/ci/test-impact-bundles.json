@@ -745,7 +745,8 @@
         "tests/stone-browser.cjs",
         "tests/viewer-base-price-browser-gate.mjs",
         "app/app.js",
-        "app/core/configuration.js"
+        "app/core/configuration.js",
+        "app/viewer/scene-adapters.test.mjs"
       ],
       "execution": [
         {
