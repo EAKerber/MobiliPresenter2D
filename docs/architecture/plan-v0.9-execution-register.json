@@ -3933,11 +3933,11 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
@@ -3953,9 +3953,14 @@
           "source": "Product PR #614 exact-head CI and merged-tree readback",
           "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
           "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. All eight real local shells maintain theme placement/keyboard access; no new mounting abstraction introduced."
+        },
+        {
+          "source": "tests/ui-theme-browser.cjs; tests/ui-theme-contract.cjs; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "O contrato de tema e o Chrome local passaram nas oito superfícies e dois tamanhos, incluindo controle, foco e troca de marca. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "Preserve current explicit action groups."
+      "nextAction": "Preserve o mecanismo central de tema e os slots explícitos dos consumidores."
     },
     {
       "order": 60,
@@ -3965,11 +3970,11 @@
       "priority": "P1",
       "planState": "not_started",
       "reconciliation": "done",
-      "local": "unknown",
+      "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "not_applicable",
       "evidence": [
         {
           "source": "Product #612 exact-head gates and merged-tree review; canonical v0.9 DoD",
@@ -3985,9 +3990,14 @@
           "source": "Product PR #614 exact-head CI and merged-tree readback",
           "sha": "ee9391dd6b7e846f3583aaa921d0bff6366ceb0f",
           "detail": "PR #614 exact head d372b81803f2dec2d5493026b52c39cc8dd11dcb passed mobile browser run 46226297607 (job 141232017146, artifact 15295928380 sha256:c846b9216dbc41731df33d38e6ca142ec99f9ff001937a531b9392713fecc708) and impact run 46226297492; squash integrated as ee9391dd6b7e846f3583aaa921d0bff6366ceb0f with identical tree 4e2c3aca45f558ffa8e8963e5dca32cec40f5b10. Real shell focus/target gate and advisory theme-shell mapping confirmed; 96 actual keyboard focus measurements. Existing #613 public both-engine theme behavior remains preserved."
+        },
+        {
+          "source": "tests/ui-theme-browser.cjs; tests/ui-theme-contract.cjs; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "O teste de contrato de tema e a execução Chromium local passaram nas oito superfícies em dois tamanhos. Foram verificados controle único, posição, foco, ativação e troca de marca. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "Keep current gate reachability; record contextual VIS-002 divergences separately."
+      "nextAction": "Preserve os testes reais de tema e mantenha a revisão visual contextual separada."
     },
     {
       "order": 61,
@@ -4247,9 +4257,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "docs/architecture/cmp-family-readback-2026-12-02.md",
@@ -4272,9 +4282,14 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/956",
           "sha": "5df6b1da64127e274156b2317e356ab8e404aac6",
           "detail": "The existing single-panel behavior was verified against the main test baseline in #956. The production deploy is ready; the served panel controller remains 5f2a047aa709cb1e970e7d193e3755ff5fba1831. No runtime change to the panel was needed."
+        },
+        {
+          "source": "tests/ui-theme-browser.cjs; tests/ui-theme-contract.cjs; tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
+          "detail": "Os cenários locais Chromium de Como funciona verificaram painel único, estados acessíveis, posição na grade e foco nas larguras relevantes. O run 51020640750 passou Chromium/WebKit com as mesmas fontes públicas. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
       ],
-      "nextAction": "Preserve the single-panel behavior and responsive browser checks on both branches. The main test port is integrated in #956; reopen when a relevant consumer or contract changes."
+      "nextAction": "Preserve o painel único de Como funciona e revalide a geometria quando o consumidor mudar."
     },
     {
       "order": 67,
