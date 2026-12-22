@@ -2084,10 +2084,11 @@ stagesList.addEventListener("click", (event) => {
 persistHandlesButton.addEventListener("click", async () => {
   if (!lockEditorForPublication()) return;
   const publicationLock = editorPublicationState;
+  let writeStarted = false;
 
   try {
-    if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
-    if (publishedSource.schemaVersion !== configurationCore.SCHEMA) throw new Error(publicationCopy.handlesRequireV3);
+    if (!publishedSource) throw new AdminPublicationError(publicationCopy.publishedSettingsNotLoaded);
+    if (publishedSource.schemaVersion !== configurationCore.SCHEMA) throw new AdminPublicationError(publicationCopy.handlesRequireV3);
     const baseline = baselineHierarchyFor(publishedSource);
     const hasLocalDraft = JSON.stringify(model) !== JSON.stringify(baseline);
     if (hasLocalDraft) {
@@ -2103,7 +2104,7 @@ persistHandlesButton.addEventListener("click", async () => {
     setMessage(saveMessage, publicationCopy.handlesRechecking, "progress");
     const freshResponse = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
     if (!isCurrentPublication(publicationLock)) return;
-    if (!freshResponse.ok) throw new Error(publicationCopy.configurationReadFailed);
+    if (!freshResponse.ok) throw new AdminPublicationError(publicationCopy.configurationReadFailed);
     const fresh = await freshResponse.json();
     if (!isCurrentPublication(publicationLock)) return;
 
@@ -2112,11 +2113,11 @@ persistHandlesButton.addEventListener("click", async () => {
       model = baselineHierarchyFor(fresh);
       refreshHandlesRepairState();
       renderAdminTabs();
-      throw new Error(publicationCopy.handlesReloadBeforeRetry);
+      throw new AdminPublicationError(publicationCopy.handlesReloadBeforeRetry);
     }
 
     const plan = handlesRepairPlan(fresh);
-    if (!plan?.ok) throw new Error(plan?.message || publicationCopy.handlesPlanFallback);
+    if (!plan?.ok) throw new AdminPublicationError(plan?.message || publicationCopy.handlesPlanFallback);
     if (!plan.needed) {
       publishedSource = structuredClone(fresh);
       model = baselineHierarchyFor(fresh);
@@ -2127,12 +2128,13 @@ persistHandlesButton.addEventListener("click", async () => {
     }
 
     const delta = legacyStageRepair.verifyHandlesOnlyDelta(fresh, plan.candidate, configurationCore.SCHEMA);
-    if (!delta.ok) throw new Error(delta.message || publicationCopy.handlesDeltaFallback);
+    if (!delta.ok) throw new AdminPublicationError(delta.message || publicationCopy.handlesDeltaFallback);
 
     const validationErrors = configurationCore.validateConfiguratorSettings(plan.candidate, catalog, priceBook, scene);
-    if (validationErrors.length) throw new Error(validationErrors[0]);
+    if (validationErrors.length) throw new AdminPublicationError(validationErrors[0]);
 
     setMessage(saveMessage, publicationCopy.handlesPersisting, "progress");
+    writeStarted = true;
     const response = await requestPublication({
       method: "PUT",
       credentials: "same-origin",
@@ -2145,23 +2147,23 @@ persistHandlesButton.addEventListener("click", async () => {
     if (!isCurrentPublication(publicationLock)) return;
     const payload = await publicationPayload(response);
     if (!isCurrentPublication(publicationLock)) return;
-    if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.handlesForbidden);
-    if (response.status === 409) throw new Error(publicationCopy.handlesConflict);
-    if (!response.ok) throw new Error(publicationResponseFailure(response, payload, publicationCopy.handlesWriteFallback));
+    if (response.status === 401 || response.status === 403) throw new AdminPublicationError(publicationCopy.handlesForbidden);
+    if (response.status === 409) throw new AdminPublicationError(publicationCopy.handlesConflict);
+    if (!response.ok) throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.handlesWriteFallback));
 
     const expected = configurationCore.normalizeConfiguratorSettings(plan.candidate, catalog, priceBook, scene);
     expected.revision = fresh.revision + 1;
     if (JSON.stringify(payload) !== JSON.stringify(expected)) {
-      throw new Error(publicationCopy.handlesWriteMismatch);
+      throw new AdminPublicationError(publicationCopy.handlesWriteMismatch);
     }
 
     const readbackResponse = await requestPublication({ credentials: "same-origin", cache: "no-store" });
     if (!isCurrentPublication(publicationLock)) return;
-    if (!readbackResponse.ok) throw new Error(publicationCopy.handlesReadbackFailed);
-    const readback = await readbackResponse.json().catch(() => { throw new Error(publicationCopy.publicationOutcomeUnknown); });
+    if (!readbackResponse.ok) throw new AdminPublicationError(publicationCopy.handlesReadbackFailed);
+    const readback = await readbackResponse.json().catch(() => { throw new AdminPublicationError(publicationCopy.publicationOutcomeUnknown); });
     if (!isCurrentPublication(publicationLock)) return;
     if (JSON.stringify(readback) !== JSON.stringify(expected)) {
-      throw new Error(publicationCopy.handlesReadbackMismatch);
+      throw new AdminPublicationError(publicationCopy.handlesReadbackMismatch);
     }
 
     publishedSource = structuredClone(readback);
@@ -2175,7 +2177,7 @@ persistHandlesButton.addEventListener("click", async () => {
       "success"
     );
   } catch (error) {
-    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, error.message || publicationCopy.handlesFailureFallback, "error");
+    if (isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.handlesFailureFallback), "error");
   } finally {
     unlockEditorAfterPublication(publicationLock);
 
@@ -2185,22 +2187,24 @@ persistHandlesButton.addEventListener("click", async () => {
 saveButton.addEventListener("click", async () => {
   if (editorPublicationState) return;
   let publicationLock = null;
+  let writeStarted = false;
   try {
     if (!validatePricingInputs()) return;
     const hierarchyValidation = hierarchyErrors(model);
-    if (hierarchyValidation.length) throw new Error(hierarchyValidation[0]);
-    if (!publishedSource) throw new Error(publicationCopy.publishedSettingsNotLoaded);
+    if (hierarchyValidation.length) throw new AdminPublicationError(hierarchyValidation[0]);
+    if (!publishedSource) throw new AdminPublicationError(publicationCopy.publishedSettingsNotLoaded);
     if (!lockEditorForPublication()) return;
     publicationLock = editorPublicationState;
     if (publishedSource.schemaVersion === hierarchyCore.SCHEMA) {
       if (model.revision !== publishedSource.revision) {
-        throw new Error(publicationCopy.hierarchyRevisionMismatch);
+        throw new AdminPublicationError(publicationCopy.hierarchyRevisionMismatch);
       }
       const candidate = hierarchyCore.normalize(model);
       const expected = hierarchyCore.normalize({
         ...structuredClone(candidate), revision: publishedSource.revision + 1
       });
       setMessage(saveMessage, publicationCopy.hierarchyPublishing, "progress");
+      writeStarted = true;
       const response = await requestPublication({
         method: "PUT",
         credentials: "same-origin",
@@ -2211,14 +2215,14 @@ saveButton.addEventListener("click", async () => {
       const payload = await publicationPayload(response);
       if (!isCurrentPublication(publicationLock)) return;
       if (response.status === 401 || response.status === 403) {
-        throw new Error(publicationCopy.publishForbidden);
+        throw new AdminPublicationError(publicationCopy.publishForbidden);
       }
       if (response.status === 409 && payload?.error !== "readback_etag_mismatch") {
-        throw new Error(publicationCopy.publishConflict);
+        throw new AdminPublicationError(publicationCopy.publishConflict);
       }
-      if (!response.ok) throw new Error(publicationResponseFailure(response, payload, publicationCopy.hierarchyPublishFallback));
+      if (!response.ok) throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.hierarchyPublishFallback));
       if (JSON.stringify(payload) !== JSON.stringify(expected)) {
-        throw new Error(publicationCopy.hierarchyWriteMismatch);
+        throw new AdminPublicationError(publicationCopy.hierarchyWriteMismatch);
       }
 
       const readbackResponse = await requestPublication({
@@ -2226,12 +2230,12 @@ saveButton.addEventListener("click", async () => {
       });
       if (!isCurrentPublication(publicationLock)) return;
       if (!readbackResponse.ok) {
-        throw new Error(publicationCopy.hierarchyReadbackFailed);
+        throw new AdminPublicationError(publicationCopy.hierarchyReadbackFailed);
       }
-      const readback = await readbackResponse.json().catch(() => { throw new Error(publicationCopy.publicationOutcomeUnknown); });
+      const readback = await readbackResponse.json().catch(() => { throw new AdminPublicationError(publicationCopy.publicationOutcomeUnknown); });
       if (!isCurrentPublication(publicationLock)) return;
       if (JSON.stringify(readback) !== JSON.stringify(expected)) {
-        throw new Error(publicationCopy.hierarchyReadbackMismatch);
+        throw new AdminPublicationError(publicationCopy.hierarchyReadbackMismatch);
       }
       publishedSource = structuredClone(readback);
       model = baselineHierarchyFor(readback);
@@ -2243,7 +2247,7 @@ saveButton.addEventListener("click", async () => {
     }
 
     if (publishedSource.schemaVersion !== configurationCore.SCHEMA) {
-      throw new Error(publicationCopy.incompatibleSchema);
+      throw new AdminPublicationError(publicationCopy.incompatibleSchema);
     }
 
     const projection = hierarchyCore.projectToLegacy(
@@ -2272,10 +2276,11 @@ saveButton.addEventListener("click", async () => {
         );
         return;
       }
-      throw new Error(projection.errors?.[0] || publicationCopy.hierarchyProjectionFallback);
+      throw new AdminPublicationError(projection.errors?.[0] || publicationCopy.hierarchyProjectionFallback);
     }
 
     setMessage(saveMessage, publicationCopy.compatiblePublishing, "progress");
+    writeStarted = true;
     const response = await requestPublication({
       method: "PUT",
       credentials: "same-origin",
@@ -2283,13 +2288,13 @@ saveButton.addEventListener("click", async () => {
       body: JSON.stringify(projection.value)
     });
     if (!isCurrentPublication(publicationLock)) return;
-    if (response.status === 401 || response.status === 403) throw new Error(publicationCopy.publishForbidden);
-    if (response.status === 409) { const conflict = await response.clone().json().catch(() => null); if (conflict?.error !== "readback_etag_mismatch") throw new Error(publicationCopy.publishConflict); }
+    if (response.status === 401 || response.status === 403) throw new AdminPublicationError(publicationCopy.publishForbidden);
+    if (response.status === 409) { const conflict = await response.clone().json().catch(() => null); if (conflict?.error !== "readback_etag_mismatch") throw new AdminPublicationError(publicationCopy.publishConflict); }
     const payload = await publicationPayload(response);
     if (!isCurrentPublication(publicationLock)) return;
-    if (!response.ok) { if (payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing") throw new Error(publicationCopy.publicationOutcomeUnknown);
-      if (payload?.error === "hierarchy_publication_required") throw new Error(publicationCopy.hierarchyCheckpointBlocked);
-      throw new Error(publicationResponseFailure(response, payload, publicationCopy.compatiblePayloadRejected));
+    if (!response.ok) { if (payload?.error === "publication_outcome_unknown" || payload?.error?.startsWith("readback_") || payload?.error === "write_etag_missing") throw new AdminPublicationError(publicationCopy.publicationOutcomeUnknown);
+      if (payload?.error === "hierarchy_publication_required") throw new AdminPublicationError(publicationCopy.hierarchyCheckpointBlocked);
+      throw new AdminPublicationError(publicationResponseFailure(response, payload, publicationCopy.compatiblePayloadRejected));
     }
     model = hierarchyCore.upgrade(payload, configurationCore, flowCore, catalog, priceBook, scene, hierarchyDefaults);
     publishedSource = structuredClone(payload);
@@ -2298,7 +2303,7 @@ saveButton.addEventListener("click", async () => {
     setMessage(saveMessage, publicationCopy.compatiblePublished, "success");
     renderAdminTabs();
   } catch (error) {
-    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, error.message || publicationCopy.publicationFailureFallback, "error");
+    if (!publicationLock || isCurrentPublication(publicationLock)) setMessage(saveMessage, publicationFeedback(error, writeStarted ? publicationCopy.publicationOutcomeUnknown : publicationCopy.publicationFailureFallback), "error");
   } finally {
     unlockEditorAfterPublication(publicationLock);
   }
@@ -2378,6 +2383,12 @@ function hierarchyStructureValidationCandidate(candidate) {
 }
 
 // Provider diagnostics are not user-facing copy. A server failure may follow a write.
+class AdminPublicationError extends Error {}
+
+function publicationFeedback(error, fallback) {
+  return error instanceof AdminPublicationError ? error.message : fallback;
+}
+
 function publicationResponseFailure(response, payload, fallback) {
   const code = typeof payload?.error === "string" ? payload.error : "";
   if (response.status >= 500 || code === "publication_outcome_unknown" ||
@@ -2396,13 +2407,13 @@ async function publicationPayload(response) {
   } catch {
     if (!response.ok) return null;
   }
-  throw new Error(publicationCopy.publicationOutcomeUnknown);
+  throw new AdminPublicationError(publicationCopy.publicationOutcomeUnknown);
 }
 
 // A transport failure can happen after the server has committed a write.
 async function requestPublication(options) {
   try { return await fetch("/api/configuration", options); }
-  catch { throw new Error(publicationCopy.publicationOutcomeUnknown); }
+  catch { throw new AdminPublicationError(publicationCopy.publicationOutcomeUnknown); }
 }
 
 function beginAdminView(user) {
