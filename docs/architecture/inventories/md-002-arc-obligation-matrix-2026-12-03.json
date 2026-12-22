@@ -21,21 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Shared local Buyer fixture reaches five browser workflows and the UX-04 diagnostic.",
+    "scope": "Bounded Admin hierarchy validation feedback and synthetic browser readback.",
     "previousPins": {
-      ".github/workflows/flow-layout-browser.yml": "c59c1a721a15c27ffc04873267d4091e35ce1e7e",
-      ".github/workflows/stone-browser.yml": "994c740494e141c27aadf5eb19efdd2dde4104a8",
-      ".github/workflows/mobile-browser.yml": "08546ff3b54cd5a6c756d7043508f79e8344789b",
-      ".github/workflows/summary-pricing-browser.yml": "c59e67d0e0802424ab267d9789a6dfabc1df7d32"
+      "app/admin/admin.js": "21dc180adc16e79a0d5217f8779f574f3fc4968d",
+      "tests/admin-v5-save-browser.cjs": "e6a0fe885c72a97d68e6690d0f43faf34d4de910"
     },
     "currentPins": {
-      ".github/workflows/flow-layout-browser.yml": "e9eb5618d0675a75aad591bbd8fdf36809da9e00",
-      ".github/workflows/stone-browser.yml": "18dcbaa0c817f865c4d21e73cd502abd44f35470",
-      ".github/workflows/mobile-browser.yml": "1be947a16ff41229bd3ef8cb33a6dad505a6bab0",
-      ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
+      "app/admin/admin.js": "e5afad6aeea97efaec2a09fd670df32b3ed97e83",
+      "tests/admin-v5-save-browser.cjs": "7b9e0c0005eeb1cf57f59ad0099551233f880abb"
     },
-    "sourceCommit": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
-    "validation": "Existing selector regression checks fixture and direct dependencies against browser workflow filters."
+    "sourceCommit": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
+    "validation": "Admin browser save, feedback tests and exact ARC-13 overlays passed locally; invalid drafts never issue a PUT."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -911,7 +907,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
+          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -951,7 +947,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "e6a0fe885c72a97d68e6690d0f43faf34d4de910"
+          "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb"
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
@@ -998,7 +994,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
+              "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
             },
             {
               "role": "Published projection contract",
@@ -1024,7 +1020,7 @@
           "assertions": [
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
+              "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
               "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
@@ -1097,7 +1093,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
+          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
         },
         {
           "path": "app/access/index.html",
@@ -1131,7 +1127,7 @@
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
-          "blobSha": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
+          "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
           "scope": "Local Admin V5 browser fixture verifies authored fields stay attached to the correct object while changing selection, remain draft-only until one explicit Save, persist only the edited object records, and survive fresh readback/reload. Synthetic Identity/storage only; not hosted provider persistence."
         },
         {
@@ -1184,7 +1180,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
+              "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1205,7 +1201,7 @@
             },
             {
               "path": "tests/admin-v5-save-browser.cjs",
-              "blobSha": "e6a0fe885c72a97d68e6690d0f43faf34d4de910",
+              "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
               "scope": "Local synthetic Admin V5 browser fixture verifies explicit save, exact readback/reload for authored data and the three commercial initial defaults; a distinct defaults fixture is exported after readback for the Buyer browser gate."
             },
             {
@@ -1277,7 +1273,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
+          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
         }
       ],
       "tests": [
@@ -1395,7 +1391,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "21dc180adc16e79a0d5217f8779f574f3fc4968d"
+          "blobSha": "e5afad6aeea97efaec2a09fd670df32b3ed97e83"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1760,6 +1756,23 @@
       },
       "sourceCommit": "8ac9f47d880cbf47549c271e68676fab8c973c46",
       "validation": "The existing selector test checks Admin shell and bundled imports against both browser workflows."
+    },
+    {
+      "scope": "Shared local Buyer fixture reaches five browser workflows and the UX-04 diagnostic.",
+      "previousPins": {
+        ".github/workflows/flow-layout-browser.yml": "c59c1a721a15c27ffc04873267d4091e35ce1e7e",
+        ".github/workflows/stone-browser.yml": "994c740494e141c27aadf5eb19efdd2dde4104a8",
+        ".github/workflows/mobile-browser.yml": "08546ff3b54cd5a6c756d7043508f79e8344789b",
+        ".github/workflows/summary-pricing-browser.yml": "c59e67d0e0802424ab267d9789a6dfabc1df7d32"
+      },
+      "currentPins": {
+        ".github/workflows/flow-layout-browser.yml": "e9eb5618d0675a75aad591bbd8fdf36809da9e00",
+        ".github/workflows/stone-browser.yml": "18dcbaa0c817f865c4d21e73cd502abd44f35470",
+        ".github/workflows/mobile-browser.yml": "1be947a16ff41229bd3ef8cb33a6dad505a6bab0",
+        ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
+      },
+      "sourceCommit": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
+      "validation": "Existing selector regression checks fixture and direct dependencies against browser workflow filters."
     }
   ]
 }
