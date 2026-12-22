@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -4359,10 +4359,15 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "tests/admin-v5-save-browser.cjs",
+          "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
+          "detail": "PR #1219: regress\u00e3o Chromium do foco e restaura\u00e7\u00e3o do editor, com dados sint\u00e9ticos. Revis\u00e3o assistiva humana segue separada."
+        },
         {
           "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
           "sha": "c4ac0e6be82514de6c07051e55a96cebb70be446",
@@ -4955,6 +4960,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "app/admin/admin.js",
+          "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
+          "detail": "PR #1219: autoria do rascunho V5, recupera\u00e7\u00e3o de foco e revalida\u00e7\u00e3o de sess\u00e3o verificadas em navegador sint\u00e9tico com grava\u00e7\u00e3o expl\u00edcita e conflitos. Persist\u00eancia hospedada exige prova pr\u00f3pria."
+        },
+        {
           "source": "app/core/configuration.js and app/tools/test-core.js",
           "sha": "35111678033d4a82b7f749fe113a1c312ac8ba1f",
           "detail": "A validação de configurações históricas rejeita contêineres e referências malformados antes das verificações cruzadas. Testes locais cobrem etapas, materiais, grupos, acabamentos, produtos e dependências; V5, publicação e limites do endpoint continuam passando. A prova é local, sem inferência de persistência hospedada."
@@ -5483,6 +5493,11 @@
       "approvalPublication": "not_applicable",
       "evidence": [
         {
+          "source": "app/core/private-navigation.js",
+          "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
+          "detail": "PR #1219: navega\u00e7\u00e3o privada invalida respostas antigas e revalida a sess\u00e3o ao restaurar a p\u00e1gina. Testes locais e gates do head passaram."
+        },
+        {
           "source": "Product PR #426; exact PR and post-merge authorization gates",
           "sha": "4506fe5860b55a7ad482f55dd0fbf15072ada145",
           "detail": "PR #426 head bd75b0baf79b799418452379247e9d9f55d9dd1f integrou em development como squash 4506fe5860b55a7ad482f55dd0fbf15072ada145. No head exato, o run de PR #45613294609 passou nos jobs authorization-contract e access-session-browser; após o merge, o run push-only #45613520369 passou nos mesmos dois jobs. O advisory #45613520505 também passou. O pacote cobre configuração/bootstrap Admin, concessão e logs, endpoints de sessão temporária, gate de rotas, estados da navegação privada e exposição do token de convite; não altera runtime do produto. O teste Playwright usa token sintético e sessão local. Não há prova de sessão hospedada real: validar a integração real de Identity/cookie no preview exige uma conta de teste não produtiva e grant sintético, sem dados de usuário; falhas de Identity, Blob e sessão permanecem simuladas."
@@ -5808,6 +5823,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/admin/admin.js",
+          "sha": "389e49121d1c21391aae941fc96dcd0524448d2d",
+          "detail": "PR #1219: foco dos controles de materiais, hist\u00f3rico do editor e valida\u00e7\u00e3o V5; navegador sint\u00e9tico e gates do head passaram. Evid\u00eancia limitada a estes controles."
+        },
         {
           "source": "app/admin/admin.js and tests/admin-v5-save-browser.cjs",
           "sha": "bf5679b8fc21feb2bdddd28f724bd3ad44615aa2",
@@ -6650,6 +6670,11 @@
       "approvalPublication": "unknown",
       "evidence": [
         {
+          "source": "architecture/pages/root.page.html",
+          "sha": "8b5304f5916adbdb7e579bbbc0e391d16404ead6",
+          "detail": "PR #1220: fonte autoral da p\u00e1gina inicial e HTML compilado com cat\u00e1logo compartilhado; conte\u00fado comparado e gates do head aprovados."
+        },
+        {
           "source": "Product receipt docs/architecture/arc13/loc-004-comparison-card-copy-2026-11-23.json",
           "sha": "4d03abe829f25e2d7e1d57303d1f947beaf0ba21",
           "detail": "Três títulos e 18 descrições dos cards comparativos vêm do catálogo e permanecem no HTML estático. O recibo registra aprovação do compilador, autoridade da fonte, tema e scanner; ARC-13 segue parcial."
@@ -6726,6 +6751,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/landing/data.js",
+          "sha": "8b5304f5916adbdb7e579bbbc0e391d16404ead6",
+          "detail": "PR #1220: ambientes e benef\u00edcios da p\u00e1gina inicial consomem o cat\u00e1logo; paridade dos dados e testes de consumidores passaram."
+        },
       {
         "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
         "sha": "975d22676354fb5277f1ffdbd838cb5ce90f1329",
@@ -6884,6 +6914,11 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {
+          "source": "app/core/ui-copy.js",
+          "sha": "5f2a75dd77d883ba3dfb36a74a1bfdeb0b58dbe4",
+          "detail": "PR #1218: texto acess\u00edvel do recorte do Configurador usa o cat\u00e1logo compartilhado, com teste de contrato e navegador sint\u00e9tico. Candidatos mistos permanecem em revis\u00e3o."
+        },
         {
           "source": "app/admin/admin.js",
           "sha": "cb12e6c63a3ef8c31eed059e5ab1d4e8be669980",

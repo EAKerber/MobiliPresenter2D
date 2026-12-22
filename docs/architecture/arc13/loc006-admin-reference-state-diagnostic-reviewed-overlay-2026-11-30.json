@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "9ca29914f51ea2dde0015d246eaa68f7de8f235a",
-      "sha256": "746d16e0cd453a7efbbd44aea9b88906ec0891a335a3909459e673a50d8381cb"
+      "gitBlob": "f4c5402843f6e7fe65e913593de69674a9ee247a",
+      "sha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030"
     },
     "app/admin/admin.js": {
       "gitBlob": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "746d16e0cd453a7efbbd44aea9b88906ec0891a335a3909459e673a50d8381cb",
+        "sourceSha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "746d16e0cd453a7efbbd44aea9b88906ec0891a335a3909459e673a50d8381cb",
+        "sourceSha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "746d16e0cd453a7efbbd44aea9b88906ec0891a335a3909459e673a50d8381cb",
+        "sourceSha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "746d16e0cd453a7efbbd44aea9b88906ec0891a335a3909459e673a50d8381cb",
+        "sourceSha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -641,8 +641,8 @@
         "sha256": "a4282ce792da1c05fe6d5b7412a4a76d4cc2e5ef7ce1f08127dfee11dd3a4e81"
       },
       "current": {
-        "gitBlob": "9ca29914f51ea2dde0015d246eaa68f7de8f235a",
-        "sha256": "746d16e0cd453a7efbbd44aea9b88906ec0891a335a3909459e673a50d8381cb"
+        "gitBlob": "f4c5402843f6e7fe65e913593de69674a9ee247a",
+        "sha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030"
       },
       "selectedCount": 4,
       "scope": "Only Admin stylesheet cache query changed. Selected expressions, locations, sinks, owners and routes rechecked against regenerated inventory."
