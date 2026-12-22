@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d",
-      "sha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438"
+      "gitBlob": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
+      "sha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
+        "sourceSha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
+        "sourceSha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
+        "sourceSha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -170,8 +170,8 @@
         "sha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b"
       },
       "current": {
-        "gitBlob": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d",
-        "sha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438"
+        "gitBlob": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
+        "sha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e"
       },
       "selectedCount": 3,
       "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."

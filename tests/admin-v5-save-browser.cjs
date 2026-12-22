@@ -251,7 +251,9 @@ async function main() {
     const type = page.locator('[data-price-rule-type][data-price-role="frontFinishAdjustment"][data-price-id="cocoa"]');
     const itemBase = page.locator('input[data-price-role="itemBase"][data-price-id="module-01"]');
     assert.equal(await itemBase.count(), 1, "Admin exposes the module base-price field");
+    await type.focus();
     await type.selectOption("amount");
+    assert.equal(await type.evaluate((el) => el === document.activeElement), true, "price type retains focus after rendering");
     await cocoa.fill("12.34");
     await cocoa.press("Tab");
     await itemBase.fill("1234.56");
@@ -1032,7 +1034,9 @@ async function main() {
 
     const stateId = await addRule("#addEventButton", eventIds);
     const stateEvent = eventCard(stateId);
+    await select(stateEvent, "event-action").focus();
     await select(stateEvent, "event-action").selectOption("set-enabled");
+    assert.equal(await select(stateEvent, "event-action").evaluate((el) => el === document.activeElement), true, "event action retains focus after rendering");
     assert.equal(await select(stateEvent, "event-dimension").count(), 0);
     assert.equal(await select(stateEvent, "event-value").count(), 0);
     assert.equal(await select(stateEvent, "event-depth").count(), 0);
@@ -1327,7 +1331,9 @@ async function main() {
       inputs.map((input) => [input.dataset.initialService, input.checked])
     );
     const stageAvailabilityWriteCount = putCount;
+    await stageAvailabilityToggle.focus();
     await stageAvailabilityToggle.setChecked(nextStageEnabled);
+    assert.equal(await stageAvailabilityToggle.evaluate((el) => el === document.activeElement), true, "stage availability retains focus after rendering");
     assert.equal(putCount, stageAvailabilityWriteCount, "stage availability remains draft-only until explicit Save");
     assert.deepEqual(current, beforeStageAvailability, "stage availability draft does not mutate published V5");
     const expectedStageCandidate = administrationV5.normalize({
@@ -1695,6 +1701,10 @@ async function main() {
     await page.locator('[data-group-span="finishes|stone"]').selectOption(String(nextSpan));
     await page.locator('[data-stage-label="finishes"]').fill("Acabamentos autorais");
     await page.locator('[data-move-hierarchy-group="finishes|stone|1"]').click();
+    assert.equal(await page.evaluate(() => {
+      const active = document.activeElement;
+      return active?.closest('[data-hierarchy-group="stone"]') !== null;
+    }), true, "reordering a group keeps focus in that group");
     assert.equal(putCount, hierarchyWriteCount, "hierarchy edits remain in the draft");
     assert.deepEqual(current, beforeHierarchyAuthoring, "hierarchy edits cannot mutate stored V5");
     authoredStage.label = "Acabamentos autorais";

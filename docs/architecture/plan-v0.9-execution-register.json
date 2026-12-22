@@ -4506,6 +4506,11 @@
           "source": "tests/test_development_ux04_authority.py",
           "sha": "a48798c35cb6798fa4c4f6fe24f648313d697691",
           "detail": "A verificação estática UX04 agora confirma a restauração de foco após a reconstrução síncrona dos controles, conforme o código atual. Os seis testes locais passaram. A prova de teclado em navegador permanece exigida pelo workflow existente."
+        },
+        {
+          "source": "tests/admin-v5-save-browser.cjs; app/admin/admin.js",
+          "sha": "a0d4e03ec2df4bc1c6d1e6dfd5be1bc5761a2186",
+          "detail": "Local native keyboard-focus assertions cover Admin stage availability, event action, price type and hierarchy edits after rerender. The complete synthetic V5 browser suite passed. Assistive-technology review of remaining priority states is still outstanding."
         }
       ],
       "nextAction": "Manter parcial até revisão assistiva real dos anúncios, ordem e foco dos estados prioritários; o menu privado agora tem regressão Chromium."
@@ -5997,6 +6002,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1149",
           "sha": "6201aab6a8c3ae52ba906b0354e7275a0f5133c2",
           "detail": "Correção de foco na edição de materiais promovida para main. Chromium verificou a navegação por Tab e o fluxo V5; o deploy de produção 6b292099faff85d0809637b7 ficou READY neste SHA. Persistência hospedada permanece separada."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "a0d4e03ec2df4bc1c6d1e6dfd5be1bc5761a2186",
+          "detail": "Admin stage availability, event action, price type and hierarchy edits preserve the operated control's focus when their panels are rebuilt. Native Chromium synthetic V5 browser coverage passed for all three and the existing save/readback flows. Remaining semantic families and hosted validation stay separate."
         }
       ],
       "nextAction": "Continue remaining Admin control families by semantic ownership. Draft structure, price validation, availability focus and asset labels are covered by the promoted native browser slice."

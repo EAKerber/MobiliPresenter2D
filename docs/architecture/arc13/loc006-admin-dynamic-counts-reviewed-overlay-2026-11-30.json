@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d",
-      "sha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438"
+      "gitBlob": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
+      "sha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e"
     }
   },
   "taxonomy": [
@@ -30,7 +30,7 @@
       "id": "982411aa0e0eb60d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
+        "sourceSha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e",
         "line": 1167,
         "column": 54,
         "sink": "property:textContent",
@@ -50,7 +50,7 @@
       "id": "5499ac1b7694314c",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438",
+        "sourceSha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e",
         "line": 1147,
         "column": 49,
         "sink": "property:textContent",
@@ -142,8 +142,8 @@
         "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
       },
       "current": {
-        "gitBlob": "4f4965e6c72249d7eba3cb389ae4e4bad94b354d",
-        "sha256": "8b49272e99dac007b2001b915512c8f0a5f3887d2e811100703e35c9cc055438"
+        "gitBlob": "fe2f7bbf26f04aadf03e4b473e8adc90c54f465d",
+        "sha256": "47ea254d7241b56b4f1daac8cbf3ee607f7ee13f48babe38bf24fd767aec817e"
       },
       "selectedCount": 2,
       "scope": "Only null-safe error handling or its bundle cache revision changed. Selected expressions, locations, owners and routes match the regenerated inventory."
