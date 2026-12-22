@@ -1648,6 +1648,11 @@
           "source": "Shared local Buyer fixture browser triggers; tests/ci/test-impact-selector.test.mjs",
           "sha": "aff1caa89e508d13646855bf44aba5b0adf95cb2",
           "detail": "Five browser workflows and the UX-04 diagnostic now watch the local Buyer fixture imported by their server. The existing selector test verifies PR/push reachability and direct fixture dependencies for the five general gates. 47 selector tests passed locally. Hosted results remain separate."
+        },
+        {
+          "source": "Admin hierarchy validation feedback and native V5 browser save",
+          "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
+          "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -4341,7 +4346,12 @@
             "source": "app/access/manage.js; tests/access-session-browser.cjs",
             "sha": "1eb81f0a",
             "detail": "Access management validates response receipts and rereads the grant list after uncertain send or revoke outcomes. Local synthetic Chromium keyboard recovery and session tests pass. No live invitations were issued."
-          }
+          },
+        {
+          "source": "Admin hierarchy validation feedback and native V5 browser save",
+          "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
+          "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
+        }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
     },
@@ -7838,7 +7848,12 @@
             "source": "app/access/manage.js; app/core/ui-copy.js; tests/ci/access-manager-session.test.mjs",
             "sha": "1eb81f0a",
             "detail": "Access management uses bounded catalog messages for uncertain outcomes, preserving recipient data and avoiding automatic resends. Twelve local session tests and Chromium recovery passed. Other consumers remain pending."
-          }
+          },
+        {
+          "source": "Admin hierarchy validation feedback and native V5 browser save",
+          "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
+          "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
+        }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
     },
@@ -8164,6 +8179,11 @@
           "source": "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "2742402a85a6626705a70d81ec816d9d125d7c56",
           "detail": "Invent\u00e1rio regenerado e dez overlays validados ap\u00f3s a altera\u00e7\u00e3o do Admin. Duas ocorr\u00eancias novas foram classificadas e a refer\u00eancia antiga ao status compartilhado foi retirada. A cobertura global permanece parcial."
+        },
+        {
+          "source": "Admin hierarchy validation feedback and native V5 browser save",
+          "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
+          "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
         }
       ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."

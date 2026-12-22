@@ -1081,10 +1081,12 @@ async function main() {
     };
     const rejectedDraft = async (message) => {
       await page.locator("#saveButton").click();
+      const feedback = await page.evaluate(() => window.CASA_UI_COPY.admin.publication.compatiblePayloadRejected);
       await page.waitForFunction(message => {
         const status = document.querySelector("#saveMessage");
         return status?.dataset.kind === "error" && status.textContent.includes(message);
-      }, message);
+      }, feedback);
+      assert.ok(!(await page.locator("#saveMessage").textContent()).includes(message), "internal validation diagnostics must remain private");
       assert.equal(putCount, rulesPutCount, "invalid rule cannot issue a PUT");
       assert.deepEqual(current, beforeRules, "invalid rule cannot alter persistence");
     };
