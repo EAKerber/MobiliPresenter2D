@@ -1561,6 +1561,11 @@
           "source": "Product PR #1082 development integration readback",
           "sha": "e838139247f477d2da92901563ec95c405533c8c",
           "detail": "The access-confirmation and configurator-copy contract tests from main passed against development and were integrated with the ARC-13 command. Full contract coverage remains partial."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+          "detail": "Avisos de alteração de tipo de preço e de autorização de preço no Viewer são informativos enquanto permanecem no rascunho. O teste Chromium V5 verifica ausência de PUT nas mudanças, progresso durante publicação e sucesso somente após readback. Outros consumidores e validação assistiva permanecem separados."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -4079,6 +4084,11 @@
           "source": "app/access/manage.js; tests/access-session-browser.cjs",
           "sha": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
           "detail": "Revogação bem-sucedida substitui a falha anterior por status anunciado. O envio por teclado restaura o foco para nova tentativa ou para o destinatário após sucesso, preservando foco movido durante a requisição. Chromium sintético reproduziu a falha anterior e validou ambos os caminhos."
+        },
+        {
+          "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
+          "sha": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+          "detail": "Avisos de alteração de tipo de preço e de autorização de preço no Viewer são informativos enquanto permanecem no rascunho. O teste Chromium V5 verifica ausência de PUT nas mudanças, progresso durante publicação e sucesso somente após readback. Outros consumidores e validação assistiva permanecem separados."
         }
       ],
       "nextAction": "Mapear os demais consumidores de feedback por finalidade, urgência, anúncio e recuperação. Preservar a distinção entre status do editor e alerta de carga; validar os demais contextos antes de compartilhar estilos."
