@@ -1,0 +1,61 @@
+{
+  "schema": "ARC13ConfiguratorFlowReview/1",
+  "scope": "Caller-origin review of the seven resolved Configurator helper occurrences. Price label and detail remain held because the summary also accepts commercial names.",
+  "previousReview": {
+    "path": "docs/architecture/arc13/loc002-configurator-runtime-review-2026-12-22.json",
+    "gitBlob": "b5260e51f0cc35c0896c62f71d69b00dd57cd8a4"
+  },
+  "source": {
+    "path": "app/app.js",
+    "gitBlob": "2b5cc3d8015f0ee98fdceb810a3e86e29a9596ad",
+    "sha256": "114c731b6561f3b2a9372c379769b27d07f4f29feaa893fcb73bd3069a79579b"
+  },
+  "flows": [
+    {
+      "helper": "createDetailList",
+      "origin": "product.benefits and product.components",
+      "classification": "catalog-commercial",
+      "occurrences": [
+        967
+      ]
+    },
+    {
+      "helper": "createMaterialFact",
+      "origin": "Both labels use uiCopy. Values use selectedFrontFinishLabel or the Base clara fallback.",
+      "classifications": {
+        "976": "ui-visible",
+        "977": "catalog-commercial"
+      }
+    },
+    {
+      "helper": "appendPriceBreakdownRow",
+      "origin": "All values use formatCurrency on pricing cents, optionally prefixed by +.",
+      "classification": "catalog-commercial",
+      "occurrences": [
+        987
+      ],
+      "held": [
+        984,
+        991
+      ]
+    },
+    {
+      "helper": "createCarouselPage",
+      "origin": "All labels use uiCopy. Notes use uiCopy or frontViewNote/sideViewNote, which use uiCopy with formatted nominal dimensions.",
+      "classification": "ui-visible",
+      "occurrences": [
+        1039,
+        1047
+      ]
+    },
+    {
+      "helper": "announce",
+      "origin": "All call sites supply uiCopy or finishCopy, optionally formatted with domain names. The destination is configurationAnnouncement, a polite live region.",
+      "classification": "aria-accessibility",
+      "occurrences": [
+        1955
+      ]
+    }
+  ],
+  "validation": "tests/configurator-copy-contract.test.cjs exercises helper output and checks caller ownership. Mixed price labels and details remain held."
+}
