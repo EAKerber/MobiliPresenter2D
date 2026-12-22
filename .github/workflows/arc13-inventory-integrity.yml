@@ -52,6 +52,7 @@ on:
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ci/access-confirmation-copy.test.mjs'
+      - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/configurator-static-copy.test.cjs'
@@ -108,6 +109,7 @@ on:
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ci/access-confirmation-copy.test.mjs'
+      - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/configurator-static-copy.test.cjs'
@@ -139,7 +141,7 @@ jobs:
       - name: Verify source-map normalization and catalog whitespace mapping
         run: python tests/arc13_line_ending_normalization_test.py
       - name: Verify canonical catalog structure and reject ambiguous authored keys
-        run: node --test tools/arc13/ui-copy-contract.test.mjs tests/ci/access-confirmation-copy.test.mjs tests/configurator-copy-contract.test.cjs tests/arc13-residual-consumers.test.cjs tests/configurator-static-copy.test.cjs
+        run: node --test tools/arc13/ui-copy-contract.test.mjs tests/ci/access-confirmation-copy.test.mjs tests/ci/access-static-copy.test.mjs tests/configurator-copy-contract.test.cjs tests/arc13-residual-consumers.test.cjs tests/configurator-static-copy.test.cjs
       - name: Verify catalog-backed theme and menu labels
         run: node tests/ui-theme-contract.cjs
       - name: Verify shared technical drawing descriptions and fallback
