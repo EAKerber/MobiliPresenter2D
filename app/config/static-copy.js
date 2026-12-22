@@ -5,7 +5,13 @@
   document.querySelectorAll("[data-config-copy]").forEach((element) => {
     element.textContent = theme.getCopy(element.dataset.configCopy, element.textContent);
   });
-  document.querySelectorAll("[data-config-copy-aria]").forEach((element) => {
-    element.setAttribute("aria-label", theme.getCopy(element.dataset.configCopyAria, element.getAttribute("aria-label")));
-  });
+  for (const [selector, key, attribute] of [
+    ["[data-config-copy-aria]", "configCopyAria", "aria-label"],
+    ["[data-config-copy-title]", "configCopyTitle", "title"],
+    ["[data-config-copy-alt]", "configCopyAlt", "alt"]
+  ]) {
+    document.querySelectorAll(selector).forEach((element) => {
+      element.setAttribute(attribute, theme.getCopy(element.dataset[key], element.getAttribute(attribute)));
+    });
+  }
 })();
