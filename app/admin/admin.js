@@ -1768,7 +1768,11 @@ async function showUser(user) {
       retry.disabled = true;
       let currentUser = null;
       try { currentUser = await getUser(); } catch { /* Session requires a fresh check. */ }
-      if (runId === adminViewRun) await showUser(currentUser);
+      if (runId !== adminViewRun) return;
+      await showUser(currentUser);
+      if (!editorPanel.hidden && document.activeElement === document.body) {
+        byId("adminEditorHeading")?.focus();
+      }
     }, { once: true });
     adminServiceError.append(document.createTextNode(" "), retry);
   }
@@ -1807,7 +1811,7 @@ loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   const submit = loginForm.querySelector("button[type=submit]");
   submit.disabled = true;
-  setMessage(loginMessage, authenticationCopy.loginProgress);
+  setMessage(loginMessage, authenticationCopy.loginProgress, "progress");
   try {
     await login(byId("emailInput").value.trim(), byId("passwordInput").value);
     setMessage(loginMessage, "");
@@ -2081,7 +2085,7 @@ persistHandlesButton.addEventListener("click", async () => {
       }
     }
 
-    setMessage(saveMessage, publicationCopy.handlesRechecking);
+    setMessage(saveMessage, publicationCopy.handlesRechecking, "progress");
     const freshResponse = await fetch("/api/configuration", { credentials: "same-origin", cache: "no-store" });
     if (!isCurrentPublication(publicationLock)) return;
     if (!freshResponse.ok) throw new Error(publicationCopy.configurationReadFailed);
@@ -2113,7 +2117,7 @@ persistHandlesButton.addEventListener("click", async () => {
     const validationErrors = configurationCore.validateConfiguratorSettings(plan.candidate, catalog, priceBook, scene);
     if (validationErrors.length) throw new Error(validationErrors[0]);
 
-    setMessage(saveMessage, publicationCopy.handlesPersisting);
+    setMessage(saveMessage, publicationCopy.handlesPersisting, "progress");
     const response = await requestPublication({
       method: "PUT",
       credentials: "same-origin",
@@ -2181,7 +2185,7 @@ saveButton.addEventListener("click", async () => {
       const expected = hierarchyCore.normalize({
         ...structuredClone(candidate), revision: publishedSource.revision + 1
       });
-      setMessage(saveMessage, publicationCopy.hierarchyPublishing);
+      setMessage(saveMessage, publicationCopy.hierarchyPublishing, "progress");
       const response = await requestPublication({
         method: "PUT",
         credentials: "same-origin",
@@ -2256,7 +2260,7 @@ saveButton.addEventListener("click", async () => {
       throw new Error(projection.errors?.[0] || publicationCopy.hierarchyProjectionFallback);
     }
 
-    setMessage(saveMessage, publicationCopy.compatiblePublishing);
+    setMessage(saveMessage, publicationCopy.compatiblePublishing, "progress");
     const response = await requestPublication({
       method: "PUT",
       credentials: "same-origin",
