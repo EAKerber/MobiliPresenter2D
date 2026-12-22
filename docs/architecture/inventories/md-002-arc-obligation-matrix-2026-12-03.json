@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Retain bounded Admin bootstrap copy-to-status links after the field feedback change.",
+    "scope": "Matrix-only changes reach the existing exact-source gate. Previous execution receipts retain their original heads.",
     "previousPins": {
-      "tools/arc13/scan-js-sinks.mjs": "97d742e036b973b273c8fb1bdab84837da353e39"
+      ".github/workflows/development-test-impact-plan.yml": "9236c2c40a9d0d333a78f6919b75636717344c22"
     },
     "currentPins": {
-      "tools/arc13/scan-js-sinks.mjs": "1f0ae9770a1934e8d2a13fb6eb8e212416b770e5"
+      ".github/workflows/development-test-impact-plan.yml": "2e85c18711fb72badefa614c322bf2dd34afa962"
     },
-    "sourceCommit": "785aa326e81793dc8cb4b9de0cfea6a2ea868b7b",
-    "validation": "Regenerated ARC-13 inventory restores all five exact bootstrap copy links."
+    "sourceCommit": "acc408719296ffb34b1f6aa7251e9be9c439bb2d",
+    "validation": "Local selector and MD-002 matrix tests passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -62,7 +62,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "9236c2c40a9d0d333a78f6919b75636717344c22",
+      "blobSha": "2e85c18711fb72badefa614c322bf2dd34afa962",
       "triggers": [
         "pull_request",
         "push"
@@ -1505,7 +1505,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "9236c2c40a9d0d333a78f6919b75636717344c22"
+          "blobSha": "2e85c18711fb72badefa614c322bf2dd34afa962"
         }
       ],
       "state": "partial",
@@ -1537,6 +1537,17 @@
       },
       "sourceCommit": "c8a85175181e572ab5cd053e119c69d9469f9439",
       "validation": "Exact unchanged ARC-13 occurrences revalidated; local Chromium price-field regression passed."
+    },
+    {
+      "scope": "Retain bounded Admin bootstrap copy-to-status links after the field feedback change.",
+      "previousPins": {
+        "tools/arc13/scan-js-sinks.mjs": "97d742e036b973b273c8fb1bdab84837da353e39"
+      },
+      "currentPins": {
+        "tools/arc13/scan-js-sinks.mjs": "1f0ae9770a1934e8d2a13fb6eb8e212416b770e5"
+      },
+      "sourceCommit": "785aa326e81793dc8cb4b9de0cfea6a2ea868b7b",
+      "validation": "Regenerated ARC-13 inventory restores all five exact bootstrap copy links."
     }
   ]
 }
