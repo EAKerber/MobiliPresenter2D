@@ -118,6 +118,60 @@
       "evidence": [
         "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; TST-022 Dependencies: TST-002/004"
       ]
+    },
+    {
+      "from": "GIT-003",
+      "to": "GIT-001",
+      "type": "requires",
+      "reason": "Baseline repository refs and merge base. Objective-level dependency. Independent bounded slices remain reviewable.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; GIT-003 Dependencies: GIT-001"
+      ]
+    },
+    {
+      "from": "GIT-003",
+      "to": "GIT-002",
+      "type": "requires",
+      "reason": "Repository inventory required for divergence classification. Objective-level dependency. Independent bounded slices remain reviewable.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; GIT-003 Dependencies: GIT-002"
+      ]
+    },
+    {
+      "from": "GIT-004",
+      "to": "GIT-001",
+      "type": "requires",
+      "reason": "Current PR inventory uses the repository snapshot. Objective-level dependency. Independent bounded slices remain reviewable.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; GIT-004 Dependencies: GIT-001"
+      ]
+    },
+    {
+      "from": "GIT-005",
+      "to": "GIT-003",
+      "type": "requires",
+      "reason": "Integration dependency planning consumes classified divergence. Objective-level dependency. Independent bounded slices remain reviewable.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; GIT-005 Dependencies: GIT-003"
+      ]
+    },
+    {
+      "from": "GIT-005",
+      "to": "GIT-004",
+      "type": "requires",
+      "reason": "Integration dependency planning consumes open PR dispositions. Objective-level dependency. Independent bounded slices remain reviewable.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; GIT-005 Dependencies: GIT-004"
+      ]
+    },
+    {
+      "from": "GIT-006",
+      "to": "GIT-005",
+      "type": "requires",
+      "reason": "Integration unit boundaries follow the operational dependency graph. Objective-level dependency. Independent bounded slices remain reviewable.",
+      "evidence": [
+        "Design System plan blob 59bb530b14172eb9772b9f89bb62272173f4381c; GIT-006 Dependencies: GIT-005"
+      ]
     }
   ],
   "bites": [
@@ -201,6 +255,25 @@
         "Run #46355113826 on exact PR head 039ece6d5d0696117a040fe47e43f5445b6556c8: job plan #141637302559 succeeded; step 'Validate impact map, inventory evidence and historical path cases' completed successfully. This validates the bounded selector/history slice only."
       ],
       "rollback": "Keep TST-022 partial and retain conservative fallback behavior.",
+      "destination": "development"
+    },
+    {
+      "id": "BT-GIT-02-integration-boundaries",
+      "members": [
+        "objective:GIT-005",
+        "objective:GIT-006"
+      ],
+      "scope_kind": "slice",
+      "objective_completion_claim": false,
+      "scope": "Review the integration graph and minimum units against live Product and Design System refs. GIT-003 and GIT-004 feed GIT-005, then GIT-006. The selective main candidate needs specific promotion authorization. Local copy and component work can advance independently. Hosted access proof requires an isolated authorized fixture.",
+      "intent": "Keep coherent contract and consumer packages independent where they do not share a real gate or write conflict.",
+      "acceptance": "Each reviewed unit states its objective, contract, consumers, applicable checks, common rollback and destination. Reconcile shared files before integration. Preserve main and selectively promote only after authorization.",
+      "validation": [
+        "Plan v0.9 GIT-005 and GIT-006",
+        "Product PR #1318 merged as f6733128 with its inventory and focused tests; no runtime change",
+        "Live open PR readback: Product none, Design System #152 at a0c49bccfc169e89e0382af1955fb2c14dbf38b5"
+      ],
+      "rollback": "Revert the affected package only. Retain the stable main and unrelated development work.",
       "destination": "development"
     }
   ],

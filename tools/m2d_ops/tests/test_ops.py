@@ -221,4 +221,19 @@ class OpsTests(unittest.TestCase):
         out=subprocess.check_output([sys.executable,str(script),'handover',str(o)],encoding='utf-8');self.assertIn('Handover derivado',out);self.assertIn('não são ordens',out)
         result=json.loads(subprocess.check_output([sys.executable,str(script),'status',str(o)],encoding='utf-8'));self.assertEqual(result['total'],3)
 
+class ShippedIntegrationGraphTest(unittest.TestCase):
+    def test_declared_integration_dependencies_are_acyclic(self):
+        root=Path(__file__).resolve().parents[3]
+        notes=json.loads((root/'tools/m2d_ops/pilot-v5-notes.json').read_bytes())
+        register=json.loads((root/ops.REGISTER).read_bytes())
+        edges,invalid,cycles=ops.resolve_notes({'entries':register['entries']},notes)
+        self.assertEqual(invalid,[])
+        self.assertEqual(cycles,[])
+        required={(e['from'],e['to']) for e in edges if e['type']=='requires'}
+        self.assertTrue({('GIT-005','GIT-003'),('GIT-005','GIT-004'),('GIT-006','GIT-005')} <= required)
+        package=next(b for b in notes['bites'] if b['id']=='BT-GIT-02-integration-boundaries')
+        self.assertFalse(package['objective_completion_claim'])
+        self.assertTrue(all(package.get(k) for k in ('scope','intent','acceptance','validation','rollback','destination')))
+
+
 if __name__=='__main__':unittest.main()
