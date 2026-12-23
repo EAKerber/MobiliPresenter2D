@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Verify the new scene count labels in the shared theme catalog contract.",
+    "scope": "Preserve exact source-to-consumer links after the Configurator count copy change.",
     "previousPins": {
-      "tests/ui-theme-contract.cjs": "299fc178338f471ed69acc332691ac2f7eb75ece"
+      "tools/arc13/scan-js-sinks.mjs": "e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"
     },
     "currentPins": {
-      "tests/ui-theme-contract.cjs": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
+      "tools/arc13/scan-js-sinks.mjs": "d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"
     },
-    "sourceCommit": "674080cf7125494e65918b31a19a7a9044e3b12b",
-    "validation": "Shared theme contract passes with both scene count labels."
+    "sourceCommit": "277505e97b22eb83e36c9f14430d23bdc536e8f7",
+    "validation": "All previously indexed consumer links retain their classifications and route ownership; copy and theme contracts pass."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -1249,7 +1249,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"
+          "blobSha": "d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -1995,6 +1995,17 @@
       },
       "sourceCommit": "b4d271a4b7ef05418b2e96cf291a21638bcbd8e9",
       "validation": "Configurator copy and scene fallback tests, reviewed occurrence validation and primary-page compilation pass."
+    },
+    {
+      "scope": "Verify the new scene count labels in the shared theme catalog contract.",
+      "previousPins": {
+        "tests/ui-theme-contract.cjs": "299fc178338f471ed69acc332691ac2f7eb75ece"
+      },
+      "currentPins": {
+        "tests/ui-theme-contract.cjs": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
+      },
+      "sourceCommit": "674080cf7125494e65918b31a19a7a9044e3b12b",
+      "validation": "Shared theme contract passes with both scene count labels."
     }
   ]
 }
