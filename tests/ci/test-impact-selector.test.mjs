@@ -1030,3 +1030,15 @@ test('keyboard lifecycle regressions select the Configurator keyboard contract',
   assert.equal(selection.fallback.enabled, false);
   assert(selection.selectedBundles[0].execution[0].commands.includes('node --test tests/ci/keyboard-shortcut-lifecycle.test.cjs'));
 });
+
+test('shared core assertions trigger the development parity gate', () => {
+  const workflowPath = '.github/workflows/development-cp-public-dto-parity.yml';
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  const push = workflow.events.find((event) => event.name === 'push');
+  assert(push.branches.includes('development'));
+  assert(push.paths.includes('app/tools/test-core.js'));
+  assert(readFileSync(path.join(root, workflowPath), 'utf8').includes('node app/tools/test-core.js'));
+  const selection = selectBundles(['app/tools/test-core.js'], map);
+  assert(ids(selection).includes('buyer-configuration-boundary'));
+  assert.equal(selection.fallback.enabled, false);
+});
