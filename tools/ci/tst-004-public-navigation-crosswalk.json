@@ -594,6 +594,33 @@
       "state": "390px dark, each browser engine, after the navigation interaction sequence. Development-only checks also cover automatic/system persistence, approved logo switching, retained keyboard focus, and a measured 43.5 by 43.5 CSS-pixel minimum target; these are absent from the exact main assertion source.",
       "fixture": "Local static app on loopback; existing environment carousel.",
       "owner": "TST-004 / public-navigation"
+    },
+    {
+      "assertionId": "development-public-video-fullscreen",
+      "source": {
+        "file": "tests/ci/public-navigation-semantic-browser.mjs",
+        "test": null,
+        "anchors": [
+          "async function verifyPublicVideoFullscreen",
+          "path+\" exit remains visible in fullscreen\"",
+          "path+\" external exit synchronizes\""
+        ]
+      },
+      "executionIds": [
+        "development-public-navigation"
+      ],
+      "contract": [
+        "TST-021 keyboard interaction",
+        "shared fullscreen button state"
+      ],
+      "risk": "The exit control disappears or retains a stale accessible state after fullscreen ends.",
+      "consumer": [
+        "Landing",
+        "Como funciona"
+      ],
+      "state": "Local Chromium and WebKit where fullscreen is supported verify keyboard entry and exit, visible exit inside the fullscreen element, aria-pressed and external exit synchronization. Chromium support is required.",
+      "fixture": "Loopback public pages with external video requests blocked. No screen-reader or hosted fullscreen approval is inferred.",
+      "owner": "TST-004 / TST-021 public video"
     }
   ],
   "adjacentIndependentGate": {
@@ -625,5 +652,10 @@
     "This source-to-trigger audit is not proof that these checks executed on the pinned refs; current-head execution remains separate.",
     "TST-004 remains partial until the remaining command/contract/consumer/trigger and cost mapping is complete."
   ],
-  "sourcePinNote": "All commit, tree, workflow, browser-test and impact-map hashes in sourcePin were read from the exact current refs named there. Main and development differ: landing-carousel-isolation, theme mode/system/brand/focus behavior and the 44 by 44 CSS-pixel touch target are present only in development assertions. Viewer depth-2 20-case routing differs by ref. No passing result or absence of a check is inferred from this mapping."
+  "sourcePinNote": "All commit, tree, workflow, browser-test and impact-map hashes in sourcePin were read from the exact current refs named there. Main and development differ: landing-carousel-isolation, theme mode/system/brand/focus behavior and the 44 by 44 CSS-pixel touch target are present only in development assertions. Viewer depth-2 20-case routing differs by ref. No passing result or absence of a check is inferred from this mapping.",
+  "supplementalReadback": {
+    "developmentSha": "c4f5849298387ec5cec1fd22a17840005a0bba38",
+    "browserAssertionsBlobSha": "034d2764209a289f0214dd98e0aae6d4836d711e",
+    "scope": "Exact development integration of public video fullscreen keyboard and exit checks; local browser only. The hosted WebKit navigation run remains a separate gate. No main promotion or assistive technology approval is implied."
+  }
 }
