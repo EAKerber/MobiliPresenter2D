@@ -1696,6 +1696,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Development parity workflow and selector regression","sha":"05f3305d82c099ba2d6edd0f0d7db4c2a48b00e1","detail":"Shared core assertions now trigger the existing development parity workflow when their test source changes. Selector and exact-tree matrix checks pass locally. Broader workflow reachability remains under review."},
         {
           "source": "Product PR #1296; Actions run 51151277149",
           "sha": "3579561e78f8e12d6ac3ba0f9b3686de4f50afe9",

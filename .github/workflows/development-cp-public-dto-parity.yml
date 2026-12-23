@@ -12,6 +12,7 @@ on:
       - 'tests/dom-v5-authority-boundary.test.cjs'
       - 'app/viewer/scene-adapters.test.mjs'
       - 'app/core/configuration.js'
+      - 'app/tools/test-core.js'
       - 'app/core/administration-v5.js'
       - 'app/core/hierarchy-administration.js'
       - 'app/core/flow-model.js'
