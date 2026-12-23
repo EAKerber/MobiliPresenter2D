@@ -733,6 +733,11 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "d3c32ef11d559e3bfd9b812579a99c2d54a83da6",
           "detail": "The core runtime crosswalk now connects 11 previously unclassified source files to their existing browser workflow contracts. Local selector suite passed 48 tests. No required workflow was removed or made conditional."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "08499d70853e398a7cce95f6f9d17df3e2712c4e",
+          "detail": "Hierarchy-default changes now select six existing contract bundles covering Admin, Buyer, Configurator flow/keyboard and Viewer. Local targeted checks verified selection and the four existing workflow trigger paths; full selector suite remains a separate CI result. No mandatory gates or triggers were removed."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -1904,6 +1909,11 @@
           "source": "tools/ci/tst-004-public-navigation-crosswalk.json",
           "sha": "d0088cb605369e2f1336c909eb0548f283e38ded",
           "detail": "O vínculo TST-004 agora inclui a interação de tela cheia integrada na #1322, restrita à rota de desenvolvimento e ao teste local de teclado e estado. O teste de rotas valida a origem exata em development. Homologação assistiva e promoção a main continuam independentes."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "08499d70853e398a7cce95f6f9d17df3e2712c4e",
+          "detail": "The advisory impact map now includes the shared hierarchy defaults for the existing Admin, Buyer, Configurator and Viewer contracts. A targeted local check verified selection and four workflow trigger paths. Required workflows remain independent."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
