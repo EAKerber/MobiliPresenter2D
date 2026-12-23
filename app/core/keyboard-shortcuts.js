@@ -20,6 +20,7 @@
   let numericTimer = null;
   let multiDigitArmedUntil = 0;
   let controlChordUsed = false;
+  let ignoreControlRelease = false;
   let flowModel = null;
   let lastInvariantErrors = [];
   const sectionCursorByStage = new Map();
@@ -388,6 +389,7 @@
   }
 
   document.addEventListener("focusin", (event) => {
+    if (isTextEntryTarget(event.target)) resetPendingShortcuts();
     syncActiveSectionFromTarget(event.target);
   });
 
@@ -502,9 +504,19 @@
 
   function clearNumericBuffer() {
     numericBuffer = "";
+    multiDigitArmedUntil = 0;
     if (numericTimer) clearTimeout(numericTimer);
     numericTimer = null;
   }
+
+  function resetPendingShortcuts() {
+    clearNumericBuffer();
+    controlChordUsed = false;
+    ignoreControlRelease = true;
+  }
+
+  global.addEventListener("blur", resetPendingShortcuts);
+  global.addEventListener("pagehide", resetPendingShortcuts);
 
   function resolveNumericBuffer() {
     if (!numericBuffer) return false;
@@ -534,6 +546,7 @@
 
     if (event.key === "Control") {
       controlChordUsed = false;
+      ignoreControlRelease = false;
       return;
     }
     if (event.ctrlKey) controlChordUsed = true;
@@ -560,6 +573,7 @@
     }
 
     if (/^\d$/.test(event.key) && event.ctrlKey) {
+      ignoreControlRelease = false;
       event.preventDefault();
       appendBufferedDigit(event.key, true);
       return;
@@ -623,6 +637,11 @@
 
   document.addEventListener("keyup", (event) => {
     if (event.key !== "Control") return;
+    if (ignoreControlRelease) {
+      ignoreControlRelease = false;
+      controlChordUsed = false;
+      return;
+    }
     if (isTextEntryTarget(event.target)) {
       controlChordUsed = false;
       multiDigitArmedUntil = 0;

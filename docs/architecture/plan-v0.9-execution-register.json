@@ -495,6 +495,11 @@
           "source": "app/viewer/viewer.js; tests/ci/viewer-price-wire-contract.test.cjs; MD-002 ARC-06",
           "sha": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
           "detail": "O Viewer libera a cena parcialmente montada quando a inicialização falha e no pagehide persistido. A regressão falha na origem e passa na candidata. A matriz ARC-06 identifica o consumidor, o teste e o gate existentes; demais ciclos de vida continuam em revisão."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js; .github/workflows/keyboard-browser.yml; MD-002 ARC-06",
+          "sha": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
+          "detail": "A matriz relaciona o ciclo de vida dos atalhos do Configurador ao teste de interrupção e ao gate existente. Seleção de testes e regressões locais passaram. A cobertura dos demais controladores permanece parcial."
         }
       ],
       "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
@@ -4928,6 +4933,11 @@
           "source": "app/admin/admin.js; tests/admin-v5-save-browser.cjs",
           "sha": "ce5ec8c5839ac9b6b7a36142622bda3611063cf6",
           "detail": "Chromium sint\u00e9tico cobre falhas de identidade e respostas de publica\u00e7\u00e3o ileg\u00edveis, preservando a mensagem acess\u00edvel e impedindo repeti\u00e7\u00e3o autom\u00e1tica. Revis\u00e3o assistiva real segue separada."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js; tests/ci/keyboard-shortcut-lifecycle.test.cjs",
+          "sha": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
+          "detail": "Atalhos numéricos pendentes são cancelados ao perder a janela, sair da página ou focar entrada de texto. Quatro testes verificam o acorde normal, interrupções e cancelamento do timer. A revisão com tecnologia assistiva permanece pendente."
         }
       ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
