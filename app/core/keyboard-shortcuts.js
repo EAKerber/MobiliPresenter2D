@@ -504,13 +504,13 @@
 
   function clearNumericBuffer() {
     numericBuffer = "";
+    multiDigitArmedUntil = 0;
     if (numericTimer) clearTimeout(numericTimer);
     numericTimer = null;
   }
 
   function resetPendingShortcuts() {
     clearNumericBuffer();
-    multiDigitArmedUntil = 0;
     controlChordUsed = false;
     ignoreControlRelease = true;
   }

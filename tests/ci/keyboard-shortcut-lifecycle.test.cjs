@@ -15,6 +15,7 @@ function fixture() {
     click: () => clicks.push(number)
   }));
   const document = {
+    body: { classList: { contains: () => false } },
     addEventListener: (name, callback) => documentEvents.set(name, callback),
     querySelector: () => null,
     querySelectorAll: selector => selector === "#moduleList [data-select-entity]" ? buttons : []
@@ -67,4 +68,14 @@ test("leaving the page cancels an already scheduled numeric selection", () => {
   f.windowEvents.get("pagehide")();
   assert.equal(f.timers.size, 0);
   assert.deepEqual(f.clicks, []);
+});
+
+test("Escape disarms the numeric shortcut even before a digit is entered", () => {
+  const f = fixture();
+  f.key("keydown", "Control");
+  f.key("keyup", "Control");
+  f.key("keydown", "Escape");
+  f.key("keydown", "1");
+  assert.deepEqual(f.clicks, [1]);
+  assert.equal(f.timers.size, 0);
 });
