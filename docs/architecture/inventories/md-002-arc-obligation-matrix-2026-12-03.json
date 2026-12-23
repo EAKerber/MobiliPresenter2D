@@ -21,17 +21,19 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve Viewer startup and persisted-page lifecycle source anchors.",
+    "scope": "Preserve numeric shortcut cancellation on Escape.",
     "previousPins": {
-      "app/viewer/viewer.js": "96b888c6748300955ec481c2f84c0992f0dc6064"
+      "app/core/keyboard-shortcuts.js": "01ae4221db252b6189fd3d590bf9ddd0aca75e16",
+      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "e8e5a92638a72e4c61a4f9c22f6aaa5c0099f42c",
+      ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
     },
     "currentPins": {
-      "app/viewer/viewer.js": "45fedc0b53af33dc3166fd1fe4682bccb47c4499",
-      "tests/ci/viewer-price-wire-contract.test.cjs": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2",
-      ".github/workflows/viewer-base-price-contract-gate.yml": "ea4848988b320153175c9938b081684d7d5defe0"
+      "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
+      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423",
+      ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
     },
-    "sourceCommit": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
-    "validation": "Published Viewer startup failure releases the mounted scene; the regression fails on the previous source. Viewer adapter and wire tests pass."
+    "sourceCommit": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
+    "validation": "Four keyboard lifecycle tests and the impact selector suite pass."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -531,6 +533,10 @@
         {
           "path": "app/viewer/viewer.js",
           "blobSha": "45fedc0b53af33dc3166fd1fe4682bccb47c4499"
+        },
+        {
+          "path": "app/core/keyboard-shortcuts.js",
+          "blobSha": "671f3fb7a4ba5f2bb3d87a75d46243291306308d"
         }
       ],
       "consumers": [
@@ -551,6 +557,10 @@
         {
           "path": "tests/ci/viewer-price-wire-contract.test.cjs",
           "blobSha": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2"
+        },
+        {
+          "path": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
+          "blobSha": "bdd553b8438f91bc0dc54092093b7492dcfd1423"
         }
       ],
       "workflows": [
@@ -561,11 +571,15 @@
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
           "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
+        },
+        {
+          "path": ".github/workflows/keyboard-browser.yml",
+          "blobSha": "a8c15d4c627314d9cb6ea5575084898bb572d739"
         }
       ],
       "state": "partial",
-      "gap": "Viewer releases its scene on persisted pagehide and failed startup, with keyboard teardown and fresh publication on restoration. Other prioritized controller lifetimes remain to be classified.",
-      "next": "Preserve Viewer teardown coverage and classify remaining prioritized controllers by actual lifetime.",
+      "gap": "Viewer teardown and Configurator numeric shortcut interruption are verified. Other prioritized controller lifetimes remain to be classified.",
+      "next": "Preserve the scoped lifecycle tests and classify remaining controllers by actual lifetime.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
     },
@@ -1881,6 +1895,32 @@
       },
       "sourceCommit": "d76024bc8575b7002fc572b4114fae1d47a6974d",
       "validation": "Core scene and 23 Viewer adapter tests pass, including missing later masks and unchanged prior state. All 13 reviewed overlays validate."
+    },
+    {
+      "scope": "Preserve Viewer startup and persisted-page lifecycle source anchors.",
+      "previousPins": {
+        "app/viewer/viewer.js": "96b888c6748300955ec481c2f84c0992f0dc6064"
+      },
+      "currentPins": {
+        "app/viewer/viewer.js": "45fedc0b53af33dc3166fd1fe4682bccb47c4499",
+        "tests/ci/viewer-price-wire-contract.test.cjs": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2",
+        ".github/workflows/viewer-base-price-contract-gate.yml": "ea4848988b320153175c9938b081684d7d5defe0"
+      },
+      "sourceCommit": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
+      "validation": "Published Viewer startup failure releases the mounted scene; the regression fails on the previous source. Viewer adapter and wire tests pass."
+    },
+    {
+      "scope": "Verify Configurator keyboard interruption and listener lifetime.",
+      "previousPins": {
+        "app/core/keyboard-shortcuts.js": "4a82e90b7bd5a6063d9f460729c23bb8f3f070fb"
+      },
+      "currentPins": {
+        "app/core/keyboard-shortcuts.js": "01ae4221db252b6189fd3d590bf9ddd0aca75e16",
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "e8e5a92638a72e4c61a4f9c22f6aaa5c0099f42c",
+        ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+      },
+      "sourceCommit": "ec65c8a59567601e42622063348bc72a2e9e67dc",
+      "validation": "Three interruption tests and the impact selector suite pass. The existing keyboard browser gate runs the regression."
     }
   ]
 }
