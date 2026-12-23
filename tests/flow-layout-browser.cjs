@@ -705,7 +705,7 @@ const flatV3 = configuration.createDefaultAdministration(
     const copy = (await response.text())
       .replace('moduleRow: "{reference} · {title} — {total}"', 'moduleRow: "<row>{total} | {title} | {reference}</row>"')
       .replace('moduleRowWithAdditions: "{reference} · {title} — {total} ({additions})"', 'moduleRowWithAdditions: "<row>{total} | {title} | {reference} | {additions}</row>"')
-      .replace('includedCount: "{count} incluído(s)."', 'includedCount: "<count>{count}</count>"');
+      .replace('includedCount: "Módulos incluídos: {count}."', 'includedCount: "<count>{count}</count>"');
     await route.fulfill({ response, body: copy });
   });
   await summaryCopyPage.goto(targetUrl, { waitUntil: "domcontentloaded" });

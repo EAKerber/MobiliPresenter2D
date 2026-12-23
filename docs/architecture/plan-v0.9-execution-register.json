@@ -7607,8 +7607,13 @@
           "source": "tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
           "sha": "99d53130c41397369da2833d7b4048faeab4e0e7",
           "detail": "A revisão dos chamadores resolveu as duas ocorrências retidas de rótulo e explicação do resumo de preços. O teste executa as fichas e o resumo com nomes comerciais editados e copy localizada. O overlay preserva os valores de catálogo como texto e mantém as 168 ocorrências geradas. A cobertura global e a homologação continuam separadas."
-        }
-      ],
+        },
+          {
+            "source": "tests/configurator-copy-contract.test.cjs",
+            "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
+            "detail": "O resumo, o rateio por frente e os avisos de dependência usam rótulos de contagem e ação invariáveis. O teste executa os consumidores com nomes autorais e uma ou várias dependências."
+          }
+        ],
       "nextAction": "Continuar as famílias dinâmicas por origem e consumidor; preservar as frases parametrizadas do resumo."
     },
     {
@@ -8074,8 +8079,13 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
           "detail": "Os avisos de carregamento e falha de atualização usam o catálogo pt-BR. A mensagem de falha inicial continua distinta da lista desatualizada. Os consumidores de acesso foram revalidados localmente."
-        }
-      ],
+        },
+          {
+            "source": "tests/configurator-copy-contract.test.cjs",
+            "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
+            "detail": "Os textos do Configurador para contagem, rateio e dependências preservam valores e nomes comerciais. Os testes locais cobrem os estados aplicáveis; a cobertura global permanece parcial."
+          }
+        ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
     },
     {
@@ -8227,8 +8237,13 @@
           "source": "app/admin/admin.js; tests/arc13-residual-consumers.test.cjs",
           "sha": "e734564dfc48e9190774092dc4dc5b48819121a9",
           "detail": "Os contadores de materiais disponíveis e selecionados no Admin concordam no singular e plural pelo catálogo pt-BR. Testes dos dois consumidores cobrem zero, um e dois itens; as ocorrências ARC-13 foram revalidadas. A cobertura global permanece parcial."
-        }
-      ],
+        },
+          {
+            "source": "tests/configurator-copy-contract.test.cjs",
+            "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
+            "detail": "A suíte de cópia do Configurador verifica resumo, rateio e avisos de dependência com valores e nomes autorais. A prova é local e contextual; a homologação global permanece separada."
+          }
+        ],
       "nextAction": "Continuar os demais consumidores e a revisão seletiva para main; o teste do resumo usa dados locais sintéticos."
     },
     {
@@ -8448,8 +8463,13 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
           "detail": "O inventário regenerado contém 1088 ocorrências, com 439 origens de páginas mapeadas e nenhuma não resolvida. O overlay de acessos tem 235 ocorrências revisadas. Treze overlays e 34 testes relacionados passaram localmente; a cobertura global e a homologação remota permanecem parciais."
-        }
-      ],
+        },
+          {
+            "source": "tests/configurator-copy-contract.test.cjs",
+            "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
+            "detail": "Os overlays do Configurador e do HTML foram revalidados contra os destinos e rotas atuais após a revisão dos textos e versões de cache. As classificações preservam seus limites."
+          }
+        ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."
     },
     {

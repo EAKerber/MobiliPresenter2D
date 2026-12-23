@@ -172,7 +172,7 @@ test("price breakdown keeps interface copy separate from authored option labels"
     formatCurrency: cents => "R$ " + cents,
     selectedFrontFinishLabel: () => "Acabamento editado",
     selectedHandle: () => ({ label: "<Puxador editado>" }),
-    pricing: { distributeCents: (cents, count) => count ? [cents / count, cents / count] : [] }
+    pricing: { distributeCents: (cents, count) => count ? Array(count).fill(cents / count) : [] }
   };
   vm.runInNewContext(
     between("formatDetailCopy", "finishCopy") +
@@ -186,7 +186,7 @@ test("price breakdown keeps interface copy separate from authored option labels"
   assert.deepEqual(rows.map(read), [
     ["Módulo", "R$ 1000", "Valor-base do módulo."],
     ["Acabamento", "+R$ 200", "Acabamento editado · adicional percentual do módulo."],
-    ["Puxador", "+R$ 100", "<Puxador editado> · Cota de 2 frentes: R$ 50 · R$ 50."],
+    ["Puxador", "+R$ 100", "<Puxador editado> · Frentes no rateio: 2. Cotas: R$ 50 · R$ 50."],
     ["Pedra cooktop", "+R$ 300", "Obrigatória neste módulo."]
   ]);
   const withoutExtras = context.createCommercialItemPriceBreakdown({}, { baseCents: 1000 }).children;
@@ -195,6 +195,13 @@ test("price breakdown keeps interface copy separate from authored option labels"
     baseCents: 1000, handleCents: 100, handleFrontCount: 0
   }).children;
   assert.deepEqual(read(withoutFronts[1]), ["Puxador", "+R$ 100", "<Puxador editado> · Sem frentes aplicáveis."]);
+  for (const count of [1, 3]) {
+    const rows = context.createCommercialItemPriceBreakdown({}, {
+      baseCents: 1000, handleCents: 120, handleFrontCount: count
+    }).children;
+    const amounts = Array(count).fill("R$ " + 120 / count).join(" · ");
+    assert.deepEqual(read(rows[1]), ["Puxador", "+R$ 120", "<Puxador editado> · Frentes no rateio: " + count + ". Cotas: " + amounts + "."]);
+  }
 });
 
 
@@ -239,7 +246,7 @@ test("summary breakdown preserves catalog names and localized explanations", () 
     row.children[0].textContent, ...row.children[1].children.map(node => node.textContent)
   ]);
   assert.deepEqual(rows, [
-    ["Módulos", "R$ 1000", "1 incluído(s)."],
+    ["Módulos", "R$ 1000", "Módulos incluídos: 1."],
     ["Cor global", "+R$ 100", "Cor editada aplicada aos módulos elegíveis."],
     ["Puxador global", "+R$ 100", "Puxador editado rateado nas frentes dos módulos incluídos."],
     ["Pedra cooktop", "+R$ 100", "Inclusa no Módulo 02."],
@@ -270,5 +277,39 @@ test("scene count uses the total to agree singular and plural labels", () => {
     assert.equal(sandbox.visibleCount.textContent, String(Math.min(total, 1)));
     assert.equal(sandbox.totalCount.textContent, String(total));
     assert.equal(sandbox.visibleCountLabel.textContent, expected);
+  }
+});
+
+
+test("dependency announcements preserve authored names for one or multiple modules", () => {
+  const vm = require("node:vm");
+  const a = source.indexOf("  function setEntityVisibility(");
+  const b = source.indexOf("  function selectAdjacentModule(", a);
+  assert.ok(a >= 0 && b > a);
+  for (const count of [1, 2]) for (const visible of [true, false]) {
+    const names = Array.from({ length: count }, (_, i) => "Módulo <" + i + ">");
+    const ids = names.map((_, i) => "dep-" + i);
+    const state = { visibilityByEntity: { root: !visible } };
+    ids.forEach(id => { state.visibilityByEntity[id] = !visible; });
+    const entities = ["root", ...ids].map(id => ({ id }));
+    const announcements = [];
+    const ctx = {
+      state, scene: { entities },
+      core: { setEntityVisibility(s, id, value) {
+        if (s.visibilityByEntity[id] === value) return false;
+        s.visibilityByEntity[id] = value; return true;
+      } },
+      requirementsForEntity: id => visible ? (id === "root" ? ids : []) : (ids.includes(id) ? ["root"] : []),
+      catalogByEntityId: new Map(ids.map((id, i) => [id, { title: names[i] }])),
+      catalog: { accessories: [] }, syncLayerVisibility() {},
+      announce: message => announcements.push(message),
+      uiCopy: (key, fallback) => {
+        const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+        assert.equal(value, fallback); return value;
+      }
+    };
+    vm.runInNewContext(source.slice(source.indexOf("  function formatDetailCopy("), source.indexOf("  function finishCopy("))
+      + source.slice(a, b) + "; setEntityVisibility('root', " + visible + ");", ctx);
+    assert.deepEqual(announcements, [(visible ? "Inclusão de suporte necessário: " : "Remoção por dependência deste módulo: ") + names.join(", ") + "."]);
   }
 });
