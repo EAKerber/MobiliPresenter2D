@@ -21,17 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve Escape in editors and open private navigation before closing module details.",
+    "scope": "Run CMP-001 component inventory validation in the existing workflow.",
     "previousPins": {
-      "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
-      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423"
+      ".github/workflows/development-test-impact-plan.yml": "36d7293d36255fb3d39666a52c5f22998f60e73c"
     },
     "currentPins": {
-      "app/core/keyboard-shortcuts.js": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82",
-      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "1e7f35dccfe6c397076cbf777488370194201e73"
+      ".github/workflows/development-test-impact-plan.yml": "d792e838c58795885c7659ecc357052d13b357d8"
     },
-    "sourceCommit": "40c210971745d4880a39e20acf80c850921c992b",
-    "validation": "Six keyboard lifecycle tests and the existing keyboard browser scenario cover the scoped behavior."
+    "sourceCommit": "ae65484c2e8165b622dfbe78144c5f958512abf3",
+    "validation": "CMP-001 inventory and MD-002 source pins validated with the existing test-impact workflow."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -64,7 +62,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "36d7293d36255fb3d39666a52c5f22998f60e73c",
+      "blobSha": "d792e838c58795885c7659ecc357052d13b357d8",
       "triggers": [
         "pull_request",
         "push"
@@ -1531,7 +1529,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "36d7293d36255fb3d39666a52c5f22998f60e73c"
+          "blobSha": "d792e838c58795885c7659ecc357052d13b357d8"
         }
       ],
       "state": "partial",
@@ -1934,6 +1932,19 @@
       },
       "sourceCommit": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
       "validation": "Four keyboard lifecycle tests and the impact selector suite pass."
+    },
+    {
+      "scope": "Preserve Escape in editors and open private navigation before closing module details.",
+      "previousPins": {
+        "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423"
+      },
+      "currentPins": {
+        "app/core/keyboard-shortcuts.js": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82",
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "1e7f35dccfe6c397076cbf777488370194201e73"
+      },
+      "sourceCommit": "40c210971745d4880a39e20acf80c850921c992b",
+      "validation": "Six keyboard lifecycle tests and the existing keyboard browser scenario cover the scoped behavior."
     }
   ]
 }
