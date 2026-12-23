@@ -1651,7 +1651,7 @@ byId("addStageButton").addEventListener("click", () => {
   if (model.stages.length >= 12) return setMessage(saveMessage, hierarchyEditorCopy.stageLimitValidation.replace("{limit}", "12"), "error");
   const kind = byId("stageKindInput").value;
   if (kind !== "custom" && model.stages.some((stage) => (stage.kind || stage.id) === kind)) return;
-  const defaultLabel = kind === "finishes" ? "Acabamentos" : kind === "services" ? "Serviços" : "Nova etapa";
+  const defaultLabel = hierarchyEditorCopy.newStageDefaults[kind === "finishes" || kind === "services" ? kind : "custom"];
   const label = window.prompt(hierarchyEditorCopy.newStagePrompt, defaultLabel);
   if (!label?.trim()) return;
   let id = `stage-${label.trim().toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 28) || "extra"}`;
@@ -2042,7 +2042,7 @@ stagesList.addEventListener("click", (event) => {
     const [stageId, groupId, sectionId] = splitSection.dataset.splitHierarchySection.split("|");
     const stage = model.stages.find((entry) => entry.id === stageId);
     const section = stage?.groups.find((group) => group.id === groupId)?.sections.find((entry) => entry.id === sectionId);
-    const label = window.prompt(hierarchyEditorCopy.newGroupPrompt, section?.label || "Novo grupo");
+    const label = window.prompt(hierarchyEditorCopy.newGroupPrompt, section?.label || hierarchyEditorCopy.newGroupDefault);
     if (!label?.trim()) return;
     const groupIds = new Set((stage?.groups || []).map((group) => group.id));
     const nextGroupId = hierarchyEditor.uniqueId(groupIds, label, "grupo");
