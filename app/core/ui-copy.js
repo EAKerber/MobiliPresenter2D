@@ -466,17 +466,19 @@
         excluded: "Não incluído"
       }),
       summary: Object.freeze({
+        moduleRow: "{reference} · {title} — {total}",
+        moduleRowWithAdditions: "{reference} · {title} — {total} ({additions})",
+        includedCount: "{count} incluído(s).",
+        globalColorDescription: "{label} aplicada aos módulos elegíveis.",
+        globalHandleDescription: "{label} rateado nas frentes dos módulos incluídos.",
         finishAddition: "acabamento +",
         handleAddition: "puxador rateado +",
         stoneAddition: "pedra de cooktop +",
         empty: "Nenhum módulo incluído.",
         note: "As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.",
         modules: "Módulos",
-        includedSuffix: " incluído(s).",
         globalColor: "Cor global",
-        globalColorDetail: " aplicada aos módulos elegíveis.",
         globalHandle: "Puxador global",
-        globalHandleDetail: " rateado nas frentes dos módulos incluídos.",
         cooktopStone: "Pedra cooktop",
         cooktopDetail: "Inclusa no Módulo 02.",
         globalImpact: "Impacto global aplicado uma única vez à composição."
