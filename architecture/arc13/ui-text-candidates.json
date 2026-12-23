@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "dd04b15aa2bbe8bc1ecf9da83b017869a479d4c7dd51e494db51bbf64176786b"
+      "sha256": "35c53a2d45a781c4b500c2691be623b1ae7f029e45d1cb950d3f7ac7be3a6470"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -100,8 +100,8 @@
     "javascriptTextSourceRecordsUnconsumed": 0,
     "javascriptTextSourceRecordsNeedsFlowReview": 42,
     "javascriptTextSourceRecordsDiagnostic": 34,
-    "javascriptTextSourceRecordsWithSinkLinks": 147,
-    "javascriptTextSourceSinkLinks": 148,
+    "javascriptTextSourceRecordsWithSinkLinks": 150,
+    "javascriptTextSourceSinkLinks": 151,
     "javascriptTextSourceRecordsWithFailureFallbacks": 18,
     "javascriptTextSourceFailureFallbackLinks": 18,
     "javascriptTextSourceRoles": {
@@ -39137,7 +39137,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-selection-summary"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-selection-summary",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed selection, summary and custom-stage copy reaches the indexed Configurator sink; authored names and prices remain data-backed."
@@ -39154,7 +39154,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ebf465d45d48f0b50ee84e92027b5345fcb484162d54733dd81983d67071c7ff",
-      "id": "fbbd96a16a28c752"
+      "id": "fbbd96a16a28c752",
+      "consumerRefs": [
+        {
+          "sinkId": "679da978c70593e0",
+          "source": "app/app.js",
+          "line": 1740,
+          "sink": "helper:appendPriceBreakdownRow",
+          "expression": "formatDetailCopy(uiCopy(\"configurator.summary.includedCount\", \"Módulos incluídos: {count}.\"), { count: estimate.moduleEstimates.length })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-selection-summary"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40450,7 +40463,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40467,7 +40480,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ebf465d45d48f0b50ee84e92027b5345fcb484162d54733dd81983d67071c7ff",
-      "id": "f3b7d870d4783cc5"
+      "id": "f3b7d870d4783cc5",
+      "consumerRefs": [
+        {
+          "sinkId": "fa8c8b9c61c3c441",
+          "source": "app/app.js",
+          "line": 2398,
+          "sink": "helper:announce",
+          "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
@@ -40488,7 +40514,7 @@
         "user-visible-configurator-copy",
         "catalog-copy-to-config-controls-feedback"
       ],
-      "consumerLinkStatus": "declared-sink-not-indexed",
+      "consumerLinkStatus": "bounded-catalog-copy-to-config-controls-feedback",
       "useStatus": "active",
       "consumerEvidence": [
         "Fixed Configurator control, navigation, value and feedback copy reaches the indexed UI sink; product names and amounts remain data-backed."
@@ -40505,7 +40531,20 @@
         "/viewer/"
       ],
       "sourceSha256": "ebf465d45d48f0b50ee84e92027b5345fcb484162d54733dd81983d67071c7ff",
-      "id": "9b5d2823480a9fe3"
+      "id": "9b5d2823480a9fe3",
+      "consumerRefs": [
+        {
+          "sinkId": "fa8c8b9c61c3c441",
+          "source": "app/app.js",
+          "line": 2398,
+          "sink": "helper:announce",
+          "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "flow": "bounded-catalog-copy-to-config-controls-feedback"
+        }
+      ]
     },
     {
       "source": "app/core/ui-copy.js",
