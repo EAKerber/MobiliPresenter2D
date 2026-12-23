@@ -69,6 +69,8 @@ assert.deepEqual(JSON.parse(JSON.stringify(copy.configurator.stageNavigation.com
 assert.deepEqual(JSON.parse(JSON.stringify(copy.configurator.miniScene)), {
   baseAlt: "Cenário da cozinha sem os módulos",
   viewerLabel: "Visualização da cozinha",
+  countSingular: "módulo visível",
+  countPlural: "módulos visíveis",
   controlsLabel: "Controles da mini-cena",
   pin: { pin: "Fixar cena", release: "Liberar cena" },
   transparency: "Alternar transparência",
