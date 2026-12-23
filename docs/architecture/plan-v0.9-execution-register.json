@@ -7612,6 +7612,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
           "source": "app/core/ui-copy.js",
           "sha": "5f2a75dd77d883ba3dfb36a74a1bfdeb0b58dbe4",
@@ -8229,6 +8230,7 @@
       "technicalValidation": "done",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
           "source": "Product tests/arc03c-source-authority.test.mjs and #605/#606 exact-head ARC-13 gates",
           "sha": "a9903f45551d49ff8d67468640a4aa99a35977a9",
@@ -8321,6 +8323,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
           "source": "app/core/ui-copy.js; scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs",
           "sha": "2f0d67bb768fa1507e78140cebb53737cd66fc73",

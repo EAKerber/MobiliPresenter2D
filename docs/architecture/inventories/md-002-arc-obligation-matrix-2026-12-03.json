@@ -747,7 +747,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c"
+          "blobSha": "c912cd06118c40fcf5eea0845a248477011a2abb"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -816,7 +816,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "b7e3512d0f6ca6441ccbfad50f6d3d9685fa1848"
+          "blobSha": "1cadb4a4fd6f422ed02630331585a0a9498ad324"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -929,7 +929,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
+          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1016,7 +1016,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
+              "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
             },
             {
               "role": "Published projection contract",
@@ -1115,7 +1115,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
+          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
         },
         {
           "path": "app/access/index.html",
@@ -1202,7 +1202,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
+              "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1241,7 +1241,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c"
+          "blobSha": "c912cd06118c40fcf5eea0845a248477011a2abb"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1295,7 +1295,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
+          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
         }
       ],
       "tests": [
@@ -1413,7 +1413,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
+          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1425,7 +1425,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c"
+          "blobSha": "c912cd06118c40fcf5eea0845a248477011a2abb"
         },
         {
           "path": "app/core/scene-component.js",
@@ -1874,7 +1874,7 @@
         "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
       },
       "currentPins": {
-        "app/admin/admin.js": "e734564dfc48e9190774092dc4dc5b48819121a9"
+        "app/admin/admin.js": "03183690bea180aa56d4e393c83b37a1fa6addee"
       },
       "sourceCommit": "94e728111523569f82f75550cd4fa84386a382ca",
       "validation": "All 1085 occurrence identities remain unchanged; 13 reviewed overlays and Admin feedback tests pass."
@@ -2026,8 +2026,8 @@
         "app/access/manage.html": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597"
       },
       "currentPins": {
-        "app/core/ui-copy.js": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c",
-        "architecture/generated/primary-pages.manifest.json": "b7e3512d0f6ca6441ccbfad50f6d3d9685fa1848",
+        "app/core/ui-copy.js": "c912cd06118c40fcf5eea0845a248477011a2abb",
+        "architecture/generated/primary-pages.manifest.json": "1cadb4a4fd6f422ed02630331585a0a9498ad324",
         "app/access/manage.html": "4489870cd844537990815a89ff88e49fabe255e9"
       },
       "sourceCommit": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
