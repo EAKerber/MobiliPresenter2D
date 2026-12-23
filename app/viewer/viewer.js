@@ -182,8 +182,8 @@
     window.CASA_PUBLIC_VIEWER_DATA.load()
       .then((projection) => { if (!suspended) start(projection); })
       .catch(() => { if (suspended) return;
-        // Don't silently replace unavailable/invalid published data with
-        // bundled static copy. Never show stack traces or raw API errors.
+        disposeViewer();
+        // Never substitute static data or show raw API errors.
         root.replaceChildren();
         const message = document.createElement("p");
         message.className = "viewer-public-error";
@@ -222,6 +222,12 @@
   }
   let suspended = false;
   let currentAdapter = null;
+
+  function disposeViewer() {
+    currentAdapter?.unmount();
+    currentAdapter = null;
+    renderers.clear();
+  }
   // A restored page must recheck publication, including revoked prices and visibility.
   window.addEventListener("pagehide", (event) => {
     if (!event.persisted) return;
@@ -231,8 +237,7 @@
       try { window.history.replaceState({ ...window.history.state, m2dViewerModuleId: moduleId }, ""); }
       catch { /* Selection is optional when history is unavailable. */ }
     }
-    currentAdapter?.unmount();
-    currentAdapter = null;
+    disposeViewer();
     root.replaceChildren();
   });
   window.addEventListener("pageshow", (event) => {

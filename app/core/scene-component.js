@@ -7,11 +7,11 @@
     return error;
   }
   function renderLayers(scene, base, layers, inlineMasks = null, assetPrefix = "", options = {}) {
-    base.src = `${assetPrefix}${scene.baseAsset}`;
-    base.width = scene.canvas.width; base.height = scene.canvas.height;
-    layers.replaceChildren();
-    scene.entities.slice().sort((a, b) => a.zIndex - b.zIndex || a.id.localeCompare(b.id)).forEach((entity) => {
-      entity = options.prepareEntity ? options.prepareEntity(entity) : entity;
+    const entities = scene.entities.slice().sort((a, b) => a.zIndex - b.zIndex || a.id.localeCompare(b.id))
+      .map((entity) => options.prepareEntity ? options.prepareEntity(entity) : entity);
+    if (inlineMasks) assertLayerMasks(entities, inlineMasks);
+    base.src = `${assetPrefix}${scene.baseAsset}`; base.width = scene.canvas.width; base.height = scene.canvas.height;
+    layers.replaceChildren(); entities.forEach((entity) => {
       const group = document.createElement("div");
       group.className = "layer-group"; group.dataset.entityId = entity.id; group.dataset.module = entity.alias;
       if (options.setLayerZIndex) group.style.zIndex = String(entity.zIndex);
@@ -87,15 +87,19 @@
   }
   function applyFinishAppearance({ scene, layers, products, inlineMasks, resolved, finish, finishApi, assetPrefix = "" }) {
     const productByEntity = products instanceof Map ? products : new Map(products.map((product) => [product.entityId || product.id, product]));
-    layers.querySelectorAll(".finish-layer").forEach((layer) => {
+    const updates = Array.from(layers.querySelectorAll(".finish-layer")).flatMap((layer) => {
       const group = layer.closest(".layer-group"), entity = scene.entities.find((item) => item.id === group?.dataset.entityId);
       const product = productByEntity.get(entity?.id);
-      if (!product?.commercial?.finishEligible) return;
+      if (!product?.commercial?.finishEligible) return [];
       const maskAsset = finishApi.resolveMaskAsset(entity, resolved);
       const maskSource = inlineMasks?.[maskAsset];
       if (maskAsset && !maskSource) throw missingMaskError(maskAsset);
+      return [{ layer, group, maskAsset, maskSource }];
+    });
+    if (!updates.length) return;
+    const texture = finish.textureAsset ? `${assetPrefix}${finish.textureAsset}` : finish.textureCss;
+    updates.forEach(({ layer, group, maskAsset, maskSource }) => {
       if (maskSource) { layer.style.setProperty("--mask-image", `url("${maskSource}")`); layer.dataset.maskAsset = maskAsset; }
-      const texture = finish.textureAsset ? `${assetPrefix}${finish.textureAsset}` : finish.textureCss;
       applyFinishLayerStyle(layer, group, finish, finishApi, texture ? `url("${texture}")` : "none");
     });
   }
@@ -131,5 +135,18 @@
   function createSelectionFrame() {
     const frame = document.createElement("div"); frame.className = "selection-frame"; frame.setAttribute("aria-hidden", "true"); return frame;
   }
+  function assertLayerMasks(entities, inlineMasks) {
+    for (const entity of entities) {
+      if (!entity.maskAsset) continue;
+      if (!inlineMasks[entity.maskAsset]) throw missingMaskError(entity.maskAsset);
+      const key = /^module-(\d{2})$/.exec(entity.id)?.[1];
+      if (!key) continue;
+      for (const kind of ["shadow", "highlight"]) {
+        const asset = `assets/kitchen/masks/structure-${key}-${kind}.png`;
+        if (!inlineMasks[asset]) throw missingMaskError(asset);
+      }
+    }
+  }
   global.CasaModulesSceneComponent = Object.freeze({ renderLayers, renderHotspots, updateHotspots, renderSelectionFrame, applyFinishLayerStyle, applyFinishAppearance, bindKeyboard, createSelectionFrame, resolveMarkerPlacement });
 })(window);
+

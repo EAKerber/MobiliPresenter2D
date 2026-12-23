@@ -8,6 +8,7 @@ const { runInNewContext } = require("node:vm");
 // Exercita o código entregue ao navegador, não outro validador substituto.
 // A resposta é inteiramente em memória, sem Netlify, banco, deploy ou network.
 const source = readFileSync(resolve(__dirname, "../../app/viewer/public-data.js"), "utf8");
+const viewerSource = readFileSync(resolve(__dirname, "../../app/viewer/viewer.js"), "utf8");
 const UNPRICED = "PublicModulePresentation2D 0.1";
 const PRICED = "PublicModulePresentation2D 0.2";
 function fixture(version = UNPRICED) {
@@ -40,6 +41,36 @@ function assertPublicWireAllowlist(result) {
   for (const finish of result.publicState.availableFinishes)
     assert.deepEqual(Object.keys(finish).sort(), ["color", "id", "label", "textureAsset", "textureSize"]);
 }
+
+test("failed published Viewer startup releases a partially mounted scene", async () => {
+  const events = [];
+  const root = {
+    children: [],
+    replaceChildren(...children) { this.children = children; },
+    append(child) { this.children.push(child); }
+  };
+  const element = () => ({ append() {}, setAttribute() {} });
+  const window = {
+    CASA_PUBLIC_VIEWER: { layout: ["scene"] },
+    CASA_PUBLIC_VIEWER_DATA: { load: async () => ({}) },
+    CASA_PUBLIC_SCENE_ADAPTERS: { create: () => ({
+      getState: () => ({ visibleModuleIds: ["module-01"] }),
+      mount() { events.push("mount"); },
+      subscribe() {},
+      getSelectedModule() { throw new Error("render failed"); },
+      unmount() { events.push("unmount"); }
+    }) },
+    location: { search: "" },
+    history: { state: null },
+    addEventListener() {}
+  };
+  const document = { getElementById: () => root, createElement: element };
+  runInNewContext(viewerSource, { window, document, URLSearchParams });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.deepEqual(events, ["mount", "unmount"]);
+  assert.equal(root.children.length, 1);
+  assert.equal(root.children[0].className, "viewer-public-error");
+});
 async function invoke(payload, { status = 200, reject = false } = {}) {
   const calls = [];
   const context = {
