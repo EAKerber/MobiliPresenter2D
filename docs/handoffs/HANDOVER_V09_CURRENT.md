@@ -4,7 +4,7 @@ O registro canônico é [plan-v0.9-execution-register.json](../architecture/plan
 
 ## Ponto de retomada
 
-- Product `development@4b8b9c5820742e412be74ce534f9b257c270c29a` após #1312. #1310 integrou a seleção consultiva de testes, #1311 limitou o feedback do reparo do Admin e #1312 validou máscaras antes de alterar a cena.
+- Product `development@b979dcbf5c035e092e2a920bf6ff61ce07187670` após #1316. #1315 corrigiu a liberação da cena do Viewer e #1316 cancelou atalhos interrompidos. A higiene de #1316 excluiu a branch exata com readback PASS no run 51204543867.
 - Product `main@a9af28cd8956cb7eb7188dead00ce15a443becef` permanece separado. A candidata seletiva local `814d86462c704237c2487a285fec1cccc0eaac88` passou a suíte completa. A revisão automática bloqueou abrir sua PR contra main sem autorização específica. A branch remota ainda está em `f6715e18`; não há PR nem merge para main. Revalidar após autorização.
 - Design System `main@65409d92f4eddb701eddcc606c3f6acd7b00e265`. A [#152](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/152) propõe preservar links históricos e corrigir dois resíduos editoriais; segue aberta. Confirmar head, gates e autorização antes de integrar.
 - A higiene de #1315 concluiu no [run 51202880010](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51202880010). Verificar o recibo antes de inferir exclusão. Sete recibos antigos preservaram referências por sobreposição ou deriva de inventário. A causa específica da deriva permanece desconhecida. Reconsultar cada resultado pelo mecanismo autorizado.

@@ -21,19 +21,17 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve numeric shortcut cancellation on Escape.",
+    "scope": "Preserve Escape in editors and open private navigation before closing module details.",
     "previousPins": {
-      "app/core/keyboard-shortcuts.js": "01ae4221db252b6189fd3d590bf9ddd0aca75e16",
-      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "e8e5a92638a72e4c61a4f9c22f6aaa5c0099f42c",
-      ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+      "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
+      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423"
     },
     "currentPins": {
-      "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
-      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423",
-      ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+      "app/core/keyboard-shortcuts.js": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82",
+      "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "1e7f35dccfe6c397076cbf777488370194201e73"
     },
-    "sourceCommit": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
-    "validation": "Four keyboard lifecycle tests and the impact selector suite pass."
+    "sourceCommit": "40c210971745d4880a39e20acf80c850921c992b",
+    "validation": "Six keyboard lifecycle tests and the existing keyboard browser scenario cover the scoped behavior."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -536,7 +534,7 @@
         },
         {
           "path": "app/core/keyboard-shortcuts.js",
-          "blobSha": "671f3fb7a4ba5f2bb3d87a75d46243291306308d"
+          "blobSha": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82"
         }
       ],
       "consumers": [
@@ -560,7 +558,7 @@
         },
         {
           "path": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
-          "blobSha": "bdd553b8438f91bc0dc54092093b7492dcfd1423"
+          "blobSha": "1e7f35dccfe6c397076cbf777488370194201e73"
         }
       ],
       "workflows": [
@@ -1921,6 +1919,21 @@
       },
       "sourceCommit": "ec65c8a59567601e42622063348bc72a2e9e67dc",
       "validation": "Three interruption tests and the impact selector suite pass. The existing keyboard browser gate runs the regression."
+    },
+    {
+      "scope": "Preserve numeric shortcut cancellation on Escape.",
+      "previousPins": {
+        "app/core/keyboard-shortcuts.js": "01ae4221db252b6189fd3d590bf9ddd0aca75e16",
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "e8e5a92638a72e4c61a4f9c22f6aaa5c0099f42c",
+        ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+      },
+      "currentPins": {
+        "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423",
+        ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+      },
+      "sourceCommit": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
+      "validation": "Four keyboard lifecycle tests and the impact selector suite pass."
     }
   ]
 }

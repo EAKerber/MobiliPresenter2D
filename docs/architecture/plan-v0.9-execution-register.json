@@ -500,6 +500,11 @@
           "source": "app/core/keyboard-shortcuts.js; .github/workflows/keyboard-browser.yml; MD-002 ARC-06",
           "sha": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
           "detail": "A matriz relaciona o ciclo de vida dos atalhos do Configurador ao teste de interrupção e ao gate existente. Seleção de testes e regressões locais passaram. A cobertura dos demais controladores permanece parcial."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js (keyboard editor ownership)",
+          "sha": "1f38bdb5103aec7b0aae3334cca051cd3f701591",
+          "detail": "A matriz preserva os pins do atalho e dos testes após separar Escape de edição e fechamento de detalhe. Recorte parcial, sem homologação assistiva."
         }
       ],
       "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
@@ -4938,6 +4943,11 @@
           "source": "app/core/keyboard-shortcuts.js; tests/ci/keyboard-shortcut-lifecycle.test.cjs",
           "sha": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
           "detail": "Atalhos numéricos pendentes são cancelados ao perder a janela, sair da página ou focar entrada de texto. Quatro testes verificam o acorde normal, interrupções e cancelamento do timer. A revisão com tecnologia assistiva permanece pendente."
+        },
+        {
+          "source": "app/core/keyboard-shortcuts.js; tests/ci/keyboard-shortcut-lifecycle.test.cjs; tests/keyboard-browser.cjs",
+          "sha": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82",
+          "detail": "Escape preserva a edição e fecha primeiro a navegação aberta, mantendo o detalhe. Seis testes locais e o cenário Chromium existente cobrem o comportamento. Revisão com tecnologia assistiva permanece separada."
         }
       ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
