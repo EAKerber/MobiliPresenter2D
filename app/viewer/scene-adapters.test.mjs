@@ -556,3 +556,45 @@ test("only the public projection can supply a displayed base price", () => {
     assert.equal(priceOf([{ ...published, basePriceCents: cents }]), cents, "authorized price is preserved");
   }
 });
+test("missing prepared structure masks leave the previous scene intact", () => {
+  const scene = {
+    baseAsset: "new-base.png", canvas: { width: 100, height: 80 },
+    entities: [
+      { id: "module-01", zIndex: 1, maskAsset: "first.png" },
+      { id: "module-02", zIndex: 2, maskAsset: "second.png" }
+    ]
+  };
+  const base = { src: "previous.png", width: 10, height: 10 };
+  let replacements = 0, preparations = 0;
+  const layers = { replaceChildren() { replacements++; } };
+  const masks = {
+    "first.png": "first", "second.png": "second",
+    "assets/kitchen/masks/structure-01-shadow.png": "shadow",
+    "assets/kitchen/masks/structure-01-highlight.png": "highlight",
+    "assets/kitchen/masks/structure-02-shadow.png": "shadow"
+  };
+  assert.throws(() => fixture.CasaModulesSceneComponent.renderLayers(scene, base, layers, masks, "", {
+    prepareEntity(entity) { preparations++; return entity; }
+  }), (error) => error.name === "SceneAssetUnavailableError" && /structure-02-highlight/.test(error.message));
+  assert.deepEqual(base, { src: "previous.png", width: 10, height: 10 });
+  assert.equal(replacements, 0);
+  assert.equal(preparations, 2);
+});
+
+test("a later missing finish mask cannot partially change earlier layers", () => {
+  const entities = [{ id: "module-01" }, { id: "module-02" }];
+  let writes = 0;
+  const layers = entities.map((entity) => ({
+    dataset: {}, style: { setProperty() { writes++; } },
+    closest() { return { dataset: { entityId: entity.id }, style: { setProperty() { writes++; } } }; }
+  }));
+  assert.throws(() => fixture.CasaModulesSceneComponent.applyFinishAppearance({
+    scene: { entities }, layers: { querySelectorAll: () => layers },
+    products: entities.map((entity) => ({ entityId: entity.id, commercial: { finishEligible: true } })),
+    inlineMasks: { "module-01.png": "available" }, resolved: {}, finish: { color: "#ffffff" },
+    finishApi: { resolveMaskAsset: (entity) => entity.id + ".png" }
+  }), (error) => error.name === "SceneAssetUnavailableError" && /module-02/.test(error.message));
+  assert.equal(writes, 0);
+  assert.deepEqual(layers.map((layer) => layer.dataset), [{}, {}]);
+  assert.equal(layers[0].style.backgroundColor, undefined);
+});

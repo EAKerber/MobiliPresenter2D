@@ -1025,7 +1025,7 @@ const runtimeScriptRevisions = [
   /core\/stone\.js\?v=([^\"]+)/,
   /app\.js\?v=([^\"&]+)/
 ].map((pattern) => indexHtml.match(pattern)?.[1]?.split("&")[0]);
-assert.equal(indexHtml.includes("core/scene-component.js?v=scene-focus-copy-1"), true, "scene copy has an independent revision");
+assert.equal(indexHtml.includes("core/scene-component.js?v=scene-mask-preflight-1"), true, "scene copy has an independent revision");
 assert.equal(runtimeScriptRevisions.every(Boolean), true, "scene runtime scripts require an explicit shared revision");
 assert.equal(new Set(runtimeScriptRevisions).size, 1, "mask data, scene helpers, renderer and app must update together");
 assert.equal(indexHtml.includes("styles.css?v=runtime-v55-scene-focus-1-dark-gold-1-nav-contrast-1"), true, "scoped contrast stylesheet has a fresh cache revision");
