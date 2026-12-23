@@ -2507,6 +2507,11 @@
           "source": ".github/PULL_REQUEST_TEMPLATE.md blob 6936505b8e2c460935c124b9267a1d17b432778a; #760, #768, #777",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. Template records objective/contract scope, dependency disposition, exact gate/head or pending evidence. Actual PRs combine scope and test/limit evidence. Not all integration PRs demonstrate directly verifiable complete acceptance/rollback; no mandatory new fields. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
+          "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
+          "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
       "nextAction": "Reuse PR body as evidence; check complete contract/condition and rollback where relevant in normal integration review, not a separate administrative receipt."
@@ -2529,6 +2534,11 @@
           "source": "ADR 0002 repository operations; D01–D04; exact-head #779 gate set",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. ADR requires exact head, bounded scope, re-observation before apply and independent readback. #779 exact head passed 16 returned workflows; #512 demonstrates base-relative scope and gates. Effective required-check/protection access and all integration preflights remain unproven. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
+          "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
+          "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
       "nextAction": "Confirm effective required checks/protection when authorized; keep exact-ref, scope, applicable gate and authorization checks. Do not treat green advisory runs as full preflight."
@@ -2566,6 +2576,11 @@
           "source": "Product PR #1105; Netlify production deploy 6b28c1d0c685c0ee97dc7267",
           "sha": "b1e32add0a33e13aa15a01ff7a49fa7f899c65e6",
           "detail": "PR #1105 integrated selective public editorial and CTA sources into main. Head c3880f78090ef15af39525665ae2e3b1b0745515 passed 19 checks and 4 skips; preview succeeded. Production READY at this commit. Public HTTP readback matched catalog, landing CSS/JS and how-it-works JS Git bytes. Four generated HTML outputs match previous visible content after cache-version normalization. 62 local Chromium cases and 10 source-authority tests passed."
+        },
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
+          "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
+          "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
       "nextAction": "Use destination-specific source and consumer checks already applicable; reconcile exceptions only in normal delivery. Keep release/deploy evidence distinct."
@@ -8748,6 +8763,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1286",
           "sha": "10adfbcc4634e8b5abbc1df9fe8b8f901a66deb5",
           "detail": "PR #1286 integrada em main. Netlify produ\u00e7\u00e3o 6b2abb4e831079c177a73eef READY no SHA integrado. Leitura p\u00fablica de admin/admin.js e admin/admin.css id\u00eantica aos blobs promovidos. Gates de PR passaram com estados neutros e um skip; a publica\u00e7\u00e3o n\u00e3o comprova sess\u00e3o Buyer."
+        },
+        {
+          "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
+          "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
+          "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
       "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
