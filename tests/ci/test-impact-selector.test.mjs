@@ -1017,3 +1017,10 @@ test('the shared scene regression test selects its actual consumer contracts', (
   assert(workflow.includes("'app/viewer/**'"));
   assert(workflow.includes('app/viewer/scene-adapters.test.mjs'));
 });
+
+test('keyboard lifecycle regressions select the Configurator keyboard contract', () => {
+  const selection = selectBundles(['tests/ci/keyboard-shortcut-lifecycle.test.cjs'], map);
+  assert.deepEqual(ids(selection), ['configurator-keyboard']);
+  assert.equal(selection.fallback.enabled, false);
+  assert(selection.selectedBundles[0].execution[0].commands.includes('node --test tests/ci/keyboard-shortcut-lifecycle.test.cjs'));
+});

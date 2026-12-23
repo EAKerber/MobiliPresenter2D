@@ -199,6 +199,32 @@ async function saveKeyboardFailure(error) {
   await page.keyboard.press('Space');
   assert.equal(await page.locator('#moduleList .module-card.is-selected [data-module-toggle]').isChecked(), initialChecked, 'Space toggles the current module back');
 
+  // A focused editor owns Escape, even when module details are open.
+  await page.evaluate(() => {
+    const input = document.createElement('input');
+    input.id = 'keyboardEscapeFixture';
+    document.querySelector('#moduleDetail').append(input);
+    input.focus();
+  });
+  try {
+    await page.keyboard.press('Escape');
+    assert.equal(await page.evaluate(() => document.body.classList.contains('has-module-detail')), true,
+      'Escape in an editor must not close module details');
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'keyboardEscapeFixture',
+      'Escape preserves the editor focus');
+  } finally {
+    await page.evaluate(() => document.getElementById('keyboardEscapeFixture')?.remove());
+  }
+
+  // The private navigation menu owns Escape before the underlying detail.
+  const menuToggle = page.locator('[data-private-menu-toggle]');
+  await menuToggle.click();
+  assert.equal(await menuToggle.getAttribute('aria-expanded'), 'true');
+  await page.keyboard.press('Escape');
+  assert.equal(await menuToggle.getAttribute('aria-expanded'), 'false');
+  assert.equal(await page.evaluate(() => document.body.classList.contains('has-module-detail')), true,
+    'closing the menu must preserve module details');
+
   await page.keyboard.press('Escape');
   await page.waitForFunction(() => !document.body.classList.contains('has-module-detail'));
   assert.equal(await selectedNumber(), null, 'Escape closes module details');

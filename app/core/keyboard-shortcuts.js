@@ -539,7 +539,7 @@
     if (event.defaultPrevented || event.metaKey || event.altKey) return;
 
     if (event.key === "Escape") {
-      if (closeModuleDetail()) event.preventDefault();
+      if (!isTextEntryTarget(event.target) && !document.querySelector("[data-private-menu]:not([hidden])") && closeModuleDetail()) event.preventDefault();
       clearNumericBuffer();
       return;
     }
