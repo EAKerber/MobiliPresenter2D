@@ -15,7 +15,8 @@ function harness(theme) {
   const elements = new Map();
   function element() {
     return {
-      hidden: false, disabled: false, textContent: "", children: [], listeners: {},
+      hidden: false, disabled: false, textContent: "", children: [], listeners: {}, attributes: {},
+      setAttribute(name, value) { this.attributes[name] = String(value); },
       replaceChildren(...children) { this.children = children; this.textContent = ""; },
       append(...children) { this.children.push(...children); },
       addEventListener(event, callback) { this.listeners[event] = callback; },
@@ -53,6 +54,32 @@ function harness(theme) {
 const admin = { roles: ["admin"] };
 const grant = (email) => ({ id: email, recipient_email: email, expires_at: "2099-01-01T00:00:00Z" });
 function recipient(h) { return h.byId("grantList").children[0]?.children[0]?.children[0]?.textContent; }
+
+test("failed refresh retains the last list, marks it stale and prevents revocation until recovery", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, [grant("buyer@example.test")]);
+  await tick();
+  const revoke = h.byId("grantList").children[0].children[1];
+  void h.byId("refreshButton").listeners.click();
+  assert.equal(recipient(h), "buyer@example.test");
+  assert.equal(revoke.disabled, true);
+  assert.equal(h.byId("grantList").attributes["aria-busy"], "true");
+  assert.match(h.byId("grantsRefreshStatus").textContent, /Carregando/);
+  h.requests[1].reject(new Error("private transport detail"));
+  await tick();
+  assert.equal(recipient(h), "buyer@example.test");
+  assert.match(h.byId("grantsLoadStatus").textContent, /desatualizada/);
+  assert.equal(h.byId("grantList").attributes["aria-busy"], "false");
+  await revoke.listeners.click();
+  assert.equal(h.requests.length, 2);
+  void h.byId("refreshButton").listeners.click();
+  h.respond(2, [grant("updated@example.test")]);
+  await tick();
+  assert.equal(recipient(h), "updated@example.test");
+  assert.equal(h.byId("grantList").children[0].children[1].disabled, false);
+  assert.equal(h.byId("grantsLoadStatus").textContent, "");
+});
 
 test("an obsolete initial identity cannot reopen the manager after logout", async () => {
   const h = harness();

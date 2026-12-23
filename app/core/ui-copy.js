@@ -50,6 +50,8 @@
       revoke: "Revogar",
       revokeFailed: "Não foi possível revogar agora. Tente novamente.",
       loadFailed: "Não foi possível carregar os acessos. Verifique a configuração do serviço.",
+      loading: "Carregando acessos…",
+      refreshFailed: "Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.",
       signingIn: "Entrando…",
       loginFailed: "Não foi possível entrar. Confira seus dados e tente novamente.",
       sending: "Enviando…",
