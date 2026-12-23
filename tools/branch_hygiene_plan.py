@@ -223,7 +223,7 @@ def discovery_report(plan: dict[str, Any], facts: dict[str, Any]) -> dict[str, A
                       if f.get("exactHead") is True and f.get("headSha") == sha
                       and f.get("merged") is True and f.get("base") == plan["controlBranch"]
                       and all(f.get(k) is True for k in ("mergeReachable", "treeEqual",
-                              "singleParent", "originalBaseReachable"))
+                              "singleParent"))
                       and "squashMerge" in f), None)
         if entry["protections"]:
             state = "preserve"
