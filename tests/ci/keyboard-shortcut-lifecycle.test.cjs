@@ -5,7 +5,7 @@ const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-function fixture(withDetail = false) {
+function fixture(withDetail = false, menuOpen = false) {
   const documentEvents = new Map(), windowEvents = new Map(), timers = new Map(), clicks = [];
   class Element {
     closest(selector) { return selector === "textarea, select" ? this : null; }
@@ -18,7 +18,8 @@ function fixture(withDetail = false) {
     body: { classList: { contains: () => withDetail } },
     addEventListener: (name, callback) => documentEvents.set(name, callback),
     getElementById: () => null,
-    querySelector: selector => selector === "#moduleDetail [data-close-module-detail]" && withDetail
+    querySelector: selector => selector === "[data-private-menu]:not([hidden])" && menuOpen ? {}
+      : selector === "#moduleDetail [data-close-module-detail]" && withDetail
       ? Object.assign(new Element(), { hidden: false, getClientRects: () => [1], click: () => clicks.push("close") }) : null,
     querySelectorAll: selector => selector === "#moduleList [data-select-entity]" ? buttons : []
   };
@@ -91,4 +92,12 @@ test("Escape belongs to an active text field and closes detail only outside it",
   f.documentEvents.get("keydown")({ key: "Escape", preventDefault() { prevented = true; } });
   assert.deepEqual(f.clicks, ["close"]);
   assert.equal(prevented, true);
+});
+
+test("an open navigation menu owns Escape before module details", () => {
+  const f = fixture(true, true);
+  let prevented = false;
+  f.documentEvents.get("keydown")({ key: "Escape", preventDefault() { prevented = true; } });
+  assert.deepEqual(f.clicks, []);
+  assert.equal(prevented, false);
 });
