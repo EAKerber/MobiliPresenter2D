@@ -1220,8 +1220,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     baseboardAvailabilityNote: "A disponibilidade do serviço de rodapé é controlada separadamente na etapa; pedra e rodapé compartilham o material escolhido.",
     lastMaterialValidation: "Mantenha pelo menos um material nesta opção.",
     lastHandleAvailabilityValidation: "Mantenha pelo menos um puxador disponível.",
-    availableCountSuffix: "disponível(is)",
-    selectedCountSuffix: "selecionado(s)",
+    availableCount: { one: "disponível", other: "disponíveis" },
+    selectedCount: { one: "selecionado", other: "selecionados" },
     createPrompt: "Nome da nova cor ou textura",
     createDefault: "Novo material",
     baseColor: "Cor base",
@@ -1287,11 +1287,13 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok((await targetCard.locator('label:has(select[data-initial-finish])').textContent()).startsWith(materialStateCopy.initialColorLabel), "initial color field label comes from the catalog");
   assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialColorLabel, exact: true }).count(), 1, "initial color selection exposes its distinct accessible name");
   const frontSelectionSummary = await targetCard.locator(".multi-picker > summary").textContent();
-  assert.ok(frontSelectionSummary.startsWith(`${materialStateCopy.frontMaterialsLabel} · `) && frontSelectionSummary.endsWith(` ${materialStateCopy.selectedCountSuffix}`), "front-material selection count uses catalog copy");
+  const selectedCount = Number(frontSelectionSummary.split(" · ").at(-1).split(" ")[0]);
+  assert.equal(frontSelectionSummary, `${materialStateCopy.frontMaterialsLabel} · ${selectedCount} ${materialStateCopy.selectedCount[selectedCount === 1 ? "one" : "other"]}`, "front-material selection count uses catalog copy");
   await page.locator("#materialTargetPager button").last().click();
   assert.equal(await targetCard.locator("h2").textContent(), `${materialStateCopy.stoneTarget} · ${materialStateCopy.validOptionsSuffix}`, "stone group heading is composed from catalog copy");
   const stoneAvailabilityHeading = await targetCard.locator(".material-availability-list h3").textContent();
-  assert.ok(stoneAvailabilityHeading.startsWith(`${materialStateCopy.stoneAvailabilityHeading} · `) && stoneAvailabilityHeading.endsWith(` ${materialStateCopy.availableCountSuffix}`), "stone availability count uses catalog copy");
+  const availableCount = Number(stoneAvailabilityHeading.split(" · ").at(-1).split(" ")[0]);
+  assert.equal(stoneAvailabilityHeading, `${materialStateCopy.stoneAvailabilityHeading} · ${availableCount} ${materialStateCopy.availableCount[availableCount === 1 ? "one" : "other"]}`, "stone availability count uses catalog copy");
   await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material="stone-all"]', "stone material availability option");
   assert.ok((await targetCard.locator('label:has(select[data-initial-stone])').textContent()).startsWith(materialStateCopy.initialStoneLabel), "initial stone field label comes from the catalog");
   assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialStoneLabel, exact: true }).count(), 1, "initial stone selection exposes its distinct accessible name");

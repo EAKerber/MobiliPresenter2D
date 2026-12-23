@@ -747,7 +747,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "f4815568bca6332ef9f253fa4d5903cb482003b9"
+          "blobSha": "249e4a4cb7d28548b98ac5793123ad76c162c679"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -816,7 +816,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "29a68aed74023eea572022a91076c442243f3016"
+          "blobSha": "fa3405cbcd5bcd084336f6a749b3e6647b1153d4"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -929,7 +929,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1016,7 +1016,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+              "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
             },
             {
               "role": "Published projection contract",
@@ -1115,7 +1115,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
         },
         {
           "path": "app/access/index.html",
@@ -1202,7 +1202,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+              "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1241,7 +1241,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "f4815568bca6332ef9f253fa4d5903cb482003b9"
+          "blobSha": "249e4a4cb7d28548b98ac5793123ad76c162c679"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1295,7 +1295,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
         }
       ],
       "tests": [
@@ -1413,7 +1413,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+          "blobSha": "e734564dfc48e9190774092dc4dc5b48819121a9"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1425,7 +1425,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "f4815568bca6332ef9f253fa4d5903cb482003b9"
+          "blobSha": "249e4a4cb7d28548b98ac5793123ad76c162c679"
         },
         {
           "path": "app/core/scene-component.js",
@@ -1874,7 +1874,7 @@
         "app/admin/admin.js": "8b7368ea36a3ee245a7a36e71bd405203b551cec"
       },
       "currentPins": {
-        "app/admin/admin.js": "1f9aa468992bc39bece0fb42ac13f82f14b09c99"
+        "app/admin/admin.js": "e734564dfc48e9190774092dc4dc5b48819121a9"
       },
       "sourceCommit": "94e728111523569f82f75550cd4fa84386a382ca",
       "validation": "All 1085 occurrence identities remain unchanged; 13 reviewed overlays and Admin feedback tests pass."
@@ -1990,8 +1990,8 @@
       "currentPins": {
         "app/app.js": "0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049",
         "app/config/index.html": "7db6344408b2b9d6d325f783a16e2112ade59e2e",
-        "app/core/ui-copy.js": "f4815568bca6332ef9f253fa4d5903cb482003b9",
-        "architecture/generated/primary-pages.manifest.json": "29a68aed74023eea572022a91076c442243f3016"
+        "app/core/ui-copy.js": "249e4a4cb7d28548b98ac5793123ad76c162c679",
+        "architecture/generated/primary-pages.manifest.json": "fa3405cbcd5bcd084336f6a749b3e6647b1153d4"
       },
       "sourceCommit": "b4d271a4b7ef05418b2e96cf291a21638bcbd8e9",
       "validation": "Configurator copy and scene fallback tests, reviewed occurrence validation and primary-page compilation pass."

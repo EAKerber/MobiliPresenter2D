@@ -1144,7 +1144,7 @@ function renderMaterialGroups() {
 
 function appendMaterialAvailabilityList(container, label, materials, selectedIds, targetId) {
   const section = document.createElement("section"); section.className = "material-availability-list";
-  const heading = document.createElement("h3"); heading.textContent = `${label} · ${selectedIds.length} ${materialAvailabilityCopy.availableCountSuffix}`;
+  const heading = document.createElement("h3"); heading.textContent = `${label} · ${materialCountLabel(selectedIds.length, materialAvailabilityCopy.availableCount)}`;
   const options = materials.slice().sort((left, right) => left.label.localeCompare(right.label, "pt-BR"));
   const pages = Math.max(1, Math.ceil(options.length / MATERIALS_PER_PAGE));
   materialAvailabilityPage = Math.min(materialAvailabilityPage, pages - 1);
@@ -1164,7 +1164,7 @@ function appendMaterialAvailabilityList(container, label, materials, selectedIds
 
 function makeMaterialCheckboxDropdown(label, options, selectedIds, targetId) {
   const details = document.createElement("details"); details.className = "multi-picker";
-  const summary = document.createElement("summary"); summary.textContent = `${label} · ${selectedIds.length} ${materialAvailabilityCopy.selectedCountSuffix}`; details.append(summary);
+  const summary = document.createElement("summary"); summary.textContent = `${label} · ${materialCountLabel(selectedIds.length, materialAvailabilityCopy.selectedCount)}`; details.append(summary);
   const list = document.createElement("div"); list.className = "multi-picker__list";
   options.forEach(([id, name, color, texture]) => {
     const option = document.createElement("label"); option.className = "multi-picker__option";
@@ -2622,4 +2622,8 @@ function adminLoadErrorMessage(error) {
   }
   const messages = [adminLoadCopy.configurationLoadFailure, adminLoadCopy.configurationNotPublished, publicationCopy.publicationOutcomeUnknown, publicationCopy.publishConflict];
   return messages.includes(error?.message) ? error.message : adminLoadCopy.adminDataLoadFallback;
+}
+
+function materialCountLabel(count, forms) {
+  return `${count} ${count === 1 ? forms.one : forms.other}`;
 }
