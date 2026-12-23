@@ -2384,7 +2384,7 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "done",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -2399,6 +2399,11 @@
           "source": "Selective main browser evidence guard; tests/ci/browser-setup-contract.test.cjs",
           "sha": "8f089a93aa517a1131c70e7fae5430c93e93825c",
           "detail": "Recovered the main contract for explicit visual-review dispatch, fixture cleanup on failure and the resolved mobile glass URL. The existing development impact gate now executes and watches the contract. Seven local tests passed; other divergent paths remain under review."
+        },
+        {
+          "source": "tools/m2d_ops/pilot-v5-notes.json; tools/m2d_ops/tests/test_ops.py",
+          "sha": "2e6c286674d7a2be46aeeaf7825a1da1296f7e6a",
+          "detail": "O grafo consultivo agora declara as dependências formais GIT-003/004 → GIT-005 → GIT-006. A validação M2D no snapshot f6733128 confirmou 125 IDs, pin do plano e ausência de ciclos ou arestas inválidas. As fatias locais independentes permanecem revisáveis. A classificação integral de divergência ainda está parcial."
         }
       ],
       "nextAction": "Use existing graph on relevant real dependencies; complete the critical-path and independent-package dispositions from GIT-003/004. No new graph engine or mechanical per-PR bookkeeping."
@@ -2411,7 +2416,7 @@
       "priority": "P0",
       "planState": "not_started",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "done",
       "development": "partial",
       "main": "unknown",
       "technicalValidation": "partial",
@@ -2421,6 +2426,11 @@
           "source": "D01–D04 policy; existing PR template and PRs #755/#760",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
           "detail": "Authority: exact v0.9 DoD excerpts from Product M2D observation artifact 15577567518 (run 46826469925, ZIP SHA-256 3d73547fea17773eca5d41ba86a3ecdf54f68bc6e29b587a03bf57ee63942a63, plan blob 59bb530b14172eb9772b9f89bb62272173f4381c, planPinMatches=true, observation seal independently recomputed). Product audit base 90467a04c938aea5aefbec25cce875f0db2c81e7; main 7ed8afca55270793ba2e1efc1c29226c86624706. D01 requires incremental gated integration; #755/#760 independently deliver shared scene structure and label geometry with tests and explicit consumer skins. The README records the existing minimum cohesive-unit rule; full package boundaries and DAG coverage still depend on GIT-005. This is governance/test-method evidence; product publication approval is not applicable to this ID disposition."
+        },
+        {
+          "source": "tools/m2d_ops/pilot-v5-notes.json; tools/m2d_ops/tests/test_ops.py",
+          "sha": "2e6c286674d7a2be46aeeaf7825a1da1296f7e6a",
+          "detail": "A proposta de unidade de integração na ferramenta existente registra objetivo, contrato, consumidores, verificações, rollback e destino. A #1318 exemplifica um pacote coeso com inventário e testes. O teste do grafo e os 44 testes M2D locais passaram. A conclusão global depende da reconciliação GIT-005."
         }
       ],
       "nextAction": "Use current coherent delivery units; close remaining package boundary/dependency coverage through GIT-005 without creating a new package register."
