@@ -46,6 +46,7 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
       - 'app/styles.css'
       - 'tests/keyboard-browser.cjs'
+      - 'tests/ci/keyboard-shortcut-lifecycle.test.cjs'
       - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/assert-local-v5-url.cjs'
       - 'tests/ci/config-target-preflight.cjs'
@@ -99,6 +100,7 @@ on:
       - 'tests/ci/browser-setup-contract.test.cjs'
       - 'app/styles.css'
       - 'tests/keyboard-browser.cjs'
+      - 'tests/ci/keyboard-shortcut-lifecycle.test.cjs'
       - 'tests/ci/ux04-geometry-focus-v5.cjs'
       - 'tests/ci/assert-local-v5-url.cjs'
       - 'tests/ci/config-target-preflight.cjs'
@@ -141,6 +143,8 @@ jobs:
           fi
       - name: Verify keyboard resource triggers
         run: node --test tests/ci/browser-setup-contract.test.cjs
+      - name: Verify keyboard interruption and focus lifecycle
+        run: node --test tests/ci/keyboard-shortcut-lifecycle.test.cjs
       - name: Install browser test tooling
         run: |
           npm install --prefix /tmp/keyboard-browser-tools --no-audit --no-fund playwright@1.62.1
