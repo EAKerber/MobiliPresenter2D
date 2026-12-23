@@ -226,6 +226,13 @@ class RuntimeProofTests(unittest.TestCase):
         self.assertEqual(report["proof"], "SQUASH_TREE_IDENTICAL")
         self.assertEqual(report["treeSha"], TREE)
 
+    def test_identical_tree_with_diverged_parent_passes(self):
+        def diverged(args, **kwargs):
+            if args[:3] == ["git", "merge-base", "--is-ancestor"] and args[-1] == HEAD:
+                return SimpleNamespace(stdout="", returncode=1)
+            return git_result(args, **kwargs)
+        self.assertEqual(self.check(git=diverged)["proof"], "SQUASH_TREE_IDENTICAL")
+
     def test_explicit_merge_commit_alias_passes_only_at_exact_merge_sha(self):
         alias = {
             "branch": NAME,

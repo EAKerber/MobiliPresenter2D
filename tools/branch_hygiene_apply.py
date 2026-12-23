@@ -208,10 +208,12 @@ def verify_squash_merge(repository: str, token: str, entry: dict,
             or not re.fullmatch(r"[0-9a-f]{40}", original_tree)
             or not re.fullmatch(r"[0-9a-f]{40}", merged_tree)):
         raise RuntimeError("SQUASH_TREE_MISMATCH:" + name)
-    if original_base_present:
-        if original_tree != merged_tree:
-            raise RuntimeError("SQUASH_TREE_MISMATCH:" + name)
+    if original_tree == merged_tree:
+        # Exact content identity also proves preservation when the squash
+        # parent is not an ancestor of the original PR head.
         preservation = {"proof": "SQUASH_TREE_IDENTICAL"}
+    elif original_base_present:
+        raise RuntimeError("SQUASH_TREE_MISMATCH:" + name)
     else:
         preservation = verify_squash_delta(head_sha, merge_parents[1], merge_sha)
 
