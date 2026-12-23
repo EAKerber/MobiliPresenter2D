@@ -744,9 +744,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     newStageTypeLabel: "Tipo da nova etapa",
     newStageTypes: { custom: "Personalizada", finishes: "Acabamentos", services: "Serviços" },
     addStage: "Adicionar etapa",
-    newStagePrompt: "Nome da nova etapa",
+    newStagePrompt: "Nome da nova etapa", newStageDefaults: { custom: "Nova etapa", finishes: "Acabamentos", services: "Serviços" },
     newSectionPrompt: "Nome da nova seção",
-    newGroupPrompt: "Nome do novo grupo",
+    newGroupPrompt: "Nome do novo grupo", newGroupDefault: "Novo grupo",
     stageLimitValidation: "O limite é {limit} etapas.",
     moveUpAriaLabel: "Mover {item} para cima",
     moveDownAriaLabel: "Mover {item} para baixo",
@@ -919,6 +919,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.locator("#stageKindInput").selectOption("custom");
   page.once("dialog", (dialog) => {
     assert.equal(dialog.message(), hierarchyEditorCopy.newStagePrompt, "new stage prompt comes from the copy catalog");
+    assert.equal(dialog.defaultValue(), hierarchyEditorCopy.newStageDefaults.custom, "new stage suggestion comes from the catalog");
     dialog.accept("Etapa vazia");
   });
   await page.locator("#addStageButton").click();
