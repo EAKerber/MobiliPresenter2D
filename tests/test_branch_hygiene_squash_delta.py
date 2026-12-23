@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from branch_hygiene_apply import verify_squash_delta, verify_squash_merge
+from branch_hygiene_apply import verify_squash_delta, verify_squash_merge, verify_squash_replay
 
 
 class ConcurrentSquashTests(unittest.TestCase):
@@ -117,6 +117,54 @@ class ConcurrentSquashTests(unittest.TestCase):
         self.assertEqual(result["proof"], "SQUASH_DELTA_PRESERVED")
         self.assertEqual(result["mergedTreeSha"],
                          self.git("rev-parse", self.merged + "^{tree}"))
+
+    def test_overlapping_file_clean_replay_and_runtime_proof(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        lines = [f"line {i}\n" for i in range(30)]
+        self.put("shared.txt", "".join(lines).encode())
+        base = self.commit("shared base")
+        self.git("checkout", "-qb", "shared-candidate")
+        candidate = lines.copy()
+        candidate[0] = "candidate change\n"
+        self.put("shared.txt", "".join(candidate).encode())
+        head = self.commit("candidate change")
+        self.git("checkout", "-q", "--detach", base)
+        control = lines.copy()
+        control[-1] = "control change\n"
+        self.put("shared.txt", "".join(control).encode())
+        parent = self.commit("control change")
+        self.git("merge", "--squash", "shared-candidate")
+        merged = self.commit("shared squash")
+        before_index = self.git("write-tree")
+        before_status = self.git("status", "--porcelain")
+        with self.assertRaisesRegex(RuntimeError, "overlapping-delta"):
+            verify_squash_delta(head, parent, merged)
+        result = verify_squash_replay(head, parent, merged)
+        self.assertEqual(result["proof"], "SQUASH_REPLAY_IDENTICAL")
+        repo, branch = "fixture/repo", "shared-candidate"
+        entry = {"branch": branch, "sha": head,
+                 "treeSha": self.git("rev-parse", head + "^{tree}"),
+                 "squashMerge": {"pullRequest": 2, "mergeCommit": merged}}
+        payload = {"state": "closed", "merged_at": "fixture",
+                   "merge_commit_sha": merged,
+                   "head": {"ref": branch, "sha": head, "repo": {"full_name": repo}},
+                   "base": {"ref": "main", "repo": {"full_name": repo}}}
+        with patch("branch_hygiene_apply.api_get", return_value=payload):
+            verified = verify_squash_merge(repo, "fixture", entry, merged)
+        self.assertEqual(verified["proof"], "SQUASH_REPLAY_IDENTICAL")
+        self.assertEqual(self.git("write-tree"), before_index)
+        self.assertEqual(self.git("status", "--porcelain"), before_status)
+        self.put("extra.txt", b"unexpected")
+        self.git("add", "extra.txt")
+        with self.assertRaisesRegex(RuntimeError, "replay-tree"):
+            verify_squash_replay(head, parent, self.git("write-tree"))
+
+    def test_replay_rejects_conflicting_changes(self):
+        self.git("checkout", "-q", "--detach", self.base)
+        self.put("modify.txt", b"conflicting control")
+        parent = self.commit("conflict")
+        with self.assertRaisesRegex(RuntimeError, "replay-apply"):
+            verify_squash_replay(self.head, parent, self.merged)
 
     def test_runtime_rejects_unintegrated_merge(self):
         repo = "fixture/repo"

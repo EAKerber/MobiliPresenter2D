@@ -10,6 +10,7 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 from branch_hygiene_observe import observe, api_get, paginate
@@ -148,6 +149,51 @@ def verify_squash_delta(head: str, parent: str, merged: str) -> dict:
     }
 
 
+def verify_squash_replay(head: str, parent: str, merged: str) -> dict:
+    """Replay the exact PR delta on the squash parent in a disposable index.
+
+    Accept only a clean replay whose complete Git tree equals the merge tree.
+    No checkout, branch update, or working-tree index modification is involved.
+    """
+    with tempfile.TemporaryDirectory(prefix="m2d-squash-proof-") as directory:
+        env = dict((key, value) for key, value in os.environ.items()
+                   if not key.startswith("GIT_CONFIG_") and key not in {
+                       "GIT_DIR", "GIT_WORK_TREE", "GIT_COMMON_DIR", "GIT_EXTERNAL_DIFF", "GIT_DIFF_OPTS"
+                   })
+        env.update(GIT_INDEX_FILE=str(Path(directory) / "index"),
+                   GIT_NO_REPLACE_OBJECTS="1", GIT_NO_LAZY_FETCH="1",
+                   GIT_OPTIONAL_LOCKS="0", GIT_TERMINAL_PROMPT="0",
+                   GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull, GIT_ATTR_NOSYSTEM="1")
+
+        def git(*args: str, data: bytes | None = None) -> bytes:
+            proc = subprocess.run(["git", *args], input=data, capture_output=True,
+                                  check=False, env=env)
+            if proc.returncode:
+                raise RuntimeError("SQUASH_TREE_MISMATCH:replay-" + args[0])
+            return proc.stdout.strip() if args[0] != "diff" else proc.stdout
+
+        if git("rev-parse", "--is-shallow-repository") != b"false":
+            raise RuntimeError("SQUASH_TREE_MISMATCH:replay-shallow")
+        bases = git("merge-base", "--all", head, parent).splitlines()
+        if len(bases) != 1 or not re.fullmatch(rb"[0-9a-f]{40}", bases[0]):
+            raise RuntimeError("SQUASH_TREE_MISMATCH:replay-base")
+        base = bases[0].decode("ascii")
+        if base == head:
+            raise RuntimeError("SQUASH_TREE_MISMATCH:replay-empty")
+        delta = git("diff", "--binary", "--full-index", "--no-renames",
+                    "--no-ext-diff", "--no-textconv", base, head)
+        if not delta:
+            raise RuntimeError("SQUASH_TREE_MISMATCH:replay-empty")
+        git("read-tree", parent)
+        git("apply", "--cached", "--3way", "--whitespace=nowarn", data=delta)
+        replay_tree = git("write-tree")
+        merged_tree = git("rev-parse", merged + "^{tree}")
+        if replay_tree != merged_tree:
+            raise RuntimeError("SQUASH_TREE_MISMATCH:replay-tree")
+        return {"proof": "SQUASH_REPLAY_IDENTICAL", "commonBase": base,
+                "squashParent": parent, "replayedTree": replay_tree.decode("ascii")}
+
+
 def verify_squash_merge(repository: str, token: str, entry: dict,
                         control_sha: str, control_branch: str = "main") -> dict | None:
     """Verify an opt-in squash proof against real PR metadata and Git objects.
@@ -198,12 +244,17 @@ def verify_squash_merge(repository: str, token: str, entry: dict,
             or not re.fullmatch(r"[0-9a-f]{40}", original_tree)
             or not re.fullmatch(r"[0-9a-f]{40}", merged_tree)):
         raise RuntimeError("SQUASH_TREE_MISMATCH:" + name)
-    if original_base_present:
-        if original_tree != merged_tree:
-            raise RuntimeError("SQUASH_TREE_MISMATCH:" + name)
+    if original_tree == merged_tree:
         preservation = {"proof": "SQUASH_TREE_IDENTICAL"}
+    elif original_base_present:
+        preservation = verify_squash_replay(head_sha, merge_parents[1], merge_sha)
     else:
-        preservation = verify_squash_delta(head_sha, merge_parents[1], merge_sha)
+        try:
+            preservation = verify_squash_delta(head_sha, merge_parents[1], merge_sha)
+        except RuntimeError as error:
+            if not str(error).startswith("SQUASH_TREE_MISMATCH:"):
+                raise
+            preservation = verify_squash_replay(head_sha, merge_parents[1], merge_sha)
 
     verify_no_workflow_dependency(name)
     return {
