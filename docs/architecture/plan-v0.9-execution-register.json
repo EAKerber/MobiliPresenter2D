@@ -1673,6 +1673,11 @@
           "source": "Admin hierarchy validation feedback and native V5 browser save",
           "sha": "3691eb72217cbac115a058a40a0c9ee1b1c76853",
           "detail": "Invalid hierarchy edits and publication now use the existing bounded UI message instead of raw validator diagnostics. Local browser checks invalid dependencies and events without PUT; the feedback tests and ten pinned ARC-13 overlays passed. Hosted exact-head validation remains separate."
+        },
+        {
+          "source": "tools/ci/tst-004-public-navigation-crosswalk.json",
+          "sha": "d0088cb605369e2f1336c909eb0548f283e38ded",
+          "detail": "O vínculo TST-004 agora inclui a interação de tela cheia integrada na #1322, restrita à rota de desenvolvimento e ao teste local de teclado e estado. O teste de rotas valida a origem exata em development. Homologação assistiva e promoção a main continuam independentes."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -1893,6 +1898,11 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "eb457bd52aeb47509826c92b0198f542e5545625",
           "detail": "O teste de ciclo dos atalhos agora seleciona o bundle Configurador existente sem fallback global. Cinquenta e seis testes locais do seletor e teclado passaram. Gates obrigatórios continuam independentes."
+        },
+        {
+          "source": "tools/ci/tst-004-public-navigation-crosswalk.json",
+          "sha": "d0088cb605369e2f1336c909eb0548f283e38ded",
+          "detail": "O vínculo TST-004 agora inclui a interação de tela cheia integrada na #1322, restrita à rota de desenvolvimento e ao teste local de teclado e estado. O teste de rotas valida a origem exata em development. Homologação assistiva e promoção a main continuam independentes."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
