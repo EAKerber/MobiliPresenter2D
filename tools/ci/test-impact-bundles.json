@@ -821,6 +821,7 @@
         "app/styles.css",
         "app/core/keyboard-shortcuts.js",
         "app/core/ui-copy.js",
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
         "tests/keyboard-browser.cjs",
         "tests/ci/ux04-geometry-focus-v5.cjs",
         "app/core/browser-compat.js",
@@ -840,6 +841,7 @@
           "workflow": ".github/workflows/keyboard-browser.yml",
           "scope": "pull_request on any base and push on main for matching paths; local synthetic V5",
           "commands": [
+            "node --test tests/ci/keyboard-shortcut-lifecycle.test.cjs",
             "node tests/keyboard-browser.cjs /tmp/keyboard-browser-review",
             "FLOW_LAYOUT_URL=\"$KEYBOARD_BROWSER_URL\" node tests/ci/ux04-geometry-focus-v5.cjs /tmp/ux04-geometry-focus"
           ],
