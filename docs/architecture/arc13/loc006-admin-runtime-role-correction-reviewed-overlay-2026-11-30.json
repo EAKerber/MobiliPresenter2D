@@ -31,8 +31,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "e734564dfc48e9190774092dc4dc5b48819121a9",
-      "sha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad"
+      "gitBlob": "03183690bea180aa56d4e393c83b37a1fa6addee",
+      "sha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111"
     }
   },
   "taxonomy": [
@@ -47,7 +47,7 @@
       "id": "ef046e99298a06e8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad",
+        "sourceSha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111",
         "line": 1235,
         "column": 21,
         "sink": "call:createTextNode",
@@ -67,7 +67,7 @@
       "id": "dc4b8de2da229d00",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad",
+        "sourceSha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111",
         "line": 1099,
         "column": 33,
         "sink": "call:createTextNode",
@@ -87,7 +87,7 @@
       "id": "2f8b0162f07702b6",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad",
+        "sourceSha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111",
         "line": 1118,
         "column": 49,
         "sink": "property:textContent",
@@ -256,6 +256,20 @@
       },
       "selectedCount": 3,
       "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "e734564dfc48e9190774092dc4dc5b48819121a9",
+        "sha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad"
+      },
+      "current": {
+        "gitBlob": "03183690bea180aa56d4e393c83b37a1fa6addee",
+        "sha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111"
+      },
+      "selectedCount": 3,
+      "scope": "Valores iniciais de etapa e grupo usam o catálogo; rótulos de seção continuam autorais. Demais ocorrências preservadas por posição e expressão.",
       "mappedIds": []
     }
   ],
