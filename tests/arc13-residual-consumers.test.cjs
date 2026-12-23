@@ -5,6 +5,37 @@ const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 
+test("Viewer overview and details keep authored values literal and interface labels separate", () => {
+  const vm = require("node:vm");
+  const source = fs.readFileSync(path.join(root, "app/viewer/viewer.js"), "utf8");
+  const slice = (start, end) => {
+    const a = source.indexOf("  function " + start + "("), b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a);
+    return source.slice(a, b);
+  };
+  const node = tag => ({ tag, children: [], textContent: "", classList: { toggle() {} },
+    append(...items) { this.children.push(...items); }, replaceChildren() { this.children = []; },
+    set innerHTML(_) { throw Error("HTML interpretation is forbidden"); } });
+  const ctx = { document: { createElement: node }, Intl,
+    viewerText: (_key, fallback) => fallback, detailHeadingsCopy: { components: "Componentes" },
+    data: { detailLayout: [{ id: "components", source: "components", placeholder: "icon.svg" }] } };
+  const detailsStart = source.indexOf("  function renderDetails("), detailsEnd = source.indexOf("  renderers.set(", detailsStart);
+  assert.ok(detailsStart >= 0 && detailsEnd > detailsStart);
+  vm.runInNewContext(slice("element", "renderViews") + source.slice(detailsStart, detailsEnd)
+    + "; Object.assign(globalThis, {renderOverview, renderDetails});", ctx);
+  const text = "<img src=x onerror=alert(1)>";
+  const module = { category: "Aéreo", number: "01", title: text, description: text,
+    benefits: [text], components: [text], dimensionLabel: "600 mm", basePriceCents: 100 };
+  const overview = node("div");
+  ctx.renderOverview(overview, module);
+  assert.equal(overview.children[1].textContent, text);
+  assert.equal(overview.children[2].children[0].textContent, text);
+  const grid = node("div"), target = { querySelector: () => grid };
+  ctx.renderDetails(target, module);
+  assert.equal(grid.children[0].children[0].textContent, "Componentes");
+  assert.equal(grid.children[0].children[1].children[0].children[1].textContent, text);
+});
+
 test("Admin material counts agree with zero, one and multiple selections", () => {
   const vm = require("node:vm");
   const source = fs.readFileSync(path.join(root, "app/admin/admin.js"), "utf8");
