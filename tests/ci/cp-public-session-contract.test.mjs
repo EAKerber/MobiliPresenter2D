@@ -49,3 +49,11 @@ test("current grant redemption/lookup remains transactionally scoped and revocat
  for(const s of ["FOR UPDATE","BEGIN","COMMIT","ROLLBACK","g.revoked_at IS NULL","s.revoked_at IS NULL","g.scope = $2","expires_at > now()"])
    assert.ok(currentSql.includes(s),s);
 });
+
+test("redemption rechecks expiry against wall time after acquiring the grant lock",()=>{
+ const update=currentSql.match(/UPDATE access_control\.access_grants\s+SET redeemed_at[\s\S]*?RETURNING expires_at/);
+ assert.ok(update,"redemption update");
+ assert.match(update[0],/SET redeemed_at = clock_timestamp\(\)/);
+ assert.match(update[0],/expires_at > clock_timestamp\(\)/);
+ assert.match(update[0],/redeemed_at IS NULL AND revoked_at IS NULL/);
+});
