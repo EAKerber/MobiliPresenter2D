@@ -1,36 +1,36 @@
 {
+  "approvedRetirement": true,
   "schemaVersion": "BranchHygieneSeries 0.1",
   "repository": "EAKerber/MobiliPresenter2D",
+  "seriesId": "integrated-heads-20261223",
   "controlBranch": "development",
-  "approvedRetirement": true,
-  "seriesId": "V09-POSTMERGE-STARTUP-RECOVERY-20261206",
   "waves": [
     {
       "id": "batch-1",
       "branches": [
         {
-          "branch": "proposal/ops-execution-units-20261203",
-          "sha": "7fbdb7a19500823648968ce92efa429c4377f423",
+          "branch": "audit/evidence-retention-map-20261220",
           "squashMerge": {
-            "pullRequest": 897,
-            "mergeCommit": "6d3e0f65a2bbc1a8ebb488b3dde64fc3b671345e"
-          }
+            "pullRequest": 1079,
+            "mergeCommit": "9d680c09c07b2f666c79a79da37ede3ce61ce061"
+          },
+          "sha": "c1d514092492e0d1d85dca05747a3ef346fc6e82"
         },
         {
-          "branch": "codex/dom010-v09-dod-reconcile-20261204",
-          "sha": "cc41f4c67cb5fcc638a0e9e3927327ecf90d6ef5",
+          "branch": "codex/config-light-brand-development-20261217",
           "squashMerge": {
-            "pullRequest": 900,
-            "mergeCommit": "dd6f03b55855eebd34c009f44d61ba4596a10837"
-          }
+            "pullRequest": 963,
+            "mergeCommit": "4a98932f8f2431a6f42b3e335ee3e46b25f30db7"
+          },
+          "sha": "0fc1f3b77b7fac23883e2cdb1db49120c795f473"
         },
         {
-          "branch": "codex/cmp017-initial-service-accent-20261203",
-          "sha": "ea7b4fdd103c1b1b738f4a97c253bd8171aa49c3",
+          "branch": "codex/css01-painted-contrast-gate-20261217",
           "squashMerge": {
-            "pullRequest": 899,
-            "mergeCommit": "4977624bfd08a08fbf1c996252163ff327b7a3c7"
-          }
+            "pullRequest": 1015,
+            "mergeCommit": "7596db887c5e29700aec757ed5023f85cd00dfef"
+          },
+          "sha": "5dcbdcaa04111cbeb68c300f04c532307bede541"
         }
       ]
     },
@@ -38,12 +38,57 @@
       "id": "batch-2",
       "branches": [
         {
-          "branch": "codex/css03-exact-readback-20261206",
-          "sha": "8414e4d1df309dcbc481a46bef2d37ace187d58e",
+          "branch": "codex/private-menu-focus-v09-20261221",
           "squashMerge": {
-            "pullRequest": 901,
-            "mergeCommit": "e0fef58c1c0f11d117fa40a91c6b73b58a373dd7"
-          }
+            "pullRequest": 1153,
+            "mergeCommit": "bde8f1bafc9874b6303f05e503e6fadf090c46fd"
+          },
+          "sha": "ec2526568043081b73eae63033f78cebc4a3210f"
+        },
+        {
+          "branch": "codex/v09-admin-buyer-readback-20261217",
+          "squashMerge": {
+            "pullRequest": 990,
+            "mergeCommit": "3d537e064468992e8206e14210ada410e2bde50c"
+          },
+          "sha": "4fb97e84f3288a2b300a8b521e6068e50ced2092"
+        },
+        {
+          "branch": "codex/v09-buyer-authored-copy-20261207",
+          "squashMerge": {
+            "pullRequest": 916,
+            "mergeCommit": "5fa10efdd756d5e611473327cf59142782adf007"
+          },
+          "sha": "44e092310a108dd94dc62b5550e215d62c849027"
+        }
+      ]
+    },
+    {
+      "id": "batch-3",
+      "branches": [
+        {
+          "branch": "codex/v09-keyboard-focus-race-20261221",
+          "squashMerge": {
+            "pullRequest": 1126,
+            "mergeCommit": "60f5a6b935f477923faf4f0d23e36e299cee1a3d"
+          },
+          "sha": "01013bdfa66ecb5a24e7a9570294d4bc5bf8db7a"
+        },
+        {
+          "branch": "codex/v09-keyboard-reachability-20261222",
+          "squashMerge": {
+            "pullRequest": 1258,
+            "mergeCommit": "d3a9445aa2e329ba6a84404f92b6ce9d91f1f047"
+          },
+          "sha": "0d428ebbfd0477a488ca60cdc4bff6a1516cab88"
+        },
+        {
+          "branch": "codex/v09-landing-pagination-20261221",
+          "squashMerge": {
+            "pullRequest": 1120,
+            "mergeCommit": "8119ac495aeab3b3a83a813cb8b4feb1e40cf183"
+          },
+          "sha": "fab552ade6872b87c1cf09f922dd748b5739fdfc"
         }
       ]
     }
