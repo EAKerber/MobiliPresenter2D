@@ -1067,3 +1067,18 @@ test('shared hierarchy defaults select every dependent contract without global f
     }
   }
 });
+
+
+test('scene fallback regression selects the existing summary browser gate', () => {
+  const selection = selectBundles(['tests/configurator-scene-fallback.test.cjs'], map);
+  assert.deepEqual(ids(selection), ['buyer-summary-pricing']);
+  assert.equal(selection.fallback.enabled, false);
+  const execution = selection.selectedBundles[0].execution.find(entry => entry.workflow === '.github/workflows/summary-pricing-browser.yml');
+  assert(execution?.commands.includes('node --test tests/configurator-scene-fallback.test.cjs'));
+  const workflowPath = execution.workflow;
+  const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(entry => entry.name === eventName);
+    assert(event?.paths.includes('tests/configurator-scene-fallback.test.cjs'));
+  }
+});
