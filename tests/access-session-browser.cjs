@@ -14,7 +14,7 @@ const server = http.createServer(async (request, response) => {
   const url = new URL(request.url, "http://127.0.0.1");
   if (url.pathname === "/manager-fixture/") {
     response.writeHead(200, { "Content-Type": "text/html; charset=utf-8" });
-    response.end('<!doctype html><html><body><section id="loginPanel"><form id="loginForm"></form><input id="email"><input id="password"></section><section id="deniedPanel"></section><section id="managerPanel"><form id="grantForm"><input id="recipient"><button id="sendButton">Enviar</button></form><p id="managerStatus" role="status"></p><button id="refreshButton">Atualizar</button><p id="grantsLoadStatus" role="alert"></p><ul id="grantList"></ul></section><p id="loginStatus"></p><script>window.getUser=async()=>({roles:["admin"]});window.onAuthChange=()=>{};window.login=async()=>{};</script><script src="/manager-fixture.js"></script></body></html>');
+    response.end('<!doctype html><html><body><section id="loginPanel"><form id="loginForm"></form><input id="email"><input id="password"></section><section id="deniedPanel"></section><section id="managerPanel"><form id="grantForm"><input id="recipient"><button id="sendButton">Enviar</button></form><p id="managerStatus" role="status"></p><button id="refreshButton">Atualizar</button><p id="grantsRefreshStatus" role="status"></p><p id="grantsLoadStatus" role="alert"></p><ul id="grantList" aria-busy="false"></ul></section><p id="loginStatus"></p><script>window.getUser=async()=>({roles:["admin"]});window.onAuthChange=()=>{};window.login=async()=>{};</script><script src="/manager-fixture.js"></script></body></html>');
     return;
   }
   if (url.pathname === "/manager-fixture.js") {
@@ -86,6 +86,30 @@ async function main() {
     assert.deepEqual(redemptionBodies, [{ token }], "the token is sent only to the same-origin redemption endpoint");
     assert.equal(new URL(page.url()).hash, "");
     await page.goto("http://127.0.0.1:" + address.port + "/manager-fixture/");
+    await page.locator("#grantList button").waitFor();
+    let releaseRefresh;
+    let refreshAttempts = 0;
+    await page.route("**/api/access/grants", async route => {
+      refreshAttempts++;
+      if (refreshAttempts === 1) {
+        await new Promise(resolve => { releaseRefresh = resolve; });
+        await route.fulfill({ status: 503, json: { error: "synthetic" } });
+      } else {
+        await route.fulfill({ json: { grants: [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] } });
+      }
+    });
+    await page.locator("#refreshButton").click();
+    await page.waitForFunction(() => document.querySelector("#grantList").getAttribute("aria-busy") === "true");
+    assert.equal(await page.locator("#grantList button").isDisabled(), true);
+    assert.match(await page.locator("#grantList").textContent(), /buyer@example.test/);
+    while (!releaseRefresh) await new Promise(resolve => setTimeout(resolve, 10));
+    releaseRefresh();
+    await page.waitForFunction(() => document.querySelector("#grantsLoadStatus").textContent.includes("desatualizada"));
+    assert.equal(await page.locator("#grantList button").isDisabled(), true);
+    await page.locator("#refreshButton").click();
+    await page.waitForFunction(() => document.querySelector("#grantList").getAttribute("aria-busy") === "false");
+    assert.equal(await page.locator("#grantList button").isEnabled(), true);
+    await page.unroute("**/api/access/grants");
     const revoke = page.locator("#grantList button");
     await revoke.waitFor();
     await revoke.focus();
