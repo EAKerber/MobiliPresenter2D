@@ -5872,6 +5872,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
           "sha": "d033d745db80d674e86944ca6d9634b0c270dfd8",
           "detail": "Preview 6b2aaefed8353315d0df4378 com V5 sint\u00e9tica atestada. Sess\u00e3o Identity administrativa carregou /config/ e /api/buyer-configuration retornou BuyerConfiguratorPayload 1.0; contexto an\u00f4nimo recebeu 401. N\u00e3o comprova concess\u00e3o nem sess\u00e3o tempor\u00e1ria de comprador."
+        },
+        {
+          "source": "netlify/access/postgres-store.mjs; tests/ci/cp-public-session-contract.test.mjs; .github/workflows/buyer-configuration-boundary.yml",
+          "sha": "fdb2c09f4852f0e1e2306b24304782138fda94c5",
+          "detail": "A concess\u00e3o revalida a expira\u00e7\u00e3o pelo rel\u00f3gio do banco ap\u00f3s adquirir o bloqueio da linha. Teste local com PostgreSQL 16 descart\u00e1vel confirmou espera real, recusa ap\u00f3s expira\u00e7\u00e3o sem consumir a concess\u00e3o ou criar sess\u00e3o, resgate v\u00e1lido, recusa de replay e revoga\u00e7\u00e3o. A conex\u00e3o local usou TLS desativado apenas na c\u00f3pia de teste; SQL de produ\u00e7\u00e3o preservado. Testes de contrato e endpoint passaram. A homologa\u00e7\u00e3o hospedada com armazenamento isolado permanece separada."
         }
       ],
       "nextAction": "Preservar a prova hospedada de leitura administrativa e recusa an\u00f4nima. Validar concess\u00e3o e sess\u00e3o tempor\u00e1ria somente com armazenamento de acesso isolado."
@@ -6090,6 +6095,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1010; Netlify production 6b242637e7d61c5b25d04fb3",
           "sha": "0158bb72d7ba15938dc7d482886ce2460b4f3ad6",
           "detail": "Promoção seletiva #1010 integrada e publicação Netlify pronta neste SHA. Os testes locais de navegador, política e endpoint passaram. A publicação do código não comprova atomicidade do provedor hospedado nem sessão real de Identity."
+        },
+        {
+          "source": "netlify/access/postgres-store.mjs; tests/ci/cp-public-session-contract.test.mjs; .github/workflows/buyer-configuration-boundary.yml",
+          "sha": "fdb2c09f4852f0e1e2306b24304782138fda94c5",
+          "detail": "A concess\u00e3o revalida a expira\u00e7\u00e3o pelo rel\u00f3gio do banco ap\u00f3s adquirir o bloqueio da linha. Teste local com PostgreSQL 16 descart\u00e1vel confirmou espera real, recusa ap\u00f3s expira\u00e7\u00e3o sem consumir a concess\u00e3o ou criar sess\u00e3o, resgate v\u00e1lido, recusa de replay e revoga\u00e7\u00e3o. A conex\u00e3o local usou TLS desativado apenas na c\u00f3pia de teste; SQL de produ\u00e7\u00e3o preservado. Testes de contrato e endpoint passaram. A homologa\u00e7\u00e3o hospedada com armazenamento isolado permanece separada."
         }
       ],
       "nextAction": "Contrato e cobertura comportamental validados no código publicado. Promover a verificação adicional de escopo após os gates do pacote; preservar a distinção entre mocks e sessão hospedada."

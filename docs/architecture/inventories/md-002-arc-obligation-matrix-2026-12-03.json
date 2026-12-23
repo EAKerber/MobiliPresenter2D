@@ -991,7 +991,7 @@
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+          "blobSha": "8987d366f84f0610abe0135ed30774f2449aa59e"
         },
         {
           "path": ".github/workflows/flow-layout-browser.yml",
@@ -1160,7 +1160,7 @@
       "workflows": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+          "blobSha": "8987d366f84f0610abe0135ed30774f2449aa59e"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1391,7 +1391,7 @@
       "sources": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+          "blobSha": "8987d366f84f0610abe0135ed30774f2449aa59e"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -1461,7 +1461,7 @@
       "workflows": [
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
-          "blobSha": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+          "blobSha": "8987d366f84f0610abe0135ed30774f2449aa59e"
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
@@ -2006,6 +2006,17 @@
       },
       "sourceCommit": "674080cf7125494e65918b31a19a7a9044e3b12b",
       "validation": "Shared theme contract passes with both scene count labels."
+    },
+    {
+      "scope": "Run temporary grant expiry regression in the existing Buyer gate.",
+      "previousPins": {
+        ".github/workflows/buyer-configuration-boundary.yml": "2159b5a1702f6f1924293d8f3645e0d576f1ae70"
+      },
+      "currentPins": {
+        ".github/workflows/buyer-configuration-boundary.yml": "8987d366f84f0610abe0135ed30774f2449aa59e"
+      },
+      "sourceCommit": "fdb2c09f4852f0e1e2306b24304782138fda94c5",
+      "validation": "Local PostgreSQL lock-expiry regression and Buyer contract tests passed."
     }
   ]
 }

@@ -27,6 +27,7 @@ on:
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/http-bounded-body.test.mjs'
       - 'tests/access-buyer-grant-lifecycle.test.mjs'
+      - 'tests/ci/cp-public-session-contract.test.mjs'
       - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
       - 'tests/ci/local-buyer-config-server-contract.test.mjs'
@@ -61,6 +62,7 @@ on:
       - 'tests/buyer-configuration-endpoint.test.mjs'
       - 'tests/http-bounded-body.test.mjs'
       - 'tests/access-buyer-grant-lifecycle.test.mjs'
+      - 'tests/ci/cp-public-session-contract.test.mjs'
       - 'tests/ci/local-buyer-config-fixture.mjs'
       - 'tests/ci/local-buyer-config-server.mjs'
       - 'tests/ci/local-buyer-config-server-contract.test.mjs'
@@ -107,7 +109,7 @@ jobs:
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
       - name: Verify composed temporary Buyer grant lifecycle
-        run: node --test tests/access-buyer-grant-lifecycle.test.mjs
+        run: node --test tests/access-buyer-grant-lifecycle.test.mjs tests/ci/cp-public-session-contract.test.mjs
       - name: Verify local Buyer V5 fixture readiness and shutdown
         run: node --test tests/ci/local-buyer-config-server-contract.test.mjs
       - name: Verify shared V5 preflight gate triggers
