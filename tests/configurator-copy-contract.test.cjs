@@ -121,3 +121,32 @@ test("configurator helper flows preserve interface, commercial and accessible ow
     assert.match(call.slice(0, 650), /^(?:\s*uiCopy\(|\s*formatDetailCopy\(uiCopy\(|\s*finishCopy\(|\s*isVisible \? formatDetailCopy\(uiCopy\(|\s*handle\.id === "none" \? uiCopy\()/);
   }
 });
+
+
+test("scene count uses the total to agree singular and plural labels", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function updateVisibleCount()");
+  const end = source.indexOf("  function syncFinishMasks(", start);
+  assert.ok(start >= 0 && end > start);
+  const update = source.slice(start, end);
+  for (const [total, expected] of [[0, "módulos visíveis"], [1, "módulo visível"], [2, "módulos visíveis"]]) {
+    const entities = Array.from({ length: total }, (_, id) => ({ id, controllable: true }));
+    const sandbox = {
+      configuredModuleIds: () => new Set(entities.map(entity => entity.id)),
+      scene: { entities }, state: {},
+      visibility: { getVisibleControllableEntities: () => entities.slice(0, 1) },
+      visibleCount: {}, totalCount: {}, visibleCountLabel: {},
+      document: { getElementById: () => sandbox.visibleCountLabel },
+      uiCopy: (key, fallback) => {
+        assert.equal(catalog.miniScene[key.split(".").at(-1)], fallback);
+        return fallback;
+      },
+      syncFingerprint() {}
+    };
+    const labelHelper = source.slice(source.indexOf("  function updateVisibleCountLabel("), source.indexOf("})(window);"));
+    vm.runInNewContext(update + labelHelper + "\nupdateVisibleCount();", sandbox);
+    assert.equal(sandbox.visibleCount.textContent, String(Math.min(total, 1)));
+    assert.equal(sandbox.totalCount.textContent, String(total));
+    assert.equal(sandbox.visibleCountLabel.textContent, expected);
+  }
+});

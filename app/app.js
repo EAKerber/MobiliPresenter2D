@@ -2254,9 +2254,9 @@
     const visible = visibility.getVisibleControllableEntities(scene, state).filter((entity) => configured.has(entity.id));
     visibleCount.textContent = String(visible.length);
     totalCount.textContent = String(configuredControllable.length);
+    updateVisibleCountLabel(configuredControllable.length);
     syncFingerprint();
   }
-
   function syncFinishMasks(resolved) {
     if (sceneViewer?.dataset.sceneImageUnavailable === "true") return;
     const updates = [];
@@ -2862,6 +2862,14 @@
     if (replacement && !replacement.disabled && replacement.getClientRects().length) {
       replacement.focus({ preventScroll: true });
     }
+  }
+
+  function updateVisibleCountLabel(total) {
+    const label = document.getElementById("visibleCountLabel");
+    if (!label) return;
+    label.textContent = total === 1
+      ? uiCopy("configurator.miniScene.countSingular", "módulo visível")
+      : uiCopy("configurator.miniScene.countPlural", "módulos visíveis");
   }
 
 })(window);
