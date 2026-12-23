@@ -1888,6 +1888,11 @@
           "source": "tests/ci/test-impact-selector.test.mjs; tools/ci/test-impact-bundles.json",
           "sha": "d3c32ef11d559e3bfd9b812579a99c2d54a83da6",
           "detail": "Core runtime source classifications are checked against the actual paths of the selected workflows for PR and push triggers. Local selector suite passed 48 tests. Hosted execution and other workflow families remain separate."
+        },
+        {
+          "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
+          "sha": "eb457bd52aeb47509826c92b0198f542e5545625",
+          "detail": "O teste de ciclo dos atalhos agora seleciona o bundle Configurador existente sem fallback global. Cinquenta e seis testes locais do seletor e teclado passaram. Gates obrigatórios continuam independentes."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
