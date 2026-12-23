@@ -6619,9 +6619,14 @@
           "source": "Product PR #1298; tests/admin-v5-save-browser.cjs",
           "sha": "4f124c7c954e4f68903461344052344976c04d8d",
           "detail": "PR #1298 integrou em development os testes dos seis controles e a atualização do registro. Chromium local e os gates do head passaram. A prova de teste ainda não foi promovida para main."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1333",
+          "sha": "d58229c9e20d7733025f0cc88fcec1919deddae7",
+          "detail": "A prova dos seis nomes acessíveis foi integrada à main. Os dois gates de navegador e a higiene pós-merge passaram. A revisão visual e assistiva global permanece separada."
         }
       ],
-      "nextAction": "Promover seletivamente a prova dos seis controles para main em pacote coerente. Revisão visual e assistiva global permanece separada."
+      "nextAction": "Preservar a prova dos seis controles na main; continuar as famílias semânticas e a revisão assistiva pendentes."
     },
     {
       "order": 92,
