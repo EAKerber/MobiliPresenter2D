@@ -39,6 +39,48 @@ const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name)
 const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
 let passed=0;
 
+// Verify the shared fullscreen control in the real public shells without loading third-party video.
+async function verifyPublicVideoFullscreen(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({viewport:{width:1366,height:900},locale:"pt-BR"});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===BASE
+    ? route.continue() : route.abort("blockedbyclient"));
+  try{
+    const page=await context.newPage();
+    for(const [path,target] of [["/",".hero-phone-player"],["/how-it-works/",".video-embed"]]){
+      const response=await page.goto(BASE+path,{waitUntil:"domcontentloaded"});
+      assert.equal(response?.status(),200,engineName+" "+path);
+      const open=page.getByRole("button",{name:"Abrir vídeo em tela cheia",exact:true});
+      await open.waitFor({state:"visible",timeout:15000});
+      assert.equal(await open.getAttribute("aria-pressed"),"false");
+      const supported=await page.evaluate(()=>Boolean(document.fullscreenEnabled||document.webkitFullscreenEnabled));
+      if(!supported){
+        assert.notEqual(engineName,"chromium",path+" Chromium fullscreen must be available");
+        continue;
+      }
+      await open.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForFunction(selector=>{
+        const active=document.fullscreenElement||document.webkitFullscreenElement;
+        return active===document.querySelector(selector);
+      },target,{timeout:8000});
+      const close=page.getByRole("button",{name:"Sair da tela cheia",exact:true});
+      assert.equal(await close.getAttribute("aria-pressed"),"true",path+" exit state");
+      assert.equal(await close.isVisible(),true,path+" exit remains visible in fullscreen");
+      assert.equal(await close.evaluate((button,selector)=>document.querySelector(selector).contains(button),target),true);
+      await close.focus();
+      await page.keyboard.press("Space");
+      await page.waitForFunction(()=>!(document.fullscreenElement||document.webkitFullscreenElement));
+      assert.equal(await open.getAttribute("aria-pressed"),"false",path+" exit resets state");
+      await open.click();
+      await page.waitForFunction(()=>Boolean(document.fullscreenElement||document.webkitFullscreenElement));
+      await page.evaluate(()=>document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen());
+      await open.waitFor({state:"visible"});
+      assert.equal(await open.getAttribute("aria-pressed"),"false",path+" external exit synchronizes");
+    }
+  }finally{await context.close();}
+}
+
 // Public navigation CTAs share typography and alignment while retaining their
 // own size, color and destination. Editing and scene controls remain separate.
 async function verifyPublicCtaFamily(page,width,id){
@@ -338,6 +380,7 @@ for(const [engineName,engine] of ENGINES){
   const browser=await engine.launch(options);
   try{
     await verifyScriptFreeComposition(browser,engineName);
+    await verifyPublicVideoFullscreen(browser,engineName);
     await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){
