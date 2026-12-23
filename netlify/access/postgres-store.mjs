@@ -92,8 +92,9 @@ export async function redeemGrant({ grantToken }) {
 
     const updated = await client.query(
       `UPDATE access_control.access_grants
-          SET redeemed_at = now()
+          SET redeemed_at = clock_timestamp()
         WHERE id = $1 AND redeemed_at IS NULL AND revoked_at IS NULL
+          AND expires_at > clock_timestamp()
         RETURNING expires_at`,
       [grant.id],
     );

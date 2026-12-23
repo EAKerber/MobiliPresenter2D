@@ -23,6 +23,7 @@ on:
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
+      - 'tests/access-buyer-grant-lifecycle.test.mjs'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/admin-published-configuration-read.test.mjs'
@@ -51,6 +52,7 @@ on:
       - 'tests/ci/v5-preflight-trigger-contract.test.cjs'
       - 'app/tools/test-v5-normal-save.js'
       - 'netlify/access/**'
+      - 'tests/access-buyer-grant-lifecycle.test.mjs'
       - 'netlify/functions/buyer-configuration.mjs'
       - 'netlify/functions/configuration.mjs'
       - 'tests/admin-published-configuration-read.test.mjs'
@@ -99,3 +101,5 @@ jobs:
         run: node --test tests/admin-published-configuration-read.test.mjs
       - name: Verify Buyer endpoint authorization boundary
         run: node --test tests/buyer-configuration-endpoint.test.mjs
+      - name: Verify temporary Buyer grant lifecycle
+        run: node --test tests/access-buyer-grant-lifecycle.test.mjs

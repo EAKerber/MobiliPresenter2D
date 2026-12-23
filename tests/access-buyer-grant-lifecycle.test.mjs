@@ -10,6 +10,15 @@ import * as identityPolicy from "../netlify/access/identity-policy.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+
+test("redemption rechecks expiry against wall time after acquiring the grant lock", async () => {
+  const sql = await readFile(join(ROOT, "netlify/access/postgres-store.mjs"), "utf8");
+  const update = sql.match(/UPDATE access_control\.access_grants\s+SET redeemed_at[\s\S]*?RETURNING expires_at/);
+  assert.ok(update, "redemption update");
+  assert.match(update[0], /SET redeemed_at = clock_timestamp\(\)/);
+  assert.match(update[0], /expires_at > clock_timestamp\(\)/);
+  assert.match(update[0], /redeemed_at IS NULL AND revoked_at IS NULL/);
+});
 const configCore = require("../app/core/configuration.js");
 const administrationV5 = require("../app/core/administration-v5.js");
 const publishedReader = require("../app/core/published-configuration.js");
