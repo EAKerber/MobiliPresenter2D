@@ -31,6 +31,7 @@ on:
       - 'netlify/functions/configuration.mjs'
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
+      - 'tests/admin-material-counts.test.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
       - '.github/workflows/admin-hierarchy-browser.yml'
@@ -64,6 +65,7 @@ on:
       - 'netlify/functions/configuration.mjs'
       - 'tools/visual_evidence_receipt.py'
       - 'tests/admin-hierarchy-browser.cjs'
+      - 'tests/admin-material-counts.test.cjs'
       - 'tests/admin-handles-persistence-browser.cjs'
       - 'tests/admin-v5-save-browser.cjs'
       - '.github/workflows/admin-hierarchy-browser.yml'
@@ -88,6 +90,8 @@ jobs:
           node-version: '22'
       - name: Install Playwright Node package
         run: npm install --prefix /tmp/admin-hierarchy-tools --no-audit --no-fund playwright@1.62.1
+      - name: Verify material count agreement
+        run: node --test tests/admin-material-counts.test.cjs
       - name: Test hierarchy administration
         env:
           NODE_PATH: /tmp/admin-hierarchy-tools/node_modules
