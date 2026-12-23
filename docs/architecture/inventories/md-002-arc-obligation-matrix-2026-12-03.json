@@ -747,7 +747,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "249e4a4cb7d28548b98ac5793123ad76c162c679"
+          "blobSha": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -816,7 +816,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "fa3405cbcd5bcd084336f6a749b3e6647b1153d4"
+          "blobSha": "b7e3512d0f6ca6441ccbfad50f6d3d9685fa1848"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1123,7 +1123,7 @@
         },
         {
           "path": "app/access/manage.html",
-          "blobSha": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597"
+          "blobSha": "4489870cd844537990815a89ff88e49fabe255e9"
         },
         {
           "path": "app/config/index.html",
@@ -1241,7 +1241,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "249e4a4cb7d28548b98ac5793123ad76c162c679"
+          "blobSha": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1425,7 +1425,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "249e4a4cb7d28548b98ac5793123ad76c162c679"
+          "blobSha": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2017,6 +2017,21 @@
       },
       "sourceCommit": "fdb2c09f4852f0e1e2306b24304782138fda94c5",
       "validation": "Local PostgreSQL lock-expiry regression and Buyer contract tests passed."
+    },
+    {
+      "scope": "Preserve exact source and consumer pins after access refresh recovery and shared copy changes.",
+      "previousPins": {
+        "app/core/ui-copy.js": "249e4a4cb7d28548b98ac5793123ad76c162c679",
+        "architecture/generated/primary-pages.manifest.json": "fa3405cbcd5bcd084336f6a749b3e6647b1153d4",
+        "app/access/manage.html": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597"
+      },
+      "currentPins": {
+        "app/core/ui-copy.js": "dc8a6b4bd4c46978cbac6cdd1e8160a208a5514c",
+        "architecture/generated/primary-pages.manifest.json": "b7e3512d0f6ca6441ccbfad50f6d3d9685fa1848",
+        "app/access/manage.html": "4489870cd844537990815a89ff88e49fabe255e9"
+      },
+      "sourceCommit": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
+      "validation": "Access recovery unit tests, page compilation and ARC-13 occurrence validation pass locally. Hosted browser validation remains separate."
     }
   ]
 }
