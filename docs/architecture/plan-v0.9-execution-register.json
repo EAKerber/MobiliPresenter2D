@@ -2568,7 +2568,7 @@
       "priority": "P0",
       "planState": "in_progress",
       "reconciliation": "partial",
-      "local": "unknown",
+      "local": "done",
       "development": "partial",
       "main": "partial",
       "technicalValidation": "partial",
@@ -2583,9 +2583,14 @@
           "source": "Product #749 source-pinned scene subinventory and #755/#760 integrated shared scene CSS",
           "sha": "930cadf5dc0cdb79b449c77cbccafa894e4fb15a",
           "detail": "The updated scene subinventory records two runtime consumers and distinguishes the compiled Viewer source shell. The earlier missing config/styles.css interpretation ignored <base href=\"/\"> and is superseded. At this capture both consumer shells load the shared stylesheet; PR #755 and #760 exact-head Stone and ARC-13 workflows passed. The historical inventory remains valid as a dated observation, not a current missing-stylesheet or missing-dual-consumer-test claim. Other prioritized components, human owner, complete text/event/auth and route mapping remain open."
+        },
+        {
+          "source": "docs/architecture/cmp-001-component-inventory.json",
+          "sha": "d2d294123a9979dd3e6dab5b4142f630de72de90",
+          "detail": "Inventário operacional ancorado na árvore analisada com oito shells e 22 famílias priorizadas. Registra fontes, CSS e scripts em ordem, owners técnicos, estado, variantes, eventos, textos, limites de autenticação e projeção V5, testes e ordem de migração. Teste focado valida blobs, caminhos, carregamento e relações. Owners humanos não foram identificados. Exemplos de DOM e eventos são representativos, e não prova de todos os estados em runtime."
         }
       ],
-      "nextAction": "Complete inventory of remaining prioritized components and route shells, including human owner, text/event/auth and test/variant maps. For the scene family preserve the #749 repo-wide consumer search as historical scoped evidence and the #755/#760 integration readback; revisit only on relevant change. Remaining lifecycle/consumer contract gaps belong to CMP-014; do not repeat the already delivered dual-consumer focal tests."
+      "nextAction": "Revisar a atribuição humana dos owners quando houver fonte autorizada. Preservar o inventário técnico e revalidar apenas componentes ou shells alterados. Provas de runtime e aprovação visual seguem nos IDs de cada família."
     },
     {
       "order": 35,

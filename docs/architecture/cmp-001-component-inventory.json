@@ -1,0 +1,868 @@
+{
+  "schema": "M2DComponentInventory/1",
+  "sourceCommit": "d2d294123a9979dd3e6dab5b4142f630de72de90",
+  "scope": "Product route shells and prioritized component families; technical domain ownership. Runtime examples are representative. Human ownership and visual approval remain separate.",
+  "shells": [
+    {
+      "route": "/",
+      "html": "app/index.html",
+      "authoring": "architecture/pages/root.page.html",
+      "renderer": "scripts/compile-primary-pages.mjs",
+      "css": [
+        "app/public-theme.css",
+        "app/landing/landing.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/landing/data.js",
+        "app/landing/header-menu.js",
+        "app/core/public-video-fullscreen.js",
+        "app/landing/landing.js",
+        "app/core/image-fallback.js"
+      ]
+    },
+    {
+      "route": "/about/",
+      "html": "app/about/index.html",
+      "authoring": "architecture/pages/about.page.html",
+      "renderer": "scripts/compile-primary-pages.mjs",
+      "css": [
+        "app/public-theme.css",
+        "app/landing/landing.css",
+        "app/about/about.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/landing/header-menu.js",
+        "app/about/about.js"
+      ]
+    },
+    {
+      "route": "/how-it-works/",
+      "html": "app/how-it-works/index.html",
+      "authoring": "architecture/pages/how-it-works.page.html",
+      "renderer": "scripts/compile-primary-pages.mjs",
+      "css": [
+        "app/public-theme.css",
+        "app/landing/landing.css",
+        "app/how-it-works/how-it-works.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/landing/header-menu.js",
+        "app/core/public-video-fullscreen.js",
+        "app/how-it-works/how-it-works.js",
+        "app/core/image-fallback.js"
+      ]
+    },
+    {
+      "route": "/viewer/",
+      "html": "app/viewer/index.html",
+      "authoring": "architecture/pages/viewer.page.html",
+      "renderer": "scripts/compile-primary-pages.mjs",
+      "css": [
+        "app/public-theme.css",
+        "app/core/scene-component.css",
+        "app/viewer/viewer.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/core/browser-compat.js",
+        "app/data/scene-data.js",
+        "app/data/catalog-data.js",
+        "app/data/mask-data.js",
+        "app/core/state.js",
+        "app/core/visibility.js",
+        "app/core/validation.js",
+        "app/core/finishes.js",
+        "app/core/scene-geometry.js",
+        "app/core/technical-drawings.js",
+        "app/viewer/data.js",
+        "app/core/scene-component.js",
+        "app/viewer/scene-adapters.js",
+        "app/viewer/technical-views.js",
+        "app/viewer/public-data.js",
+        "app/landing/header-menu.js",
+        "app/viewer/viewer.js"
+      ]
+    },
+    {
+      "route": "/config/",
+      "html": "app/config/index.html",
+      "authoring": "app/config/index.html",
+      "renderer": "static HTML and app/app.js",
+      "css": [
+        "app/core/scene-component.css",
+        "app/styles.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/core/browser-compat.js",
+        "app/core/layout-profiles.js",
+        "app/data/scene-data.js",
+        "app/data/catalog-data.js",
+        "app/data/configurator-settings.js",
+        "app/data/hierarchy-defaults.js",
+        "app/data/mock-price-book.js",
+        "app/data/mask-data.js",
+        "app/core/state.js",
+        "app/core/visibility.js",
+        "app/core/validation.js",
+        "app/core/fingerprint.js",
+        "app/core/finishes.js",
+        "app/core/scene-geometry.js",
+        "app/core/technical-drawings.js",
+        "app/core/scene-component.js",
+        "app/core/pricing-contract.js",
+        "app/core/pricing.js",
+        "app/core/item-capabilities.js",
+        "app/core/configuration.js",
+        "app/core/flow-model.js",
+        "app/core/presentation-contract.js",
+        "app/data/presentation-policy-defaults.js",
+        "app/core/hierarchy-administration.js",
+        "app/core/administration-v5.js",
+        "app/core/published-buyer-projection.js",
+        "app/core/flow-layout.js",
+        "app/core/runtime-contracts.js",
+        "app/core/keyboard-shortcuts.js",
+        "app/data/stone-data.js",
+        "app/core/stone.js",
+        "app/config/static-copy.js",
+        "app/app.js",
+        "app/core/private-navigation.bundle.js"
+      ]
+    },
+    {
+      "route": "/admin",
+      "html": "app/admin.html",
+      "authoring": "app/admin.html",
+      "renderer": "static HTML and app/admin/admin.js (esbuild)",
+      "css": [
+        "app/admin/admin.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/core/browser-compat.js",
+        "app/data/hierarchy-defaults.js",
+        "app/data/catalog-data.js",
+        "app/data/scene-data.js",
+        "app/core/item-capabilities.js",
+        "app/core/pricing-contract.js",
+        "app/core/configuration.js",
+        "app/core/flow-model.js",
+        "app/core/layout-profiles.js",
+        "app/core/presentation-contract.js",
+        "app/data/presentation-policy-defaults.js",
+        "app/core/hierarchy-administration.js",
+        "app/core/administration-v5.js",
+        "app/core/hierarchy-editor.js",
+        "app/core/legacy-stage-repair.js",
+        "app/core/runtime-contracts.js",
+        "app/core/private-navigation.bundle.js",
+        "app/admin/admin.bundle.js",
+        "app/admin/admin-tabs-keyboard.js"
+      ]
+    },
+    {
+      "route": "/access/",
+      "html": "app/access/index.html",
+      "authoring": "app/access/index.html",
+      "renderer": "static HTML and app/access/access.js",
+      "css": [
+        "app/public-theme.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/access/static-copy.js",
+        "app/core/private-navigation.bundle.js",
+        "app/access/access.js"
+      ]
+    },
+    {
+      "route": "/access/manage.html",
+      "html": "app/access/manage.html",
+      "authoring": "app/access/manage.html",
+      "renderer": "static HTML and app/access/manage.js (esbuild)",
+      "css": [
+        "app/public-theme.css",
+        "app/ui-theme.css"
+      ],
+      "scripts": [
+        "app/core/ui-copy.js",
+        "app/core/ui-theme.js",
+        "app/access/static-copy.js",
+        "app/core/private-navigation.bundle.js",
+        "app/access/manage.bundle.js"
+      ]
+    }
+  ],
+  "generatedBundles": {
+    "app/admin/admin.bundle.js": "app/admin/admin.js",
+    "app/access/manage.bundle.js": "app/access/manage.js",
+    "app/core/private-navigation.bundle.js": "app/core/private-navigation.js"
+  },
+  "components": [
+    {
+      "id": "primary-header",
+      "classification": "shared-existing",
+      "owner": "Public navigation",
+      "sources": [
+        "architecture/fragments/primary-header.fragment.html",
+        "app/landing/header-menu.js"
+      ],
+      "consumers": [
+        "/",
+        "/about/",
+        "/how-it-works/"
+      ],
+      "state": "menu controller and viewport",
+      "variants": "compact / wide",
+      "domEvents": "menu-open; aria-expanded; click, focusin, keydown",
+      "copy": "app/core/ui-copy.js",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "tests/ci/public-navigation-semantic-browser.mjs"
+      ],
+      "migrationOrder": 1
+    },
+    {
+      "id": "viewer-header",
+      "classification": "domain-specific",
+      "owner": "Viewer navigation",
+      "sources": [
+        "architecture/pages/viewer.page.html",
+        "app/landing/header-menu.js"
+      ],
+      "consumers": [
+        "/viewer/"
+      ],
+      "state": "viewer shell and menu controller",
+      "variants": "viewer links and compact menu",
+      "domEvents": "menuToggle; primaryNav; click, keydown",
+      "copy": "app/core/ui-copy.js",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "tests/viewer-secondary-header-browser-gate.mjs"
+      ],
+      "migrationOrder": 1
+    },
+    {
+      "id": "private-header",
+      "classification": "shared-existing",
+      "owner": "Private navigation",
+      "sources": [
+        "app/core/private-navigation.js"
+      ],
+      "consumers": [
+        "/config/",
+        "/admin",
+        "/access/",
+        "/access/manage.html"
+      ],
+      "state": "Netlify Identity session and role claims for navigation only",
+      "variants": "guest / buyer / staff / admin",
+      "domEvents": "private-menu__group; click; auth change",
+      "copy": "app/core/ui-copy.js",
+      "access": "session; server authorizes operations",
+      "risk": "high",
+      "tests": [
+        "tests/ci/access-manager-session.test.mjs",
+        "tests/ci/public-navigation-semantic-browser.mjs"
+      ],
+      "migrationOrder": 2
+    },
+    {
+      "id": "theme",
+      "classification": "shared-existing",
+      "owner": "Presentation preferences",
+      "sources": [
+        "app/core/ui-theme.js",
+        "app/ui-theme.css"
+      ],
+      "consumers": [
+        "/",
+        "/about/",
+        "/how-it-works/",
+        "/viewer/",
+        "/config/",
+        "/admin",
+        "/access/",
+        "/access/manage.html"
+      ],
+      "state": "local preference and system color scheme",
+      "variants": "auto / light / dark; brand variants",
+      "domEvents": "data-ui-theme-toggle; click; media change",
+      "copy": "app/core/ui-copy.js",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "tests/ui-theme-contract.cjs",
+        "tests/ui-theme-browser.cjs"
+      ],
+      "migrationOrder": 1
+    },
+    {
+      "id": "scene",
+      "classification": "shared-existing",
+      "owner": "Scene rendering",
+      "sources": [
+        "app/core/scene-component.js",
+        "app/core/scene-geometry.js",
+        "app/core/scene-component.css"
+      ],
+      "consumers": [
+        "/config/",
+        "/viewer/"
+      ],
+      "state": "consumer supplies selection, visibility and assets",
+      "variants": "configurator editing / viewer read-only",
+      "domEvents": "hotspot buttons; click, keydown",
+      "copy": "app/core/ui-copy.js and consumer labels",
+      "access": "viewer consumes public V5 projection; config owns its state",
+      "risk": "high",
+      "tests": [
+        "app/viewer/scene-adapters.test.mjs",
+        "tests/configurator-scene-fallback.test.cjs"
+      ],
+      "migrationOrder": 3
+    },
+    {
+      "id": "config-flow",
+      "classification": "domain-specific",
+      "owner": "Configurator",
+      "sources": [
+        "app/app.js",
+        "app/core/flow-model.js",
+        "app/core/configuration.js"
+      ],
+      "consumers": [
+        "/config/"
+      ],
+      "state": "normalized configuration and flow model",
+      "variants": "modules / finishes / services / summary",
+      "domEvents": "flow-nav; module-card; click, change",
+      "copy": "app/core/ui-copy.js and catalog",
+      "access": "session where required; configuration policy",
+      "risk": "high",
+      "tests": [
+        "tests/configurator-copy-contract.test.cjs",
+        "tests/keyboard-browser.cjs"
+      ],
+      "migrationOrder": 4
+    },
+    {
+      "id": "keyboard",
+      "classification": "domain-specific",
+      "owner": "Configurator input",
+      "sources": [
+        "app/core/keyboard-shortcuts.js",
+        "app/core/flow-model.js"
+      ],
+      "consumers": [
+        "/config/"
+      ],
+      "state": "flow model and focused interactive element",
+      "variants": "numeric selection / control chords / escape",
+      "domEvents": "module-card; keydown, keyup, blur",
+      "copy": "accessible labels supplied by consumer",
+      "access": "public",
+      "risk": "high",
+      "tests": [
+        "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
+        "tests/keyboard-browser.cjs"
+      ],
+      "migrationOrder": 4
+    },
+    {
+      "id": "viewer-details",
+      "classification": "domain-specific",
+      "owner": "Public Viewer",
+      "sources": [
+        "app/viewer/viewer.js",
+        "app/viewer/scene-adapters.js",
+        "app/viewer/technical-views.js",
+        "app/viewer/public-data.js"
+      ],
+      "consumers": [
+        "/viewer/"
+      ],
+      "state": "allowlisted public data and local selection",
+      "variants": "loading / empty / error / selected",
+      "domEvents": "viewerLayout; click, keydown, pageshow",
+      "copy": "app/core/ui-copy.js and public projection",
+      "access": "public V5; no private data fallback",
+      "risk": "high",
+      "tests": [
+        "tests/viewer-base-price-publication.test.cjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs"
+      ],
+      "migrationOrder": 3
+    },
+    {
+      "id": "home-carousel",
+      "classification": "editorial-specific",
+      "owner": "Home editorial",
+      "sources": [
+        "app/landing/landing.js",
+        "app/landing/data.js"
+      ],
+      "consumers": [
+        "/"
+      ],
+      "state": "editorial selection and image load revision",
+      "variants": "selected / loading / fallback",
+      "domEvents": "click; image load, error",
+      "copy": "app/core/ui-copy.js and landing data",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "tests/ci/public-navigation-semantic-browser.mjs"
+      ],
+      "migrationOrder": 5
+    },
+    {
+      "id": "benefit-compositions",
+      "classification": "homonym",
+      "owner": "Home editorial",
+      "sources": [
+        "architecture/pages/root.page.html",
+        "app/landing/landing.js"
+      ],
+      "consumers": [
+        "/"
+      ],
+      "state": "editorial source and presentation",
+      "variants": "hero benefits / benefit strip; separate content",
+      "domEvents": "static classes; no common interaction contract",
+      "copy": "app/core/ui-copy.js",
+      "access": "public",
+      "risk": "low",
+      "tests": [
+        "tests/arc13-public-copy-authority.test.mjs"
+      ],
+      "migrationOrder": 5
+    },
+    {
+      "id": "how-panels",
+      "classification": "editorial-specific",
+      "owner": "How it works",
+      "sources": [
+        "app/how-it-works/how-it-works.js",
+        "architecture/pages/how-it-works.page.html"
+      ],
+      "consumers": [
+        "/how-it-works/"
+      ],
+      "state": "active card and viewport layout",
+      "variants": "closed / expanded; row placement",
+      "domEvents": "aria-expanded; click, keydown, resize",
+      "copy": "app/core/ui-copy.js",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "tests/ci/public-navigation-semantic-browser.mjs"
+      ],
+      "migrationOrder": 5
+    },
+    {
+      "id": "video-fullscreen",
+      "classification": "shared-existing",
+      "owner": "Public video presentation",
+      "sources": [
+        "app/core/public-video-fullscreen.js"
+      ],
+      "consumers": [
+        "/",
+        "/how-it-works/"
+      ],
+      "state": "document fullscreen state and target binding",
+      "variants": "enter / exit / unsupported fallback",
+      "domEvents": "video-fullscreen-status; click, fullscreenchange, pagehide",
+      "copy": "app/core/ui-copy.js",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "app/tools/test-public-video-fullscreen.cjs"
+      ],
+      "migrationOrder": 2
+    },
+    {
+      "id": "admin-tabs",
+      "classification": "domain-specific",
+      "owner": "Admin workspace",
+      "sources": [
+        "app/admin/admin.js",
+        "app/admin/admin-tabs-keyboard.js"
+      ],
+      "consumers": [
+        "/admin"
+      ],
+      "state": "authenticated admin session and active tab",
+      "variants": "selected / hidden / keyboard focus",
+      "domEvents": "data-admin-panel; click, keydown",
+      "copy": "app/core/ui-copy.js and admin copy bindings",
+      "access": "admin session; API enforces roles",
+      "risk": "high",
+      "tests": [
+        "tests/admin-hierarchy-browser.cjs",
+        "tests/admin-v5-save-browser.cjs"
+      ],
+      "migrationOrder": 6
+    },
+    {
+      "id": "admin-publication",
+      "classification": "domain-specific",
+      "owner": "Admin publication",
+      "sources": [
+        "app/admin/admin.js",
+        "app/core/administration-v5.js"
+      ],
+      "consumers": [
+        "/admin"
+      ],
+      "state": "admin draft and server publication response",
+      "variants": "pending / success / error / retry",
+      "domEvents": "saveMessage; submit, click",
+      "copy": "app/core/ui-copy.js",
+      "access": "admin session; server authorization",
+      "risk": "high",
+      "tests": [
+        "tests/admin-publication-feedback.test.cjs",
+        "tests/admin-published-configuration-read.test.mjs"
+      ],
+      "migrationOrder": 6
+    },
+    {
+      "id": "access-grants",
+      "classification": "domain-specific",
+      "owner": "Access management",
+      "sources": [
+        "app/access/manage.js",
+        "app/access/static-copy.js"
+      ],
+      "consumers": [
+        "/access/manage.html"
+      ],
+      "state": "Identity session and grant API response",
+      "variants": "login / denied / manager / pending",
+      "domEvents": "grantForm; submit, click, auth change",
+      "copy": "app/access/static-copy.js and app/core/ui-copy.js",
+      "access": "staff/admin session and server authorization",
+      "risk": "high",
+      "tests": [
+        "tests/ci/access-manager-session.test.mjs",
+        "tests/access-buyer-grant-lifecycle.test.mjs"
+      ],
+      "migrationOrder": 6
+    },
+    {
+      "id": "access-confirmation",
+      "classification": "domain-specific",
+      "owner": "Access entry",
+      "sources": [
+        "app/access/access.js",
+        "app/access/static-copy.js"
+      ],
+      "consumers": [
+        "/access/"
+      ],
+      "state": "server-confirmed grant and session",
+      "variants": "pending / confirmed / denied",
+      "domEvents": "submit, auth change, pageshow",
+      "copy": "app/access/static-copy.js and app/core/ui-copy.js",
+      "access": "server grant validation",
+      "risk": "high",
+      "tests": [
+        "tests/ci/access-confirmation-copy.test.mjs",
+        "tests/ci/access-surface-boundaries.test.mjs"
+      ],
+      "migrationOrder": 6
+    },
+    {
+      "id": "feedback",
+      "classification": "homonym",
+      "owner": "Admin / public / access domains",
+      "sources": [
+        "app/admin/admin.js",
+        "app/viewer/viewer.js",
+        "app/access/manage.js"
+      ],
+      "consumers": [
+        "/admin",
+        "/viewer/",
+        "/access/manage.html"
+      ],
+      "state": "each domain owns outcome and recovery",
+      "variants": "status / alert / fallback; different urgency",
+      "domEvents": "saveMessage; role=status; DOM updates",
+      "copy": "domain copy and app/core/ui-copy.js",
+      "access": "domain-specific",
+      "risk": "high",
+      "tests": [
+        "tests/admin-publication-feedback.test.cjs",
+        "tests/ci/access-manager-session.test.mjs"
+      ],
+      "migrationOrder": 7
+    },
+    {
+      "id": "brand",
+      "classification": "variant-of-shared",
+      "owner": "Brand presentation",
+      "sources": [
+        "app/core/ui-theme.js",
+        "app/ui-theme.css"
+      ],
+      "consumers": [
+        "/",
+        "/about/",
+        "/how-it-works/",
+        "/viewer/",
+        "/config/",
+        "/admin",
+        "/access/",
+        "/access/manage.html"
+      ],
+      "state": "theme preference selects brand asset",
+      "variants": "light / dark; route-specific placement",
+      "domEvents": "data-brand-variant; load, error",
+      "copy": "brand alt in app/core/ui-copy.js",
+      "access": "public",
+      "risk": "medium",
+      "tests": [
+        "tests/ui-theme-contract.cjs",
+        "tests/ui-theme-browser.cjs"
+      ],
+      "migrationOrder": 1
+    },
+    {
+      "id": "config-presentation",
+      "classification": "domain-specific",
+      "owner": "Configurator presentation",
+      "sources": [
+        "app/core/presentation-contract.js",
+        "app/app.js"
+      ],
+      "consumers": [
+        "/config/"
+      ],
+      "state": "presentation policy and normalized selection",
+      "variants": "choice swatches / grid / cards / lists / detail panel",
+      "domEvents": "flow-nav; click, change",
+      "copy": "app/core/ui-copy.js and catalog",
+      "access": "public configuration policy",
+      "risk": "high",
+      "tests": [
+        "tests/configurator-copy-contract.test.cjs",
+        "tests/configurator-static-copy.test.cjs"
+      ],
+      "migrationOrder": 4
+    },
+    {
+      "id": "admin-controls",
+      "classification": "domain-specific",
+      "owner": "Admin control semantics",
+      "sources": [
+        "app/admin/admin.js",
+        "app/admin/admin-tabs-keyboard.js",
+        "app/core/administration-v5.js"
+      ],
+      "consumers": [
+        "/admin"
+      ],
+      "state": "draft fields and server readback",
+      "variants": "initial visibility / availability / associations / price publication",
+      "domEvents": "initial-state-option; switch; change, click",
+      "copy": "app/core/ui-copy.js and admin bindings",
+      "access": "admin session; server authorization",
+      "risk": "high",
+      "tests": [
+        "tests/admin-v5-save-browser.cjs",
+        "tests/admin-hierarchy-browser.cjs"
+      ],
+      "migrationOrder": 6
+    },
+    {
+      "id": "viewer-drawings",
+      "classification": "domain-specific",
+      "owner": "Viewer technical drawings",
+      "sources": [
+        "app/viewer/technical-views.js",
+        "app/core/technical-drawings.js"
+      ],
+      "consumers": [
+        "/viewer/"
+      ],
+      "state": "public module dimensions and drawing specification",
+      "variants": "front / side / isometric",
+      "domEvents": "SVG drawing; selection events owned by viewer",
+      "copy": "viewer.technical in app/core/ui-copy.js",
+      "access": "public V5 projection",
+      "risk": "medium",
+      "tests": [
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tests/viewer-overview-editorial-browser-gate.mjs"
+      ],
+      "migrationOrder": 3
+    },
+    {
+      "id": "button-families",
+      "classification": "unresolved",
+      "owner": "Route owners",
+      "sources": [
+        "app/styles.css",
+        "app/admin/admin.css",
+        "app/viewer/viewer.css"
+      ],
+      "consumers": [
+        "/config/",
+        "/admin",
+        "/viewer/"
+      ],
+      "state": "action and state owned by route",
+      "variants": "primary / secondary / scene; visual similarity insufficient",
+      "domEvents": "button; focus, click",
+      "copy": "route copy",
+      "access": "domain-specific",
+      "risk": "high",
+      "tests": [
+        "tests/keyboard-browser.cjs",
+        "tests/admin-hierarchy-browser.cjs"
+      ],
+      "migrationOrder": 7
+    }
+  ],
+  "sourceBlobs": {
+    "app/about/about.css": "c1d0b0c01bc2de069f6cf4b8271c2734363aacc8",
+    "app/about/about.js": "67c32598126d3929bfcfec777384cc827734d574",
+    "app/about/index.html": "01af87e16f5255f2a74c895964ef4ed79c221e62",
+    "app/access/access.js": "05c2051af0ee33d52a1b54af7407dae736e3cee2",
+    "app/access/index.html": "386fadd489304051de501a8e327ca6f371fa7b0d",
+    "app/access/manage.html": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597",
+    "app/access/manage.js": "eeaaf32475496fad9aeac06821c13df8d17cc664",
+    "app/access/static-copy.js": "44a79ef8d74ce81e94b02613125823f92ac38c12",
+    "app/admin.html": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
+    "app/admin/admin-tabs-keyboard.js": "8b75a14a3985a7469c2c585158966d5014b2b01d",
+    "app/admin/admin.css": "4fb46bb5d6a1b6007da7bacfa9a636f93a220c15",
+    "app/admin/admin.js": "1f9aa468992bc39bece0fb42ac13f82f14b09c99",
+    "app/app.js": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc",
+    "app/config/index.html": "20e536e5cd0cdd9c2eed0d2b8ddfe58268e26221",
+    "app/config/static-copy.js": "52156505c3a7806a19b9a233424d9af359c83f33",
+    "app/core/administration-v5.js": "7d9bd576112ad3a5a47fa959fdda62b98d55f50b",
+    "app/core/browser-compat.js": "ce9fef7bc39b9db3cc3ca22802adc3c0f4e4d936",
+    "app/core/configuration.js": "dcb60b2f84f7283558552b2b03056bd02ba3a1f4",
+    "app/core/fingerprint.js": "3353604acacdcd77614f487a936aeb23a27867f0",
+    "app/core/finishes.js": "530c6e46f09550269c51758441e4e602f20fe04e",
+    "app/core/flow-layout.js": "48d0b255a9d47f32815a54eeb5d51fea6891b23e",
+    "app/core/flow-model.js": "cefe31d02834d4c1b0c5599e0cf17c6a6a2aa7b1",
+    "app/core/hierarchy-administration.js": "17e37bd3ca3a86e715e579b6907b5e20a5c27a9f",
+    "app/core/hierarchy-editor.js": "5d47b1b83d30789b80d2471680b479b70b415780",
+    "app/core/image-fallback.js": "eb53b795b08d1d4ba613e737b6693bbc30287a09",
+    "app/core/item-capabilities.js": "98ef550b3d57e2f8a06e88ec9e67b841c508f905",
+    "app/core/keyboard-shortcuts.js": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82",
+    "app/core/layout-profiles.js": "9f12bf877e234a48de23723074730f5058c2bacc",
+    "app/core/legacy-stage-repair.js": "3ae4a3e6ecb2e8a094b2773b6bae2d2a85c3b053",
+    "app/core/presentation-contract.js": "6b7ff5550faa27b13639966e287996a431891183",
+    "app/core/pricing-contract.js": "d16e7954e80216c4448ddc82410012d8aa889b8b",
+    "app/core/pricing.js": "2edec8ef14bd9c6d5ac025a244ccbacf5137526d",
+    "app/core/private-navigation.js": "5ae63b2cdcf093e369edbc3c4c81392fa30af465",
+    "app/core/public-video-fullscreen.js": "423951ecd1f8a9b5271d0ba3e9cd80998a9eb8c4",
+    "app/core/published-buyer-projection.js": "65fdb02b4657733d38765cf1ebd2e164e57a7a24",
+    "app/core/runtime-contracts.js": "593ae7046d01182a05f4e29e1e64f2b2935bd364",
+    "app/core/scene-component.css": "7bbc0b8014346a981b9135e73dba884cc720f7e9",
+    "app/core/scene-component.js": "f607a8bd5bd5391319be9e705b9adc0adb076480",
+    "app/core/scene-geometry.js": "91f5d37d72c4183d1bb38695fbf74c67a110c8b0",
+    "app/core/state.js": "792b89525e5421c889f0ab42ee5977f3fdd1069b",
+    "app/core/stone.js": "bbe9531e2d5371f4c9cdfc7631a75a86391e26c5",
+    "app/core/technical-drawings.js": "c3e715c0ea33a23c819cc47232797cd02424e135",
+    "app/core/ui-copy.js": "3fddf9f804e563f6fe2997db67db88838755dbcb",
+    "app/core/ui-theme.js": "adeb2853d5dd6b53db252c4f427367f7d7107d0c",
+    "app/core/validation.js": "74ce846a1cb934990ef38200d82175c0425162fb",
+    "app/core/visibility.js": "d7af0f76530233e0d3dfb32f2ca08397f855e176",
+    "app/data/catalog-data.js": "b457ec513a7e838e52bbf69b7d7ae10b55d7948e",
+    "app/data/configurator-settings.js": "c380ea16e5cec9851ab213d38e1c71bae4b52015",
+    "app/data/hierarchy-defaults.js": "c7029771a0ce289ea9f25ceddcf33d0abbaf6adb",
+    "app/data/mask-data.js": "4de91735896809c994c26c044fc2041c83d95b2b",
+    "app/data/mock-price-book.js": "e34d0967b83aa03181b6d6b17902056bc074efa2",
+    "app/data/presentation-policy-defaults.js": "e7d9643f00212b257eedbc6fb046ea2804462446",
+    "app/data/scene-data.js": "6fb6f79bc4d360d0c8d4d1e799fe6a7ae617cefd",
+    "app/data/stone-data.js": "1d2e9cf8dec27871730bfde130172ecb4a2b63b7",
+    "app/how-it-works/how-it-works.css": "938fb6986bb0a210689b20320cda99aac8eeee80",
+    "app/how-it-works/how-it-works.js": "f843210ff1e9b1969656901c915ba6dfe3dca475",
+    "app/how-it-works/index.html": "9f56360eb31f3029ad889e662863b72fd901b506",
+    "app/index.html": "3d0ca48972fea116c27295a30f788649704b4125",
+    "app/landing/data.js": "38b6d08a545ed3424a81caefaff28237382455dc",
+    "app/landing/header-menu.js": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
+    "app/landing/landing.css": "31f1e29680385bd4eebd2192e81a90bfd061503b",
+    "app/landing/landing.js": "db49ad7886889eb235e0e9b0f77686529dc87b88",
+    "app/public-theme.css": "cee5c1efc5c4d0edef0dc46a176e1ceb4684886c",
+    "app/styles.css": "148930507a1c4d99e9b56c6b11b7104810120da1",
+    "app/tools/test-public-video-fullscreen.cjs": "456d8578e6f2ce1d6be62a166b68ac0c44e0137c",
+    "app/ui-theme.css": "d03573134d1547618900de745f407eed35d07ec8",
+    "app/viewer/data.js": "df706cbd1890d028c7fb14843f1daad497685d18",
+    "app/viewer/index.html": "5a53a030f56a83475254971562895b255c600190",
+    "app/viewer/public-data.js": "042b4e3dfbf42927cdad1c6979a0c3f567a0cf80",
+    "app/viewer/scene-adapters.js": "57dda37329a75534b17eed4fe0ad24620835a658",
+    "app/viewer/scene-adapters.test.mjs": "ffa5b54cbaded9353d48f3fef776e880834bd51f",
+    "app/viewer/technical-views.js": "63300e9fd4c3ce39096f6df6c9b4891ea88f3ea7",
+    "app/viewer/viewer.css": "d7e9c48bd1616c4ea96df4c69709498b33e7e137",
+    "app/viewer/viewer.js": "45fedc0b53af33dc3166fd1fe4682bccb47c4499",
+    "architecture/fragments/primary-header.fragment.html": "141f30c9a32ea582f8e0a30a24955ca598667108",
+    "architecture/fragments/primary-header.routes.json": "403236777f2eef3abfcb189a9e693e125db8f0a3",
+    "architecture/pages/about.page.html": "503f9be696f2e94502e60b241fb4db6ed70df2f8",
+    "architecture/pages/how-it-works.page.html": "ecb7dab839a362e6e5ca4282fcb8a753ee6d5946",
+    "architecture/pages/root.page.html": "b460cf46b5ebe12e9bffdeafbb0dc9494384226b",
+    "architecture/pages/viewer.page.html": "bd2f7e72c6ff488c47e42b0449f58bacca4c42f5",
+    "package.json": "5710c2142740f86b72819d76c6d5f43dc3e35111",
+    "scripts/compile-primary-pages.mjs": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea",
+    "tests/access-buyer-grant-lifecycle.test.mjs": "1ab4b80b594b09b14a3971d588f6984ecbea6796",
+    "tests/admin-hierarchy-browser.cjs": "569a8ba670cd3b1ec394a96450ba53f00bd88ccf",
+    "tests/admin-publication-feedback.test.cjs": "3dfbee20ef39de5af1d488e7df41c9dd40b51b46",
+    "tests/admin-published-configuration-read.test.mjs": "863c33cc4ffaa90b1c0af5d8aac21929e93b356d",
+    "tests/admin-v5-save-browser.cjs": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
+    "tests/arc13-public-copy-authority.test.mjs": "6e997f9480109a289c145d6a6502b4ce690b9b99",
+    "tests/ci/access-confirmation-copy.test.mjs": "7acc3d960a5d1e31e77943c4c992e91ec520d3c7",
+    "tests/ci/access-manager-session.test.mjs": "b8c09ecd206f0dd8ecba166bf8718f6a1db234e4",
+    "tests/ci/access-surface-boundaries.test.mjs": "9f49c6218f1d8e51a10c7ccd878518663f5eccf3",
+    "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "1e7f35dccfe6c397076cbf777488370194201e73",
+    "tests/ci/public-navigation-semantic-browser.mjs": "81751e23010a35c54fbf20ce9e2dd676a7efec8c",
+    "tests/ci/viewer-price-wire-contract.test.cjs": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2",
+    "tests/configurator-copy-contract.test.cjs": "eb2c83dd6fd336082ac14457e515567d9e7c74a8",
+    "tests/configurator-scene-fallback.test.cjs": "06778aef95746438b9132ea936511d741f301153",
+    "tests/configurator-static-copy.test.cjs": "fca9f5543dccc6c8bfb825c9d917e24da83d644b",
+    "tests/keyboard-browser.cjs": "5020d74fa8ca69fdb4978c17bf093e401ec964b7",
+    "tests/ui-theme-browser.cjs": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3",
+    "tests/ui-theme-contract.cjs": "299fc178338f471ed69acc332691ac2f7eb75ece",
+    "tests/viewer-base-price-publication.test.cjs": "eca4b750a22f708a6dc705464b67e63702b7af70",
+    "tests/viewer-overview-editorial-browser-gate.mjs": "1528f51ff633fce6d86915eb21d48f0b0937a7cb",
+    "tests/viewer-secondary-header-browser-gate.mjs": "313a131e6001814cb06e49dc4e1ffb54c59b403f"
+  },
+  "exceptions": [
+    "Inline scripts and styles remain owned by their shell.",
+    "Public V5 is a server projection; navigation visibility never grants authorization.",
+    "Homonymous feedback and buttons require behavioral proof before consolidation.",
+    "Runtime visual and assistive review remains with the corresponding CMP/TST gates."
+  ],
+  "migration": [
+    "Preserve shared primitives and their scoped contracts.",
+    "Review navigation and presentation separately from domain state.",
+    "Extract scene only with both consumer gates.",
+    "Keep configurator, editorial and privileged operations in separate changes."
+  ]
+}
