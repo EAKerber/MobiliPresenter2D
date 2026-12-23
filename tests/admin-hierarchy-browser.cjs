@@ -745,6 +745,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
     newStageTypes: { custom: "Personalizada", finishes: "Acabamentos", services: "Serviços" },
     addStage: "Adicionar etapa",
     newStagePrompt: "Nome da nova etapa",
+    newStageDefault: "Nova etapa",
     newSectionPrompt: "Nome da nova seção",
     newGroupPrompt: "Nome do novo grupo",
     stageLimitValidation: "O limite é {limit} etapas.",
@@ -919,6 +920,7 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.locator("#stageKindInput").selectOption("custom");
   page.once("dialog", (dialog) => {
     assert.equal(dialog.message(), hierarchyEditorCopy.newStagePrompt, "new stage prompt comes from the copy catalog");
+    assert.equal(dialog.defaultValue(), hierarchyEditorCopy.newStageDefault, "custom stage default comes from the copy catalog");
     dialog.accept("Etapa vazia");
   });
   await page.locator("#addStageButton").click();

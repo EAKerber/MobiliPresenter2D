@@ -721,6 +721,7 @@
         newStageTypes: Object.freeze({ custom: "Personalizada", finishes: "Acabamentos", services: "Serviços" }),
         addStage: "Adicionar etapa",
         newStagePrompt: "Nome da nova etapa",
+        newStageDefault: "Nova etapa",
         newSectionPrompt: "Nome da nova seção",
         newGroupPrompt: "Nome do novo grupo",
         stageLimitValidation: "O limite é {limit} etapas.",
