@@ -5,7 +5,7 @@ const { readFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const { runInNewContext } = require("node:vm");
 
-function fixture() {
+function fixture(withDetail = false) {
   const documentEvents = new Map(), windowEvents = new Map(), timers = new Map(), clicks = [];
   class Element {
     closest(selector) { return selector === "textarea, select" ? this : null; }
@@ -15,16 +15,18 @@ function fixture() {
     click: () => clicks.push(number)
   }));
   const document = {
-    body: { classList: { contains: () => false } },
+    body: { classList: { contains: () => withDetail } },
     addEventListener: (name, callback) => documentEvents.set(name, callback),
-    querySelector: () => null,
+    getElementById: () => null,
+    querySelector: selector => selector === "#moduleDetail [data-close-module-detail]" && withDetail
+      ? Object.assign(new Element(), { hidden: false, getClientRects: () => [1], click: () => clicks.push("close") }) : null,
     querySelectorAll: selector => selector === "#moduleList [data-select-entity]" ? buttons : []
   };
   const window = { addEventListener: (name, callback) => windowEvents.set(name, callback) };
   let nextTimer = 0;
   const source = readFileSync(resolve(__dirname, "../../app/core/keyboard-shortcuts.js"), "utf8");
   runInNewContext(source, {
-    window, document, Element, Date,
+    window, document, Element, Date, getComputedStyle: () => ({ display: "block", visibility: "visible" }),
     setTimeout(callback) { const id = ++nextTimer; timers.set(id, callback); return id; },
     clearTimeout(id) { timers.delete(id); }
   });
@@ -78,4 +80,15 @@ test("Escape disarms the numeric shortcut even before a digit is entered", () =>
   f.key("keydown", "1");
   assert.deepEqual(f.clicks, [1]);
   assert.equal(f.timers.size, 0);
+});
+
+test("Escape belongs to an active text field and closes detail only outside it", () => {
+  const f = fixture(true);
+  let prevented = false;
+  f.documentEvents.get("keydown")({ key: "Escape", target: new f.Element(), preventDefault() { prevented = true; } });
+  assert.deepEqual(f.clicks, []);
+  assert.equal(prevented, false);
+  f.documentEvents.get("keydown")({ key: "Escape", preventDefault() { prevented = true; } });
+  assert.deepEqual(f.clicks, ["close"]);
+  assert.equal(prevented, true);
 });
