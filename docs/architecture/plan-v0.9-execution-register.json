@@ -9052,6 +9052,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51197358958",
           "sha": "d8abb212d04b76a703c87051511908b16e813889",
           "detail": "A higiene de #1313 registrou exclusão exata e readback PASS. Sete runs históricos revisados concluíram a inicialização, mas três preservaram sobreposição de conteúdo e quatro registraram deriva de inventário antes do push. Nenhuma dessas sete refs foi excluída nesta revisão. Causa específica da deriva não demonstrada pelos recibos."
+        },
+        {
+          "source": "tools/branch_hygiene_apply.py; tests/test_branch_hygiene_squash_delta.py; cleanup runs 51085558514, 51089560959, 51121481244",
+          "sha": "9dc067ec53ee75348feb9a5872434e844aca1be7",
+          "detail": "Os três recibos preservaram as branches por sobreposição de alterações no squash. A prova local reproduz o delta em índice isolado e exige a árvore completa idêntica. Vinte testes específicos passaram; a suíte ampla local encontrou restrição do Git para processos de push em repositórios temporários no Windows. A validação de integração e qualquer retirada permanecem separadas."
         }
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
