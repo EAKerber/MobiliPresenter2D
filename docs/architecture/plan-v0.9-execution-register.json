@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-22",
+  "updatedAt": "2026-12-23",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -2578,6 +2578,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"Product PRs #1342–#1344; Netlify production readback","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Selective squash readbacks verified destination files and generated sources and all applicable post-merge gates. #1343 inherited skip-netlify in its squash message; #1344 used a clean message and production deploy 6b2b72ba87faf7c375515469 now reports this SHA READY."},
         {
           "source": "ADR 0002; #512 main readback; #280 main readback; #777 read-only workflow",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
@@ -6196,6 +6197,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PR #1342; production readback","sha":"9af5ccb448d66e28e096588375bbe4f3612735ad","detail":"Scene mask failure now preserves the complete prior scene, and failed Viewer lifecycle releases resources. Exact-head and post-merge gates passed; production deploy 6b2b6bfee5350ae6842f8c14 was READY. Contextual and external visual approvals remain separate."},
         {
           "source": "tests/viewer-secondary-header-browser-gate.mjs; app/viewer/scene-adapters.js",
           "sha": "c4ac0e6be82514de6c07051e55a96cebb70be446",
@@ -6770,6 +6772,7 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"Product PR #1343 and #1344 production readback","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Keyboard Escape and pending-chord lifecycle fixes were integrated at 5c462eb8. All 11 PR and 13 post-merge workflows passed. The subsequent production deployment includes the fix; #1343's skip-netlify message prevented its own deployment."},
         {
           "source": "Product Actions keyboard-browser run #553 on development",
           "sha": "78964f2e26dabde5066863891e728339049a9e96",
@@ -7622,6 +7625,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PR #1344; production deploy 6b2b72ba87faf7c375515469","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Configurator summary lines and global charge descriptions now use parameterized catalog copy, retaining authored values and pricing. Exact-head and post-merge checks passed; production READY at this SHA. Other Admin and Configurator copy remains scoped separately."},
         {"source":"Admin hierarchy prompt defaults and ARC13 reviewed overlays","sha":"2f6af24f888d1a73285c6a7bea494ffd11733b95","detail":"Stage and group prompt defaults now use the UI catalog; authored section labels remain unchanged. Local regressions cover known and fallback stage kinds and group labels. All 13 reviewed overlays and the exact-tree matrix pass. Scope remains partial."},
         {
           "source": "app/core/ui-copy.js",
@@ -8088,6 +8092,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PR #1344; production deploy 6b2b72ba87faf7c375515469","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Summary copy contract, local synthetic browser gate, generated page provenance and ARC-13 inventory passed on exact head and destination. Production SHA confirmed. Full per-consumer localization coverage remains partial."},
       {
         "source": "tools/arc13/ui-copy-contract.test.mjs; app/landing/data.js; app/core/ui-copy.js",
         "sha": "975d22676354fb5277f1ffdbd838cb5ce90f1329",
@@ -8525,6 +8530,7 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"The existing summary workflow runs the scene fallback contract at the published SHA. This development package adds that test to the advisory summary bundle and checks PR/push reachability. Mandatory gates remain unchanged."},
         {
           "source": "Product PR #1296; Actions run 51151277149",
           "sha": "3579561e78f8e12d6ac3ba0f9b3686de4f50afe9",
@@ -8792,6 +8798,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "partial",
       "evidence": [
+        {"source":"Product PRs #1342–#1344; GitHub Actions and Netlify","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Exact candidate, base, applicable local/CI gates, preview and squash were checked per package. Production at this SHA includes both keyboard and summary; #1343's skipped deployment was explicitly resolved. Other hosted and human approvals remain separate."},
         {
           "source": ".github/workflows/branch-hygiene-bounded.yml",
           "sha": "5ee1c8e9e1463aec72e154da8c1c4108be82ce29",
@@ -9005,6 +9012,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"Merged PR hygiene receipts #1266, #1268, #1283 and #1344","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Runs 51085558514, 51089560959 and 51121481244 started successfully and preserved their refs with SQUASH_TREE_MISMATCH:overlapping-delta. Run 51272311666 deleted only #1344's exact head with PASS readback. Historical refs remain preserved; #1338 remains a draft and is not authorization for deletion."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50818400385",
           "sha": "cd5cb4e7574420540c562ca0b0e8acd530b4ee33",
