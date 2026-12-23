@@ -8043,11 +8043,6 @@
           "source": "app/admin/admin.js; tests/arc13-residual-consumers.test.cjs",
           "sha": "e734564dfc48e9190774092dc4dc5b48819121a9",
           "detail": "Os contadores de materiais disponíveis e selecionados no Admin concordam no singular e plural pelo catálogo pt-BR. Testes dos dois consumidores cobrem zero, um e dois itens; as ocorrências ARC-13 foram revalidadas. A cobertura global permanece parcial."
-        },
-        {
-          "source": "app/admin/admin.js; tests/arc13-residual-consumers.test.cjs; tests/admin-hierarchy-browser.cjs",
-          "sha": "2ee22d49a87e31a5b9378a2d66382d798d477870",
-          "detail": "Os nomes iniciais do diálogo de criação de etapa usam o catálogo de interface. O teste local cobre personalizada, acabamentos e serviços com valores distintos; Chromium confirma o valor inicial no diálogo. SHA identifica o blob do controlador candidato. Cobertura global segue parcial."
         }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
@@ -8200,11 +8195,6 @@
           "source": "app/admin/admin.js; tests/arc13-residual-consumers.test.cjs",
           "sha": "e734564dfc48e9190774092dc4dc5b48819121a9",
           "detail": "Os contadores de materiais disponíveis e selecionados no Admin concordam no singular e plural pelo catálogo pt-BR. Testes dos dois consumidores cobrem zero, um e dois itens; as ocorrências ARC-13 foram revalidadas. A cobertura global permanece parcial."
-        },
-        {
-          "source": "app/admin/admin.js; tests/arc13-residual-consumers.test.cjs; tests/admin-hierarchy-browser.cjs",
-          "sha": "2ee22d49a87e31a5b9378a2d66382d798d477870",
-          "detail": "Os nomes iniciais do diálogo de criação de etapa usam o catálogo de interface. O teste local cobre personalizada, acabamentos e serviços com valores distintos; Chromium confirma o valor inicial no diálogo. SHA identifica o blob do controlador candidato. Cobertura global segue parcial."
         }
       ],
       "nextAction": "Continuar os demais consumidores e a revisão seletiva para main; o teste do resumo usa dados locais sintéticos."

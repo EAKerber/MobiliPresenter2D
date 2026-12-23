@@ -208,15 +208,16 @@ test("Admin rule selections preserve authored labels and fixed option copy as te
   assert.deepEqual(multiple.children.map(option => option.selected), [true, false, true]);
 });
 
-test("Admin stage prompts use catalog defaults for each stage kind", () => {
+test("Admin stage prompts agree with interface labels for each stage kind", () => {
   const vm = require("node:vm");
   const source = fs.readFileSync(path.join(root, "app/admin/admin.js"), "utf8");
   const start = source.indexOf('byId("addStageButton").addEventListener');
   const end = source.indexOf('byId("addMaterialButton").addEventListener', start);
   assert.ok(start >= 0 && end > start);
-  const copy = { newStagePrompt: "prompt", newStageDefault: "custom default",
-    newStageTypes: { custom: "custom label", finishes: "finish default", services: "service default" } };
-  for (const [kind, expected] of [["custom", "custom default"], ["finishes", "finish default"], ["services", "service default"]]) {
+  const copy = require("../app/core/ui-copy.js").admin.hierarchyEditor;
+  for (const [kind, expected] of [
+    ["custom", "Nova etapa"], ["finishes", copy.newStageTypes.finishes], ["services", copy.newStageTypes.services]
+  ]) {
     let handler, prompt;
     const context = {
       byId: id => id === "addStageButton"
