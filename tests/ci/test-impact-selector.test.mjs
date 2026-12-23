@@ -458,7 +458,13 @@ test('TST-004 public navigation assertions resolve to exact reachable workflow r
       assert(browserSource.includes(anchor), assertion.assertionId + ' source assertion anchor is missing: ' + anchor);
     }
   }
-  assert.equal(assertionIds.size, 6, 'this slice maps six meaningful assertion groups');
+  assert.equal(assertionIds.size, 7, 'this slice maps seven meaningful assertion groups');
+  const fullscreen = publicNavigationCrosswalk.assertions.find((entry) => entry.assertionId === 'development-public-video-fullscreen');
+  assert.deepEqual(fullscreen.executionIds, ['development-public-navigation']);
+  assert.equal(fullscreen.source.file, 'tests/ci/public-navigation-semantic-browser.mjs');
+  const proof = publicNavigationCrosswalk.supplementalReadback;
+  const blob = execFileSync('git', ['rev-parse', proof.developmentSha + ':' + fullscreen.source.file], {cwd: root, encoding: 'utf8'}).trim();
+  assert.equal(blob, proof.browserAssertionsBlobSha, 'the supplemental proof pins the integrated development source');
 
   const viewer = publicNavigationCrosswalk.adjacentIndependentGate;
   assert.equal(viewer.scenarioCount, 20);
