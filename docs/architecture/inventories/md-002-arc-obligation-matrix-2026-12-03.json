@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Record exact preflight and destination readback in the existing PR template.",
+    "scope": "Exercise accessible fullscreen controls in both public video shells.",
     "previousPins": {
-      ".github/PULL_REQUEST_TEMPLATE.md": "9bc5e78381083cbfb026b73930765d2aa24d7d7f"
+      "tests/ci/public-navigation-semantic-browser.mjs": "81751e23010a35c54fbf20ce9e2dd676a7efec8c"
     },
     "currentPins": {
-      ".github/PULL_REQUEST_TEMPLATE.md": "f686098932fcc9a2fc5f370ed278f9beb56f0e30"
+      "tests/ci/public-navigation-semantic-browser.mjs": "034d2764209a289f0214dd98e0aae6d4836d711e"
     },
-    "sourceCommit": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
-    "validation": "The integration contract test verifies preflight, readback and publication fields."
+    "sourceCommit": "2b01d3c2643ea420290aa0317e090fd7b82a3f07",
+    "validation": "Loopback Chromium verifies keyboard entry, visible exit, state and external exit synchronization."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -369,7 +369,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "81751e23010a35c54fbf20ce9e2dd676a7efec8c"
+          "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
         }
       ],
       "workflows": [
@@ -434,7 +434,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "81751e23010a35c54fbf20ce9e2dd676a7efec8c"
+          "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -1443,7 +1443,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "81751e23010a35c54fbf20ce9e2dd676a7efec8c"
+          "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -1956,6 +1956,17 @@
       },
       "sourceCommit": "ae65484c2e8165b622dfbe78144c5f958512abf3",
       "validation": "CMP-001 inventory and MD-002 source pins validated with the existing test-impact workflow."
+    },
+    {
+      "scope": "Record exact preflight and destination readback in the existing PR template.",
+      "previousPins": {
+        ".github/PULL_REQUEST_TEMPLATE.md": "9bc5e78381083cbfb026b73930765d2aa24d7d7f"
+      },
+      "currentPins": {
+        ".github/PULL_REQUEST_TEMPLATE.md": "f686098932fcc9a2fc5f370ed278f9beb56f0e30"
+      },
+      "sourceCommit": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
+      "validation": "The integration contract test verifies preflight, readback and publication fields."
     }
   ]
 }

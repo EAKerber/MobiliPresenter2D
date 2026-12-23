@@ -4983,6 +4983,11 @@
           "source": "app/core/keyboard-shortcuts.js; tests/ci/keyboard-shortcut-lifecycle.test.cjs; tests/keyboard-browser.cjs",
           "sha": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82",
           "detail": "Escape preserva a edição e fecha primeiro a navegação aberta, mantendo o detalhe. Seis testes locais e o cenário Chromium existente cobrem o comportamento. Revisão com tecnologia assistiva permanece separada."
+        },
+        {
+          "source": "tests/ci/public-navigation-semantic-browser.mjs",
+          "sha": "2b01d3c2643ea420290aa0317e090fd7b82a3f07",
+          "detail": "Chromium local verificou nas páginas inicial e Como funciona entrada por teclado, botão de saída visível dentro do elemento em tela cheia, estado aria-pressed e sincronização após saída externa. O teste não comprova uso com leitores de tela ou homologação humana."
         }
       ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
