@@ -2029,6 +2029,7 @@
 
   const visibleCount = document.getElementById("visibleCount");
   const totalCount = document.getElementById("totalCount");
+  const visibleCountLabel = document.getElementById("visibleCountLabel");
   const alignmentGrid = document.getElementById("alignmentGrid");
   const restoreButton = document.getElementById("restoreButton");
 
@@ -2254,6 +2255,12 @@
     const visible = visibility.getVisibleControllableEntities(scene, state).filter((entity) => configured.has(entity.id));
     visibleCount.textContent = String(visible.length);
     totalCount.textContent = String(configuredControllable.length);
+    if (visibleCountLabel) {
+      const singular = configuredControllable.length === 1;
+      visibleCountLabel.textContent = singular
+        ? uiCopy("configurator.miniScene.countSingular", "módulo visível")
+        : uiCopy("configurator.miniScene.countPlural", "módulos visíveis");
+    }
     syncFingerprint();
   }
 

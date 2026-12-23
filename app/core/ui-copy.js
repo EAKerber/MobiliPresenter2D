@@ -595,6 +595,8 @@
       miniScene: Object.freeze({
         baseAlt: "Cenário da cozinha sem os módulos",
         viewerLabel: "Visualização da cozinha",
+        countSingular: "módulo visível",
+        countPlural: "módulos visíveis",
         controlsLabel: "Controles da mini-cena",
         pin: Object.freeze({ pin: "Fixar cena", release: "Liberar cena" }),
         transparency: "Alternar transparência",
