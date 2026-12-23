@@ -622,6 +622,7 @@
         "app/core/pricing.js",
         "app/core/pricing-contract.js",
         "tests/summary-pricing-browser.cjs",
+          "tests/configurator-scene-fallback.test.cjs",
         "tests/ci/config-target-preflight.cjs",
         "app/core/configuration.js"
       ],
@@ -631,6 +632,7 @@
           "scope": "pull_request and main push; local V5 by default",
           "commands": [
             "node app/tools/test-core.js",
+              "node --test tests/configurator-scene-fallback.test.cjs",
             "node tests/summary-pricing-browser.cjs /tmp/summary-pricing-review"
           ],
           "assertion": "The Buyer summary agrees with the persistent estimate, global charges occur once, and handle allocation matches the published DTO. The default browser fixture is local and synthetic."
