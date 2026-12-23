@@ -21,21 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Correct Configurator scene count singular/plural labels; preserve existing scene, authorization, data and publication contracts.",
+    "scope": "Verify the new scene count labels in the shared theme catalog contract.",
     "previousPins": {
-      "app/app.js": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc",
-      "app/config/index.html": "20e536e5cd0cdd9c2eed0d2b8ddfe58268e26221",
-      "app/core/ui-copy.js": "3fddf9f804e563f6fe2997db67db88838755dbcb",
-      "architecture/generated/primary-pages.manifest.json": "ba1f4b18924dcb5c27f154d55626a026c35fd832"
+      "tests/ui-theme-contract.cjs": "299fc178338f471ed69acc332691ac2f7eb75ece"
     },
     "currentPins": {
-      "app/app.js": "0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049",
-      "app/config/index.html": "7db6344408b2b9d6d325f783a16e2112ade59e2e",
-      "app/core/ui-copy.js": "f4815568bca6332ef9f253fa4d5903cb482003b9",
-      "architecture/generated/primary-pages.manifest.json": "29a68aed74023eea572022a91076c442243f3016"
+      "tests/ui-theme-contract.cjs": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
     },
-    "sourceCommit": "b4d271a4b7ef05418b2e96cf291a21638bcbd8e9",
-    "validation": "Configurator copy and scene fallback tests, reviewed occurrence validation and primary-page compilation pass."
+    "sourceCommit": "674080cf7125494e65918b31a19a7a9044e3b12b",
+    "validation": "Shared theme contract passes with both scene count labels."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -724,7 +718,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "299fc178338f471ed69acc332691ac2f7eb75ece"
+          "blobSha": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -797,7 +791,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "299fc178338f471ed69acc332691ac2f7eb75ece"
+          "blobSha": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
         }
       ],
       "workflows": [
@@ -1984,6 +1978,23 @@
       },
       "sourceCommit": "2b01d3c2643ea420290aa0317e090fd7b82a3f07",
       "validation": "Loopback Chromium verifies keyboard entry, visible exit, state and external exit synchronization."
+    },
+    {
+      "scope": "Correct Configurator scene count singular/plural labels; preserve existing scene, authorization, data and publication contracts.",
+      "previousPins": {
+        "app/app.js": "3a3ff3dd5a619667e6a803f8dbcb5efff4678afc",
+        "app/config/index.html": "20e536e5cd0cdd9c2eed0d2b8ddfe58268e26221",
+        "app/core/ui-copy.js": "3fddf9f804e563f6fe2997db67db88838755dbcb",
+        "architecture/generated/primary-pages.manifest.json": "ba1f4b18924dcb5c27f154d55626a026c35fd832"
+      },
+      "currentPins": {
+        "app/app.js": "0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049",
+        "app/config/index.html": "7db6344408b2b9d6d325f783a16e2112ade59e2e",
+        "app/core/ui-copy.js": "f4815568bca6332ef9f253fa4d5903cb482003b9",
+        "architecture/generated/primary-pages.manifest.json": "29a68aed74023eea572022a91076c442243f3016"
+      },
+      "sourceCommit": "b4d271a4b7ef05418b2e96cf291a21638bcbd8e9",
+      "validation": "Configurator copy and scene fallback tests, reviewed occurrence validation and primary-page compilation pass."
     }
   ]
 }
