@@ -250,7 +250,8 @@
         "app/core/state.js",
         "app/core/technical-drawings.js",
         "app/core/validation.js",
-        "app/core/visibility.js"
+        "app/core/visibility.js",
+        "app/data/hierarchy-defaults.js"
       ],
       "execution": [
         {
@@ -295,7 +296,8 @@
         "docs/architecture/ci/tst-002-admin-hierarchy-roundtrip-crosswalk-2026-11-25.md",
         "app/core/browser-compat.js",
         "app/core/item-capabilities.js",
-        "app/core/runtime-contracts.js"
+        "app/core/runtime-contracts.js",
+        "app/data/hierarchy-defaults.js"
       ],
       "execution": [
         {
@@ -583,7 +585,8 @@
         "app/styles.css",
         "tests/admin-v5-save-browser.cjs",
         "tests/buyer-v5-browser.cjs",
-        "app/core/configuration.js"
+        "app/core/configuration.js",
+        "app/data/hierarchy-defaults.js"
       ],
       "execution": [
         {
@@ -670,7 +673,8 @@
         "app/core/stone.js",
         "app/core/technical-drawings.js",
         "app/core/validation.js",
-        "app/core/visibility.js"
+        "app/core/visibility.js",
+        "app/data/hierarchy-defaults.js"
       ],
       "execution": [
         {
@@ -746,7 +750,8 @@
         "tests/viewer-base-price-browser-gate.mjs",
         "app/app.js",
         "app/core/configuration.js",
-        "app/viewer/scene-adapters.test.mjs"
+        "app/viewer/scene-adapters.test.mjs",
+        "app/data/hierarchy-defaults.js"
       ],
       "execution": [
         {
@@ -834,7 +839,8 @@
         "app/core/stone.js",
         "app/core/technical-drawings.js",
         "app/core/validation.js",
-        "app/core/visibility.js"
+        "app/core/visibility.js",
+        "app/data/hierarchy-defaults.js"
       ],
       "execution": [
         {

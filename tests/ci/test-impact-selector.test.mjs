@@ -1042,3 +1042,28 @@ test('shared core assertions trigger the development parity gate', () => {
   assert(ids(selection).includes('buyer-configuration-boundary'));
   assert.equal(selection.fallback.enabled, false);
 });
+
+test('shared hierarchy defaults select every dependent contract without global fallback', () => {
+  const selection = selectBundles(['app/data/hierarchy-defaults.js'], map);
+  assert.deepEqual(ids(selection).sort(), ["admin-hierarchy-editing","admin-initial-state-buyer-consumer","configurator-flow-layout","configurator-keyboard","shared-scene","viewer-pricing"]);
+  assert.equal(selection.fallback.enabled, false);
+  assert.deepEqual(selection.unknownPaths, []);
+  const contracts = [
+    ['admin-hierarchy-editing', '.github/workflows/admin-hierarchy-browser.yml', 'node tests/admin-hierarchy-browser.cjs /tmp/admin-hierarchy-review'],
+    ['admin-initial-state-buyer-consumer', '.github/workflows/flow-layout-browser.yml', 'node tests/admin-v5-save-browser.cjs'],
+    ['configurator-flow-layout', '.github/workflows/flow-layout-browser.yml', 'node tests/flow-layout-browser.cjs /tmp/flow-layout-review'],
+    ['configurator-keyboard', '.github/workflows/keyboard-browser.yml', 'node tests/keyboard-browser.cjs /tmp/keyboard-browser-review'],
+    ['viewer-pricing', '.github/workflows/viewer-base-price-contract-gate.yml', 'node tests/viewer-base-price-browser-gate.mjs'],
+    ['shared-scene', '.github/workflows/viewer-base-price-contract-gate.yml', 'node tests/viewer-base-price-browser-gate.mjs']
+  ];
+  for (const [bundleId, workflowPath, command] of contracts) {
+    const bundle = selection.selectedBundles.find((entry) => entry.id === bundleId);
+    assert(bundle.execution.some((entry) => entry.workflow === workflowPath && entry.commands.includes(command)),
+      bundleId + ' retains its existing execution contract');
+    const workflow = definition(readFileSync(path.join(root, workflowPath), 'utf8'), workflowPath, 'current-workflow-blob');
+    for (const eventName of ['pull_request', 'push']) {
+      const event = workflow.events.find((entry) => entry.name === eventName);
+      assert(event?.paths.includes('app/data/hierarchy-defaults.js'), workflowPath + ' must watch hierarchy defaults on ' + eventName);
+    }
+  }
+});
