@@ -1,30 +1,22 @@
 {
+  "schemaVersion": "BranchHygieneSeries 0.1",
+  "approvedRetirement": true,
+  "controlBranch": "development",
+  "seriesId": "identical-head-1094-20261223",
   "waves": [
     {
+      "id": "batch-1",
       "branches": [
         {
           "squashMerge": {
-            "mergeCommit": "fd0b22f79a33b07e167af7d4ff192b32455b3eb4",
-            "pullRequest": 1056
+            "pullRequest": 1094,
+            "mergeCommit": "ec557cc40c4ff3406d524a173e936eba04a2d033"
           },
-          "branch": "fix/cleanup-failure-diagnostics-20261219",
-          "sha": "468638013ffec65a56c6fcd1efb2155f1dec8551"
-        },
-        {
-          "squashMerge": {
-            "mergeCommit": "69f5e4425730d2697f6a8c1ee352509dd8110f6f",
-            "pullRequest": 1064
-          },
-          "branch": "fix/evidence-run-diagnostics-development-20261219",
-          "sha": "d29a3b3f3835f8aff1d590d06f7b6332f5eee1b0"
+          "branch": "codex/v09-ds04-close-20261221",
+          "sha": "27a8edd38a49f3bca22c0b7edb169b5763030fe2"
         }
-      ],
-      "id": "batch-1"
+      ]
     }
   ],
-  "approvedRetirement": true,
-  "schemaVersion": "BranchHygieneSeries 0.1",
-  "repository": "EAKerber/MobiliPresenter2D",
-  "seriesId": "integrated-heads-final-20261223",
-  "controlBranch": "development"
+  "repository": "EAKerber/MobiliPresenter2D"
 }
