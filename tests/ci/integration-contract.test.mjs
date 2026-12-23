@@ -14,3 +14,10 @@ test("integration template retains preflight and class-specific rollback", () =>
   for (const risk of ["exposição anterior", "dados já gravados", "objetos antes de excluir", "efeitos externos"])
     assert.ok(template.includes(risk), risk);
 });
+
+
+test("integration template separates exact-head preflight, destination readback and publication", () => {
+  for (const field of ["Base e origem:", "Alterações e não objetivos:", "Testes:", "Decisão de integração:",
+    "GO / HOLD", "Readback após merge:", "SHA no destino", "ambiente, versão"])
+    assert.ok(template.includes(field), field);
+});
