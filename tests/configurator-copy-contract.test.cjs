@@ -196,3 +196,53 @@ test("price breakdown keeps interface copy separate from authored option labels"
   }).children;
   assert.deepEqual(read(withoutFronts[1]), ["Puxador", "+R$ 100", "<Puxador editado> · Sem frentes aplicáveis."]);
 });
+
+
+test("summary breakdown preserves catalog names and localized explanations", () => {
+  const vm = require("node:vm");
+  const slice = (start, end) => {
+    const a = source.indexOf("  function " + start + "(");
+    const b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a);
+    return source.slice(a, b);
+  };
+  const makeElement = tag => ({
+    tag, textContent: "", children: [],
+    append(...nodes) { this.children.push(...nodes); },
+    replaceChildren(...nodes) { this.children = nodes; }
+  });
+  const target = makeElement("section");
+  const estimate = {
+    status: "estimate", label: "Estimativa editada", totalCents: 1400, disclaimer: "Nota comercial",
+    moduleEstimates: [{item: {referenceLabel: "01", title: "<Módulo editado>"}, estimate: {totalCents: 1000}}],
+    breakdown: {modulesCents: 1000, finishesCents: 100, handlesCents: 100, localCents: 100},
+    global: {items: [{id: "stone-custom", cents: 100}]}
+  };
+  const context = {
+    document: {createElement: makeElement}, summaryContent: target,
+    getEstimate: () => estimate,
+    catalog: {options: {stonePackages: [{id: "stone-custom", label: "<Pedra editada>"}]}, accessories: [], services: []},
+    selectedFrontFinishLabel: () => "Cor editada",
+    selectedHandle: () => ({label: "Puxador editado"}),
+    formatCurrency: cents => "R$ " + cents,
+    uiCopy: (key, fallback) => {
+      const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+      assert.equal(value, fallback, key);
+      return value;
+    }
+  };
+  vm.runInNewContext(slice("formatDetailCopy", "finishCopy") +
+    slice("appendPriceBreakdownRow", "createCommercialItemPriceBreakdown") +
+    slice("globalItemLabel", "customStageItemLabel") + "; renderSummary();", context);
+  const composition = target.children[2].children[2];
+  const rows = composition.children.map(row => [
+    row.children[0].textContent, ...row.children[1].children.map(node => node.textContent)
+  ]);
+  assert.deepEqual(rows, [
+    ["Módulos", "R$ 1000", "1 incluído(s)."],
+    ["Cor global", "+R$ 100", "Cor editada aplicada aos módulos elegíveis."],
+    ["Puxador global", "+R$ 100", "Puxador editado rateado nas frentes dos módulos incluídos."],
+    ["Pedra cooktop", "+R$ 100", "Inclusa no Módulo 02."],
+    ["<Pedra editada>", "+R$ 100", "Impacto global aplicado uma única vez à composição."]
+  ]);
+});

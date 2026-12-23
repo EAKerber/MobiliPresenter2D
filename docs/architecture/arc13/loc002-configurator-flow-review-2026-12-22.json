@@ -1,6 +1,6 @@
 {
   "schema": "ARC13ConfiguratorFlowReview/1",
-  "scope": "Caller-origin review of the seven resolved Configurator helper occurrences. Price label and detail remain held because the summary also accepts commercial names.",
+  "scope": "Caller-origin review of Configurator helper occurrences, including price labels and explanations.",
   "previousReview": {
     "path": "docs/architecture/arc13/loc002-configurator-runtime-review-2026-12-22.json",
     "gitBlob": "b5260e51f0cc35c0896c62f71d69b00dd57cd8a4"
@@ -29,15 +29,16 @@
     },
     {
       "helper": "appendPriceBreakdownRow",
-      "origin": "All values use formatCurrency on pricing cents, optionally prefixed by +.",
+      "origin": "Labels and explanations use catalogued interface copy. Summary labels may come from the commercial catalog and explanations may interpolate authored finish or handle names. All values remain plain text. Module and summary rendering are tested separately.",
       "classification": "catalog-commercial",
       "occurrences": [
         987
       ],
-      "held": [
-        984,
-        991
-      ]
+      "classifications": {
+        "984": "ui-visible",
+        "987": "catalog-commercial",
+        "991": "ui-visible"
+      }
     },
     {
       "helper": "createCarouselPage",
@@ -57,5 +58,5 @@
       ]
     }
   ],
-  "validation": "tests/configurator-copy-contract.test.cjs exercises helper output and checks caller ownership. Mixed price labels and details remain held."
+  "validation": "tests/configurator-copy-contract.test.cjs exercises module and summary rendering, including authored names and localized explanations."
 }

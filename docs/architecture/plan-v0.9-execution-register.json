@@ -7194,6 +7194,11 @@
           "source": "Configurator scene missing-mask fallback",
           "sha": "ed22eebb4aaabad02308008bea28f28b9b621b90",
           "detail": "Local tests verify missing initial and resolved masks cover the scene, preserve other configurator operations and prevent partial mask updates. Existing ARC-13 occurrences were mapped to unchanged source lines. Hosted checks remain separate."
+        },
+        {
+          "source": "tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "99d53130c41397369da2833d7b4048faeab4e0e7",
+          "detail": "A revisão dos chamadores resolveu as duas ocorrências retidas de rótulo e explicação do resumo de preços. O teste executa as fichas e o resumo com nomes comerciais editados e copy localizada. O overlay preserva os valores de catálogo como texto e mantém as 168 ocorrências geradas. A cobertura global e a homologação continuam separadas."
         }
       ],
       "nextAction": "Continuar a revisão de origens e consumidores ainda retidos, preservando dados comerciais e os contratos do resumo."
@@ -7528,6 +7533,11 @@
           "source": "app/app.js; tests/flow-layout-browser.cjs; ARC-13 reviewed overlays",
           "sha": "8758b92084d897f3b498050935135522def2f2f4",
           "detail": "Resumo do Configurador usa frases parametrizadas do catálogo para módulos, contagem, cor e puxador. Valores e nomes comerciais permanecem na origem. Chromium com fixture local verificou texto literal e ordem dos campos. Treze overlays ARC-13 validados; homologação hospedada e assistiva seguem separadas."
+        },
+        {
+          "source": "tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "99d53130c41397369da2833d7b4048faeab4e0e7",
+          "detail": "A revisão dos chamadores resolveu as duas ocorrências retidas de rótulo e explicação do resumo de preços. O teste executa as fichas e o resumo com nomes comerciais editados e copy localizada. O overlay preserva os valores de catálogo como texto e mantém as 168 ocorrências geradas. A cobertura global e a homologação continuam separadas."
         }
       ],
       "nextAction": "Continuar as famílias dinâmicas por origem e consumidor; preservar as frases parametrizadas do resumo."
@@ -7973,6 +7983,11 @@
           "source": "tests/configurator-copy-contract.test.cjs",
           "sha": "2d2d79aafb867b4b70bcfe28082c1936ae96b24f",
           "detail": "A verificação do Configurador agora compara todas as chamadas literais de cópia em app/app.js ao catálogo pt-BR, incluindo chamadas multilinha. Doze testes locais de cópia e autoridade passaram. A revisão das demais origens permanece pendente."
+        },
+        {
+          "source": "tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "99d53130c41397369da2833d7b4048faeab4e0e7",
+          "detail": "A revisão dos chamadores resolveu as duas ocorrências retidas de rótulo e explicação do resumo de preços. O teste executa as fichas e o resumo com nomes comerciais editados e copy localizada. O overlay preserva os valores de catálogo como texto e mantém as 168 ocorrências geradas. A cobertura global e a homologação continuam separadas."
         }
       ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
@@ -8314,6 +8329,11 @@
           "source": "app/core/scene-component.js; app/viewer/scene-adapters.test.mjs",
           "sha": "d76024bc8575b7002fc572b4114fae1d47a6974d",
           "detail": "Scene rendering and finish updates preflight every required mask before modifying the existing scene. Regression tests cover a missing later structure or finish mask without partial writes. Core and 23 Viewer tests pass; 13 ARC-13 overlays validate. Hosted checks remain separate."
+        },
+        {
+          "source": "tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
+          "sha": "99d53130c41397369da2833d7b4048faeab4e0e7",
+          "detail": "A revisão dos chamadores resolveu as duas ocorrências retidas de rótulo e explicação do resumo de preços. O teste executa as fichas e o resumo com nomes comerciais editados e copy localizada. O overlay preserva os valores de catálogo como texto e mantém as 168 ocorrências geradas. A cobertura global e a homologação continuam separadas."
         }
       ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."

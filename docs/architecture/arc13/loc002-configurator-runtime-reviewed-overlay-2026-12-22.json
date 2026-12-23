@@ -1,10 +1,10 @@
 {
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Bounded Configurator runtime occurrence review.",
-  "status": "reviewed-with-held-occurrences",
+  "status": "reviewed",
   "reviewedAt": "2026-12-22",
   "sourceReview": "docs/architecture/arc13/loc002-configurator-flow-review-2026-12-22.json",
-  "sourceReviewBlob": "fdcf543aa88820d8a5897bf7cf9d787a4e467204",
+  "sourceReviewBlob": "7fcff6c2978f3394e5b6bccbcb4427d300120589",
   "inventory": {
     "path": "architecture/arc13/ui-text-candidates.json",
     "baselineBlob": "6046b4bb5881dc628253891dc6864d2739170778",
@@ -33,8 +33,8 @@
     "catalog-commercial": 33,
     "decorative-symbol": 5,
     "identifier-or-reference": 7,
-    "ui-visible": 81,
-    "unknown": 2,
+    "ui-visible": 83,
+    "unknown": 0,
     "v5-authorable-content": 6
   },
   "items": [
@@ -79,9 +79,9 @@
     {"id":"2aa1b7f6fca6aae3","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":967,"column":7,"sink":"property:textContent","expression":"item","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product benefits and components originate in the product catalog."}},
     {"id":"47f0db26b8cfdb90","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":976,"column":5,"sink":"property:textContent","expression":"label","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Both material fact labels are supplied by uiCopy."}},
     {"id":"9814e0bd35d183df","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":977,"column":26,"sink":"call:createTextNode","expression":"value","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"The selected finish public label is supplied by the catalog, with a stable fallback."}},
-    {"id":"fa5b833c65a46262","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":984,"column":5,"sink":"property:textContent","expression":"label","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"unknown","state":"held","rationale":"This generic helper receives caller-supplied content. Its complete set of origins requires a separate flow review."}},
+    {"id":"fa5b833c65a46262","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":984,"column":5,"sink":"property:textContent","expression":"label","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The price row label is interface copy or a catalogued commercial name. Summary and module call sites preserve both as plain text."}},
     {"id":"3a1b7a19e85e9fcf","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":987,"column":5,"sink":"property:textContent","expression":"value","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Every price value is formatted from commercial cents, with an optional sign."}},
-    {"id":"547fcb366c72492f","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":991,"column":7,"sink":"property:textContent","expression":"detail","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"unknown","state":"held","rationale":"This generic helper receives caller-supplied content. Its complete set of origins requires a separate flow review."}},
+    {"id":"547fcb366c72492f","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":991,"column":7,"sink":"property:textContent","expression":"detail","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The explanation uses localized interface copy and may interpolate authored finish or handle names. Both summary and module renderers preserve the source values as text."}},
     {"id":"3f86c2684423bd14","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":1002,"column":5,"sink":"helper:appendPriceBreakdownRow","expression":"uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Catalogued interface copy supplies the visible label, state or explanation. Preserve interpolated domain values and numeric formatting."}},
     {"id":"2aa9765c34293b59","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":1002,"column":5,"sink":"helper:appendPriceBreakdownRow","expression":"uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Catalogued interface copy supplies the visible label, state or explanation. Preserve interpolated domain values and numeric formatting."}},
     {"id":"c391e6193bfd7299","expected":{"source":"app/app.js","sourceSha256":"6456c8a86d0d407e7eece0b33ca332bd8d8e623619215753d50d10f13dfa7b60","line":1005,"column":7,"sink":"helper:appendPriceBreakdownRow","expression":"formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Catalogued interface copy supplies the visible label, state or explanation. Preserve interpolated domain values and numeric formatting."}},
