@@ -900,7 +900,7 @@
 
   function selectedFrontFinishLabel(product) {
     const id = product ? selectedModuleFinish(product.entityId) : core.globalFinishId(state);
-    return catalog.options.finishes.find((finish) => finish.id === id)?.publicLabel || "Base clara";
+    return finishLabelById(id);
   }
 
   function selectedHandle() {
@@ -1528,7 +1528,7 @@
     material.className = "module-detail__material";
     material.append(
       createMaterialFact(uiCopy("configurator.moduleDetail.fronts", "Frentes"), selectedFrontFinishLabel(product)),
-      createMaterialFact(uiCopy("configurator.moduleDetail.cabinetry", "Caixaria"), "Base clara")
+      createMaterialFact(uiCopy("configurator.moduleDetail.cabinetry", "Caixaria"), finishLabelById(core.BASE_FINISH_ID))
     );
     const localFinishControl = createLocalFinishControl(product);
 
@@ -2892,6 +2892,11 @@
       return false;
     }
     return true;
+  }
+
+  function finishLabelById(id) {
+    return catalog.options.finishes.find((finish) => finish.id === id)?.publicLabel
+      || uiCopy("configurator.moduleDetail.finishUnavailable", "Acabamento não informado");
   }
 
 })(window);
