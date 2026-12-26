@@ -274,7 +274,9 @@ class RuntimeProofTests(unittest.TestCase):
                 return SimpleNamespace(stdout="f" * 40 + "\n", returncode=0)
             return git_result(args, **kw)
 
-        with self.assertRaisesRegex(RuntimeError, "TREE_MISMATCH"):
+        with patch("branch_hygiene_apply.verify_squash_replay",
+                   side_effect=RuntimeError("SQUASH_TREE_MISMATCH:replay-tree")), \
+             self.assertRaisesRegex(RuntimeError, "TREE_MISMATCH"):
             self.check(git=wrong_tree)
 
         def unintegrated(args, **kw):
