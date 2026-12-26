@@ -16,7 +16,6 @@
       .replace(/\{(finish|module)\}/g, (match, name) =>
         Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
   }
-
   if (!ensureRuntimeAvailable()) return;
   let scene = structuredClone(global.CASA_EM_MODULOS_SCENE);
   const inlineMasks = global.CASA_EM_MODULOS_MASK_DATA;
