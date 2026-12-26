@@ -575,6 +575,7 @@
         pendingDescription: "O valor aparece quando a tabela de trabalho estiver completa.",
         fronts: "Frentes",
         cabinetry: "Caixaria",
+        finishUnavailable: "Acabamento não informado",
         nominalDimensions: "Medidas nominais",
         dimensionWidth: "largura",
         dimensionHeight: "altura",

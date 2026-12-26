@@ -124,7 +124,7 @@ test("configurator helper flows preserve interface, commercial and accessible ow
   assert.equal(calls("createMaterialFact").length, 2);
   assert.ok(calls("createMaterialFact").every(line => line.includes("uiCopy(")));
   assert.ok(calls("createMaterialFact").some(line => line.includes("selectedFrontFinishLabel(product)")));
-  assert.ok(calls("createMaterialFact").some(line => line.includes('"Base clara"')));
+  assert.ok(calls("createMaterialFact").some(line => line.includes("finishLabelById(core.BASE_FINISH_ID)")));
   assert.equal(calls("appendPriceBreakdownRow").length, 9);
   assert.ok(calls("appendPriceBreakdownRow").every(line => line.includes("formatCurrency(")));
   assert.ok(calls("appendPriceBreakdownRow").some(line => line.includes("globalItemLabel(")));
@@ -312,4 +312,19 @@ test("dependency announcements preserve authored names for one or multiple modul
       + source.slice(a, b) + "; setEntityVisibility('root', " + visible + ");", ctx);
     assert.deepEqual(announcements, [(visible ? "Inclusão de suporte necessário: " : "Remoção por dependência deste módulo: ") + names.join(", ") + "."]);
   }
+});
+
+test("finish labels follow commercial catalog data and never invent a missing finish", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function finishLabelById(");
+  const end = source.indexOf("\n  }", start) + 4;
+  assert.ok(start >= 0 && end > start);
+  const context = {
+    catalog: { options: { finishes: [{ id: "base-light", publicLabel: "Base autoral" }, { id: "custom", publicLabel: "Acabamento comercial" }] } },
+    uiCopy: (key, fallback) => { assert.equal(key, "configurator.moduleDetail.finishUnavailable"); return fallback; }
+  };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.resolve = finishLabelById;", context);
+  assert.equal(context.resolve("base-light"), "Base autoral");
+  assert.equal(context.resolve("custom"), "Acabamento comercial");
+  assert.equal(context.resolve("missing"), "Acabamento não informado");
 });
