@@ -63,23 +63,10 @@ async function api(path, options = {}) {
   if (!response.ok) throw new Error(result?.error || "request_failed");
   const method = options.method || "GET";
   if (!result || (method === "GET" ? !validGrantList(result.grants) :
-      result.ok !== true || (method === "POST" &&
-        (typeof result.grantId !== "string" || !result.grantId.trim())))) {
+      result.ok !== true || (method === "POST" && (typeof result.grantId !== "string" || !result.grantId.trim())))) {
     throw new Error("response_unconfirmed");
   }
   return result;
-}
-
-function validGrantList(grants) {
-  if (!Array.isArray(grants)) return false;
-  const ids = new Set();
-  return grants.every((grant) => {
-    if (!grant || typeof grant.id !== "string" || !grant.id.trim() || ids.has(grant.id) ||
-        typeof grant.recipient_email !== "string" || !grant.recipient_email.trim() ||
-        typeof grant.expires_at !== "string" || !Number.isFinite(Date.parse(grant.expires_at))) return false;
-    ids.add(grant.id);
-    return true;
-  });
 }
 
 async function refreshGrants() {
@@ -271,4 +258,16 @@ async function initializeAccessManager() {
 void initializeAccessManager();
 
 function accessCopy(key, fallback) { return window.CASA_UI_THEME?.getCopy("accessManagement." + key, fallback) ?? fallback; }
+
+function validGrantList(grants) {
+  if (!Array.isArray(grants)) return false;
+  const ids = new Set();
+  return grants.every((grant) => {
+    if (!grant || typeof grant.id !== "string" || !grant.id.trim() || ids.has(grant.id) ||
+        typeof grant.recipient_email !== "string" || !grant.recipient_email.trim() ||
+        typeof grant.expires_at !== "string" || !Number.isFinite(Date.parse(grant.expires_at))) return false;
+    ids.add(grant.id);
+    return true;
+  });
+}
 
