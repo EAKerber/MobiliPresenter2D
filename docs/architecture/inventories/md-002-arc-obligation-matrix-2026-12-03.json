@@ -70,6 +70,606 @@
     },
     "assertion": "Sixteen unique ARC rows, explicit ARC-09 UNKNOWN, one consistent full blob pin per referenced source/consumer/test/workflow path, and each pinned blob equals HEAD:path."
   },
+  "criticalAssertionGroups": [
+    {
+      "id": "AUTH-REDEEM",
+      "source": {
+        "path": "tests/access-buyer-grant-lifecycle.test.mjs",
+        "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+      },
+      "assertion": "redemption refuses malformed store success without issuing a session cookie",
+      "contract": "Grant redemption requires affirmative storage",
+      "risk": "Malformed receipt creates a session",
+      "consumer": "Buyer access",
+      "state": "Malformed store result",
+      "fixture": "Synthetic store and session",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "3571f7c0ade0cfe834b543df8b43aceaf5639e48"
+        },
+        "commandToken": "access-buyer-grant-lifecycle.test.mjs"
+      },
+      "negative": true,
+      "owner": "Access handlers"
+    },
+    {
+      "id": "AUTH-ISSUE",
+      "source": {
+        "path": "tests/access-buyer-grant-lifecycle.test.mjs",
+        "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+      },
+      "assertion": "grant mail is never sent without matching persisted grant confirmation",
+      "contract": "Issue before delivery",
+      "risk": "Link sent for unconfirmed grant",
+      "consumer": "Admin access",
+      "state": "Unconfirmed write",
+      "fixture": "Synthetic store and mail",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "3571f7c0ade0cfe834b543df8b43aceaf5639e48"
+        },
+        "commandToken": "access-buyer-grant-lifecycle.test.mjs"
+      },
+      "negative": true,
+      "owner": "Access handlers"
+    },
+    {
+      "id": "AUTH-REVOKE",
+      "source": {
+        "path": "tests/access-buyer-grant-lifecycle.test.mjs",
+        "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+      },
+      "assertion": "revocation requires an affirmative store result for the requested grant",
+      "contract": "Revocation matches the grant",
+      "risk": "Wrong grant reported revoked",
+      "consumer": "Admin access",
+      "state": "Invalid receipt",
+      "fixture": "Synthetic store",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "3571f7c0ade0cfe834b543df8b43aceaf5639e48"
+        },
+        "commandToken": "access-buyer-grant-lifecycle.test.mjs"
+      },
+      "negative": true,
+      "owner": "Access handlers"
+    },
+    {
+      "id": "AUTH-SESSION",
+      "source": {
+        "path": "tests/ci/access-manager-session.test.mjs",
+        "blobSha": "2371942ed62e60d05346a91b817ed8b29f33edaa"
+      },
+      "assertion": "a grant response and error from a signed-out session cannot update the panel",
+      "contract": "Session owns its response",
+      "risk": "Stale response exposes private panel",
+      "consumer": "Access manager",
+      "state": "Logout during request",
+      "fixture": "Synthetic DOM and deferred response",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-access-dto-boundary.yml",
+          "blobSha": "534f61a094e9d769bdcda4182e7acb2efe153bda"
+        },
+        "commandToken": "access-manager-session.test.mjs"
+      },
+      "negative": true,
+      "owner": "Access UI"
+    },
+    {
+      "id": "AUTH-LIST",
+      "source": {
+        "path": "tests/ci/access-manager-session.test.mjs",
+        "blobSha": "2371942ed62e60d05346a91b817ed8b29f33edaa"
+      },
+      "assertion": "malformed or duplicate grant rows keep the previous list stale and non-revocable",
+      "contract": "Only valid fresh grants can be revoked",
+      "risk": "Malformed rows enable destructive actions",
+      "consumer": "Access manager",
+      "state": "Invalid or duplicate rows",
+      "fixture": "Synthetic DOM and API",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-access-dto-boundary.yml",
+          "blobSha": "534f61a094e9d769bdcda4182e7acb2efe153bda"
+        },
+        "commandToken": "access-manager-session.test.mjs"
+      },
+      "negative": true,
+      "owner": "Access UI"
+    },
+    {
+      "id": "AUTH-LINK",
+      "source": {
+        "path": "tests/ci/access-confirmation-copy.test.mjs",
+        "blobSha": "fe2f0fec3d04986724cad324c61a33f840362a9a"
+      },
+      "assertion": "confirmation removes the token from the address and redeems only on click",
+      "contract": "Explicit redemption removes URL token",
+      "risk": "Link redeemed automatically or token leaks",
+      "consumer": "Access confirmation",
+      "state": "Token-bearing URL",
+      "fixture": "Synthetic browser globals and fetch",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+        },
+        "commandToken": "access-confirmation-copy.test.mjs"
+      },
+      "negative": true,
+      "owner": "Access UI"
+    },
+    {
+      "id": "V5-SAVE",
+      "source": {
+        "path": "tests/viewer-price-v5-save.test.cjs",
+        "blobSha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7"
+      },
+      "assertion": "V5 publish ON then OFF",
+      "contract": "Publication roundtrips price visibility",
+      "risk": "OFF leaks price or ON loses it",
+      "consumer": "Admin and Viewer",
+      "state": "ON then OFF",
+      "fixture": "Synthetic V5 store and response",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
+        },
+        "commandToken": "viewer-price-v5-save.test.cjs"
+      },
+      "negative": false,
+      "owner": "Publication"
+    },
+    {
+      "id": "V5-RACE",
+      "source": {
+        "path": "tests/viewer-price-v5-save.test.cjs",
+        "blobSha": "690e918fbe4c537046ef166cebf4d8f136c4b9f7"
+      },
+      "assertion": "V5 rollback preserves an intervening edit and refuses an ETag race",
+      "contract": "Rollback respects concurrent writes",
+      "risk": "Rollback overwrites another edit",
+      "consumer": "Admin publication",
+      "state": "Intervening revision",
+      "fixture": "Synthetic conditional store",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
+        },
+        "commandToken": "viewer-price-v5-save.test.cjs"
+      },
+      "negative": true,
+      "owner": "Publication"
+    },
+    {
+      "id": "V5-ERROR",
+      "source": {
+        "path": "tests/admin-publication-feedback.test.cjs",
+        "blobSha": "3dfbee20ef39de5af1d488e7df41c9dd40b51b46"
+      },
+      "assertion": "invalid publication candidates use public copy and never write",
+      "contract": "Invalid drafts never write",
+      "risk": "Validation leaks diagnostics or writes invalid data",
+      "consumer": "Admin",
+      "state": "Invalid hierarchy",
+      "fixture": "Synthetic publication handler",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/admin-hierarchy-browser.yml",
+          "blobSha": "20be8c80f0abd0cf54e3deec47f3040d2b5fa3d9"
+        },
+        "commandToken": "admin-publication-feedback.test.cjs"
+      },
+      "negative": true,
+      "owner": "Admin"
+    },
+    {
+      "id": "BUYER-BOUNDARY",
+      "source": {
+        "path": "tests/buyer-configuration-endpoint.test.mjs",
+        "blobSha": "c45743bcb3622c425c8fd09ca9477c6d4c8dbf59"
+      },
+      "assertion": "Buyer endpoint denies before storage and exposes only the projected DTO",
+      "contract": "Authorize before reading and project Buyer DTO",
+      "risk": "Unauthorized request reads private storage",
+      "consumer": "Buyer endpoint",
+      "state": "Missing or valid session",
+      "fixture": "Synthetic handler and store",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/buyer-configuration-boundary.yml",
+          "blobSha": "3571f7c0ade0cfe834b543df8b43aceaf5639e48"
+        },
+        "commandToken": "buyer-configuration-endpoint.test.mjs"
+      },
+      "negative": true,
+      "owner": "Buyer API"
+    },
+    {
+      "id": "PUBLIC-ALLOW",
+      "source": {
+        "path": "tests/public-module-projection.test.cjs",
+        "blobSha": "6a8faec2f00e0d7cd26084a1927fb6a5d9c660c3"
+      },
+      "assertion": "CP-PUBLIC-02a: allowlist excludes pricing, private state and donor fields",
+      "contract": "Public projection is allowlisted",
+      "risk": "Private fields enter public data",
+      "consumer": "Viewer API",
+      "state": "Publication with private fields",
+      "fixture": "Synthetic publication",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-cp-public-dto-parity.yml",
+          "blobSha": "082399acb0d65c0ad7283cfc5c5d8ee83e2c317f"
+        },
+        "commandToken": "public-module-projection.test.cjs"
+      },
+      "negative": true,
+      "owner": "Public projection"
+    },
+    {
+      "id": "PUBLIC-INVALID",
+      "source": {
+        "path": "tests/public-module-projection.test.cjs",
+        "blobSha": "6a8faec2f00e0d7cd26084a1927fb6a5d9c660c3"
+      },
+      "assertion": "CP-PUBLIC-02a: invalid sources and foreign memberships fail closed",
+      "contract": "Reject foreign membership",
+      "risk": "Invalid source expands public catalog",
+      "consumer": "Viewer API",
+      "state": "Invalid membership",
+      "fixture": "Synthetic publication",
+      "evidenceLevel": "E1",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-cp-public-dto-parity.yml",
+          "blobSha": "082399acb0d65c0ad7283cfc5c5d8ee83e2c317f"
+        },
+        "commandToken": "public-module-projection.test.cjs"
+      },
+      "negative": true,
+      "owner": "Public projection"
+    },
+    {
+      "id": "PRICE-WIRE",
+      "source": {
+        "path": "tests/ci/viewer-price-wire-contract.test.cjs",
+        "blobSha": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2"
+      },
+      "assertion": "malformed or unauthorized price scalars fail closed",
+      "contract": "Validate price scalar and permission",
+      "risk": "Malformed price becomes visible",
+      "consumer": "Viewer",
+      "state": "Unauthorized scalar",
+      "fixture": "Synthetic wire DTO",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
+        },
+        "commandToken": "viewer-price-wire-contract.test.cjs"
+      },
+      "negative": true,
+      "owner": "Viewer"
+    },
+    {
+      "id": "PRICE-FALLBACK",
+      "source": {
+        "path": "tests/ci/viewer-price-wire-contract.test.cjs",
+        "blobSha": "3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2"
+      },
+      "assertion": "HTTP failure, network failure, unknown schema: no fallback to local catalog",
+      "contract": "Public failure cannot reveal local data",
+      "risk": "Failed API displays donor values",
+      "consumer": "Viewer",
+      "state": "Failed response",
+      "fixture": "Synthetic fetch",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
+        },
+        "commandToken": "viewer-price-wire-contract.test.cjs"
+      },
+      "negative": true,
+      "owner": "Viewer"
+    },
+    {
+      "id": "NAV-ESC",
+      "source": {
+        "path": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
+        "blobSha": "1e7f35dccfe6c397076cbf777488370194201e73"
+      },
+      "assertion": "an open navigation menu owns Escape before module details",
+      "contract": "Escape respects active navigation",
+      "risk": "One key closes unrelated UI",
+      "consumer": "Configurator",
+      "state": "Open navigation and detail",
+      "fixture": "Synthetic keyboard events",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/keyboard-browser.yml",
+          "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
+        },
+        "commandToken": "keyboard-shortcut-lifecycle.test.cjs"
+      },
+      "negative": true,
+      "owner": "Keyboard"
+    },
+    {
+      "id": "NAV-FOCUS",
+      "source": {
+        "path": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
+        "blobSha": "1e7f35dccfe6c397076cbf777488370194201e73"
+      },
+      "assertion": "interrupted chords cannot select or arm a later shortcut",
+      "contract": "Interrupted chords disarm shortcuts",
+      "risk": "Later key changes module",
+      "consumer": "Configurator",
+      "state": "Interrupted Control chord",
+      "fixture": "Synthetic keyboard events",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/keyboard-browser.yml",
+          "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
+        },
+        "commandToken": "keyboard-shortcut-lifecycle.test.cjs"
+      },
+      "negative": true,
+      "owner": "Keyboard"
+    },
+    {
+      "id": "SCENE-ERROR",
+      "source": {
+        "path": "app/viewer/scene-adapters.test.mjs",
+        "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
+      },
+      "assertion": "scene asset errors cover the stage only for the base or a visible layer",
+      "contract": "Only visible scene failures cover stage",
+      "risk": "Irrelevant image error hides scene",
+      "consumer": "Viewer",
+      "state": "Base and hidden layer failures",
+      "fixture": "Synthetic scene DOM",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-ci-baseline-cluster.yml",
+          "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        },
+        "commandToken": "scene-adapters.test.mjs"
+      },
+      "negative": true,
+      "owner": "Scene adapter"
+    },
+    {
+      "id": "SCENE-FOCUS",
+      "source": {
+        "path": "tests/viewer-base-price-browser-gate.mjs",
+        "blobSha": "cc8ecf82bba3ae95d3f6d45e170060de9378b796"
+      },
+      "assertion": "scene mount and finish updates preserve keyboard focus without stealing external focus",
+      "contract": "Scene lifecycle preserves focus",
+      "risk": "Hidden hotspot retains focus or external focus is stolen",
+      "consumer": "Viewer",
+      "state": "Focused hotspot and failed image",
+      "fixture": "Local browser and synthetic DTO",
+      "evidenceLevel": "E3",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "ea4848988b320153175c9938b081684d7d5defe0"
+        },
+        "commandToken": "viewer-base-price-browser-gate.mjs"
+      },
+      "negative": false,
+      "owner": "Viewer"
+    },
+    {
+      "id": "NAV-FULLSCREEN",
+      "source": {
+        "path": "tests/ci/public-navigation-semantic-browser.mjs",
+        "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
+      },
+      "assertion": "exit remains visible in fullscreen",
+      "contract": "Fullscreen exit remains reachable",
+      "risk": "User cannot leave fullscreen using control",
+      "consumer": "Home and How it works",
+      "state": "Fullscreen video",
+      "fixture": "Local browser with controlled player",
+      "evidenceLevel": "E3",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-public-navigation-semantic.yml",
+          "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
+        },
+        "commandToken": "public-navigation-semantic-browser.mjs"
+      },
+      "negative": false,
+      "owner": "Public navigation"
+    },
+    {
+      "id": "PAGE-AUTHORITY",
+      "source": {
+        "path": "tests/arc03c-source-authority.test.mjs",
+        "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
+      },
+      "assertion": "generated-page drift fails closed in independent parallel isolated fixtures",
+      "contract": "Generated pages match authored sources",
+      "risk": "Stale generated HTML is accepted",
+      "consumer": "Public pages",
+      "state": "Drifted generated file",
+      "fixture": "Isolated filesystem fixtures",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/arc03c-static-page-build-gate.yml",
+          "blobSha": "8a85e9bcc6336b3e0e9a1f3b0f0e2fa1a11316cd"
+        },
+        "commandToken": "arc03c-source-authority.test.mjs"
+      },
+      "negative": true,
+      "owner": "Page compiler"
+    },
+    {
+      "id": "CSS-FOCUS",
+      "source": {
+        "path": "tests/ui-theme-focus-token-contract.cjs",
+        "blobSha": "44b1b72cf04882725b6ceba7c81d67561e85f777"
+      },
+      "assertion": "focus token is defined exactly once",
+      "contract": "Theme focus token has one definition",
+      "risk": "Cascade duplicates or overrides focus token",
+      "consumer": "Shared theme",
+      "state": "Light and dark",
+      "fixture": "Static CSS source",
+      "evidenceLevel": "E0",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/development-public-navigation-semantic.yml",
+          "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
+        },
+        "commandToken": "ui-theme-focus-token-contract.cjs"
+      },
+      "negative": false,
+      "owner": "Theme"
+    },
+    {
+      "id": "CSS-PAINT",
+      "source": {
+        "path": "tests/ui-theme-browser.cjs",
+        "blobSha": "abe270f32d7bfc071c9b32911c45e204ead71c2b"
+      },
+      "assertion": "actual focused control",
+      "contract": "Painted focus follows active palette",
+      "risk": "Static token passes while focused control is wrong",
+      "consumer": "Theme consumers",
+      "state": "Light and dark focus",
+      "fixture": "Local browser",
+      "evidenceLevel": "E3",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/mobile-browser.yml",
+          "blobSha": "1be6deb6503ce32d1f01e086c4a5c770c6d0b6c4"
+        },
+        "commandToken": "ui-theme-browser.cjs"
+      },
+      "negative": false,
+      "owner": "Theme"
+    },
+    {
+      "id": "ASSET-ALPHA",
+      "source": {
+        "path": "tests/test_candidate_asset_gates.py",
+        "blobSha": "9a1ab90ced4593740400d0ccbadf6176456db7fb"
+      },
+      "assertion": "test_alpha_outside_authorized_roi_fails",
+      "contract": "Alpha stays in authorized region",
+      "risk": "Candidate modifies unrelated pixels",
+      "consumer": "Scene assets",
+      "state": "Out-of-region alpha",
+      "fixture": "Synthetic image candidates",
+      "evidenceLevel": "E1",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/candidate-assets.yml",
+          "blobSha": "1b2e63e6942062329ebe239a357d11df6a701820"
+        },
+        "commandToken": "tests/test_candidate_asset_gates.py"
+      },
+      "negative": true,
+      "owner": "Asset pipeline"
+    },
+    {
+      "id": "ASSET-MASK",
+      "source": {
+        "path": "tests/test_mask_semantics.py",
+        "blobSha": "b2a317da7097e7d9c70979fc10983c230e3b94a5"
+      },
+      "assertion": "test_inline_module02_mask_preserves_alpha_bytes",
+      "contract": "Inline mask preserves alpha",
+      "risk": "Converted mask changes compositing",
+      "consumer": "Scene assets",
+      "state": "Module 02 mask",
+      "fixture": "Repository image fixture",
+      "evidenceLevel": "E1",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/candidate-assets.yml",
+          "blobSha": "1b2e63e6942062329ebe239a357d11df6a701820"
+        },
+        "commandToken": "tests.test_mask_semantics"
+      },
+      "negative": false,
+      "owner": "Asset pipeline"
+    },
+    {
+      "id": "COPY-KEYS",
+      "source": {
+        "path": "tools/arc13/ui-copy-contract.test.mjs",
+        "blobSha": "a0a7d151b1749dfa40e2efc2d2bdba91730fc924"
+      },
+      "assertion": "named copy validation rejects missing, unsafe and non-text keys",
+      "contract": "Copy lookups require safe text keys",
+      "risk": "Invalid lookup resolves arbitrary content",
+      "consumer": "Shared UI",
+      "state": "Invalid catalog keys",
+      "fixture": "Synthetic catalog",
+      "evidenceLevel": "E1",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+        },
+        "commandToken": "ui-copy-contract.test.mjs"
+      },
+      "negative": true,
+      "owner": "Localization"
+    },
+    {
+      "id": "COPY-DATA",
+      "source": {
+        "path": "tests/technical-drawings-copy.test.cjs",
+        "blobSha": "d852b5c90d7bfb5bbbd83aa8eaf50ca4d43a7b64"
+      },
+      "assertion": "catalog templates change descriptions while product data remains literal",
+      "contract": "Drawing copy preserves authored values",
+      "risk": "Localization rewrites commercial data",
+      "consumer": "Technical drawings",
+      "state": "Custom product labels",
+      "fixture": "Synthetic catalog and drawing",
+      "evidenceLevel": "E2",
+      "trigger": {
+        "workflow": {
+          "path": ".github/workflows/arc13-inventory-integrity.yml",
+          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+        },
+        "commandToken": "technical-drawings-copy.test.cjs"
+      },
+      "negative": false,
+      "owner": "Technical drawings"
+    }
+  ],
   "denominatorDisposition": {
     "canonicalPlanIdsChanged": false,
     "detail": "ARC-01 consumer rows and one ARC-11 end-to-end path are evidence slices only; the canonical 125-ID denominator is unchanged."
