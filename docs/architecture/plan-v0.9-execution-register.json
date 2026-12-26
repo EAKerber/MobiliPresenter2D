@@ -1713,6 +1713,11 @@
           "source": "tests/ci/access-manager-session.test.mjs; tests/md002-arc-obligation-matrix.test.mjs",
           "sha": "f5f88bf14ed7f69634d3950d73a3d3574126b04e",
           "detail": "Candidate cross-check: 15 access tests and 79 related CI, inventory, component and matrix tests passed locally. MD-002 access-shell pin refreshed with provenance. Hosted gates and publication remain separate."
+        },
+        {
+          "source": "tests/access-session-browser.cjs; tests/ci/access-*-*.test.mjs; tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "fa1a68ad4f958bfdd0d8602ab3626ecc8433fe9d",
+          "detail": "Local synthetic browser keyboard and invitation/manager flow passed with pinned Playwright; 48 access and UI-copy contract tests passed. Browser fixture does not establish hosted Identity, database or publication behavior."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
