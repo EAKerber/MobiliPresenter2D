@@ -1,4 +1,4 @@
-import { cookieForSession } from "../access/tokens.mjs";
+import { cookieForSession, hashOpaqueToken } from "../access/tokens.mjs";
 import { hasSameOrigin, jsonResponse, readJson } from "../access/http.mjs";
 import { redeemGrant } from "../access/postgres-store.mjs";
 
@@ -12,13 +12,15 @@ export default async (request) => {
 
   try {
     const result = await redeemGrant({ grantToken: parsed.value.token });
-    if (!result.ok) {
-      return jsonResponse({ error: result.code }, 400);
+    if (result?.ok === false) return jsonResponse({ error: "invalid_or_expired_link" }, 400);
+    const expiresAt = new Date(result?.expiresAt ?? NaN).getTime();
+    if (result?.ok !== true || !hashOpaqueToken(result.sessionToken) || !Number.isFinite(expiresAt)) {
+      return jsonResponse({ error: "access_service_unavailable" }, 503);
     }
-    const maxAge = Math.floor((new Date(result.expiresAt).getTime() - Date.now()) / 1000);
+    const maxAge = Math.floor((expiresAt - Date.now()) / 1000);
     if (maxAge <= 0) return jsonResponse({ error: "invalid_or_expired_link" }, 400);
     return jsonResponse(
-      { ok: true, expiresAt: new Date(result.expiresAt).toISOString() },
+      { ok: true, expiresAt: new Date(expiresAt).toISOString() },
       200,
       { "Set-Cookie": cookieForSession(result.sessionToken, maxAge) },
     );

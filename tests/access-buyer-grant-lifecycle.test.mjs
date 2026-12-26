@@ -39,6 +39,8 @@ const v5 = administrationV5.upgrade(
   hierarchyDefaults,
 );
 
+let handlerSequence = 0;
+
 async function loadHandler(path, dependencies) {
   const source = await readFile(join(ROOT, path), "utf8");
   const withoutImports = source.replace(/^import\s+.*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
@@ -46,7 +48,7 @@ async function loadHandler(path, dependencies) {
   const name = "__accessBuyerLifecycleDependencies";
   globalThis[name] = dependencies;
   const prefix = "const {" + Object.keys(dependencies).join(",") + "}=globalThis." + name + ";\n";
-  return import("data:text/javascript;base64," + Buffer.from(prefix + withoutImports).toString("base64"));
+  return import("data:text/javascript;base64," + Buffer.from(prefix + withoutImports).toString("base64") + "#" + ++handlerSequence);
 }
 
 test("temporary Buyer grant redemption reaches a protected published configuration read", async () => {
@@ -96,6 +98,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
 
   const redeemModule = await loadHandler("netlify/functions/access-redeem.mjs", {
     cookieForSession: accessTokens.cookieForSession,
+    hashOpaqueToken: accessTokens.hashOpaqueToken,
     hasSameOrigin: accessHttp.hasSameOrigin,
     jsonResponse: accessHttp.jsonResponse,
     readJson: accessHttp.readJson,
@@ -270,4 +273,26 @@ test("temporary Buyer grant redemption reaches a protected published configurati
   }), { deploy: { context: "deploy-preview" } });
   assert.equal(revokedBuyer.status, 403);
   assert.equal(fixture.counts.publishedReads, 1, "revoked sessions are denied before published data is read");
+});
+test("redemption refuses malformed store success without issuing a session cookie", async () => {
+  const endpoint = await loadHandler("netlify/functions/access-redeem.mjs", {
+    cookieForSession: accessTokens.cookieForSession,
+    hashOpaqueToken: accessTokens.hashOpaqueToken,
+    hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse,
+    readJson: accessHttp.readJson,
+    redeemGrant: async () => result,
+  });
+  let result;
+  const token = accessTokens.createOpaqueToken();
+  const valid = { ok: true, sessionToken: token, expiresAt: new Date(Date.now() + 60000) };
+  for (result of [null, {}, { ...valid, ok: "true" }, { ...valid, sessionToken: "bad" },
+    { ...valid, expiresAt: "invalid" }, { ...valid, expiresAt: null }]) {
+    const response = await endpoint.default(new Request("https://site.test/api/access/redeem", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ token }),
+    }));
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
 });
