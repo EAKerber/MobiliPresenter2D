@@ -413,3 +413,32 @@ test("home pagination names resolve from the canonical numbered copy", async () 
   const controller = await readFile(join(ROOT, "app/landing/landing.js"), "utf8");
   assert.ok(controller.includes('publicPages.home.paginationGroup.replace("{number}", String(index + 1))'));
 });
+
+
+
+
+test("shared styles resolve to one cache identity per resource across page shells",async()=>{
+ const pages=[
+  ["/","app/index.html"],["/about/","app/about/index.html"],
+  ["/how-it-works/","app/how-it-works/index.html"],["/viewer/","app/viewer/index.html"],
+  ["/access/","app/access/index.html"],["/access/manage.html","app/access/manage.html"],
+  ["/admin.html","app/admin.html"],["/config/","app/config/index.html"]
+ ];
+ const identities=new Map();
+ for(const [route,file] of pages){
+  const html=await readFile(join(ROOT,file),"utf8");
+  const links=[...html.matchAll(/<link\b[^>]*href="([^"]+)"[^>]*>/gi)]
+   .map(match=>new URL(match[1],"https://local.invalid"+route));
+  const required=["/ui-theme.css"];
+  if(!["/admin.html","/config/"].includes(route))required.push("/public-theme.css");
+  if(["/","/about/","/how-it-works/"].includes(route))required.push("/landing/landing.css");
+  for(const resource of required){
+   const matches=links.filter(url=>url.pathname===resource);
+   assert.equal(matches.length,1,route+" loads "+resource+" once");
+   const url=matches[0];assert.ok(url.search,resource+" has a cache version");
+   const identity=url.pathname+url.search;
+   assert.equal(identities.get(resource)||identity,identity,resource+" uses one version");
+   identities.set(resource,identity);
+  }
+ }
+});
