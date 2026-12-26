@@ -107,10 +107,20 @@ async function assertSceneFocusLifecycle(page){
    outside.focus();
    const previous=adapter.getFinishes().find(f=>f.id!==next.id);
    adapter.setGlobalFinish(previous.id);
-   return {sameNode,focusAfterMount,focusAfterUpdate,externalFocus:document.activeElement===outside};
+   const externalFocus=document.activeElement===outside;
+   stage.querySelector('[data-select-scene-entity="'+id+'"]').focus();
+   const base=stage.querySelector('img.scene-layer');
+   base.dispatchEvent(new Event('error'));
+   const focusAfterFailure=document.activeElement===stage;
+   const hiddenAfterFailure=stage.querySelector('.scene-hotspots').hidden && stage.tabIndex===-1;
+   outside.focus();
+   base.dispatchEvent(new Event('error'));
+   return {sameNode,focusAfterMount,focusAfterUpdate,externalFocus,focusAfterFailure,hiddenAfterFailure,
+    externalFocusAfterFailure:document.activeElement===outside};
   }finally{adapter.unmount();stage.remove();outside.remove();}
  });
- assert.deepEqual(result,{sameNode:true,focusAfterMount:true,focusAfterUpdate:true,externalFocus:true},
+ assert.deepEqual(result,{sameNode:true,focusAfterMount:true,focusAfterUpdate:true,externalFocus:true,
+  focusAfterFailure:true,hiddenAfterFailure:true,externalFocusAfterFailure:true},
   "scene mount and finish updates preserve keyboard focus without stealing external focus");
 }
 
