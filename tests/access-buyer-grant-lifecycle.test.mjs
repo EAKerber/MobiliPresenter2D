@@ -307,7 +307,9 @@ test("grant delivery failure distinguishes confirmed and unconfirmed rollback", 
     jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
     accessMailIsConfigured: () => true,
     sendAccessLink: async () => { throw new Error("transport timeout"); },
-    issueGrant: async () => {}, listRecentGrants: async () => [],
+    ACCESS_SCOPE: "config",
+    issueGrant: async ({ id, recipientEmail, expiresAt }) => ({ id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt }),
+    listRecentGrants: async () => [],
     revokeGrant: async (args) => {
       calls.push(args);
       if (outcome instanceof Error) throw outcome;
@@ -332,4 +334,39 @@ test("grant delivery failure distinguishes confirmed and unconfirmed rollback", 
     assert.deepEqual(await response.json(), { error });
   }
   assert.deepEqual(calls, Array(3).fill({ grantId: "synthetic-grant", revokedBy: "synthetic-admin" }));
+});
+
+test("grant mail is never sent without matching persisted grant confirmation", async () => {
+  let stored, sent = 0;
+  const endpoint = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => ({ id: "synthetic-admin" }), canIssueOrRevokeGrants: () => true,
+    env: () => "configured", hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
+    accessMailIsConfigured: () => true, sendAccessLink: async () => { sent++; },
+    issueGrant: async (input) => typeof stored === "function" ? stored(input) : stored,
+    listRecentGrants: async () => [], revokeGrant: async () => true,
+    ACCESS_SCOPE: "config", ACCESS_TTL_SECONDS: 60, createId: () => "grant-id",
+    createOpaqueToken: accessTokens.createOpaqueToken, hashOpaqueToken: accessTokens.hashOpaqueToken,
+    normalizeRecipientEmail: accessTokens.normalizeRecipientEmail,
+  });
+  const valid = ({ id, recipientEmail, expiresAt }) => ({
+    id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt
+  });
+  for (stored of [null, {}, () => ({ id: "other" }),
+    input => ({ ...valid(input), scope: "admin" }),
+    input => ({ ...valid(input), expires_at: null })]) {
+    const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ email: "synthetic@example.test" }),
+    }));
+    assert.equal(response.status, 503);
+    assert.equal(sent, 0);
+  }
+  stored = valid;
+  const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
+    method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+    body: JSON.stringify({ email: "synthetic@example.test" }),
+  }));
+  assert.equal(response.status, 201);
+  assert.equal(sent, 1);
 });
