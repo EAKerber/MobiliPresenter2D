@@ -1698,6 +1698,11 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
           "sha": "6dec7f2abbdd64fb8ee1ffc37628da69ac982165",
           "detail": "Candidato local de integridade da lista de acessos: respostas com linhas inválidas ou IDs duplicados preservam a lista anterior e bloqueiam revogação; recibo de convite com ID vazio não anuncia sucesso. Os dois testes novos falharam antes da correção e os 15 passaram depois. Prova sintética local, sem Identity, banco ou publicação hospedados. TST-002 permanece parcial."
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs; ARC-13 inventory",
+          "sha": "7509cbd0d1e65a6e8a73be5e553a3a8c6f36a276",
+          "detail": "Exact candidate readback: 15 access-session tests passed locally; regenerated ARC-13 inventory is byte-identical to the candidate. Synthetic local evidence only. Hosted gates, development and main remain separate."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -8499,6 +8504,11 @@
             "source": "tests/configurator-copy-contract.test.cjs",
             "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
             "detail": "Os overlays do Configurador e do HTML foram revalidados contra os destinos e rotas atuais após a revisão dos textos e versões de cache. As classificações preservam seus limites."
+          },
+          {
+            "source": "architecture/arc13/ui-text-candidates.json; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+            "sha": "7509cbd0d1e65a6e8a73be5e553a3a8c6f36a276",
+            "detail": "Exact candidate: regenerated inventory matches byte for byte; residual reviewed overlay validates against current source and receipt pins. Existing classifications remain scoped and unchanged. No hosted or publication approval inferred."
           }
         ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."
