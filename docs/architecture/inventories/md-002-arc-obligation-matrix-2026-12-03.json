@@ -1455,7 +1455,7 @@
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
-          "blobSha": "dd97b2eca78f19af97b29dae7475103e7db4aa79"
+          "blobSha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -2065,6 +2065,17 @@
       },
       "sourceCommit": "c603e11d501326ad9810f9ae8a31aad412c4c243",
       "validation": "Core contract test passed against the current development runtime."
+    },
+    {
+      "scope": "Recovered browser trigger and runner contracts from main; historical receipts retain original pins.",
+      "previousPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "dd97b2eca78f19af97b29dae7475103e7db4aa79"
+      },
+      "currentPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "e557a3a5151a7e15391375f5dc6db53d8bc9366d"
+      },
+      "sourceCommit": "79c84d62cb4ec9c6d312bba69d8ba43202248c53",
+      "validation": "Browser setup and Viewer price trigger contracts passed locally."
     }
   ]
 }

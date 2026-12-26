@@ -2009,6 +2009,11 @@
           "source": "app/tools/test-core.js",
           "sha": "67acca03f29d1f0daec04a4283ea7438edbe4216",
           "detail": "A verificacao de ordem da main para sincronizar o dock antes de validar a configuracao foi recuperada no teste existente e passou no runtime do buffer. A comparacao nao promove a arvore inteira."
+        },
+        {
+          "source": "tests/ci/browser-setup-contract.test.cjs; tests/ci/viewer-base-price-trigger-contract.test.cjs",
+          "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
+          "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
@@ -2499,6 +2504,11 @@
           "source": "app/tools/test-core.js",
           "sha": "67acca03f29d1f0daec04a4283ea7438edbe4216",
           "detail": "A verificacao de ordem da main para sincronizar o dock antes de validar a configuracao foi recuperada no teste existente e passou no runtime do buffer. A comparacao nao promove a arvore inteira."
+        },
+        {
+          "source": "tests/ci/browser-setup-contract.test.cjs; tests/ci/viewer-base-price-trigger-contract.test.cjs",
+          "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
+          "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
