@@ -194,7 +194,96 @@
     ]
   },
   "parseErrors": [],
-  "skippedSources": [],
+  "skippedSources": [
+    {
+      "source": "app/tools/test-access-policy.mjs",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-administration-v5.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-core.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-flow-layout.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-flow-model.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-hierarchy-administration.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-hierarchy-editor.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-item-capabilities.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-layout-profiles.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-legacy-stage-repair.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-postv5-new-material-roundtrip.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-presentation-contract.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-public-modules-endpoint.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-published-buyer-projection.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-published-configuration.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-runtime-contracts.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-v5-endpoint-safety.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-v5-normal-save.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-v5-offline-rehearsal.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-v5-publication-inspection.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/tools/test-v5-publication-migration.js",
+      "reason": "test"
+    },
+    {
+      "source": "app/viewer/scene-adapters.test.mjs",
+      "reason": "test"
+    }
+  ],
   "excludedEntries": [
     {
       "source": "app/about/index.html",
@@ -37508,7 +37597,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37562,7 +37652,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37616,7 +37707,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37670,7 +37762,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37724,7 +37817,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37778,7 +37872,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37832,7 +37927,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37886,7 +37982,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37940,7 +38037,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -37994,7 +38092,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -38048,7 +38147,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -38102,7 +38202,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -38156,7 +38257,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -38210,7 +38312,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -38264,7 +38367,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
@@ -38318,7 +38422,8 @@
             "expression": "return respond({ error: \"public_modules_unavailable\" }, 503);",
             "statusCode": 503,
             "relationship": "server-exception-to-fixed-json-response",
-            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception."
+            "evidence": "The handler catches projection/storage/validation failures and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "0fb52a6e33939b73dae9d0c812ce12824189f48bc4aa002a10305b782cdd9029"
           }
         }
       ],
