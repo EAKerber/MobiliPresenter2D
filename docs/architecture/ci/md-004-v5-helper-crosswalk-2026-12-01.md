@@ -135,3 +135,10 @@ A reconciliação corrige uma contagem factual e classifica um conjunto observad
 No SHA 459edae5b1623356c4fa606fec07e7c0af9e48d9, os runs 52007253872 e 52007267136 executaram a mesma definição de buyer-configuration-boundary em eventos pull_request de abertura e de disponibilidade para revisão. Os intervalos created_at a updated_at foram 26 s e 34 s. Os passos de verificação repetidos registraram 0-1 s cada na resolução de segundos da API. Esses valores incluem espera e preparação no intervalo do run e não representam minutos faturados ou economia garantida.
 
 A definição executa igualmente em rascunho e não consulta o estado de revisão. O evento ready_for_review foi removido apenas deste workflow; abertura, reabertura, sincronizacao e push para main/development preservam a mesma suite. A revisão de outros workflows e dos riscos permanece aberta.
+
+
+### Revision-based readiness duplication
+
+ARC13 runs 52006171092 and 52006189832 executed on the same PR head at opening and readiness. The reviewed ARC13, ARC03 prototype, public-menu legacy and Viewer NAV005 workflows do not read draft state or the readiness action. Their pull_request triggers now retain opened, reopened and synchronize, and their push triggers remain unchanged. Four local trigger-contract tests cover these declarations. This removes the readiness-only rerun for these workflows; it does not establish billed savings or complete the historical crosswalk.
+
+The public-routing-before-clerk workflow remains unchanged because its job explicitly depends on a non-draft PR. Other browser workflows need separate review of their preview dependencies.
