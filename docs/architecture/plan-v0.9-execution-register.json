@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-26",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -1693,6 +1693,11 @@
           "source": "tests/buyer-v5-browser.cjs",
           "sha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b",
           "detail": "Local Buyer browser checks missing catalog, validation and invalid scene: the workspace stays hidden and inert, an alert is visible and no published configuration request is sent. Existing synthetic V3/V5 boundary checks pass. Hosted provider and global assertion matrix remain separate."
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
+          "sha": "6dec7f2abbdd64fb8ee1ffc37628da69ac982165",
+          "detail": "Candidato local de integridade da lista de acessos: respostas com linhas inválidas ou IDs duplicados preservam a lista anterior e bloqueiam revogação; recibo de convite com ID vazio não anuncia sucesso. Os dois testes novos falharam antes da correção e os 15 passaram depois. Prova sintética local, sem Identity, banco ou publicação hospedados. TST-002 permanece parcial."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
