@@ -9526,7 +9526,7 @@
       "title": "Documento único integral",
       "chapter": "VIII",
       "priority": "P0",
-      "planState": "not_started",
+      "planState": "in_progress",
       "reconciliation": "partial",
       "local": "partial",
       "development": "unknown",
@@ -9538,9 +9538,14 @@
           "source": "Design System main, canonical v0.9 plan editorial readback",
           "sha": "59bb530b14172eb9772b9f89bb62272173f4381c",
           "detail": "A edição contém oito capítulos em ordem, 125 IDs únicos e sequenciais no Anexo A e 15 links internos válidos. A seção 16.3 descreve uma estrutura prevista A–I, enquanto o documento contém anexos A–D. A preservação integral dos oito arquivos originais e a classificação das referências externas exigem confirmação adicional."
+        },
+        {
+          "source": "Design System PR #153, canonical v0.9 section 16.3",
+          "sha": "4a26d15c1a21c993d432a136e7f5455ea974d3fc",
+          "detail": "The consolidated appendix index now links to the four actual A–D anchors. The original eight source files are identified by SHA-256 in Annex C; their byte-preservation has not been independently verified."
         }
       ],
-      "nextAction": "Reconciliar a estrutura prevista com os anexos efetivos e verificar a preservação das fontes originais e referências antes de encerrar a validação editorial."
+      "nextAction": "Locate the eight original files or the literal preservation copy named in Annex C; verify hashes and editorial completeness before closing DOC-002."
     },
     {
       "order": 125,
