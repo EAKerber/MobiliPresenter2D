@@ -286,7 +286,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "7df5b93688ddeff515a99289cc0c2d4974fe41df"
+          "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
         }
       ],
       "state": "partial",
@@ -379,7 +379,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "7df5b93688ddeff515a99289cc0c2d4974fe41df"
+          "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -448,7 +448,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "7df5b93688ddeff515a99289cc0c2d4974fe41df"
+          "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
         }
       ],
       "state": "partial",
@@ -736,7 +736,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "7df5b93688ddeff515a99289cc0c2d4974fe41df"
+          "blobSha": "6ff9f03da97f288c5a4839ab089a7486c6b97623"
         }
       ],
       "state": "partial",
@@ -2077,7 +2077,6 @@
       "sourceCommit": "79c84d62cb4ec9c6d312bba69d8ba43202248c53",
       "validation": "Browser setup and Viewer price trigger contracts passed locally."
     },
-    {"scope": "Isolated PostgreSQL lifecycle service in the existing access boundary workflow; prior receipts retain their original pins.", "previousPins": {".github/workflows/development-access-dto-boundary.yml": "e07c89647378696fc70cac87a0cb1991eee2da88"}, "currentPins": {".github/workflows/development-access-dto-boundary.yml": "534f61a094e9d769bdcda4182e7acb2efe153bda"}, "sourceCommit": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "validation": "PostgreSQL 16 local synthetic lifecycle passed with the restricted runtime role; hosted Identity and delivery remain unverified."},
-    {"scope": "Shared stylesheet cache and scoped cascade browser gate in the existing development navigation workflow.", "previousPins": {".github/workflows/development-public-navigation-semantic.yml": "6ff9f03da97f288c5a4839ab089a7486c6b97623"}, "currentPins": {".github/workflows/development-public-navigation-semantic.yml": "7df5b93688ddeff515a99289cc0c2d4974fe41df"}, "sourceCommit": "75ba24fa9d2cf173874613fe2978ddd7d3322d71", "validation": "Local Chromium shared URL and warm-cache checks passed; card scopes verified in both themes. Hosted cache headers remain unverified."}
+    {"scope": "Isolated PostgreSQL lifecycle service in the existing access boundary workflow; prior receipts retain their original pins.", "previousPins": {".github/workflows/development-access-dto-boundary.yml": "e07c89647378696fc70cac87a0cb1991eee2da88"}, "currentPins": {".github/workflows/development-access-dto-boundary.yml": "534f61a094e9d769bdcda4182e7acb2efe153bda"}, "sourceCommit": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "validation": "PostgreSQL 16 local synthetic lifecycle passed with the restricted runtime role; hosted Identity and delivery remain unverified."}
   ]
 }

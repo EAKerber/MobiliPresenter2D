@@ -6,6 +6,7 @@ on:
       - development
     paths:
       - 'tests/design-system-computed-style-readonly-audit.mjs'
+      - 'tests/ci/shared-style-cache-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - 'docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json'
       - 'docs/architecture/css-00-current-baseline-2026-11-26.json'
@@ -43,6 +44,7 @@ on:
       - development
     paths:
       - 'tests/design-system-computed-style-readonly-audit.mjs'
+      - 'tests/ci/shared-style-cache-browser.cjs'
       - 'tests/css-03-module-number-browser.cjs'
       - 'docs/architecture/evidence/css-03-module-number-2026-12-06/readback.json'
       - 'docs/architecture/css-00-current-baseline-2026-11-26.json'
@@ -105,6 +107,8 @@ jobs:
         run: |
           npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.62.1
           node -e 'if(require("playwright/package.json").version!=="1.62.1")process.exit(1)'
+      - name: Verify shared stylesheet cache identity and scoped card cascade
+        run: node tests/ci/shared-style-cache-browser.cjs
       - name: Check audit script syntax
         run: node --check tests/design-system-computed-style-readonly-audit.mjs
       - name: Serve exact main and candidate source trees
