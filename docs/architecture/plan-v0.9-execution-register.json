@@ -837,9 +837,10 @@
         "source": "netlify/functions/access-redeem.mjs; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
         "sha": "4a7d6146f2f350fbcabd05f748de46f100a52bad",
         "detail": "Scoped redemption boundary: only literal store success with a valid opaque session token and finite expiry can issue a cookie. Synthetic lifecycle and malformed-receipt tests pass; no hosted Identity, database, or positive invitation proof is implied. MD-002 active source/test pins refreshed."
-      }
-      ],
-      "nextAction": "Manter o bloqueio de emiss\u00e3o e resgate positivos at\u00e9 haver base de teste isolada e destinat\u00e1rio autorizado. A sess\u00e3o administrativa e a recusa an\u00f4nima foram verificadas no preview."
+      },
+          {"source": "tests/access-postgres-lifecycle.test.mjs and access boundary PostgreSQL service", "sha": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "detail": "Local PostgreSQL 16 with canonical migration and access_runtime role: synthetic issuance, concurrent single-use redemption, hashed session lookup, grant/session revocation and expiry passed. CI service repeats the proof. No hosted database, Identity, recipient delivery or Production was touched; those remain separate."}
+        ],
+      "nextAction": "Validar o ciclo positivo com Identity e destinatário autorizado em ambiente hospedado isolado; a persistência PostgreSQL já foi verificada localmente com dados sintéticos. Reconciliar os consumidores protegidos restantes."
     },
     {
       "order": 10,

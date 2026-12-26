@@ -1168,7 +1168,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "e07c89647378696fc70cac87a0cb1991eee2da88"
+          "blobSha": "534f61a094e9d769bdcda4182e7acb2efe153bda"
         },
         {
           "path": ".github/workflows/admin-hierarchy-browser.yml",
@@ -1399,7 +1399,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "e07c89647378696fc70cac87a0cb1991eee2da88"
+          "blobSha": "534f61a094e9d769bdcda4182e7acb2efe153bda"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -1469,7 +1469,7 @@
         },
         {
           "path": ".github/workflows/development-access-dto-boundary.yml",
-          "blobSha": "e07c89647378696fc70cac87a0cb1991eee2da88"
+          "blobSha": "534f61a094e9d769bdcda4182e7acb2efe153bda"
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
@@ -2076,6 +2076,7 @@
       },
       "sourceCommit": "79c84d62cb4ec9c6d312bba69d8ba43202248c53",
       "validation": "Browser setup and Viewer price trigger contracts passed locally."
-    }
+    },
+    {"scope": "Isolated PostgreSQL lifecycle service in the existing access boundary workflow; prior receipts retain their original pins.", "previousPins": {".github/workflows/development-access-dto-boundary.yml": "e07c89647378696fc70cac87a0cb1991eee2da88"}, "currentPins": {".github/workflows/development-access-dto-boundary.yml": "534f61a094e9d769bdcda4182e7acb2efe153bda"}, "sourceCommit": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "validation": "PostgreSQL 16 local synthetic lifecycle passed with the restricted runtime role; hosted Identity and delivery remain unverified."}
   ]
 }
