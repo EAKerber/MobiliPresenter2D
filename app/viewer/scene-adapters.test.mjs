@@ -511,10 +511,17 @@ test("scene asset errors cover the stage only for the base or a visible layer", 
     assert.equal(errorListener.capture, true, "image error does not bubble, so capture is required");
     assert.equal(fallback.hidden, true);
 
+    const outside = new SceneFallbackTestElement("button");
+    outside.focus();
     errorListener.listener({ target: hiddenGroup.children[0] });
     assert.equal(fallback.hidden, true, "an invisible layer must not invalidate the current scene");
 
+    assert.equal(fixture.document.activeElement, outside, "irrelevant errors do not move focus");
+    const focusedHotspot = new SceneFallbackTestElement("button");
+    hotspots.append(focusedHotspot);
+    focusedHotspot.focus();
     errorListener.listener({ target: moduleGroup.children[0] });
+    assert.equal(fixture.document.activeElement, stage, "focus moves before hiding scene controls");
     assert.equal(fallback.hidden, false);
     assert.equal(fallback.getAttribute("role"), "alert");
     assert.equal(fallback.children[1].textContent, testCopy["viewer.scene.fallbackStatus"]);
