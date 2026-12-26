@@ -22,12 +22,12 @@
       "sha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b"
     },
     "app/access/manage.html": {
-      "gitBlob": "6028ded2b00d8c001d10b82368d5d3c6bec640e7",
-      "sha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb"
+      "gitBlob": "19fa0ea424a64dac21276228fbf7f23999d7efde",
+      "sha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d"
     },
     "app/access/manage.js": {
-      "gitBlob": "861242ebba68f568210f6e7848b569fdf9fd0cc5",
-      "sha256": "2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67"
+      "gitBlob": "c3e523dce3f49e42591f07e8e81f33fdfa5dd689",
+      "sha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
     },
     "app/admin.html": {
       "gitBlob": "47a92517450ee85ff5c41e07e49e27b7fdb05df5",
@@ -429,7 +429,7 @@
       "id": "c5beb6ce2cff503d",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 14,
         "column": 58,
         "sink": "text:title",
@@ -449,7 +449,7 @@
       "id": "9b58b813ef35cc0d",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 46,
         "column": 5,
         "sink": "attribute:aria-label",
@@ -469,7 +469,7 @@
       "id": "844da098aee76163",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 46,
         "column": 84,
         "sink": "attribute:alt",
@@ -489,7 +489,7 @@
       "id": "4216d8b8f09d474a",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 46,
         "column": 397,
         "sink": "text:span",
@@ -509,7 +509,7 @@
       "id": "18eecb5b44dd9e49",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 48,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -529,7 +529,7 @@
       "id": "0b703274abf18263",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 48,
         "column": 7,
         "sink": "attribute:aria-controls",
@@ -549,7 +549,7 @@
       "id": "85b071a8392c440d",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 49,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -569,7 +569,7 @@
       "id": "d21fa86fb2824c3a",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 53,
         "column": 123,
         "sink": "text:button",
@@ -589,7 +589,7 @@
       "id": "49c0afd8281c5d88",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 60,
         "column": 74,
         "sink": "text:p",
@@ -609,7 +609,7 @@
       "id": "b8ec5fc28fb172b9",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 61,
         "column": 59,
         "sink": "text:h1",
@@ -629,7 +629,7 @@
       "id": "3074666e390ddf5f",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 62,
         "column": 70,
         "sink": "text:p",
@@ -649,7 +649,7 @@
       "id": "19b3b6da98a13da6",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 64,
         "column": 66,
         "sink": "text:h2",
@@ -669,7 +669,7 @@
       "id": "a39b867a683b21b8",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 66,
         "column": 70,
         "sink": "text:span",
@@ -689,7 +689,7 @@
       "id": "a74b81b11b4a5c5e",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 67,
         "column": 73,
         "sink": "text:span",
@@ -709,7 +709,7 @@
       "id": "4ded45aa62f9b5d6",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 68,
         "column": 79,
         "sink": "text:button",
@@ -729,7 +729,7 @@
       "id": "d8f7dd385e2e3379",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 71,
         "column": 112,
         "sink": "text:h2",
@@ -749,7 +749,7 @@
       "id": "128796f5fdac6f7f",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 71,
         "column": 184,
         "sink": "text:p",
@@ -769,7 +769,7 @@
       "id": "716fab451853fd63",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 74,
         "column": 9,
         "sink": "attribute:for",
@@ -789,7 +789,7 @@
       "id": "5c290a151acb888d",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 74,
         "column": 90,
         "sink": "text:span",
@@ -809,7 +809,7 @@
       "id": "178876051f70d019",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 75,
         "column": 94,
         "sink": "text:button",
@@ -829,7 +829,7 @@
       "id": "5ee282cac0b5de9d",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 78,
         "column": 81,
         "sink": "text:h2",
@@ -849,7 +849,7 @@
       "id": "8120d644e52c3ed3",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 78,
         "column": 216,
         "sink": "text:button",
@@ -869,7 +869,7 @@
       "id": "94ec6ea334e08ee5",
       "expected": {
         "source": "app/access/manage.html",
-        "sourceSha256": "0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
         "line": 83,
         "column": 73,
         "sink": "text:p",
@@ -885,18 +885,18 @@
         "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
       }
     },
-    {"id":"8b852a947a0c9a5c","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":91,"column":7,"sink":"property:textContent","expression":"accessCopy(\"empty\", \"Nenhum acesso registrado.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"73d9283aabc7786b","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":100,"column":7,"sink":"property:textContent","expression":"grant.recipient_email","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"user-or-sensitive-data","state":"reviewed","rationale":"The recipient email is private user data. Render as text only and never translate or log it. Consumer in app/access/manage.js."}},
-    {"id":"8a8bbec10feb0bd6","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":103,"column":7,"sink":"property:textContent","expression":"grant.revoked_at\n        ? accessCopy(\"revoked\", \"Revogado\")\n        : expired\n          ? accessCopy(\"expired\", \"Expirado\")\n        : grant.redeemed_at\n          ? accessCopy(\"redeemed\", \"Resgatado · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))\n          : accessCopy(\"pending\", \"Pendente · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"914292af9363e9b8","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":116,"column":9,"sink":"property:textContent","expression":"accessCopy(\"revoke\", \"Revogar\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"119fe32a8ff755e2","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":142,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"An unconfirmed revocation requests a fresh list without claiming success or exposing transport diagnostics."}},
-    {"id":"19bc1c2eeea8aa14","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":161,"column":5,"sink":"property:textContent","expression":"grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The initial failure and stale-list refresh failure are distinct recovery messages. Revocation remains disabled until a successful refresh."}},
-    {"id":"5d6be83e564d2b7c","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":175,"column":3,"sink":"property:textContent","expression":"accessCopy(\"signingIn\", \"Entrando…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"c702a602d1998dc2","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":183,"column":5,"sink":"property:textContent","expression":"accessCopy(\"loginFailed\", \"Não foi possível entrar. Confira seus dados e tente novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"5644051414f4d7ba","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":195,"column":3,"sink":"property:textContent","expression":"accessCopy(\"sending\", \"Enviando…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"f167f4c91c61f19c","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":204,"column":5,"sink":"property:textContent","expression":"accessCopy(\"sent\", \"Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
-    {"id":"5843ec4095119d4a","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":208,"column":5,"sink":"property:textContent","expression":"error.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Invitation feedback distinguishes an unconfirmed outcome and refreshes the list before another send."}},
-    {"id":"3d94b4fc0abeb1df","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":242,"column":3,"sink":"property:textContent","expression":"loginStatus.textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"22cdd19637a41ef0","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":92,"column":7,"sink":"property:textContent","expression":"accessCopy(\"empty\", \"Nenhum acesso registrado.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"c5c290621d6df831","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":101,"column":7,"sink":"property:textContent","expression":"grant.recipient_email","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"user-or-sensitive-data","state":"reviewed","rationale":"The recipient email is private user data. Render as text only and never translate or log it. Consumer in app/access/manage.js."}},
+    {"id":"928e3bdd82a7acc1","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":104,"column":7,"sink":"property:textContent","expression":"grant.revoked_at\n        ? accessCopy(\"revoked\", \"Revogado\")\n        : expired\n          ? accessCopy(\"expired\", \"Expirado\")\n        : grant.redeemed_at\n          ? accessCopy(\"redeemed\", \"Resgatado · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))\n          : accessCopy(\"pending\", \"Pendente · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"2608811baba7576e","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":117,"column":9,"sink":"property:textContent","expression":"accessCopy(\"revoke\", \"Revogar\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"86dd7eab644232f2","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":143,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"An unconfirmed revocation requests a fresh list without claiming success or exposing transport diagnostics."}},
+    {"id":"6af2bf6fd455812d","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":162,"column":5,"sink":"property:textContent","expression":"grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The initial failure and stale-list refresh failure are distinct recovery messages. Revocation remains disabled until a successful refresh."}},
+    {"id":"38d7612ffa0dd8dc","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":176,"column":3,"sink":"property:textContent","expression":"accessCopy(\"signingIn\", \"Entrando…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"7e3807b3eb135bdc","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":184,"column":5,"sink":"property:textContent","expression":"accessCopy(\"loginFailed\", \"Não foi possível entrar. Confira seus dados e tente novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"1d95da5172354c6b","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":196,"column":3,"sink":"property:textContent","expression":"accessCopy(\"sending\", \"Enviando…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"d5e97301cf1c0be3","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":205,"column":5,"sink":"property:textContent","expression":"accessCopy(\"sent\", \"Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"ad4e0e8d6d2f6e33","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":209,"column":5,"sink":"property:textContent","expression":"error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Invitation feedback distinguishes an unconfirmed outcome and refreshes the list before another send."}},
+    {"id":"bf413e10d2398a5a","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":243,"column":3,"sink":"property:textContent","expression":"loginStatus.textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
     {
       "id": "7b0753494b736d68",
       "expected": {
@@ -2628,13 +2628,15 @@
     {"id":"5ab2e3465f18f5a0","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":191,"column":9,"sink":"property:textContent","expression":"viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
     {"id":"db3b19bc7e7e8e43","expected":{"source":"app/config/static-copy.js","sourceSha256":"cb51ff3eb708e7cdf1606e270cb61c5d64e68828a07c286c5ac3462effe8bc86","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.configCopy, element.textContent)","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Configurator binds a declared static text key to a leaf element using textContent."}},
     {"id":"2e9dc5cdaa1a9637","expected":{"source":"app/config/static-copy.js","sourceSha256":"cb51ff3eb708e7cdf1606e270cb61c5d64e68828a07c286c5ac3462effe8bc86","line":14,"column":7,"sink":"call:setAttribute:dynamic-attribute","expression":"theme.getCopy(element.dataset[key], element.getAttribute(attribute))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Declared catalog keys supply accessible names, tooltips and alternative text, with markup fallbacks."}},
-    {"id":"c9a2011c7a705fc0","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":137,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}},
+    {"id":"34cfa69817fd9941","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":138,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}},
     {"id":"7c9d134bf24f71a0","expected":{"source":"app/admin/admin.js","sourceSha256":"510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111","line":1291,"column":26,"sink":"call:setAttribute","expression":"[...descriptions].join(\" \")","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"Identificadores de descrições existentes e do erro específico do campo de preço."}},
     {"id":"f1495f02e953bfb0","expected":{"source":"app/admin/admin.js","sourceSha256":"510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111","line":1293,"column":3,"sink":"property:textContent","expression":"message","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Mensagem de validação de preço fornecida pelo catálogo de erros ou vazia ao corrigir o campo."}},
-    {"id":"2928ebd72710a86b","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":80,"column":3,"sink":"property:textContent","expression":"accessCopy(\"loading\", \"Carregando acessos…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Announces an in-flight refresh without replacing the last loaded list."}},
-    {"id":"bf3bed8748cb1287","expected":{"source":"app/access/manage.js","sourceSha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67","line":240,"column":3,"sink":"property:textContent","expression":"byId(\"grantsLoadStatus\").textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Clears the prior failure announcement when the authenticated page is suspended."}}
+    {"id":"3da4bd010bf27c2f","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":81,"column":3,"sink":"property:textContent","expression":"accessCopy(\"loading\", \"Carregando acessos…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Announces an in-flight refresh without replacing the last loaded list."}},
+    {"id":"403d1334185c8e6d","expected":{"source":"app/access/manage.js","sourceSha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148","line":241,"column":3,"sink":"property:textContent","expression":"byId(\"grantsLoadStatus\").textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Clears the prior failure announcement when the authenticated page is suspended."}}
   ],
   "sourceRevalidations": [
+    {"source":"app/access/manage.html","previous":{"gitBlob":"6028ded2b00d8c001d10b82368d5d3c6bec640e7","sha256":"0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb"},"current":{"gitBlob":"19fa0ea424a64dac21276228fbf7f23999d7efde","sha256":"9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d"},"selectedCount":23,"scope":"Only the access manager bundle cache key changed; ordered text, accessibility and route identities remain unchanged.","mappedIds":[["c5beb6ce2cff503d","c5beb6ce2cff503d"],["9b58b813ef35cc0d","9b58b813ef35cc0d"],["844da098aee76163","844da098aee76163"],["4216d8b8f09d474a","4216d8b8f09d474a"],["18eecb5b44dd9e49","18eecb5b44dd9e49"],["0b703274abf18263","0b703274abf18263"],["85b071a8392c440d","85b071a8392c440d"],["d21fa86fb2824c3a","d21fa86fb2824c3a"],["49c0afd8281c5d88","49c0afd8281c5d88"],["b8ec5fc28fb172b9","b8ec5fc28fb172b9"],["3074666e390ddf5f","3074666e390ddf5f"],["19b3b6da98a13da6","19b3b6da98a13da6"],["a39b867a683b21b8","a39b867a683b21b8"],["a74b81b11b4a5c5e","a74b81b11b4a5c5e"],["4ded45aa62f9b5d6","4ded45aa62f9b5d6"],["d8f7dd385e2e3379","d8f7dd385e2e3379"],["128796f5fdac6f7f","128796f5fdac6f7f"],["716fab451853fd63","716fab451853fd63"],["5c290a151acb888d","5c290a151acb888d"],["178876051f70d019","178876051f70d019"],["5ee282cac0b5de9d","5ee282cac0b5de9d"],["8120d644e52c3ed3","8120d644e52c3ed3"],["94ec6ea334e08ee5","94ec6ea334e08ee5"]]},
+    {"source":"app/access/manage.js","previous":{"gitBlob":"861242ebba68f568210f6e7848b569fdf9fd0cc5","sha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67"},"current":{"gitBlob":"c3e523dce3f49e42591f07e8e81f33fdfa5dd689","sha256":"bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"},"selectedCount":15,"scope":"Revocation receipts require the matching grant ID. Ordered sink roles and routes remain unchanged; invitation failure also accepts non-Error rejections.","mappedIds":[["2928ebd72710a86b","3da4bd010bf27c2f"],["8b852a947a0c9a5c","22cdd19637a41ef0"],["73d9283aabc7786b","c5c290621d6df831"],["8a8bbec10feb0bd6","928e3bdd82a7acc1"],["914292af9363e9b8","2608811baba7576e"],["c9a2011c7a705fc0","34cfa69817fd9941"],["119fe32a8ff755e2","86dd7eab644232f2"],["19bc1c2eeea8aa14","6af2bf6fd455812d"],["5d6be83e564d2b7c","38d7612ffa0dd8dc"],["c702a602d1998dc2","7e3807b3eb135bdc"],["5644051414f4d7ba","1d95da5172354c6b"],["f167f4c91c61f19c","d5e97301cf1c0be3"],["5843ec4095119d4a","ad4e0e8d6d2f6e33"],["bf3bed8748cb1287","403d1334185c8e6d"],["3d94b4fc0abeb1df","bf413e10d2398a5a"]]},
     {
       "source": "app/admin/admin.js",
       "previous": {

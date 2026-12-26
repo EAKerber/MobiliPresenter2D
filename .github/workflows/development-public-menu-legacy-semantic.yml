@@ -2,7 +2,7 @@ name: Development 14 — prior public-menu source reconciliation
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize]
     branches: [development]
     paths:
       - 'tools/development_public_menu_semantic_audit.py'

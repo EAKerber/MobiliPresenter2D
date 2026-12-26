@@ -38,3 +38,13 @@ test('offline V5 migration and inspection guards remain reachable on both events
   }
   for (const file of files) assert(source.includes('node ' + file), 'missing execution of ' + file);
 });
+
+test('configuration boundary runs on code changes without repeating on readiness alone', () => {
+  const source = readFileSync(join(__dirname, '..', '..', '.github', 'workflows',
+    'buyer-configuration-boundary.yml'), 'utf8');
+  const types = source.match(/^    types: \[([^\]]+)\]/m);
+  assert.ok(types);
+  assert.deepEqual(types[1].split(',').map(value => value.trim()), ['opened', 'reopened', 'synchronize']);
+  assert.doesNotMatch(source, /pull_request\.draft|ready_for_review/);
+  assert.match(source, /push:\s*\r?\n    branches: \[main, development\]/);
+});

@@ -2,7 +2,7 @@ name: Configuration endpoint authorization boundaries
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize] # Readiness alone does not change the tested SHA.
     branches: [main, development]
     paths:
       - 'app/core/**'

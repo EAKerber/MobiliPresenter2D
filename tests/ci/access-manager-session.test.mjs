@@ -213,7 +213,7 @@ test("refreshing the list cannot submit the same revocation twice", async () => 
   const current = h.byId("grantList").children[0].children[1];
   assert.equal(current.disabled, false);
   const retry = current.listeners.click();
-  h.requests[4].resolve({ ok: true, json: async () => ({ ok: true }) });
+  h.requests[4].resolve({ ok: true, json: async () => ({ ok: true, grantId: "buyer@example.test" }) });
   await tick();
   h.respond(5, []);
   await retry;
@@ -343,3 +343,34 @@ test("a blank invitation receipt cannot announce success", async () => {
   await pending;
 });
 
+
+test("revocation requires a receipt for the same grant and refreshes on uncertainty", async () => {
+  for (const receipt of [{ ok: true }, { ok: true, grantId: "other" }, { ok: false, grantId: "buyer@example.test" }]) {
+    const h = harness();
+    h.auth(admin);
+    h.respond(0, [grant("buyer@example.test")]);
+    await tick();
+    const pending = h.byId("grantList").children[0].children[1].listeners.click();
+    h.requests[1].resolve({ ok: true, json: async () => receipt });
+    await tick();
+    assert.match(h.byId("managerStatus").textContent, /confirmar a revoga/i);
+    assert.equal(h.requests[2].options.method, undefined);
+    h.respond(2, []);
+    await pending;
+  }
+});
+
+test("non-Error invitation failures still refresh and restore the form", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "buyer@example.test";
+  const pending = h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  h.requests[1].reject(null);
+  await tick();
+  assert.match(h.byId("managerStatus").textContent, /confirmar o envio/);
+  h.respond(2, []);
+  await pending;
+  assert.equal(h.byId("sendButton").disabled, false);
+});

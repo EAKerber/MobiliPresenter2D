@@ -136,7 +136,7 @@ test("grant administration enforces roles before storage and does not log email 
   const endpoint = await loadHandler("netlify/functions/access-grants.mjs", [
     "getUser", "canIssueOrRevokeGrants", "env", "hasSameOrigin", "jsonResponse", "readJson",
     "accessMailIsConfigured", "sendAccessLink", "issueGrant", "listRecentGrants", "revokeGrant",
-    "ACCESS_TTL_SECONDS", "createId", "createOpaqueToken", "hashOpaqueToken", "normalizeRecipientEmail", "console",
+    "ACCESS_SCOPE", "ACCESS_TTL_SECONDS", "createId", "createOpaqueToken", "hashOpaqueToken", "normalizeRecipientEmail", "console",
   ], {
     async getUser() { return actor; },
     canIssueOrRevokeGrants: policy.canIssueOrRevokeGrants,
@@ -146,7 +146,11 @@ test("grant administration enforces roles before storage and does not log email 
     readJson,
     accessMailIsConfigured() { return true; },
     async sendAccessLink({ token: issued }) { sentToken = issued; },
-    async issueGrant() { issueCalls += 1; },
+    ACCESS_SCOPE: "config",
+    async issueGrant({ id, recipientEmail, expiresAt }) {
+      issueCalls += 1;
+      return { id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt };
+    },
     async listRecentGrants() {
       listCalls += 1;
       if (listFailure) throw Object.assign(new Error(`${email} ${token}`), { code: "08006" });

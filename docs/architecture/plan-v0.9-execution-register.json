@@ -758,6 +758,16 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51272278327",
           "sha": "915e7ffd815f14dd8ad4b5a04856b30306ced6ea",
           "detail": "Read-only timing of the two previously identified run pairs: job durations 21/19 s and 12/10 s. Common named steps in the first run of each pair total 7 s and 2 s respectively. Names and elapsed times do not establish equivalent assertions or removable cost; no gates were removed."
+        },
+        {
+          "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/v5-preflight-trigger-contract.test.cjs",
+          "sha": "39fa770e1bd6a75daf32c74eb23c34980876e9a3",
+          "detail": "Two same-head pull_request runs 52007253872 and 52007267136 repeated the boundary suite on opening and readiness. The workflow does not use draft state; readiness no longer reruns this suite. Opening, reopening, synchronization and branch pushes remain covered. Other workflow costs remain under review."
+        },
+        {
+          "source": ".github/workflows/arc13-inventory-integrity.yml; development-arc03-prototype-semantic.yml; development-public-menu-legacy-semantic.yml; development-viewer-nav005-semantic.yml; tests/ci/workflow-readiness-contract.test.cjs",
+          "sha": "8eb50cd73660f3142fb676d94d9e8d2b71bec318",
+          "detail": "Four revision-based workflows no longer repeat on ready_for_review. Opening, reopening, synchronization and push retain their suites. The ARC13 same-head duplicate was observed in runs 52006171092 and 52006189832. The public-routing workflow retains readiness because it explicitly checks draft state. Four local trigger assertions passed; overall cost savings and MD-004 closure remain unproven."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -839,8 +849,23 @@
         "detail": "Scoped redemption boundary: only literal store success with a valid opaque session token and finite expiry can issue a cookie. Synthetic lifecycle and malformed-receipt tests pass; no hosted Identity, database, or positive invitation proof is implied. MD-002 active source/test pins refreshed."
       },
           {"source": "tests/access-postgres-lifecycle.test.mjs and access boundary PostgreSQL service", "sha": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "detail": "Local PostgreSQL 16 with canonical migration and access_runtime role: synthetic issuance, concurrent single-use redemption, hashed session lookup, grant/session revocation and expiry passed. CI service repeats the proof. No hosted database, Identity, recipient delivery or Production was touched; those remain separate."},
-          {"source": "tests/access-postgres-lifecycle.test.mjs; real access grant, redemption, status and logout handlers", "sha": "ddf47d2080ff58adb1b17b91dc62588a4be40a87", "detail": "Local PostgreSQL 16 with restricted runtime role and synthetic identity/mail providers exercises the real HTTP handlers: authorization and origin denial, grant issuance, hashed persistence, secure cookie, single-use redemption, session status, logout and failed-delivery rollback. Hosted Identity/mail and protected consumer proof remain separate."}
-        ],
+          {"source": "tests/access-postgres-lifecycle.test.mjs; real access grant, redemption, status and logout handlers", "sha": "ddf47d2080ff58adb1b17b91dc62588a4be40a87", "detail": "Local PostgreSQL 16 with restricted runtime role and synthetic identity/mail providers exercises the real HTTP handlers: authorization and origin denial, grant issuance, hashed persistence, secure cookie, single-use redemption, session status, logout and failed-delivery rollback. Hosted Identity/mail and protected consumer proof remain separate."},
+        {
+          "source": "netlify/functions/access-grants.mjs; tests/access-buyer-grant-lifecycle.test.mjs",
+          "sha": "e2e4adc202263e05fbe0e52e46b6a364cf4847cd",
+          "detail": "When delivery is unconfirmed, rollback must explicitly confirm revocation. A false result or store error returns an unconfirmed outcome and never logs rollback success. Synthetic tests cover all three outcomes; hosted Identity and delivery remain unverified."
+        },
+        {
+          "source": "netlify/functions/access-grants.mjs; netlify/access/tokens.mjs; tests/access-buyer-grant-lifecycle.test.mjs",
+          "sha": "d313c7594673d13ba50406a675cfe1c68fff562b",
+          "detail": "Mail is sent only after the stored grant confirms the matching identifier, recipient, scope and expiry. Mailbox validation rejects header syntax and malformed addresses. Synthetic tests cover missing and mismatched receipts and valid issuance; hosted delivery remains unverified."
+        },
+        {
+          "source": "netlify/functions/access-grants.mjs; app/access/manage.js; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-manager-session.test.mjs; tests/access-postgres-lifecycle.test.mjs",
+          "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
+          "detail": "The access revocation response is bound to the requested grant ID and only emitted on an affirmative store result. Synthetic tests cover false, malformed and thrown results; the PostgreSQL lifecycle checks the receipt and repeat revocation. Hosted identity and delivery proof remain separate."
+        }
+      ],
       "nextAction": "Validar o ciclo positivo com Identity e destinatário autorizado em ambiente hospedado isolado; a persistência PostgreSQL já foi verificada localmente com dados sintéticos. Reconciliar os consumidores protegidos restantes."
     },
     {
@@ -4601,6 +4626,11 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
           "detail": "O gerenciador mantém a última lista durante atualização, anuncia carregamento e informa quando os dados podem estar desatualizados. Revogação permanece indisponível até nova leitura válida. Testes locais cobrem falha e recuperação; não houve operação em contas reais. Homologação remota permanece separada."
+        },
+        {
+          "source": "netlify/functions/access-grants.mjs; app/access/manage.js; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-manager-session.test.mjs; tests/access-postgres-lifecycle.test.mjs",
+          "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
+          "detail": "Access revocation now requires a matching grant ID in the success receipt. Unknown store results fail closed, and mismatched or missing receipts trigger a list refresh without claiming success. Non-Error invitation failures also recover safely. Local synthetic tests passed; disposable PostgreSQL and browser gates remain separate."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."

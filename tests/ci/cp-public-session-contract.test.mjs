@@ -35,7 +35,7 @@ test("tokens are opaque, non-reusable as hashes and malformed strings fail close
 });
 test("ticket recipients are normalized and CRLF/header injection is rejected",()=>{
  assert.equal(normalizeRecipientEmail("  Example+Tag@Example.COM "), "example+tag@example.com");
- for(const bad of ["", "not-an-email","a@b", "a@b.com\nBcc:other@example.com",123,null])
+ for(const bad of ["", "not-an-email","a@b", "a..b@example.com", ".a@example.com", "a@-example.com", "a@exam_ple.com", "a,b@example.com", "a<z@example.com>", "a@example.com;other", "a@b.com\nBcc:other@example.com",123,null])
    assert.equal(normalizeRecipientEmail(bad),null);
 });
 test("write-origin protection never treats missing/cross-origin Origin as same-origin",()=>{

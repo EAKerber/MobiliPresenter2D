@@ -157,6 +157,10 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   assert.equal(loggedOut.status, 200);
   assert.match(loggedOut.headers.get("set-cookie"), /Max-Age=0/);
   assert.deepEqual(await (await status()).json(), { authenticated: false });
+  const revoked = await grants(request("/api/access/grants", "DELETE", { grantId }));
+  assert.equal(revoked.status, 200);
+  assert.deepEqual(await revoked.json(), { ok: true, grantId });
+  assert.equal((await grants(request("/api/access/grants", "DELETE", { grantId }))).status, 404);
   deliveryFails = true;
   assert.equal((await grants(request("/api/access/grants", "POST", { email: "failure@example.test" }))).status, 502);
   const failed = await owner.query(

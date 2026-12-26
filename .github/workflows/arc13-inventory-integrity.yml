@@ -2,7 +2,7 @@ name: ARC-13 inventory provenance and determinism
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize]
     branches: [main, development]
     paths:
       - 'app/**/*.html'
@@ -53,6 +53,7 @@ on:
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ci/access-confirmation-copy.test.mjs'
       - 'tests/ci/access-static-copy.test.mjs'
+      - 'tests/ci/workflow-readiness-contract.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/configurator-static-copy.test.cjs'
@@ -110,6 +111,7 @@ on:
       - 'tests/auth-first-login-recovery.test.mjs'
       - 'tests/ci/access-confirmation-copy.test.mjs'
       - 'tests/ci/access-static-copy.test.mjs'
+      - 'tests/ci/workflow-readiness-contract.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/arc13-residual-consumers.test.cjs'
       - 'tests/configurator-static-copy.test.cjs'
@@ -136,6 +138,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify workflow readiness triggers
+        run: node --test tests/ci/workflow-readiness-contract.test.cjs
       - name: Install the pinned parser
         run: npm ci --prefix tools/arc13
       - name: Verify source-map normalization and catalog whitespace mapping
