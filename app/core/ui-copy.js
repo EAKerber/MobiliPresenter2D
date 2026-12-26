@@ -468,7 +468,7 @@
       summary: Object.freeze({
         moduleRow: "{reference} · {title} — {total}",
         moduleRowWithAdditions: "{reference} · {title} — {total} ({additions})",
-        includedCount: "{count} incluído(s).",
+        includedCount: "Módulos incluídos: {count}.",
         globalColorDescription: "{label} aplicada aos módulos elegíveis.",
         globalHandleDescription: "{label} rateado nas frentes dos módulos incluídos.",
         finishAddition: "acabamento +",
@@ -500,8 +500,8 @@
         include: "Incluir {title}"
       }),
       feedback: Object.freeze({
-        supportAdded: "{names} incluído como suporte necessário.",
-        supportRemoved: "{names} removido porque depende deste módulo.",
+        supportAdded: "Inclusão de suporte necessário: {names}.",
+        supportRemoved: "Remoção por dependência deste módulo: {names}.",
         detailOpened: "Ficha de {reference}, {title}, aberta.",
         detailClosed: "Detalhes do módulo fechados.",
         handlePending: "Puxador será definido depois.",
@@ -564,7 +564,7 @@
         priceFinish: "Acabamento",
         priceFinishDetail: "{label} · adicional percentual do módulo.",
         priceHandle: "Puxador",
-        priceAllocation: "Cota de {count} frentes: {amounts}.",
+        priceAllocation: "Frentes no rateio: {count}. Cotas: {amounts}.",
         priceNoFronts: "Sem frentes aplicáveis.",
         priceStone: "Pedra cooktop",
         priceStoneDetail: "Obrigatória neste módulo.",
