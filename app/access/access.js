@@ -31,7 +31,7 @@
       });
       const result = await response.json().catch(() => ({}));
       if (requestGeneration !== generation) return;
-      if (!response.ok || !result.ok) throw new Error("invalid_or_expired_link");
+      if (!response.ok || result?.ok !== true) throw new Error("invalid_or_expired_link");
       status.textContent = copy("accessConfirmation.confirmed", "Acesso confirmado. Abrindo o configurador…");
       window.location.assign("/config/");
     } catch {
