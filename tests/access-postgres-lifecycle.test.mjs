@@ -67,6 +67,34 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   assert.equal(await store.revokeSession(redeemed.sessionToken), true);
   assert.equal(await store.findActiveSession(redeemed.sessionToken), null);
 
+  // A grant can expire while redemption waits for a concurrent row lock.
+  const waiting = await issue();
+  const locker = await owner.connect();
+  let pending;
+  try {
+    await locker.query("BEGIN");
+    const deadline = await locker.query(
+      "UPDATE access_control.access_grants SET expires_at = clock_timestamp() + interval '3 seconds' WHERE id = $1 RETURNING expires_at",
+      [waiting.id],
+    );
+    pending = store.redeemGrant({ grantToken: waiting.token });
+    let blocked = false;
+    for (let attempt = 0; attempt < 100; attempt++) {
+      const state = await owner.query(
+        "SELECT 1 FROM pg_stat_activity WHERE application_name = 'mobilipresenter2d-access' AND wait_event_type = 'Lock'",
+      );
+      if (state.rowCount) { blocked = true; break; }
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    assert.equal(blocked, true, "redemption must wait for the grant lock");
+    await locker.query("SELECT pg_sleep(GREATEST(0, EXTRACT(EPOCH FROM ($1::timestamptz - clock_timestamp()))) + 0.1)", [deadline.rows[0].expires_at]);
+    await locker.query("COMMIT");
+    assert.equal((await pending).ok, false, "expiry must be checked after acquiring the lock");
+  } finally {
+    await locker.query("ROLLBACK");
+    locker.release();
+    if (pending) await pending;
+  }
   const expired = await issue();
   await owner.query("UPDATE access_control.access_grants SET created_at = now() - interval '2 hours', expires_at = now() - interval '1 hour' WHERE id = $1", [expired.id]);
   assert.equal((await store.redeemGrant({ grantToken: expired.token })).ok, false);
