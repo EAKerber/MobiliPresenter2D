@@ -153,12 +153,17 @@ export default async (request) => {
     await sendAccessLink({ recipientEmail, token });
     console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "email_delivery_succeeded" }));
   } catch (error) {
-    logAccessDiagnostic("email_delivery_failed", error);
+    logAccessDiagnostic("email_delivery_unconfirmed", error);
     try {
-      await revokeGrant({ grantId, revokedBy: actor.id });
+      const revoked = await revokeGrant({ grantId, revokedBy: actor.id });
+      if (revoked !== true) {
+        logAccessDiagnostic("grant_rollback_unconfirmed");
+        return jsonResponse({ error: "access_grant_rollback_unconfirmed" }, 503);
+      }
       console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "grant_rollback_succeeded" }));
     } catch (rollbackError) {
       logAccessDiagnostic("grant_rollback_failed", rollbackError);
+      return jsonResponse({ error: "access_grant_rollback_unconfirmed" }, 503);
     }
     return jsonResponse({ error: "access_email_delivery_failed" }, 502);
   }

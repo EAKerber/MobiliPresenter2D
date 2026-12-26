@@ -43,7 +43,7 @@ let handlerSequence = 0;
 
 async function loadHandler(path, dependencies) {
   const source = await readFile(join(ROOT, path), "utf8");
-  const withoutImports = source.replace(/^import\s+.*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
+  const withoutImports = source.replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
   assert.doesNotMatch(withoutImports, /^\s*import\s/m, "the fixture replaces every handler import");
   const name = "__accessBuyerLifecycleDependencies";
   globalThis[name] = dependencies;
@@ -295,4 +295,41 @@ test("redemption refuses malformed store success without issuing a session cooki
     assert.equal(response.status, 503);
     assert.equal(response.headers.get("set-cookie"), null);
   }
+});
+
+test("grant delivery failure distinguishes confirmed and unconfirmed rollback", async () => {
+  let outcome;
+  const calls = [];
+  const handler = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => ({ id: "synthetic-admin" }),
+    canIssueOrRevokeGrants: () => true,
+    env: () => "configured", hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
+    accessMailIsConfigured: () => true,
+    sendAccessLink: async () => { throw new Error("transport timeout"); },
+    issueGrant: async () => {}, listRecentGrants: async () => [],
+    revokeGrant: async (args) => {
+      calls.push(args);
+      if (outcome instanceof Error) throw outcome;
+      return outcome;
+    },
+    ACCESS_TTL_SECONDS: 60, createId: () => "synthetic-grant",
+    createOpaqueToken: accessTokens.createOpaqueToken,
+    hashOpaqueToken: accessTokens.hashOpaqueToken,
+    normalizeRecipientEmail: accessTokens.normalizeRecipientEmail,
+  });
+  for (const [value, status, error] of [
+    [true, 502, "access_email_delivery_failed"],
+    [false, 503, "access_grant_rollback_unconfirmed"],
+    [new Error("synthetic store failure"), 503, "access_grant_rollback_unconfirmed"],
+  ]) {
+    outcome = value;
+    const response = await handler.default(new Request("https://site.test/api/access/grants", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ email: "synthetic@example.test" }),
+    }));
+    assert.equal(response.status, status);
+    assert.deepEqual(await response.json(), { error });
+  }
+  assert.deepEqual(calls, Array(3).fill({ grantId: "synthetic-grant", revokedBy: "synthetic-admin" }));
 });
