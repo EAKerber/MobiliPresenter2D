@@ -2,7 +2,7 @@ name: Development 15 — ARC03 preview prototype supersession, fail-closed guard
 
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review]
+    types: [opened, reopened, synchronize]
     branches: [development]
     paths:
       - 'tests/arc03c-historical-prototype-guards.test.mjs'

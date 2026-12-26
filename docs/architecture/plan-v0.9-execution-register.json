@@ -763,6 +763,11 @@
           "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/v5-preflight-trigger-contract.test.cjs",
           "sha": "39fa770e1bd6a75daf32c74eb23c34980876e9a3",
           "detail": "Two same-head pull_request runs 52007253872 and 52007267136 repeated the boundary suite on opening and readiness. The workflow does not use draft state; readiness no longer reruns this suite. Opening, reopening, synchronization and branch pushes remain covered. Other workflow costs remain under review."
+        },
+        {
+          "source": ".github/workflows/arc13-inventory-integrity.yml; development-arc03-prototype-semantic.yml; development-public-menu-legacy-semantic.yml; development-viewer-nav005-semantic.yml; tests/ci/workflow-readiness-contract.test.cjs",
+          "sha": "8eb50cd73660f3142fb676d94d9e8d2b71bec318",
+          "detail": "Four revision-based workflows no longer repeat on ready_for_review. Opening, reopening, synchronization and push retain their suites. The ARC13 same-head duplicate was observed in runs 52006171092 and 52006189832. The public-routing workflow retains readiness because it explicitly checks draft state. Four local trigger assertions passed; overall cost savings and MD-004 closure remain unproven."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
