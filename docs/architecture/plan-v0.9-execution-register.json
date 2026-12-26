@@ -6459,6 +6459,11 @@
           "source": "app/viewer/viewer.js; tests/ci/viewer-price-wire-contract.test.cjs",
           "sha": "dd269d18c49d8f9232430fe24faa6331dc29ca3a",
           "detail": "A falha de inicialização do Viewer libera os recursos da cena já montada. A prova local cobre a falha após montagem; o teste do adaptador cobre a remoção do listener de teclado. Demais estados contextuais permanecem separados."
+        },
+        {
+          "source": "app/viewer/scene-adapters.js; app/viewer/scene-adapters.test.mjs",
+          "sha": "288d74e4ba4f297758bf5accd6f06958088e4277",
+          "detail": "The Viewer moves focus to the scene before hiding failed image controls, only when focus was inside the scene. Regression covers visible and irrelevant errors and preserves external focus. Local adapter tests pass; contextual visual and hosted evidence remain separate."
         }
       ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
