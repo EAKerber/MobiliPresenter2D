@@ -28,7 +28,7 @@
       "tests/buyer-v5-browser.cjs": "fa357d4319845245b645ee4f4d8ddf0af387bc63"
     },
     "currentPins": {
-      "app/app.js": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573",
+      "app/app.js": "6d6795515862cde5cac01241d5b96596bfb2c566",
       "app/config/index.html": "853e555c4a10603ad1fb4876dbc64fd896f6579b",
       "tests/buyer-v5-browser.cjs": "770c3e0afe3db3f02748db9ed26bfec72cd1666b"
     },
@@ -93,7 +93,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
+          "blobSha": "6d6795515862cde5cac01241d5b96596bfb2c566"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -170,7 +170,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573",
+            "blobSha": "6d6795515862cde5cac01241d5b96596bfb2c566",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -471,7 +471,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
+          "blobSha": "6d6795515862cde5cac01241d5b96596bfb2c566"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -613,7 +613,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
+          "blobSha": "6d6795515862cde5cac01241d5b96596bfb2c566"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -917,7 +917,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
+          "blobSha": "6d6795515862cde5cac01241d5b96596bfb2c566"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -1216,7 +1216,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
+              "blobSha": "6d6795515862cde5cac01241d5b96596bfb2c566"
             }
           ],
           "assertions": [
