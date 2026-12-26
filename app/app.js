@@ -17,6 +17,26 @@
         Object.prototype.hasOwnProperty.call(values, name) ? String(values[name]) : match);
   }
 
+  // A missing script must not leave a partially initialized configurator usable.
+  const requiredRuntime = [
+    "structuredClone", "CASA_EM_MODULOS_SCENE", "CASA_EM_MODULOS_MASK_DATA",
+    "CASA_EM_MODULOS_CATALOG", "CASA_EM_MODULOS_PRICE_BOOK",
+    "CASA_EM_MODULOS_CONFIGURATOR_DEFAULTS", "CASA_EM_MODULOS_PRESENTATION_POLICY",
+    "CASA_EM_MODULOS_HIERARCHY_DEFAULTS", "CasaModulesCore", "CasaModulesVisibility",
+    "CasaModulesValidation", "CasaModulesFingerprint", "CasaModulesFinishes",
+    "CasaModulesSceneComponent", "CasaModulesConfiguration", "CasaModulesFlow",
+    "CasaModulesLayoutProfiles", "CasaModulesPresentation", "CasaModulesAdministrationV5",
+    "CasaModulesPublishedBuyerProjection", "CasaModulesFlowLayout", "CasaModulesPricingContract",
+    "CasaModulesPricing"
+  ];
+  if (requiredRuntime.some((key) => !global[key])
+    || !Array.isArray(global.CASA_EM_MODULOS_CATALOG?.options?.finishes)
+    || !Array.isArray(global.CASA_EM_MODULOS_CATALOG?.modules)
+    || typeof global.CasaModulesValidation?.assertValidScene !== "function") {
+    failClosedPublishedConfiguration(new Error("configurator_runtime_unavailable"));
+    return;
+  }
+
   let scene = structuredClone(global.CASA_EM_MODULOS_SCENE);
   const inlineMasks = global.CASA_EM_MODULOS_MASK_DATA;
   const core = global.CasaModulesCore;
@@ -59,10 +79,12 @@
       : 0;
   }
 
-  if (!scene || !inlineMasks || !core || !visibility || !validation || !fingerprint || !finishes || !sceneComponent || !catalog || !priceBook || !pricingContract || !pricing || !configurationCore || !flowCore || !layoutProfiles || !presentationCore || !presentationPolicy || !flowLayout || !hierarchyDefaults || !configuratorSettings || !administrationV5 || !buyerProjection) {
-    throw new Error("Não foi possível carregar os dados da cena 2D.");
+  try {
+    validation.assertValidScene(scene);
+  } catch (error) {
+    failClosedPublishedConfiguration(error);
+    return;
   }
-  validation.assertValidScene(scene);
 
   function publishNormalizedFlow(settings) {
     normalizedFlow = flowCore.normalizeFlow(settings, configurationCore.itemRegistry(catalog), hierarchyDefaults);

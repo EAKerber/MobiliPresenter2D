@@ -21,45 +21,19 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Unify shared stylesheet cache keys and scope module card styles to their consumers.",
+    "scope": "Keep configurator startup fail closed when runtime dependencies or scene validation fail.",
     "previousPins": {
-      "app/config/index.html": "eca910cc6924939325d9b772bd5595f400ea4365",
-      "app/viewer/index.html": "5a53a030f56a83475254971562895b255c600190",
-      "app/ui-theme.css": "d03573134d1547618900de745f407eed35d07ec8",
-      "architecture/pages/root.page.html": "b460cf46b5ebe12e9bffdeafbb0dc9494384226b",
-      "architecture/pages/about.page.html": "503f9be696f2e94502e60b241fb4db6ed70df2f8",
-      "architecture/pages/how-it-works.page.html": "ecb7dab839a362e6e5ca4282fcb8a753ee6d5946",
-      "architecture/pages/viewer.page.html": "bd2f7e72c6ff488c47e42b0449f58bacca4c42f5",
-      "app/index.html": "3d0ca48972fea116c27295a30f788649704b4125",
-      "app/about/index.html": "01af87e16f5255f2a74c895964ef4ed79c221e62",
-      "app/how-it-works/index.html": "9f56360eb31f3029ad889e662863b72fd901b506",
-      "tests/arc03c-source-authority.test.mjs": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2",
-      "app/admin.html": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
-      "tests/ui-theme-browser.cjs": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3",
-      "architecture/generated/primary-pages.manifest.json": "20723cc69635817d4aa7d147323e66ceebbcd950",
-      "app/access/index.html": "386fadd489304051de501a8e327ca6f371fa7b0d",
-      "app/access/manage.html": "4489870cd844537990815a89ff88e49fabe255e9"
+      "app/app.js": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20",
+      "app/config/index.html": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8",
+      "tests/buyer-v5-browser.cjs": "fa357d4319845245b645ee4f4d8ddf0af387bc63"
     },
     "currentPins": {
-      "app/config/index.html": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8",
-      "app/viewer/index.html": "0e46b7d432d3956705e82387893046689db61ba5",
-      "app/ui-theme.css": "3782465d7743b3ec9505099a256f9f88ddd36740",
-      "architecture/pages/root.page.html": "fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33",
-      "architecture/pages/about.page.html": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac",
-      "architecture/pages/how-it-works.page.html": "60474eee10f22db573c95121de7c74716a13af3e",
-      "architecture/pages/viewer.page.html": "a1f6d40a469ac8962c09e72e08c88ca9b91e903b",
-      "app/index.html": "b72028950237c93d5a3095d03b82699b41606ea8",
-      "app/about/index.html": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee",
-      "app/how-it-works/index.html": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7",
-      "tests/arc03c-source-authority.test.mjs": "7eb40085bd00f9a5aedec2ae309212c42df59f37",
-      "app/admin.html": "47a92517450ee85ff5c41e07e49e27b7fdb05df5",
-      "tests/ui-theme-browser.cjs": "abe270f32d7bfc071c9b32911c45e204ead71c2b",
-      "architecture/generated/primary-pages.manifest.json": "dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d",
-      "app/access/index.html": "855da0f671d6176b7a209645ea30b2b2b55efec5",
-      "app/access/manage.html": "eb8a42f3a2904025af7fe386209b381f65249736"
+      "app/app.js": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573",
+      "app/config/index.html": "853e555c4a10603ad1fb4876dbc64fd896f6579b",
+      "tests/buyer-v5-browser.cjs": "770c3e0afe3db3f02748db9ed26bfec72cd1666b"
     },
-    "sourceCommit": "ad1963031d6107eb70f88be6ae5ba8f734eb9a34",
-    "validation": "Local shared URL, compiler, scoped card browser and source authority checks passed; hosted verification remains separate."
+    "sourceCommit": "04e9864efbc967f9e51b322f7b38069996943455",
+    "validation": "Local Buyer browser checks missing dependencies, invalid scene and published payload boundaries; exact-head CI remains separate."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -119,7 +93,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20"
+          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -145,7 +119,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         },
         {
           "path": "app/viewer/index.html",
@@ -191,12 +165,12 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+            "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20",
+            "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -497,7 +471,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20"
+          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -507,7 +481,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         },
         {
           "path": "app/viewer/index.html",
@@ -635,11 +609,11 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         },
         {
           "path": "app/app.js",
-          "blobSha": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20"
+          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -665,7 +639,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         }
       ],
       "tests": [
@@ -734,7 +708,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         },
         {
           "path": "app/admin.html",
@@ -811,7 +785,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         }
       ],
       "tests": [
@@ -862,7 +836,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         }
       ],
       "consumers": [
@@ -884,7 +858,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         }
       ],
       "tests": [
@@ -943,7 +917,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20"
+          "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -973,7 +947,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         },
         {
           "path": "app/viewer/index.html",
@@ -1003,7 +977,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "fa357d4319845245b645ee4f4d8ddf0af387bc63"
+          "blobSha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b"
         },
         {
           "path": "tests/flow-layout-browser.cjs",
@@ -1082,7 +1056,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "fa357d4319845245b645ee4f4d8ddf0af387bc63",
+              "blobSha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             },
             {
@@ -1157,7 +1131,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         }
       ],
       "tests": [
@@ -1184,7 +1158,7 @@
         },
         {
           "path": "tests/buyer-v5-browser.cjs",
-          "blobSha": "fa357d4319845245b645ee4f4d8ddf0af387bc63"
+          "blobSha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b"
         }
       ],
       "workflows": [
@@ -1242,7 +1216,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20"
+              "blobSha": "6cdf7038ce8ff7ef4fcc01e5b56a1a9714370573"
             }
           ],
           "assertions": [
@@ -1258,7 +1232,7 @@
             },
             {
               "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "fa357d4319845245b645ee4f4d8ddf0af387bc63",
+              "blobSha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b",
               "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
             }
           ]
@@ -1317,7 +1291,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
+          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
         },
         {
           "path": "app/admin.html",
@@ -2065,6 +2039,7 @@
     },
     {"scope":"Preserve exact source-to-consumer links after the Configurator count copy change.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"sourceCommit":"277505e97b22eb83e36c9f14430d23bdc536e8f7","validation":"All previously indexed consumer links retain their classifications and route ownership; copy and theme contracts pass."},
     {"scope":"Preserve source and consumer pins for Configurator count, allocation and dependency notices.","previousPins":{"app/app.js":"0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049","app/config/index.html":"7db6344408b2b9d6d325f783a16e2112ade59e2e","app/core/ui-copy.js":"c912cd06118c40fcf5eea0845a248477011a2abb","architecture/generated/primary-pages.manifest.json":"1cadb4a4fd6f422ed02630331585a0a9498ad324","tests/flow-layout-browser.cjs":"9f3be53487a748ad494602906fd12093eca2f13f","tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"currentPins":{"app/app.js":"0f25545bfabb3f2255c3cb4ecadd0902188e8b20","app/config/index.html":"eca910cc6924939325d9b772bd5595f400ea4365","app/core/ui-copy.js":"7dd43c20fe5f90a651e19e021437e55bf969fed5","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9","tests/flow-layout-browser.cjs":"36c311fdaee8fd391ee5e7966295083417c1f8c0","tools/arc13/scan-js-sinks.mjs":"4102f8c5065a95892cf4867695c0dbe288eb5d94"},"sourceCommit":"a8bdf6a5cfb3c3b17c0c95d8a9d0f47ad0bc2d77","validation":"Local copy, source mapping and page compilation checks pass; exact-head CI remains separate."},
-    {"scope":"Preserve primary page authority and safe route validation after compiler deduplication.","previousPins":{"scripts/compile-primary-pages.mjs":"8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea","tests/arc03c-source-authority.test.mjs":"d7fa123ee193d59ab60c61864697f87b720dec5a","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9"},"currentPins":{"scripts/compile-primary-pages.mjs":"d659faee3f554a98667b687439abb58e3548a831","tests/arc03c-source-authority.test.mjs":"64ca75829ed97c9f67d3125fc777059f3ed4a8d2","architecture/generated/primary-pages.manifest.json":"20723cc69635817d4aa7d147323e66ceebbcd950"},"sourceCommit":"177f3eff4b757237b80c67b6c0e8dbf3a619dc13","validation":"Local compiler equivalence and isolated unsafe route/source cases passed; integration remains separate."}
+    {"scope":"Preserve primary page authority and safe route validation after compiler deduplication.","previousPins":{"scripts/compile-primary-pages.mjs":"8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea","tests/arc03c-source-authority.test.mjs":"d7fa123ee193d59ab60c61864697f87b720dec5a","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9"},"currentPins":{"scripts/compile-primary-pages.mjs":"d659faee3f554a98667b687439abb58e3548a831","tests/arc03c-source-authority.test.mjs":"64ca75829ed97c9f67d3125fc777059f3ed4a8d2","architecture/generated/primary-pages.manifest.json":"20723cc69635817d4aa7d147323e66ceebbcd950"},"sourceCommit":"177f3eff4b757237b80c67b6c0e8dbf3a619dc13","validation":"Local compiler equivalence and isolated unsafe route/source cases passed; integration remains separate."},
+    {"scope":"Unify shared stylesheet cache keys and scope module card styles to their consumers.","previousPins":{"app/config/index.html":"eca910cc6924939325d9b772bd5595f400ea4365","app/viewer/index.html":"5a53a030f56a83475254971562895b255c600190","app/ui-theme.css":"d03573134d1547618900de745f407eed35d07ec8","architecture/pages/root.page.html":"b460cf46b5ebe12e9bffdeafbb0dc9494384226b","architecture/pages/about.page.html":"503f9be696f2e94502e60b241fb4db6ed70df2f8","architecture/pages/how-it-works.page.html":"ecb7dab839a362e6e5ca4282fcb8a753ee6d5946","architecture/pages/viewer.page.html":"bd2f7e72c6ff488c47e42b0449f58bacca4c42f5","app/index.html":"3d0ca48972fea116c27295a30f788649704b4125","app/about/index.html":"01af87e16f5255f2a74c895964ef4ed79c221e62","app/how-it-works/index.html":"9f56360eb31f3029ad889e662863b72fd901b506","tests/arc03c-source-authority.test.mjs":"64ca75829ed97c9f67d3125fc777059f3ed4a8d2","app/admin.html":"e33d6b8df5a7de6ae062c1159ff11d4bc3891532","tests/ui-theme-browser.cjs":"cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3","architecture/generated/primary-pages.manifest.json":"20723cc69635817d4aa7d147323e66ceebbcd950","app/access/index.html":"386fadd489304051de501a8e327ca6f371fa7b0d","app/access/manage.html":"4489870cd844537990815a89ff88e49fabe255e9"},"currentPins":{"app/config/index.html":"5ab47fea47e49ad9ec5f35aef42565f2a235c6c8","app/viewer/index.html":"0e46b7d432d3956705e82387893046689db61ba5","app/ui-theme.css":"3782465d7743b3ec9505099a256f9f88ddd36740","architecture/pages/root.page.html":"fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33","architecture/pages/about.page.html":"59421f9ae9bfeadd0945fc8d1b8e58795d15afac","architecture/pages/how-it-works.page.html":"60474eee10f22db573c95121de7c74716a13af3e","architecture/pages/viewer.page.html":"a1f6d40a469ac8962c09e72e08c88ca9b91e903b","app/index.html":"b72028950237c93d5a3095d03b82699b41606ea8","app/about/index.html":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","app/how-it-works/index.html":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","tests/arc03c-source-authority.test.mjs":"7eb40085bd00f9a5aedec2ae309212c42df59f37","app/admin.html":"47a92517450ee85ff5c41e07e49e27b7fdb05df5","tests/ui-theme-browser.cjs":"abe270f32d7bfc071c9b32911c45e204ead71c2b","architecture/generated/primary-pages.manifest.json":"dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d","app/access/index.html":"855da0f671d6176b7a209645ea30b2b2b55efec5","app/access/manage.html":"eb8a42f3a2904025af7fe386209b381f65249736"},"sourceCommit":"ad1963031d6107eb70f88be6ae5ba8f734eb9a34","validation":"Local shared URL, compiler, scoped card browser and source authority checks passed; hosted verification remains separate."}
   ]
 }

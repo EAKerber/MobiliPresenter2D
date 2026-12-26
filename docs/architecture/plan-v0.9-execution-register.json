@@ -738,6 +738,11 @@
           "source": "tools/ci/test-impact-bundles.json; tests/ci/test-impact-selector.test.mjs",
           "sha": "08499d70853e398a7cce95f6f9d17df3e2712c4e",
           "detail": "Hierarchy-default changes now select six existing contract bundles covering Admin, Buyer, Configurator flow/keyboard and Viewer. Local targeted checks verified selection and the four existing workflow trigger paths; full selector suite remains a separate CI result. No mandatory gates or triggers were removed."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51272278327",
+          "sha": "915e7ffd815f14dd8ad4b5a04856b30306ced6ea",
+          "detail": "Read-only timing of the two previously identified run pairs: job durations 21/19 s and 12/10 s. Common named steps in the first run of each pair total 7 s and 2 s respectively. Names and elapsed times do not establish equivalent assertions or removable cost; no gates were removed."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
@@ -1683,6 +1688,11 @@
           "source": "tools/ci/tst-004-public-navigation-crosswalk.json",
           "sha": "d0088cb605369e2f1336c909eb0548f283e38ded",
           "detail": "O vínculo TST-004 agora inclui a interação de tela cheia integrada na #1322, restrita à rota de desenvolvimento e ao teste local de teclado e estado. O teste de rotas valida a origem exata em development. Homologação assistiva e promoção a main continuam independentes."
+        },
+        {
+          "source": "tests/buyer-v5-browser.cjs",
+          "sha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b",
+          "detail": "Local Buyer browser checks missing catalog, validation and invalid scene: the workspace stays hidden and inert, an alert is visible and no published configuration request is sent. Existing synthetic V3/V5 boundary checks pass. Hosted provider and global assertion matrix remain separate."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
