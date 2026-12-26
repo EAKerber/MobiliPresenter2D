@@ -305,3 +305,41 @@ test("an uncertain revocation rereads the list and does not claim success", asyn
   await pending;
   assert.equal(h.requests.length, 3);
 });
+
+test("malformed or duplicate grant rows keep the previous list stale and non-revocable", async () => {
+  for (const invalid of [
+    null,
+    { ...grant("bad@example.test"), id: " " },
+    { ...grant("bad@example.test"), expires_at: "invalid" },
+    grant("buyer@example.test"),
+  ]) {
+    const h = harness();
+    h.auth(admin);
+    h.respond(0, [grant("buyer@example.test")]);
+    await tick();
+    const previous = h.byId("grantList").children[0].children[1];
+    void h.byId("refreshButton").listeners.click();
+    h.respond(1, [grant("buyer@example.test"), invalid]);
+    await tick();
+    assert.equal(recipient(h), "buyer@example.test");
+    assert.equal(previous.disabled, true);
+    assert.match(h.byId("grantsLoadStatus").textContent, /desatualizada/);
+    void previous.listeners.click();
+    assert.equal(h.requests.length, 2);
+  }
+});
+
+test("a blank invitation receipt cannot announce success", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "buyer@example.test";
+  const pending = h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  h.requests[1].resolve({ ok: true, json: async () => ({ ok: true, grantId: " " }) });
+  await tick();
+  assert.match(h.byId("managerStatus").textContent, /confirmar o envio/);
+  h.respond(2, []);
+  await pending;
+});
+
