@@ -4804,6 +4804,11 @@
           "source": "Selective main browser evidence guard; tests/ci/browser-setup-contract.test.cjs",
           "sha": "8f089a93aa517a1131c70e7fae5430c93e93825c",
           "detail": "Recovered the main contract for explicit visual-review dispatch, fixture cleanup on failure and the resolved mobile glass URL. The existing development impact gate now executes and watches the contract. Seven local tests passed; other divergent paths remain under review."
+        },
+        {
+          "source": "tests/ci/visual-review.cjs; tests/ci/browser-setup-contract.test.cjs",
+          "sha": "a54bc25416ef19b2037f3155c32d89a8561eb212",
+          "detail": "Blob do helper de revisao visual. Capturas opt-in de Stone, teclado e resumo registram contexto e contrato; Chromium local com fixture sintetica passou com 3, 2 e 1 capturas temporarias. Sem aprovacao visual ou substituicao de referencias."
         }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
