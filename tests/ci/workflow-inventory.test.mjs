@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildInventory, countDispatchOnlyWorkflows, definition, writeInventoryOutput } from '../../tools/ci/build-workflow-inventory.mjs';
+import { buildInventory, countDispatchOnlyWorkflows, definition, parseEvents, writeInventoryOutput } from '../../tools/ci/build-workflow-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -310,4 +310,32 @@ test('folded workflow run steps preserve their executable shell command', () => 
   assert(command);
   assert.equal(command.command,
     'python -m unittest tests/test_candidate_asset_gates.py tests/test_candidate_asset_sets.py tests/test_candidate_delta_authoring.py tests/test_candidate_authoring_provenance.py tests/test_perspective_editorial_gate.py tests/test_gap_parallelism_gate.py tests/test_gap_pixel_gate.py tests/test_faucet_edge.py');
+});
+
+
+test('executed public contract tests trigger their owning workflows', () => {
+  const contracts = {
+    'development-arc03-prototype-semantic.yml': [
+      'tests/arc03c-source-authority.test.mjs', 'tests/public-cutover-contract.cjs'
+    ],
+    'development-public-menu-legacy-semantic.yml': [
+      'tests/arc03c-source-authority.test.mjs', 'tests/public-cutover-contract.cjs'
+    ],
+    'development-pr-roster-transition.yml': [
+      'tests/public-module-projection.test.cjs', 'app/tools/test-public-modules-endpoint.js',
+      'app/viewer/scene-adapters.test.mjs'
+    ]
+  };
+  for (const [workflow, files] of Object.entries(contracts)) {
+    const source = readFileSync(path.join(root, '.github/workflows', workflow), 'utf8');
+    const events = parseEvents(source).events;
+    for (const eventName of ['pull_request', 'push']) {
+      const event = events.find(item => item.name === eventName);
+      assert.ok(event, workflow + ': ' + eventName);
+      for (const file of files) {
+        assert.ok(source.includes(file), workflow + ': missing command for ' + file);
+        assert.ok(pathFilterIncludesFile(event.paths, file), workflow + ': ' + eventName + ' misses ' + file);
+      }
+    }
+  }
 });

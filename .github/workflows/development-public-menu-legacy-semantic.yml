@@ -6,12 +6,18 @@ on:
     branches: [development]
     paths:
       - 'tools/development_public_menu_semantic_audit.py'
+      - 'tests/test_development_public_menu_semantic_audit.py'
+      - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/public-cutover-contract.cjs'
       - '.github/workflows/development-public-menu-legacy-semantic.yml'
   push:
     branches:
       - development
     paths:
       - 'tools/development_public_menu_semantic_audit.py'
+      - 'tests/test_development_public_menu_semantic_audit.py'
+      - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/public-cutover-contract.cjs'
       - '.github/workflows/development-public-menu-legacy-semantic.yml'
   workflow_dispatch:
 
@@ -41,6 +47,7 @@ jobs:
           git fetch --no-tags origin 4ba9384733a8cb46ad8a6c7c8ef3b9aebe25cd93
           mkdir -p artifacts/development-public-menu-reconciliation
           python3 -m py_compile tools/development_public_menu_semantic_audit.py
+          python3 -m unittest discover -s tests -p 'test_development_public_menu_semantic_audit.py' -v
           python3 tools/development_public_menu_semantic_audit.py | tee artifacts/development-public-menu-reconciliation/static.json
       - name: Validate current authored pages, menu JS and source-only contracts
         run: |

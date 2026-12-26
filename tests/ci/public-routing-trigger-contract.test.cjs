@@ -11,6 +11,8 @@ test("public routing watches its local contract inputs", () => {
     "app/core/presentation-contract.js", "app/core/pricing-contract.js", "app/core/published-configuration.js",
     "app/core/ui-copy.js", "app/data/configurator-settings.js", "app/data/hierarchy-defaults.js",
     "app/data/mock-price-book.js", "app/data/presentation-policy-defaults.js", "netlify/functions/configuration.mjs",
+    "tests/public-cutover-contract.cjs", "tests/public-module-projection.test.cjs",
+    "app/tools/test-public-modules-endpoint.js", "app/viewer/scene-adapters.test.mjs",
   ];
   for (const event of ["pull_request", "push"]) {
     const section = workflow.split(`  ${event}:`)[1]?.split(/\n  [a-z_]+:/)[0];

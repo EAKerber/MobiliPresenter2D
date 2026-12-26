@@ -7,6 +7,8 @@ on:
     paths:
       - 'tests/arc03c-historical-prototype-guards.test.mjs'
       - 'tools/development_arc03_prototype_semantic_audit.py'
+      - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/public-cutover-contract.cjs'
       - '.github/workflows/development-arc03-prototype-semantic.yml'
   push:
     branches:
@@ -14,6 +16,8 @@ on:
     paths:
       - 'tests/arc03c-historical-prototype-guards.test.mjs'
       - 'tools/development_arc03_prototype_semantic_audit.py'
+      - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/public-cutover-contract.cjs'
       - '.github/workflows/development-arc03-prototype-semantic.yml'
   workflow_dispatch:
 

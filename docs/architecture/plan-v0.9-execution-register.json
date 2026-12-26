@@ -1989,6 +1989,21 @@
           "source": "tests/admin-material-counts.test.cjs; tests/ci/admin-hierarchy-prompt-defaults.test.cjs; admin-hierarchy-browser.yml",
           "sha": "1add16f98c8e7a1ab522a699365bf5c9dfb18284",
           "detail": "The existing Admin workflow now watches both recovered test files on PR and main push, and executes them with the existing publication feedback tests. The scoped local contracts pass. The wider workflow reachability audit remains partial."
+        },
+        {
+          "source": "tests/ci/workflow-inventory.test.mjs; development-arc03-prototype-semantic.yml; development-public-menu-legacy-semantic.yml; development-pr-roster-transition.yml",
+          "sha": "3aec34ed8c33375027bb27d52543add19998c580",
+          "detail": "Corrigidos filtros de PR e push de tres workflows para os testes publicos que executam. O contrato de alcance usa o leitor existente. Passaram os testes de inventario, paginas e projecao publica locais; a auditoria global permanece parcial."
+        },
+        {
+          "source": "tools/development_public_menu_semantic_audit.py; tests/test_development_public_menu_semantic_audit.py",
+          "sha": "2e1e44d6e1dd09986e2b44a1d703dbbe7c948632",
+          "detail": "O gate de menu preserva o SHA historico para comparar contribuicoes e verifica sua ancestralidade na main observada. A auditoria completa passou localmente com os dois historicos e tres testes cobrem linhagem, reescrita e ausencia de historico."
+        },
+        {
+          "source": "tests/ci/public-routing-trigger-contract.test.cjs; .github/workflows/public-routing-before-clerk.yml",
+          "sha": "bc5bc484041515e19fb01d9f069e281c25a5057d",
+          "detail": "O gate de roteamento agora observa o teste dos adaptadores do Viewer em PR e push. O contrato existente verifica os caminhos dos testes executados."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
@@ -8585,8 +8600,13 @@
             "source": "architecture/arc13/ui-text-candidates.json; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
             "sha": "bbd6cf99b8e493adfbfc11358b5634bd9f5b9784",
             "detail": "Regenerated inventory is deterministic. Revalidated the 21 selected access JS and HTML occurrences against unchanged expressions and ownership. Reviewed classifications remain scoped."
-          }
-        ],
+          },
+        {
+          "source": "tests/arc13-residual-consumers.test.cjs",
+          "sha": "c4ad199aaf75529ae6814b9de48b1b000cfcf6a1",
+          "detail": "O teste agregado verifica os 1088 IDs, justificativas, estados retidos e a precedencia das duas revisoes sobrepostas. A revisao posterior resolve um dos quatro registros originalmente retidos. Os demais fluxos e a homologacao permanecem separados."
+        }
+      ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."
     },
     {
