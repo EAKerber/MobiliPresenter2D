@@ -129,3 +129,9 @@ O mesmo SHA de um teste prova execução do mesmo arquivo, não que os gates aci
 ### Limites que mantêm MD-004 parcial
 
 A reconciliação corrige uma contagem factual e classifica um conjunto observado de sobreposições. Ainda falta mapear os 67 workflows atuais linha a linha para trigger, comando, fixture, assertion, contrato e risco; comprovar reachability das assertions de cada um; comparar duração/falhas/intermitência em runs; e fechar o crosswalk histórico ARC-15 para rotas/estados. Manter MD-004 parcial e todos os gates intactos.
+
+### Medição pontual de eventos de autorizacao
+
+No SHA 459edae5b1623356c4fa606fec07e7c0af9e48d9, os runs 52007253872 e 52007267136 executaram a mesma definição de buyer-configuration-boundary em eventos pull_request de abertura e de disponibilidade para revisão. Os intervalos created_at a updated_at foram 26 s e 34 s. Os passos de verificação repetidos registraram 0-1 s cada na resolução de segundos da API. Esses valores incluem espera e preparação no intervalo do run e não representam minutos faturados ou economia garantida.
+
+A definição executa igualmente em rascunho e não consulta o estado de revisão. O evento ready_for_review foi removido apenas deste workflow; abertura, reabertura, sincronizacao e push para main/development preservam a mesma suite. A revisão de outros workflows e dos riscos permanece aberta.
