@@ -2586,7 +2586,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "unknown",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -2604,9 +2604,10 @@
           "source": "Product PRs #1361-#1366; M2D Operations execution and context",
           "sha": "c2043a0fa97c037d60acae342b003aa639c24375",
           "detail": "Technical boundaries verified in independently integrated packages: #1364 integration template and destination proof; #1365 access redemption and lifecycle tests; #1366 Admin contract tests and their existing gate. Each has a separate rollback and exact-tree destination readback. M2D execution/context retains contract, consumer, dependencies and evidence. The three packages advanced without merging unrelated changes. Main publication remains separately governed."
-        }
-      ],
-      "nextAction": "Use current coherent delivery units; close remaining package boundary/dependency coverage through GIT-005 without creating a new package register."
+        },
+          {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1396; https://github.com/EAKerber/MobiliPresenter2D/pull/1397","sha":"c6e2ee1a13bff13b2762ecab32af976710a1c17d","detail":"As PRs #1396 e #1397 demonstram unidades independentes com escopo, consumidor, gates, rollback e destino separados. #1396 integrou em development 5f5f6616a4e3735bd8ea7d150ea7aaf7444f4225 e #1397 promoveu somente os controles compat\u00edveis \u00e0 main. O contrato de PR est\u00e1 dispon\u00edvel nos dois destinos; M2D context preserva as depend\u00eancias e evid\u00eancias. O fechamento deste ID n\u00e3o encerra GIT-005."}
+        ],
+      "nextAction": "Preservar o contrato integrado e revalidar o recorte afetado quando houver mudan\u00e7a material."
     },
     {
       "order": 29,
@@ -9238,7 +9239,7 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "partial",
+      "main": "done",
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
@@ -9321,9 +9322,10 @@
           "sha": "c2043a0fa97c037d60acae342b003aa639c24375",
           "detail": "Authorized merged-PR cleanup #1366 returned DELETED, SQUASH_TREE_IDENTICAL, readback PASS and unrelatedRefDrift false for exact head e5fa700defb644d5fae8229edca587118c16cac6 and destination c2043a0fa97c037d60acae342b003aa639c24375. Existing guard verifies protection, open PRs, workflow dependencies, rulesets and exact lease; preserved refs are not deleted. Local M2D 44 tests and 20 squash-proof tests passed with isolated Git configuration. Historical marker failure remains documented without an invented root cause. No manual deletion or main deployment was performed."
         },
-        {"source":"Product main hygiene executor parity","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The development buffer now carries the same exact squash replay and merge-alias guards as main, with discovery and squash regressions. The verified #1374 retirement receipts remain separate; no additional refs were deleted."}
-      ],
-      "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
+        {"source":"Product main hygiene executor parity","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The development buffer now carries the same exact squash replay and merge-alias guards as main, with discovery and squash regressions. The verified #1374 retirement receipts remain separate; no additional refs were deleted."},
+          {"source":"tools/branch_hygiene_merged_pr_cleanup.py; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52019850888; https://github.com/EAKerber/MobiliPresenter2D/actions/runs/52020401784","sha":"c6e2ee1a13bff13b2762ecab32af976710a1c17d","detail":"Executor, planejador, consumo, observa\u00e7\u00e3o e workflow de limpeza t\u00eam conte\u00fado equivalente em main e development. Os runs #52019850888 e #52020401784 removeram somente as branches integradas #1396 e #1397 com prova e readback. Refer\u00eancias divergentes continuam preservadas at\u00e9 disposi\u00e7\u00e3o autorizada. A falha hist\u00f3rica de inicializa\u00e7\u00e3o permanece documentada sem causa presumida."}
+        ],
+      "nextAction": "Preservar o contrato integrado e revalidar o recorte afetado quando houver mudan\u00e7a material."
     },
     {
       "order": 119,

@@ -4,19 +4,20 @@ O registro canônico é [plan-v0.9-execution-register.json](../architecture/plan
 
 ## Ponto de retomada
 
-- Product `development@b979dcbf5c035e092e2a920bf6ff61ce07187670` após #1316. #1315 corrigiu a liberação da cena do Viewer e #1316 cancelou atalhos interrompidos. A higiene de #1316 excluiu a branch exata com readback PASS no run 51204543867.
-- Product `main@a9af28cd8956cb7eb7188dead00ce15a443becef` permanece separado. A candidata seletiva local `814d86462c704237c2487a285fec1cccc0eaac88` passou a suíte completa. A revisão automática bloqueou abrir sua PR contra main sem autorização específica. A branch remota ainda está em `f6715e18`; não há PR nem merge para main. Revalidar após autorização.
-- Design System `main@65409d92f4eddb701eddcc606c3f6acd7b00e265`. A [#152](https://github.com/EAKerber/MobiliPresenter2D_DesignSystem/pull/152) propõe preservar links históricos e corrigir dois resíduos editoriais; segue aberta. Confirmar head, gates e autorização antes de integrar.
-- A higiene de #1315 concluiu no [run 51202880010](https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51202880010). Verificar o recibo antes de inferir exclusão. Sete recibos antigos preservaram referências por sobreposição ou deriva de inventário. A causa específica da deriva permanece desconhecida. Reconsultar cada resultado pelo mecanismo autorizado.
+Leitura em 2026-12-26 UTC. Revalidar as referências antes de agir.
 
-A leitura de PRs em 2026-12-22 não encontrou nenhuma aberta no Produto e somente #152 no Design System. Manter #152 aberta até autorização específica e confirmação dos controles aplicáveis. O head documental é a0c49bccfc169e89e0382af1955fb2c14dbf38b5. A ausência de checks não comprova aprovação. Reconsultar antes de integrar.
+- Produto development @ 5f5f6616a4e3735bd8ea7d150ea7aaf7444f4225 após #1396. A #1395 integrou o mapeamento de 26 grupos de assertions; a #1396 corrigiu os gatilhos dos controles de acesso e preços. Os gates de acesso, navegador, PostgreSQL descartável e preço passaram.
+- Produto main @ c6e2ee1a13bff13b2762ecab32af976710a1c17d após a promoção seletiva #1397. Os gates pós-merge de acesso e preço passaram. A higiene automática de #1396 e #1397 retornou exclusão com preservação e readback nos runs 52019850888 e 52020401784.
+- O deploy de produção publicado continua 6b303b90cb50baf237ccae04, commit 0d2ae29e1858bb0423bf041689bd90dd83bd7e2d. As promoções posteriores citadas alteram testes e CI; não constituem prova de nova publicação.
+- Design System main @ 4a26d15c1a21c993d432a136e7f5455ea974d3fc. Nenhuma PR aberta na consulta. Produto: #1373 draft, head c10508f437c738879f60cd084ef2ae22dcf6e410, para main. Preservar o trabalho de acesso; a homologação positiva exige armazenamento isolado e conta autorizada.
+- GIT-006 e GIT-022 têm fronteiras e limpeza verificadas nos dois destinos. TST-002 e TST-004 continuam parciais fora dos recortes verificados. A revisão humana visual/assistiva e os originais de DOC-002 permanecem pendentes.
 
 ## Próximas ações
 
-1. Atualizar as refs remotas e consultar PRs, checks e deploys atuais. Os SHAs acima são um ponto de referência histórico.
-2. Usar `tools/m2d_ops/ops.py snapshot`, `execution` e `context` com as refs atualizadas para escolher um pacote coeso. O resultado é consultivo. O registro mantém os 125 IDs e os critérios pendentes.
-3. Priorizar as lacunas de produto e consumidor ainda abertas. Manter separado o fluxo positivo de identidade/armazenamento que requer fixture isolada, a revisão assistiva real e as decisões visuais humanas.
-4. Integrar pacotes validados em development. Promover seletivamente para main somente com autoridade e gates aplicáveis. Reutilizar evidências com escopo e SHA adequados.
+1. Atualizar refs, PRs, gates e deploys. Usar snapshot, execution e context do M2D Operations sobre as refs atuais para selecionar um pacote coeso de obrigações abertas.
+2. Priorizar implementação e consumidores com evidências reutilizáveis. Integrar em development após gates; promover seletivamente para main quando todos os critérios aplicáveis estiverem cumpridos.
+3. Não usar produção como fixture. Para #1373, manter a prova hospedada positiva em espera até haver identidade e armazenamento isolados; continuar as frentes independentes.
+4. Revisar os estados visuais e assistivos apenas com a autoridade necessária. Localizar os originais de DOC-002 e verificar seus hashes. Preservar estados parciais quando faltar prova.
 
 ## Limites
 
