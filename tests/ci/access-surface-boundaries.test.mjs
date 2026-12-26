@@ -5,7 +5,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as policy from "../../netlify/access/identity-policy.mjs";
 import { cookieValue, hasSameOrigin, internalSecretMatches, jsonResponse, readJson } from "../../netlify/access/http.mjs";
-import { ACCESS_COOKIE_NAME, ACCESS_TTL_SECONDS, clearSessionCookie, cookieForSession } from "../../netlify/access/tokens.mjs";
+import { ACCESS_COOKIE_NAME, ACCESS_TTL_SECONDS, clearSessionCookie, cookieForSession, createOpaqueToken, hashOpaqueToken } from "../../netlify/access/tokens.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 let moduleSequence = 0;
@@ -194,16 +194,18 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   let revoked = [];
   let redeemInput = null;
   let redemptionExpiryOffsetMs = 60_000;
+  const sessionToken = createOpaqueToken();
   let activeLookupCalls = 0;
   let expectedSecret = "gate-secret-fixture";
   const redeem = await loadHandler("netlify/functions/access-redeem.mjs", [
-    "cookieForSession", "hasSameOrigin", "jsonResponse", "readJson", "redeemGrant",
+    "cookieForSession", "hashOpaqueToken", "hasSameOrigin", "jsonResponse", "readJson", "redeemGrant",
   ], {
     cookieForSession,
+    hashOpaqueToken,
     hasSameOrigin,
     jsonResponse,
     readJson,
-    async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken: "session-cookie-fixture", expiresAt: new Date(Date.now() + redemptionExpiryOffsetMs).toISOString() }; },
+    async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken, expiresAt: new Date(Date.now() + redemptionExpiryOffsetMs).toISOString() }; },
   });
   const status = await loadHandler("netlify/functions/access-session-status.mjs", [
     "cookieValue", "hasSameOrigin", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME",
@@ -271,7 +273,7 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   assert.equal(redemption.status, 200);
   assert.deepEqual(redeemInput, { grantToken: "grant-token-fixture" });
   assert.match(redemption.headers.get("set-cookie"), /HttpOnly; Secure; SameSite=Lax/);
-  assert.equal(JSON.stringify(redemption.body).includes("session-cookie-fixture"), false);
+  assert.equal(JSON.stringify(redemption.body).includes(sessionToken), false);
 
   const noSession = await result(await status.default(request("/api/access/session", "POST", { body: {} })));
   assert.deepEqual(noSession.body, { authenticated: false });
