@@ -9,6 +9,7 @@
 - Base e origem: branch-alvo + SHA da base e head, PRs/commits de origem e contrato aplicável:
 - Alterações e não objetivos: arquivos gerados, comportamento e limites do pacote:
 - Testes: comandos ou gates aplicáveis, resultados no SHA exato e verificações não aplicáveis com motivo:
+- Critério de conclusão (DoD): obrigação, consumidor, resultado verificável e condição pendente, se houver:
 - Preflight: base/head, escopo, conflitos, decisão e owner; checks aplicáveis no head e motivo dos skips. Check aplicável ausente ou fixture inválida mantém HOLD. Conferir regras efetivas da branch antes de integrar.
 - Decisão de integração: GO / HOLD, responsável e motivo. Separar aprovação, merge e publicação:
 - Readback após merge: método, SHA no destino, arquivos/contratos verificados e gates de destino. Se houver publicação, registrar ambiente, versão e verificação em campo separado:

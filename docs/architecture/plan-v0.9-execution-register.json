@@ -2626,11 +2626,11 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "partial",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {"source":"Product PRs #1342–#1344; Netlify production readback","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Selective squash readbacks verified destination files and generated sources and all applicable post-merge gates. #1343 inherited skip-netlify in its squash message; #1344 used a clean message and production deploy 6b2b72ba87faf7c375515469 now reports this SHA READY."},
@@ -2658,7 +2658,12 @@
           "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
           "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
           "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
-        }
+        },
+      {
+        "source": "Product PRs #1361-#1363 and #1359; GitHub destination readback and Netlify",
+        "sha": "a773e1479fd94f3e29930c1cfaad096fb258b571",
+        "detail": "Development squash destination readbacks: #1361 dc4f16dc0f0f3dd7f2a732988834e57278b86db7 -> 13028fc4e0a27e10a9c090e5ecef4807b6b9759d; #1362 836768a4f427b8cc628c4b871c8a888c6c7fbbdd -> 494673c560f01af982b7d68483c41ac7d48433bd; #1363 4a98bff151429f69997158b01d8dfb3462fbbd43 -> a773e1479fd94f3e29930c1cfaad096fb258b571. Candidate and destination trees matched for each; applicable post-merge workflows succeeded. Main #1359 head 4097806cc0f2c84f195cc98f4d5fccea8c49956a integrated as 435e361a3a81875c1a3a5dea3ab7dcfd39225da3; production deploy 6b2f34788006c13df62c8ade READY at that commit. Development merges do not prove production publication. Destination verification is recorded per integration."
+      }
       ],
       "nextAction": "Use destination-specific source and consumer checks already applicable; reconcile exceptions only in normal delivery. Keep release/deploy evidence distinct."
     },
@@ -8892,11 +8897,11 @@
       "chapter": "VI",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "partial",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
         {"source":"Product PRs #1342–#1344; GitHub Actions and Netlify","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Exact candidate, base, applicable local/CI gates, preview and squash were checked per package. Production at this SHA includes both keyboard and summary; #1343's skipped deployment was explicitly resolved. Other hosted and human approvals remain separate."},
@@ -8970,7 +8975,12 @@
           "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
           "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
           "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
-        }
+        },
+      {
+        "source": "Product PRs #1361-#1363 and #1359; GitHub Actions and Netlify production",
+        "sha": "435e361a3a81875c1a3a5dea3ab7dcfd39225da3",
+        "detail": "Integration/publication gate readback: #1361-#1363 applicable head and destination checks passed on development 13028fc4e0a27e10a9c090e5ecef4807b6b9759d, 494673c560f01af982b7d68483c41ac7d48433bd and a773e1479fd94f3e29930c1cfaad096fb258b571. No Netlify publication claimed for these development-only packages. #1359 main 435e361a3a81875c1a3a5dea3ab7dcfd39225da3 has separate production READY deploy 6b2f34788006c13df62c8ade. Earlier runtime, preview and production readbacks remain in the rows above. The PR template and integration-contract tests distinguish preflight, destination and publication. Hosted and human approvals remain separate where applicable."
+      }
       ],
       "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
     },

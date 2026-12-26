@@ -21,3 +21,8 @@ test("integration template separates exact-head preflight, destination readback 
     "GO / HOLD", "Readback após merge:", "SHA no destino", "ambiente, versão"])
     assert.ok(template.includes(field), field);
 });
+
+test("integration template names the completion criterion and consumer", () => {
+  const field = template.split(/\r?\n/).find(line => line.startsWith("- Crit\u00e9rio de conclus\u00e3o (DoD):"));
+  assert.ok(field?.includes("consumidor") && field.includes("resultado verific\u00e1vel"));
+});
