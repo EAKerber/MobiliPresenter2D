@@ -183,3 +183,119 @@ test("dependency announcements preserve authored names for one or multiple modul
     assert.deepEqual(announcements, [(visible ? "Inclusão de suporte necessário: " : "Remoção por dependência deste módulo: ") + names.join(", ") + "."]);
   }
 });
+
+test("literal runtime copy fallbacks match the shared pt-BR catalog", () => {
+  const shared = require("../app/core/ui-copy.js");
+  const calls = [...source.matchAll(/uiCopy\(\s*("(?:[^"\\]|\\.)*")\s*,\s*("(?:[^"\\]|\\.)*")\s*\)/g)];
+  assert.ok(calls.length > 0, "runtime copy calls must be inspected");
+  for (const [, keyLiteral, fallbackLiteral] of calls) {
+    const key = JSON.parse(keyLiteral);
+    const value = key.split(".").reduce((entry, part) => entry?.[part], shared);
+    assert.equal(typeof value, "string", key + " must resolve to text");
+    assert.equal(value, JSON.parse(fallbackLiteral), key);
+  }
+});
+
+test("price breakdown keeps interface copy separate from authored option labels", () => {
+  const vm = require("node:vm");
+  const between = (start, end) => {
+    const a = source.indexOf("  function " + start + "(");
+    const b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a);
+    return source.slice(a, b);
+  };
+  const document = {
+    createElement(tag) {
+      return { tag, textContent: "", children: [], append(...nodes) { this.children.push(...nodes); } };
+    }
+  };
+  const context = {
+    document,
+    uiCopy(key, fallback) {
+      const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+      assert.equal(value, fallback, key);
+      return value;
+    },
+    formatCurrency: cents => "R$ " + cents,
+    selectedFrontFinishLabel: () => "Acabamento editado",
+    selectedHandle: () => ({ label: "<Puxador editado>" }),
+    pricing: { distributeCents: (cents, count) => count ? Array(count).fill(cents / count) : [] }
+  };
+  vm.runInNewContext(
+    between("formatDetailCopy", "finishCopy") +
+    between("appendPriceBreakdownRow", "createOrientativeInternalFront") +
+    "; Object.assign(globalThis, {createCommercialItemPriceBreakdown});", context
+  );
+  const rows = context.createCommercialItemPriceBreakdown({}, {
+    baseCents: 1000, finishCents: 200, handleCents: 100, handleFrontCount: 2, localCents: 300
+  }).children;
+  const read = row => [row.children[0].textContent, ...row.children[1].children.map(node => node.textContent)];
+  assert.deepEqual(rows.map(read), [
+    ["Módulo", "R$ 1000", "Valor-base do módulo."],
+    ["Acabamento", "+R$ 200", "Acabamento editado · adicional percentual do módulo."],
+    ["Puxador", "+R$ 100", "<Puxador editado> · Frentes no rateio: 2. Cotas: R$ 50 · R$ 50."],
+    ["Pedra cooktop", "+R$ 300", "Obrigatória neste módulo."]
+  ]);
+  const withoutExtras = context.createCommercialItemPriceBreakdown({}, { baseCents: 1000 }).children;
+  assert.deepEqual(withoutExtras.map(read), [["Módulo", "R$ 1000", "Valor-base do módulo."]]);
+  const withoutFronts = context.createCommercialItemPriceBreakdown({}, {
+    baseCents: 1000, handleCents: 100, handleFrontCount: 0
+  }).children;
+  assert.deepEqual(read(withoutFronts[1]), ["Puxador", "+R$ 100", "<Puxador editado> · Sem frentes aplicáveis."]);
+  for (const count of [1, 3]) {
+    const rows = context.createCommercialItemPriceBreakdown({}, {
+      baseCents: 1000, handleCents: 120, handleFrontCount: count
+    }).children;
+    const amounts = Array(count).fill("R$ " + 120 / count).join(" · ");
+    assert.deepEqual(read(rows[1]), ["Puxador", "+R$ 120", "<Puxador editado> · Frentes no rateio: " + count + ". Cotas: " + amounts + "."]);
+  }
+});
+
+test("summary breakdown preserves catalog names and localized explanations", () => {
+  const vm = require("node:vm");
+  const slice = (start, end) => {
+    const a = source.indexOf("  function " + start + "(");
+    const b = source.indexOf("  function " + end + "(", a + 1);
+    assert.ok(a >= 0 && b > a);
+    return source.slice(a, b);
+  };
+  const makeElement = tag => ({
+    tag, textContent: "", children: [],
+    append(...nodes) { this.children.push(...nodes); },
+    replaceChildren(...nodes) { this.children = nodes; }
+  });
+  const target = makeElement("section");
+  const estimate = {
+    status: "estimate", label: "Estimativa editada", totalCents: 1400, disclaimer: "Nota comercial",
+    moduleEstimates: [{item: {referenceLabel: "01", title: "<Módulo editado>"}, estimate: {totalCents: 1000}}],
+    breakdown: {modulesCents: 1000, finishesCents: 100, handlesCents: 100, localCents: 100},
+    global: {items: [{id: "stone-custom", cents: 100}]}
+  };
+  const context = {
+    document: {createElement: makeElement}, summaryContent: target,
+    getEstimate: () => estimate,
+    catalog: {options: {stonePackages: [{id: "stone-custom", label: "<Pedra editada>"}]}, accessories: [], services: []},
+    selectedFrontFinishLabel: () => "Cor editada",
+    selectedHandle: () => ({label: "Puxador editado"}),
+    formatCurrency: cents => "R$ " + cents,
+    uiCopy: (key, fallback) => {
+      const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+      assert.equal(value, fallback, key);
+      return value;
+    }
+  };
+  vm.runInNewContext(slice("formatDetailCopy", "finishCopy") +
+    slice("appendPriceBreakdownRow", "createCommercialItemPriceBreakdown") +
+    slice("globalItemLabel", "customStageItemLabel") + "; renderSummary();", context);
+  const composition = target.children[2].children[2];
+  const rows = composition.children.map(row => [
+    row.children[0].textContent, ...row.children[1].children.map(node => node.textContent)
+  ]);
+  assert.deepEqual(rows, [
+    ["Módulos", "R$ 1000", "Módulos incluídos: 1."],
+    ["Cor global", "+R$ 100", "Cor editada aplicada aos módulos elegíveis."],
+    ["Puxador global", "+R$ 100", "Puxador editado rateado nas frentes dos módulos incluídos."],
+    ["Pedra cooktop", "+R$ 100", "Inclusa no Módulo 02."],
+    ["<Pedra editada>", "+R$ 100", "Impacto global aplicado uma única vez à composição."]
+  ]);
+});
