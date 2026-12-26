@@ -9,6 +9,7 @@ on:
       - 'tests/configurator-scene-fallback.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/config-target-preflight.cjs'
+      - 'tests/ci/visual-review.cjs'
       - '.github/workflows/summary-pricing-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-fixture.mjs'
@@ -23,6 +24,7 @@ on:
       - 'tests/configurator-scene-fallback.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/config-target-preflight.cjs'
+      - 'tests/ci/visual-review.cjs'
       - '.github/workflows/summary-pricing-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-fixture.mjs'
@@ -54,6 +56,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Verify browser setup contracts
+        run: node --test tests/ci/browser-setup-contract.test.cjs
       - name: Static summary ownership gate
         run: |
           test "$(grep -c 'function renderCurrentValue' app/app.js)" -eq 1

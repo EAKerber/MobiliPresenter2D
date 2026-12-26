@@ -2,6 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
+const {createVisualReview} = require('./ci/visual-review.cjs');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
 (async () => {
@@ -10,6 +11,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   const targetUrl = requireConfiguratorTarget(process.env.STONE_BROWSER_URL, 'STONE_BROWSER_URL');
   const mode = ['127.0.0.1', 'localhost', '[::1]'].includes(new URL(targetUrl).hostname) ? 'local-http' : 'hosted';
   const browser = await chromium.launch({headless: true});
+  const captureReview = createVisualReview(browser, output, process.env.M2D_CAPTURE_REVIEW === "1", mode);
   const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -45,7 +47,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await requirePublishedV5(page, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
 
   const settle = () => page.waitForTimeout(350);
-  const screenshot = name => process.env.M2D_CAPTURE_REVIEW === '1' ? page.screenshot({path: path.join(output, `${name}.png`), fullPage: true, animations: 'disabled'}) : Promise.resolve();
+  const screenshot = (name, contract) => captureReview(page, name + '.png', contract);
   const state = () => page.evaluate(() => structuredClone(window.CASA_EM_MODULOS_DEBUG.getState()));
   const waitState = predicateSource => page.waitForFunction(source => {
     const current = window.CASA_EM_MODULOS_DEBUG.getState();
@@ -211,7 +213,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await waitCanvasPixelChange('plinthCanvas', leftPoint[0], leftPoint[1], beforeMdf);
   const offAfterMdf = {state: await state(), plinth: await canvasStats('plinthCanvas')};
   assert.notEqual(offAfterStone.plinth.hash, offAfterMdf.plinth.hash, 'OFF + MDF change must recolor the plinth');
-  await screenshot('01-skirting-off-mdf');
+  await screenshot('01-skirting-off-mdf', 'Skirting disabled: MDF finish controls plinth');
 
   const beforeToggleOn = await canvasPixel('plinthCanvas', leftPoint[0], leftPoint[1]);
   await toggle.setChecked(true);
@@ -233,7 +235,7 @@ const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, 
   await waitCanvasPixelChange('plinthCanvas', leftPoint[0], leftPoint[1], beforeStone);
   const onAfterStone = {state: await state(), plinth: await canvasStats('plinthCanvas')};
   assert.notEqual(onAfterMdf.plinth.hash, onAfterStone.plinth.hash, 'ON + stone change must recolor the plinth');
-  await screenshot('02-skirting-on-stone');
+  await screenshot('02-skirting-on-stone', 'Skirting enabled: stone selection controls plinth');
 
   await page.locator('[data-step="modules"]').click();
   await settle();
