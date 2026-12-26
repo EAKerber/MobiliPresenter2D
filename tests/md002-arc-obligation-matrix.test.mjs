@@ -69,6 +69,27 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
   assert.ok(pins.size >= 80, "the ARC matrix covers at least 80 distinct evidence paths");
   assert.ok(pinReferences >= 200, "the ARC matrix maps at least 200 source, consumer, test, and workflow references");
 
+  const groups = matrix.criticalAssertionGroups;
+  assert.ok(Array.isArray(groups) && groups.length >= 26, "critical contracts have assertion-level mappings");
+  assert.equal(new Set(groups.map(group => group.id)).size, groups.length);
+  for (const group of groups) {
+    for (const field of ["contract", "risk", "consumer", "state", "fixture", "owner", "assertion"]) {
+      assert.ok(typeof group[field] === "string" && group[field].trim(), `${group.id}: ${field} is explicit`);
+    }
+    assert.ok(["E0", "E1", "E2", "E3", "E4", "E5", "E6"].includes(group.evidenceLevel));
+    assert.equal(typeof group.negative, "boolean");
+    for (const item of [group.source, group.trigger.workflow]) {
+      assert.match(item.blobSha, /^[a-f0-9]{40}$/);
+      assert.ok(!pins.has(item.path) || pins.get(item.path) === item.blobSha, `${item.path}: consistent pin`);
+      pins.set(item.path, item.blobSha);
+    }
+    const source = readFileSync(new URL("../" + group.source.path, import.meta.url), "utf8");
+    const workflow = readFileSync(new URL("../" + group.trigger.workflow.path, import.meta.url), "utf8");
+    assert.ok(source.includes(group.assertion), `${group.id}: assertion anchor exists`);
+    const commandLines = workflow.split(/\r?\n/).filter(line => !/^\s*-\s*["']/.test(line));
+    assert.ok(commandLines.some(line => line.includes(group.trigger.commandToken)), `${group.id}: workflow references the test`);
+  }
+
   for (const [path, expectedBlob] of pins) {
     const actualBlob = execFileSync("git", ["-c", `safe.directory=${process.cwd()}`, "rev-parse", `HEAD:${path}`], { encoding: "utf8" }).trim();
     assert.equal(actualBlob, expectedBlob, `${path} changed; refresh the MD-002 crosswalk before merging`);
