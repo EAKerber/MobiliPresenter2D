@@ -151,6 +151,26 @@ async function saveKeyboardFailure(error) {
     return control?.checked ?? null;
   }, descriptor);
 
+  // Exercise a failed scene in a separate page so the normal keyboard flow stays intact.
+  const focusPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
+  try {
+    for (const fromHotspot of [true, false]) {
+      const response = await focusPage.goto(targetUrl, {waitUntil: 'domcontentloaded'});
+      assertConfiguratorResponse(focusPage.url(), response?.status());
+      await requirePublishedV5(focusPage, process.env.CI_EXPECT_PUBLISHED_V5 === "1");
+      const hotspot = focusPage.locator('#sceneHotspots button:visible').first();
+      await hotspot.waitFor({state: 'visible'});
+      const target = fromHotspot ? hotspot : focusPage.locator('#moduleList [data-select-entity]').first();
+      await target.focus();
+      await focusPage.locator('#sceneBase').dispatchEvent('error');
+      assert.equal(await focusPage.locator('#sceneImageFallback').isVisible(), true);
+      assert.equal(await hotspot.count(), 0, 'hidden hotspots leave the visible keyboard surface');
+      assert.equal(await focusPage.evaluate(() => document.activeElement.id === 'viewer'), fromHotspot,
+        'only focus inside the failed scene moves to its fallback');
+      if (!fromHotspot) assert.equal(await target.evaluate(node => document.activeElement === node), true);
+    }
+  } finally { await focusPage.close(); }
+
   // Modules own their unmodified arrows, space and numeric shortcuts.
   await page.keyboard.press('ArrowRight');
   await page.waitForFunction(() => document.body.classList.contains('has-module-detail'));
