@@ -834,6 +834,15 @@ const adminCss = fs.readFileSync(path.join(projectRoot, "admin/admin.css"), "utf
 const pricingSource = fs.readFileSync(path.join(projectRoot, "core/pricing.js"), "utf8");
 const configurationSource = fs.readFileSync(path.join(projectRoot, "core/configuration.js"), "utf8");
 const priceBookSource = fs.readFileSync(path.join(projectRoot, "data/mock-price-book.js"), "utf8");
+// Preserve the stable publication-to-dock ordering within the active refresh.
+const refreshStart = appJs.indexOf("async function refreshPublishedConfiguration()");
+const refreshEnd = appJs.indexOf('global.addEventListener("pagehide"', refreshStart);
+assert.ok(refreshStart >= 0 && refreshEnd > refreshStart, "published refresh is present");
+const refreshSource = appJs.slice(refreshStart, refreshEnd);
+const appliedAndSynced = /applyConfiguratorSettings\(settings\);\s*syncBottomDockUi\(\);/.exec(refreshSource);
+const validatedIndex = refreshSource.indexOf('dataset.publishedConfigurationStatus = "validated"');
+assert.ok(appliedAndSynced && validatedIndex > appliedAndSynced.index + appliedAndSynced[0].length,
+  "validated publication synchronizes the bottom dock before reporting readiness");
 assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v58"), true, "buyer cache revision declares PriceBook 2.0");
 assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v58"), true, "buyer loads the typed pricing contract");
 assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v58") < indexHtml.indexOf("core/configuration.js?v=admin-config-v9"), true, "pricing contract loads before the v3 compatibility core");
