@@ -150,3 +150,36 @@ test("scene count uses the total to agree singular and plural labels", () => {
     assert.equal(sandbox.visibleCountLabel.textContent, expected);
   }
 });
+
+test("dependency announcements preserve authored names for one or multiple modules", () => {
+  const vm = require("node:vm");
+  const a = source.indexOf("  function setEntityVisibility(");
+  const b = source.indexOf("  function selectAdjacentModule(", a);
+  assert.ok(a >= 0 && b > a);
+  for (const count of [1, 2]) for (const visible of [true, false]) {
+    const names = Array.from({ length: count }, (_, i) => "Módulo <" + i + ">");
+    const ids = names.map((_, i) => "dep-" + i);
+    const state = { visibilityByEntity: { root: !visible } };
+    ids.forEach(id => { state.visibilityByEntity[id] = !visible; });
+    const entities = ["root", ...ids].map(id => ({ id }));
+    const announcements = [];
+    const ctx = {
+      state, scene: { entities },
+      core: { setEntityVisibility(s, id, value) {
+        if (s.visibilityByEntity[id] === value) return false;
+        s.visibilityByEntity[id] = value; return true;
+      } },
+      requirementsForEntity: id => visible ? (id === "root" ? ids : []) : (ids.includes(id) ? ["root"] : []),
+      catalogByEntityId: new Map(ids.map((id, i) => [id, { title: names[i] }])),
+      catalog: { accessories: [] }, syncLayerVisibility() {},
+      announce: message => announcements.push(message),
+      uiCopy: (key, fallback) => {
+        const value = key.split(".").reduce((part, segment) => part?.[segment], require("../app/core/ui-copy.js"));
+        assert.equal(value, fallback); return value;
+      }
+    };
+    vm.runInNewContext(source.slice(source.indexOf("  function formatDetailCopy("), source.indexOf("  function finishCopy("))
+      + source.slice(a, b) + "; setEntityVisibility('root', " + visible + ");", ctx);
+    assert.deepEqual(announcements, [(visible ? "Inclusão de suporte necessário: " : "Remoção por dependência deste módulo: ") + names.join(", ") + "."]);
+  }
+});

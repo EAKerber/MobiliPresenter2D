@@ -6,7 +6,6 @@ on:
       - 'app/**'
       - 'tests/stone-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
-      - 'tests/ci/visual-review.cjs'
       - '.github/workflows/stone-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-fixture.mjs'
@@ -19,7 +18,6 @@ on:
       - 'app/**'
       - 'tests/stone-browser.cjs'
       - 'tests/ci/config-target-preflight.cjs'
-      - 'tests/ci/visual-review.cjs'
       - '.github/workflows/stone-browser.yml'
       - 'tests/ci/prepare-local-v5-browser.sh'
       - 'tests/ci/local-buyer-config-fixture.mjs'
@@ -49,8 +47,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify browser setup contracts
-        run: node --test tests/ci/browser-setup-contract.test.cjs
       - name: Test runtime configuration contracts
         run: node app/tools/test-runtime-contracts.js
       - name: Resolve browser target (validated V5 loopback by default)

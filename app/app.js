@@ -1010,7 +1010,7 @@
       const handle = selectedHandle();
       const allocations = pricing.distributeCents(itemPricing.handleCents, itemPricing.handleFrontCount);
       const allocationNote = allocations.length
-        ? formatDetailCopy(uiCopy("configurator.moduleDetail.priceAllocation", "Cota de {count} frentes: {amounts}."), { count: allocations.length, amounts: allocations.map(formatCurrency).join(" · ") })
+        ? formatDetailCopy(uiCopy("configurator.moduleDetail.priceAllocation", "Frentes no rateio: {count}. Cotas: {amounts}."), { count: allocations.length, amounts: allocations.map(formatCurrency).join(" · ") })
         : uiCopy("configurator.moduleDetail.priceNoFronts", "Sem frentes aplicáveis.");
       appendPriceBreakdownRow(breakdown, uiCopy("configurator.moduleDetail.priceHandle", "Puxador"), "+" + formatCurrency(itemPricing.handleCents), handle.label + " · " + allocationNote);
     }
@@ -1737,7 +1737,7 @@
       total.textContent = formatCurrency(estimate.totalCents);
       const composition = document.createElement("dl");
       composition.className = "price-state__breakdown";
-      appendPriceBreakdownRow(composition, uiCopy("configurator.summary.modules", "Módulos"), formatCurrency(estimate.breakdown.modulesCents), formatDetailCopy(uiCopy("configurator.summary.includedCount", "{count} incluído(s)."), { count: estimate.moduleEstimates.length }));
+      appendPriceBreakdownRow(composition, uiCopy("configurator.summary.modules", "Módulos"), formatCurrency(estimate.breakdown.modulesCents), formatDetailCopy(uiCopy("configurator.summary.includedCount", "Módulos incluídos: {count}."), { count: estimate.moduleEstimates.length }));
       if (estimate.breakdown.finishesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalColor", "Cor global"), "+" + formatCurrency(estimate.breakdown.finishesCents), formatDetailCopy(uiCopy("configurator.summary.globalColorDescription", "{label} aplicada aos módulos elegíveis."), { label: selectedFrontFinishLabel() }));
       if (estimate.breakdown.handlesCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.globalHandle", "Puxador global"), "+" + formatCurrency(estimate.breakdown.handlesCents), formatDetailCopy(uiCopy("configurator.summary.globalHandleDescription", "{label} rateado nas frentes dos módulos incluídos."), { label: selectedHandle().label }));
       if (estimate.breakdown.localCents) appendPriceBreakdownRow(composition, uiCopy("configurator.summary.cooktopStone", "Pedra cooktop"), "+" + formatCurrency(estimate.breakdown.localCents), uiCopy("configurator.summary.cooktopDetail", "Inclusa no Módulo 02."));
@@ -2388,7 +2388,7 @@
     syncLayerVisibility();
     if (affected.length) {
       const names = affected.map((id) => catalogByEntityId.get(id)?.title || catalog.accessories.find((item) => item.entityId === id)?.title || id);
-      announce(isVisible ? formatDetailCopy(uiCopy("configurator.feedback.supportAdded", "{names} incluído como suporte necessário."), { names: names.join(", ") }) : formatDetailCopy(uiCopy("configurator.feedback.supportRemoved", "{names} removido porque depende deste módulo."), { names: names.join(", ") }));
+      announce(isVisible ? formatDetailCopy(uiCopy("configurator.feedback.supportAdded", "Inclusão de suporte necessário: {names}."), { names: names.join(", ") }) : formatDetailCopy(uiCopy("configurator.feedback.supportRemoved", "Remoção por dependência deste módulo: {names}."), { names: names.join(", ") }));
     }
   }
 
