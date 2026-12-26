@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
-const {createVisualReview} = require('./ci/visual-review.cjs');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
 function parseBrl(text) {
@@ -17,7 +16,6 @@ function parseBrl(text) {
   fs.mkdirSync(output, { recursive: true });
   const targetUrl = requireConfiguratorTarget(process.env.SUMMARY_PRICING_BROWSER_URL, 'SUMMARY_PRICING_BROWSER_URL');
   const browser = await chromium.launch({ headless: true });
-  const captureReview = createVisualReview(browser, output, process.env.M2D_CAPTURE_REVIEW === "1", "configured target");
   const page = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined,  viewport: { width: 1366, height: 900 } });
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -239,7 +237,7 @@ function parseBrl(text) {
 
   assert.deepEqual(errors, [], 'browser console must remain clean');
   await go('summary');
-  await captureReview(page, 'summary-pricing.png', 'Summary after restoring original skirting state');
+  if (process.env.M2D_CAPTURE_REVIEW === '1') await page.screenshot({ path: path.join(output, 'summary-pricing.png'), fullPage: true, animations: 'disabled' });
   const result = {
     status: 'PASS',
     targetUrl,

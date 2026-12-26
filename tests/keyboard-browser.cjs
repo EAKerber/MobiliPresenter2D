@@ -2,7 +2,6 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const {chromium} = require('playwright');
-const {createVisualReview} = require('./ci/visual-review.cjs');
 const {requireConfiguratorTarget, assertConfiguratorResponse, isPreflightError, requirePublishedV5} = require('./ci/config-target-preflight.cjs');
 
 let keyboardDiagnosticPage;
@@ -59,8 +58,6 @@ async function saveKeyboardFailure(error) {
   fs.mkdirSync(output, {recursive: true});
   const targetUrl = requireConfiguratorTarget(process.env.KEYBOARD_BROWSER_URL, 'KEYBOARD_BROWSER_URL');
   const browser = keyboardDiagnosticBrowser = await chromium.launch({headless: true});
-  const captureReview = createVisualReview(browser, output, process.env.M2D_CAPTURE_REVIEW === "1",
-    ["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname) ? "local target" : "explicit remote target");
   const page = keyboardDiagnosticPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 1366, height: 900}});
   const errors = keyboardDiagnosticErrors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -682,7 +679,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(multiDigit, true, 'Ctrl digit buffer resolves a two-digit module number');
 
   assert.deepEqual(errors, [], 'browser console must remain clean');
-  await captureReview(page, 'keyboard-stage-navigation.png', 'Keyboard stage navigation and module shortcut');
+  if (process.env.M2D_CAPTURE_REVIEW === "1") await page.screenshot({path: path.join(output, 'keyboard-stage-navigation.png'), fullPage: true, animations: 'disabled'});
 
   const adminPage = await browser.newPage({storageState: process.env.PLAYWRIGHT_AUTH_STATE_FILE || undefined, viewport: {width: 760, height: 760}});
   const adminErrors = [];
@@ -724,7 +721,7 @@ async function saveKeyboardFailure(error) {
   assert.equal(await adminPage.locator('#newPasswordInput').getAttribute('minlength'), '8',
     'new password minimum length remains unchanged');
 
-  await captureReview(adminPage, 'admin-password-reveal.png', 'Admin password action: reveal round trip completed');
+  if (process.env.M2D_CAPTURE_REVIEW === "1") await adminPage.screenshot({path: path.join(output, 'admin-password-reveal.png'), fullPage: true, animations: 'disabled'});
   assert.deepEqual(adminErrors, [], 'admin password reveal page remains console-clean without authenticating');
   await adminPage.close();
 
