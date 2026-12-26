@@ -2512,7 +2512,8 @@
           "source": "tests/ci/browser-setup-contract.test.cjs; tests/ci/viewer-base-price-trigger-contract.test.cjs",
           "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
           "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
-        }
+        },
+        {"source":"Main/development hygiene reconciliation","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The six main-only paths comprise two main-triggered hygiene workflows, three consumed authorization manifests and a historical inventory. Preserve those destination-specific records. Port the trusted replay and exact-alias guards to development with their regression tests; no whole-tree merge."}
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
@@ -8482,7 +8483,8 @@
           "source": "app/app.js; tests/flow-layout-browser.cjs; ARC-13 reviewed overlays",
           "sha": "8758b92084d897f3b498050935135522def2f2f4",
           "detail": "Resumo do Configurador usa frases parametrizadas do catálogo para módulos, contagem, cor e puxador. Valores e nomes comerciais permanecem na origem. Chromium com fixture local verificou texto literal e ordem dos campos. Treze overlays ARC-13 validados; homologação hospedada e assistiva seguem separadas."
-        }
+        },
+        {"source":"Product PRs #1378 and #1379","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"Main integrated drawing attribute checks (4 tests) and compatible Configurator copy and price-summary checks (9 tests). Both exact-head gates passed. Runtime unchanged; hosted and remaining consumer coverage remain separate."}
       ],
       "nextAction": "Preservar os testes de chaves e consumidores do resumo e revisar os demais recortes antes da homologação."
     },
@@ -9277,7 +9279,8 @@
           "source": "Merged PR cleanup run 51985202266; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_squash_delta.py",
           "sha": "c2043a0fa97c037d60acae342b003aa639c24375",
           "detail": "Authorized merged-PR cleanup #1366 returned DELETED, SQUASH_TREE_IDENTICAL, readback PASS and unrelatedRefDrift false for exact head e5fa700defb644d5fae8229edca587118c16cac6 and destination c2043a0fa97c037d60acae342b003aa639c24375. Existing guard verifies protection, open PRs, workflow dependencies, rulesets and exact lease; preserved refs are not deleted. Local M2D 44 tests and 20 squash-proof tests passed with isolated Git configuration. Historical marker failure remains documented without an invented root cause. No manual deletion or main deployment was performed."
-        }
+        },
+        {"source":"Product main hygiene executor parity","sha":"290243b00e9faa4b8d033283a8fd815939187b9a","detail":"The development buffer now carries the same exact squash replay and merge-alias guards as main, with discovery and squash regressions. The verified #1374 retirement receipts remain separate; no additional refs were deleted."}
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
     },
