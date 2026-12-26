@@ -21,25 +21,19 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve source and consumer pins for Configurator count, allocation and dependency notices.",
+    "scope": "Preserve primary page authority and safe route validation after compiler deduplication.",
     "previousPins": {
-      "app/app.js": "0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049",
-      "app/config/index.html": "7db6344408b2b9d6d325f783a16e2112ade59e2e",
-      "app/core/ui-copy.js": "c912cd06118c40fcf5eea0845a248477011a2abb",
-      "architecture/generated/primary-pages.manifest.json": "1cadb4a4fd6f422ed02630331585a0a9498ad324",
-      "tests/flow-layout-browser.cjs": "9f3be53487a748ad494602906fd12093eca2f13f",
-      "tools/arc13/scan-js-sinks.mjs": "d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"
+      "scripts/compile-primary-pages.mjs": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea",
+      "tests/arc03c-source-authority.test.mjs": "d7fa123ee193d59ab60c61864697f87b720dec5a",
+      "architecture/generated/primary-pages.manifest.json": "e1c3f90ef484f43474a75275f1adfaf63751c9a9"
     },
     "currentPins": {
-      "app/app.js": "0f25545bfabb3f2255c3cb4ecadd0902188e8b20",
-      "app/config/index.html": "eca910cc6924939325d9b772bd5595f400ea4365",
-      "app/core/ui-copy.js": "7dd43c20fe5f90a651e19e021437e55bf969fed5",
-      "architecture/generated/primary-pages.manifest.json": "e1c3f90ef484f43474a75275f1adfaf63751c9a9",
-      "tests/flow-layout-browser.cjs": "36c311fdaee8fd391ee5e7966295083417c1f8c0",
-      "tools/arc13/scan-js-sinks.mjs": "4102f8c5065a95892cf4867695c0dbe288eb5d94"
+      "scripts/compile-primary-pages.mjs": "d659faee3f554a98667b687439abb58e3548a831",
+      "tests/arc03c-source-authority.test.mjs": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2",
+      "architecture/generated/primary-pages.manifest.json": "20723cc69635817d4aa7d147323e66ceebbcd950"
     },
-    "sourceCommit": "a8bdf6a5cfb3c3b17c0c95d8a9d0f47ad0bc2d77",
-    "validation": "Local copy, source mapping and page compilation checks pass; exact-head CI remains separate."
+    "sourceCommit": "177f3eff4b757237b80c67b6c0e8dbf3a619dc13",
+    "validation": "Local compiler equivalence and isolated unsafe route/source cases passed; integration remains separate."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -315,7 +309,7 @@
         },
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea"
+          "blobSha": "d659faee3f554a98667b687439abb58e3548a831"
         },
         {
           "path": "architecture/pages/root.page.html",
@@ -371,7 +365,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
+          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -651,7 +645,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
+          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -765,7 +759,7 @@
         },
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea"
+          "blobSha": "d659faee3f554a98667b687439abb58e3548a831"
         },
         {
           "path": "tools/arc13/ui-copy-contract.test.mjs",
@@ -822,11 +816,11 @@
       "sources": [
         {
           "path": "scripts/compile-primary-pages.mjs",
-          "blobSha": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea"
+          "blobSha": "d659faee3f554a98667b687439abb58e3548a831"
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "e1c3f90ef484f43474a75275f1adfaf63751c9a9"
+          "blobSha": "20723cc69635817d4aa7d147323e66ceebbcd950"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -870,7 +864,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
+          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -1315,7 +1309,7 @@
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "d7fa123ee193d59ab60c61864697f87b720dec5a"
+          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
         }
       ],
       "workflows": [
@@ -2043,6 +2037,7 @@
       "sourceCommit": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
       "validation": "Access recovery unit tests, page compilation and ARC-13 occurrence validation pass locally. Hosted browser validation remains separate."
     },
-    {"scope":"Preserve exact source-to-consumer links after the Configurator count copy change.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"sourceCommit":"277505e97b22eb83e36c9f14430d23bdc536e8f7","validation":"All previously indexed consumer links retain their classifications and route ownership; copy and theme contracts pass."}
+    {"scope":"Preserve exact source-to-consumer links after the Configurator count copy change.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"sourceCommit":"277505e97b22eb83e36c9f14430d23bdc536e8f7","validation":"All previously indexed consumer links retain their classifications and route ownership; copy and theme contracts pass."},
+    {"scope":"Preserve source and consumer pins for Configurator count, allocation and dependency notices.","previousPins":{"app/app.js":"0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049","app/config/index.html":"7db6344408b2b9d6d325f783a16e2112ade59e2e","app/core/ui-copy.js":"c912cd06118c40fcf5eea0845a248477011a2abb","architecture/generated/primary-pages.manifest.json":"1cadb4a4fd6f422ed02630331585a0a9498ad324","tests/flow-layout-browser.cjs":"9f3be53487a748ad494602906fd12093eca2f13f","tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"currentPins":{"app/app.js":"0f25545bfabb3f2255c3cb4ecadd0902188e8b20","app/config/index.html":"eca910cc6924939325d9b772bd5595f400ea4365","app/core/ui-copy.js":"7dd43c20fe5f90a651e19e021437e55bf969fed5","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9","tests/flow-layout-browser.cjs":"36c311fdaee8fd391ee5e7966295083417c1f8c0","tools/arc13/scan-js-sinks.mjs":"4102f8c5065a95892cf4867695c0dbe288eb5d94"},"sourceCommit":"a8bdf6a5cfb3c3b17c0c95d8a9d0f47ad0bc2d77","validation":"Local copy, source mapping and page compilation checks pass; exact-head CI remains separate."}
   ]
 }

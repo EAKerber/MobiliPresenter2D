@@ -14,11 +14,21 @@ const COPY_CATALOG="app/core/ui-copy.js";
 const MANIFEST="architecture/generated/primary-pages.manifest.json";
 const COMPILER="scripts/compile-primary-pages.mjs";
 const SOURCE_MAP_SCHEMA="M2DARC03CProvenanceMap/2";
-const MAP=[
- {route:"/",source:"architecture/pages/root.page.html",output:"app/index.html"},
- {route:"/about/",source:"architecture/pages/about.page.html",output:"app/about/index.html"},
- {route:"/how-it-works/",source:"architecture/pages/how-it-works.page.html",output:"app/how-it-works/index.html"}
-];
+// The route manifest owns the page list. This boundary limits the compiler
+// to the three approved public outputs even if the manifest is edited.
+const ALLOWED_PRIMARY_ROUTES=new Set(["/","/about/","/how-it-works/"]);
+function primaryPages(routes) {
+ assert.ok(Array.isArray(routes),"Primary routes must be an array");
+ assert.equal(routes.length,ALLOWED_PRIMARY_ROUTES.size,"Incomplete primary routes");
+ const seen=new Set();
+ return routes.map(({route,source})=>{
+  assert.ok(ALLOWED_PRIMARY_ROUTES.has(route)&&!seen.has(route),"Unsafe or duplicate primary route");
+  seen.add(route);
+  const slug=route==="/"?"root":route.slice(1,-1);
+  assert.equal(source,"architecture/pages/"+slug+".page.html","Unsafe primary page source");
+  return {route,source,output:route==="/"?"app/index.html":"app/"+slug+"/index.html"};
+ });
+}
 // Viewer owns its NAV-005 header; it uses the same static-copy compiler but
 // never receives the shared primary header fragment.
 const VIEWER={route:"/viewer/",source:"architecture/pages/viewer.page.html",output:"app/viewer/index.html"};
@@ -497,8 +507,7 @@ export async function projectPages() {
  assert.equal(config.schema,"M2DPrimaryHeaderRoutes/0.1");
  assert.equal(config.status,"BUILD_AUTHORITATIVE_ARC03C");
  assert.equal(config.template,FRAGMENT);
- assert.deepEqual(config.routes.map(r=>r.route),MAP.map(p=>p.route));
- assert.deepEqual(config.routes.map(r=>r.source),MAP.map(p=>p.source));
+ const pagesToCompile=primaryPages(config.routes);
  assert.deepEqual(config.scope.doesNotInclude,["/viewer/","/config/","/admin.html","/access/","/access/manage.html"]);
  assert.equal(config.scope.mayOverwriteAuthoredPages,false);
  assert.equal(config.scope.mayModifyNetlifyBuild,true);
@@ -512,8 +521,8 @@ export async function projectPages() {
   routesConfig:{path:ROUTES,gitBlobSha:gitBlobSha(routeText)},pages:[]
  };
  const pages=[];
- for(let i=0;i<MAP.length;i++) {
-  const p=MAP[i],source=await readCanonical(p.source);
+ for(let i=0;i<pagesToCompile.length;i++) {
+  const p=pagesToCompile[i],source=await readCanonical(p.source);
   assert.equal(source.split(SLOT).length,2,"Exactly one header slot required in "+p.source);
   assert.ok(!headerHasClass(source,"site-header"),"Duplicate authorial header");
   assert.ok(!headerHasClass(source,"viewer-header"),"NAV-005 excluded");
