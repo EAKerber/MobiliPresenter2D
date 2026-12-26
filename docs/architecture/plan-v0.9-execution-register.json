@@ -7802,8 +7802,9 @@
             "source": "tests/configurator-copy-contract.test.cjs",
             "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
             "detail": "O resumo, o rateio por frente e os avisos de dependência usam rótulos de contagem e ação invariáveis. O teste executa os consumidores com nomes autorais e uma ou várias dependências."
-          }
-        ],
+          },
+        {"source": "app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs", "sha": "eedb65052156aba41c99ec3fa3c263a001a8d479", "detail": "Configurador resolve acabamentos pelo catálogo e informa ausência de dados sem assumir Base clara. Contratos de cópia e proveniência verificados localmente. Escopo parcial, demais consumidores permanecem em revisão."}
+      ],
       "nextAction": "Continuar as famílias dinâmicas por origem e consumidor; preservar as frases parametrizadas do resumo."
     },
     {
@@ -8274,8 +8275,9 @@
             "source": "tests/configurator-copy-contract.test.cjs",
             "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
             "detail": "Os textos do Configurador para contagem, rateio e dependências preservam valores e nomes comerciais. Os testes locais cobrem os estados aplicáveis; a cobertura global permanece parcial."
-          }
-        ],
+          },
+        {"source": "app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs", "sha": "eedb65052156aba41c99ec3fa3c263a001a8d479", "detail": "Configurador resolve acabamentos pelo catálogo e informa ausência de dados sem assumir Base clara. Contratos de cópia e proveniência verificados localmente. Escopo parcial, demais consumidores permanecem em revisão."}
+      ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
     },
     {

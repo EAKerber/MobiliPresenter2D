@@ -21,16 +21,26 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Exercise keyboard focus on scene failure in both existing browser gates.",
-    "previousPins": {
-      "tests/viewer-base-price-browser-gate.mjs": "dc848615b92af3c8893f1b33cfa8c50b415716e1"
-    },
-    "currentPins": {
-      "tests/viewer-base-price-browser-gate.mjs": "cc8ecf82bba3ae95d3f6d45e170060de9378b796"
-    },
-    "sourceCommit": "c9cf59d526b1695db2dcb53f652750de1ec5bd4c",
-    "validation": "Syntax checks passed locally; exact-head browser execution remains pending."
+  "scope": "Resolve configurator finish labels from catalog and preserve public page provenance.",
+  "previousPins": {
+    "app/app.js": "8f97d04e14b91606049e912da612e5462940a459",
+    "app/core/ui-copy.js": "7dd43c20fe5f90a651e19e021437e55bf969fed5",
+    "architecture/arc13/ui-text-candidates.json": "8f48af0a6c16f25653c7866f2c6abbe30f63412c",
+    "architecture/generated/primary-pages.manifest.json": "dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d",
+    "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "c3ef6440085def62dedf6e71de5a98278c7f87be",
+    "tests/configurator-copy-contract.test.cjs": "f4582fa6f0031d3e373023f05b7d6dc149ef1fb7"
   },
+  "currentPins": {
+    "app/app.js": "eedb65052156aba41c99ec3fa3c263a001a8d479",
+    "app/core/ui-copy.js": "5fa175de187bdc61ed25374745a323aaa7c99b65",
+    "architecture/arc13/ui-text-candidates.json": "077e4056fbb228d2720ab7fee9cd760080f01f57",
+    "architecture/generated/primary-pages.manifest.json": "9fab7701c50a8d2950655c04bd37daf3a060653e",
+    "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "2e8e0fe153a81aedf2ee00e34f6e72938d31c4c0",
+    "tests/configurator-copy-contract.test.cjs": "9415cbfe7443e599dd7d696c172644e18b1bdc17"
+  },
+  "sourceCommit": "1af02a3949fa98f0b07d765485a957c9c80eb519",
+  "validation": "40 local copy contracts and primary-page compiler check passed; reviewed overlay and inventory provenance validated."
+},
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
     "observedRuns": [
@@ -689,7 +699,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
+          "blobSha": "eedb65052156aba41c99ec3fa3c263a001a8d479"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -766,7 +776,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "8f97d04e14b91606049e912da612e5462940a459",
+            "blobSha": "eedb65052156aba41c99ec3fa3c263a001a8d479",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -1067,7 +1077,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
+          "blobSha": "eedb65052156aba41c99ec3fa3c263a001a8d479"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1209,7 +1219,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
+          "blobSha": "eedb65052156aba41c99ec3fa3c263a001a8d479"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -1347,7 +1357,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "7dd43c20fe5f90a651e19e021437e55bf969fed5"
+          "blobSha": "5fa175de187bdc61ed25374745a323aaa7c99b65"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1416,7 +1426,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d"
+          "blobSha": "9fab7701c50a8d2950655c04bd37daf3a060653e"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1513,7 +1523,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
+          "blobSha": "eedb65052156aba41c99ec3fa3c263a001a8d479"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -1812,7 +1822,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
+              "blobSha": "eedb65052156aba41c99ec3fa3c263a001a8d479"
             }
           ],
           "assertions": [
@@ -1841,7 +1851,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "7dd43c20fe5f90a651e19e021437e55bf969fed5"
+          "blobSha": "5fa175de187bdc61ed25374745a323aaa7c99b65"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -2025,7 +2035,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "7dd43c20fe5f90a651e19e021437e55bf969fed5"
+          "blobSha": "5fa175de187bdc61ed25374745a323aaa7c99b65"
         },
         {
           "path": "app/core/scene-component.js",
