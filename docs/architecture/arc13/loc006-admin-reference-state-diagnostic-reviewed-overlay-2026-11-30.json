@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
-      "sha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"
+      "gitBlob": "47a92517450ee85ff5c41e07e49e27b7fdb05df5",
+      "sha256": "ecbb820affc96ab6d937b2ff7e7799617fef0ce2d28e3ad4becb4935cd6e2a73"
     },
     "app/admin/admin.js": {
       "gitBlob": "03183690bea180aa56d4e393c83b37a1fa6addee",
@@ -40,7 +40,7 @@
       "id": "c09168c1308deb89",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c",
+        "sourceSha256": "ecbb820affc96ab6d937b2ff7e7799617fef0ce2d28e3ad4becb4935cd6e2a73",
         "line": 64,
         "column": 131,
         "sink": "text:code",
@@ -60,7 +60,7 @@
       "id": "58c1e4517b3c3aa5",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c",
+        "sourceSha256": "ecbb820affc96ab6d937b2ff7e7799617fef0ce2d28e3ad4becb4935cd6e2a73",
         "line": 80,
         "column": 214,
         "sink": "attribute:value",
@@ -80,7 +80,7 @@
       "id": "5e341181d884abbd",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c",
+        "sourceSha256": "ecbb820affc96ab6d937b2ff7e7799617fef0ce2d28e3ad4becb4935cd6e2a73",
         "line": 80,
         "column": 246,
         "sink": "attribute:value",
@@ -100,7 +100,7 @@
       "id": "c73f155ce1e7f142",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c",
+        "sourceSha256": "ecbb820affc96ab6d937b2ff7e7799617fef0ce2d28e3ad4becb4935cd6e2a73",
         "line": 80,
         "column": 280,
         "sink": "attribute:value",
@@ -799,6 +799,8 @@
       "scope": "Valores iniciais de etapa e grupo usam o catálogo; rótulos de seção continuam autorais. Demais ocorrências preservadas por posição e expressão.",
       "mappedIds": []
     }
+  ,
+    {"source":"app/admin.html","previous":{"gitBlob":"e33d6b8df5a7de6ae062c1159ff11d4bc3891532","sha256":"c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"},"current":{"gitBlob":"47a92517450ee85ff5c41e07e49e27b7fdb05df5","sha256":"ecbb820affc96ab6d937b2ff7e7799617fef0ce2d28e3ad4becb4935cd6e2a73"},"selectedCount":4,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]}
   ],
   "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",
   "additionalSourceRevalidation": {

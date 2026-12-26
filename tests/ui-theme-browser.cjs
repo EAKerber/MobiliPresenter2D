@@ -90,6 +90,58 @@ async function compareFocusAlias(locator, palette, label) {
   return { control: label, palette, computed: result.current, equivalent: true, referenceComparison };
 }
 
+async function assertModuleCardScopes(browser, origin) {
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  await page.route("**/*", route => new URL(route.request().url()).origin === origin
+    ? route.continue() : route.abort());
+  try {
+    await page.goto(origin + "/config/", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => document.documentElement.dataset.publishedConfigurationStatus === "validated");
+    const card = page.locator(".module-list > .module-card").first();
+    await card.waitFor();
+    await card.evaluate(node => { node.style.transition = "none"; });
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), theme);
+      await page.mouse.move(0, 0);
+      const read = () => card.evaluate(node => getComputedStyle(node).backgroundColor);
+      const resting = await read();
+      await card.hover();
+      const hover = await read();
+      await page.mouse.move(0, 0);
+      await card.evaluate(node => node.classList.add("is-selected"));
+      const selected = await read();
+      await card.evaluate(node => node.classList.remove("is-selected"));
+      assert.notEqual(hover, resting, theme + " configurator card hover remains visible");
+      assert.notEqual(selected, resting, theme + " configurator selection remains visible");
+    }
+    await page.goto(origin + "/how-it-works/", { waitUntil: "load" });
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), theme);
+      await page.waitForFunction(mode => {
+        const card = document.querySelector(".module-grid > .module-card");
+        const probe = document.createElement("span");
+        probe.style.backgroundColor = "var(--public-surface)";
+        document.body.append(probe);
+        const expected = mode === "dark" ? getComputedStyle(probe).backgroundColor : "rgb(246, 241, 234)";
+        probe.remove();
+        return getComputedStyle(card).backgroundColor === expected;
+      }, theme);
+      const colors = await page.evaluate(() => {
+        const probe = document.createElement("span");
+        probe.style.backgroundColor = "var(--public-surface)";
+        document.body.append(probe);
+        const dark = getComputedStyle(probe).backgroundColor;
+        probe.remove();
+        return { dark, card: getComputedStyle(document.querySelector(".module-grid > .module-card")).backgroundColor };
+      });
+      assert.equal(colors.card, theme === "dark" ? colors.dark : "rgb(246, 241, 234)",
+        theme + " editorial card retains its own surface");
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function assertBrandSwapDuringSlowLoad(browser, origin) {
   const page = await browser.newPage({ colorScheme: "dark", serviceWorkers: "block" });
   let releaseLight;
@@ -183,6 +235,7 @@ async function main() {
   const results = [];
 
   try {
+    await assertModuleCardScopes(browser, origin);
     await assertBrandSwapDuringSlowLoad(browser, origin);
     await assertCachedThemeRefresh(browser);
     for (const viewport of viewports) {
