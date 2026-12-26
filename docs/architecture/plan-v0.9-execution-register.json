@@ -515,7 +515,12 @@
           "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
           "sha": "bbd6cf99b8e493adfbfc11358b5634bd9f5b9784",
           "detail": "Refreshed access page cache-key pin with provenance. The matrix validation passed against the candidate; no hosted or publication approval inferred."
-        }
+        },
+      {
+        "source": "netlify/functions/access-redeem.mjs; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+        "sha": "4a7d6146f2f350fbcabd05f748de46f100a52bad",
+        "detail": "Scoped redemption boundary: only literal store success with a valid opaque session token and finite expiry can issue a cookie. Synthetic lifecycle and malformed-receipt tests pass; no hosted Identity, database, or positive invitation proof is implied. MD-002 active source/test pins refreshed."
+      }
       ],
       "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
     },
@@ -827,7 +832,12 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1283",
           "sha": "d033d745db80d674e86944ca6d9634b0c270dfd8",
           "detail": "Preview 6b2aaefed8353315d0df4378: Identity administrativa autenticada, Configurador carregado e endpoint Buyer 200. Em contexto an\u00f4nimo isolado, endpoint Buyer 401. A base de concess\u00f5es usa DATABASE_URL compartilhada sem isolamento demonstrado; n\u00e3o houve emiss\u00e3o, envio nem resgate de convite."
-        }
+        },
+      {
+        "source": "netlify/functions/access-redeem.mjs; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-surface-boundaries.test.mjs",
+        "sha": "4a7d6146f2f350fbcabd05f748de46f100a52bad",
+        "detail": "Scoped redemption boundary: only literal store success with a valid opaque session token and finite expiry can issue a cookie. Synthetic lifecycle and malformed-receipt tests pass; no hosted Identity, database, or positive invitation proof is implied. MD-002 active source/test pins refreshed."
+      }
       ],
       "nextAction": "Manter o bloqueio de emiss\u00e3o e resgate positivos at\u00e9 haver base de teste isolada e destinat\u00e1rio autorizado. A sess\u00e3o administrativa e a recusa an\u00f4nima foram verificadas no preview."
     },
