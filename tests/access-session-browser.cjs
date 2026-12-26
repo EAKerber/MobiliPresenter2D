@@ -27,7 +27,7 @@ const server = http.createServer(async (request, response) => {
     if (request.method === "DELETE") {
       if (failRevocation) failRevocation = false;
       else grantAvailable = false;
-      response.end(JSON.stringify({ ok: true }));
+      response.end(JSON.stringify({ ok: true, grantId: "fixture" }));
     } else {
       response.end(JSON.stringify({ grants: grantAvailable ? [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] : [] }));
     }
@@ -128,7 +128,7 @@ async function main() {
       if (route.request().method() === "DELETE") {
         await pendingDelete;
         removed = true;
-        await route.fulfill({ json: { ok: true } });
+        await route.fulfill({ json: { ok: true, grantId: "fixture" } });
       } else {
         await route.fulfill({ json: { grants: removed ? [] : [{ id: "fixture", recipient_email: "buyer@example.test", expires_at: "2099-01-01T00:00:00Z" }] } });
       }

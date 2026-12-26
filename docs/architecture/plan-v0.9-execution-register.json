@@ -859,6 +859,11 @@
           "source": "netlify/functions/access-grants.mjs; netlify/access/tokens.mjs; tests/access-buyer-grant-lifecycle.test.mjs",
           "sha": "d313c7594673d13ba50406a675cfe1c68fff562b",
           "detail": "Mail is sent only after the stored grant confirms the matching identifier, recipient, scope and expiry. Mailbox validation rejects header syntax and malformed addresses. Synthetic tests cover missing and mismatched receipts and valid issuance; hosted delivery remains unverified."
+        },
+        {
+          "source": "netlify/functions/access-grants.mjs; app/access/manage.js; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-manager-session.test.mjs; tests/access-postgres-lifecycle.test.mjs",
+          "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
+          "detail": "The access revocation response is bound to the requested grant ID and only emitted on an affirmative store result. Synthetic tests cover false, malformed and thrown results; the PostgreSQL lifecycle checks the receipt and repeat revocation. Hosted identity and delivery proof remain separate."
         }
       ],
       "nextAction": "Validar o ciclo positivo com Identity e destinatário autorizado em ambiente hospedado isolado; a persistência PostgreSQL já foi verificada localmente com dados sintéticos. Reconciliar os consumidores protegidos restantes."
@@ -4621,6 +4626,11 @@
           "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
           "sha": "fe702c1d51311a5e72c392e2375413610b9c6ec7",
           "detail": "O gerenciador mantém a última lista durante atualização, anuncia carregamento e informa quando os dados podem estar desatualizados. Revogação permanece indisponível até nova leitura válida. Testes locais cobrem falha e recuperação; não houve operação em contas reais. Homologação remota permanece separada."
+        },
+        {
+          "source": "netlify/functions/access-grants.mjs; app/access/manage.js; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-manager-session.test.mjs; tests/access-postgres-lifecycle.test.mjs",
+          "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
+          "detail": "Access revocation now requires a matching grant ID in the success receipt. Unknown store results fail closed, and mismatched or missing receipts trigger a list refresh without claiming success. Non-Error invitation failures also recover safely. Local synthetic tests passed; disposable PostgreSQL and browser gates remain separate."
         }
       ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."

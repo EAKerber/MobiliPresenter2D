@@ -116,9 +116,9 @@ export default async (request) => {
     const grantId = typeof parsed.value.grantId === "string" ? parsed.value.grantId : "";
     try {
       const revoked = await revokeGrant({ grantId, revokedBy: actor.id });
-      return revoked
-        ? jsonResponse({ ok: true })
-        : jsonResponse({ error: "grant_not_active" }, 404);
+      if (revoked === true) return jsonResponse({ ok: true, grantId });
+      if (revoked === false) return jsonResponse({ error: "grant_not_active" }, 404);
+      return jsonResponse({ error: "access_store_unavailable" }, 503);
     } catch {
       return jsonResponse({ error: "access_store_unavailable" }, 503);
     }
