@@ -24,8 +24,13 @@ def git(*args):
 def require(flag,msg):
     if not flag: raise RuntimeError(msg)
 
+def verify_main_lineage():
+    current_main=git("rev-parse","origin/main")
+    require(git("merge-base",MAIN,current_main)==MAIN,"HISTORIC_MAIN_NOT_ANCESTOR")
+    return current_main
+
 def main():
-    require(git("rev-parse","origin/main")==MAIN,"MAIN_SHA_CHANGED")
+    current_main=verify_main_lineage()
     current=Path("app/landing/header-menu.js").read_text()
     test=Path("tests/public-header-controller-gate.mjs").read_text()
     semantic=Path("tests/ci/public-navigation-semantic-browser.mjs").read_text()
@@ -81,6 +86,8 @@ def main():
       "status":"STATIC_PRECEDENCE_PASS",
       "newerController":"2b6dd39b609a11137cc440ae3936ea8b6141620e",
       "latestIntent":"P-COMP shared controller, ARC03C authored public headers, NAV005 separated Viewer",
+      "historicMain":MAIN,
+      "observedMain":current_main,
       "runtimeChanged":False,
       "sources":result,
       "limitation":"Browser gates are separate prerequisites; static proof does not authorize removal.",
