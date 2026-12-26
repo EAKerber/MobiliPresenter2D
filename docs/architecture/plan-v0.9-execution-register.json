@@ -9150,6 +9150,11 @@
           "source": "tools/branch_hygiene_apply.py; tests/test_branch_hygiene_squash_delta.py; cleanup runs 51085558514, 51089560959, 51121481244",
           "sha": "9dc067ec53ee75348feb9a5872434e844aca1be7",
           "detail": "Os três recibos preservaram as branches por sobreposição de alterações no squash. A prova local reproduz o delta em índice isolado e exige a árvore completa idêntica. Vinte testes específicos passaram; a suíte ampla local encontrou restrição do Git para processos de push em repositórios temporários no Windows. A validação de integração e qualquer retirada permanecem separadas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51890525399",
+          "sha": "435e361a3a81875c1a3a5dea3ab7dcfd39225da3",
+          "detail": "Read-only hygiene review: historical run 50831352013 failed after deleting its exact head while writing the applied marker; the log does not establish the remote rejection cause. Latest merged-PR cleanup 51890525399 succeeded with exact-head proof, deletion and readback PASS. Recent bounded and push hygiene runs also succeeded. No manual ref deletion performed."
         }
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
