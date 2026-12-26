@@ -54,3 +54,30 @@ test("a missing resolved mask covers the scene before any mask changes", () => {
   sync({});
   assert.equal(writes.length, 2);
 });
+test("scene failure preserves keyboard focus without moving unrelated focus", () => {
+  const hotspot = {};
+  const outside = {};
+  const document = { activeElement: outside };
+  const order = [];
+  const sceneViewer = {
+    dataset: {},
+    focus: options => { assert.equal(options.preventScroll, true); order.push("focus"); document.activeElement = sceneViewer; },
+    querySelectorAll: () => [{ set hidden(value) { if (value) order.push("hide"); } }],
+    setAttribute: () => {}
+  };
+  const sceneHotspots = { contains: node => node === hotspot };
+  const sceneImageFallback = { hidden: true };
+  const context = { document, sceneViewer, sceneHotspots, sceneImageFallback, uiCopy: (_, fallback) => fallback };
+  const cover = load("coverSceneForUnavailableImage", "handleSceneImageError", context);
+  cover();
+  assert.equal(document.activeElement, outside);
+  assert.deepEqual(order, ["hide"]);
+  assert.equal(sceneImageFallback.hidden, false);
+  sceneImageFallback.hidden = true;
+  document.activeElement = hotspot;
+  order.length = 0;
+  cover();
+  assert.equal(document.activeElement, sceneViewer);
+  assert.equal(sceneViewer.tabIndex, -1);
+  assert.deepEqual(order, ["focus", "hide"]);
+});

@@ -120,8 +120,8 @@
 
   function coverSceneForUnavailableImage() {
     if (!sceneViewer || !sceneImageFallback || !sceneImageFallback.hidden) return;
-    sceneViewer.querySelectorAll(".scene-layer, #sceneLayers, #sceneHotspots, #alignmentGrid, #selectionFrame")
-      .forEach((element) => { element.hidden = true; });
+    if (sceneHotspots && sceneHotspots.contains(document.activeElement)) { sceneViewer.tabIndex = -1; sceneViewer.focus({ preventScroll: true }); }
+    sceneViewer.querySelectorAll(".scene-layer, #sceneLayers, #sceneHotspots, #alignmentGrid, #selectionFrame").forEach((element) => { element.hidden = true; });
     sceneImageFallback.hidden = false;
     sceneViewer.dataset.sceneImageUnavailable = "true";
     sceneViewer.setAttribute("aria-label", uiCopy(
