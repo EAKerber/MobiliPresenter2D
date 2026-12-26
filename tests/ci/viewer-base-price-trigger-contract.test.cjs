@@ -36,6 +36,7 @@ test('main Viewer price gate reaches its mapped inputs and runs without job-leve
     'app/admin/**',
     'app/admin.html',
     'app/core/administration-v5.js',
+    'app/core/configuration.js', 'app/core/hierarchy-administration.js', 'app/core/item-capabilities.js', 'app/core/layout-profiles.js', 'app/core/legacy-stage-repair.js', 'app/core/presentation-contract.js', 'app/core/published-configuration.js', 'app/core/v5-normal-save.js', 'app/core/v5-publication-inspection.js', 'app/core/v5-publication-migration.js', 'netlify/access/constants.mjs', 'netlify/access/http.mjs', 'netlify/access/tokens.mjs',
     'app/core/public-module-projection.js',
     'app/core/pricing-contract.js',
     'app/core/flow-model.js',
