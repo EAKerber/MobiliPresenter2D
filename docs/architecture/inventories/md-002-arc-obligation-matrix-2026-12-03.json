@@ -574,7 +574,7 @@
         },
         {
           "path": ".github/workflows/keyboard-browser.yml",
-          "blobSha": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+          "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
         }
       ],
       "state": "partial",
@@ -1455,7 +1455,7 @@
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
-          "blobSha": "42e8c1afae340704f8ac4924a5c415822b00e278"
+          "blobSha": "dd97b2eca78f19af97b29dae7475103e7db4aa79"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -1481,7 +1481,7 @@
         },
         {
           "path": ".github/workflows/stone-browser.yml",
-          "blobSha": "18dcbaa0c817f865c4d21e73cd502abd44f35470"
+          "blobSha": "16e38a5bd4e560734662c27ca2d44bba884d5f27"
         },
         {
           "path": ".github/workflows/mobile-browser.yml",
@@ -1489,7 +1489,7 @@
         },
         {
           "path": ".github/workflows/summary-pricing-browser.yml",
-          "blobSha": "6d0881d0ec63fb2ec867a846e8c40b85e971b1e3"
+          "blobSha": "cacf7d111a78c06d8b9cd0c200ba3d95ad2daeaa"
         },
         {
           "path": ".github/workflows/development-cp-public-dto-parity.yml",
@@ -1793,7 +1793,7 @@
       },
       "currentPins": {
         ".github/workflows/flow-layout-browser.yml": "e9eb5618d0675a75aad591bbd8fdf36809da9e00",
-        ".github/workflows/stone-browser.yml": "18dcbaa0c817f865c4d21e73cd502abd44f35470",
+        ".github/workflows/stone-browser.yml": "16e38a5bd4e560734662c27ca2d44bba884d5f27",
         ".github/workflows/mobile-browser.yml": "1be947a16ff41229bd3ef8cb33a6dad505a6bab0",
         ".github/workflows/summary-pricing-browser.yml": "af7831ef275dd6e7cb7ed2b8f49b979ec441954d"
       },
@@ -1820,7 +1820,7 @@
         ".github/workflows/development-test-impact-plan.yml": "6d6e93c88d5ffd10392bb47059f314850423e6bc"
       },
       "currentPins": {
-        "tests/ci/browser-setup-contract.test.cjs": "42e8c1afae340704f8ac4924a5c415822b00e278",
+        "tests/ci/browser-setup-contract.test.cjs": "dd97b2eca78f19af97b29dae7475103e7db4aa79",
         ".github/workflows/development-test-impact-plan.yml": "36d7293d36255fb3d39666a52c5f22998f60e73c"
       },
       "sourceCommit": "8f089a93aa517a1131c70e7fae5430c93e93825c",
@@ -1845,7 +1845,7 @@
       },
       "currentPins": {
         "app/app.js": "448bc759844d88d968beca7177dc0ce090e7bc8c",
-        ".github/workflows/summary-pricing-browser.yml": "6d0881d0ec63fb2ec867a846e8c40b85e971b1e3"
+        ".github/workflows/summary-pricing-browser.yml": "cacf7d111a78c06d8b9cd0c200ba3d95ad2daeaa"
       },
       "sourceCommit": "ed22eebb4aaabad02308008bea28f28b9b621b90",
       "validation": "Local scene failure tests, core contracts and deterministic ARC-13 inventory passed; unchanged text occurrences revalidated at their new source positions."
@@ -1917,7 +1917,7 @@
       "currentPins": {
         "app/core/keyboard-shortcuts.js": "01ae4221db252b6189fd3d590bf9ddd0aca75e16",
         "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "e8e5a92638a72e4c61a4f9c22f6aaa5c0099f42c",
-        ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+        ".github/workflows/keyboard-browser.yml": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
       },
       "sourceCommit": "ec65c8a59567601e42622063348bc72a2e9e67dc",
       "validation": "Three interruption tests and the impact selector suite pass. The existing keyboard browser gate runs the regression."
@@ -1927,12 +1927,12 @@
       "previousPins": {
         "app/core/keyboard-shortcuts.js": "01ae4221db252b6189fd3d590bf9ddd0aca75e16",
         "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "e8e5a92638a72e4c61a4f9c22f6aaa5c0099f42c",
-        ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+        ".github/workflows/keyboard-browser.yml": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
       },
       "currentPins": {
         "app/core/keyboard-shortcuts.js": "671f3fb7a4ba5f2bb3d87a75d46243291306308d",
         "tests/ci/keyboard-shortcut-lifecycle.test.cjs": "bdd553b8438f91bc0dc54092093b7492dcfd1423",
-        ".github/workflows/keyboard-browser.yml": "a8c15d4c627314d9cb6ea5575084898bb572d739"
+        ".github/workflows/keyboard-browser.yml": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
       },
       "sourceCommit": "1b22a15b060c9a1a606f9bf82174a537f57fc560",
       "validation": "Four keyboard lifecycle tests and the impact selector suite pass."
