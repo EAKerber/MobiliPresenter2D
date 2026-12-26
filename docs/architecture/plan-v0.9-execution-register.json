@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-26",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -505,6 +505,11 @@
           "source": "app/core/keyboard-shortcuts.js (keyboard editor ownership)",
           "sha": "1f38bdb5103aec7b0aae3334cca051cd3f701591",
           "detail": "A matriz preserva os pins do atalho e dos testes após separar Escape de edição e fechamento de detalhe. Recorte parcial, sem homologação assistiva."
+        },
+        {
+          "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/md002-arc-obligation-matrix.test.mjs",
+          "sha": "f5f88bf14ed7f69634d3950d73a3d3574126b04e",
+          "detail": "Refreshed the active access-shell pin and preserved the previous pin in provenance history. Exact local candidate: 79 related CI, inventory, component and matrix tests passed. Historical snapshots were fetched for read-only verification. No hosted validation or integration inferred."
         }
       ],
       "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
@@ -1693,6 +1698,26 @@
           "source": "tests/buyer-v5-browser.cjs",
           "sha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b",
           "detail": "Local Buyer browser checks missing catalog, validation and invalid scene: the workspace stays hidden and inert, an alert is visible and no published configuration request is sent. Existing synthetic V3/V5 boundary checks pass. Hosted provider and global assertion matrix remain separate."
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs",
+          "sha": "6dec7f2abbdd64fb8ee1ffc37628da69ac982165",
+          "detail": "Candidato local de integridade da lista de acessos: respostas com linhas inválidas ou IDs duplicados preservam a lista anterior e bloqueiam revogação; recibo de convite com ID vazio não anuncia sucesso. Os dois testes novos falharam antes da correção e os 15 passaram depois. Prova sintética local, sem Identity, banco ou publicação hospedados. TST-002 permanece parcial."
+        },
+        {
+          "source": "app/access/manage.js; tests/ci/access-manager-session.test.mjs; ARC-13 inventory",
+          "sha": "7509cbd0d1e65a6e8a73be5e553a3a8c6f36a276",
+          "detail": "Exact candidate readback: 15 access-session tests passed locally; regenerated ARC-13 inventory is byte-identical to the candidate. Synthetic local evidence only. Hosted gates, development and main remain separate."
+        },
+        {
+          "source": "tests/ci/access-manager-session.test.mjs; tests/md002-arc-obligation-matrix.test.mjs",
+          "sha": "f5f88bf14ed7f69634d3950d73a3d3574126b04e",
+          "detail": "Candidate cross-check: 15 access tests and 79 related CI, inventory, component and matrix tests passed locally. MD-002 access-shell pin refreshed with provenance. Hosted gates and publication remain separate."
+        },
+        {
+          "source": "tests/access-session-browser.cjs; tests/ci/access-*-*.test.mjs; tools/arc13/ui-copy-contract.test.mjs",
+          "sha": "fa1a68ad4f958bfdd0d8602ab3626ecc8433fe9d",
+          "detail": "Local synthetic browser keyboard and invitation/manager flow passed with pinned Playwright; 48 access and UI-copy contract tests passed. Browser fixture does not establish hosted Identity, database or publication behavior."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -8494,6 +8519,11 @@
             "source": "tests/configurator-copy-contract.test.cjs",
             "sha": "sha256:300c625fe757e8d6e241dcf249271b15c418f424e39af6ca013437f72abba683",
             "detail": "Os overlays do Configurador e do HTML foram revalidados contra os destinos e rotas atuais após a revisão dos textos e versões de cache. As classificações preservam seus limites."
+          },
+          {
+            "source": "architecture/arc13/ui-text-candidates.json; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+            "sha": "7509cbd0d1e65a6e8a73be5e553a3a8c6f36a276",
+            "detail": "Exact candidate: regenerated inventory matches byte for byte; residual reviewed overlay validates against current source and receipt pins. Existing classifications remain scoped and unchanged. No hosted or publication approval inferred."
           }
         ],
       "nextAction": "Preservar as classifica\u00e7\u00f5es por ocorr\u00eancia e revisar os fluxos ainda retidos."
@@ -9125,6 +9155,11 @@
           "source": "tools/branch_hygiene_apply.py; tests/test_branch_hygiene_squash_delta.py; cleanup runs 51085558514, 51089560959, 51121481244",
           "sha": "9dc067ec53ee75348feb9a5872434e844aca1be7",
           "detail": "Os três recibos preservaram as branches por sobreposição de alterações no squash. A prova local reproduz o delta em índice isolado e exige a árvore completa idêntica. Vinte testes específicos passaram; a suíte ampla local encontrou restrição do Git para processos de push em repositórios temporários no Windows. A validação de integração e qualquer retirada permanecem separadas."
+        },
+        {
+          "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51890525399",
+          "sha": "435e361a3a81875c1a3a5dea3ab7dcfd39225da3",
+          "detail": "Read-only hygiene review: historical run 50831352013 failed after deleting its exact head while writing the applied marker; the log does not establish the remote rejection cause. Latest merged-PR cleanup 51890525399 succeeded with exact-head proof, deletion and readback PASS. Recent bounded and push hygiene runs also succeeded. No manual ref deletion performed."
         }
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
