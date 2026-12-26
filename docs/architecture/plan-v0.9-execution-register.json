@@ -1743,6 +1743,11 @@
           "source": "tests/ci/public-routing-trigger-contract.test.cjs; .github/workflows/public-routing-before-clerk.yml",
           "sha": "07f24fc5693f1660c66f8f110811da728632f945",
           "detail": "The public routing source-to-trigger assertion is exercised by the existing workflow. This is one scoped contract mapping, not full workflow coverage."
+        },
+        {
+          "source": "tests/admin-material-counts.test.cjs; tests/ci/admin-hierarchy-prompt-defaults.test.cjs; admin-hierarchy-browser.yml",
+          "sha": "1add16f98c8e7a1ab522a699365bf5c9dfb18284",
+          "detail": "Main-only Admin contracts were ported without runtime changes. Three local tests cover zero/one/multiple material selection and stage/group prompt defaults, including authored labels. Existing Admin browser workflow now runs these tests on source and test changes; exact-head CI remains required."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
@@ -1979,6 +1984,11 @@
           "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
           "sha": "07f24fc5693f1660c66f8f110811da728632f945",
           "detail": "Public routing now watches the enumerated local source dependencies on PR and main push. The existing static contract checks both trigger lists. The new assertion failed before the change; the contract, 83 related tests and local endpoint checks passed. Hosted browser remains main-PR-only."
+        },
+        {
+          "source": "tests/admin-material-counts.test.cjs; tests/ci/admin-hierarchy-prompt-defaults.test.cjs; admin-hierarchy-browser.yml",
+          "sha": "1add16f98c8e7a1ab522a699365bf5c9dfb18284",
+          "detail": "The existing Admin workflow now watches both recovered test files on PR and main push, and executes them with the existing publication feedback tests. The scoped local contracts pass. The wider workflow reachability audit remains partial."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
@@ -2459,7 +2469,13 @@
           "source": "tests/core-configuration-boundaries.test.cjs; tests/ci/v5-preflight-trigger-contract.test.cjs",
           "sha": "152c3eaf258556ac6bd5e1f3e762ad5cf19de7fa",
           "detail": "Selective main-to-development port of the V5 preflight trigger and shared configuration derivation tests. Both workflows watch the tests on pull requests and pushes; development-specific gates remain intact. Eight local contract tests passed. Other divergent paths remain under classification."
-        }],
+        },
+        {
+          "source": "GitHub compare main...development; main Admin tests port",
+          "sha": "be82d520913c0c4137d392789de4000f52f9c7c0",
+          "detail": "GitHub compare main 435e361a3a81875c1a3a5dea3ab7dcfd39225da3 and development at this SHA identifies common base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95. Exact three-tree comparison of main changes found 170 already equal, 88 changed on both sides and 11 main-only paths. Two main-only Admin test contracts were ported and pass against development; old hygiene configuration and historical docs were preserved in their current development form. The 88 divergent paths remain subject to selective review."
+        }
+      ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."
     },
     {
