@@ -758,6 +758,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51272278327",
           "sha": "915e7ffd815f14dd8ad4b5a04856b30306ced6ea",
           "detail": "Read-only timing of the two previously identified run pairs: job durations 21/19 s and 12/10 s. Common named steps in the first run of each pair total 7 s and 2 s respectively. Names and elapsed times do not establish equivalent assertions or removable cost; no gates were removed."
+        },
+        {
+          "source": ".github/workflows/buyer-configuration-boundary.yml; tests/ci/v5-preflight-trigger-contract.test.cjs",
+          "sha": "39fa770e1bd6a75daf32c74eb23c34980876e9a3",
+          "detail": "Two same-head pull_request runs 52007253872 and 52007267136 repeated the boundary suite on opening and readiness. The workflow does not use draft state; readiness no longer reruns this suite. Opening, reopening, synchronization and branch pushes remain covered. Other workflow costs remain under review."
         }
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
