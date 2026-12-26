@@ -99,4 +99,69 @@ test("temporary access lifecycle against an isolated PostgreSQL database", { ski
   await owner.query("UPDATE access_control.access_grants SET created_at = now() - interval '2 hours', expires_at = now() - interval '1 hour' WHERE id = $1", [expired.id]);
   assert.equal((await store.redeemGrant({ grantToken: expired.token })).ok, false);
   assert.equal(await store.findActiveSession("invalid"), null);
+  // Exercise the real HTTP handlers and database with synthetic identity/mail providers.
+  const handlerUrl = new URL("../netlify/functions/access-grants.mjs", import.meta.url);
+  let actor = null;
+  let deliveredToken;
+  let deliveryFails = false;
+  const providers = {
+    getUser: async () => actor,
+    accessMailIsConfigured: () => true,
+    sendAccessLink: async ({ token }) => {
+      if (deliveryFails) throw new Error("synthetic delivery failure");
+      deliveredToken = token;
+    },
+  };
+  globalThis.__m2dAccessProviders = providers;
+  let grants;
+  try {
+    let source = await readFile(handlerUrl, "utf8");
+    source = source.replace('import { getUser } from "@netlify/identity";',
+      'const { getUser, accessMailIsConfigured, sendAccessLink } = globalThis.__m2dAccessProviders;');
+    source = source.replace('import { accessMailIsConfigured, sendAccessLink } from "../access/gmail.mjs";', "");
+    source = source.replace(/from "(\.\.\/access\/[^"]+)";/g,
+      (_match, relative) => 'from "' + new URL(relative, handlerUrl).href + '";');
+    grants = (await import("data:text/javascript;base64," + Buffer.from(source).toString("base64"))).default;
+  } finally {
+    delete globalThis.__m2dAccessProviders;
+  }
+  const redeemHttp = (await import("../netlify/functions/access-redeem.mjs")).default;
+  const statusHttp = (await import("../netlify/functions/access-session-status.mjs")).default;
+  const logoutHttp = (await import("../netlify/functions/access-session-logout.mjs")).default;
+  const origin = "https://example.test";
+  const request = (path, method, body, cookie, requestOrigin = origin) => new Request(origin + path, {
+    method, headers: {
+      origin: requestOrigin, "content-type": "application/json", ...(cookie ? { cookie } : {}),
+    }, ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+  });
+  assert.equal((await grants(request("/api/access/grants", "POST", { email: "buyer@example.test" }))).status, 401);
+  actor = { id: "synthetic-admin", roles: ["admin"] };
+  assert.equal((await grants(request("/api/access/grants", "POST", { email: "buyer@example.test" }, null, "https://other.test"))).status, 403);
+  const created = await grants(request("/api/access/grants", "POST", { email: "buyer@example.test" }));
+  assert.equal(created.status, 201);
+  const { grantId } = await created.json();
+  assert.ok(tokens.hashOpaqueToken(deliveredToken));
+  const persisted = await owner.query("SELECT token_hash FROM access_control.access_grants WHERE id = $1", [grantId]);
+  assert.equal(persisted.rows[0].token_hash, tokens.hashOpaqueToken(deliveredToken));
+  assert.equal((await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }, null, "https://other.test"))).status, 403);
+  const response = await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }));
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("cache-control"), "no-store, max-age=0");
+  const setCookie = response.headers.get("set-cookie");
+  for (const flag of ["HttpOnly", "Secure", "SameSite=Lax"]) assert.ok(setCookie.includes(flag));
+  const cookie = setCookie.split(";")[0];
+  const status = () => statusHttp(request("/api/access/session/status", "POST", undefined, cookie));
+  assert.deepEqual(await (await status()).json(), { authenticated: true, email: "buyer@example.test", accessType: "temporary" });
+  assert.equal((await redeemHttp(request("/api/access/redeem", "POST", { token: deliveredToken }))).status, 400);
+  const loggedOut = await logoutHttp(request("/api/access/session/logout", "POST", undefined, cookie));
+  assert.equal(loggedOut.status, 200);
+  assert.match(loggedOut.headers.get("set-cookie"), /Max-Age=0/);
+  assert.deepEqual(await (await status()).json(), { authenticated: false });
+  deliveryFails = true;
+  assert.equal((await grants(request("/api/access/grants", "POST", { email: "failure@example.test" }))).status, 502);
+  const failed = await owner.query(
+    "SELECT revoked_at FROM access_control.access_grants WHERE recipient_email = $1", ["failure@example.test"],
+  );
+  assert.equal(failed.rowCount, 1);
+  assert.ok(failed.rows[0].revoked_at, "failed delivery must revoke the issued grant");
 });
