@@ -8,6 +8,7 @@ import {
   revokeGrant,
 } from "../access/postgres-store.mjs";
 import {
+  ACCESS_SCOPE,
   ACCESS_TTL_SECONDS,
   createId,
   createOpaqueToken,
@@ -136,13 +137,18 @@ export default async (request) => {
   const grantId = createId();
   const expiresAt = new Date(Date.now() + ACCESS_TTL_SECONDS * 1000);
   try {
-    await issueGrant({
+    const stored = await issueGrant({
       id: grantId,
       recipientEmail,
       tokenHash: hashOpaqueToken(token),
       issuedBy: actor.id,
       expiresAt,
     });
+    if (!stored || stored.id !== grantId || stored.recipient_email !== recipientEmail
+      || stored.scope !== ACCESS_SCOPE || new Date(stored.expires_at ?? NaN).getTime() !== expiresAt.getTime()) {
+      logAccessDiagnostic("grant_insert_unconfirmed");
+      return jsonResponse({ error: "access_store_unconfirmed" }, 503);
+    }
     console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "grant_insert_succeeded" }));
   } catch (error) {
     logAccessDiagnostic("grant_insert_failed", error);
