@@ -35,6 +35,7 @@ on:
       - 'tests/public-module-projection.test.cjs'
       - 'tests/public-pages-smoke.cjs'
       - 'app/tools/test-public-modules-endpoint.js'
+      - 'app/viewer/scene-adapters.test.mjs'
       - '.github/workflows/public-routing-before-clerk.yml'
   push:
     branches: [main]
@@ -69,6 +70,7 @@ on:
       - 'tests/ci/public-routing-trigger-contract.test.cjs'
       - 'tests/public-module-projection.test.cjs'
       - 'app/tools/test-public-modules-endpoint.js'
+      - 'app/viewer/scene-adapters.test.mjs'
       - '.github/workflows/public-routing-before-clerk.yml'
 
 permissions:
