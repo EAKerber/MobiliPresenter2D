@@ -144,3 +144,13 @@ test("preview attestation accepts only the current exact V5 marker, with price p
   assert.throws(() => isCurrentMarker({ ...marker, siteId: "wrong" }, expected),
     /DOM010_ATTEST_SITE_MISMATCH/);
 });
+
+test("Viewer focus preview seed is restricted to its exact review and deploy context", () => {
+  const target = APPROVED_TARGETS["codex/cmp014-viewer-fallback-focus-20261227"];
+  assert.equal(target.reviewId, "1383");
+  const candidate = env({ HEAD: "codex/cmp014-viewer-fallback-focus-20261227", REVIEW_ID: "1383" });
+  assert.equal(previewTarget(candidate)?.reviewId, "1383");
+  assert.equal(previewTarget({ ...candidate, CONTEXT: "production" }), null);
+  assert.equal(previewTarget({ ...candidate, REVIEW_ID: "1382" }), null);
+  assert.throws(() => validateTargetEnvironment({ ...candidate, SITE_ID: "other" }, previewTarget(candidate)));
+});
