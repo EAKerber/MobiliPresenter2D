@@ -120,6 +120,11 @@
 
   function coverSceneForUnavailableImage() {
     if (!sceneViewer || !sceneImageFallback || !sceneImageFallback.hidden) return;
+    const focusedHotspot = sceneHotspots && sceneHotspots.contains(document.activeElement);
+    if (focusedHotspot) {
+      sceneViewer.tabIndex = -1;
+      sceneViewer.focus({ preventScroll: true });
+    }
     sceneViewer.querySelectorAll(".scene-layer, #sceneLayers, #sceneHotspots, #alignmentGrid, #selectionFrame")
       .forEach((element) => { element.hidden = true; });
     sceneImageFallback.hidden = false;
