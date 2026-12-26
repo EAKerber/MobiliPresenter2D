@@ -2096,6 +2096,7 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"Product PR #1374; PR #1373 live disposition","sha":"240bcd926928ad09af3388736fc998646f79cd12","detail":"At readback, #1374 was merged into main and its own head retired by the existing cleanup. The sole open PR was #1373 at c10508f437c738879f60cd084ef2ae22dcf6e410, a draft access promotion with technical gates passed and hosted authorization validation pending. Closed #1360 and #1338 were superseded or already implemented; their branch names remain preserved."},
         {
           "source": "Live Product PR #400, base main@01ded2c100fbfd8b16897e26113dc5068a83e429, head d1fe79faafa1ed7345aff8afeb33bbf5e4a21e22",
           "sha": "d1fe79faafa1ed7345aff8afeb33bbf5e4a21e22",
@@ -9198,6 +9199,7 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51998291454","sha":"240bcd926928ad09af3388736fc998646f79cd12","detail":"The existing development-retirement mechanism applied exactly three historical squash heads (#1266, #1268, #1283). Audit run 51998143394 proved all three; apply reported three proofs and three deletions with readback. The old receipts rejected overlapping deltas before exact replay was available. PR #1374's own branch was retired by run 51998291815. Other closed or unassociated refs remain outside this authorization."},
         {"source":"Merged PR hygiene receipts #1266, #1268, #1283 and #1344","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Runs 51085558514, 51089560959 and 51121481244 started successfully and preserved their refs with SQUASH_TREE_MISMATCH:overlapping-delta. Run 51272311666 deleted only #1344's exact head with PASS readback. Historical refs remain preserved; #1338 remains a draft and is not authorization for deletion."},
         {
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/50818400385",
@@ -9452,6 +9454,7 @@
       "technicalValidation": "done",
       "approvalPublication": "partial",
       "evidence": [
+        {"source":"https://github.com/EAKerber/MobiliPresenter2D/pull/1374","sha":"240bcd926928ad09af3388736fc998646f79cd12","detail":"Main received only the audited retirement manifest. Run 51998291454 passed and read back three exact deletions; the post-merge cleanup receipt for #1374 also passed. No product runtime was changed or published. The access promotion #1373 remains a draft pending hosted validation; publication is a separate decision."},
         {
           "source": "CURRENT_STATE.md",
           "sha": "0fdc8b16958974c295053c622a8b658246a3e42c",
