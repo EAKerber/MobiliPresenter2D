@@ -3837,7 +3837,8 @@
           "source": "tests/ui-theme-browser.cjs",
           "sha": "abe270f32d7bfc071c9b32911c45e204ead71c2b",
           "detail": "R05: scoped module card styles preserve configurator hover and selection and editorial surfaces in both themes. Local Chromium theme suite passed; visual approval and hosted gates remain separate."
-        }
+        },
+        {"source":"Product PR #1381; mobile browser run 52003473459","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The approved module-number context passed the stable-main browser gate: 12 scenarios, six widths, two themes, seven labels per scenario. Computed minimum contrast 13.02 light and 7.79 dark; no screenshot capture in CI. This is scoped CSSOM evidence, not global visual approval."}
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
@@ -9497,7 +9498,8 @@
           "source": "docs/handoffs/HANDOVER_V09_CURRENT.md; docs/architecture/plan-v0.9-execution-register.json",
           "sha": "240602fec7ddb734839faac6644bc01c5f1c2110",
           "detail": "Handover \u00fanico vincula o registro de 125 IDs, protocolo, refs verificadas, PRs integradas, candidatos locais n\u00e3o publicados e a\u00e7\u00f5es pendentes. As refs s\u00e3o hist\u00f3ricas e exigem nova leitura antes de a\u00e7\u00f5es. Publica\u00e7\u00e3o e revis\u00e3o humana permanecem separadas."
-        }
+        },
+        {"source":"Product PR #1380; cleanup run 52002473478","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The hygiene parity package passed its gates and was integrated at 410df86e. Automatic cleanup returned DELETED with exact tree identity and readback PASS for its own head. PR #1381 adds the scoped mobile browser proof on main."}
       ],
       "nextAction": "Retomar pelo handover v0.9 e pelo registro canônico, atualizando refs e verificações antes de cada integração. Publicação permanece uma decisão e prova separadas."
     },
