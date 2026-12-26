@@ -68,3 +68,47 @@ test("static copy binds title and alternative text without changing other attrib
     assert.equal(attrs.role, "img");
   }
 });
+
+test("static commercial controls use catalog identities and hide missing items", () => {
+  const makeControl = (dataset) => {
+    const title = { textContent: "old title" };
+    const description = { textContent: "old description" };
+    const input = { disabled: false };
+    return {
+      dataset, title, description, input, hidden: false,
+      querySelector(selector) {
+        return ({
+          "[data-config-catalog-title]": title,
+          "[data-config-catalog-description]": description,
+          "input": input
+        })[selector];
+      }
+    };
+  };
+  const service = makeControl({ configCatalogService: "stone-skirting" });
+  const accessory = makeControl({ configCatalogAccessory: "lighting-08" });
+  const missing = makeControl({ configCatalogService: "missing" });
+  const document = {
+    querySelectorAll(selector) {
+      return ({
+        "[data-config-catalog-service]": [service, missing],
+        "[data-config-catalog-accessory]": [accessory]
+      })[selector] || [];
+    }
+  };
+  const window = {
+    CASA_EM_MODULOS_CATALOG: {
+      services: [{ id: "stone-skirting", title: "Rodapé novo", description: "Serviço atual." }],
+      accessories: [{ entityId: "lighting-08", title: "Luz nova", description: "Descrição atual.", requirements: ["Requisito atual."] }]
+    }
+  };
+  vm.runInNewContext(source, { window, document });
+  assert.equal(service.title.textContent, "Rodapé novo");
+  assert.equal(service.description.textContent, "Serviço atual.");
+  assert.equal(accessory.title.textContent, "Luz nova");
+  assert.equal(accessory.description.textContent, "Descrição atual. Requisito atual.");
+  assert.equal(missing.hidden, true);
+  assert.equal(missing.input.disabled, true);
+  assert.match(html, /data-config-catalog-service="stone-skirting"/);
+  assert.match(html, /data-config-catalog-accessory="lighting-08"/);
+});
