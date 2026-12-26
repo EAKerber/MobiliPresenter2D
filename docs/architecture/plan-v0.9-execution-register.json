@@ -2683,8 +2683,9 @@
           "source": ".github/PULL_REQUEST_TEMPLATE.md; tests/ci/integration-contract.test.mjs",
           "sha": "b68fb90e9cb83a101f6641030cefe1ebd228e38c",
           "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
-        }
-      ],
+        },
+          {"source": "GitHub REST effective branch rules and branch protection readback, 2026-12-26", "sha": "7644a81cf00603f28efa8822ebd9d55288e5b1ab", "detail": "Authenticated GET rules/branches for main and development returned empty arrays; GET branches/{branch}/protection returned 404 Branch not protected for both. This is a point-in-time observation under the available account. Exact-head gates and authorization are checked per merge; no branch rules were changed."}
+        ],
       "nextAction": "Confirm effective required checks/protection when authorized; keep exact-ref, scope, applicable gate and authorization checks. Do not treat green advisory runs as full preflight."
     },
     {
@@ -3327,8 +3328,9 @@
           "source": "docs/architecture/tokens/tok-03-candidate-audit-2026-12-02.json",
           "sha": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
           "detail": "Bounded scan of eight active Product CSS files at development@ea793e613dee23007e545ef4a4a88a2c9a81760e: --public-text/--public-accent/--public-surface and ui-theme focus/control aliases already exist; VIS-002's DS manifest remains reference-only with implementationAuthorized=false; VIS-002C is a narrow existing contextual export; .module-number remains component-scoped. No new token is selected. This is not the complete literal/consumer/state audit: CSS-01 remains partial and no current AR2-03 completion receipt was located."
-        }
-      ],
+        },
+          {"source": "tests/ci/shared-style-cache-browser.cjs", "sha": "75ba24fa9d2cf173874613fe2978ddd7d3322d71", "detail": "Local Chromium verified distinct editorial and configurator card layouts and light/dark backgrounds, selected/blocked configurator states, consistent shared stylesheet URLs across seven shells and a warm local cache. The cache headers were simulated. No shared token was approved or introduced; broader token selection remains open."}
+        ],
       "nextAction": "Complete CSS-01's active literal/consumer/theme-state classification and verify AR2-03. Repeat the candidate scan across all relevant loaded sheets and states; implement only if at least two real consumers share one approved semantic role, the cascade is predictable, maintenance gain exceeds distribution overhead, and rollback is small. Keep .module-number within CSS-03 until its component ownership is resolved."
     },
     {
