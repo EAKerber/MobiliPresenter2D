@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve keyboard focus when the configurator scene becomes unavailable; reviewed copy identities remain bounded.",
+    "scope": "Preserve keyboard focus when the configurator scene becomes unavailable.",
     "previousPins": {
       "app/app.js": "6d6795515862cde5cac01241d5b96596bfb2c566"
     },
     "currentPins": {
-      "app/app.js": "a28d67920a3e61f554edc3a8f79f924dbf52d490"
+      "app/app.js": "8f97d04e14b91606049e912da612e5462940a459"
     },
-    "sourceCommit": "a34d9c08f019271c56e221a1f7839ecea47e26f0",
-    "validation": "Local configurator and viewer fallback tests and reviewed ARC-13 dispositions passed; hosted checks remain separate."
+    "sourceCommit": "24b5878d0949c66fe973f397ae0cc8b718bbdc0a",
+    "validation": "Local fallback tests, indexed copy contracts and reviewed ARC-13 dispositions passed."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -89,7 +89,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "a28d67920a3e61f554edc3a8f79f924dbf52d490"
+          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -166,7 +166,7 @@
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
             "path": "app/app.js",
-            "blobSha": "a28d67920a3e61f554edc3a8f79f924dbf52d490",
+            "blobSha": "8f97d04e14b91606049e912da612e5462940a459",
             "role": "renderSceneFromData passes configured entities and z-index policy into the shared renderer."
           },
           "variant": "Interactive configuration consumer; module controls and configuration state are consumer-owned. This row does not claim visual parity for every configuration or finish state.",
@@ -467,7 +467,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "a28d67920a3e61f554edc3a8f79f924dbf52d490"
+          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -609,7 +609,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "a28d67920a3e61f554edc3a8f79f924dbf52d490"
+          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -913,7 +913,7 @@
         },
         {
           "path": "app/app.js",
-          "blobSha": "a28d67920a3e61f554edc3a8f79f924dbf52d490"
+          "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
         },
         {
           "path": "app/viewer/public-data.js",
@@ -1212,7 +1212,7 @@
             {
               "role": "Buyer initial-state controls",
               "path": "app/app.js",
-              "blobSha": "a28d67920a3e61f554edc3a8f79f924dbf52d490"
+              "blobSha": "8f97d04e14b91606049e912da612e5462940a459"
             }
           ],
           "assertions": [

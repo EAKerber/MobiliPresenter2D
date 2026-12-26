@@ -6465,7 +6465,7 @@
           "sha": "288d74e4ba4f297758bf5accd6f06958088e4277",
           "detail": "The Viewer moves focus to the scene before hiding failed image controls, only when focus was inside the scene. Regression covers visible and irrelevant errors and preserves external focus. Local adapter tests pass; contextual visual and hosted evidence remain separate."
         },
-          {"source":"app/app.js; tests/configurator-scene-fallback.test.cjs","sha":"a34d9c08f019271c56e221a1f7839ecea47e26f0","detail":"O Configurador move o foco do hotspot ocultado para a cena antes do fallback. Foco externo permanece intacto; testes locais cobrem a ordem e a proveni\u00eancia ARC-13 foi revalidada. A valida\u00e7\u00e3o hospedada e a promo\u00e7\u00e3o permanecem separadas."}
+          {"source":"app/app.js; tests/configurator-scene-fallback.test.cjs","sha":"24b5878d0949c66fe973f397ae0cc8b718bbdc0a","detail":"O Configurador move o foco do hotspot ocultado para a cena antes do fallback. Foco externo permanece intacto; testes locais cobrem a ordem e a proveni\u00eancia ARC-13 foi revalidada. A valida\u00e7\u00e3o hospedada e a promo\u00e7\u00e3o permanecem separadas."}
         ],
       "nextAction": "Preserve promoted shared scene geometry, fallback and lifecycle coverage. Continue contextual states and external fallback evidence."
     },
