@@ -437,6 +437,7 @@ const knownCatalogSourcePaths = new Map([
       ["priceModule",1002,"uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")"],
       ["priceBase",1002,"uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")"],
       ["priceFinish",1005,"uiCopy(\"configurator.moduleDetail.priceFinish\", \"Acabamento\")"],
+      ["finishUnavailable",1005,"formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })"],
       ["priceFinishDetail",1005,"formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })"],
       ["priceHandle",1015,"uiCopy(\"configurator.moduleDetail.priceHandle\", \"Puxador\")"],
       ["priceAllocation",1015,"handle.label + \" · \" + allocationNote"],
