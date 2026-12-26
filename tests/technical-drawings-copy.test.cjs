@@ -66,3 +66,26 @@ test("Viewer view types retain only their consumed rendering kinds", () => {
       "internal-front": "internal-front", isometric: "isometric" });
   for (const value of Object.values(types)) assert.deepEqual(Object.keys(value), ["kind"]);
 });
+
+test("technical drawing attributes are geometry, presentation classes and accessible descriptions", () => {
+  const api = drawings(catalog);
+  const custom = { dimension: "dimension-test", shape: "shape-test" };
+  const outputs = [api.elevation(spec, layout, "front", custom),
+    api.elevation(spec, layout, "side", custom), api.isometric(spec, layout, "Descrição editada", custom),
+    api.internalFront({ widthMm: 600, segments, classes: custom })];
+  const allowed = new Set(["x", "y", "x1", "y1", "x2", "y2", "width", "height", "rx", "class", "d", "text-anchor"]);
+  function inspect(node) {
+    for (const [key, value] of Object.entries(node.attributes)) {
+      if (node.tag === "svg") assert.ok(["viewBox", "role", "aria-label"].includes(key), key);
+      else {
+        assert.ok(allowed.has(key), key);
+        if (key === "class") assert.ok([custom.dimension, custom.shape].includes(value));
+        else if (key !== "d" && key !== "text-anchor") assert.ok(Number.isFinite(Number(value)), key);
+      }
+    }
+    node.children.forEach(inspect);
+  }
+  outputs.forEach(inspect);
+  assert.match(outputs[3].attributes["aria-label"], /Prateleira \$&/);
+  assert.match(outputs[2].attributes["aria-label"], /^Descrição editada:/);
+});
