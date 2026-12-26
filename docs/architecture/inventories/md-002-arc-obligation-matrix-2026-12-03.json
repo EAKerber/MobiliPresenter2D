@@ -21,15 +21,15 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve keyboard focus when the configurator scene becomes unavailable.",
+    "scope": "Exercise keyboard focus on scene failure in both existing browser gates.",
     "previousPins": {
-      "app/app.js": "6d6795515862cde5cac01241d5b96596bfb2c566"
+      "tests/viewer-base-price-browser-gate.mjs": "dc848615b92af3c8893f1b33cfa8c50b415716e1"
     },
     "currentPins": {
-      "app/app.js": "8f97d04e14b91606049e912da612e5462940a459"
+      "tests/viewer-base-price-browser-gate.mjs": "cc8ecf82bba3ae95d3f6d45e170060de9378b796"
     },
-    "sourceCommit": "24b5878d0949c66fe973f397ae0cc8b718bbdc0a",
-    "validation": "Local fallback tests, indexed copy contracts and reviewed ARC-13 dispositions passed."
+    "sourceCommit": "c9cf59d526b1695db2dcb53f652750de1ec5bd4c",
+    "validation": "Syntax checks passed locally; exact-head browser execution remains pending."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -133,7 +133,7 @@
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
-          "blobSha": "dc848615b92af3c8893f1b33cfa8c50b415716e1",
+          "blobSha": "cc8ecf82bba3ae95d3f6d45e170060de9378b796",
           "scope": "Cross-browser public Viewer consumer tests: four-block composition, responsive CSSOM, data-derived initial selection, all-hidden status, mobile keyboard/motion, and six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
         }
       ],
@@ -239,7 +239,7 @@
             },
             {
               "path": "tests/viewer-base-price-browser-gate.mjs",
-              "blobSha": "dc848615b92af3c8893f1b33cfa8c50b415716e1",
+              "blobSha": "cc8ecf82bba3ae95d3f6d45e170060de9378b796",
               "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Also verifies the distinct valid all-hidden state and data-derived selection, the four renderer blocks, mobile pagination and reduced motion. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
