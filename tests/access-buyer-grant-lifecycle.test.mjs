@@ -370,3 +370,33 @@ test("grant mail is never sent without matching persisted grant confirmation", a
   assert.equal(response.status, 201);
   assert.equal(sent, 1);
 });
+
+test("revocation requires an affirmative store result for the requested grant", async () => {
+  let outcome;
+  const handler = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => ({ id: "synthetic-admin" }), canIssueOrRevokeGrants: () => true,
+    hasSameOrigin: accessHttp.hasSameOrigin, jsonResponse: accessHttp.jsonResponse,
+    readJson: accessHttp.readJson,
+    revokeGrant: async ({ grantId, revokedBy }) => {
+      assert.equal(grantId, "synthetic-grant");
+      assert.equal(revokedBy, "synthetic-admin");
+      if (outcome instanceof Error) throw outcome;
+      return outcome;
+    },
+  });
+  for (const [value, status, body] of [
+    [true, 200, { ok: true, grantId: "synthetic-grant" }],
+    [false, 404, { error: "grant_not_active" }],
+    [{ ok: true }, 503, { error: "access_store_unavailable" }],
+    [undefined, 503, { error: "access_store_unavailable" }],
+    [new Error("private"), 503, { error: "access_store_unavailable" }],
+  ]) {
+    outcome = value;
+    const response = await handler.default(new Request("https://site.test/api/access/grants", {
+      method: "DELETE", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ grantId: "synthetic-grant" }),
+    }));
+    assert.equal(response.status, status);
+    assert.deepEqual(await response.json(), body);
+  }
+});

@@ -52,7 +52,7 @@ async function renderUser(user) {
   await refreshGrants();
 }
 
-async function api(path, options = {}) {
+async function api(path, options = {}, expectedGrantId = null) {
   const response = await fetch(path, {
     credentials: "same-origin",
     cache: "no-store",
@@ -63,7 +63,8 @@ async function api(path, options = {}) {
   if (!response.ok) throw new Error(result?.error || "request_failed");
   const method = options.method || "GET";
   if (!result || (method === "GET" ? !validGrantList(result.grants) :
-      result.ok !== true || (method === "POST" && (typeof result.grantId !== "string" || !result.grantId.trim())))) {
+      result.ok !== true || (method === "POST" && (typeof result.grantId !== "string" || !result.grantId.trim())) ||
+      (method === "DELETE" && (!expectedGrantId || result.grantId !== expectedGrantId)))) {
     throw new Error("response_unconfirmed");
   }
   return result;
@@ -131,7 +132,7 @@ async function refreshGrants() {
             await api("/api/access/grants", {
               method: "DELETE",
               body: JSON.stringify({ grantId: grant.id }),
-            });
+            }, grant.id);
             if (session !== authRevision) return;
             pendingRevocations.delete(grant.id);
             managerStatus.textContent = accessCopy("revoked", "Revogado");
@@ -205,12 +206,12 @@ byId("grantForm").addEventListener("submit", async (event) => {
     await refreshGrants();
   } catch (error) {
     if (session !== authRevision) return;
-    managerStatus.textContent = error.message === "access_service_not_configured"
+    managerStatus.textContent = error?.message === "access_service_not_configured"
       ? accessCopy("unavailable", "O envio ainda não está configurado neste ambiente.")
-      : error.message === "invalid_email"
+      : error?.message === "invalid_email"
         ? accessCopy("sendFailed", "Não foi possível enviar o link. Verifique o email e tente novamente.")
         : accessCopy("sendUnconfirmed", "Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.");
-    if (error.message !== "access_service_not_configured" && error.message !== "invalid_email") await refreshGrants();
+    if (error?.message !== "access_service_not_configured" && error?.message !== "invalid_email") await refreshGrants();
   } finally {
     if (pendingSend === action) {
       pendingSend = null;
