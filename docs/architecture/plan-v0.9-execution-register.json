@@ -2517,11 +2517,11 @@
       "chapter": "VII",
       "priority": "P0",
       "planState": "not_started",
-      "reconciliation": "partial",
+      "reconciliation": "done",
       "local": "done",
-      "development": "partial",
+      "development": "done",
       "main": "unknown",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2533,6 +2533,11 @@
           "source": "tools/m2d_ops/pilot-v5-notes.json; tools/m2d_ops/tests/test_ops.py",
           "sha": "2e6c286674d7a2be46aeeaf7825a1da1296f7e6a",
           "detail": "A proposta de unidade de integração na ferramenta existente registra objetivo, contrato, consumidores, verificações, rollback e destino. A #1318 exemplifica um pacote coeso com inventário e testes. O teste do grafo e os 44 testes M2D locais passaram. A conclusão global depende da reconciliação GIT-005."
+        },
+        {
+          "source": "Product PRs #1361-#1366; M2D Operations execution and context",
+          "sha": "c2043a0fa97c037d60acae342b003aa639c24375",
+          "detail": "Technical boundaries verified in independently integrated packages: #1364 integration template and destination proof; #1365 access redemption and lifecycle tests; #1366 Admin contract tests and their existing gate. Each has a separate rollback and exact-tree destination readback. M2D execution/context retains contract, consumer, dependencies and evidence. The three packages advanced without merging unrelated changes. Main publication remains separately governed."
         }
       ],
       "nextAction": "Use current coherent delivery units; close remaining package boundary/dependency coverage through GIT-005 without creating a new package register."
@@ -9142,11 +9147,11 @@
       "chapter": "VII",
       "priority": "P1",
       "planState": "in_progress",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
       "main": "partial",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {"source":"Merged PR hygiene receipts #1266, #1268, #1283 and #1344","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Runs 51085558514, 51089560959 and 51121481244 started successfully and preserved their refs with SQUASH_TREE_MISMATCH:overlapping-delta. Run 51272311666 deleted only #1344's exact head with PASS readback. Historical refs remain preserved; #1338 remains a draft and is not authorization for deletion."},
@@ -9221,6 +9226,11 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/actions/runs/51890525399",
           "sha": "435e361a3a81875c1a3a5dea3ab7dcfd39225da3",
           "detail": "Read-only hygiene review: historical run 50831352013 failed after deleting its exact head while writing the applied marker; the log does not establish the remote rejection cause. Latest merged-PR cleanup 51890525399 succeeded with exact-head proof, deletion and readback PASS. Recent bounded and push hygiene runs also succeeded. No manual ref deletion performed."
+        },
+        {
+          "source": "Merged PR cleanup run 51985202266; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_squash_delta.py",
+          "sha": "c2043a0fa97c037d60acae342b003aa639c24375",
+          "detail": "Authorized merged-PR cleanup #1366 returned DELETED, SQUASH_TREE_IDENTICAL, readback PASS and unrelatedRefDrift false for exact head e5fa700defb644d5fae8229edca587118c16cac6 and destination c2043a0fa97c037d60acae342b003aa639c24375. Existing guard verifies protection, open PRs, workflow dependencies, rulesets and exact lease; preserved refs are not deleted. Local M2D 44 tests and 20 squash-proof tests passed with isolated Git configuration. Historical marker failure remains documented without an invented root cause. No manual deletion or main deployment was performed."
         }
       ],
       "nextAction": "Preservar os recibos e continuar a classificação das referências divergentes e dependências operacionais pelo mecanismo autorizado."
