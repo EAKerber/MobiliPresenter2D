@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/app.js": {
-      "gitBlob": "a28d67920a3e61f554edc3a8f79f924dbf52d490",
-      "sha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd"
+      "gitBlob": "8f97d04e14b91606049e912da612e5462940a459",
+      "sha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf"
     }
   },
   "taxonomy": [
@@ -42,7 +42,7 @@
       "id": "ff3a27eaa031c27e",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
         "line": 117,
         "column": 17,
         "sink": "property:textContent",
@@ -62,7 +62,7 @@
       "id": "616024b3a6e200a6",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
         "line": 118,
         "column": 22,
         "sink": "property:textContent",
@@ -79,11 +79,11 @@
       }
     },
     {
-      "id": "da02849aa37cdf2a",
+      "id": "f70b38733ce08d41",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 132,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 127,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\n      \"viewer.scene.fallbackAccessibleLabel\",\n      \"Cena da cozinha indisponível. A composição completa não pôde ser exibida.\"\n    )",
@@ -99,11 +99,11 @@
       }
     },
     {
-      "id": "07c2fd607826a08e",
+      "id": "9020515ad0df86a8",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 167,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 162,
         "column": 19,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.miniScene.viewerLabel\", \"Visualização da cozinha\")",
@@ -119,11 +119,11 @@
       }
     },
     {
-      "id": "d67c75ceeed83210",
+      "id": "a3b6ffda96fdbcae",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 168,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 163,
         "column": 26,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.miniScene.controlsLabel\", \"Controles da mini-cena\")",
@@ -139,11 +139,11 @@
       }
     },
     {
-      "id": "d2aea216e1d9a442",
+      "id": "3a17129c928cc88e",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 170,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 165,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.miniScene.transparency\", \"Alternar transparência\")",
@@ -159,11 +159,11 @@
       }
     },
     {
-      "id": "dd51c793983aa103",
+      "id": "4820e7c796dd5133",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 171,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 166,
         "column": 5,
         "sink": "property:title",
         "expression": "uiCopy(\"configurator.miniScene.transparency\", \"Alternar transparência\")",
@@ -179,11 +179,11 @@
       }
     },
     {
-      "id": "f08fa7274f7f24be",
+      "id": "06e50a803cbd4634",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 174,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 169,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.miniScene.resize.ariaLabel\", \"Alterar tamanho da mini-cena\")",
@@ -199,11 +199,11 @@
       }
     },
     {
-      "id": "f7f04103ec93c08a",
+      "id": "8e3a3bbbcd157170",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 175,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 170,
         "column": 5,
         "sink": "property:title",
         "expression": "uiCopy(\"configurator.miniScene.resize.title\", \"Alterar tamanho\")",
@@ -219,11 +219,11 @@
       }
     },
     {
-      "id": "4f3e47a95a728f22",
+      "id": "168da5d06fc2546c",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 360,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 355,
         "column": 9,
         "sink": "property:textContent",
         "expression": "group.label",
@@ -239,11 +239,11 @@
       }
     },
     {
-      "id": "d12a34798149e9c6",
+      "id": "c9c67585e5b1fa99",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 459,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 454,
         "column": 7,
         "sink": "property:textContent",
         "expression": "section.label",
@@ -259,11 +259,11 @@
       }
     },
     {
-      "id": "af6afd7fe4db1d93",
+      "id": "d963aa984108a177",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 460,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 455,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "heading.id",
@@ -279,11 +279,11 @@
       }
     },
     {
-      "id": "d3ad0cd40dbce013",
+      "id": "481b2916e712e748",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 687,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 682,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "`${panel.id}-heading`",
@@ -299,11 +299,11 @@
       }
     },
     {
-      "id": "777aa2ecaa4e6102",
+      "id": "a5bcb32320ca3d92",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 723,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 718,
         "column": 9,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.controls.include\", \"Incluir {title}\"), { title: product.title })",
@@ -319,11 +319,11 @@
       }
     },
     {
-      "id": "5fb2fab385fc1977",
+      "id": "48c78213612973cc",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 727,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 722,
         "column": 9,
         "sink": "property:title",
         "expression": "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\"",
@@ -339,11 +339,11 @@
       }
     },
     {
-      "id": "93d72c00bc757edb",
+      "id": "f029a51bffd6abfa",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 731,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 726,
         "column": 9,
         "sink": "property:textContent",
         "expression": "entity.alias",
@@ -359,11 +359,11 @@
       }
     },
     {
-      "id": "f46979e1dbe71163",
+      "id": "2c631fcb89bba4f9",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 736,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 731,
         "column": 9,
         "sink": "property:textContent",
         "expression": "product.title",
@@ -379,11 +379,11 @@
       }
     },
     {
-      "id": "9395765cb99161e6",
+      "id": "839c4fddeebaacba",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 738,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 733,
         "column": 9,
         "sink": "property:textContent",
         "expression": "productForCurrentConfiguration(product).dimensions.display",
@@ -399,11 +399,11 @@
       }
     },
     {
-      "id": "cb509e07e2936bfc",
+      "id": "81a01f2ccd5ff130",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 745,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 740,
         "column": 9,
         "sink": "call:setAttribute",
         "expression": "\"moduleDetail\"",
@@ -419,11 +419,11 @@
       }
     },
     {
-      "id": "bfaf50703c0fec3c",
+      "id": "b4e7d585199de0ca",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 747,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 742,
         "column": 9,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.controls.inspect\", \"Ver detalhes de {title}\"), { title: product.title })",
@@ -439,11 +439,11 @@
       }
     },
     {
-      "id": "644610df542ed660",
+      "id": "c892c255fdc04908",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 751,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 746,
         "column": 9,
         "sink": "property:textContent",
         "expression": "\"›\"",
@@ -459,11 +459,11 @@
       }
     },
     {
-      "id": "e3a6879e0a624147",
+      "id": "46d586ce48e69f81",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 786,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 781,
         "column": 7,
         "sink": "property:title",
         "expression": "finish.publicLabel",
@@ -479,11 +479,11 @@
       }
     },
     {
-      "id": "1fa5275373d583d9",
+      "id": "f2a1218ea053449f",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 787,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 782,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "finishCopy(\"globalAria\", \"Aplicar {finish} ao conjunto\", { finish: finish.publicLabel })",
@@ -499,11 +499,11 @@
       }
     },
     {
-      "id": "c9a3ba9bb9b469b0",
+      "id": "8dac98db72e3bfcf",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 795,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 790,
         "column": 7,
         "sink": "property:textContent",
         "expression": "finish ? finishCopy(\"selected\", \"Selecionada: {finish}.\", { finish: finish.publicLabel }) : \"\"",
@@ -519,11 +519,11 @@
       }
     },
     {
-      "id": "19b07d699ec819d5",
+      "id": "7b05018daa685152",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 803,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 798,
         "column": 15,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.controls.handleHelp\", \"Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.\")",
@@ -539,11 +539,11 @@
       }
     },
     {
-      "id": "92d13c767caf6346",
+      "id": "688ae2dfa768f3fa",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 813,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 808,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.controls.selectHandle\", \"Selecionar puxador {label}\"), { label: handle.label })",
@@ -559,11 +559,11 @@
       }
     },
     {
-      "id": "a2a70e5e2698c9fc",
+      "id": "02fa8651c12f3825",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 828,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 823,
         "column": 7,
         "sink": "property:textContent",
         "expression": "handle.label",
@@ -579,11 +579,11 @@
       }
     },
     {
-      "id": "31942b49e30d329f",
+      "id": "e21c46e1161b57e1",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 833,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 828,
         "column": 27,
         "sink": "property:textContent",
         "expression": "handle.description + \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
@@ -599,11 +599,11 @@
       }
     },
     {
-      "id": "16e14825b3411468",
+      "id": "cdf25ea18ca85acc",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 833,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 828,
         "column": 151,
         "sink": "property:textContent",
         "expression": "value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description",
@@ -619,11 +619,11 @@
       }
     },
     {
-      "id": "a3e41877939bbe01",
+      "id": "06aaf7dc1516f14d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 853,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 848,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.controls.selectStone\", \"Selecionar pedra {label}\"), { label: stone.label })",
@@ -639,11 +639,11 @@
       }
     },
     {
-      "id": "3f899e01ce77cc55",
+      "id": "d2b6344395feaa12",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 861,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 856,
         "column": 7,
         "sink": "property:textContent",
         "expression": "stone.label",
@@ -659,11 +659,11 @@
       }
     },
     {
-      "id": "daba239b8889969f",
+      "id": "6512b129ba8aa525",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 864,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 859,
         "column": 27,
         "sink": "property:textContent",
         "expression": "stone.description + \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
@@ -679,11 +679,11 @@
       }
     },
     {
-      "id": "c8be1ddef2e71a57",
+      "id": "db189376aa95f8dd",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 864,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 859,
         "column": 150,
         "sink": "property:textContent",
         "expression": "stone.description + (value ? \" · +\" + formatCurrency(value) : uiCopy(\"configurator.controls.stoneNoExtra\", \" · sem adicional.\"))",
@@ -699,11 +699,11 @@
       }
     },
     {
-      "id": "c4d02ce893d20fd9",
+      "id": "8470b80404fd2feb",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 872,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 867,
         "column": 7,
         "sink": "property:title",
         "expression": "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\"",
@@ -719,11 +719,11 @@
       }
     },
     {
-      "id": "bee5239b241ded7d",
+      "id": "fde605235c0f9306",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 892,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 887,
         "column": 7,
         "sink": "property:title",
         "expression": "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\"",
@@ -739,11 +739,11 @@
       }
     },
     {
-      "id": "e6cbe6a9391b5533",
+      "id": "d3cfb83f5764a605",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 893,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 888,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "service.title",
@@ -759,11 +759,11 @@
       }
     },
     {
-      "id": "440292f2befd2f29",
+      "id": "4f1d2f022231f61d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 896,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 891,
         "column": 7,
         "sink": "property:textContent",
         "expression": "service.title",
@@ -779,11 +779,11 @@
       }
     },
     {
-      "id": "662684f58af1d165",
+      "id": "6e595e3ba8ae83da",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 899,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 894,
         "column": 7,
         "sink": "property:textContent",
         "expression": "service.description + (value === null ? \" · \" + uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\") : value ? \" · +\" + formatCurrency(value) : \"\")",
@@ -799,11 +799,11 @@
       }
     },
     {
-      "id": "bd9e44df92269f9c",
+      "id": "2aa1b7f6fca6aae3",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 972,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 967,
         "column": 7,
         "sink": "property:textContent",
         "expression": "item",
@@ -819,11 +819,11 @@
       }
     },
     {
-      "id": "4e528166648236a9",
+      "id": "47f0db26b8cfdb90",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 981,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 976,
         "column": 5,
         "sink": "property:textContent",
         "expression": "label",
@@ -839,11 +839,11 @@
       }
     },
     {
-      "id": "8bb20fe1b37b1f80",
+      "id": "9814e0bd35d183df",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 982,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 977,
         "column": 26,
         "sink": "call:createTextNode",
         "expression": "value",
@@ -859,11 +859,11 @@
       }
     },
     {
-      "id": "3a3f5a4de48d3591",
+      "id": "fa5b833c65a46262",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 989,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 984,
         "column": 5,
         "sink": "property:textContent",
         "expression": "label",
@@ -879,11 +879,11 @@
       }
     },
     {
-      "id": "11d8279ffc4411aa",
+      "id": "3a1b7a19e85e9fcf",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 992,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 987,
         "column": 5,
         "sink": "property:textContent",
         "expression": "value",
@@ -899,11 +899,11 @@
       }
     },
     {
-      "id": "60e7d07473967a26",
+      "id": "547fcb366c72492f",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 996,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 991,
         "column": 7,
         "sink": "property:textContent",
         "expression": "detail",
@@ -919,11 +919,11 @@
       }
     },
     {
-      "id": "8e635ff956613723",
+      "id": "3f86c2684423bd14",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1007,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1002,
         "column": 5,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.moduleDetail.priceBase\", \"Valor-base do módulo.\")",
@@ -939,11 +939,11 @@
       }
     },
     {
-      "id": "a131f8a1f6e972c2",
+      "id": "2aa9765c34293b59",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1007,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1002,
         "column": 5,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.moduleDetail.priceModule\", \"Módulo\")",
@@ -959,11 +959,11 @@
       }
     },
     {
-      "id": "6367c93c13dc9285",
+      "id": "c391e6193bfd7299",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1010,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1005,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleDetail.priceFinishDetail\", \"{label} · adicional percentual do módulo.\"), { label: selectedFrontFinishLabel(product) })",
@@ -979,11 +979,11 @@
       }
     },
     {
-      "id": "67d93222ab5f5791",
+      "id": "c2d37885444e00ad",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1010,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1005,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.moduleDetail.priceFinish\", \"Acabamento\")",
@@ -999,11 +999,11 @@
       }
     },
     {
-      "id": "6ef5a15b6082d1be",
+      "id": "130c4f2b39d35bb8",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1020,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1015,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "handle.label + \" · \" + allocationNote",
@@ -1019,11 +1019,11 @@
       }
     },
     {
-      "id": "ea3ba7199af69fd1",
+      "id": "b3edc1c0125f9b91",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1020,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1015,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.moduleDetail.priceHandle\", \"Puxador\")",
@@ -1039,11 +1039,11 @@
       }
     },
     {
-      "id": "afb31a953b618274",
+      "id": "5f3b0ceee07ce6f4",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1024,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1019,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.moduleDetail.priceStone\", \"Pedra cooktop\")",
@@ -1059,11 +1059,11 @@
       }
     },
     {
-      "id": "5141dd24b3cbdf78",
+      "id": "5f3e8e584cc1e883",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1024,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1019,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.moduleDetail.priceStoneDetail\", \"Obrigatória neste módulo.\")",
@@ -1079,11 +1079,11 @@
       }
     },
     {
-      "id": "ad62ce893620c22c",
+      "id": "25d78237aafda9b7",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1033,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1028,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleViews.internal\", \"Vista interna\")",
@@ -1099,11 +1099,11 @@
       }
     },
     {
-      "id": "88633190b8a699e7",
+      "id": "d475a5a2ccdb0994",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1044,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1039,
         "column": 5,
         "sink": "property:textContent",
         "expression": "label",
@@ -1119,11 +1119,11 @@
       }
     },
     {
-      "id": "d09335cc85ae1e0b",
+      "id": "a3d15eddfb52c084",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1052,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1047,
         "column": 7,
         "sink": "property:textContent",
         "expression": "note",
@@ -1139,11 +1139,11 @@
       }
     },
     {
-      "id": "282e92171bdccc4b",
+      "id": "8b02e47d662bf7f1",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1067,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1062,
         "column": 5,
         "sink": "property:alt",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleDetail.focusAria\", \"Recorte isolado de {title}\"), { title: product.title })",
@@ -1159,11 +1159,11 @@
       }
     },
     {
-      "id": "8dc61b4947d13a20",
+      "id": "1c430bb108bf6961",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1143,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1138,
         "column": 5,
         "sink": "property:textContent",
         "expression": "isSide ? uiCopy(\"configurator.moduleViews.side\", \"Vista lateral\") : uiCopy(\"configurator.moduleViews.front\", \"Vista frontal\")",
@@ -1179,11 +1179,11 @@
       }
     },
     {
-      "id": "e3377bbe1903d10a",
+      "id": "5fef240f1b844275",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1154,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1149,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleViews.isometric\", \"Projeção isométrica\")",
@@ -1199,11 +1199,11 @@
       }
     },
     {
-      "id": "ae0a5945f0e2ba1e",
+      "id": "855b99a8755dd43f",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1199,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1194,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.moduleViews.region\", \"Visualizações do módulo\")",
@@ -1219,11 +1219,11 @@
       }
     },
     {
-      "id": "e09ec67e85b22e86",
+      "id": "5e11ce138fd7ed8d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1203,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1198,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleViews.heading\", \"Visualizações\")",
@@ -1239,11 +1239,11 @@
       }
     },
     {
-      "id": "d597133fa860cf80",
+      "id": "e57e36cecf00bda9",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1208,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1203,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "`detailViews-${entity.id}`",
@@ -1259,11 +1259,11 @@
       }
     },
     {
-      "id": "7099f5ad41c917ee",
+      "id": "da829c979b282c92",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1211,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1206,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleViews.intro\", \"Navegue pelo foco do módulo e pelas vistas orientativas.\")",
@@ -1279,11 +1279,11 @@
       }
     },
     {
-      "id": "de1e28d9ca190ff6",
+      "id": "c5652395c45e318c",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1217,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1212,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.moduleViews.pages\", \"Páginas de visualização\")",
@@ -1299,11 +1299,11 @@
       }
     },
     {
-      "id": "43bb261acf23538b",
+      "id": "a10310d01af3ee90",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1239,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1234,
         "column": 5,
         "sink": "property:textContent",
         "expression": "\"←\"",
@@ -1319,11 +1319,11 @@
       }
     },
     {
-      "id": "30035e4b555eeee8",
+      "id": "4e7ad43879d05ea1",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1243,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1238,
         "column": 5,
         "sink": "property:textContent",
         "expression": "\"→\"",
@@ -1339,11 +1339,11 @@
       }
     },
     {
-      "id": "8806ef2b18bb43d4",
+      "id": "a1e84524fdcfd743",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1248,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1243,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleViews.showLabel\", \"Mostrar {label}\"), { label: previousPage.label })",
@@ -1359,11 +1359,11 @@
       }
     },
     {
-      "id": "588dc2ea63195f2e",
+      "id": "c958ebab083c7a9c",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1249,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1244,
         "column": 7,
         "sink": "property:title",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleViews.previous\", \"Anterior: {label}\"), { label: previousPage.shortLabel })",
@@ -1379,11 +1379,11 @@
       }
     },
     {
-      "id": "8df5f52d272e457b",
+      "id": "d58db49db94d9c47",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1250,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1245,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleViews.showLabel\", \"Mostrar {label}\"), { label: nextPage.label })",
@@ -1399,11 +1399,11 @@
       }
     },
     {
-      "id": "ea3863bb7c39cc11",
+      "id": "539489d7d5d24378",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1251,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1246,
         "column": 7,
         "sink": "property:title",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleViews.next\", \"Próxima: {label}\"), { label: nextPage.shortLabel })",
@@ -1419,11 +1419,11 @@
       }
     },
     {
-      "id": "7f9c7f387ef10d7e",
+      "id": "9bce8bb765da4d9b",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1288,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1283,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleViews.showPage\", \"Mostrar {label}, página {index} de {count}\"), { label: page.label, index: index + 1, count: pages.length })",
@@ -1439,11 +1439,11 @@
       }
     },
     {
-      "id": "8dfacefe0b0cfa5e",
+      "id": "6a88c6187eabbfbf",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1289,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1284,
         "column": 7,
         "sink": "property:title",
         "expression": "page.shortLabel",
@@ -1459,11 +1459,11 @@
       }
     },
     {
-      "id": "6baf0e24c998ced4",
+      "id": "950e07fd6dd61b05",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1348,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1343,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "isCollapsed ? uiCopy(\"configurator.moduleViews.expand\", \"Expandir visualizações\") : uiCopy(\"configurator.moduleViews.collapse\", \"Recolher visualizações\")",
@@ -1479,11 +1479,11 @@
       }
     },
     {
-      "id": "69fc1f51abc530aa",
+      "id": "f6b8baa1c9f3d944",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1349,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1344,
         "column": 5,
         "sink": "property:textContent",
         "expression": "isCollapsed ? uiCopy(\"configurator.moduleViews.show\", \"Mostrar\") : uiCopy(\"configurator.moduleViews.hide\", \"Recolher\")",
@@ -1499,11 +1499,11 @@
       }
     },
     {
-      "id": "cdbb6e29926f606a",
+      "id": "5a991cc7a705b118",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1363,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1358,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "nextCollapsed ? uiCopy(\"configurator.moduleViews.expand\", \"Expandir visualizações\") : uiCopy(\"configurator.moduleViews.collapse\", \"Recolher visualizações\")",
@@ -1519,11 +1519,11 @@
       }
     },
     {
-      "id": "15b14db2a6975753",
+      "id": "5b4cd81776e8e62f",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1364,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1359,
         "column": 7,
         "sink": "property:textContent",
         "expression": "nextCollapsed ? uiCopy(\"configurator.moduleViews.show\", \"Mostrar\") : uiCopy(\"configurator.moduleViews.hide\", \"Recolher\")",
@@ -1539,11 +1539,11 @@
       }
     },
     {
-      "id": "df821a3caccec371",
+      "id": "53a93b883e18fa89",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1396,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1391,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(label, { title: targetProduct.title })",
@@ -1559,11 +1559,11 @@
       }
     },
     {
-      "id": "9adfdf405b77abba",
+      "id": "61ed7676d3696384",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1397,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1392,
         "column": 5,
         "sink": "property:title",
         "expression": "formatDetailCopy(title, { reference: targetProduct.referenceLabel })",
@@ -1579,11 +1579,11 @@
       }
     },
     {
-      "id": "2280493ab5089033",
+      "id": "632ad21b49cba3c0",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1398,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1393,
         "column": 5,
         "sink": "property:textContent",
         "expression": "direction < 0 ? \"‹\" : \"›\"",
@@ -1599,11 +1599,11 @@
       }
     },
     {
-      "id": "0b9d223c777ab6c6",
+      "id": "71f251714cb76690",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1418,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1413,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "formatDetailCopy(isVisible\n      ? uiCopy(\"configurator.moduleDetail.deselectAria\", \"Desselecionar {label}\")\n      : uiCopy(\"configurator.moduleDetail.selectAria\", \"Selecionar {label}\"), { label: entity.label })",
@@ -1619,11 +1619,11 @@
       }
     },
     {
-      "id": "ad6ec288e1109b98",
+      "id": "e38062def3042136",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1422,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1417,
         "column": 5,
         "sink": "property:textContent",
         "expression": "isVisible ? uiCopy(\"configurator.moduleDetail.selectedLabel\", \"Selecionado\") : uiCopy(\"configurator.moduleDetail.select\", \"Selecionar\")",
@@ -1639,11 +1639,11 @@
       }
     },
     {
-      "id": "dfc334d03c2dd625",
+      "id": "cb03a59281b21822",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1436,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1431,
         "column": 5,
         "sink": "property:textContent",
         "expression": "finishCopy(\"localLegend\", \"Acabamento deste módulo\")",
@@ -1659,11 +1659,11 @@
       }
     },
     {
-      "id": "cb38b640e45d6bb0",
+      "id": "f48473931b8bc319",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1448,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1443,
         "column": 7,
         "sink": "property:title",
         "expression": "finish.publicLabel",
@@ -1679,11 +1679,11 @@
       }
     },
     {
-      "id": "23f06528acc07a6e",
+      "id": "f7d59b6852ba1c0b",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1449,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1444,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "finishCopy(\"localAria\", \"Aplicar {finish} somente em {module}\", {\n        finish: finish.publicLabel, module: product.title\n      })",
@@ -1699,11 +1699,11 @@
       }
     },
     {
-      "id": "13d57b083a8e1006",
+      "id": "09bc36f348f5115c",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1472,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1467,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.emptyScene\", \"Selecione um módulo na cena para abrir sua ficha.\")",
@@ -1719,11 +1719,11 @@
       }
     },
     {
-      "id": "f8bba5fd58e86f85",
+      "id": "3afcf78ed93f73e0",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1479,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1474,
         "column": 5,
         "sink": "property:textContent",
         "expression": "formatDetailCopy(uiCopy(\"configurator.moduleDetail.selected\", \"Ficha selecionada: {title}\"), { title: product.title })",
@@ -1739,11 +1739,11 @@
       }
     },
     {
-      "id": "4828c550995b2062",
+      "id": "7d3f89dc41158ac4",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1485,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1480,
         "column": 5,
         "sink": "property:textContent",
         "expression": "entity.alias",
@@ -1759,11 +1759,11 @@
       }
     },
     {
-      "id": "6367b3e688bc91fa",
+      "id": "37dc78002545641d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1490,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1485,
         "column": 5,
         "sink": "property:textContent",
         "expression": "`${product.referenceLabel.toUpperCase()} · ${product.category.toUpperCase()}`",
@@ -1779,11 +1779,11 @@
       }
     },
     {
-      "id": "bf918e24542b7bb1",
+      "id": "a578188bf3a89e43",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1492,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1487,
         "column": 5,
         "sink": "property:textContent",
         "expression": "product.title",
@@ -1799,11 +1799,11 @@
       }
     },
     {
-      "id": "647dea8ddd0ec763",
+      "id": "824021227f85d54c",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1506,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1501,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "uiCopy(\"configurator.moduleDetail.close\", \"Fechar detalhes do módulo\")",
@@ -1819,11 +1819,11 @@
       }
     },
     {
-      "id": "839d67d123914aa1",
+      "id": "bacbf3e12160e898",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1507,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1502,
         "column": 5,
         "sink": "property:textContent",
         "expression": "\"×\"",
@@ -1839,11 +1839,11 @@
       }
     },
     {
-      "id": "8de1acc1c5b4a174",
+      "id": "dccb4513517036d6",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1517,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1512,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.priceLabel\", \"Valor atual na simulação\")",
@@ -1859,11 +1859,11 @@
       }
     },
     {
-      "id": "a23f5b4afd1853c6",
+      "id": "b9ac73fc5cc02926",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1521,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1516,
         "column": 7,
         "sink": "property:textContent",
         "expression": "formatCurrency(itemPricing.totalCents)",
@@ -1879,11 +1879,11 @@
       }
     },
     {
-      "id": "7ee89e46d4f3bee0",
+      "id": "3ad703fdee3e855d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1522,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1517,
         "column": 7,
         "sink": "property:textContent",
         "expression": "product.category === \"Estrutural\"\n        ? uiCopy(\"configurator.moduleDetail.panelPrice\", \"Valor local do painel. Pedra e serviços aparecem uma única vez no resumo.\")\n        : uiCopy(\"configurator.moduleDetail.modulePrice\", \"Valor local do módulo. Pedra e serviços aparecem uma única vez no resumo.\")",
@@ -1899,11 +1899,11 @@
       }
     },
     {
-      "id": "206324ba17477a6d",
+      "id": "c00b28bc62edb4ae",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1527,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1522,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
@@ -1919,11 +1919,11 @@
       }
     },
     {
-      "id": "62c611df6715a43e",
+      "id": "0b3887d41c68b9d6",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1528,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1523,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.pendingDescription\", \"O valor aparece quando a tabela de trabalho estiver completa.\")",
@@ -1939,11 +1939,11 @@
       }
     },
     {
-      "id": "662a2f00edf2711f",
+      "id": "64f6d85b3a06797a",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1542,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1537,
         "column": 5,
         "sink": "property:textContent",
         "expression": "dimensionSummary(product)",
@@ -1959,11 +1959,11 @@
       }
     },
     {
-      "id": "a96c70338f5e013b",
+      "id": "e729c24a474c16f6",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1543,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1538,
         "column": 36,
         "sink": "property:textContent",
         "expression": "` · ${product.configurationNote}`",
@@ -1979,11 +1979,11 @@
       }
     },
     {
-      "id": "a1f96488524d2666",
+      "id": "c6e21e7d31e01552",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1548,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1543,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.nominalDimensions\", \"Medidas nominais\")",
@@ -1999,11 +1999,11 @@
       }
     },
     {
-      "id": "e94e13f42c0c4c7b",
+      "id": "ef00b129714d4040",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1554,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1549,
         "column": 7,
         "sink": "property:textContent",
         "expression": "label",
@@ -2019,11 +2019,11 @@
       }
     },
     {
-      "id": "72c280b3301a97bb",
+      "id": "3b4c40c10caad9de",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1556,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1551,
         "column": 7,
         "sink": "property:textContent",
         "expression": "`${formatDimension(value)} mm`",
@@ -2039,11 +2039,11 @@
       }
     },
     {
-      "id": "74cdf1c4d7f8bae9",
+      "id": "4848e25b734d87cd",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1567,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1562,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.highlights\", \"Destaques\")",
@@ -2059,11 +2059,11 @@
       }
     },
     {
-      "id": "58c6b138e35a0aff",
+      "id": "129c2acdc3018fcc",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1573,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1568,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.includedComponents\", \"Componentes inclusos\")",
@@ -2079,11 +2079,11 @@
       }
     },
     {
-      "id": "2af4bc47d24fbd92",
+      "id": "9a521504f9cfdcd5",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1580,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1575,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.requirementUnavailable\", \"Indisponível enquanto o módulo estrutural necessário estiver fora da composição.\")",
@@ -2099,11 +2099,11 @@
       }
     },
     {
-      "id": "ff165b6fe11bb835",
+      "id": "2229cd8bc767da75",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1582,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1577,
         "column": 7,
         "sink": "property:textContent",
         "expression": "product.requirements.join(\"\\n\")",
@@ -2119,11 +2119,11 @@
       }
     },
     {
-      "id": "414f91541d33fad1",
+      "id": "2d17334ee94cb0f0",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1585,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1580,
         "column": 5,
         "sink": "call:setAttribute",
         "expression": "title.id",
@@ -2139,11 +2139,11 @@
       }
     },
     {
-      "id": "ebc547facc1e3470",
+      "id": "59e071e69c4ab69d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1590,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1585,
         "column": 7,
         "sink": "property:textContent",
         "expression": "product.description",
@@ -2159,11 +2159,11 @@
       }
     },
     {
-      "id": "c7ef7bfaac8c0b13",
+      "id": "353069338b954755",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1616,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1611,
         "column": 9,
         "sink": "property:title",
         "expression": "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\"",
@@ -2179,11 +2179,11 @@
       }
     },
     {
-      "id": "8eebf30fe0151f3d",
+      "id": "e1163ad94d454243",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1617,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1612,
         "column": 9,
         "sink": "call:setAttribute",
         "expression": "blocked ? `blocked-${entity.id}` : \"\"",
@@ -2199,11 +2199,11 @@
       }
     },
     {
-      "id": "05c4f7866db5ac97",
+      "id": "b562e20a259b4e0a",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1621,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1616,
         "column": 38,
         "sink": "property:textContent",
         "expression": "productForCurrentConfiguration(product).dimensions.display",
@@ -2219,11 +2219,11 @@
       }
     },
     {
-      "id": "07791743895d1343",
+      "id": "17ce5d3ec6f8c580",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1629,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1624,
         "column": 7,
         "sink": "property:textContent",
         "expression": "blocked ? uiCopy(\"configurator.selectionState.blocked\", \"Requer suporte incluído\") : isVisible ? uiCopy(\"configurator.selectionState.included\", \"Incluído\") : uiCopy(\"configurator.selectionState.excluded\", \"Não incluído\")",
@@ -2239,11 +2239,11 @@
       }
     },
     {
-      "id": "c683eed2d3a2a94b",
+      "id": "72d1743db15a35f8",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1645,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1640,
         "column": 5,
         "sink": "property:title",
         "expression": "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : blocked ? uiCopy(\"configurator.controls.lightingBlocked\", \"Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.\") : \"\"",
@@ -2259,11 +2259,11 @@
       }
     },
     {
-      "id": "8505af8d214d5c7a",
+      "id": "2a454e0285ccc412",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1693,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1688,
         "column": 7,
         "sink": "property:textContent",
         "expression": "estimate.label",
@@ -2279,11 +2279,11 @@
       }
     },
     {
-      "id": "d76c794ae13519dc",
+      "id": "c916c839002117cd",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1694,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1689,
         "column": 7,
         "sink": "property:textContent",
         "expression": "formatCurrency(estimate.totalCents)",
@@ -2299,11 +2299,11 @@
       }
     },
     {
-      "id": "1aca669650c5f3a6",
+      "id": "a2221ee8dbd55180",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1695,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1690,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.valueState.estimate\", \"Estimativa\")",
@@ -2319,11 +2319,11 @@
       }
     },
     {
-      "id": "f15523860f962ef9",
+      "id": "fc23ceeb250fe2ba",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1697,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1692,
         "column": 7,
         "sink": "property:title",
         "expression": "estimate.disclaimer",
@@ -2339,11 +2339,11 @@
       }
     },
     {
-      "id": "c1c908acffb28be3",
+      "id": "116407bbd663a105",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1700,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1695,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\")",
@@ -2359,11 +2359,11 @@
       }
     },
     {
-      "id": "f253f3faa0a6b181",
+      "id": "25b51811729912b6",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1701,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1696,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
@@ -2379,11 +2379,11 @@
       }
     },
     {
-      "id": "e39f6f2b6f7dc78b",
+      "id": "0d58bf05d83428f8",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1723,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1718,
         "column": 7,
         "sink": "property:textContent",
         "expression": "additions.length ? formatDetailCopy(uiCopy(\"configurator.summary.moduleRowWithAdditions\", \"{reference} · {title} — {total} ({additions})\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents), additions: additions.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.summary.moduleRow\", \"{reference} · {title} — {total}\"), { reference: item.referenceLabel, title: item.title, total: formatCurrency(itemEstimate.totalCents) })",
@@ -2399,11 +2399,11 @@
       }
     },
     {
-      "id": "871f5037bf3d207b",
+      "id": "f66c87313fbd0e4d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1728,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1723,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.summary.empty\", \"Nenhum módulo incluído.\")",
@@ -2419,11 +2419,11 @@
       }
     },
     {
-      "id": "2706f799677ccae4",
+      "id": "293a154fb91157cd",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1734,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1729,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.summary.note\", \"As cores podem ser globais ou escolhidas por módulo, conforme as opções publicadas. Pedra e serviços entram uma única vez no conjunto; cada ficha mostra somente o valor local do módulo.\")",
@@ -2439,11 +2439,11 @@
       }
     },
     {
-      "id": "d9a25d5aa8d3eaed",
+      "id": "931e71f37b8b9075",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1740,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1735,
         "column": 7,
         "sink": "property:textContent",
         "expression": "estimate.label",
@@ -2459,11 +2459,11 @@
       }
     },
     {
-      "id": "9fad4ed2521281c3",
+      "id": "cc23feea2556f050",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1742,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1737,
         "column": 7,
         "sink": "property:textContent",
         "expression": "formatCurrency(estimate.totalCents)",
@@ -2479,11 +2479,11 @@
       }
     },
     {
-      "id": "5ddef1809e2014ce",
+      "id": "679da978c70593e0",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1745,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1740,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "formatDetailCopy(uiCopy(\"configurator.summary.includedCount\", \"Módulos incluídos: {count}.\"), { count: estimate.moduleEstimates.length })",
@@ -2499,11 +2499,11 @@
       }
     },
     {
-      "id": "50dad416f5140f9e",
+      "id": "b94e6fea6e4d92ba",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1745,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1740,
         "column": 7,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.summary.modules\", \"Módulos\")",
@@ -2519,11 +2519,11 @@
       }
     },
     {
-      "id": "544fb3a509ed2185",
+      "id": "870ad48160fd29df",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1746,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1741,
         "column": 45,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "formatDetailCopy(uiCopy(\"configurator.summary.globalColorDescription\", \"{label} aplicada aos módulos elegíveis.\"), { label: selectedFrontFinishLabel() })",
@@ -2539,11 +2539,11 @@
       }
     },
     {
-      "id": "4da201c2f046bec8",
+      "id": "0ae117fb5f9899de",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1746,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1741,
         "column": 45,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.summary.globalColor\", \"Cor global\")",
@@ -2559,11 +2559,11 @@
       }
     },
     {
-      "id": "1c9f0c418ab5ef3d",
+      "id": "26ac082601719ede",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1747,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1742,
         "column": 44,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "formatDetailCopy(uiCopy(\"configurator.summary.globalHandleDescription\", \"{label} rateado nas frentes dos módulos incluídos.\"), { label: selectedHandle().label })",
@@ -2579,11 +2579,11 @@
       }
     },
     {
-      "id": "0b7876079a10bdf0",
+      "id": "3aacd2709fe79e74",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1747,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1742,
         "column": 44,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.summary.globalHandle\", \"Puxador global\")",
@@ -2599,11 +2599,11 @@
       }
     },
     {
-      "id": "2e0bca8d89eedc58",
+      "id": "fec3179ba2f64977",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1748,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1743,
         "column": 42,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.summary.cooktopDetail\", \"Inclusa no Módulo 02.\")",
@@ -2619,11 +2619,11 @@
       }
     },
     {
-      "id": "9b92cd50c8bd32cf",
+      "id": "8830b933fe7c48be",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1748,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1743,
         "column": 42,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.summary.cooktopStone\", \"Pedra cooktop\")",
@@ -2639,11 +2639,11 @@
       }
     },
     {
-      "id": "1b215cebdc1815d2",
+      "id": "d825cd0748a8c3e5",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1750,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1745,
         "column": 9,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "globalItemLabel(item.id)",
@@ -2659,11 +2659,11 @@
       }
     },
     {
-      "id": "e244ea6b38585d66",
+      "id": "cdb6addb9c7e61e2",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1750,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1745,
         "column": 9,
         "sink": "helper:appendPriceBreakdownRow",
         "expression": "uiCopy(\"configurator.summary.globalImpact\", \"Impacto global aplicado uma única vez à composição.\")",
@@ -2679,11 +2679,11 @@
       }
     },
     {
-      "id": "e4c32b349ca2d4a3",
+      "id": "4c32246370a6f1f4",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1753,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1748,
         "column": 7,
         "sink": "property:textContent",
         "expression": "estimate.disclaimer",
@@ -2699,11 +2699,11 @@
       }
     },
     {
-      "id": "038be2a42666e39b",
+      "id": "78945902e7188732",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1758,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1753,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.valueState.title\", \"Valor do conjunto\")",
@@ -2719,11 +2719,11 @@
       }
     },
     {
-      "id": "82b887561fa9acf5",
+      "id": "da9a34ceac7454b6",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1776,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1771,
         "column": 104,
         "sink": "property:textContent",
         "expression": "stage.label",
@@ -2739,11 +2739,11 @@
       }
     },
     {
-      "id": "139ed4b27d16f0fc",
+      "id": "e181cd5498c1b24e",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1777,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1772,
         "column": 54,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.customStage.description\", \"Escolha os itens desta etapa.\")",
@@ -2759,11 +2759,11 @@
       }
     },
     {
-      "id": "e30dc3607e02cde3",
+      "id": "69d6295945bc42ae",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1792,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1787,
         "column": 7,
         "sink": "property:title",
         "expression": "override ? uiCopy(\"configurator.selectionState.eventControlled\", \"Controlado por um evento da configuração.\") : \"\"",
@@ -2779,11 +2779,11 @@
       }
     },
     {
-      "id": "0b03c2753d8bcaf5",
+      "id": "bceb48c1f8891329",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1793,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1788,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "customStageItemLabel(id)",
@@ -2799,11 +2799,11 @@
       }
     },
     {
-      "id": "73df397ec34a4ddc",
+      "id": "97229eafe91b6486",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1794,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1789,
         "column": 102,
         "sink": "property:textContent",
         "expression": "customStageItemLabel(id)",
@@ -2819,11 +2819,11 @@
       }
     },
     {
-      "id": "d343623e68cd224f",
+      "id": "06bb45fa3bd5c326",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1794,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1789,
         "column": 196,
         "sink": "property:textContent",
         "expression": "catalog.modules.some((module) => module.entityId === id) ? uiCopy(\"configurator.customStage.module\", \"Módulo\") : uiCopy(\"configurator.customStage.optional\", \"Item opcional\")",
@@ -2839,11 +2839,11 @@
       }
     },
     {
-      "id": "b054b381b14d04ad",
+      "id": "1eef3bf6c9b4d85d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1797,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1792,
         "column": 101,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.customStage.empty\", \"Inclua itens na administração para preencher esta etapa.\")",
@@ -2859,11 +2859,11 @@
       }
     },
     {
-      "id": "07940ffda3899763",
+      "id": "3d6ca8c219deda4b",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1852,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1847,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "panel.id",
@@ -2879,11 +2879,11 @@
       }
     },
     {
-      "id": "a9156d78135bf43a",
+      "id": "37e543f8afa6ea99",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1854,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1849,
         "column": 7,
         "sink": "property:textContent",
         "expression": "String(index + 1)",
@@ -2899,11 +2899,11 @@
       }
     },
     {
-      "id": "0ce555f3ad18090e",
+      "id": "0a56242adb3dee72",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1857,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1852,
         "column": 7,
         "sink": "css-generated-content:data-compact-label",
         "expression": "stageKind(stage) === \"custom\" ? stage.label : uiCopy(`configurator.stageNavigation.compactLabels.${stageKind(stage)}`, stage.label)",
@@ -2919,11 +2919,11 @@
       }
     },
     {
-      "id": "ef31144b8f99a2d4",
+      "id": "3cf22163920df4b4",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1858,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1853,
         "column": 7,
         "sink": "property:textContent",
         "expression": "stage.label",
@@ -2939,11 +2939,11 @@
       }
     },
     {
-      "id": "848abfd452a5af63",
+      "id": "95f81618edd4f6eb",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1859,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1854,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "stage.label",
@@ -2959,11 +2959,11 @@
       }
     },
     {
-      "id": "c51972b27e293467",
+      "id": "6e9decf3cb107d40",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1959,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1954,
         "column": 5,
         "sink": "property:textContent",
         "expression": "activeKind === \"summary\" ? formatDetailCopy(uiCopy(\"configurator.navigation.edit\", \"Editar {stage}\"), { stage: stages[0].label.toLocaleLowerCase(\"pt-BR\") }) : formatDetailCopy(uiCopy(\"configurator.navigation.continue\", \"Continuar para {stage} →\"), { stage: next.label.toLocaleLowerCase(\"pt-BR\") })",
@@ -2979,11 +2979,11 @@
       }
     },
     {
-      "id": "a31454dff4d19012",
+      "id": "ef15d06378cdfdbc",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1964,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1959,
         "column": 36,
         "sink": "property:textContent",
         "expression": "message",
@@ -2999,11 +2999,11 @@
       }
     },
     {
-      "id": "ef58f91e16990112",
+      "id": "247bda41b9cbb528",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2157,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2152,
         "column": 7,
         "sink": "call:setAttribute",
         "expression": "pinLabel",
@@ -3019,11 +3019,11 @@
       }
     },
     {
-      "id": "08a421d506ded08c",
+      "id": "894dbfb794cfb563",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2158,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2153,
         "column": 7,
         "sink": "property:title",
         "expression": "pinLabel",
@@ -3039,11 +3039,11 @@
       }
     },
     {
-      "id": "be0c5c7cc168bf2a",
+      "id": "86bd2bb0614f0a86",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2181,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2176,
         "column": 5,
         "sink": "helper:announce",
         "expression": "uiCopy(\n      mobileScenePinEnabled ? \"configurator.miniScene.status.pinned\" : \"configurator.miniScene.status.released\",\n      mobileScenePinEnabled ? \"Cena fixada para contexto durante a configuração.\" : \"Cena liberada para o fluxo normal.\"\n    )",
@@ -3059,11 +3059,11 @@
       }
     },
     {
-      "id": "61951712e84d9277",
+      "id": "6b74f1642ef60b06",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2195,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2190,
         "column": 19,
         "sink": "helper:announce",
         "expression": "uiCopy(\"configurator.miniScene.status.available\", \"Mini-cena disponível abaixo das etapas. Selecione um módulo diretamente na cena.\")",
@@ -3079,11 +3079,11 @@
       }
     },
     {
-      "id": "b33b02f76fac3b9d",
+      "id": "172f44a312e974a4",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2206,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2201,
         "column": 7,
         "sink": "helper:announce",
         "expression": "uiCopy(\"configurator.miniScene.status.launcherPinned\", \"Mini-cena fixada para contexto durante a configuração.\")",
@@ -3099,11 +3099,11 @@
       }
     },
     {
-      "id": "a4d1abfcfc17091e",
+      "id": "77754295b898d3aa",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2223,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2218,
         "column": 21,
         "sink": "helper:announce",
         "expression": "uiCopy(\"configurator.miniScene.status.available\", \"Mini-cena disponível abaixo das etapas. Selecione um módulo diretamente na cena.\")",
@@ -3119,11 +3119,11 @@
       }
     },
     {
-      "id": "bc3af05c8535cbc0",
+      "id": "2971e87e8d2fbe5b",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2261,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2256,
         "column": 5,
         "sink": "property:textContent",
         "expression": "String(visible.length)",
@@ -3139,11 +3139,11 @@
       }
     },
     {
-      "id": "24ae13b7b6d6d8bf",
+      "id": "6e04930ed1a4a68b",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2262,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2257,
         "column": 5,
         "sink": "property:textContent",
         "expression": "String(configuredControllable.length)",
@@ -3159,11 +3159,11 @@
       }
     },
     {
-      "id": "355d1a58dbb34b8e",
+      "id": "fa8c8b9c61c3c441",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2403,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2398,
         "column": 7,
         "sink": "helper:announce",
         "expression": "isVisible ? formatDetailCopy(uiCopy(\"configurator.feedback.supportAdded\", \"Inclusão de suporte necessário: {names}.\"), { names: names.join(\", \") }) : formatDetailCopy(uiCopy(\"configurator.feedback.supportRemoved\", \"Remoção por dependência deste módulo: {names}.\"), { names: names.join(\", \") })",
@@ -3179,11 +3179,11 @@
       }
     },
     {
-      "id": "6fcb6cf5ce3eb045",
+      "id": "627b4950068b0852",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2449,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2444,
         "column": 5,
         "sink": "helper:announce",
         "expression": "formatDetailCopy(uiCopy(\"configurator.feedback.detailOpened\", \"Ficha de {reference}, {title}, aberta.\"), { reference: product.referenceLabel, title: product.title })",
@@ -3199,11 +3199,11 @@
       }
     },
     {
-      "id": "9cf8a4bfa3df48e6",
+      "id": "41e6fa11ff017ee8",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2473,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2468,
         "column": 5,
         "sink": "helper:announce",
         "expression": "finishCopy(\"globalStatus\", \"Cor das frentes atualizada para {finish} no conjunto.\", { finish: catalog.options.finishes.find((item) => item.id === button.dataset.finishId).publicLabel })",
@@ -3219,11 +3219,11 @@
       }
     },
     {
-      "id": "bbad42644f39f65e",
+      "id": "ca592eedbba33114",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2483,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2478,
         "column": 5,
         "sink": "helper:announce",
         "expression": "finishCopy(\"localStatus\", \"Acabamento aplicado somente ao módulo selecionado.\")",
@@ -3239,11 +3239,11 @@
       }
     },
     {
-      "id": "d7e4ff25e5932998",
+      "id": "dde4d4476fa55688",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2504,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2499,
         "column": 5,
         "sink": "helper:announce",
         "expression": "uiCopy(\"configurator.feedback.detailClosed\", \"Detalhes do módulo fechados.\")",
@@ -3259,11 +3259,11 @@
       }
     },
     {
-      "id": "8a5af47c3928f85c",
+      "id": "00b1f7326434b014",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2538,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2533,
         "column": 5,
         "sink": "helper:announce",
         "expression": "uiCopy(\n      mobileSceneTransparent ? \"configurator.miniScene.status.transparencyEnabled\" : \"configurator.miniScene.status.opaque\",\n      mobileSceneTransparent ? \"Mini-cena com transparência ativada.\" : \"Mini-cena opaca.\"\n    )",
@@ -3279,11 +3279,11 @@
       }
     },
     {
-      "id": "7c7098ce0d765543",
+      "id": "888ddbdca65a7d8a",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2550,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2545,
         "column": 5,
         "sink": "helper:announce",
         "expression": "uiCopy(`configurator.miniScene.status.size.${sizeStatusKeys[mobilePipSizeIndex]}`, sizeStatusFallbacks[mobilePipSizeIndex])",
@@ -3299,11 +3299,11 @@
       }
     },
     {
-      "id": "cc1116040350226a",
+      "id": "9319a7d0d453889e",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2642,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2637,
         "column": 5,
         "sink": "helper:announce",
         "expression": "handle.id === \"none\" ? uiCopy(\"configurator.feedback.handlePending\", \"Puxador será definido depois.\") : formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: handle.label })",
@@ -3319,11 +3319,11 @@
       }
     },
     {
-      "id": "a3d117056c7adacc",
+      "id": "92602d8f1993fa58",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2655,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2650,
         "column": 5,
         "sink": "helper:announce",
         "expression": "formatDetailCopy(uiCopy(\"configurator.feedback.applied\", \"{label} aplicado ao conjunto.\"), { label: stone.label })",
@@ -3339,11 +3339,11 @@
       }
     },
     {
-      "id": "55bf1103d0720b6d",
+      "id": "df7d90054100d366",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2676,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2671,
         "column": 10,
         "sink": "native-dialog:confirm",
         "expression": "uiCopy(\"configurator.feedback.reset\", \"Recomeçar a configuração? Suas escolhas atuais serão removidas.\")",
@@ -3359,11 +3359,11 @@
       }
     },
     {
-      "id": "e06697e73a2e0414",
+      "id": "b676fc00657dbe99",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2690,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2685,
         "column": 5,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
@@ -3379,11 +3379,11 @@
       }
     },
     {
-      "id": "7cf2a581b4c35dcf",
+      "id": "58a78490d52f49be",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 1759,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 1754,
         "column": 7,
         "sink": "property:textContent",
         "expression": "uiCopy(\"configurator.moduleDetail.pending\", \"Em configuração\")",
@@ -3399,11 +3399,11 @@
       }
     },
     {
-      "id": "bff45821f6db60da",
+      "id": "1657b8355145490d",
       "expected": {
         "source": "app/app.js",
-        "sourceSha256": "315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd",
-        "line": 2265,
+        "sourceSha256": "e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf",
+        "line": 2260,
         "column": 7,
         "sink": "property:textContent",
         "expression": "singular\n        ? uiCopy(\"configurator.miniScene.countSingular\", \"módulo visível\")\n        : uiCopy(\"configurator.miniScene.countPlural\", \"módulos visíveis\")",
@@ -3451,5 +3451,5 @@
   ,
     {"source":"app/app.js","previous":{"gitBlob":"0f25545bfabb3f2255c3cb4ecadd0902188e8b20","sha256":"5e1cfdd1f710440cfcb124ccaef868d6f2e302456cbdd317c7f7cbe5feca7f0a"},"current":{"gitBlob":"6d6795515862cde5cac01241d5b96596bfb2c566","sha256":"d66e755e45c16a6f18f2163131b56e813af39cace0a422a61f67019010f9fa12"},"selectedCount":169,"scope":"Exact ordered sink, expression, owner and route identities revalidated after startup fail-closed guard; interface copy unchanged.","mappedIds":[["ff3a27eaa031c27e","ff3a27eaa031c27e"],["616024b3a6e200a6","616024b3a6e200a6"],["f70b38733ce08d41","f70b38733ce08d41"],["9020515ad0df86a8","9020515ad0df86a8"],["a3b6ffda96fdbcae","a3b6ffda96fdbcae"],["3a17129c928cc88e","3a17129c928cc88e"],["4820e7c796dd5133","4820e7c796dd5133"],["06e50a803cbd4634","06e50a803cbd4634"],["8e3a3bbbcd157170","8e3a3bbbcd157170"],["168da5d06fc2546c","168da5d06fc2546c"],["c9c67585e5b1fa99","c9c67585e5b1fa99"],["d963aa984108a177","d963aa984108a177"],["481b2916e712e748","481b2916e712e748"],["a5bcb32320ca3d92","a5bcb32320ca3d92"],["48c78213612973cc","48c78213612973cc"],["f029a51bffd6abfa","f029a51bffd6abfa"],["2c631fcb89bba4f9","2c631fcb89bba4f9"],["839c4fddeebaacba","839c4fddeebaacba"],["81a01f2ccd5ff130","81a01f2ccd5ff130"],["b4e7d585199de0ca","b4e7d585199de0ca"],["c892c255fdc04908","c892c255fdc04908"],["46d586ce48e69f81","46d586ce48e69f81"],["f2a1218ea053449f","f2a1218ea053449f"],["8dac98db72e3bfcf","8dac98db72e3bfcf"],["7b05018daa685152","7b05018daa685152"],["688ae2dfa768f3fa","688ae2dfa768f3fa"],["02fa8651c12f3825","02fa8651c12f3825"],["e21c46e1161b57e1","e21c46e1161b57e1"],["cdf25ea18ca85acc","cdf25ea18ca85acc"],["06aaf7dc1516f14d","06aaf7dc1516f14d"],["d2b6344395feaa12","d2b6344395feaa12"],["6512b129ba8aa525","6512b129ba8aa525"],["db189376aa95f8dd","db189376aa95f8dd"],["8470b80404fd2feb","8470b80404fd2feb"],["fde605235c0f9306","fde605235c0f9306"],["d3cfb83f5764a605","d3cfb83f5764a605"],["4f1d2f022231f61d","4f1d2f022231f61d"],["6e595e3ba8ae83da","6e595e3ba8ae83da"],["2aa1b7f6fca6aae3","2aa1b7f6fca6aae3"],["47f0db26b8cfdb90","47f0db26b8cfdb90"],["9814e0bd35d183df","9814e0bd35d183df"],["fa5b833c65a46262","fa5b833c65a46262"],["3a1b7a19e85e9fcf","3a1b7a19e85e9fcf"],["547fcb366c72492f","547fcb366c72492f"],["3f86c2684423bd14","3f86c2684423bd14"],["2aa9765c34293b59","2aa9765c34293b59"],["c391e6193bfd7299","c391e6193bfd7299"],["c2d37885444e00ad","c2d37885444e00ad"],["130c4f2b39d35bb8","130c4f2b39d35bb8"],["b3edc1c0125f9b91","b3edc1c0125f9b91"],["5f3b0ceee07ce6f4","5f3b0ceee07ce6f4"],["5f3e8e584cc1e883","5f3e8e584cc1e883"],["25d78237aafda9b7","25d78237aafda9b7"],["d475a5a2ccdb0994","d475a5a2ccdb0994"],["a3d15eddfb52c084","a3d15eddfb52c084"],["8b02e47d662bf7f1","8b02e47d662bf7f1"],["1c430bb108bf6961","1c430bb108bf6961"],["5fef240f1b844275","5fef240f1b844275"],["855b99a8755dd43f","855b99a8755dd43f"],["5e11ce138fd7ed8d","5e11ce138fd7ed8d"],["e57e36cecf00bda9","e57e36cecf00bda9"],["da829c979b282c92","da829c979b282c92"],["c5652395c45e318c","c5652395c45e318c"],["a10310d01af3ee90","a10310d01af3ee90"],["4e7ad43879d05ea1","4e7ad43879d05ea1"],["a1e84524fdcfd743","a1e84524fdcfd743"],["c958ebab083c7a9c","c958ebab083c7a9c"],["d58db49db94d9c47","d58db49db94d9c47"],["539489d7d5d24378","539489d7d5d24378"],["9bce8bb765da4d9b","9bce8bb765da4d9b"],["6a88c6187eabbfbf","6a88c6187eabbfbf"],["950e07fd6dd61b05","950e07fd6dd61b05"],["f6b8baa1c9f3d944","f6b8baa1c9f3d944"],["5a991cc7a705b118","5a991cc7a705b118"],["5b4cd81776e8e62f","5b4cd81776e8e62f"],["53a93b883e18fa89","53a93b883e18fa89"],["61ed7676d3696384","61ed7676d3696384"],["632ad21b49cba3c0","632ad21b49cba3c0"],["71f251714cb76690","71f251714cb76690"],["e38062def3042136","e38062def3042136"],["cb03a59281b21822","cb03a59281b21822"],["f48473931b8bc319","f48473931b8bc319"],["f7d59b6852ba1c0b","f7d59b6852ba1c0b"],["09bc36f348f5115c","09bc36f348f5115c"],["3afcf78ed93f73e0","3afcf78ed93f73e0"],["7d3f89dc41158ac4","7d3f89dc41158ac4"],["37dc78002545641d","37dc78002545641d"],["a578188bf3a89e43","a578188bf3a89e43"],["824021227f85d54c","824021227f85d54c"],["bacbf3e12160e898","bacbf3e12160e898"],["dccb4513517036d6","dccb4513517036d6"],["b9ac73fc5cc02926","b9ac73fc5cc02926"],["3ad703fdee3e855d","3ad703fdee3e855d"],["c00b28bc62edb4ae","c00b28bc62edb4ae"],["0b3887d41c68b9d6","0b3887d41c68b9d6"],["64f6d85b3a06797a","64f6d85b3a06797a"],["e729c24a474c16f6","e729c24a474c16f6"],["c6e21e7d31e01552","c6e21e7d31e01552"],["ef00b129714d4040","ef00b129714d4040"],["3b4c40c10caad9de","3b4c40c10caad9de"],["4848e25b734d87cd","4848e25b734d87cd"],["129c2acdc3018fcc","129c2acdc3018fcc"],["9a521504f9cfdcd5","9a521504f9cfdcd5"],["2229cd8bc767da75","2229cd8bc767da75"],["2d17334ee94cb0f0","2d17334ee94cb0f0"],["59e071e69c4ab69d","59e071e69c4ab69d"],["353069338b954755","353069338b954755"],["e1163ad94d454243","e1163ad94d454243"],["b562e20a259b4e0a","b562e20a259b4e0a"],["17ce5d3ec6f8c580","17ce5d3ec6f8c580"],["72d1743db15a35f8","72d1743db15a35f8"],["2a454e0285ccc412","2a454e0285ccc412"],["c916c839002117cd","c916c839002117cd"],["a2221ee8dbd55180","a2221ee8dbd55180"],["fc23ceeb250fe2ba","fc23ceeb250fe2ba"],["116407bbd663a105","116407bbd663a105"],["25b51811729912b6","25b51811729912b6"],["0d58bf05d83428f8","0d58bf05d83428f8"],["f66c87313fbd0e4d","f66c87313fbd0e4d"],["293a154fb91157cd","293a154fb91157cd"],["931e71f37b8b9075","931e71f37b8b9075"],["cc23feea2556f050","cc23feea2556f050"],["679da978c70593e0","679da978c70593e0"],["b94e6fea6e4d92ba","b94e6fea6e4d92ba"],["870ad48160fd29df","870ad48160fd29df"],["0ae117fb5f9899de","0ae117fb5f9899de"],["26ac082601719ede","26ac082601719ede"],["3aacd2709fe79e74","3aacd2709fe79e74"],["fec3179ba2f64977","fec3179ba2f64977"],["8830b933fe7c48be","8830b933fe7c48be"],["d825cd0748a8c3e5","d825cd0748a8c3e5"],["cdb6addb9c7e61e2","cdb6addb9c7e61e2"],["4c32246370a6f1f4","4c32246370a6f1f4"],["78945902e7188732","78945902e7188732"],["da9a34ceac7454b6","da9a34ceac7454b6"],["e181cd5498c1b24e","e181cd5498c1b24e"],["69d6295945bc42ae","69d6295945bc42ae"],["bceb48c1f8891329","bceb48c1f8891329"],["97229eafe91b6486","97229eafe91b6486"],["06bb45fa3bd5c326","06bb45fa3bd5c326"],["1eef3bf6c9b4d85d","1eef3bf6c9b4d85d"],["3d6ca8c219deda4b","3d6ca8c219deda4b"],["37e543f8afa6ea99","37e543f8afa6ea99"],["0a56242adb3dee72","0a56242adb3dee72"],["3cf22163920df4b4","3cf22163920df4b4"],["95f81618edd4f6eb","95f81618edd4f6eb"],["6e9decf3cb107d40","6e9decf3cb107d40"],["ef15d06378cdfdbc","ef15d06378cdfdbc"],["247bda41b9cbb528","247bda41b9cbb528"],["894dbfb794cfb563","894dbfb794cfb563"],["86bd2bb0614f0a86","86bd2bb0614f0a86"],["6b74f1642ef60b06","6b74f1642ef60b06"],["172f44a312e974a4","172f44a312e974a4"],["77754295b898d3aa","77754295b898d3aa"],["2971e87e8d2fbe5b","2971e87e8d2fbe5b"],["6e04930ed1a4a68b","6e04930ed1a4a68b"],["fa8c8b9c61c3c441","fa8c8b9c61c3c441"],["627b4950068b0852","627b4950068b0852"],["41e6fa11ff017ee8","41e6fa11ff017ee8"],["ca592eedbba33114","ca592eedbba33114"],["dde4d4476fa55688","dde4d4476fa55688"],["00b1f7326434b014","00b1f7326434b014"],["888ddbdca65a7d8a","888ddbdca65a7d8a"],["9319a7d0d453889e","9319a7d0d453889e"],["92602d8f1993fa58","92602d8f1993fa58"],["df7d90054100d366","df7d90054100d366"],["b676fc00657dbe99","b676fc00657dbe99"],["58a78490d52f49be","58a78490d52f49be"],["1657b8355145490d","1657b8355145490d"]]}
   ],
-  "latestSourceRevalidation": {"source":"app/app.js","previous":{"gitBlob":"6d6795515862cde5cac01241d5b96596bfb2c566","sha256":"d66e755e45c16a6f18f2163131b56e813af39cace0a422a61f67019010f9fa12"},"current":{"gitBlob":"a28d67920a3e61f554edc3a8f79f924dbf52d490","sha256":"315213470ca32da89fd32736afaf2bc0db58407691089af7fce15cb01c932ddd"},"selectedCount":169,"scope":"Keyboard focus moves from a hidden configurator hotspot to the scene before the fallback. Ordered copy expressions, owners and routes were rechecked.","mappedIds":[["ff3a27eaa031c27e","ff3a27eaa031c27e"],["616024b3a6e200a6","616024b3a6e200a6"],["f70b38733ce08d41","da02849aa37cdf2a"],["9020515ad0df86a8","07c2fd607826a08e"],["a3b6ffda96fdbcae","d67c75ceeed83210"],["3a17129c928cc88e","d2aea216e1d9a442"],["4820e7c796dd5133","dd51c793983aa103"],["06e50a803cbd4634","f08fa7274f7f24be"],["8e3a3bbbcd157170","f7f04103ec93c08a"],["168da5d06fc2546c","4f3e47a95a728f22"],["c9c67585e5b1fa99","d12a34798149e9c6"],["d963aa984108a177","af6afd7fe4db1d93"],["481b2916e712e748","d3ad0cd40dbce013"],["a5bcb32320ca3d92","777aa2ecaa4e6102"],["48c78213612973cc","5fb2fab385fc1977"],["f029a51bffd6abfa","93d72c00bc757edb"],["2c631fcb89bba4f9","f46979e1dbe71163"],["839c4fddeebaacba","9395765cb99161e6"],["81a01f2ccd5ff130","cb509e07e2936bfc"],["b4e7d585199de0ca","bfaf50703c0fec3c"],["c892c255fdc04908","644610df542ed660"],["46d586ce48e69f81","e3a6879e0a624147"],["f2a1218ea053449f","1fa5275373d583d9"],["8dac98db72e3bfcf","c9a3ba9bb9b469b0"],["7b05018daa685152","19b07d699ec819d5"],["688ae2dfa768f3fa","92d13c767caf6346"],["02fa8651c12f3825","a2a70e5e2698c9fc"],["e21c46e1161b57e1","31942b49e30d329f"],["cdf25ea18ca85acc","16e14825b3411468"],["06aaf7dc1516f14d","a3e41877939bbe01"],["d2b6344395feaa12","3f899e01ce77cc55"],["6512b129ba8aa525","daba239b8889969f"],["db189376aa95f8dd","c8be1ddef2e71a57"],["8470b80404fd2feb","c4d02ce893d20fd9"],["fde605235c0f9306","bee5239b241ded7d"],["d3cfb83f5764a605","e6cbe6a9391b5533"],["4f1d2f022231f61d","440292f2befd2f29"],["6e595e3ba8ae83da","662684f58af1d165"],["2aa1b7f6fca6aae3","bd9e44df92269f9c"],["47f0db26b8cfdb90","4e528166648236a9"],["9814e0bd35d183df","8bb20fe1b37b1f80"],["fa5b833c65a46262","3a3f5a4de48d3591"],["3a1b7a19e85e9fcf","11d8279ffc4411aa"],["547fcb366c72492f","60e7d07473967a26"],["3f86c2684423bd14","8e635ff956613723"],["2aa9765c34293b59","a131f8a1f6e972c2"],["c391e6193bfd7299","6367c93c13dc9285"],["c2d37885444e00ad","67d93222ab5f5791"],["130c4f2b39d35bb8","6ef5a15b6082d1be"],["b3edc1c0125f9b91","ea3ba7199af69fd1"],["5f3b0ceee07ce6f4","afb31a953b618274"],["5f3e8e584cc1e883","5141dd24b3cbdf78"],["25d78237aafda9b7","ad62ce893620c22c"],["d475a5a2ccdb0994","88633190b8a699e7"],["a3d15eddfb52c084","d09335cc85ae1e0b"],["8b02e47d662bf7f1","282e92171bdccc4b"],["1c430bb108bf6961","8dc61b4947d13a20"],["5fef240f1b844275","e3377bbe1903d10a"],["855b99a8755dd43f","ae0a5945f0e2ba1e"],["5e11ce138fd7ed8d","e09ec67e85b22e86"],["e57e36cecf00bda9","d597133fa860cf80"],["da829c979b282c92","7099f5ad41c917ee"],["c5652395c45e318c","de1e28d9ca190ff6"],["a10310d01af3ee90","43bb261acf23538b"],["4e7ad43879d05ea1","30035e4b555eeee8"],["a1e84524fdcfd743","8806ef2b18bb43d4"],["c958ebab083c7a9c","588dc2ea63195f2e"],["d58db49db94d9c47","8df5f52d272e457b"],["539489d7d5d24378","ea3863bb7c39cc11"],["9bce8bb765da4d9b","7f9c7f387ef10d7e"],["6a88c6187eabbfbf","8dfacefe0b0cfa5e"],["950e07fd6dd61b05","6baf0e24c998ced4"],["f6b8baa1c9f3d944","69fc1f51abc530aa"],["5a991cc7a705b118","cdbb6e29926f606a"],["5b4cd81776e8e62f","15b14db2a6975753"],["53a93b883e18fa89","df821a3caccec371"],["61ed7676d3696384","9adfdf405b77abba"],["632ad21b49cba3c0","2280493ab5089033"],["71f251714cb76690","0b9d223c777ab6c6"],["e38062def3042136","ad6ec288e1109b98"],["cb03a59281b21822","dfc334d03c2dd625"],["f48473931b8bc319","cb38b640e45d6bb0"],["f7d59b6852ba1c0b","23f06528acc07a6e"],["09bc36f348f5115c","13d57b083a8e1006"],["3afcf78ed93f73e0","f8bba5fd58e86f85"],["7d3f89dc41158ac4","4828c550995b2062"],["37dc78002545641d","6367b3e688bc91fa"],["a578188bf3a89e43","bf918e24542b7bb1"],["824021227f85d54c","647dea8ddd0ec763"],["bacbf3e12160e898","839d67d123914aa1"],["dccb4513517036d6","8de1acc1c5b4a174"],["b9ac73fc5cc02926","a23f5b4afd1853c6"],["3ad703fdee3e855d","7ee89e46d4f3bee0"],["c00b28bc62edb4ae","206324ba17477a6d"],["0b3887d41c68b9d6","62c611df6715a43e"],["64f6d85b3a06797a","662a2f00edf2711f"],["e729c24a474c16f6","a96c70338f5e013b"],["c6e21e7d31e01552","a1f96488524d2666"],["ef00b129714d4040","e94e13f42c0c4c7b"],["3b4c40c10caad9de","72c280b3301a97bb"],["4848e25b734d87cd","74cdf1c4d7f8bae9"],["129c2acdc3018fcc","58c6b138e35a0aff"],["9a521504f9cfdcd5","2af4bc47d24fbd92"],["2229cd8bc767da75","ff165b6fe11bb835"],["2d17334ee94cb0f0","414f91541d33fad1"],["59e071e69c4ab69d","ebc547facc1e3470"],["353069338b954755","c7ef7bfaac8c0b13"],["e1163ad94d454243","8eebf30fe0151f3d"],["b562e20a259b4e0a","05c4f7866db5ac97"],["17ce5d3ec6f8c580","07791743895d1343"],["72d1743db15a35f8","c683eed2d3a2a94b"],["2a454e0285ccc412","8505af8d214d5c7a"],["c916c839002117cd","d76c794ae13519dc"],["a2221ee8dbd55180","1aca669650c5f3a6"],["fc23ceeb250fe2ba","f15523860f962ef9"],["116407bbd663a105","c1c908acffb28be3"],["25b51811729912b6","f253f3faa0a6b181"],["0d58bf05d83428f8","e39f6f2b6f7dc78b"],["f66c87313fbd0e4d","871f5037bf3d207b"],["293a154fb91157cd","2706f799677ccae4"],["931e71f37b8b9075","d9a25d5aa8d3eaed"],["cc23feea2556f050","9fad4ed2521281c3"],["679da978c70593e0","5ddef1809e2014ce"],["b94e6fea6e4d92ba","50dad416f5140f9e"],["870ad48160fd29df","544fb3a509ed2185"],["0ae117fb5f9899de","4da201c2f046bec8"],["26ac082601719ede","1c9f0c418ab5ef3d"],["3aacd2709fe79e74","0b7876079a10bdf0"],["fec3179ba2f64977","2e0bca8d89eedc58"],["8830b933fe7c48be","9b92cd50c8bd32cf"],["d825cd0748a8c3e5","1b215cebdc1815d2"],["cdb6addb9c7e61e2","e244ea6b38585d66"],["4c32246370a6f1f4","e4c32b349ca2d4a3"],["78945902e7188732","038be2a42666e39b"],["58a78490d52f49be","7cf2a581b4c35dcf"],["da9a34ceac7454b6","82b887561fa9acf5"],["e181cd5498c1b24e","139ed4b27d16f0fc"],["69d6295945bc42ae","e30dc3607e02cde3"],["bceb48c1f8891329","0b03c2753d8bcaf5"],["97229eafe91b6486","73df397ec34a4ddc"],["06bb45fa3bd5c326","d343623e68cd224f"],["1eef3bf6c9b4d85d","b054b381b14d04ad"],["3d6ca8c219deda4b","07940ffda3899763"],["37e543f8afa6ea99","a9156d78135bf43a"],["0a56242adb3dee72","0ce555f3ad18090e"],["3cf22163920df4b4","ef31144b8f99a2d4"],["95f81618edd4f6eb","848abfd452a5af63"],["6e9decf3cb107d40","c51972b27e293467"],["ef15d06378cdfdbc","a31454dff4d19012"],["247bda41b9cbb528","ef58f91e16990112"],["894dbfb794cfb563","08a421d506ded08c"],["86bd2bb0614f0a86","be0c5c7cc168bf2a"],["6b74f1642ef60b06","61951712e84d9277"],["172f44a312e974a4","b33b02f76fac3b9d"],["77754295b898d3aa","a4d1abfcfc17091e"],["2971e87e8d2fbe5b","bc3af05c8535cbc0"],["6e04930ed1a4a68b","24ae13b7b6d6d8bf"],["1657b8355145490d","bff45821f6db60da"],["fa8c8b9c61c3c441","355d1a58dbb34b8e"],["627b4950068b0852","6fcb6cf5ce3eb045"],["41e6fa11ff017ee8","9cf8a4bfa3df48e6"],["ca592eedbba33114","bbad42644f39f65e"],["dde4d4476fa55688","d7e4ff25e5932998"],["00b1f7326434b014","8a5af47c3928f85c"],["888ddbdca65a7d8a","7c7098ce0d765543"],["9319a7d0d453889e","cc1116040350226a"],["92602d8f1993fa58","a3d117056c7adacc"],["df7d90054100d366","55bf1103d0720b6d"],["b676fc00657dbe99","e06697e73a2e0414"]]}
+  "latestSourceRevalidation": {"source":"app/app.js","previous":{"gitBlob":"6d6795515862cde5cac01241d5b96596bfb2c566","sha256":"d66e755e45c16a6f18f2163131b56e813af39cace0a422a61f67019010f9fa12"},"current":{"gitBlob":"8f97d04e14b91606049e912da612e5462940a459","sha256":"e10edb9f272fdc9d6cb2126a06a58dfb63e68d808afbfa72703de71d7da5f9cf"},"selectedCount":169,"scope":"Focus is preserved before hiding a configurator hotspot. All indexed copy expressions, positions, owners and routes remain unchanged.","mappedIds":[["e27627fb0cdbae62","e27627fb0cdbae62"],["14e07e93685761fb","14e07e93685761fb"],["fe8146f0c13d58d4","fe8146f0c13d58d4"],["5f20822859bb8bf8","5f20822859bb8bf8"]]}
 }
