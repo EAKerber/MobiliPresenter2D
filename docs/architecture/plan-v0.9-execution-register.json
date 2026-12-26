@@ -1730,8 +1730,8 @@
           "detail": "Local regression reproduced truthy non-boolean redemption responses; the guard now requires true. Thirty access and MD-002 tests passed. Hosted Identity and database behavior remain unverified."
         },
         {
-          "source": "tests/public-cutover-contract.cjs; .github/workflows/public-routing-before-clerk.yml",
-          "sha": "ef3ea218df296de2a09f2a459b01220e61e0d066",
+          "source": "tests/ci/public-routing-trigger-contract.test.cjs; .github/workflows/public-routing-before-clerk.yml",
+          "sha": "07f24fc5693f1660c66f8f110811da728632f945",
           "detail": "The public routing source-to-trigger assertion is exercised by the existing workflow. This is one scoped contract mapping, not full workflow coverage."
         }
       ],
@@ -1966,8 +1966,8 @@
           "detail": "The advisory impact map now includes the shared hierarchy defaults for the existing Admin, Buyer, Configurator and Viewer contracts. A targeted local check verified selection and four workflow trigger paths. Required workflows remain independent."
         },
         {
-          "source": ".github/workflows/public-routing-before-clerk.yml; tests/public-cutover-contract.cjs",
-          "sha": "ef3ea218df296de2a09f2a459b01220e61e0d066",
+          "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+          "sha": "07f24fc5693f1660c66f8f110811da728632f945",
           "detail": "Public routing now watches the enumerated local source dependencies on PR and main push. The existing static contract checks both trigger lists. The new assertion failed before the change; the contract, 83 related tests and local endpoint checks passed. Hosted browser remains main-PR-only."
         }
       ],
