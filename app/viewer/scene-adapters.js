@@ -97,8 +97,8 @@
       fallbackDescription.textContent = sceneCopy("fallbackDescription", "A composição completa da cozinha não pôde ser exibida.");
       fallback.append(fallbackIcon, fallbackStatus, fallbackDescription);
       function coverScene() {
-        [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; });
-        fallback.hidden = false;
+        if (stage.contains(document.activeElement) && document.activeElement !== stage) stage.focus({ preventScroll: true });
+        [base, layers, hotspots, frame].forEach((node) => { node.hidden = true; }); fallback.hidden = false;
         stage.tabIndex = -1; stage.dataset.sceneImageUnavailable = "true";
         stage.setAttribute("aria-label", sceneCopy("fallbackAccessibleLabel", "Cena da cozinha indisponível. A composição completa não pôde ser exibida."));
       }
