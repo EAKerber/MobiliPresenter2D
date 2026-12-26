@@ -242,6 +242,19 @@ test("generated-page drift fails closed in independent parallel isolated fixture
  await assert.rejects(access(manifest.root),{code:"ENOENT"},"the temporary fixture must be removed");
 });
 test("compiler rejects unsafe and out-of-scope sources in isolated fixtures",async()=>{
+ for(const [change,expected] of [
+  [config=>{config.routes[1].route="/";},/Unsafe or duplicate primary route/],
+  [config=>{config.routes[1].route="/admin/";},/Unsafe or duplicate primary route/],
+  [config=>{config.routes[1].source="../../app/admin.html";},/Unsafe primary page source/]
+ ]) {
+  await assertRejectedMutation("architecture/fragments/primary-header.routes.json",
+   async(target)=>{
+    const config=JSON.parse(await readFile(target,"utf8"));
+    change(config);
+    await writeFile(target,JSON.stringify(config,null,2)+"\n");
+   },expected);
+ }
+
  await assertRejectedMutation("architecture/fragments/primary-header.routes.json",
   async(target)=> {
    const config=JSON.parse(await readFile(target,"utf8"));
