@@ -31,6 +31,7 @@ on:
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify.toml'
       - 'tests/public-cutover-contract.cjs'
+      - 'tests/ci/public-routing-trigger-contract.test.cjs'
       - 'tests/public-module-projection.test.cjs'
       - 'tests/public-pages-smoke.cjs'
       - 'app/tools/test-public-modules-endpoint.js'
@@ -65,6 +66,7 @@ on:
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify.toml'
       - 'tests/public-cutover-contract.cjs'
+      - 'tests/ci/public-routing-trigger-contract.test.cjs'
       - 'tests/public-module-projection.test.cjs'
       - 'app/tools/test-public-modules-endpoint.js'
       - '.github/workflows/public-routing-before-clerk.yml'
@@ -83,6 +85,8 @@ jobs:
           node-version: '22'
       - name: Root/config routing invariants
         run: node tests/public-cutover-contract.cjs
+      - name: Verify routing input trigger coverage
+        run: node --test tests/ci/public-routing-trigger-contract.test.cjs
       - name: Syntax-check hosted public smoke source
         run: node --check tests/public-pages-smoke.cjs
       - name: Public allowlist / no leak tests

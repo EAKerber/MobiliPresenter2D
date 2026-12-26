@@ -51,20 +51,3 @@ assert.match(workflow, /M2D_PUBLIC_CAPTURE_REVIEW:.*\[visual-review\]/);
 assert.ok(workflow.includes("name: Upload requested browser screenshots"));
 assert.ok(workflow.includes("!cancelled() && contains(github.event.pull_request.body"));
 console.log("CP-PUBLIC-04a static route, public interim boundaries, no preview seed: PASS");
-
-// The static and hosted checks must react to their actual local inputs.
-const routingInputs = [
-  "app/core/administration-v5.js", "app/core/configuration.js", "app/core/flow-model.js",
-  "app/core/hierarchy-administration.js", "app/core/item-capabilities.js", "app/core/layout-profiles.js",
-  "app/core/presentation-contract.js", "app/core/pricing-contract.js", "app/core/published-configuration.js",
-  "app/core/ui-copy.js", "app/data/configurator-settings.js", "app/data/hierarchy-defaults.js",
-  "app/data/mock-price-book.js", "app/data/presentation-policy-defaults.js", "netlify/functions/configuration.mjs",
-];
-for (const event of ["pull_request", "push"]) {
-  const section = workflow.split(`  ${event}:`)[1]?.split(/\n  [a-z_]+:/)[0];
-  assert(section, `missing ${event} routing trigger`);
-  for (const input of routingInputs) {
-    assert(section.includes(`      - '${input}'`), `${event} must watch ${input}`);
-  }
-}
-assert(workflow.includes("run: node tests/public-cutover-contract.cjs"), "routing contract must execute");
