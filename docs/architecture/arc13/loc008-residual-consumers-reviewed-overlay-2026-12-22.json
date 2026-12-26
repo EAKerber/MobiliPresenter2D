@@ -14,12 +14,12 @@
   },
   "pinnedSources": {
     "app/access/access.js": {
-      "gitBlob": "05c2051af0ee33d52a1b54af7407dae736e3cee2",
-      "sha256": "ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf"
+      "gitBlob": "a16c0bf50b606aeb614f4581315a192c10327bca",
+      "sha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"
     },
     "app/access/index.html": {
-      "gitBlob": "855da0f671d6176b7a209645ea30b2b2b55efec5",
-      "sha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501"
+      "gitBlob": "9df7f423f4969127a6d93572bb178e1b23bcb817",
+      "sha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b"
     },
     "app/access/manage.html": {
       "gitBlob": "6028ded2b00d8c001d10b82368d5d3c6bec640e7",
@@ -119,17 +119,17 @@
   },
   "items": [
     {"id":"08761ebb024f2e01","expected":{"source":"app/access/static-copy.js","sourceSha256":"9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.accessCopy, element.textContent)","owner":"access","routeConsumers":["/access/","/access/manage"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The access binding resolves only declared interface copy keys into textContent. Markup supplies the no-script fallback; no user or service data is translated."}},
-    {"id":"4667af921413d3d8","expected":{"source":"app/access/access.js","sourceSha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf","line":14,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"459f423d0a52a10d","expected":{"source":"app/access/access.js","sourceSha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf","line":18,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"56a3f12eb91d4769","expected":{"source":"app/access/access.js","sourceSha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf","line":23,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"b50d1c5548bddd2a","expected":{"source":"app/access/access.js","sourceSha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf","line":35,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"4271c0803ae0af62","expected":{"source":"app/access/access.js","sourceSha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf","line":39,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
-    {"id":"b052a0a7622c179c","expected":{"source":"app/access/access.js","sourceSha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf","line":54,"column":5,"sink":"property:textContent","expression":"interrupted\n      ? copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")\n      : copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"4667af921413d3d8","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":14,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"459f423d0a52a10d","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":18,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"56a3f12eb91d4769","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":23,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"b50d1c5548bddd2a","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":35,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"4271c0803ae0af62","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":39,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"b052a0a7622c179c","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":54,"column":5,"sink":"property:textContent","expression":"interrupted\n      ? copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")\n      : copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
     {
       "id": "c4e91fdb9f8072e8",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 9,
         "column": 60,
         "sink": "text:title",
@@ -149,7 +149,7 @@
       "id": "727ad39e5ab4a76f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 27,
         "column": 5,
         "sink": "attribute:aria-label",
@@ -169,7 +169,7 @@
       "id": "a0196fdae598b55e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 27,
         "column": 84,
         "sink": "attribute:alt",
@@ -189,7 +189,7 @@
       "id": "817e8baf3822e0a1",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 27,
         "column": 373,
         "sink": "text:span",
@@ -209,7 +209,7 @@
       "id": "40e14d369bcd0cc4",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -229,7 +229,7 @@
       "id": "1df748b1fe674c8c",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 29,
         "column": 7,
         "sink": "attribute:aria-controls",
@@ -249,7 +249,7 @@
       "id": "aa27a2f3eeb9df5e",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 30,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -269,7 +269,7 @@
       "id": "5143df91c1b29266",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 34,
         "column": 110,
         "sink": "text:button",
@@ -289,7 +289,7 @@
       "id": "1f7db2973a385a44",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 40,
         "column": 24,
         "sink": "text:p",
@@ -309,7 +309,7 @@
       "id": "b02f475574d6b8ad",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 41,
         "column": 61,
         "sink": "text:h1",
@@ -329,7 +329,7 @@
       "id": "6e05c0bb9bb8e87f",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 42,
         "column": 58,
         "sink": "text:p",
@@ -349,7 +349,7 @@
       "id": "4ffefe7f65b7aeda",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 43,
         "column": 105,
         "sink": "text:button",
@@ -369,7 +369,7 @@
       "id": "c928e4cab28b51b7",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 44,
         "column": 111,
         "sink": "text:p",
@@ -389,7 +389,7 @@
       "id": "9fa1cb10106af820",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 45,
         "column": 76,
         "sink": "text:p",
@@ -409,7 +409,7 @@
       "id": "7e3e101ca9dcca77",
       "expected": {
         "source": "app/access/index.html",
-        "sourceSha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
         "line": 46,
         "column": 79,
         "sink": "text:a",
@@ -3528,6 +3528,8 @@
     }
   ,
     {"source":"app/config/index.html","previous":{"gitBlob":"5ab47fea47e49ad9ec5f35aef42565f2a235c6c8","sha256":"a06a503cc80ac726ec79d7efff4c7c3930449598ab28a4c27fec12353e534977"},"current":{"gitBlob":"853e555c4a10603ad1fb4876dbc64fd896f6579b","sha256":"ea8f927edd43c24ddf3681f8e01eb4f12c4e800d5a177a011f4510cf25554c1e"},"selectedCount":65,"scope":"Exact ordered sink, expression, owner and route identities revalidated after startup fail-closed guard; interface copy unchanged.","mappedIds":[["946cdaee2a2cdeac","946cdaee2a2cdeac"],["74408301be7ae582","74408301be7ae582"],["9d663e3db8de55c1","9d663e3db8de55c1"],["f54d957b0d57a950","f54d957b0d57a950"],["98179b45d24f407c","98179b45d24f407c"],["2154c5da986226f6","2154c5da986226f6"],["650759ade46d5f71","650759ade46d5f71"],["69313a5b7a7ca498","69313a5b7a7ca498"],["a8698879e2f95eb6","a8698879e2f95eb6"],["5c12baa1e23e97cb","5c12baa1e23e97cb"],["acfee075bd630752","acfee075bd630752"],["6866f78fbda41c6c","6866f78fbda41c6c"],["3060327ed792dc9e","3060327ed792dc9e"],["bbf3d1d9cd20bc4d","bbf3d1d9cd20bc4d"],["05061c946eefcc84","05061c946eefcc84"],["21be9c1d5bb2386f","21be9c1d5bb2386f"],["8ea37a517afd089e","8ea37a517afd089e"],["cd6f37f23372720c","cd6f37f23372720c"],["d4388c3d2848b65b","d4388c3d2848b65b"],["fbe53cb807d95204","fbe53cb807d95204"],["73d9ed7283c4db20","73d9ed7283c4db20"],["1e06fe1f04700cda","1e06fe1f04700cda"],["6ed4a21ee0fb6e7c","6ed4a21ee0fb6e7c"],["e32a4d0aa56df408","e32a4d0aa56df408"],["46236e8a5596ed49","46236e8a5596ed49"],["eb5d27117cde542b","eb5d27117cde542b"],["17df91f8ce1fa1ad","17df91f8ce1fa1ad"],["18b47c82dcbab577","18b47c82dcbab577"],["5544e7b73c6d6aee","5544e7b73c6d6aee"],["744ba04b3d95b723","744ba04b3d95b723"],["2733fcdee77a5994","2733fcdee77a5994"],["75eb03ebc9a9e4a9","75eb03ebc9a9e4a9"],["6ce65b4081f9ab3b","6ce65b4081f9ab3b"],["b1adfbf473a796f9","b1adfbf473a796f9"],["82ea5ca2d076107a","82ea5ca2d076107a"],["0a96037cfd136bd9","0a96037cfd136bd9"],["53b95a8bceb20031","53b95a8bceb20031"],["49b0a2bd8281b341","49b0a2bd8281b341"],["45021e89c0c1e8c3","45021e89c0c1e8c3"],["0093336311c04ee3","0093336311c04ee3"],["4fd1989cad629426","4fd1989cad629426"],["d8f6fde234206278","d8f6fde234206278"],["b9ee161a3a96ed19","b9ee161a3a96ed19"],["6d5cd4c3e48723c3","6d5cd4c3e48723c3"],["9423b23a15bed56c","9423b23a15bed56c"],["480ab66a76985903","480ab66a76985903"],["001f8fbd43b771e9","001f8fbd43b771e9"],["ff809889df7d6430","ff809889df7d6430"],["d988b9fb7fab2a3f","d988b9fb7fab2a3f"],["e39f527a02301a80","e39f527a02301a80"],["a08dcd9d45a45693","a08dcd9d45a45693"],["60804b3bae4ca359","60804b3bae4ca359"],["89d35b8e3509dc3c","89d35b8e3509dc3c"],["f2d937179f0a394d","f2d937179f0a394d"],["fecc8f8de44210f7","fecc8f8de44210f7"],["e30b396415a69377","e30b396415a69377"],["1ec1d207bfd37f20","1ec1d207bfd37f20"],["bf8321fc9d97ad81","bf8321fc9d97ad81"],["99991b385af744fa","99991b385af744fa"],["85c9e5b339aa5b1e","85c9e5b339aa5b1e"],["bf5eb5dba0b2bb25","bf5eb5dba0b2bb25"],["4791c91963753367","4791c91963753367"],["3a5dc58eebb5fe6f","3a5dc58eebb5fe6f"],["e7debbf9381fd3d4","e7debbf9381fd3d4"],["5bc05a32dd4d43aa","5bc05a32dd4d43aa"]]}
-  ,{"source":"app/access/manage.js","previous":{"gitBlob":"60bbde22c71f56ba0e265f42541473610242f9be","sha256":"f3c8dfe1bd163d3cd48d61d6005efbfa635b1891942c20ce643fe6b5561b12de"},"current":{"gitBlob":"861242ebba68f568210f6e7848b569fdf9fd0cc5","sha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67"},"selectedCount":15,"scope":"Access response validation and cache identity changed. Exact ordered sink expressions, owners and routes are unchanged."},{"source":"app/access/manage.html","previous":{"gitBlob":"eb8a42f3a2904025af7fe386209b381f65249736","sha256":"ce5e954041e9c46cc60dda1f8f3843afaf56361bb6576a39060241612e806262"},"current":{"gitBlob":"6028ded2b00d8c001d10b82368d5d3c6bec640e7","sha256":"0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb"},"selectedCount":23,"scope":"Access response validation and cache identity changed. Exact ordered sink expressions, owners and routes are unchanged."}],
+  ,{"source":"app/access/manage.js","previous":{"gitBlob":"60bbde22c71f56ba0e265f42541473610242f9be","sha256":"f3c8dfe1bd163d3cd48d61d6005efbfa635b1891942c20ce643fe6b5561b12de"},"current":{"gitBlob":"861242ebba68f568210f6e7848b569fdf9fd0cc5","sha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67"},"selectedCount":15,"scope":"Access response validation and cache identity changed. Exact ordered sink expressions, owners and routes are unchanged."},{"source":"app/access/manage.html","previous":{"gitBlob":"eb8a42f3a2904025af7fe386209b381f65249736","sha256":"ce5e954041e9c46cc60dda1f8f3843afaf56361bb6576a39060241612e806262"},"current":{"gitBlob":"6028ded2b00d8c001d10b82368d5d3c6bec640e7","sha256":"0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb"},"selectedCount":23,"scope":"Access response validation and cache identity changed. Exact ordered sink expressions, owners and routes are unchanged."},
+    {"source":"app/access/access.js","previous":{"gitBlob":"05c2051af0ee33d52a1b54af7407dae736e3cee2","sha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf"},"current":{"gitBlob":"a16c0bf50b606aeb614f4581315a192c10327bca","sha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"},"selectedCount":6,"scope":"Access redemption requires boolean success. Cache key and response guard preserve reviewed UI sink expressions and locations."},
+    {"source":"app/access/index.html","previous":{"gitBlob":"855da0f671d6176b7a209645ea30b2b2b55efec5","sha256":"36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501"},"current":{"gitBlob":"9df7f423f4969127a6d93572bb178e1b23bcb817","sha256":"9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b"},"selectedCount":15,"scope":"Access redemption requires boolean success. Cache key and response guard preserve reviewed UI sink expressions and locations."}],
   "revisionProvenance": {"previousSource":{"gitBlob":"7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e","sha256":"072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"},"method":"Exact unchanged source-line and sink expression mapping; original review remains pinned above.","mappedIds":[["70f666456fab7344","45e4bac0fb62688f"],["129f339030361ab1","525f5acb55adf321"],["2bea26aaf6503c9e","2a54540ec543504d"],["43d5a072bb74d9c1","e66821513fd4629e"],["19906b27654fd009","8110c94344caf823"],["6e75a32c477e465b","e6c7ed5e2a26b58c"]],"retired":[{"id":"f4189ec83293ca1a","reason":"Removed association with shared status; replaced by field-specific error description.","previousDisposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"An internal element relationship or attribute reference. Preserve the exact identifier. Consumer in app/admin/admin.js."}}]}
 }
