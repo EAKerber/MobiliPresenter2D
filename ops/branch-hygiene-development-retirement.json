@@ -2,18 +2,34 @@
   "schemaVersion": "BranchHygieneSeries 0.1",
   "approvedRetirement": true,
   "controlBranch": "development",
-  "seriesId": "identical-head-1094-20261223",
+  "seriesId": "verified-squashes-20261226",
   "waves": [
     {
       "id": "batch-1",
       "branches": [
         {
+          "branch": "codex/v09-readback-hygiene-receipt-20261222",
+          "sha": "c78077d96c1cb32635429c0caf372f2cdb3938ac",
           "squashMerge": {
-            "pullRequest": 1094,
-            "mergeCommit": "ec557cc40c4ff3406d524a173e936eba04a2d033"
-          },
-          "branch": "codex/v09-ds04-close-20261221",
-          "sha": "27a8edd38a49f3bca22c0b7edb169b5763030fe2"
+            "pullRequest": 1266,
+            "mergeCommit": "7af89a5e0f8b635c0270d97c6084a510c9c66066"
+          }
+        },
+        {
+          "branch": "codex/v09-development-nav-contract-20261222",
+          "sha": "262f8f86aafbe0fbc700de422f5e21271e72455f",
+          "squashMerge": {
+            "pullRequest": 1268,
+            "mergeCommit": "b5025f566b3fe05da84488d01924022aaba8b928"
+          }
+        },
+        {
+          "branch": "codex/dom010-current-hosted-validation-20261222",
+          "sha": "acf7a2badfad9dd85587cab643c773d91f593124",
+          "squashMerge": {
+            "pullRequest": 1283,
+            "mergeCommit": "16f5bb2b744b9da6dd5d479f447207d848ce98ee"
+          }
         }
       ]
     }
