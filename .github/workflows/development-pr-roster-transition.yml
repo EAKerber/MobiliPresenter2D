@@ -10,6 +10,9 @@ on:
       - 'tests/test_development_pr_roster_transition.py'
       - 'tests/test_development_cp_public_lineage.py'
       - 'tests/test_development_cp_public_prs_175_180.py'
+      - 'tests/public-module-projection.test.cjs'
+      - 'app/tools/test-public-modules-endpoint.js'
+      - 'app/viewer/scene-adapters.test.mjs'
       - '.github/workflows/development-pr-roster-transition.yml'
   pull_request:
     branches: [development]
@@ -18,6 +21,9 @@ on:
       - 'tests/test_development_pr_roster_transition.py'
       - 'tests/test_development_cp_public_lineage.py'
       - 'tests/test_development_cp_public_prs_175_180.py'
+      - 'tests/public-module-projection.test.cjs'
+      - 'app/tools/test-public-modules-endpoint.js'
+      - 'app/viewer/scene-adapters.test.mjs'
       - '.github/workflows/development-pr-roster-transition.yml'
   workflow_dispatch:
 permissions:

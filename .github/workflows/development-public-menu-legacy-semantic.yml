@@ -6,12 +6,16 @@ on:
     branches: [development]
     paths:
       - 'tools/development_public_menu_semantic_audit.py'
+      - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/public-cutover-contract.cjs'
       - '.github/workflows/development-public-menu-legacy-semantic.yml'
   push:
     branches:
       - development
     paths:
       - 'tools/development_public_menu_semantic_audit.py'
+      - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/public-cutover-contract.cjs'
       - '.github/workflows/development-public-menu-legacy-semantic.yml'
   workflow_dispatch:
 
