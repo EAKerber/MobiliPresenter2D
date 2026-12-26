@@ -3700,6 +3700,11 @@
           "source": "Product PR #1200; development readback",
           "sha": "2345cf201b0f714c6ba0df1393beda825c585904",
           "detail": "O contrato de matiz e contraste passou localmente e na PR #1200. A \u00e1rvore de development coincide com o candidato validado. Demais contextos permanecem em revis\u00e3o."
+        },
+        {
+          "source": "tests/ui-theme-browser.cjs",
+          "sha": "abe270f32d7bfc071c9b32911c45e204ead71c2b",
+          "detail": "R05: scoped module card styles preserve configurator hover and selection and editorial surfaces in both themes. Local Chromium theme suite passed; visual approval and hosted gates remain separate."
         }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
@@ -7435,7 +7440,12 @@
           "sha": "fca9f5543dccc6c8bfb825c9d917e24da83d644b",
           "detail": "Os t\u00edtulos M\u00f3dulos e Servi\u00e7os do Configurador usam chaves do cat\u00e1logo pt-BR e preservam o HTML inicial. Cobertura limitada a estes t\u00edtulos."
         },
-        {"source":"scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs; architecture/generated/primary-pages.manifest.json","sha":"d659faee3f554a98667b687439abb58e3548a831","detail":"A lista de paginas primarias deriva da configuracao existente, com limites de rota e destino. O Viewer continua independente. Compilacao e verificacoes locais preservaram os quatro HTMLs; testes isolados rejeitam duplicatas e caminhos indevidos. Integracao e publicacao ainda dependem do candidato."}
+        {"source":"scripts/compile-primary-pages.mjs; tests/arc03c-source-authority.test.mjs; architecture/generated/primary-pages.manifest.json","sha":"d659faee3f554a98667b687439abb58e3548a831","detail":"A lista de paginas primarias deriva da configuracao existente, com limites de rota e destino. O Viewer continua independente. Compilacao e verificacoes locais preservaram os quatro HTMLs; testes isolados rejeitam duplicatas e caminhos indevidos. Integracao e publicacao ainda dependem do candidato."},
+        {
+          "source": "tests/arc03c-source-authority.test.mjs",
+          "sha": "7eb40085bd00f9a5aedec2ae309212c42df59f37",
+          "detail": "R10: shared stylesheet URLs are consistent across public and private shells; source authority and compiler checks passed locally. No change to localization completion or hosted approval."
+        }
       ],
       "nextAction": "Manter a cobertura deste recorte e continuar a revis\u00e3o dos demais consumidores e da homologa\u00e7\u00e3o pendente."
     },

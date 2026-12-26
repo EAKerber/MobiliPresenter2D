@@ -21,19 +21,45 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-    "scope": "Preserve primary page authority and safe route validation after compiler deduplication.",
+    "scope": "Unify shared stylesheet cache keys and scope module card styles to their consumers.",
     "previousPins": {
-      "scripts/compile-primary-pages.mjs": "8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea",
-      "tests/arc03c-source-authority.test.mjs": "d7fa123ee193d59ab60c61864697f87b720dec5a",
-      "architecture/generated/primary-pages.manifest.json": "e1c3f90ef484f43474a75275f1adfaf63751c9a9"
+      "app/config/index.html": "eca910cc6924939325d9b772bd5595f400ea4365",
+      "app/viewer/index.html": "5a53a030f56a83475254971562895b255c600190",
+      "app/ui-theme.css": "d03573134d1547618900de745f407eed35d07ec8",
+      "architecture/pages/root.page.html": "b460cf46b5ebe12e9bffdeafbb0dc9494384226b",
+      "architecture/pages/about.page.html": "503f9be696f2e94502e60b241fb4db6ed70df2f8",
+      "architecture/pages/how-it-works.page.html": "ecb7dab839a362e6e5ca4282fcb8a753ee6d5946",
+      "architecture/pages/viewer.page.html": "bd2f7e72c6ff488c47e42b0449f58bacca4c42f5",
+      "app/index.html": "3d0ca48972fea116c27295a30f788649704b4125",
+      "app/about/index.html": "01af87e16f5255f2a74c895964ef4ed79c221e62",
+      "app/how-it-works/index.html": "9f56360eb31f3029ad889e662863b72fd901b506",
+      "tests/arc03c-source-authority.test.mjs": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2",
+      "app/admin.html": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
+      "tests/ui-theme-browser.cjs": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3",
+      "architecture/generated/primary-pages.manifest.json": "20723cc69635817d4aa7d147323e66ceebbcd950",
+      "app/access/index.html": "386fadd489304051de501a8e327ca6f371fa7b0d",
+      "app/access/manage.html": "4489870cd844537990815a89ff88e49fabe255e9"
     },
     "currentPins": {
-      "scripts/compile-primary-pages.mjs": "d659faee3f554a98667b687439abb58e3548a831",
-      "tests/arc03c-source-authority.test.mjs": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2",
-      "architecture/generated/primary-pages.manifest.json": "20723cc69635817d4aa7d147323e66ceebbcd950"
+      "app/config/index.html": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8",
+      "app/viewer/index.html": "0e46b7d432d3956705e82387893046689db61ba5",
+      "app/ui-theme.css": "3782465d7743b3ec9505099a256f9f88ddd36740",
+      "architecture/pages/root.page.html": "fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33",
+      "architecture/pages/about.page.html": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac",
+      "architecture/pages/how-it-works.page.html": "60474eee10f22db573c95121de7c74716a13af3e",
+      "architecture/pages/viewer.page.html": "a1f6d40a469ac8962c09e72e08c88ca9b91e903b",
+      "app/index.html": "b72028950237c93d5a3095d03b82699b41606ea8",
+      "app/about/index.html": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee",
+      "app/how-it-works/index.html": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7",
+      "tests/arc03c-source-authority.test.mjs": "7eb40085bd00f9a5aedec2ae309212c42df59f37",
+      "app/admin.html": "47a92517450ee85ff5c41e07e49e27b7fdb05df5",
+      "tests/ui-theme-browser.cjs": "abe270f32d7bfc071c9b32911c45e204ead71c2b",
+      "architecture/generated/primary-pages.manifest.json": "dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d",
+      "app/access/index.html": "855da0f671d6176b7a209645ea30b2b2b55efec5",
+      "app/access/manage.html": "eb8a42f3a2904025af7fe386209b381f65249736"
     },
-    "sourceCommit": "177f3eff4b757237b80c67b6c0e8dbf3a619dc13",
-    "validation": "Local compiler equivalence and isolated unsafe route/source cases passed; integration remains separate."
+    "sourceCommit": "ad1963031d6107eb70f88be6ae5ba8f734eb9a34",
+    "validation": "Local shared URL, compiler, scoped card browser and source authority checks passed; hosted verification remains separate."
   },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -119,11 +145,11 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         }
       ],
       "tests": [
@@ -165,7 +191,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+            "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -204,7 +230,7 @@
           "id": "ARC-01-viewer",
           "consumer": {
             "path": "app/viewer/index.html",
-            "blobSha": "5a53a030f56a83475254971562895b255c600190"
+            "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
           },
           "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
           "adapter": {
@@ -256,7 +282,7 @@
       "sources": [
         {
           "path": "app/ui-theme.css",
-          "blobSha": "d03573134d1547618900de745f407eed35d07ec8"
+          "blobSha": "3782465d7743b3ec9505099a256f9f88ddd36740"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -313,59 +339,59 @@
         },
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "b460cf46b5ebe12e9bffdeafbb0dc9494384226b"
+          "blobSha": "fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33"
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "503f9be696f2e94502e60b241fb4db6ed70df2f8"
+          "blobSha": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "ecb7dab839a362e6e5ca4282fcb8a753ee6d5946"
+          "blobSha": "60474eee10f22db573c95121de7c74716a13af3e"
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "bd2f7e72c6ff488c47e42b0449f58bacca4c42f5"
+          "blobSha": "a1f6d40a469ac8962c09e72e08c88ca9b91e903b"
         },
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         }
       ],
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         }
       ],
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
+          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -402,15 +428,15 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/landing/landing.css",
@@ -420,15 +446,15 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         }
       ],
       "tests": [
@@ -481,11 +507,11 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         }
       ],
       "tests": [
@@ -542,7 +568,7 @@
       "consumers": [
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/viewer/scene-adapters.js",
@@ -589,15 +615,15 @@
       "sources": [
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "b460cf46b5ebe12e9bffdeafbb0dc9494384226b"
+          "blobSha": "fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33"
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "503f9be696f2e94502e60b241fb4db6ed70df2f8"
+          "blobSha": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "ecb7dab839a362e6e5ca4282fcb8a753ee6d5946"
+          "blobSha": "60474eee10f22db573c95121de7c74716a13af3e"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -605,11 +631,11 @@
         },
         {
           "path": "architecture/pages/viewer.page.html",
-          "blobSha": "bd2f7e72c6ff488c47e42b0449f58bacca4c42f5"
+          "blobSha": "a1f6d40a469ac8962c09e72e08c88ca9b91e903b"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         },
         {
           "path": "app/app.js",
@@ -623,29 +649,29 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         }
       ],
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
+          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -678,7 +704,7 @@
         },
         {
           "path": "app/ui-theme.css",
-          "blobSha": "d03573134d1547618900de745f407eed35d07ec8"
+          "blobSha": "3782465d7743b3ec9505099a256f9f88ddd36740"
         },
         {
           "path": "app/core/scene-component.css",
@@ -692,33 +718,33 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532"
+          "blobSha": "47a92517450ee85ff5c41e07e49e27b7fdb05df5"
         }
       ],
       "tests": [
         {
           "path": "tests/ui-theme-browser.cjs",
-          "blobSha": "cd02a0d6bec4ecb4f42a7b90dfa5a64aea9772d3"
+          "blobSha": "abe270f32d7bfc071c9b32911c45e204ead71c2b"
         },
         {
           "path": "tests/ui-theme-contract.cjs",
@@ -769,23 +795,23 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         }
       ],
       "tests": [
@@ -820,7 +846,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "20723cc69635817d4aa7d147323e66ceebbcd950"
+          "blobSha": "dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -836,35 +862,35 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         }
       ],
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         }
       ],
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
+          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -947,15 +973,15 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532"
+          "blobSha": "47a92517450ee85ff5c41e07e49e27b7fdb05df5"
         }
       ],
       "tests": [
@@ -1115,7 +1141,7 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532"
+          "blobSha": "47a92517450ee85ff5c41e07e49e27b7fdb05df5"
         },
         {
           "path": "app/admin/admin.js",
@@ -1123,15 +1149,15 @@
         },
         {
           "path": "app/access/index.html",
-          "blobSha": "386fadd489304051de501a8e327ca6f371fa7b0d"
+          "blobSha": "855da0f671d6176b7a209645ea30b2b2b55efec5"
         },
         {
           "path": "app/access/manage.html",
-          "blobSha": "4489870cd844537990815a89ff88e49fabe255e9"
+          "blobSha": "eb8a42f3a2904025af7fe386209b381f65249736"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         }
       ],
       "tests": [
@@ -1275,27 +1301,27 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "3d0ca48972fea116c27295a30f788649704b4125"
+          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "01af87e16f5255f2a74c895964ef4ed79c221e62"
+          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "9f56360eb31f3029ad889e662863b72fd901b506"
+          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
         },
         {
           "path": "app/viewer/index.html",
-          "blobSha": "5a53a030f56a83475254971562895b255c600190"
+          "blobSha": "0e46b7d432d3956705e82387893046689db61ba5"
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "eca910cc6924939325d9b772bd5595f400ea4365"
+          "blobSha": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8"
         },
         {
           "path": "app/admin.html",
-          "blobSha": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532"
+          "blobSha": "47a92517450ee85ff5c41e07e49e27b7fdb05df5"
         },
         {
           "path": "app/admin/admin.js",
@@ -1309,7 +1335,7 @@
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "64ca75829ed97c9f67d3125fc777059f3ed4a8d2"
+          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
         }
       ],
       "workflows": [
@@ -1360,7 +1386,7 @@
       "consumers": [
         {
           "path": "app/ui-theme.css",
-          "blobSha": "d03573134d1547618900de745f407eed35d07ec8"
+          "blobSha": "3782465d7743b3ec9505099a256f9f88ddd36740"
         },
         {
           "path": "app/styles.css",
@@ -2038,6 +2064,7 @@
       "validation": "Access recovery unit tests, page compilation and ARC-13 occurrence validation pass locally. Hosted browser validation remains separate."
     },
     {"scope":"Preserve exact source-to-consumer links after the Configurator count copy change.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"e4f95e9f99e34d8975d9afa854346cf2c95a6f3b"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"sourceCommit":"277505e97b22eb83e36c9f14430d23bdc536e8f7","validation":"All previously indexed consumer links retain their classifications and route ownership; copy and theme contracts pass."},
-    {"scope":"Preserve source and consumer pins for Configurator count, allocation and dependency notices.","previousPins":{"app/app.js":"0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049","app/config/index.html":"7db6344408b2b9d6d325f783a16e2112ade59e2e","app/core/ui-copy.js":"c912cd06118c40fcf5eea0845a248477011a2abb","architecture/generated/primary-pages.manifest.json":"1cadb4a4fd6f422ed02630331585a0a9498ad324","tests/flow-layout-browser.cjs":"9f3be53487a748ad494602906fd12093eca2f13f","tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"currentPins":{"app/app.js":"0f25545bfabb3f2255c3cb4ecadd0902188e8b20","app/config/index.html":"eca910cc6924939325d9b772bd5595f400ea4365","app/core/ui-copy.js":"7dd43c20fe5f90a651e19e021437e55bf969fed5","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9","tests/flow-layout-browser.cjs":"36c311fdaee8fd391ee5e7966295083417c1f8c0","tools/arc13/scan-js-sinks.mjs":"4102f8c5065a95892cf4867695c0dbe288eb5d94"},"sourceCommit":"a8bdf6a5cfb3c3b17c0c95d8a9d0f47ad0bc2d77","validation":"Local copy, source mapping and page compilation checks pass; exact-head CI remains separate."}
+    {"scope":"Preserve source and consumer pins for Configurator count, allocation and dependency notices.","previousPins":{"app/app.js":"0da5f6d23e9fe62ed4239dbe2553d20c4aa3b049","app/config/index.html":"7db6344408b2b9d6d325f783a16e2112ade59e2e","app/core/ui-copy.js":"c912cd06118c40fcf5eea0845a248477011a2abb","architecture/generated/primary-pages.manifest.json":"1cadb4a4fd6f422ed02630331585a0a9498ad324","tests/flow-layout-browser.cjs":"9f3be53487a748ad494602906fd12093eca2f13f","tools/arc13/scan-js-sinks.mjs":"d5bbe3ad7cd4d1d95a038e4acf7ea34dc0506b86"},"currentPins":{"app/app.js":"0f25545bfabb3f2255c3cb4ecadd0902188e8b20","app/config/index.html":"eca910cc6924939325d9b772bd5595f400ea4365","app/core/ui-copy.js":"7dd43c20fe5f90a651e19e021437e55bf969fed5","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9","tests/flow-layout-browser.cjs":"36c311fdaee8fd391ee5e7966295083417c1f8c0","tools/arc13/scan-js-sinks.mjs":"4102f8c5065a95892cf4867695c0dbe288eb5d94"},"sourceCommit":"a8bdf6a5cfb3c3b17c0c95d8a9d0f47ad0bc2d77","validation":"Local copy, source mapping and page compilation checks pass; exact-head CI remains separate."},
+    {"scope":"Preserve primary page authority and safe route validation after compiler deduplication.","previousPins":{"scripts/compile-primary-pages.mjs":"8cfe54bf52e59a497f6ae3c71ac4470f0f34fdea","tests/arc03c-source-authority.test.mjs":"d7fa123ee193d59ab60c61864697f87b720dec5a","architecture/generated/primary-pages.manifest.json":"e1c3f90ef484f43474a75275f1adfaf63751c9a9"},"currentPins":{"scripts/compile-primary-pages.mjs":"d659faee3f554a98667b687439abb58e3548a831","tests/arc03c-source-authority.test.mjs":"64ca75829ed97c9f67d3125fc777059f3ed4a8d2","architecture/generated/primary-pages.manifest.json":"20723cc69635817d4aa7d147323e66ceebbcd950"},"sourceCommit":"177f3eff4b757237b80c67b6c0e8dbf3a619dc13","validation":"Local compiler equivalence and isolated unsafe route/source cases passed; integration remains separate."}
   ]
 }

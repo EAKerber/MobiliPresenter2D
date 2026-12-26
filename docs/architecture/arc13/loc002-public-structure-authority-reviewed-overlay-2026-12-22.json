@@ -14,20 +14,20 @@
   },
   "pinnedSources": {
     "app/about/index.html": {
-      "gitBlob": "01af87e16f5255f2a74c895964ef4ed79c221e62",
-      "sha256": "f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae"
+      "gitBlob": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee",
+      "sha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"
     },
     "app/how-it-works/index.html": {
-      "gitBlob": "9f56360eb31f3029ad889e662863b72fd901b506",
-      "sha256": "f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793"
+      "gitBlob": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7",
+      "sha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224"
     },
     "app/index.html": {
-      "gitBlob": "3d0ca48972fea116c27295a30f788649704b4125",
-      "sha256": "b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f"
+      "gitBlob": "b72028950237c93d5a3095d03b82699b41606ea8",
+      "sha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585"
     },
     "app/viewer/index.html": {
-      "gitBlob": "5a53a030f56a83475254971562895b255c600190",
-      "sha256": "e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb"
+      "gitBlob": "0e46b7d432d3956705e82387893046689db61ba5",
+      "sha256": "2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d"
     }
   },
   "taxonomy": [
@@ -44,100 +44,1963 @@
     "ui-visible": 20
   },
   "items": [
-    {"id":"818934853c30ed83","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":13,"column":725,"sink":"text:span","expression":"↗","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"adb0ff10ad06b63b","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":13,"column":737,"sink":"attribute:aria-controls","expression":"primaryNav","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"32c980308d2fbea5","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":15,"column":3,"sink":"attribute:aria-labelledby","expression":"about-title","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"cba0136d007859ed","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":19,"column":3,"sink":"attribute:aria-labelledby","expression":"origem-title","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"ef4e16ffad5c7a7e","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":20,"column":45,"sink":"text:span","expression":"01","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"f815efffca50eade","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":22,"column":3,"sink":"attribute:aria-labelledby","expression":"escala-title","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"a6488223e9857f0f","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":22,"column":102,"sink":"text:strong","expression":"200","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"The published production statistic and its plus suffix form editorial content. Rule: statistic."}},
-    {"id":"5b13de22e762e324","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":22,"column":111,"sink":"text:span","expression":"+","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"The published production statistic and its plus suffix form editorial content. Rule: statistic."}},
-    {"id":"a3f41bc4256f87e0","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":23,"column":3,"sink":"attribute:aria-labelledby","expression":"principio-title","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"590af6e23575c2bc","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":23,"column":133,"sink":"text:span","expression":"02","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"2abefa608db02e9a","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":24,"column":3,"sink":"attribute:aria-labelledby","expression":"casa-title","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"64816ae86f0fd3ba","expected":{"source":"app/about/index.html","sourceSha256":"f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae","line":24,"column":892,"sink":"text:span","expression":"→","owner":"about","routeConsumers":["/about/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"2947824dca642b66","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":22,"column":740,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"e4ba64bb855d6656","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":22,"column":752,"sink":"attribute:aria-controls","expression":"primaryNav","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"b386d0af3b62d516","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":25,"column":5,"sink":"attribute:aria-labelledby","expression":"heroTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"6d3985f791bb0cb2","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":31,"column":100,"sink":"text:span","expression":"↓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"61af1d3c384bba92","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":38,"column":5,"sink":"attribute:aria-labelledby","expression":"howVideoTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"0dd6bddc15a770ce","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":42,"column":5,"sink":"attribute:aria-labelledby","expression":"originTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"63eadc8054d5ddc8","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":46,"column":5,"sink":"attribute:aria-labelledby","expression":"foundationsTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"2ee696e5b1c6db28","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":48,"column":83,"sink":"text:span","expression":"01","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"563da105fd1b5c6f","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":48,"column":279,"sink":"text:span","expression":"＋","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"2c2017e040519878","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":49,"column":83,"sink":"text:span","expression":"02","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"0a5b8843d9b253db","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":49,"column":255,"sink":"text:span","expression":"＋","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"a9778e4878081eeb","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":50,"column":83,"sink":"text:span","expression":"03","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"60e7305d1b15e949","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":50,"column":257,"sink":"text:span","expression":"＋","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"c85e089596b1cee3","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":54,"column":5,"sink":"attribute:aria-labelledby","expression":"comparisonTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"beaa0c4c0a1359b2","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":65,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"d078af41a9a3a27d","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":66,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"f86eddf601d19733","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":67,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"8b104a4c0bf69d52","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":68,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"6e3a391d0b66e80b","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":69,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"751e2130b1072002","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":70,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"adfe36d6fcb04332","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":77,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"a4e16e6ff1c3be53","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":78,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"23d4e93d98a5fcca","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":79,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"95ae2d4a50e23118","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":80,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"529e87ec219fc098","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":81,"column":100,"sink":"text:span","expression":"?","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"091438210ed0d67e","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":82,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"978d242f280414f0","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":89,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"a61ba9eab1ea80a0","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":90,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"aa3d2ed77fdd7a36","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":91,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"1770ea073a1b1372","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":92,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"7671bf059a8b0c84","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":93,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"b7120fc6dfeafcf1","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":94,"column":100,"sink":"text:span","expression":"✓","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"a16f9f9f110ad7a4","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":100,"column":5,"sink":"attribute:aria-labelledby","expression":"studyTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"856d575372cb5dfd","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":104,"column":88,"sink":"text:span","expression":"＋","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"70c8d127bfa4e742","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":105,"column":91,"sink":"text:span","expression":"＋","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"a3739ecd72e6e372","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":106,"column":98,"sink":"text:span","expression":"＋","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"273287a8e4de2ef7","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":110,"column":5,"sink":"attribute:aria-labelledby","expression":"modulesTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"b66246ecb4943dd3","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":129,"column":5,"sink":"attribute:aria-labelledby","expression":"economyTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"d8d1136d2cf22ed4","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":136,"column":9,"sink":"attribute:aria-controls","expression":"economyDetail","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"1d7efcedb6863d12","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":136,"column":482,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"879ad4c751036168","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":137,"column":9,"sink":"attribute:aria-controls","expression":"economyDetail","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"f40b4a8c7458cd73","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":137,"column":506,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"eb826c143ead0edf","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":138,"column":9,"sink":"attribute:aria-controls","expression":"economyDetail","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"4fefe5d30580bf80","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":138,"column":483,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"7abbe48cc78c75ad","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":139,"column":9,"sink":"attribute:aria-controls","expression":"economyDetail","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"177ccfbb5396246b","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":139,"column":508,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"09184570f25b7f28","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":140,"column":9,"sink":"attribute:aria-controls","expression":"economyDetail","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"bd4a4e80319f2b15","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":140,"column":535,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"89fc30d0058b6ecf","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":141,"column":9,"sink":"attribute:aria-controls","expression":"economyDetail","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"28f643b7707b6ac4","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":141,"column":507,"sink":"text:span","expression":"↗","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"1e5cdb37e7b82630","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":147,"column":5,"sink":"attribute:aria-labelledby","expression":"stagedTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"0d54f89201eb83ee","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":154,"column":99,"sink":"text:span","expression":"01","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"f1ad174a09a79acb","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":155,"column":102,"sink":"text:span","expression":"02","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"2f9ee3f7be88e6fe","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":156,"column":99,"sink":"text:span","expression":"03","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"b9634f752578c3c2","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":157,"column":98,"sink":"text:span","expression":"04","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"2eb91bf7071ecec9","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":158,"column":102,"sink":"text:span","expression":"05","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"79ed725835f80dab","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":162,"column":5,"sink":"attribute:aria-labelledby","expression":"finishTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"146285e791919fe4","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":176,"column":5,"sink":"attribute:aria-labelledby","expression":"qualityTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"0796a900259d2257","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":184,"column":21,"sink":"text:span","expression":"01","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"22a52042e7d98b1a","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":185,"column":21,"sink":"text:span","expression":"02","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"bc15f5747b983efa","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":186,"column":21,"sink":"text:span","expression":"03","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"6a87977019f8af59","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":187,"column":21,"sink":"text:span","expression":"04","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"7d98aac950b311cd","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":204,"column":5,"sink":"attribute:aria-labelledby","expression":"processTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"395f42ec1a021f76","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":211,"column":282,"sink":"text:span","expression":"01","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"56211c4e829272ff","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":212,"column":265,"sink":"text:span","expression":"02","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"3f2b1dcf044e6f8c","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":213,"column":371,"sink":"text:span","expression":"03","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"2614f2d725374623","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":214,"column":257,"sink":"text:span","expression":"04","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"b8688bd20d661bc8","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":215,"column":281,"sink":"text:span","expression":"05","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"87cefe410244a394","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":216,"column":257,"sink":"text:span","expression":"06","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."}},
-    {"id":"57b02fd4bb10ea94","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":218,"column":7,"sink":"attribute:aria-labelledby","expression":"clarityTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"22692ad804ebaf30","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":231,"column":5,"sink":"attribute:aria-labelledby","expression":"closingTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"92620c9a533cf458","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":234,"column":410,"sink":"text:span","expression":"→","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"f9d97b17b38846b8","expected":{"source":"app/how-it-works/index.html","sourceSha256":"f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793","line":237,"column":7,"sink":"attribute:aria-labelledby","expression":"launchTitle","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"63456dacca4ac670","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":22,"column":746,"sink":"text:span","expression":"↗","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"8f1ed2474b92eb96","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":22,"column":758,"sink":"attribute:aria-controls","expression":"primaryNav","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"6b6a56a25b379769","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":25,"column":5,"sink":"attribute:aria-labelledby","expression":"heroTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"e1c42096f821eb39","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":32,"column":108,"sink":"text:span","expression":"→","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"0eecdf273dc51861","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":58,"column":5,"sink":"attribute:aria-labelledby","expression":"environmentsTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}},
-    {"id":"df91c4c4efbff383","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":63,"column":85,"sink":"text:button","expression":"←","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"fb46afca25fdf586","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":63,"column":242,"sink":"text:button","expression":"→","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"192a2aa0c3cd0242","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":68,"column":253,"sink":"text:span","expression":"→","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"2437b2875bf85784","expected":{"source":"app/index.html","sourceSha256":"b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f","line":72,"column":307,"sink":"text:span","expression":"→","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."}},
-    {"id":"7577644e133d8018","expected":{"source":"app/viewer/index.html","sourceSha256":"e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb","line":27,"column":7,"sink":"attribute:aria-controls","expression":"primaryNav","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."}}
+    {
+      "id": "818934853c30ed83",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 13,
+        "column": 725,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "adb0ff10ad06b63b",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 13,
+        "column": 737,
+        "sink": "attribute:aria-controls",
+        "expression": "primaryNav",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "32c980308d2fbea5",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 15,
+        "column": 3,
+        "sink": "attribute:aria-labelledby",
+        "expression": "about-title",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "cba0136d007859ed",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 19,
+        "column": 3,
+        "sink": "attribute:aria-labelledby",
+        "expression": "origem-title",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "ef4e16ffad5c7a7e",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 20,
+        "column": 45,
+        "sink": "text:span",
+        "expression": "01",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "f815efffca50eade",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 22,
+        "column": 3,
+        "sink": "attribute:aria-labelledby",
+        "expression": "escala-title",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "a6488223e9857f0f",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 22,
+        "column": 102,
+        "sink": "text:strong",
+        "expression": "200",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "The published production statistic and its plus suffix form editorial content. Rule: statistic."
+      }
+    },
+    {
+      "id": "5b13de22e762e324",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 22,
+        "column": 111,
+        "sink": "text:span",
+        "expression": "+",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "The published production statistic and its plus suffix form editorial content. Rule: statistic."
+      }
+    },
+    {
+      "id": "a3f41bc4256f87e0",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 23,
+        "column": 3,
+        "sink": "attribute:aria-labelledby",
+        "expression": "principio-title",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "590af6e23575c2bc",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 23,
+        "column": 133,
+        "sink": "text:span",
+        "expression": "02",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "2abefa608db02e9a",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 24,
+        "column": 3,
+        "sink": "attribute:aria-labelledby",
+        "expression": "casa-title",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "64816ae86f0fd3ba",
+      "expected": {
+        "source": "app/about/index.html",
+        "sourceSha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f",
+        "line": 24,
+        "column": 892,
+        "sink": "text:span",
+        "expression": "→",
+        "owner": "about",
+        "routeConsumers": [
+          "/about/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "2947824dca642b66",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 22,
+        "column": 740,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "e4ba64bb855d6656",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 22,
+        "column": 752,
+        "sink": "attribute:aria-controls",
+        "expression": "primaryNav",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "b386d0af3b62d516",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 25,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "heroTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "6d3985f791bb0cb2",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 31,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "↓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "61af1d3c384bba92",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 38,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "howVideoTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "0dd6bddc15a770ce",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 42,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "originTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "63eadc8054d5ddc8",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 46,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "foundationsTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "2ee696e5b1c6db28",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 48,
+        "column": 83,
+        "sink": "text:span",
+        "expression": "01",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "563da105fd1b5c6f",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 48,
+        "column": 279,
+        "sink": "text:span",
+        "expression": "＋",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "2c2017e040519878",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 49,
+        "column": 83,
+        "sink": "text:span",
+        "expression": "02",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "0a5b8843d9b253db",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 49,
+        "column": 255,
+        "sink": "text:span",
+        "expression": "＋",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "a9778e4878081eeb",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 50,
+        "column": 83,
+        "sink": "text:span",
+        "expression": "03",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "60e7305d1b15e949",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 50,
+        "column": 257,
+        "sink": "text:span",
+        "expression": "＋",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "c85e089596b1cee3",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 54,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "comparisonTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "beaa0c4c0a1359b2",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 65,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "d078af41a9a3a27d",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 66,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "f86eddf601d19733",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 67,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "8b104a4c0bf69d52",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 68,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "6e3a391d0b66e80b",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 69,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "751e2130b1072002",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 70,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "adfe36d6fcb04332",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 77,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "a4e16e6ff1c3be53",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 78,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "23d4e93d98a5fcca",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 79,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "95ae2d4a50e23118",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 80,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "529e87ec219fc098",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 81,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "?",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "091438210ed0d67e",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 82,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "978d242f280414f0",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 89,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "a61ba9eab1ea80a0",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 90,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "aa3d2ed77fdd7a36",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 91,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "1770ea073a1b1372",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 92,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "7671bf059a8b0c84",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 93,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "b7120fc6dfeafcf1",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 94,
+        "column": 100,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "a16f9f9f110ad7a4",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 100,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "studyTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "856d575372cb5dfd",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 104,
+        "column": 88,
+        "sink": "text:span",
+        "expression": "＋",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "70c8d127bfa4e742",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 105,
+        "column": 91,
+        "sink": "text:span",
+        "expression": "＋",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "a3739ecd72e6e372",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 106,
+        "column": 98,
+        "sink": "text:span",
+        "expression": "＋",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "273287a8e4de2ef7",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 110,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "modulesTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "b66246ecb4943dd3",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 129,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "economyTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "d8d1136d2cf22ed4",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 136,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "economyDetail",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "1d7efcedb6863d12",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 136,
+        "column": 482,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "879ad4c751036168",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 137,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "economyDetail",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "f40b4a8c7458cd73",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 137,
+        "column": 506,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "eb826c143ead0edf",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 138,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "economyDetail",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "4fefe5d30580bf80",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 138,
+        "column": 483,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "7abbe48cc78c75ad",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 139,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "economyDetail",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "177ccfbb5396246b",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 139,
+        "column": 508,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "09184570f25b7f28",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 140,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "economyDetail",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "bd4a4e80319f2b15",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 140,
+        "column": 535,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "89fc30d0058b6ecf",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 141,
+        "column": 9,
+        "sink": "attribute:aria-controls",
+        "expression": "economyDetail",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "28f643b7707b6ac4",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 141,
+        "column": 507,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "1e5cdb37e7b82630",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 147,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "stagedTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "0d54f89201eb83ee",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 154,
+        "column": 99,
+        "sink": "text:span",
+        "expression": "01",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "f1ad174a09a79acb",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 155,
+        "column": 102,
+        "sink": "text:span",
+        "expression": "02",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "2f9ee3f7be88e6fe",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 156,
+        "column": 99,
+        "sink": "text:span",
+        "expression": "03",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "b9634f752578c3c2",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 157,
+        "column": 98,
+        "sink": "text:span",
+        "expression": "04",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "2eb91bf7071ecec9",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 158,
+        "column": 102,
+        "sink": "text:span",
+        "expression": "05",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "79ed725835f80dab",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 162,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "finishTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "146285e791919fe4",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 176,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "qualityTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "0796a900259d2257",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 184,
+        "column": 21,
+        "sink": "text:span",
+        "expression": "01",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "22a52042e7d98b1a",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 185,
+        "column": 21,
+        "sink": "text:span",
+        "expression": "02",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "bc15f5747b983efa",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 186,
+        "column": 21,
+        "sink": "text:span",
+        "expression": "03",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "6a87977019f8af59",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 187,
+        "column": 21,
+        "sink": "text:span",
+        "expression": "04",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "7d98aac950b311cd",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 204,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "processTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "395f42ec1a021f76",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 211,
+        "column": 282,
+        "sink": "text:span",
+        "expression": "01",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "56211c4e829272ff",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 212,
+        "column": 265,
+        "sink": "text:span",
+        "expression": "02",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "3f2b1dcf044e6f8c",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 213,
+        "column": 371,
+        "sink": "text:span",
+        "expression": "03",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "2614f2d725374623",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 214,
+        "column": 257,
+        "sink": "text:span",
+        "expression": "04",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "b8688bd20d661bc8",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 215,
+        "column": 281,
+        "sink": "text:span",
+        "expression": "05",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "87cefe410244a394",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 216,
+        "column": 257,
+        "sink": "text:span",
+        "expression": "06",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed chapter or stage numbers identify the order of the public content. Rule: ordinals."
+      }
+    },
+    {
+      "id": "57b02fd4bb10ea94",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 218,
+        "column": 7,
+        "sink": "attribute:aria-labelledby",
+        "expression": "clarityTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "22692ad804ebaf30",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 231,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "closingTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "92620c9a533cf458",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 234,
+        "column": 410,
+        "sink": "text:span",
+        "expression": "→",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "f9d97b17b38846b8",
+      "expected": {
+        "source": "app/how-it-works/index.html",
+        "sourceSha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224",
+        "line": 237,
+        "column": 7,
+        "sink": "attribute:aria-labelledby",
+        "expression": "launchTitle",
+        "owner": "how-it-works",
+        "routeConsumers": [
+          "/how-it-works/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "63456dacca4ac670",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 22,
+        "column": 746,
+        "sink": "text:span",
+        "expression": "↗",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "8f1ed2474b92eb96",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 22,
+        "column": 758,
+        "sink": "attribute:aria-controls",
+        "expression": "primaryNav",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "6b6a56a25b379769",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 25,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "heroTitle",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "e1c42096f821eb39",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 32,
+        "column": 108,
+        "sink": "text:span",
+        "expression": "→",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "0eecdf273dc51861",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 58,
+        "column": 5,
+        "sink": "attribute:aria-labelledby",
+        "expression": "environmentsTitle",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    },
+    {
+      "id": "df91c4c4efbff383",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 63,
+        "column": 85,
+        "sink": "text:button",
+        "expression": "←",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "fb46afca25fdf586",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 63,
+        "column": 242,
+        "sink": "text:button",
+        "expression": "→",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "192a2aa0c3cd0242",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 68,
+        "column": 253,
+        "sink": "text:span",
+        "expression": "→",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "2437b2875bf85784",
+      "expected": {
+        "source": "app/index.html",
+        "sourceSha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585",
+        "line": 72,
+        "column": 307,
+        "sink": "text:span",
+        "expression": "→",
+        "owner": "landing",
+        "routeConsumers": [
+          "/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "Glyphs supplement visible text or an accessible control name and require no translation. Rule: symbols."
+      }
+    },
+    {
+      "id": "7577644e133d8018",
+      "expected": {
+        "source": "app/viewer/index.html",
+        "sourceSha256": "2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d",
+        "line": 27,
+        "column": 7,
+        "sink": "attribute:aria-controls",
+        "expression": "primaryNav",
+        "owner": "viewer",
+        "routeConsumers": [
+          "/viewer/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "ARIA relationships reference element IDs in the same document. Preserve these identifiers. Rule: references."
+      }
+    }
+  ],
+  "sourceRevalidations": [
+    {
+      "source": "app/index.html",
+      "previous": {
+        "gitBlob": "3d0ca48972fea116c27295a30f788649704b4125",
+        "sha256": "b463f17b1d7867beb079bc6d447e36680cd0af70e311c40e7764bb06e5e3c42f"
+      },
+      "current": {
+        "gitBlob": "b72028950237c93d5a3095d03b82699b41606ea8",
+        "sha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585"
+      },
+      "selectedCount": 9,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/about/index.html",
+      "previous": {
+        "gitBlob": "01af87e16f5255f2a74c895964ef4ed79c221e62",
+        "sha256": "f73bf977c0e3df7b2e9dba66be339211b1728ed47cd94389aad8e774a5f449ae"
+      },
+      "current": {
+        "gitBlob": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee",
+        "sha256": "47e1e109f77bac31940749acdab88ceafc77dbd1bb16c54dcf598dcb659bcf1f"
+      },
+      "selectedCount": 12,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/how-it-works/index.html",
+      "previous": {
+        "gitBlob": "9f56360eb31f3029ad889e662863b72fd901b506",
+        "sha256": "f0b2d3cd97b16002fd9627f0ea1a060f93ea583b0ef3352becf5e353bf967793"
+      },
+      "current": {
+        "gitBlob": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7",
+        "sha256": "fe48c7bb0f49408f37ae5e0079c24a4575ce208c8a0768cc5fa4e45ea91c8224"
+      },
+      "selectedCount": 73,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/viewer/index.html",
+      "previous": {
+        "gitBlob": "5a53a030f56a83475254971562895b255c600190",
+        "sha256": "e6978cdbb9e10eb18baa6c726b52f26fc21b47a0aaa6e70955ae4a5bbafae4eb"
+      },
+      "current": {
+        "gitBlob": "0e46b7d432d3956705e82387893046689db61ba5",
+        "sha256": "2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d"
+      },
+      "selectedCount": 1,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    }
   ]
 }
