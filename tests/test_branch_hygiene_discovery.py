@@ -34,11 +34,16 @@ class DiscoveryTests(unittest.TestCase):
             select_bounded_batch(p,r)
 
     def test_stale_or_partial_proof_never_suggested(self):
-        for key in ("exactHead","merged","mergeReachable","treeEqual","singleParent","originalBaseReachable"):
+        for key in ("exactHead","merged","mergeReachable","treeEqual","singleParent"):
             p,f = self.fixture()
             f["facts"]["exact"][0][key] = False
             with self.subTest(key=key):
                 self.assertEqual(discovery_report(p,f)["counts"]["candidate"],1)
+
+    def test_identical_tree_does_not_require_parent_ancestry(self):
+        p,f = self.fixture()
+        f["facts"]["exact"][0]["originalBaseReachable"] = False
+        self.assertEqual(discovery_report(p,f)["counts"]["candidate"],2)
 
     def test_development_keeps_existing_squash_only_guard(self):
         p,f = self.fixture("development")

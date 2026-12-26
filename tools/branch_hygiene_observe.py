@@ -190,8 +190,7 @@ def discover_merged_heads(observation: dict[str, Any], token: str) -> dict[str, 
         fact["singleParent"] = len(parents) == 2 and parents[0] == merge
         fact["originalBaseReachable"] = (fact["singleParent"]
                                         and ancestor(parents[1], item["sha"]))
-        if all(fact[k] for k in ("mergeReachable", "treeEqual", "singleParent",
-                                  "originalBaseReachable")):
+        if all(fact[k] for k in ("mergeReachable", "treeEqual", "singleParent")):
             fact["squashMerge"] = {"pullRequest": pr["number"], "mergeCommit": merge}
     # Match the same observation identity; do not plan against a stale inventory.
     current = run("git", "ls-remote", "--heads", "origin")

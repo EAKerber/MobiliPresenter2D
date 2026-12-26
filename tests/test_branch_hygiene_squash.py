@@ -115,6 +115,33 @@ class SquashBatchTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.select(b)
 
+    def test_merge_commit_alias_requires_explicit_mode_and_current_ancestry(self):
+        alias_batch = batch()
+        alias_ref = alias_batch["branches"][0]
+        alias_ref["sha"] = MERGE
+        alias_ref["squashMerge"]["mode"] = "merge-commit-alias"
+        alias_observation = observation()
+        alias_entry = alias_observation["branches"][1]
+        alias_entry["sha"] = MERGE
+        alias_entry["ancestorOfControl"] = True
+        selected = self.select(alias_batch, alias_observation)
+        self.assertEqual(selected[0]["squashMerge"]["mode"], "merge-commit-alias")
+
+        no_mode = copy.deepcopy(alias_batch)
+        no_mode["branches"][0]["squashMerge"].pop("mode")
+        with self.assertRaises(ValueError):
+            self.select(no_mode, alias_observation)
+
+        non_ancestor = copy.deepcopy(alias_observation)
+        non_ancestor["branches"][1]["ancestorOfControl"] = False
+        with self.assertRaises(ValueError):
+            self.select(alias_batch, non_ancestor)
+
+        mismatched_merge = copy.deepcopy(alias_batch)
+        mismatched_merge["branches"][0]["sha"] = HEAD
+        with self.assertRaises(ValueError):
+            self.select(mismatched_merge, alias_observation)
+
 
 class WorkflowDependencyTests(unittest.TestCase):
     def test_both_workflow_yaml_extensions_are_scanned(self):
@@ -199,6 +226,38 @@ class RuntimeProofTests(unittest.TestCase):
         self.assertEqual(report["proof"], "SQUASH_TREE_IDENTICAL")
         self.assertEqual(report["treeSha"], TREE)
 
+    def test_identical_tree_with_diverged_parent_passes(self):
+        def diverged(args, **kwargs):
+            if args[:3] == ["git", "merge-base", "--is-ancestor"] and args[-1] == HEAD:
+                return SimpleNamespace(stdout="", returncode=1)
+            return git_result(args, **kwargs)
+        self.assertEqual(self.check(git=diverged)["proof"], "SQUASH_TREE_IDENTICAL")
+
+    def test_explicit_merge_commit_alias_passes_only_at_exact_merge_sha(self):
+        alias = {
+            "branch": NAME,
+            "sha": MERGE,
+            "treeSha": TREE,
+            "squashMerge": {
+                "pullRequest": 256,
+                "mergeCommit": MERGE,
+                "mode": "merge-commit-alias",
+            },
+        }
+        with patch("branch_hygiene_apply.api_get", return_value=pr_data()), \
+             patch("branch_hygiene_apply.subprocess.run", side_effect=git_result), \
+             patch("branch_hygiene_apply.verify_no_workflow_dependency"):
+            report = verify_squash_merge(REPO, "dummy-token", alias, "5" * 40)
+        self.assertEqual(report["refIdentity"], "merge-commit-alias")
+        self.assertEqual(report["proof"], "SQUASH_TREE_IDENTICAL")
+
+        alias["sha"] = HEAD
+        with patch("branch_hygiene_apply.api_get", return_value=pr_data()), \
+             patch("branch_hygiene_apply.subprocess.run", side_effect=git_result), \
+             patch("branch_hygiene_apply.verify_no_workflow_dependency"), \
+             self.assertRaisesRegex(RuntimeError, "SQUASH_PR_IDENTITY_MISMATCH"):
+            verify_squash_merge(REPO, "dummy-token", alias, "5" * 40)
+
     def test_head_identity_and_unmerged_pr_fail(self):
         for update in ({"state": "open"}, {"merged_at": None},
                        {"merge_commit_sha": "8" * 40},
@@ -216,10 +275,9 @@ class RuntimeProofTests(unittest.TestCase):
             return git_result(args, **kw)
 
         with patch("branch_hygiene_apply.verify_squash_replay",
-                   side_effect=RuntimeError("SQUASH_TREE_MISMATCH:replay-tree")) as replay:
-            with self.assertRaisesRegex(RuntimeError, "TREE_MISMATCH"):
-                self.check(git=wrong_tree)
-        replay.assert_called_once()
+                   side_effect=RuntimeError("SQUASH_TREE_MISMATCH:replay-tree")), \
+             self.assertRaisesRegex(RuntimeError, "TREE_MISMATCH"):
+            self.check(git=wrong_tree)
 
         def unintegrated(args, **kw):
             if args[:3] == ["git", "merge-base", "--is-ancestor"] and args[3] == MERGE:
