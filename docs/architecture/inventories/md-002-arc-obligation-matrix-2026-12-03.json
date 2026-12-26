@@ -21,25 +21,21 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-  "scope": "Resolve configurator finish labels from catalog and preserve public page provenance.",
+  "scope": "Index the missing finish fallback in the existing Configurator copy provenance map.",
   "previousPins": {
-    "app/app.js": "8f97d04e14b91606049e912da612e5462940a459",
-    "app/core/ui-copy.js": "7dd43c20fe5f90a651e19e021437e55bf969fed5",
-    "architecture/arc13/ui-text-candidates.json": "8f48af0a6c16f25653c7866f2c6abbe30f63412c",
-    "architecture/generated/primary-pages.manifest.json": "dadbc84377af8a19eb9ae68ff3d3e810e2f8de9d",
-    "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "c3ef6440085def62dedf6e71de5a98278c7f87be",
-    "tests/configurator-copy-contract.test.cjs": "f4582fa6f0031d3e373023f05b7d6dc149ef1fb7"
-  },
-  "currentPins": {
-    "app/app.js": "eedb65052156aba41c99ec3fa3c263a001a8d479",
     "app/core/ui-copy.js": "5fa175de187bdc61ed25374745a323aaa7c99b65",
     "architecture/arc13/ui-text-candidates.json": "077e4056fbb228d2720ab7fee9cd760080f01f57",
     "architecture/generated/primary-pages.manifest.json": "9fab7701c50a8d2950655c04bd37daf3a060653e",
-    "docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json": "2e8e0fe153a81aedf2ee00e34f6e72938d31c4c0",
-    "tests/configurator-copy-contract.test.cjs": "9415cbfe7443e599dd7d696c172644e18b1bdc17"
+    "tools/arc13/scan-js-sinks.mjs": "4102f8c5065a95892cf4867695c0dbe288eb5d94"
   },
-  "sourceCommit": "1af02a3949fa98f0b07d765485a957c9c80eb519",
-  "validation": "40 local copy contracts and primary-page compiler check passed; reviewed overlay and inventory provenance validated."
+  "currentPins": {
+    "app/core/ui-copy.js": "ed749241aeeefb5e06503be123a1a35c101aa313",
+    "architecture/arc13/ui-text-candidates.json": "6669e7c593585611da97de5951a30b8a301a4ff8",
+    "architecture/generated/primary-pages.manifest.json": "e8fbd84bbdc3aa93c62afa4c56c215b4b6b5075a",
+    "tools/arc13/scan-js-sinks.mjs": "d9bbbcc4031e6f8f2c587267bede4998ae930d71"
+  },
+  "sourceCommit": "9d7e66b417403a056f7a198e58cd6c5e7c4cf9ca",
+  "validation": "Local module-detail key coverage, primary compiler and reviewed overlay passed."
 },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -1357,7 +1353,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "5fa175de187bdc61ed25374745a323aaa7c99b65"
+          "blobSha": "ed749241aeeefb5e06503be123a1a35c101aa313"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1426,7 +1422,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "9fab7701c50a8d2950655c04bd37daf3a060653e"
+          "blobSha": "e8fbd84bbdc3aa93c62afa4c56c215b4b6b5075a"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1851,7 +1847,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "5fa175de187bdc61ed25374745a323aaa7c99b65"
+          "blobSha": "ed749241aeeefb5e06503be123a1a35c101aa313"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1859,7 +1855,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "4102f8c5065a95892cf4867695c0dbe288eb5d94"
+          "blobSha": "d9bbbcc4031e6f8f2c587267bede4998ae930d71"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2035,7 +2031,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "5fa175de187bdc61ed25374745a323aaa7c99b65"
+          "blobSha": "ed749241aeeefb5e06503be123a1a35c101aa313"
         },
         {
           "path": "app/core/scene-component.js",
