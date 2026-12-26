@@ -114,3 +114,42 @@ test("buyer API denies before Blob and only trusts verified sessions", async () 
     delete globalThis[globalKey];
   }
 });
+
+test("access authorization gate watches shared V5 inputs on push and pull request", async () => {
+  const workflow = readFileSync(new URL("../../.github/workflows/development-access-dto-boundary.yml", import.meta.url), "utf8");
+  const events = ["push", "pull_request"].map(event => {
+    const start = workflow.indexOf("  " + event + ":");
+    assert.ok(start >= 0, event);
+    const rest = workflow.slice(start + 3);
+    const next = rest.search(/\n  [a-z_]+:/);
+    return next < 0 ? rest : rest.slice(0, next);
+  });
+  const inputs = [
+  "app/core/administration-v5.js",
+  "app/core/configuration.js",
+  "app/core/flow-model.js",
+  "app/core/hierarchy-administration.js",
+  "app/core/item-capabilities.js",
+  "app/core/layout-profiles.js",
+  "app/core/legacy-stage-repair.js",
+  "app/core/presentation-contract.js",
+  "app/core/pricing-contract.js",
+  "app/core/published-configuration.js",
+  "app/core/v5-normal-save.js",
+  "app/core/v5-publication-inspection.js",
+  "app/core/v5-publication-migration.js",
+  "app/data/catalog-data.js",
+  "app/data/configurator-settings.js",
+  "app/data/hierarchy-defaults.js",
+  "app/data/mock-price-book.js",
+  "app/data/presentation-policy-defaults.js",
+  "app/data/scene-data.js",
+  "app/tools/test-published-buyer-projection.js",
+  "app/tools/v5-publication-preflight.js"
+];
+  for (const event of events) {
+    for (const input of inputs) assert.ok(event.includes("- '" + input + "'"), input);
+  }
+  for (const command of ["node app/tools/test-published-buyer-projection.js", "node app/tools/test-v5-endpoint-safety.js"])
+    assert.ok(workflow.includes(command), command);
+});
