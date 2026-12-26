@@ -2004,6 +2004,16 @@
           "source": "tests/ci/public-routing-trigger-contract.test.cjs; .github/workflows/public-routing-before-clerk.yml",
           "sha": "bc5bc484041515e19fb01d9f069e281c25a5057d",
           "detail": "O gate de roteamento agora observa o teste dos adaptadores do Viewer em PR e push. O contrato existente verifica os caminhos dos testes executados."
+        },
+        {
+          "source": "app/tools/test-core.js",
+          "sha": "67acca03f29d1f0daec04a4283ea7438edbe4216",
+          "detail": "A verificacao de ordem da main para sincronizar o dock antes de validar a configuracao foi recuperada no teste existente e passou no runtime do buffer. A comparacao nao promove a arvore inteira."
+        },
+        {
+          "source": "tests/ci/browser-setup-contract.test.cjs; tests/ci/viewer-base-price-trigger-contract.test.cjs",
+          "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
+          "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
@@ -2489,6 +2499,16 @@
           "source": "GitHub compare main...development; main Admin tests port",
           "sha": "be82d520913c0c4137d392789de4000f52f9c7c0",
           "detail": "GitHub compare main 435e361a3a81875c1a3a5dea3ab7dcfd39225da3 and development at this SHA identifies common base 221b54b2a41ecc8c338d1bf2cf67280cf165ce95. Exact three-tree comparison of main changes found 170 already equal, 88 changed on both sides and 11 main-only paths. Two main-only Admin test contracts were ported and pass against development; old hygiene configuration and historical docs were preserved in their current development form. The 88 divergent paths remain subject to selective review."
+        },
+        {
+          "source": "app/tools/test-core.js",
+          "sha": "67acca03f29d1f0daec04a4283ea7438edbe4216",
+          "detail": "A verificacao de ordem da main para sincronizar o dock antes de validar a configuracao foi recuperada no teste existente e passou no runtime do buffer. A comparacao nao promove a arvore inteira."
+        },
+        {
+          "source": "tests/ci/browser-setup-contract.test.cjs; tests/ci/viewer-base-price-trigger-contract.test.cjs",
+          "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
+          "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
         }
       ],
       "nextAction": "Validate the recovered contracts on the exact candidate head. Continue classifying the remaining divergent paths and contract families without merging whole trees."

@@ -129,7 +129,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+          "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -195,7 +195,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8",
+              "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -491,7 +491,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+          "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -985,7 +985,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+          "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216"
         }
       ],
       "workflows": [
@@ -1455,7 +1455,7 @@
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
-          "blobSha": "dd97b2eca78f19af97b29dae7475103e7db4aa79"
+          "blobSha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -2054,6 +2054,28 @@
       },
       "sourceCommit": "337031c48dd19df9cb0988b4cc2535f23a5e8919",
       "validation": "Workflow inventory and affected public contracts passed locally; no hosted or publication claim."
+    },
+    {
+      "scope": "Published configuration dock ordering regression from main; historical receipts retain their original pins.",
+      "previousPins": {
+        "app/tools/test-core.js": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+      },
+      "currentPins": {
+        "app/tools/test-core.js": "67acca03f29d1f0daec04a4283ea7438edbe4216"
+      },
+      "sourceCommit": "c603e11d501326ad9810f9ae8a31aad412c4c243",
+      "validation": "Core contract test passed against the current development runtime."
+    },
+    {
+      "scope": "Recovered browser trigger and runner contracts from main; historical receipts retain original pins.",
+      "previousPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "dd97b2eca78f19af97b29dae7475103e7db4aa79"
+      },
+      "currentPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "e557a3a5151a7e15391375f5dc6db53d8bc9366d"
+      },
+      "sourceCommit": "79c84d62cb4ec9c6d312bba69d8ba43202248c53",
+      "validation": "Browser setup and Viewer price trigger contracts passed locally."
     }
   ]
 }

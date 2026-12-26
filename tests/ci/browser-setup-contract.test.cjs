@@ -78,3 +78,44 @@ test("requested visual captures record context without replacing approved refere
     fs.rmSync(output, {recursive: true, force: true});
   }
 });
+
+
+test("keyboard browser watches the Configurator shell and its loaded resources", () => {
+  const workflow = read(".github/workflows/keyboard-browser.yml");
+  const html = read("app/config/index.html");
+  assert.ok(html.includes('<base href="/"'));
+  const resources = new Set(["app/config/index.html"]);
+  for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    const url = new URL(match[1].replaceAll("&amp;", "&"), "https://local.invalid/");
+    if (url.origin !== "https://local.invalid" || !/\.(js|css)$/.test(url.pathname)) continue;
+    const source = ("app" + url.pathname).replace(/\.bundle\.js$/, ".js");
+    assert.ok(fs.existsSync(path.join(root, source)), source);
+    resources.add(source);
+  }
+  for (const source of resources) {
+    const trigger = "      - '" + source + "'";
+    assert.equal(workflow.split(trigger).length - 1, 2, source + " must trigger PR and push");
+  }
+});
+
+
+test("local Buyer browser consumers watch and stop the shared ephemeral fixture", () => {
+  for (const name of [
+    "flow-layout-browser", "keyboard-browser", "mobile-browser",
+    "stone-browser", "summary-pricing-browser"
+  ]) {
+    const workflow = read(`.github/workflows/${name}.yml`);
+    for (const file of [
+      "tests/ci/local-buyer-config-fixture.mjs",
+      "tests/ci/local-buyer-config-server.mjs",
+      "tests/ci/prepare-local-v5-browser.sh",
+      "tests/ci/stop-local-v5-browser.sh"
+    ]) {
+      assert.equal(workflow.split(`      - '${file}'`).length - 1, 2, `${name}: ${file}`);
+    }
+    assert.match(workflow, /if: always\(\)[\s\S]*run: bash tests\/ci\/stop-local-v5-browser\.sh/);
+  }
+  const mobile = read(".github/workflows/mobile-browser.yml");
+  assert.match(mobile, /EXPOSED_SIDES_GLASS_URL="\$MOBILE_INTERACTIONS_URL" node tests\/exposed-sides-glass\.cjs/);
+  assert.doesNotMatch(mobile, /EXPOSED_SIDES_GLASS_URL: http:\/\/127\.0\.0\.1:8123/);
+});

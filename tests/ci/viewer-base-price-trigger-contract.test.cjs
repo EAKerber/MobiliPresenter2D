@@ -72,6 +72,11 @@ test('development Viewer price gate watches every contract input and executes th
   }
   const job = sectionAt('  price-contract:');
   assert(!job.some((line) => line.startsWith('    if:')), 'price-contract must not have a job-level skip condition');
+  assert(job.includes('    runs-on: ubuntu-24.04'), 'price-contract must use the supported runner');
+  assert(job.includes('      image: mcr.microsoft.com/playwright:v1.56.0-noble'),
+    'price-contract must pin its browser image');
+  assert(!workflow.includes('npx playwright install --with-deps chromium webkit'),
+    'price-contract must not reinstall the pinned browsers');
   assert(workflow.includes('node --test tests/ci/viewer-base-price-trigger-contract.test.cjs'));
   assert(workflow.includes('node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs'));
   assert(workflow.includes('npm run build'));
