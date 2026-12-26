@@ -97,7 +97,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         },
         {
           "path": "app/data/scene-data.js",
@@ -133,7 +133,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
@@ -209,7 +209,7 @@
           "runtimeOwner": "Product public Viewer page and rendering in app/viewer/viewer.js; shared scene geometry/rendering remains in app/core/scene-component.js.",
           "adapter": {
             "path": "app/viewer/scene-adapters.js",
-            "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658",
+            "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
             "role": "Maps public scene/product state to shared rendering, selection and finish APIs."
           },
           "variant": "Published public Viewer consumer with module selection and presentation data; it is separate from Configurator authoring and does not start app/app.js.",
@@ -238,7 +238,7 @@
           "assertions": [
             {
               "path": "app/viewer/scene-adapters.test.mjs",
-              "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f",
+              "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f",
               "scope": "Viewer adapter mount, selection and remount assertions; not hosted rendering or complete visual equivalence."
             },
             {
@@ -475,7 +475,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         }
       ],
       "consumers": [
@@ -495,7 +495,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
         }
       ],
       "workflows": [
@@ -528,7 +528,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         },
         {
           "path": "app/viewer/viewer.js",
@@ -546,13 +546,13 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         }
       ],
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
         },
         {
           "path": "tests/ci/viewer-price-wire-contract.test.cjs",
@@ -617,7 +617,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         }
       ],
       "consumers": [
@@ -649,7 +649,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -832,7 +832,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         },
         {
           "path": "app/config/index.html",
@@ -925,7 +925,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.js",
-          "blobSha": "57dda37329a75534b17eed4fe0ad24620835a658"
+          "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         },
         {
           "path": "app/viewer/viewer.js",
@@ -961,7 +961,7 @@
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
         },
         {
           "path": "app/tools/test-published-buyer-projection.js",
@@ -1451,7 +1451,7 @@
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
-          "blobSha": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+          "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
@@ -1891,7 +1891,7 @@
       },
       "currentPins": {
         "app/core/scene-component.js": "f607a8bd5bd5391319be9e705b9adc0adb076480",
-        "app/viewer/scene-adapters.test.mjs": "ffa5b54cbaded9353d48f3fef776e880834bd51f"
+        "app/viewer/scene-adapters.test.mjs": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
       },
       "sourceCommit": "d76024bc8575b7002fc572b4114fae1d47a6974d",
       "validation": "Core scene and 23 Viewer adapter tests pass, including missing later masks and unchanged prior state. All 13 reviewed overlays validate."
