@@ -1999,6 +1999,11 @@
           "source": "tools/development_public_menu_semantic_audit.py; tests/test_development_public_menu_semantic_audit.py",
           "sha": "2e1e44d6e1dd09986e2b44a1d703dbbe7c948632",
           "detail": "O gate de menu preserva o SHA historico para comparar contribuicoes e verifica sua ancestralidade na main observada. A auditoria completa passou localmente com os dois historicos e tres testes cobrem linhagem, reescrita e ausencia de historico."
+        },
+        {
+          "source": "tests/ci/public-routing-trigger-contract.test.cjs; .github/workflows/public-routing-before-clerk.yml",
+          "sha": "bc5bc484041515e19fb01d9f069e281c25a5057d",
+          "detail": "O gate de roteamento agora observa o teste dos adaptadores do Viewer em PR e push. O contrato existente verifica os caminhos dos testes executados."
         }
       ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
