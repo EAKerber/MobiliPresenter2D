@@ -21,21 +21,23 @@
     "unknown": "Current plan does not define a standalone ARC assignment or required evidence is unavailable; no inference of completion."
   },
   "sourcePinRefresh": {
-  "scope": "Index the missing finish fallback in the existing Configurator copy provenance map.",
+  "scope": "Bind Configurator static commercial controls to catalog identities.",
   "previousPins": {
-    "app/core/ui-copy.js": "5fa175de187bdc61ed25374745a323aaa7c99b65",
-    "architecture/arc13/ui-text-candidates.json": "077e4056fbb228d2720ab7fee9cd760080f01f57",
-    "architecture/generated/primary-pages.manifest.json": "9fab7701c50a8d2950655c04bd37daf3a060653e",
-    "tools/arc13/scan-js-sinks.mjs": "4102f8c5065a95892cf4867695c0dbe288eb5d94"
+    "app/config/index.html": "853e555c4a10603ad1fb4876dbc64fd896f6579b",
+    "app/config/static-copy.js": "52156505c3a7806a19b9a233424d9af359c83f33",
+    "architecture/arc13/ui-text-candidates.json": "6669e7c593585611da97de5951a30b8a301a4ff8",
+    "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json": "b650ea9556c9f868e9a4de891c6e3af502332f41",
+    "tests/configurator-static-copy.test.cjs": "fca9f5543dccc6c8bfb825c9d917e24da83d644b"
   },
   "currentPins": {
-    "app/core/ui-copy.js": "ed749241aeeefb5e06503be123a1a35c101aa313",
-    "architecture/arc13/ui-text-candidates.json": "6669e7c593585611da97de5951a30b8a301a4ff8",
-    "architecture/generated/primary-pages.manifest.json": "e8fbd84bbdc3aa93c62afa4c56c215b4b6b5075a",
-    "tools/arc13/scan-js-sinks.mjs": "d9bbbcc4031e6f8f2c587267bede4998ae930d71"
+    "app/config/index.html": "4b986fe8938ee14cf1e213f014df48903e4d4dbb",
+    "app/config/static-copy.js": "c79538f820144cc818125fdff6e0502c8571a14e",
+    "architecture/arc13/ui-text-candidates.json": "ccb87e1c564d3c6316f41efd8036212ff4379d0a",
+    "docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json": "c45b9040b481746a9d29305e8e87f90b934b152f",
+    "tests/configurator-static-copy.test.cjs": "d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"
   },
-  "sourceCommit": "9d7e66b417403a056f7a198e58cd6c5e7c4cf9ca",
-  "validation": "Local module-detail key coverage, primary compiler and reviewed overlay passed."
+  "sourceCommit": "f670b1dbe0dcd549d00bb8d84eb41e57f99ce368",
+  "validation": "44 local copy contracts and the 237-occurrence reviewed overlay passed."
 },
   "exactHeadExecution": {
     "sha": "bb43205fac7c5245e7f80db9ce95c5f66432a697",
@@ -721,7 +723,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         },
         {
           "path": "app/viewer/index.html",
@@ -767,7 +769,7 @@
           "id": "ARC-01-configurator",
           "consumer": {
             "path": "app/config/index.html",
-            "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+            "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
           },
           "runtimeOwner": "Product Configurator boot and state orchestration in app/app.js; shared scene rendering in app/core/scene-component.js.",
           "adapter": {
@@ -1083,7 +1085,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         },
         {
           "path": "app/viewer/index.html",
@@ -1211,7 +1213,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         },
         {
           "path": "app/app.js",
@@ -1241,7 +1243,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         }
       ],
       "tests": [
@@ -1310,7 +1312,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         },
         {
           "path": "app/admin.html",
@@ -1387,7 +1389,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         }
       ],
       "tests": [
@@ -1438,7 +1440,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         }
       ],
       "consumers": [
@@ -1460,7 +1462,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         }
       ],
       "tests": [
@@ -1549,7 +1551,7 @@
       "consumers": [
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         },
         {
           "path": "app/viewer/index.html",
@@ -1733,7 +1735,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         }
       ],
       "tests": [
@@ -1893,7 +1895,7 @@
         },
         {
           "path": "app/config/index.html",
-          "blobSha": "853e555c4a10603ad1fb4876dbc64fd896f6579b"
+          "blobSha": "4b986fe8938ee14cf1e213f014df48903e4d4dbb"
         },
         {
           "path": "app/admin.html",
