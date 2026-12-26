@@ -39,6 +39,34 @@ async function main() {
   const browser = await chromium.launch({ headless: true });
   const result = {};
   try {
+    if (["127.0.0.1", "localhost", "[::1]"].includes(new URL(targetUrl).hostname)) {
+      result.startupDependencies = [];
+      for (const [dependency, replacement] of [
+        ["data/catalog-data.js", ""],
+        ["core/validation.js", ""],
+        ["data/scene-data.js", "window.CASA_EM_MODULOS_SCENE = {};"]
+      ]) {
+        const page = await browser.newPage();
+        let buyerRequests = 0;
+        const errors = [];
+        page.on("pageerror", error => errors.push(error.message));
+        await page.route("**/" + dependency + "*", route =>
+          route.fulfill({ status: 200, contentType: "application/javascript", body: replacement }));
+        await page.route("**/api/buyer-configuration", route => {
+          buyerRequests++;
+          return route.abort();
+        });
+        await page.goto(targetUrl, { waitUntil: "domcontentloaded" });
+        await page.locator(".published-config-error[role=alert]").waitFor();
+        assert.equal(await page.locator(".workspace").isHidden(), true);
+        assert.equal(await page.locator(".workspace").evaluate(node => node.inert), true);
+        assert.equal(await page.evaluate(() => document.documentElement.dataset.publishedConfigurationStatus), "invalid");
+        assert.equal(buyerRequests, 0, "missing runtime must not request published data");
+        assert.deepEqual(errors, [], "missing runtime must be handled without an uncaught exception");
+        result.startupDependencies.push(dependency);
+        await page.close();
+      }
+    }
     async function openFixture(name, payload, inspect = null) {
       const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
       const errors = [];
