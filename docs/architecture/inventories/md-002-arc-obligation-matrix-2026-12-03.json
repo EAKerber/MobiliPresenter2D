@@ -129,7 +129,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+          "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -195,7 +195,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8",
+              "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -491,7 +491,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+          "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -985,7 +985,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+          "blobSha": "67acca03f29d1f0daec04a4283ea7438edbe4216"
         }
       ],
       "workflows": [
@@ -2054,6 +2054,17 @@
       },
       "sourceCommit": "337031c48dd19df9cb0988b4cc2535f23a5e8919",
       "validation": "Workflow inventory and affected public contracts passed locally; no hosted or publication claim."
+    },
+    {
+      "scope": "Published configuration dock ordering regression from main; historical receipts retain their original pins.",
+      "previousPins": {
+        "app/tools/test-core.js": "1fb155a08e02a6e80856e4342ddc41024f2cdec8"
+      },
+      "currentPins": {
+        "app/tools/test-core.js": "67acca03f29d1f0daec04a4283ea7438edbe4216"
+      },
+      "sourceCommit": "c603e11d501326ad9810f9ae8a31aad412c4c243",
+      "validation": "Core contract test passed against the current development runtime."
     }
   ]
 }
