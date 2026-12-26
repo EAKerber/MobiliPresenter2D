@@ -11,6 +11,9 @@ let authRevision = 0; let pageSuspended = false;
 let grantsRevision = 0;
 let pendingSend = null;
 const pendingRevocations = new Map();
+let grantsLoaded = false;
+let grantsStale = false;
+let revokeButtons = [];
 
 function clearPendingActions() {
   pendingSend = null;
@@ -29,6 +32,11 @@ async function renderUser(user) {
   grantsRevision += 1;
   clearPendingActions();
   grantList.replaceChildren();
+  grantsLoaded = grantsStale = false;
+  revokeButtons = [];
+  byId("grantsRefreshStatus").textContent = "";
+  byId("grantsLoadStatus").textContent = "";
+  grantList.setAttribute("aria-busy", "false");
   managerStatus.textContent = "";
   byId("sendButton").disabled = false;
   loginStatus.textContent = "";
@@ -51,8 +59,13 @@ async function api(path, options = {}) {
     ...options,
     headers: { "Content-Type": "application/json", ...options.headers },
   });
-  const result = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(result.error || "request_failed");
+  const result = await response.json().catch(() => null);
+  if (!response.ok) throw new Error(result?.error || "request_failed");
+  const method = options.method || "GET";
+  if (!result || (method === "GET" ? !Array.isArray(result.grants) :
+      result.ok !== true || (method === "POST" && typeof result.grantId !== "string"))) {
+    throw new Error("response_unconfirmed");
+  }
   return result;
 }
 
@@ -61,11 +74,18 @@ async function refreshGrants() {
   const session = authRevision;
   const request = ++grantsRevision;
   const isCurrent = () => session === authRevision && request === grantsRevision && !managerPanel.hidden;
-  grantList.replaceChildren();
+  grantsStale = true;
+  revokeButtons.forEach((button) => { button.disabled = true; });
+  grantList.setAttribute("aria-busy", "true");
+  byId("grantsRefreshStatus").textContent = accessCopy("loading", "Carregando acessos…");
   byId("grantsLoadStatus").replaceChildren();
   try {
     const { grants } = await api("/api/access/grants");
     if (!isCurrent()) return;
+    grantsLoaded = true;
+    grantsStale = false;
+    revokeButtons = [];
+    grantList.replaceChildren();
     if (!grants.length) {
       const empty = document.createElement("li");
       empty.textContent = accessCopy("empty", "Nenhum acesso registrado.");
@@ -94,13 +114,14 @@ async function refreshGrants() {
         revoke.className = "secondary";
         revoke.type = "button";
         revoke.textContent = accessCopy("revoke", "Revogar");
+        revokeButtons.push(revoke);
         const pending = pendingRevocations.get(grant.id);
         if (pending) {
           pending.button = revoke;
           revoke.disabled = true;
         }
         revoke.addEventListener("click", async () => {
-          if (managerPanel.hidden || pendingRevocations.has(grant.id)) return;
+          if (managerPanel.hidden || grantsStale || pendingRevocations.has(grant.id)) return;
           const session = authRevision;
           const action = { button: revoke, hadFocus: document.activeElement === revoke, completed: false };
           pendingRevocations.set(grant.id, action);
@@ -118,15 +139,16 @@ async function refreshGrants() {
             action.completed = true;
           } catch {
             if (session !== authRevision) return;
-            managerStatus.textContent = accessCopy("revokeFailed", "Não foi possível revogar agora. Tente novamente.");
+            managerStatus.textContent = accessCopy("revokeUnconfirmed", "Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.");
+            await refreshGrants();
           } finally {
             if (pendingRevocations.get(grant.id) === action) {
               pendingRevocations.delete(grant.id);
-              action.button.disabled = false;
+              action.button.disabled = grantsStale;
             }
             if (session === authRevision && action.hadFocus &&
                 [document.body, revoke, action.button].includes(document.activeElement)) {
-              (action.completed ? byId("refreshButton") : action.button).focus();
+              (action.completed || grantsStale ? byId("refreshButton") : action.button).focus();
             }
           }
         });
@@ -136,7 +158,14 @@ async function refreshGrants() {
     });
   } catch {
     if (!isCurrent()) return;
-    byId("grantsLoadStatus").textContent = accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
+    byId("grantsLoadStatus").textContent = grantsLoaded
+      ? accessCopy("refreshFailed", "Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.")
+      : accessCopy("loadFailed", "Não foi possível carregar os acessos. Verifique a configuração do serviço.");
+  } finally {
+    if (isCurrent()) {
+      grantList.setAttribute("aria-busy", "false");
+      byId("grantsRefreshStatus").textContent = "";
+    }
   }
 }
 
@@ -178,7 +207,10 @@ byId("grantForm").addEventListener("submit", async (event) => {
     if (session !== authRevision) return;
     managerStatus.textContent = error.message === "access_service_not_configured"
       ? accessCopy("unavailable", "O envio ainda não está configurado neste ambiente.")
-      : accessCopy("sendFailed", "Não foi possível enviar o link. Verifique o email e tente novamente.");
+      : error.message === "invalid_email"
+        ? accessCopy("sendFailed", "Não foi possível enviar o link. Verifique o email e tente novamente.")
+        : accessCopy("sendUnconfirmed", "Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.");
+    if (error.message !== "access_service_not_configured" && error.message !== "invalid_email") await refreshGrants();
   } finally {
     if (pendingSend === action) {
       pendingSend = null;
@@ -202,6 +234,10 @@ window.addEventListener?.("pagehide", (event) => {
   clearPendingActions();
   loginPanel.hidden = deniedPanel.hidden = managerPanel.hidden = true;
   grantList.replaceChildren();
+  grantsLoaded = grantsStale = false;
+  revokeButtons = [];
+  grantList.setAttribute("aria-busy", "false");
+  byId("grantsRefreshStatus").textContent = byId("grantsLoadStatus").textContent = "";
   byId("grantForm").reset();
   managerStatus.textContent = loginStatus.textContent = "";
 });
