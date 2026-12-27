@@ -4980,7 +4980,12 @@
           "source": "tests/ci/visual-review.cjs; tests/ci/browser-setup-contract.test.cjs",
           "sha": "a54bc25416ef19b2037f3155c32d89a8561eb212",
           "detail": "Blob do helper de revisao visual. Capturas opt-in de Stone, teclado e resumo registram contexto e contrato; Chromium local com fixture sintetica passou com 3, 2 e 1 capturas temporarias. Sem aprovacao visual ou substituicao de referencias."
-        }
+        },
+      {
+        "source": "tests/ci/visual-review.cjs; tests/ci/browser-setup-contract.test.cjs",
+        "sha": "53743cbcaa7d5a4995978ea0e3bdf0f5bc218a56",
+        "detail": "Opt-in captures mask password, email, telephone, textarea and editable fields, including revealed password inputs identified by autocomplete. Ten local contract tests passed; synthetic Chromium confirmed masking of a revealed password. No approval of visual references or assistive behavior is implied."
+      }
       ],
       "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
     },

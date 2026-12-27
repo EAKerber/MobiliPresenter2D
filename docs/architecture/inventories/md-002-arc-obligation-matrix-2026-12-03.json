@@ -2059,7 +2059,7 @@
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
-          "blobSha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d"
+          "blobSha": "2b8e627a5bad9d6a07d822b84b725734de799b8c"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -2681,6 +2681,17 @@
       "sourceCommit": "79c84d62cb4ec9c6d312bba69d8ba43202248c53",
       "validation": "Browser setup and Viewer price trigger contracts passed locally."
     },
-    {"scope": "Isolated PostgreSQL lifecycle service in the existing access boundary workflow; prior receipts retain their original pins.", "previousPins": {".github/workflows/development-access-dto-boundary.yml": "e07c89647378696fc70cac87a0cb1991eee2da88"}, "currentPins": {".github/workflows/development-access-dto-boundary.yml": "534f61a094e9d769bdcda4182e7acb2efe153bda"}, "sourceCommit": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "validation": "PostgreSQL 16 local synthetic lifecycle passed with the restricted runtime role; hosted Identity and delivery remain unverified."}
+    {"scope": "Isolated PostgreSQL lifecycle service in the existing access boundary workflow; prior receipts retain their original pins.", "previousPins": {".github/workflows/development-access-dto-boundary.yml": "e07c89647378696fc70cac87a0cb1991eee2da88"}, "currentPins": {".github/workflows/development-access-dto-boundary.yml": "534f61a094e9d769bdcda4182e7acb2efe153bda"}, "sourceCommit": "4c8a50cf859a7ec696d6c8f2f031c0e42ffb0f09", "validation": "PostgreSQL 16 local synthetic lifecycle passed with the restricted runtime role; hosted Identity and delivery remain unverified."},
+    {
+      "scope": "Opt-in visual review masks sensitive form fields, including revealed passwords. Historical pins remain unchanged.",
+      "previousPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "e557a3a5151a7e15391375f5dc6db53d8bc9366d"
+      },
+      "currentPins": {
+        "tests/ci/browser-setup-contract.test.cjs": "2b8e627a5bad9d6a07d822b84b725734de799b8c"
+      },
+      "sourceCommit": "5e676f5be9c35e590c58d2bc4caf6bfee4b9beb7",
+      "validation": "Ten browser setup contracts passed; synthetic Chromium confirmed masking. No visual approval is claimed."
+    }
   ]
 }
