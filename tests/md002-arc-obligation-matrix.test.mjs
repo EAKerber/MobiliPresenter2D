@@ -212,3 +212,27 @@ test("MD-003 projection matches its pinned register when the source commit is av
     .map(entry => baseline.fields.map(field => entry[field]));
   assert.deepEqual(rows, baseline.rows);
 });
+
+
+test("MD-001 disposition readback preserves unproven branches and exact target identities", () => {
+  const receipt = JSON.parse(readFileSync(
+    new URL("../docs/architecture/inventories/md-001-reference-disposition-2026-12-27.json", import.meta.url), "utf8"
+  ));
+  assert.equal(receipt.schema, "M2DReferenceDispositionReadback/1");
+  const bytes = readFileSync(new URL("../" + receipt.referenceSnapshot.path, import.meta.url));
+  const blob = createHash("sha1").update("blob " + bytes.length + String.fromCharCode(0)).update(bytes).digest("hex");
+  assert.equal(blob, receipt.referenceSnapshot.gitBlob);
+  for (const sha of Object.values(receipt.targets)) assert.match(sha, /^[a-f0-9]{40}$/);
+  assert.equal(new Set(receipt.branches.map(branch => branch.name)).size, receipt.branches.length);
+  for (const branch of receipt.branches) {
+    for (const sha of [branch.sha, branch.tree, branch.mergeBaseWithDevelopment]) assert.match(sha, /^[a-f0-9]{40}$/);
+    const c = branch.comparison;
+    assert.equal(c.matchesMain + c.matchesDevelopment - c.matchesBoth + c.differsBoth, branch.changedPathCount);
+    assert.equal(branch.disposition, "preserve-pending-semantic-review");
+    if (branch.changedPaths) assert.equal(branch.changedPaths.length, branch.changedPathCount);
+    for (const pr of branch.associatedPullRequests) {
+      assert.ok(pr.number && pr.html_url && pr.base);
+      assert.equal(pr.headSha, branch.sha);
+    }
+  }
+});

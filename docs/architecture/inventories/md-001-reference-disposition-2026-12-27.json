@@ -1,0 +1,307 @@
+{
+  "schema": "M2DReferenceDispositionReadback/1",
+  "capturedAt": "2026-12-27T14:04:34Z",
+  "repository": "EAKerber/MobiliPresenter2D",
+  "referenceSnapshot": {
+    "path": "docs/architecture/inventories/md-001-reference-2026-12-27.json",
+    "gitBlob": "b168bea799b1f25bd255a49f75b26ef85dc8fce3"
+  },
+  "targets": {
+    "main": "ebeecf1473166dd1c29a57540785cbc2060de2e2",
+    "development": "1dc4483a087210976fa9502cfe2670af50d5e7fc",
+    "mainTree": "d343a79f67e99a7ef7ea668c2e283c5cb5d8a11a",
+    "developmentTree": "3a1dce6e119c83fa8b9891e6581ca3c52885b996"
+  },
+  "method": "GitHub API branches, branch-head PR search, full recursive Git trees and merge base with development. Compare each path changed from the merge base to both exact target trees, including deletions. Matching blobs do not establish semantic acceptance. No refs were deleted.",
+  "branches": [
+    {
+      "name": "codex/access-outcome-readback-batch-20261226",
+      "sha": "0f8b146ebd8a85a4763502c59572ffea8724495f",
+      "tree": "107902bdfc1e740e7c478b0ef40058c4e5fbc2dc",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+      "comparison": {
+        "matchesMain": 208,
+        "matchesDevelopment": 158,
+        "matchesBoth": 157,
+        "differsBoth": 60
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1360,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1360",
+          "headSha": "0f8b146ebd8a85a4763502c59572ffea8724495f",
+          "base": "main",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 269
+    },
+    {
+      "name": "codex/buyer-contract-main-candidate-20261221",
+      "sha": "ef987e14805c3f1305cd28b41000a54ffbc6570f",
+      "tree": "6c10a08ed6f02ff945796f8c521ec30c0058f142",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+      "comparison": {
+        "matchesMain": 138,
+        "matchesDevelopment": 110,
+        "matchesBoth": 110,
+        "differsBoth": 107
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1172,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1172",
+          "headSha": "ef987e14805c3f1305cd28b41000a54ffbc6570f",
+          "base": "main",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 245
+    },
+    {
+      "name": "codex/loc007-viewer-failure-consumers-20261227",
+      "sha": "117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718",
+      "tree": "1a258514adb39e199c85514c1005d142afb311e4",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "b8d8d35e6481198aeb988629cae963bb76cf5589",
+      "comparison": {
+        "matchesMain": 1,
+        "matchesDevelopment": 1,
+        "matchesBoth": 1,
+        "differsBoth": 5
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1417,
+          "state": "closed",
+          "merged_at": "2026-12-27T03:11:15Z",
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1417",
+          "headSha": "117569e2968ed7e4fd4b7af1ab2a9a5a9cac2718",
+          "base": "development",
+          "mergedAt": "2026-12-27T03:11:15Z"
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 6,
+      "changedPaths": [
+        "architecture/arc13/ui-text-candidates.json",
+        "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+        "docs/architecture/plan-v0.9-execution-register.json",
+        "tests/arc13-residual-consumers.test.cjs",
+        "tests/ci/viewer-price-wire-contract.test.cjs",
+        "tools/arc13/scan-js-sinks.mjs"
+      ]
+    },
+    {
+      "name": "codex/tst008-isolated-drift-20261208",
+      "sha": "bcff62c733a1ae3a69455911d0704ebfbe699483",
+      "tree": "05985a216b53cf8926610f2b071c899b007c0abd",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "21de9683d9d35033e8a041393c3e3cf8401a630b",
+      "comparison": {
+        "matchesMain": 0,
+        "matchesDevelopment": 0,
+        "matchesBoth": 0,
+        "differsBoth": 3
+      },
+      "associatedPullRequests": [
+        {
+          "number": 929,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/929",
+          "headSha": "bcff62c733a1ae3a69455911d0704ebfbe699483",
+          "base": "development",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 3,
+      "changedPaths": [
+        "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+        "docs/architecture/plan-v0.9-execution-register.json",
+        "tests/arc03c-source-authority.test.mjs"
+      ]
+    },
+    {
+      "name": "codex/v09-access-outcome-main-20261226",
+      "sha": "c10508f437c738879f60cd084ef2ae22dcf6e410",
+      "tree": "779a4c2970afc2557eea84075fad2ef2fc0d15bc",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+      "comparison": {
+        "matchesMain": 209,
+        "matchesDevelopment": 159,
+        "matchesBoth": 158,
+        "differsBoth": 60
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1373,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1373",
+          "headSha": "c10508f437c738879f60cd084ef2ae22dcf6e410",
+          "base": "main",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 270
+    },
+    {
+      "name": "codex/v09-main-current-selective-20261223",
+      "sha": "f6715e180e2fe6e782f37b8b20178aaea6a7dded",
+      "tree": "06a813d2a27f09437fd2d61be8a942ea8a8a17c9",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+      "comparison": {
+        "matchesMain": 183,
+        "matchesDevelopment": 147,
+        "matchesBoth": 146,
+        "differsBoth": 82
+      },
+      "associatedPullRequests": [],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 266
+    },
+    {
+      "name": "codex/v09-main-hygiene-replay-20261223",
+      "sha": "82a75e6b366261d84f01e714f77da8390bddf967",
+      "tree": "cc2e4ed0214066b7c777c0236bda568bbb8d7304",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "221b54b2a41ecc8c338d1bf2cf67280cf165ce95",
+      "comparison": {
+        "matchesMain": 189,
+        "matchesDevelopment": 151,
+        "matchesBoth": 150,
+        "differsBoth": 75
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1338,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1338",
+          "headSha": "82a75e6b366261d84f01e714f77da8390bddf967",
+          "base": "main",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 265
+    },
+    {
+      "name": "codex/v09-public-menu-lifecycle-20261221",
+      "sha": "202a6a56a0223ef4c7bf506e2e375a68ce9fa138",
+      "tree": "0e87260a1b5ebe4aff263ce873589957effcd6e2",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "14226bb0bf8712f6d67d7333f0a4519b39031dd1",
+      "comparison": {
+        "matchesMain": 1,
+        "matchesDevelopment": 1,
+        "matchesBoth": 1,
+        "differsBoth": 15
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1183,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1183",
+          "headSha": "202a6a56a0223ef4c7bf506e2e375a68ce9fa138",
+          "base": "development",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 16,
+      "changedPaths": [
+        "app/about/index.html",
+        "app/how-it-works/index.html",
+        "app/index.html",
+        "app/landing/header-menu.js",
+        "app/viewer/index.html",
+        "architecture/arc13/ui-text-candidates.json",
+        "architecture/generated/primary-pages.manifest.json",
+        "architecture/pages/about.page.html",
+        "architecture/pages/how-it-works.page.html",
+        "architecture/pages/root.page.html",
+        "architecture/pages/viewer.page.html",
+        "docs/architecture/cmp-018-controller-lifecycle.md",
+        "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
+        "docs/architecture/plan-v0.9-execution-register.json",
+        "tests/home-hero-phone-geometry-browser.cjs",
+        "tests/ui-theme-contract.cjs"
+      ]
+    },
+    {
+      "name": "codex/v09-scene-readback-20261217",
+      "sha": "030a56d1334eea6504d8beab79983da854f2c989",
+      "tree": "a0cdda9ed6bad92e94b441c3c4a40848006b98a9",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "d872b3d118ce4baee92f5f0e967cf9c2926c652e",
+      "comparison": {
+        "matchesMain": 0,
+        "matchesDevelopment": 0,
+        "matchesBoth": 0,
+        "differsBoth": 1
+      },
+      "associatedPullRequests": [
+        {
+          "number": 991,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/991",
+          "headSha": "030a56d1334eea6504d8beab79983da854f2c989",
+          "base": "development",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 1,
+      "changedPaths": [
+        "docs/architecture/plan-v0.9-execution-register.json"
+      ]
+    },
+    {
+      "name": "codex/zip-index-survey-20261218",
+      "sha": "80e8fc37264467b03625f44bd5eafde3e50ac17d",
+      "tree": "036491663a8522d1970d91d8fcac451a30864cc2",
+      "protectedApi": false,
+      "mergeBaseWithDevelopment": "3c8883bf36964380fd5bbddf74b0fee4c5340212",
+      "comparison": {
+        "matchesMain": 0,
+        "matchesDevelopment": 0,
+        "matchesBoth": 0,
+        "differsBoth": 3
+      },
+      "associatedPullRequests": [
+        {
+          "number": 1040,
+          "state": "closed",
+          "merged_at": null,
+          "html_url": "https://github.com/EAKerber/MobiliPresenter2D/pull/1040",
+          "headSha": "80e8fc37264467b03625f44bd5eafde3e50ac17d",
+          "base": "development",
+          "mergedAt": null
+        }
+      ],
+      "disposition": "preserve-pending-semantic-review",
+      "changedPathCount": 3,
+      "changedPaths": [
+        ".github/workflows/zip-index-survey.yml",
+        "tools/evidence_maintenance/test_zip_index_survey.py",
+        "tools/evidence_maintenance/zip_index_survey.py"
+      ]
+    }
+  ]
+}
