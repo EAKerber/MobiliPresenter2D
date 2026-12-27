@@ -4011,6 +4011,11 @@
       "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
       "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
       "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
+    },
+    {
+      "source": "architecture/pages/about.page.html; architecture/pages/how-it-works.page.html; architecture/generated/primary-pages.manifest.json",
+      "sha": "6a8b3436e74154c9138c979fb5a091e3b8d3e579",
+      "detail": "Os gates detectaram versões distintas do CSS compartilhado. As quatro páginas usam agora a mesma versão e o manifesto foi regenerado. pages:check passou localmente."
     }],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },

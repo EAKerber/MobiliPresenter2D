@@ -922,11 +922,11 @@
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac"
+          "blobSha": "2a78bfdc0ba0a18bbcc101d74e4756f92203b734"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "60474eee10f22db573c95121de7c74716a13af3e"
+          "blobSha": "afab8fa8928f6ff83abd5743ba64ae7a102bf5a2"
         },
         {
           "path": "architecture/pages/viewer.page.html",
@@ -938,11 +938,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -956,11 +956,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -1021,7 +1021,7 @@
           "route": "/about/",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
           },
           "criterion": "Public header is statically compiled with route-specific links",
           "assertions": [
@@ -1039,7 +1039,7 @@
           "route": "/how-it-works/",
           "consumer": {
             "path": "app/how-it-works/index.html",
-            "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+            "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
           },
           "criterion": "Public header is statically compiled with route-specific links",
           "assertions": [
@@ -1085,11 +1085,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/landing/landing.css",
@@ -1103,11 +1103,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         }
       ],
       "tests": [
@@ -1334,7 +1334,7 @@
           "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         }
       ,
-          {"path": "app/about/index.html", "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"},
+          {"path": "app/about/index.html", "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"},
           {"path": "app/admin.html", "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"}
         ],
       "tests": [
@@ -1416,7 +1416,7 @@
           "owner": "Shared public header owns the document and media-query listeners for the page lifetime; navigation and resizing reuse them.",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
           },
           "source": {
             "path": "app/landing/header-menu.js",
@@ -1466,7 +1466,7 @@
           "owner": "Theme service owns storage and media listeners; the parser-only observer disconnects at DOMContentLoaded and cached pages reread storage.",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
           },
           "source": {
             "path": "app/core/ui-theme.js",
@@ -1497,11 +1497,11 @@
         },
         {
           "path": "architecture/pages/about.page.html",
-          "blobSha": "59421f9ae9bfeadd0945fc8d1b8e58795d15afac"
+          "blobSha": "2a78bfdc0ba0a18bbcc101d74e4756f92203b734"
         },
         {
           "path": "architecture/pages/how-it-works.page.html",
-          "blobSha": "60474eee10f22db573c95121de7c74716a13af3e"
+          "blobSha": "afab8fa8928f6ff83abd5743ba64ae7a102bf5a2"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1531,11 +1531,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -1600,11 +1600,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -1677,11 +1677,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -1724,7 +1724,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "8e0608e2f897dae83d31b10b6fd70e107935a7a6"
+          "blobSha": "80c36e87216dfc7b3ead4ab9099daba435cd587e"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1750,11 +1750,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -1811,7 +1811,7 @@
           "route": "/about/",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
           },
           "criterion": "Compiler output and manifest match the authoritative page and fragment",
           "assertions": [
@@ -1829,7 +1829,7 @@
           "route": "/how-it-works/",
           "consumer": {
             "path": "app/how-it-works/index.html",
-            "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+            "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
           },
           "criterion": "Compiler output and manifest match the authoritative page and fragment",
           "assertions": [
@@ -2262,11 +2262,11 @@
         },
         {
           "path": "app/about/index.html",
-          "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
         },
         {
           "path": "app/how-it-works/index.html",
-          "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+          "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
         },
         {
           "path": "app/viewer/index.html",
@@ -2335,7 +2335,7 @@
           "route": "/about/",
           "consumer": {
             "path": "app/about/index.html",
-            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+            "blobSha": "9febbe18bb5112108b48e79fa30240cd78f2d7f6"
           },
           "criterion": "Static visible and accessible text retains catalog provenance",
           "assertions": [
@@ -2353,7 +2353,7 @@
           "route": "/how-it-works/",
           "consumer": {
             "path": "app/how-it-works/index.html",
-            "blobSha": "6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7"
+            "blobSha": "a0ecce54e06e7b1ae8997246d30588aa3a89124b"
           },
           "criterion": "Static visible and accessible text retains catalog provenance",
           "assertions": [
@@ -2705,6 +2705,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Shared stylesheet version aligned across public pages.","previousPins":{"app/about/index.html":"d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee","app/how-it-works/index.html":"6fe9f82a4e8cc6bf459e117bcf1d905a2da259d7","architecture/generated/primary-pages.manifest.json":"8e0608e2f897dae83d31b10b6fd70e107935a7a6","architecture/pages/about.page.html":"59421f9ae9bfeadd0945fc8d1b8e58795d15afac","architecture/pages/how-it-works.page.html":"60474eee10f22db573c95121de7c74716a13af3e"},"currentPins":{"app/about/index.html":"9febbe18bb5112108b48e79fa30240cd78f2d7f6","app/how-it-works/index.html":"a0ecce54e06e7b1ae8997246d30588aa3a89124b","architecture/generated/primary-pages.manifest.json":"80c36e87216dfc7b3ead4ab9099daba435cd587e","architecture/pages/about.page.html":"2a78bfdc0ba0a18bbcc101d74e4756f92203b734","architecture/pages/how-it-works.page.html":"afab8fa8928f6ff83abd5743ba64ae7a102bf5a2"},"validation":"Page compilation checked locally; exact-head gates required."},
     {"scope":"Public page manifest synchronization for Home reduced motion.","previousPins":{"architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01"},"currentPins":{"architecture/generated/primary-pages.manifest.json":"8e0608e2f897dae83d31b10b6fd70e107935a7a6"},"validation":"Page compiler check passes locally; exact-head gates required."},
     {"scope":"Public Home reduced-motion controls and cache version.","previousPins":{"app/index.html":"b72028950237c93d5a3095d03b82699b41606ea8","app/landing/landing.css":"31f1e29680385bd4eebd2192e81a90bfd061503b","architecture/pages/root.page.html":"fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33","tests/home-hero-phone-geometry-browser.cjs":"bceacf3f72ecb2811d3196ebca011ae472ea1c36"},"currentPins":{"app/index.html":"890c11726acf9bace9ed481a110c5d8710c0822e","app/landing/landing.css":"be58c1c143ae324390b44c7bc9c86f5e09694f11","architecture/pages/root.page.html":"c579aa79cf734cea5bd3697401b69abe19b50cbf","tests/home-hero-phone-geometry-browser.cjs":"531d53fe5bdd9c33b31ef4765b67d25b234b709e"},"validation":"Local Chromium CSS fixture verifies normal and reduced motion; full page gate remains required."},
     {"scope":"Identified access grant rollback and boundary tests.","previousPins":{"netlify/functions/access-grants.mjs":"f9c5ef6bea7aa2f894818522a01931fa8e60f071","tests/ci/access-surface-boundaries.test.mjs":"8c9870435ff6a930596d37e7ea26859218cc4280"},"currentPins":{"netlify/functions/access-grants.mjs":"56fa82162b63e22a9aca66987d3cacb90eb5eaeb","tests/ci/access-surface-boundaries.test.mjs":"d7261e631d292a3b612e2a1cf4283027c4ee40a3"},"validation":"Synthetic grant recovery tests pass locally; hosted identity remains unverified."},
