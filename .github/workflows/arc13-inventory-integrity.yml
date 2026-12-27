@@ -19,6 +19,7 @@ on:
       - 'tools/arc13/package-lock.json'
       - 'tools/arc13/run-inventory.mjs'
       - 'tools/arc13/scan-js-sinks.mjs'
+      - 'tools/arc13/ui-copy-contract.test.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/**'
@@ -47,6 +48,7 @@ on:
       - 'tools/arc13/package-lock.json'
       - 'tools/arc13/run-inventory.mjs'
       - 'tools/arc13/scan-js-sinks.mjs'
+      - 'tools/arc13/ui-copy-contract.test.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
       - 'tools/arc13/validate-reviewed-dispositions.py'
       - 'docs/architecture/arc13/**'
@@ -99,6 +101,7 @@ jobs:
             python tools/arc13/validate-reviewed-dispositions.py --overlay "$overlay"
           done
           node --test tests/arc13-classification-coverage.test.cjs
+          node --test tools/arc13/ui-copy-contract.test.mjs
       - name: Verify provenance coverage and unreviewed status
         run: |
           node <<'NODE'
