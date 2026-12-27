@@ -353,3 +353,30 @@ test('ARC-13 source authority reaches its executable gate on both integration pa
   assert(workflow.commands.some(({ command }) => command.split(/\s+/).includes(target)
     && /^node\s+--test\s/.test(command)), 'source authority test must execute');
 });
+
+test('private access boundaries and logout recovery reach their owning gates', () => {
+  const file = '.github/workflows/development-access-dto-boundary.yml';
+  const workflow = definition(readFileSync(path.join(root, file), 'utf8'), file, 'blob-sha');
+  const contracts = {
+    'tests/ci/access-surface-boundaries.test.mjs': 'node --test',
+    'tests/private-menu-logout-browser.cjs': 'node'
+  };
+  const sources = [
+    'app/core/private-navigation.js', 'app/core/ui-copy.js',
+    'app/access/index.html', 'app/access/manage.html', 'app/admin.html', 'app/config/index.html'
+  ];
+  for (const eventName of ['push', 'pull_request']) {
+    const event = workflow.events.find(({ name }) => name === eventName);
+    assert(event, eventName);
+    assert(event.branches.includes('development'), eventName + ': development is required');
+    for (const target of [...Object.keys(contracts), ...sources]) {
+      assert(pathFilterIncludesFile(event.paths, target), eventName + ' misses ' + target);
+    }
+  }
+  for (const [target, runner] of Object.entries(contracts)) {
+    assert(workflow.commands.some(({ command, jobId }) =>
+      jobId !== 'access-postgres-lifecycle' && command.split('\n').some(line =>
+        line.trim() === runner + ' ' + target)),
+    target + ' must execute in the access gate');
+  }
+});
