@@ -83,7 +83,7 @@
       "id": "AUTH-REDEEM",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+        "blobSha": "fff73d1eb3ca808374656854b7e9a6b447e93eb2"
       },
       "assertion": "redemption refuses malformed store success without issuing a session cookie",
       "contract": "Grant redemption requires affirmative storage",
@@ -106,7 +106,7 @@
       "id": "AUTH-ISSUE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+        "blobSha": "fff73d1eb3ca808374656854b7e9a6b447e93eb2"
       },
       "assertion": "grant mail is never sent without matching persisted grant confirmation",
       "contract": "Issue before delivery",
@@ -129,7 +129,7 @@
       "id": "AUTH-REVOKE",
       "source": {
         "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-        "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+        "blobSha": "fff73d1eb3ca808374656854b7e9a6b447e93eb2"
       },
       "assertion": "revocation requires an affirmative store result for the requested grant",
       "contract": "Revocation matches the grant",
@@ -1749,7 +1749,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+          "blobSha": "fff73d1eb3ca808374656854b7e9a6b447e93eb2"
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
@@ -2047,7 +2047,7 @@
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",
-          "blobSha": "a4cde9c7d49bda7d3d5598770dd360c0729ee492"
+          "blobSha": "fff73d1eb3ca808374656854b7e9a6b447e93eb2"
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
