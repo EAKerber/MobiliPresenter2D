@@ -1,4 +1,5 @@
 {
+  "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":25,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}},{"path":"app/admin.html","previous":{"gitBlob":"d4f8bf90292ed69f384a6a23a34b4419147489c5","sha256":"b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1"},"current":{"gitBlob":"2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99","sha256":"e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b"}}]},
   "viewerSourceRefreshHistory": [{"path":"app/viewer/viewer.js","previousGitBlob":"45fedc0b53af33dc3166fd1fe4682bccb47c4499","previousSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","currentGitBlob":"77c0ef92387daf7f16b8431ae18ef06342108ad2","currentSha256":"f5a3081b47419dba6a268117a23e484600ecf4b1223d0c8e759b1a11612fad14","reason":"Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."}],
   "sourceRefreshHistory": [{"path": "app/admin.html","previousGitBlob": "dcd9a933873601cad1021a4c67a049032a6af640","previousSha256": "1e16d90c784fc7f85a532b8458cb759537fab69b4125c1c25ae92429b25ed73e","currentGitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5","currentSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1","reason": "Only the UI catalog cache query changed. All generated candidate fields for this source were independently compared and remain identical except sourceSha256."},
     {
@@ -49,12 +50,12 @@
       "sha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     "app/admin.html": {
-      "gitBlob": "d4f8bf90292ed69f384a6a23a34b4419147489c5",
-      "sha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1"
+      "gitBlob": "2d5b5dbaa5419111e7a7f09b12eeedcb49b7eb99",
+      "sha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b"
     },
     "app/admin/admin.js": {
-      "gitBlob": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58",
-      "sha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"
+      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
     },
     "app/config/index.html": {
       "gitBlob": "01b78406a335aa9df97b07a559b1d4f534c13cef",
@@ -124,8 +125,8 @@
     "unknown",
     "user-or-sensitive-data"
   ],
-  "expectedItemCount": 237,
-  "expectedCounts": {"aria-accessibility":54,"catalog-commercial":23,"decorative-symbol":14,"editorial-seo":14,"identifier-or-reference":12,"system-message":38,"ui-visible":81,"unknown":0,"user-or-sensitive-data":1},
+  "expectedItemCount": 239,
+  "expectedCounts": {"aria-accessibility":54,"catalog-commercial":23,"decorative-symbol":14,"editorial-seo":14,"identifier-or-reference":14,"system-message":38,"ui-visible":81,"unknown":0,"user-or-sensitive-data":1},
   "currentSourceReview": {"source":"app/admin/admin.js","previousBlob":"a2831d0b17bdc32f6912896f3457fe7788c3c790","currentBlob":"b13f774a145a029b2d49e22a0742f95f724e720c","scope":"Pricing type and basis labels now check own catalog keys; inherited names use the raw fallback. Other selected source lines remain unchanged.","selectedCount":237},
   "items": [
     {"id":"08761ebb024f2e01","expected":{"source":"app/access/static-copy.js","sourceSha256":"9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.accessCopy, element.textContent)","owner":"access","routeConsumers":["/access/","/access/manage"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The access binding resolves only declared interface copy keys into textContent. Markup supplies the no-script fallback; no user or service data is translated."}},
@@ -911,7 +912,7 @@
       "id": "7b0753494b736d68",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 19,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -931,7 +932,7 @@
       "id": "bbf5c710a80c36d6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 19,
         "column": 146,
         "sink": "attribute:alt",
@@ -951,7 +952,7 @@
       "id": "05dcbdcc4dfd5bd7",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 19,
         "column": 475,
         "sink": "text:strong",
@@ -971,7 +972,7 @@
       "id": "c394a3374f73fd61",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 19,
         "column": 580,
         "sink": "text:small",
@@ -991,7 +992,7 @@
       "id": "34b357f4b8b82539",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1011,7 +1012,7 @@
       "id": "42744b3303a51cf3",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 22,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -1031,7 +1032,7 @@
       "id": "51446131d3e37d56",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 26,
         "column": 89,
         "sink": "text:button",
@@ -1051,7 +1052,7 @@
       "id": "80de0da5a8521d07",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 88,
         "column": 112,
         "sink": "text:h2",
@@ -1071,7 +1072,7 @@
       "id": "2e2482d5b0686127",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 88,
         "column": 206,
         "sink": "text:p",
@@ -1091,7 +1092,7 @@
       "id": "24535a736a4cab10",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 88,
         "column": 405,
         "sink": "text:button",
@@ -1111,7 +1112,7 @@
       "id": "4cf6c2327e81548e",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 89,
         "column": 124,
         "sink": "text:h2",
@@ -1131,7 +1132,7 @@
       "id": "ea3897ccde9d69d2",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 89,
         "column": 239,
         "sink": "text:p",
@@ -1151,7 +1152,7 @@
       "id": "19d6a232ead1df24",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 90,
         "column": 130,
         "sink": "text:h2",
@@ -1171,7 +1172,7 @@
       "id": "35f0c4b0a3e0819a",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 90,
         "column": 244,
         "sink": "text:p",
@@ -1191,7 +1192,7 @@
       "id": "c9e2f1afa8cd3521",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 94,
         "column": 307,
         "sink": "text:button",
@@ -1211,7 +1212,7 @@
       "id": "5b1a1a6eac86ec46",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 94,
         "column": 469,
         "sink": "text:button",
@@ -1231,7 +1232,7 @@
       "id": "9dc8f556201c4fcc",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "b1079cbc43967be5e60e5b05d04345aeace070a2bcbe72daacf3be81450417b1",
+        "sourceSha256": "e6fe20dbef6ee2a2e3873a9aeb393d603e7d41c05d6a0dd66062e7030bdf409b",
         "line": 96,
         "column": 96,
         "sink": "text:p",
@@ -1247,12 +1248,126 @@
         "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
       }
     },
-    {"id":"45e4bac0fb62688f","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":1314,"column":5,"sink":"helper:setMessage","expression":"error","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Both callers receive only the fixed invalid amount or percentage message from applyPricingInput, or an empty success value. Regression tests cover invalid input and missing rules."}},
-    {"id":"525f5acb55adf321","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":1738,"column":5,"sink":"helper:setMessage","expression":"error","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Both callers receive only the fixed invalid amount or percentage message from applyPricingInput, or an empty success value. Regression tests cover invalid input and missing rules."}},
-    {"id":"7731cf3b77367251","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":2437,"column":3,"sink":"property:textContent","expression":"material.label","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/admin/admin.js."}},
-    {"id":"09091abfaca01801","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":2440,"column":16,"sink":"property:alt","expression":"materialAvailabilityCopy.texturePreviewAlt.replace(\"{material}\", () => material.label)","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/admin/admin.js."}},
-    {"id":"305b646470b8d57e","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":2554,"column":3,"sink":"helper:setMessage","expression":"adminLoadErrorMessage(error)","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The Admin load and restore paths now emit only bounded catalog messages. Raw provider errors are masked and retry is suppressed only for typed forbidden responses."}},
-    {"id":"52aff1ee232b480c","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":2559,"column":3,"sink":"property:textContent","expression":"adminLoadCopy.retryLoad","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/admin/admin.js."}},
+    {
+      "id": "72d410dd6f856c2f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1346,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "error",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Both callers receive only the fixed invalid amount or percentage message from applyPricingInput, or an empty success value. Regression tests cover invalid input and missing rules."
+      }
+    },
+    {
+      "id": "4116f8964858de56",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1770,
+        "column": 5,
+        "sink": "helper:setMessage",
+        "expression": "error",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Both callers receive only the fixed invalid amount or percentage message from applyPricingInput, or an empty success value. Regression tests cover invalid input and missing rules."
+      }
+    },
+    {
+      "id": "aae2af41d3d2ef99",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 2469,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "material.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/admin/admin.js."
+      }
+    },
+    {
+      "id": "dda0de5943d7b23a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 2472,
+        "column": 16,
+        "sink": "property:alt",
+        "expression": "materialAvailabilityCopy.texturePreviewAlt.replace(\"{material}\", () => material.label)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/admin/admin.js."
+      }
+    },
+    {
+      "id": "0d55082d1ce4bad2",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 2586,
+        "column": 3,
+        "sink": "helper:setMessage",
+        "expression": "adminLoadErrorMessage(error)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "The Admin load and restore paths now emit only bounded catalog messages. Raw provider errors are masked and retry is suppressed only for typed forbidden responses."
+      }
+    },
+    {
+      "id": "5c42e3ddf0324930",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 2591,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "adminLoadCopy.retryLoad",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/admin/admin.js."
+      }
+    },
     {
       "id": "946cdaee2a2cdeac",
       "expected": {
@@ -2639,13 +2754,91 @@
     {"id":"3bb57899b5974e4d","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":27,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.configCopy, element.textContent)","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Configurator binds a declared static text key to a leaf element using textContent."}},
     {"id":"3803884eb6784e3f","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":35,"column":7,"sink":"call:setAttribute:dynamic-attribute","expression":"theme.getCopy(element.dataset[key], element.getAttribute(attribute))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Declared catalog keys supply accessible names, tooltips and alternative text, with markup fallbacks."}},
     {"id":"b81e23fbc9d3dd23","expected":{"source":"app/access/manage.js","sourceSha256":"0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215","line":147,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}},
-    {"id":"7c9d134bf24f71a0","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":1291,"column":26,"sink":"call:setAttribute","expression":"[...descriptions].join(\" \")","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"Identificadores de descrições existentes e do erro específico do campo de preço."}},
-    {"id":"f1495f02e953bfb0","expected":{"source":"app/admin/admin.js","sourceSha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf","line":1293,"column":3,"sink":"property:textContent","expression":"message","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Mensagem de validação de preço fornecida pelo catálogo de erros ou vazia ao corrigir o campo."}},
+    {
+      "id": "44fcbe801aa3482c",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1323,
+        "column": 26,
+        "sink": "call:setAttribute",
+        "expression": "[...descriptions].join(\" \")",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Identificadores de descrições existentes e do erro específico do campo de preço."
+      }
+    },
+    {
+      "id": "216e8e0f3b13fdfe",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1325,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "message",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "Mensagem de validação de preço fornecida pelo catálogo de erros ou vazia ao corrigir o campo."
+      }
+    },
     {"id":"5f4cf1680e8dbd58","expected":{"source":"app/access/manage.js","sourceSha256":"0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215","line":89,"column":3,"sink":"property:textContent","expression":"accessCopy(\"loading\", \"Carregando acessos…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Announces an in-flight refresh without replacing the last loaded list."}},
     {"id":"77752a94a872581e","expected":{"source":"app/access/manage.js","sourceSha256":"0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215","line":255,"column":3,"sink":"property:textContent","expression":"byId(\"grantsLoadStatus\").textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Clears the prior failure announcement when the authenticated page is suspended."}},
     {"id":"dff93a3d9f35ace0","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":19,"column":20,"sink":"property:textContent","expression":"item.title || \"\"","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"The Configurator renders the selected catalog service or accessory title and description as text. Commercial content remains owned by the domain catalog."}},
     {"id":"ff515dd4aba6aa4b","expected":{"source":"app/config/static-copy.js","sourceSha256":"83656fd56675cc51a799f5d9d7cb4aee2958ce13b535c044335e753de90c2640","line":20,"column":26,"sink":"property:textContent","expression":"[item.description, ...(item.requirements || [])].filter(Boolean).join(\" \")","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"The Configurator renders the selected catalog service or accessory title and description as text. Commercial content remains owned by the domain catalog."}}
-  ],
+  ,
+    {
+      "id": "de598d35565f0259",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1017,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "status.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "The pager connects each action to its live status using an element ID. This reference is not user-facing copy."
+      }
+    },
+    {
+      "id": "0483eb55316718b9",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1022,
+        "column": 20,
+        "sink": "call:setAttribute",
+        "expression": "status.id",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "The pager connects each action to its live status using an element ID. This reference is not user-facing copy."
+      }
+    }],
   "sourceRevalidations": [
     {"source":"app/admin.html","previous":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"current":{"gitBlob":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","sha256":"b2e87eccfa53c54b750a5a3913c2b7f6ba1c74414cc656496dc773fa6967a001"},"selectedCount":17,"scope":"Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.","mappedIds":[["7b0753494b736d68","7b0753494b736d68"],["bbf5c710a80c36d6","bbf5c710a80c36d6"],["05dcbdcc4dfd5bd7","05dcbdcc4dfd5bd7"],["c394a3374f73fd61","c394a3374f73fd61"],["34b357f4b8b82539","34b357f4b8b82539"],["42744b3303a51cf3","42744b3303a51cf3"],["51446131d3e37d56","51446131d3e37d56"],["80de0da5a8521d07","80de0da5a8521d07"],["2e2482d5b0686127","2e2482d5b0686127"],["24535a736a4cab10","24535a736a4cab10"],["4cf6c2327e81548e","4cf6c2327e81548e"],["ea3897ccde9d69d2","ea3897ccde9d69d2"],["19d6a232ead1df24","19d6a232ead1df24"],["35f0c4b0a3e0819a","35f0c4b0a3e0819a"],["c9e2f1afa8cd3521","c9e2f1afa8cd3521"],["5b1a1a6eac86ec46","5b1a1a6eac86ec46"],["9dc8f556201c4fcc","9dc8f556201c4fcc"]]},
     {"source":"app/access/access.js","previous":{"gitBlob":"a16c0bf50b606aeb614f4581315a192c10327bca","sha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"},"current":{"gitBlob":"4a34b7e202ddf888868e4bea3bf30d9ab5ad5dd5","sha256":"2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"},"selectedCount":6,"scope":"Exact unchanged sink expressions mapped after scoped accessible feedback priority changes; text ownership remains unchanged.","mappedIds":[["4667af921413d3d8","026ffc2719b489a0"],["459f423d0a52a10d","fa6704b631cc4d02"],["56a3f12eb91d4769","4440c4df763bf680"],["b50d1c5548bddd2a","62a6ec5ee9617c01"],["4271c0803ae0af62","08f467fc0f87dc5f"],["b052a0a7622c179c","27d0aecbb92e9329"]]},
