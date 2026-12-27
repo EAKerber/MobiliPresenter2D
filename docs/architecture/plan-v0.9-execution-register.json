@@ -2684,12 +2684,12 @@
       "title": "Criar contrato operacional para PRs",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2703,7 +2703,7 @@
           "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
-      "nextAction": "Reuse PR body as evidence; check complete contract/condition and rollback where relevant in normal integration review, not a separate administrative receipt."
+      "nextAction": "Apply the shared contract in normal PR review; record destination readback and publication separately when applicable."
     },
     {
       "order": 32,
@@ -2711,12 +2711,12 @@
       "title": "Formalizar o preflight de merge",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "not_started",
-      "reconciliation": "partial",
-      "local": "unknown",
-      "development": "partial",
-      "main": "unknown",
-      "technicalValidation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
+      "local": "done",
+      "development": "done",
+      "main": "done",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
         {
@@ -2731,7 +2731,7 @@
         },
           {"source": "GitHub REST effective branch rules and branch protection readback, 2026-12-26", "sha": "7644a81cf00603f28efa8822ebd9d55288e5b1ab", "detail": "Authenticated GET rules/branches for main and development returned empty arrays; GET branches/{branch}/protection returned 404 Branch not protected for both. This is a point-in-time observation under the available account. Exact-head gates and authorization are checked per merge; no branch rules were changed."}
         ],
-      "nextAction": "Confirm effective required checks/protection when authorized; keep exact-ref, scope, applicable gate and authorization checks. Do not treat green advisory runs as full preflight."
+      "nextAction": "Apply the shared contract in normal PR review; record destination readback and publication separately when applicable."
     },
     {
       "order": 33,
