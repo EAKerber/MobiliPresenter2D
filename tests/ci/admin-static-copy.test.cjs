@@ -56,3 +56,21 @@ test("Admin static copy resolves every declared binding through the real handler
     for (const item of items) assert.equal(item.result(), item.expected, name);
   }
 });
+
+test("Admin object selector keeps fixed prefixes separate from authored product labels", () => {
+  const start = source.indexOf("function catalogObjects(");
+  const end = source.indexOf("function assetChoices(", start);
+  assert.ok(start >= 0 && end > start);
+  const catalog = { modules: [{ entityId: "m", referenceLabel: "01", title: "Sala" }],
+    accessories: [{ entityId: "a", title: "Acessório" }], services: [{ id: "s", title: "Serviço" }],
+    options: { handles: [{ id: "h", label: "Tango / Íris" }],
+      stonePackages: [{ id: "p", label: "<pedra do catálogo>" }] } };
+  const context = { catalog, adminShellCopy: copy.admin.shell };
+  vm.runInNewContext(source.slice(start, end) + "; globalThis.result = catalogObjects();", context);
+  assert.deepEqual(JSON.parse(JSON.stringify(context.result)), [
+    { id: "m", label: "01 · Sala" }, { id: "a", label: "Acessório" }, { id: "s", label: "Serviço" },
+    { id: "h", label: "Puxador · Tango / Íris" }, { id: "p", label: "Pedra · <pedra do catálogo>" }
+  ]);
+  assert.ok(source.slice(start, end).includes("adminShellCopy.objectSelectorPrefixes.handle"));
+  assert.ok(source.slice(start, end).includes("adminShellCopy.objectSelectorPrefixes.stone"));
+});
