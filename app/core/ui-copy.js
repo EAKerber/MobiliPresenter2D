@@ -1027,6 +1027,7 @@
         javascriptRequired: "Ative o JavaScript para visualizar os módulos e suas vistas técnicas.",
         empty: "Nenhum módulo está visível no viewer neste momento.",
         loading: "Carregando informações publicadas…",
+        retry: "Tentar novamente",
         unavailable: "Informações temporariamente indisponíveis. Tente novamente mais tarde."
       }),
       views: Object.freeze({

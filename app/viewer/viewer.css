@@ -173,3 +173,9 @@ body.menu-open .viewer-header__nav { display: flex; }
   .viewer-header .ui-theme-toggle--header { width: 44px; max-width: 44px; padding: 0; }
   .viewer-header .ui-theme-toggle--header .ui-theme-toggle__label-short { display: none; }
 }
+
+.viewer-public-feedback { grid-column: 1 / -1; }
+.viewer-public-feedback p { margin: 0 0 12px; }
+.viewer-retry { padding: 8px 14px; border: 1px solid var(--public-line); border-radius: var(--public-radius); background: var(--public-surface); color: var(--public-text); font: inherit; cursor: pointer; }
+.viewer-retry:hover { border-color: var(--public-accent); }
+.viewer-retry:focus-visible { outline: 2px solid var(--public-accent); outline-offset: 2px; }
