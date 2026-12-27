@@ -4652,7 +4652,7 @@
         },
     {
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
-      "sha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
       "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
     }
   ],
@@ -5224,7 +5224,7 @@
       },
     {
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
-      "sha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
       "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
     }
   ],
@@ -8336,7 +8336,7 @@
         {"source": "app/config/index.html; app/config/static-copy.js; tests/configurator-static-copy.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json", "sha": "c79538f820144cc818125fdff6e0502c8571a14e", "detail": "Controles estáticos de rodapé e iluminação usam títulos e descrições do catálogo por identidade. Ausência de item desabilita e oculta o controle. Contratos locais e 237 ocorrências revisadas validados; escopo global permanece parcial."},
     {
       "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
-      "sha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "sha": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
       "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
     }
   ],

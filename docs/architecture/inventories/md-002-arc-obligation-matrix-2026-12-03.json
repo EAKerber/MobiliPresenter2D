@@ -267,7 +267,7 @@
       "id": "V5-ERROR",
       "source": {
         "path": "tests/admin-publication-feedback.test.cjs",
-        "blobSha": "673b63919125754a2cb79a51d862261eb2d7304c"
+        "blobSha": "f944a4651f18d957912d871b816eb5c00f38afeb"
       },
       "assertion": "invalid publication candidates use public copy and never write",
       "contract": "Invalid drafts never write",
@@ -1537,7 +1537,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1624,7 +1624,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
+              "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
             },
             {
               "role": "Published projection contract",
@@ -1723,7 +1723,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         },
         {
           "path": "app/access/index.html",
@@ -1810,7 +1810,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
+              "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1903,7 +1903,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         }
       ],
       "tests": [
@@ -2021,7 +2021,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2716,6 +2716,7 @@
       },
       "sourceCommit": "61c56e6a64405b6f3a589abd75bb8435548d9740",
       "validation": "All affected reviewed overlays passed locally."
-    }
+    },
+    {"scope": "Keep visible Admin validation synchronous while repeating announcements in a separate live region.", "previousPins": {"app/admin/admin.js": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9", "tests/admin-publication-feedback.test.cjs": "673b63919125754a2cb79a51d862261eb2d7304c", "architecture/arc13/ui-text-candidates.json": "7f9f457e9f163ae223170fc035ce2426433b1bad"}, "currentPins": {"app/admin/admin.js": "b2400f9c5e07659a6ff48b5a27a216c22df19868", "tests/admin-publication-feedback.test.cjs": "f944a4651f18d957912d871b816eb5c00f38afeb", "architecture/arc13/ui-text-candidates.json": "53bf681a66b68248c4b685472f6fc2cf4cf7fa79"}, "sourceCommit": "7e5b5ba08d2a8b0d51a892840b6a1eba9c28ea22", "validation": "Local publication feedback tests and affected ARC-13 overlay checks passed. Browser gates verify the complete flows."}
   ]
 }
