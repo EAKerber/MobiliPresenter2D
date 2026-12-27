@@ -54,6 +54,25 @@ class VisualEvidenceRetention(unittest.TestCase):
         review = mobile.split("- name: Save mobile review")[1].split("- name:")[0]
         self.assertIn("retention-days: 3", review)
 
+    def test_public_menu_diagnostics_do_not_publish_unrequested_images(self):
+        workflow = (ROOT / ".github/workflows/p-comp-01-public-menu-gate.yml").read_text(encoding="utf8")
+        source = (ROOT / "tests/public-header-controller-gate.mjs").read_text(encoding="utf8")
+        self.assertRegex(workflow, r"publish_review:\s+description:.*\s+type: boolean\s+default: false")
+        uploads = [step for step in re.split(r"(?m)^      - ", workflow)
+                   if "uses: actions/upload-artifact@v4" in step]
+        self.assertEqual(len(uploads), 2)
+        self.assertNotIn(".png", uploads[0])
+        self.assertIn("artifacts/p-comp-01/*.json", uploads[0])
+        self.assertIn("retention-days: 7", uploads[0])
+        self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
+        self.assertIn("retention-days: 3", uploads[1])
+        self.assertIn('const publishReview=process.env.PUBLISH_REVIEW==="true"', source)
+        for line in source.splitlines():
+            if "await writeFile(prefix+" in line and ".png" in line:
+                self.assertIn("if(publishReview)", line)
+        self.assertIn("-diagnostic.json", source)
+        self.assertIn("assert.ok(after.closed.equals", source)
+
     def test_browser_images_are_only_written_for_requested_review(self):
         for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
             source = (ROOT / "tests" / name).read_text(encoding="utf8")

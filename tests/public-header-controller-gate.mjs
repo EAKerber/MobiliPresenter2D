@@ -8,6 +8,7 @@ const BASE="http://127.0.0.1:8124", CANDIDATE="http://127.0.0.1:8123";
 const routes=["/","/about/","/how-it-works/","/viewer/"];
 const widths=[320,390,486,768,1366], themes=["light","dark"];
 const folder="artifacts/p-comp-01";
+const publishReview=process.env.PUBLISH_REVIEW==="true";
 await mkdir(folder,{recursive:true});
 const report={schema:"PCOMP01PublicMenuGate/0.1",visual:[],functional:[],limitations:[
   "Isolated local HTTP server does not provide Netlify backend data/auth",
@@ -105,8 +106,8 @@ try {
     assert.deepEqual(updated,original,"header markup or CSS changed "+route+"/"+width+"/"+theme);
     if(!after.closed.equals(before.closed)){
       const prefix=folder+"/mismatch-"+route.replaceAll("/","_")+"-"+width+"-"+theme;
-      await writeFile(prefix+"-main.png",before.closed);
-      await writeFile(prefix+"-candidate.png",after.closed);
+      if(publishReview) await writeFile(prefix+"-main.png",before.closed);
+      if(publishReview) await writeFile(prefix+"-candidate.png",after.closed);
       const pixelDifference=summarizePixelDifference(before.closed,after.closed);
       console.log("P_COMP_01_RASTER_DIAGNOSTIC "+JSON.stringify({route,width,theme,...pixelDifference}));
       await writeFile(prefix+"-diagnostic.json",JSON.stringify({route,width,theme,original,updated,pixelDifference},null,2));
@@ -119,8 +120,8 @@ try {
       assert.deepEqual(newOpened,oldOpened,"opened header/CSS changed "+route+"/"+width+"/"+theme);
       if(!after.open.equals(before.open)){
         const prefix=folder+"/open-mismatch-"+route.replaceAll("/","_")+"-"+width+"-"+theme;
-        await writeFile(prefix+"-main.png",before.open);
-        await writeFile(prefix+"-candidate.png",after.open);
+        if(publishReview) await writeFile(prefix+"-main.png",before.open);
+        if(publishReview) await writeFile(prefix+"-candidate.png",after.open);
         const pixelDifference=summarizePixelDifference(before.open,after.open);
         console.log("P_COMP_01_RASTER_DIAGNOSTIC "+JSON.stringify({route,width,theme,open:true,...pixelDifference}));
         await writeFile(prefix+"-diagnostic.json",JSON.stringify({route,width,theme,oldOpened,newOpened,pixelDifference},null,2));

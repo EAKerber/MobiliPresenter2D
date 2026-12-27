@@ -5263,7 +5263,9 @@
       "source": "tests/exposed-sides-glass.cjs; tests/css-03-module-number-browser.cjs; tests/test_visual_evidence_retention.py",
       "sha": "e6e9fe7895c40cca32355fe0e5d9c6a0ad426501",
       "detail": "Local Chromium verified the 256-case glass model and four rendered states with zero automatic images and four opt-in masked images with context. CSS module-number crops now require explicit review. Temporary images were discarded; no visual approval is claimed."
-    }],
+    },
+          {"source":"tests/test_visual_evidence_retention.py","sha":"7475a9c1f646b0d85b6a7a01dd7e2089e1843e31","detail":"O gate diferencial do menu público mantém diagnóstico JSON e falha de regressão, mas grava e envia PNGs somente por solicitação explícita em workflow_dispatch, com retenção de três dias. Cinco testes locais de política passaram; não há aprovação visual implícita."}
+        ],
       "nextAction": "Apply the policy to remaining visual consumers without reproducible context. Glass and module-number image crops now require explicit review; preserve approved references."
     },
     {
