@@ -274,3 +274,33 @@ test("MD-003 bounded contract calibration is reproducible and never a completion
   });
   assert.match(calibration.rules.status, /do not compute weighted completion/);
 });
+
+
+test("ARC-06 lifecycle slices link real consumers and assertions to their executing workflows", () => {
+  const entry = matrix.entries.find(item => item.id === "ARC-06");
+  const rows = entry.lifecycleSlices;
+  assert.deepEqual(rows.map(row => row.id).sort(), [
+    "ARC-06-private-navigation", "ARC-06-public-header", "ARC-06-theme", "ARC-06-viewer-scene"
+  ]);
+  const read = path => readFileSync(new URL("../" + path, import.meta.url), "utf8");
+  for (const row of rows) {
+    assert.ok(["remountable", "document-singleton", "document-with-bfcache"].includes(row.lifetime));
+    assert.ok(row.owner.trim());
+    assert.equal(row.canonicalDenominator, false);
+    for (const [group, items] of [
+      ["sources", [row.source]], ["consumers", [row.consumer]],
+      ["tests", row.assertions], ["workflows", [row.workflow]]
+    ]) {
+      for (const item of items) {
+        const pin = entry[group].find(candidate => candidate.path === item.path);
+        assert.equal(pin?.blobSha, item.blobSha, row.id + " " + item.path);
+      }
+    }
+    for (const assertion of row.assertions) {
+      assert.ok(read(assertion.path).includes(assertion.anchor), row.id + " assertion anchor");
+      assert.ok(read(row.workflow.path).split(String.fromCharCode(10)).some(line =>
+        (line.trim().startsWith("node ") || line.trim().startsWith("run: node ")) && line.includes(assertion.path)
+      ), row.id + " workflow executes assertion");
+    }
+  }
+});

@@ -1217,7 +1217,10 @@
           "path": "app/core/keyboard-shortcuts.js",
           "blobSha": "a547ce6a3e8ab01c5caa5c7d6350e2b7f0d53b82"
         }
-      ],
+      ,
+          {"path": "app/core/private-navigation.js", "blobSha": "45c41c49dc68655c45f75f17537c33843265814d"},
+          {"path": "app/core/ui-theme.js", "blobSha": "adeb2853d5dd6b53db252c4f427367f7d7107d0c"}
+        ],
       "consumers": [
         {
           "path": "app/viewer/index.html",
@@ -1227,7 +1230,10 @@
           "path": "app/viewer/scene-adapters.js",
           "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
         }
-      ],
+      ,
+          {"path": "app/about/index.html", "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"},
+          {"path": "app/admin.html", "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"}
+        ],
       "tests": [
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -1241,7 +1247,12 @@
           "path": "tests/ci/keyboard-shortcut-lifecycle.test.cjs",
           "blobSha": "1e7f35dccfe6c397076cbf777488370194201e73"
         }
-      ],
+      ,
+          {"path": "tests/viewer-secondary-header-browser-gate.mjs", "blobSha": "0cf629b56881b2d2bf8d94897ee5da609325f127"},
+          {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"},
+          {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "8c9870435ff6a930596d37e7ea26859218cc4280"},
+          {"path": "tests/ui-theme-browser.cjs", "blobSha": "fecc30fda9f7f144747ad2894e6467281b4d7cba"}
+        ],
       "workflows": [
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
@@ -1255,13 +1266,124 @@
           "path": ".github/workflows/keyboard-browser.yml",
           "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
         }
+      ,
+          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"},
+          {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "977de2cd621156fa2156d442ab44075a9e728431"},
+          {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"},
+        {
+          "path": ".github/workflows/mobile-browser.yml",
+          "blobSha": "fd3eee53f104f1b4f9a1b2788d483d6291653786"
+        }
       ],
       "state": "partial",
-      "gap": "Viewer teardown and Configurator numeric shortcut interruption are verified. Other prioritized controller lifetimes remain to be classified.",
+      "gap": "Viewer, public header, private navigation and theme lifetimes have distinct source and assertion links. Remaining prioritized controllers and exact hosted execution are not inferred.",
       "next": "Preserve the scoped lifecycle tests and classify remaining controllers by actual lifetime.",
       "implementationStatus": "current_delivery_present_with_open_proof_or_inventory_gaps",
       "legacyDisposition": "not_fully_audited; no legacy deletion or retirement is inferred"
-    },
+    ,
+        "lifecycleSlices": [
+        {
+          "id": "ARC-06-viewer-scene",
+          "lifetime": "remountable",
+          "owner": "Viewer scene adapter owns keyboard and image-error listeners; the shared renderer owns drawing.",
+          "consumer": {
+            "path": "app/viewer/index.html",
+            "blobSha": "7cfc302df66442403e1ef5d6d2db3407b2bc4539"
+          },
+          "source": {
+            "path": "app/viewer/scene-adapters.js",
+            "blobSha": "eae647c55dfa7d7dfea27691bb45332d70ad3a91"
+          },
+          "assertions": [
+            {
+              "path": "tests/viewer-secondary-header-browser-gate.mjs",
+              "blobSha": "0cf629b56881b2d2bf8d94897ee5da609325f127",
+              "anchor": "repeated unmount leaves no listener"
+            }
+          ],
+          "workflow": {
+            "path": ".github/workflows/development-viewer-nav005-semantic.yml",
+            "blobSha": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"
+          },
+          "canonicalDenominator": false
+        },
+        {
+          "id": "ARC-06-public-header",
+          "lifetime": "document-singleton",
+          "owner": "Shared public header owns the document and media-query listeners for the page lifetime; navigation and resizing reuse them.",
+          "consumer": {
+            "path": "app/about/index.html",
+            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          },
+          "source": {
+            "path": "app/landing/header-menu.js",
+            "blobSha": "e03b79570ed4040110e0b3da7f20f4dafb282f9d"
+          },
+          "assertions": [
+            {
+              "path": "tests/ci/public-navigation-semantic-browser.mjs",
+              "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e",
+              "anchor": "resize preserves focus on the moved contact control"
+            }
+          ],
+          "workflow": {
+            "path": ".github/workflows/development-public-navigation-semantic.yml",
+            "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          },
+          "canonicalDenominator": false
+        },
+        {
+          "id": "ARC-06-private-navigation",
+          "lifetime": "document-with-bfcache",
+          "owner": "Private header owns auth revision and page epoch; a suspended document clears private data and rechecks on restore.",
+          "consumer": {
+            "path": "app/admin.html",
+            "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"
+          },
+          "source": {
+            "path": "app/core/private-navigation.js",
+            "blobSha": "45c41c49dc68655c45f75f17537c33843265814d"
+          },
+          "assertions": [
+            {
+              "path": "tests/ci/access-surface-boundaries.test.mjs",
+              "blobSha": "8c9870435ff6a930596d37e7ea26859218cc4280",
+              "anchor": "auth callbacks cannot reopen a suspended menu"
+            }
+          ],
+          "workflow": {
+            "path": ".github/workflows/development-access-dto-boundary.yml",
+            "blobSha": "977de2cd621156fa2156d442ab44075a9e728431"
+          },
+          "canonicalDenominator": false
+        },
+        {
+          "id": "ARC-06-theme",
+          "lifetime": "document-singleton",
+          "owner": "Theme service owns storage and media listeners; the parser-only observer disconnects at DOMContentLoaded and cached pages reread storage.",
+          "consumer": {
+            "path": "app/about/index.html",
+            "blobSha": "d4bb9ba4b69fb716878ae6f74db6e733ea9b8dee"
+          },
+          "source": {
+            "path": "app/core/ui-theme.js",
+            "blobSha": "adeb2853d5dd6b53db252c4f427367f7d7107d0c"
+          },
+          "assertions": [
+            {
+              "path": "tests/ui-theme-browser.cjs",
+              "blobSha": "fecc30fda9f7f144747ad2894e6467281b4d7cba",
+              "anchor": "restored page reads the latest theme"
+            }
+          ],
+          "workflow": {
+            "path": ".github/workflows/mobile-browser.yml",
+            "blobSha": "fd3eee53f104f1b4f9a1b2788d483d6291653786"
+          },
+          "canonicalDenominator": false
+        }
+      ]
+      },
     {
       "id": "ARC-07",
       "obligation": "Keep static structure, versioned editorial, dynamic UI and domain rendering separate; dynamic UI does not own persistence/pricing, and shared declarative composition is justified only by real repeated consumers or benefit.",
