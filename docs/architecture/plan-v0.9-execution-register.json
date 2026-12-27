@@ -299,6 +299,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+          {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
         {"source": "app/admin/admin.js; tests/ci/admin-static-copy.test.cjs; tests/arc13-residual-consumers.test.cjs", "sha": "d6f56473f58df934c399628ef21e5575e16e7a6c", "detail": "Pins de Admin e do teste de rótulos atualizados com proveniência. Os dois sinks alterados foram reavaliados nos overlays ativos e a matriz conserva o vínculo com os consumidores reais."},
         {"source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/md002-arc-obligation-matrix.test.mjs", "sha": "ad5419be2a0f68df81e86efcfa3fb7b5727e5256", "detail": "Recorte local de 17 vínculos ARC-03/10/13 entre autoridade, consumidores reais e testes de estrutura pública e texto. Os vínculos são recortes verificáveis, sem ampliar o denominador ou declarar cobertura integral e homologação hospedada."},
@@ -3780,6 +3781,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+          {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
         {
           "source": "app/landing/landing.css",
           "sha": "9bf2bf06a7a6117e40e57c5ca6b985caa761cec2",
@@ -4576,6 +4578,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+          {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
         {"source": "app/app.js; tests/configurator-copy-contract.test.cjs", "sha": "b62f767696b8a4c31ee3ca88d5b995b6c96f4ea1", "detail": "A revision guard cancels pending Configurator announcements on explicit clear or replacement. Thirteen local contracts and the scoped ARC-13 review pass. Human assistive review remains open."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
         {
@@ -7909,6 +7912,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+          {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
         {"source": "app/admin/admin.js; tests/ci/admin-static-copy.test.cjs; tests/arc13-residual-consumers.test.cjs", "sha": "d6f56473f58df934c399628ef21e5575e16e7a6c", "detail": "Os rótulos de tipo e base de preço do Admin usam apenas chaves próprias do catálogo. Nomes herdados e valores desconhecidos preservam o fallback textual. Testes locais cobrem valores conhecidos, constructor, toString e __proto__; demais consumidores permanecem em revisão."},
       {
@@ -8403,6 +8407,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+          {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs; tests/ci/admin-static-copy.test.cjs","sha":"1ff694398bc047c1aba1ad183efe481df821ca68","detail":"Validações locais impeditivas do Admin anunciam alerta assertivo e retornam ao status polido nas mensagens seguintes. Erro visual, regras e permissões permanecem iguais. Testes locais e overlays ARC-13 passaram; revisão assistiva humana segue separada."},
           {"source":"app/admin.html; tests/ci/admin-static-copy.test.cjs; app/tools/test-core.js","sha":"5a2a51b85dd42d669b0e1b91c6b1657aef622cd2","detail":"O Admin invalida o cache do catálogo junto ao bundle de preços, evitando que o fallback de base novo dependa de um catálogo antigo. Contrato local de revisão e ordem passou. Sem homologação hospedada ou mudança de estado global."},
         {"source": "app/admin/admin.js; tests/ci/admin-static-copy.test.cjs; tests/arc13-residual-consumers.test.cjs", "sha": "d6f56473f58df934c399628ef21e5575e16e7a6c", "detail": "Os testes do Admin verificam rótulos conhecidos e desconhecidos sem interpretar propriedades herdadas; os 18 contratos locais e a cobertura dos overlays ARC-13 passaram. A validação hospedada permanece separada."},
         {"source":"app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs","sha":"3c4cce8a7752943ddf364d0befb195fbbcbfcec0","detail":"Handle allocation guidance now uses the published eligible-front count instead of a fixed kitchen count. Synthetic alternate counts and missing data are tested; source mapping and exact pins are refreshed."},
