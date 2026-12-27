@@ -117,12 +117,81 @@ const knownForEachTextTargets = new Map([
   ["app/admin/admin.js::866", { line: 867, sink: "property:textContent", expression: "label", flow: "bounded-static-array-to-option" }],
   ["app/admin/admin.js::964", { line: 964, sink: "property:textContent", expression: "text", flow: "bounded-static-array-to-option" }],
 ]);
+const boundedCopyTargets = {
+  "config": {
+    "source": "app/app.js",
+    "line": 2686,
+    "sink": "property:textContent",
+    "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "logout": {
+    "source": "app/core/private-navigation.js",
+    "line": 66,
+    "sink": "property:textContent",
+    "expression": "copy(\"navigation.logoutFailure\", \"Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.\")",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "lookup": {
+    "source": "app/core/private-navigation.js",
+    "line": 131,
+    "sink": "property:textContent",
+    "expression": "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "fullscreen": {
+    "source": "app/core/public-video-fullscreen.js",
+    "line": 66,
+    "sink": "property:textContent",
+    "expression": "copy.failure",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "revoke": {
+    "source": "app/access/manage.js",
+    "line": 143,
+    "sink": "property:textContent",
+    "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "list": {
+    "source": "app/access/manage.js",
+    "line": 162,
+    "sink": "property:textContent",
+    "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "send": {
+    "source": "app/access/manage.js",
+    "line": 209,
+    "sink": "property:textContent",
+    "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "image": {
+    "source": "app/index.html",
+    "line": 67,
+    "sink": "text:p",
+    "expression": "Imagem temporariamente indisponível.",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "adminUser": {
+    "source": "app/admin/admin.js",
+    "line": 1776,
+    "sink": "helper:setMessage",
+    "expression": "adminLoadErrorMessage(error)",
+    "relationship": "error-to-fixed-fallback"
+  },
+  "adminLoad": {
+    "source": "app/admin/admin.js",
+    "line": 2554,
+    "sink": "helper:setMessage",
+    "expression": "adminLoadErrorMessage(error)",
+    "relationship": "error-to-fixed-fallback"
+  }
+};
+const fixedFailure = (key, evidence) => ({ ...boundedCopyTargets[key], evidence });
 const knownErrorFallbackTargets = new Map([
-  ["app/core/private-navigation.js::227", [{ source: "app/core/private-navigation.js", line: 131, sink: "property:textContent", expression: 'copy("navigation.privateAccessState.lookupFailure", "Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.")', relationship: "error-to-fixed-fallback", evidence: "A failed session lookup is caught by syncFromAuth(), which renders a generic retry note instead of exposing the internal error." }]],
   ["app/access/access.js::34", [{ source: "app/access/access.js", line: 39, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
-  ["app/app.js::2712", [{ source: "app/app.js", line: 2674, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the TypeError and writes a fixed alert." }]],
-  ["app/app.js::2713", [{ source: "app/app.js", line: 2674, sink: "property:textContent", expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")", relationship: "error-to-fixed-fallback", evidence: "The failure handler logs the Error and writes a fixed alert." }]],
-  ["app/landing/landing.js::54", [{ source: "app/index.html", line: 48, sink: "text:p", expression: "Imagem temporariamente indisponível.", relationship: "error-to-fixed-fallback", evidence: "The rejected image load reaches the static HTML fallback; the Error text is discarded." }]],
   ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
     `app/viewer/public-data.js::${line}`,
     [{
@@ -132,7 +201,33 @@ const knownErrorFallbackTargets = new Map([
       evidence: "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed.",
     }],
   ]),
+
+  ...[2724, 2725, 2900].map(line => [`app/app.js::${line}`, [
+    fixedFailure("config", "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."),
+  ]]),
+  ["app/core/private-navigation.js::86", [
+    fixedFailure("logout", "The logout catch calls showLogoutFailure() and leaves the user on the current page."),
+  ]],
+  ["app/core/private-navigation.js::232", [
+    fixedFailure("lookup", "syncFromAuth() catches the session lookup rejection and renders the fixed retry note."),
+  ]],
+  ...[52, 61].map(line => [`app/core/public-video-fullscreen.js::${line}`, [
+    fixedFailure("fullscreen", "The click handler catches fullscreen errors and displays the supplied fixed failure copy."),
+  ]]),
+  ...[63, 68].map(line => [`app/access/manage.js::${line}`, [
+    fixedFailure("revoke", "The revoke handler reports an unconfirmed action without displaying the API error."),
+    fixedFailure("list", "The refresh handler selects fixed load or refresh copy without displaying the API error."),
+    fixedFailure("send", "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."),
+  ]]),
+  ["app/landing/landing.js::255", [
+    fixedFailure("image", "The image rejection commits the static unavailable caption without displaying the Error."),
+  ]],
+  ...[82, 85].map(line => [`app/core/admin-bootstrap-retry.mjs::${line}`, [
+    fixedFailure("adminUser", "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current."),
+    fixedFailure("adminLoad", "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."),
+  ]]),
 ]);
+
 const viewerPublicFailureTarget = {
   source: "app/viewer/viewer.js",
   line: 191,
@@ -143,7 +238,7 @@ const viewerPublicFailureTarget = {
 };
 const configuratorPublishedFailureTarget = {
   source: "app/app.js",
-  line: 2662,
+  line: 2686,
   sink: "property:textContent",
   expression: "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
   relationship: "error-to-fixed-fallback",
@@ -179,7 +274,7 @@ const knownBoundedServerFailureFlows = new Map([
     },
     evidence: "Both static fragments are part of the same validation throw inside the handler's projection try; its catch returns the fixed 503 JSON response at netlify/functions/public-modules.mjs:110-113, then the Viewer renders its fixed alert.",
   }]],
-  ...[12, 16, 37].map((line) => [`app/core/published-buyer-projection.js::${line}`, [{
+  ...[14, 18, 39].map((line) => [`app/core/published-buyer-projection.js::${line}`, [{
     ...configuratorPublishedFailureTarget,
     intermediateFailureResponse: {
       source: "netlify/functions/buyer-configuration.mjs",
@@ -191,9 +286,9 @@ const knownBoundedServerFailureFlows = new Map([
     },
     evidence: "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert.",
   }]]),
-  ["app/core/published-buyer-projection.js::100", [{
+  ["app/core/published-buyer-projection.js::204", [{
     ...configuratorPublishedFailureTarget,
-    evidence: "app/app.js:1861 calls consume() from applyConfiguratorSettings() inside the fetch promise's .then; the single .catch at :2655 renders this fixed alert.",
+    evidence: "applyConfiguratorSettings() calls consume() inside refreshPublishedConfiguration(); its catch calls failClosedPublishedConfiguration(), which renders the fixed alert.",
   }]],
   ...[248, 254, 257, 267, 283, 285, 303, 309, 315, 324, 335, 346].map((line) => [`app/viewer/scene-adapters.js::${line}`, [{
     ...viewerPublicFailureTarget,
@@ -206,11 +301,13 @@ const knownBoundedServerFailureFlows = new Map([
   ]],
 ]);
 const knownManualErrorReviews = new Map([
+  ["app/core/admin-bootstrap-retry.mjs::78", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The current Admin caller selects an owner before load(); the no-owner guard is a session invariant."], classificationHints: ["session-owner-invariant"] }],
+  ["app/landing/landing.js::98", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The player API rejection restores the poster and removes the iframe; its Error text is never displayed."], classificationHints: ["player-recovery-diagnostic"] }],
   ["app/viewer/scene-adapters.js::109", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The missing initial finish is rethrown by renderSurface(), but that function also runs after startup. No single fixed UI fallback is guaranteed for every invocation."], classificationHints: ["conditional-scene-invariant"] }],
   ["app/viewer/scene-adapters.js::197", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["mount() rejects reuse on a different element. The Viewer creates a new adapter during startup; this guard is an adapter lifecycle invariant."], classificationHints: ["adapter-lifecycle-diagnostic"] }],
-  ["app/core/administration-v5.js::305", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The Admin load path masks this validation error with bounded copy. The raw message is not displayed by the load status."], classificationHints: ["error-to-generic-admin-status"] }],
+  ["app/core/administration-v5.js::315", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The upgrade() null guard rejects invalid input before normalization. It is shared by server and local callers; no single UI fallback is guaranteed."], classificationHints: ["error-to-generic-admin-status"] }],
   ["app/app.js::63", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The top-level Configurator dependency guard throws during script initialization; no local catch or message sink consumes this Error text."], classificationHints: ["startup-contract-diagnostic"] }],
-  ["app/core/admin-bootstrap-retry.mjs::18", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
+  ["app/core/admin-bootstrap-retry.mjs::19", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."], classificationHints: ["unreachable-dependency-guard"] }],
   ...[23, 24, 25, 26, 27, 28].map((line) => [`app/core/administration-v5.js::${line}`, { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Module-initialization dependency guard; no bounded catch or UI message sink for this thrown literal."], classificationHints: ["module-dependency-diagnostic"] }]),
   ["app/core/administration-v5.js::164", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["The fallback in projectedLegacyPricing() is reached only when toV4() has no explicit legacy-pricing argument; both current call sites pass one, and no current Product runtime caller invokes toV4() without it."], classificationHints: ["dormant-error-fallback"] }],
   ["app/core/browser-compat.js::6", { classification: "system-message", useStatus: "diagnostic", consumerLinkStatus: "manual-no-ui-link", consumerEvidence: ["Compatibility-polyfill TypeError for an invalid nullish argument; no bounded UI consumer or message sink is associated with the polyfill error."], classificationHints: ["system-contract-error"] }],
@@ -222,7 +319,7 @@ const knownManualErrorReviews = new Map([
   ["app/core/hierarchy-administration.js::68", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["Null guard in upgradeToHierarchy(); the current AdministrationV5.upgrade() caller rejects null at administration-v5.js:305 before calling this helper, so this specific literal is unreachable on the bounded Product path."], classificationHints: ["guarded-null-input"] }],
   ["app/core/layout-profiles.js::11", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["profileForWidth() is called with window.innerWidth in app.js:1946; the browser supplies a finite non-negative width on the supported route. The thrown text has no display catch."], classificationHints: ["validated-browser-input"] }],
   ["app/core/presentation-contract.js::81", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The only reviewed app route reaches this through flow-layout.js:26. A null section is not valid normalized flow; malformed input may fail earlier, and no exact source-to-catch relationship is proven for this throw."], classificationHints: ["unproven-malformed-flow-path"] }],
-  ["app/core/private-navigation.js::227", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-error-to-fixed-fallback", consumerEvidence: ["The session lookup failure is caught by syncFromAuth() and mapped to a generic retry note; the internal error text is not displayed."], classificationHints: ["error-to-generic-retry-note"] }],
+
   ["app/viewer/scene-adapters.js::101", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["A failure during initial mount would reach viewer.js:176-184, but the public-state checks at scene-adapters.js:276-310 validate finish availability and selection before mount; normal operation cannot produce this missing initial finish. Leave the low-confidence fallback relation unlinked."], classificationHints: ["invariant-guarded-startup-error"] }],
 ]);
 const knownCustomErrorMessages = new Map([
