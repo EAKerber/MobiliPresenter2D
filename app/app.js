@@ -795,7 +795,7 @@
     if (!handleOptions) return;
     const help = document.getElementById("handleHelp");
     handleOptions.replaceChildren();
-    if (help) help.textContent = uiCopy("configurator.controls.handleHelp", "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.");
+    if (help) help.textContent = handleFrontTotal() ? formatDetailCopy(uiCopy("configurator.controls.handleHelp", "Rateio global entre frentes elegíveis: {count}."), { count: handleFrontTotal() }) : "";
     const current = selectedHandle();
     catalog.options.handles.forEach((handle) => {
       const button = document.createElement("button");
