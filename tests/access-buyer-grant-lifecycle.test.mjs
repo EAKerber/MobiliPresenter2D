@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import * as accessHttp from "../netlify/access/http.mjs";
 import * as accessTokens from "../netlify/access/tokens.mjs";
 import * as identityPolicy from "../netlify/access/identity-policy.mjs";
+import { sendAccessLink } from "../netlify/access/gmail.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -399,4 +400,47 @@ test("revocation requires an affirmative store result for the requested grant", 
     assert.equal(response.status, status);
     assert.deepEqual(await response.json(), body);
   }
+});
+
+test("Gmail delivery requires an affirmative message receipt", async (t) => {
+  const settings = {
+    GMAIL_OAUTH_CLIENT_ID: "synthetic-client",
+    GMAIL_OAUTH_CLIENT_SECRET: "synthetic-secret",
+    GMAIL_OAUTH_REFRESH_TOKEN: "synthetic-refresh",
+    GMAIL_SENDER_EMAIL: "sender@example.test",
+    ACCESS_PUBLIC_ORIGIN: "https://example.test",
+  };
+  const previous = Object.fromEntries(Object.keys(settings).map(key => [key, process.env[key]]));
+  Object.assign(process.env, settings);
+  t.after(() => {
+    for (const [key, value] of Object.entries(previous)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+  let receipt = () => Response.json({ id: "synthetic-message-id" });
+  let sent = 0;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (String(url) === "https://oauth2.googleapis.com/token") {
+      return Response.json({ access_token: "synthetic-access-token" });
+    }
+    assert.equal(String(url), "https://gmail.googleapis.com/gmail/v1/users/me/messages/send");
+    assert.equal(options.headers.Authorization, "Bearer synthetic-access-token");
+    sent++;
+    return receipt();
+  });
+  const send = () => sendAccessLink({ recipientEmail: "buyer@example.test", token: "synthetic-token" });
+  await send();
+  for (const response of [
+    () => Response.json({}),
+    () => Response.json({ id: "  " }),
+    () => Response.json({ id: 12 }),
+    () => new Response("invalid json", { status: 200 }),
+  ]) {
+    receipt = response;
+    await assert.rejects(send, /gmail_send_unconfirmed/);
+  }
+  receipt = () => new Response("", { status: 503 });
+  await assert.rejects(send, /gmail_send_failed/);
+  assert.equal(sent, 6);
 });

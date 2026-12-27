@@ -864,7 +864,12 @@
           "source": "netlify/functions/access-grants.mjs; app/access/manage.js; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-manager-session.test.mjs; tests/access-postgres-lifecycle.test.mjs",
           "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
           "detail": "The access revocation response is bound to the requested grant ID and only emitted on an affirmative store result. Synthetic tests cover false, malformed and thrown results; the PostgreSQL lifecycle checks the receipt and repeat revocation. Hosted identity and delivery proof remain separate."
-        }
+        },
+      {
+        "source": "Product PR #1383 immutable Netlify deploy 6b3034300f75ef4d1da4a3d6; authenticated isolated readback, 2026-12-27",
+        "sha": "22664a214b70e3792016137572eb52e2f1f1f517",
+        "detail": "The exact preview marker attested PR 1383, source, deploy, V5 schema and initial OFF. Authorized Admin login loaded V5, ON was published and verified after reload, Viewer showed the synthetic base price, OFF was published and verified after reload. Configurator loaded with the same authenticated identity. Final anonymous public endpoint returned 0.1, seven modules and zero prices; Buyer and Admin bootstrap returned 401 anonymously. The deploy-scoped Blob store was used; no production data or access grants were changed. The Gmail acknowledgement test in this package uses synthetic responses only. Hosted grant issuance, email delivery and temporary-session persistence still require isolated access storage and authorized delivery."
+      }
       ],
       "nextAction": "Validar o ciclo positivo com Identity e destinatário autorizado em ambiente hospedado isolado; a persistência PostgreSQL já foi verificada localmente com dados sintéticos. Reconciliar os consumidores protegidos restantes."
     },
@@ -6075,7 +6080,12 @@
           "source": "netlify/access/postgres-store.mjs; tests/ci/cp-public-session-contract.test.mjs; .github/workflows/buyer-configuration-boundary.yml",
           "sha": "fdb2c09f4852f0e1e2306b24304782138fda94c5",
           "detail": "A concess\u00e3o revalida a expira\u00e7\u00e3o pelo rel\u00f3gio do banco ap\u00f3s adquirir o bloqueio da linha. Teste local com PostgreSQL 16 descart\u00e1vel confirmou espera real, recusa ap\u00f3s expira\u00e7\u00e3o sem consumir a concess\u00e3o ou criar sess\u00e3o, resgate v\u00e1lido, recusa de replay e revoga\u00e7\u00e3o. A conex\u00e3o local usou TLS desativado apenas na c\u00f3pia de teste; SQL de produ\u00e7\u00e3o preservado. Testes de contrato e endpoint passaram. A homologa\u00e7\u00e3o hospedada com armazenamento isolado permanece separada."
-        }
+        },
+      {
+        "source": "Product PR #1383 immutable Netlify deploy 6b3034300f75ef4d1da4a3d6; V5 isolated readback, 2026-12-27",
+        "sha": "22664a214b70e3792016137572eb52e2f1f1f517",
+        "detail": "Authenticated Admin published ON and OFF with V5 readback after reload; Viewer consumed the synthetic ON value, Configurator loaded authenticated, and anonymous Buyer/Admin bootstrap returned 401. Final public projection returned 0.1 with seven modules and no basePriceCents. Runtime configuration, Buyer, V5 reader/save/projection and catalog blobs match the compared current development and main paths; access-token and grant changes are separately scoped. Production was untouched by this test. Hosted temporary grant/session validation remains unproven."
+      }
       ],
       "nextAction": "Preservar a prova hospedada de leitura administrativa e recusa an\u00f4nima. Validar concess\u00e3o e sess\u00e3o tempor\u00e1ria somente com armazenamento de acesso isolado."
     },
@@ -9130,6 +9140,11 @@
         "source": "Product PRs #1361-#1363 and #1359; GitHub Actions and Netlify production",
         "sha": "435e361a3a81875c1a3a5dea3ab7dcfd39225da3",
         "detail": "Integration/publication gate readback: #1361-#1363 applicable head and destination checks passed on development 13028fc4e0a27e10a9c090e5ecef4807b6b9759d, 494673c560f01af982b7d68483c41ac7d48433bd and a773e1479fd94f3e29930c1cfaad096fb258b571. No Netlify publication claimed for these development-only packages. #1359 main 435e361a3a81875c1a3a5dea3ab7dcfd39225da3 has separate production READY deploy 6b2f34788006c13df62c8ade. Earlier runtime, preview and production readbacks remain in the rows above. The PR template and integration-contract tests distinguish preflight, destination and publication. Hosted and human approvals remain separate where applicable."
+      },
+      {
+        "source": "Product PR #1405; GitHub exact-head gates and Netlify production deploy 6b3062ef6537289f1f6227d2",
+        "sha": "077741d9c21061fa3296f09d6c4e55d5cd16dbd3",
+        "detail": "Candidate d9220f8e2d5ad468e4a33d69d8bb261366a356af passed 17 checks, one Supabase Preview skipped. Main base 0e6a55099850ea428dfcc8c5790127c645c185b0 was rechecked before squash. Production deploy READY at matching merge SHA, 20 seconds. No separate deploy preview was requested for this package. Hosted authorization and human approvals remain separate."
       }
       ],
       "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
