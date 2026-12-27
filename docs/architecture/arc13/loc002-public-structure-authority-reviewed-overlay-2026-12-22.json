@@ -1,4 +1,5 @@
 {
+  "recoverySourceRefreshHistory": {"scope":"Viewer published-data recovery and cache queries. Unchanged occurrences mapped by source position and expression; loading and failure remain scoped status messages.","selectedCount":1,"sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"current":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"}}]},
   "sourceRefreshHistory": [{"path":"app/viewer/index.html","previousGitBlob":"0e46b7d432d3956705e82387893046689db61ba5","previousSha256":"2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d","currentGitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","currentSha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2","reason":"Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."}],
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Review structural public-page occurrences left outside the catalog review.",
@@ -27,8 +28,8 @@
       "sha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585"
     },
     "app/viewer/index.html": {
-      "gitBlob": "7cfc302df66442403e1ef5d6d2db3407b2bc4539",
-      "sha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"
+      "gitBlob": "3a80330aff6268a135614fb4492e340b61252fdd",
+      "sha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"
     }
   },
   "taxonomy": [
@@ -1929,7 +1930,7 @@
       "id": "7577644e133d8018",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-controls",

@@ -1,4 +1,5 @@
 {
+  "recoverySourceRefreshHistory": {"scope":"Viewer published-data recovery and cache queries. Unchanged occurrences mapped by source position and expression; loading and failure remain scoped status messages.","selectedCount":18,"sources":[{"path":"app/viewer/index.html","previous":{"gitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","sha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"},"current":{"gitBlob":"3a80330aff6268a135614fb4492e340b61252fdd","sha256":"0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"}}]},
   "sourceRefreshHistory": [{"path":"app/viewer/index.html","previousGitBlob":"0e46b7d432d3956705e82387893046689db61ba5","previousSha256":"2bf3590c8e463982330601e8636b8bc2c5babeb8fdf175bc1dec6175af52ef9d","currentGitBlob":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","currentSha256":"f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2","reason":"Viewer removes redundant overview live announcement; HTML changes only its script cache key. All generated occurrence fields were compared and remain unchanged except source and manifest hashes."}],
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Bounded public catalog authority review for LOC-002 and localization coverage.",
@@ -27,8 +28,8 @@
       "sha256": "3cb00ef92f8f8fc1e81a8460466fd613f69e6d255dd9015d205a9238a825c585"
     },
     "app/viewer/index.html": {
-      "gitBlob": "7cfc302df66442403e1ef5d6d2db3407b2bc4539",
-      "sha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2"
+      "gitBlob": "3a80330aff6268a135614fb4492e340b61252fdd",
+      "sha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648"
     }
   },
   "taxonomy": [
@@ -6569,7 +6570,7 @@
       "id": "32b49ff9bfadab9b",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 13,
         "column": 3,
         "sink": "meta:description",
@@ -6589,7 +6590,7 @@
       "id": "fd0c37c08029e5cb",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 14,
         "column": 10,
         "sink": "text:title",
@@ -6609,7 +6610,7 @@
       "id": "06855381f9eb8159",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 23,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -6629,7 +6630,7 @@
       "id": "e6f6060971cb547e",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 23,
         "column": 78,
         "sink": "attribute:alt",
@@ -6649,7 +6650,7 @@
       "id": "dc360ce0d5279603",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 26,
         "column": 47,
         "sink": "text:a",
@@ -6669,7 +6670,7 @@
       "id": "6cbc5fce535a94e0",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 27,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -6689,7 +6690,7 @@
       "id": "05821ba785e01d31",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 28,
         "column": 7,
         "sink": "attribute:aria-label",
@@ -6709,7 +6710,7 @@
       "id": "52410b4fca52a874",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 29,
         "column": 31,
         "sink": "text:a",
@@ -6729,7 +6730,7 @@
       "id": "7f7d889a22cb22d3",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 30,
         "column": 34,
         "sink": "text:a",
@@ -6749,7 +6750,7 @@
       "id": "1b53d9d60c0d3a61",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 31,
         "column": 27,
         "sink": "text:a",
@@ -6769,7 +6770,7 @@
       "id": "3cd07a613047c8ba",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 32,
         "column": 9,
         "sink": "attribute:aria-label",
@@ -6789,7 +6790,7 @@
       "id": "9a701e89c2615f3a",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 32,
         "column": 74,
         "sink": "text:a",
@@ -6809,7 +6810,7 @@
       "id": "40425683bc563375",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 37,
         "column": 52,
         "sink": "text:p",
@@ -6829,7 +6830,7 @@
       "id": "c9a8a8acdb7fe95c",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 37,
         "column": 78,
         "sink": "text:h1",
@@ -6849,7 +6850,7 @@
       "id": "b594210a55e7d97e",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 37,
         "column": 109,
         "sink": "text:p",
@@ -6869,7 +6870,7 @@
       "id": "b950252467f7d08f",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 38,
         "column": 18,
         "sink": "text:p",
@@ -6889,7 +6890,7 @@
       "id": "f2e576abee9b2237",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 41,
         "column": 39,
         "sink": "text:span",
@@ -6909,7 +6910,7 @@
       "id": "c9780d302b090d29",
       "expected": {
         "source": "app/viewer/index.html",
-        "sourceSha256": "f543701995efb7cdd5b47ac2cbbfb34871f887ae4654a2856fc8a982c1b75aa2",
+        "sourceSha256": "0a79a92c9ae2fae9bc352f464fb5586eede3ca17d5cc7760f176209bfbe5b648",
         "line": 41,
         "column": 73,
         "sink": "text:a",

@@ -4905,8 +4905,13 @@
       "source": "app/app.js; tests/buyer-v5-browser.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
       "sha": "36c168a62625e87732b070fa06cd67fd5c81d12a",
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
+    },
+    {
+      "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
+      "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
+      "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
     }],
-      "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
+      "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
     },
     {
       "order": 64,
@@ -8204,8 +8209,13 @@
       "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
+    },
+    {
+      "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
+      "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
+      "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
     }],
-      "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
+      "nextAction": "Preservar os contratos canônicos do Viewer, incluindo recuperação de publicação. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
       "order": 106,
@@ -8897,8 +8907,13 @@
       "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
       "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
       "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
+    },
+    {
+      "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
+      "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
+      "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
     }],
-      "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
+      "nextAction": "Preservar os contratos de localização e o fluxo de recuperação do Viewer. Revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
       "order": 108,
