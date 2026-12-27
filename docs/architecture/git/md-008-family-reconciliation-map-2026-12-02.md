@@ -34,3 +34,18 @@ No runtime file exists only on main. The main-only commit count (67 at the captu
 ## Disposition
 
 MD-008's policy DoD is satisfied: each current family has a destination, precedence rule, and relevant integration gate. This does **not** classify every individual main-only commit or authorize a code integration. That narrower commit-level task continues under GIT-003.
+## Current runtime reconciliation, 2026-12-27
+
+Compared Product main `ebeecf1473166dd1c29a57540785cbc2060de2e2` with development `b4572f7d89be7b4e71e8dfcd6c1c85c7f25b4946`. The comparison excludes end-of-line whitespace and dated documents. It identified 16 differing runtime/test paths. This is a family decision for these exact trees. Recheck both refs before a promotion.
+
+| Family and paths | Semantic disposition and destination | Integrated test |
+|---|---|---|
+| Public pages and video, `app/index.html`, `app/how-it-works/index.html`, `app/about/index.html` | Keep main cache revisions in production and development revisions in the buffer. The video script is the same file on both trees; changing its query alone can resurrect a cached revision. About differs in the copy catalog revision. Promote only with the corresponding script and page tests. | Public video fullscreen and public navigation browser contracts |
+| Configurator and copy, `app/config/index.html`, `app/app.js`, `app/core/ui-copy.js` | Retain development's coordinated runtime/cache revisions and count-label implementation. The count label is resolved once after the DOM is present; singular/plural copy is preserved. The catalog moves dimension keys without changing their values. Main retains its current release until a tested family promotion. | Core configuration and count/copy contracts; verify script order and cache references on the combined tree |
+| Admin and private access, `app/admin.html`, `app/access/manage.js` | Preserve development's presentation topology cache reference and typed configuration revision. The access difference is a trailing blank line. No authorization behavior is selected for promotion from that difference. | Admin V5 and private access boundary gates |
+| Viewer, `app/viewer/index.html`, `app/viewer/INTEGRATION.md` | Keep development's scene fallback and viewer resume cache references together with their scripts. The integration note is non-runtime. Preserve the existing public projection boundary. | Viewer scene and asset provenance contracts |
+| Theme, `app/ui-theme.css` | The only difference is trailing whitespace. No style promotion is required. | Existing theme and contrast gates when styles change |
+| Core test, `app/tools/test-core.js` | Keep the development assertions for its own cache revisions. Require both referenced scripts to exist when checking order, so a missing first script cannot pass through the negative index. | Core test on both trees, with versioned assets present |
+| Deploy context, `netlify.toml`, `netlify/plugins/dom010-preview-v5-fixture/index.js`, `manifest.yml` and `package.json` in the same plugin directory | Keep the synthetic fixture restricted to the exact non-production preview. Main has no plugin. Do not promote the preview configuration into production. | Deployment-context allowlist, configuration endpoint safety and exact-preview readback |
+
+The core suite passed on both trees in isolated temporary copies with the versioned assets restored. This result covers the core suite only. The other gates in the table are required when selecting a family for integration. No runtime promotion is authorized by this map.

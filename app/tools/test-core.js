@@ -3,6 +3,15 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
+function precedes(source, first, second) {
+  const firstIndex = source.indexOf(first);
+  const secondIndex = source.indexOf(second);
+  return firstIndex >= 0 && secondIndex > firstIndex;
+}
+assert.equal(precedes("second", "first", "second"), false);
+assert.equal(precedes("first", "first", "second"), false);
+assert.equal(precedes("first second", "first", "second"), true);
+
 const projectRoot = path.resolve(__dirname, "..");
 const sandbox = { window: { CasaModulesPricingContract: require("../core/pricing-contract.js") } };
 vm.createContext(sandbox);
@@ -845,8 +854,8 @@ assert.ok(appliedAndSynced && validatedIndex > appliedAndSynced.index + appliedA
   "validated publication synchronizes the bottom dock before reporting readiness");
 assert.equal(indexHtml.includes("data/mock-price-book.js?v=runtime-v58"), true, "buyer cache revision declares PriceBook 2.0");
 assert.equal(indexHtml.includes("core/pricing-contract.js?v=runtime-v58"), true, "buyer loads the typed pricing contract");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v58") < indexHtml.indexOf("core/configuration.js?v=admin-config-v9"), true, "pricing contract loads before the v3 compatibility core");
-assert.equal(indexHtml.indexOf("core/pricing-contract.js?v=runtime-v58") < indexHtml.indexOf("core/pricing.js?v=runtime-v58"), true, "pricing contract loads before calculator");
+assert.equal(precedes(indexHtml, "core/pricing-contract.js?v=runtime-v58", "core/configuration.js?v=admin-config-v9"), true, "pricing contract loads before the v3 compatibility core");
+assert.equal(precedes(indexHtml, "core/pricing-contract.js?v=runtime-v58", "core/pricing.js?v=runtime-v58"), true, "pricing contract loads before calculator");
 assert.equal(indexHtml.includes("core/pricing.js?v=runtime-v58"), true, "typed pricing calculator cache revision is explicit");
 assert.equal(indexHtml.includes("app.js?v=runtime-v58"), true, "buyer cache revision is explicit");
 assert.ok(indexHtml.includes("core/configuration.js?v=admin-config-v9&amp;requirements=1"), "shared requirements core is cache-versioned");
@@ -887,14 +896,14 @@ assert.equal(adminHtml.includes("core/pricing-contract.js?v=pricing-contract-v1"
 assert.equal(adminHtml.includes("data/mock-price-book.js"), false, "admin loads protected pricing through the authenticated bootstrap endpoint");
 assert.equal(adminHtml.includes("core/configuration.js?v=admin-config-v9"), true, "admin loads the v3 compatibility core revision");
 assert.equal(
-  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/configuration.js?v=admin-config-v9"),
+  precedes(adminHtml, "core/pricing-contract.js?v=pricing-contract-v1", "core/configuration.js?v=admin-config-v9"),
   true,
   "admin pricing contract loads before the v3 compatibility core"
 );
 
 assert.equal(adminHtml.includes("core/administration-v5.js?v=administration-view-behavior-v2"), true, "admin v5 cache revision includes view behavior validation");
 assert.equal(
-  adminHtml.indexOf("core/pricing-contract.js?v=pricing-contract-v1") < adminHtml.indexOf("core/administration-v5.js?v=administration-view-behavior-v2"),
+  precedes(adminHtml, "core/pricing-contract.js?v=pricing-contract-v1", "core/administration-v5.js?v=administration-view-behavior-v2"),
   true,
   "typed pricing contract loads before administration v5"
 );
@@ -966,7 +975,7 @@ assert.equal(appJs.includes("publishNormalizedFlow"), true, "app publishes one n
 assert.equal(appJs.includes("applyBuyerFlowLayout"), true, "buyer composition is mounted from normalized flow layout");
 assert.equal((indexHtml.match(/core\/layout-profiles\.js/g) || []).length, 1, "layout profile resolver loads exactly once");
 assert.equal(
-  indexHtml.indexOf("styles.css?v=") >= 0 && indexHtml.indexOf("core/layout-profiles.js?v=cp-sd-01c1-v1") < indexHtml.indexOf("styles.css?v="),
+  precedes(indexHtml, "core/layout-profiles.js?v=cp-sd-01c1-v1", "styles.css?v="),
   true,
   "canonical layout profile resolves before public topology CSS to avoid first-paint profile drift"
 );

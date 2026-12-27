@@ -733,7 +733,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "24a19abc49e9dc5549fae95f83cb4a15d3a2b153"
+          "blobSha": "285eb9fa9345f6e65bcf430fc537e7139641dc69"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -799,7 +799,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "24a19abc49e9dc5549fae95f83cb4a15d3a2b153",
+              "blobSha": "285eb9fa9345f6e65bcf430fc537e7139641dc69",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -1169,7 +1169,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "24a19abc49e9dc5549fae95f83cb4a15d3a2b153"
+          "blobSha": "285eb9fa9345f6e65bcf430fc537e7139641dc69"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -1737,7 +1737,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "24a19abc49e9dc5549fae95f83cb4a15d3a2b153"
+          "blobSha": "285eb9fa9345f6e65bcf430fc537e7139641dc69"
         }
       ],
       "workflows": [
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Core script ordering checks require both script references; revalidate the pinned test source.","previousPins":{"app/tools/test-core.js":"24a19abc49e9dc5549fae95f83cb4a15d3a2b153"},"currentPins":{"app/tools/test-core.js":"285eb9fa9345f6e65bcf430fc537e7139641dc69"},"validation":"Core suite passes with versioned assets in an isolated copy; exact-head gates required."},
     {"scope":"V5 conditional-write crosswalk and Configurator title review validation; revalidate affected workflows.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"b7877833ad56a2d95115247beae53cded2651e8e",".github/workflows/development-test-impact-plan.yml":"50312be70f94e2642f99a1010464d81f8aa7dda0"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"afb3912cd516daa3d5af5c786f88cac397e30bd8",".github/workflows/development-test-impact-plan.yml":"29fb2df3701983f6b41985b225448be5d3dc00d2"},"validation":"V5 CAS, selector and all 15 reviewed overlay validations pass locally; exact-head gates required."},
     {"scope":"Access boundary assertion crosswalk and reachable CI contract; revalidate current test and workflow pins.","previousPins":{".github/workflows/development-test-impact-plan.yml":"2ed8d10c1fb3c2a10424fc477b773011649e3bf2"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"50312be70f94e2642f99a1010464d81f8aa7dda0"},"validation":"Local access boundary and impact selector tests pass; exact-head gates required."},
     {"scope":"Configurator document title catalog binding; revalidate source, tests and ARC-13 crosswalk.","previousPins":{"app/config/index.html":"452b918abf2469fc9e0c06fcffdb62fd2931c410","app/core/ui-copy.js":"811ed29808f3616fb96947a2ad02f9836eac9fb3","architecture/generated/primary-pages.manifest.json":"7ba673e194d8f87486b491150f801e64898d7931","tests/configurator-static-copy.test.cjs":"d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"},"currentPins":{"app/config/index.html":"06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6","app/core/ui-copy.js":"9a05a30ed7a2e04e32e9ebc9d940c10ac45be94f","architecture/generated/primary-pages.manifest.json":"642380cbecb978668ad6ec4f7cdff4d980ab5188","tests/configurator-static-copy.test.cjs":"911b86139385dceb2b60ed59e9e776253c9ce6ac"},"validation":"Static copy and reviewed occurrence mapping pass locally; exact-head gates required."},
