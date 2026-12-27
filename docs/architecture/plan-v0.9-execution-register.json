@@ -3864,7 +3864,7 @@
       "reconciliation": "partial",
       "local": "partial",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -3902,8 +3902,13 @@
       "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
       "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
       "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    },
+    {
+      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
+      "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
+      "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
     }],
-      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
+      "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
     {
       "order": 50,
@@ -4670,7 +4675,7 @@
       "reconciliation": "partial",
       "local": "unknown",
       "development": "partial",
-      "main": "unknown",
+      "main": "partial",
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
@@ -4790,8 +4795,13 @@
       "source": "app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs",
       "sha": "0fde6c3e1b8259552ac92f6b2e8861f589308dec",
       "detail": "O Viewer preserva a seleção acessível pelo estado dos controles e a legenda visível, removendo o anúncio integral e redundante da ficha. O gate do Viewer verifica a seleção e a ausência de anúncio integral. Revisão assistiva humana permanece pendente."
+    },
+    {
+      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
+      "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
+      "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
     }],
-      "nextAction": "Revalidar os consumidores restantes por finalidade e urgência. A revisão assistiva humana segue separada."
+      "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
     },
     {
       "order": 64,
@@ -5389,8 +5399,13 @@
       "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
       "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
       "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    },
+    {
+      "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
+      "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
+      "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
     }],
-      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
+      "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
       "order": 72,
