@@ -376,12 +376,35 @@ function literalKeyArrays(ast) {
   return arrays;
 }
 
+// Reviewed dynamic lookup sites are resolver boundaries, static DOM bindings, or finite choices.
+// The adjacent contracts verify their named callers, DOM attributes, stage kinds and menu states.
+const reviewedDynamicCopySites = [
+  "app/access/access.js|window.CASA_UI_THEME?.getCopy(path, fallback)",
+  "app/access/manage.js|window.CASA_UI_THEME?.getCopy(\"accessManagement.\" + key, fallback)",
+  "app/access/static-copy.js|theme.getCopy(element.dataset.accessCopy, element.textContent)",
+  "app/app.js|theme.getCopy(path, fallback)",
+  "app/app.js|uiCopy(\"configurator.finishSwatches.\" + key, fallback)",
+  "app/app.js|uiCopy(`configurator.stageNavigation.compactLabels.${stageKind(stage)}`, stage.label)",
+  "app/config/static-copy.js|theme.getCopy(element.dataset.configCopy, element.textContent)",
+  "app/config/static-copy.js|theme.getCopy(element.dataset[key], element.getAttribute(attribute))",
+  "app/core/private-navigation.js|window.CASA_UI_THEME.getCopy(key, fallback)",
+  "app/core/private-navigation.js|window.CASA_UI_THEME.getCopy(\"navigation.menu.\" + copyKey, fallback)",
+  "app/core/technical-drawings.js|global.CASA_UI_THEME.getCopy(\"technicalDrawings.\" + key, fallback)",
+  "app/landing/header-menu.js|window.CASA_UI_THEME.getCopy(\"navigation.menu.\" + copyKey, fallback)",
+  "app/viewer/scene-adapters.js|theme.getCopy(\"viewer.scene.\" + key, fallback)",
+  "app/viewer/technical-views.js|theme.getCopy(\"viewer.technical.\" + key, fallback)",
+  "app/viewer/viewer.js|theme.getCopy(\"viewer.state.\" + key, fallback)",
+  "app/viewer/viewer.js|theme.getCopy(\"viewer.\" + key, fallback)",
+  "app/viewer/viewer.js|theme.getCopy(\"viewer.views.\" + key, fallback)",
+  "app/viewer/viewer.js|theme.getCopy(\"viewer.scene.\" + key, fallback)"
+];
+
 test("named UI copy lookups and direct catalog references resolve in authored consumers", () => {
   const catalog = require("../../app/core/ui-copy.js");
   const files = execFileSync("git", ["ls-files", "--", "app/**/*.js", "app/*.js"], { encoding: "utf8" })
     .trim().split(/\r?\n/).filter(path => path && !path.endsWith(".bundle.js"));
   let lookups = 0, references = 0, dynamic = 0;
-  const namedPaths = new Set(), referencePaths = new Set();
+  const namedPaths = new Set(), referencePaths = new Set(), dynamicSites = new Set();
   for (const path of files) {
     const source = readFileSync(new URL("../../" + path, import.meta.url), "utf8");
     const ast = [...nodes(parse(source, { ecmaVersion: "latest", sourceType: "module", locations: true }))];
@@ -412,7 +435,11 @@ test("named UI copy lookups and direct catalog references resolve in authored co
       const prefixes = helpers.get(node.callee.name);
       if (!direct && prefixes?.size !== 1) continue;
       const choices = finiteCopyKeys(node.arguments[0], arrays);
-      if (!choices) { dynamic++; continue; }
+      if (!choices) {
+        dynamic++;
+        dynamicSites.add(path + "|" + source.slice(node.start, node.end).replace(/\s+/g, " "));
+        continue;
+      }
       for (const choice of choices) {
         const key = (direct ? "" : [...prefixes][0]) + choice;
         const value = catalogValue(catalog, key, location, true);
@@ -428,6 +455,8 @@ test("named UI copy lookups and direct catalog references resolve in authored co
     "app/app.js|configurator.miniScene.pin.release"]) assert(namedPaths.has(key), "missing named consumer " + key);
   for (const key of ["app/landing/landing.js|video.presentationTitle",
     "app/admin/admin.js|admin.loadState.revisionPending"]) assert(referencePaths.has(key), "missing direct consumer " + key);
+  assert.deepEqual([...dynamicSites].sort(), [...reviewedDynamicCopySites].sort(),
+    "Every dynamic lookup needs a reviewed resolver or finite consumer contract");
   console.log("M2D_UI_COPY_NAMED_CONSUMERS " + JSON.stringify({ files: files.length, lookups, references, dynamic }));
 });
 
@@ -621,4 +650,18 @@ test("home carousel preserves its published copy, destinations and artwork", () 
   }
   assert.equal(model.environments.filter(item => item.destination).length, 1);
   assert.equal(model.environments[0].destination, "/viewer/");
+});
+
+test("both public and private menu copy choices resolve to the same catalog keys", () => {
+  const catalog = require("../../app/core/ui-copy.js");
+  for (const path of ["app/core/private-navigation.js", "app/landing/header-menu.js"]) {
+    const ast = readSource(path);
+    const declarations = ast.filter(node => node.type === "VariableDeclarator" && node.id.name === "copyKey");
+    assert.equal(declarations.length, 1, path + " has one menu copy selector");
+    const choice = declarations[0].init;
+    assert.equal(choice.type, "ConditionalExpression");
+    assert.deepEqual([choice.consequent.value, choice.alternate.value].sort(), ["close", "open"]);
+    for (const key of [choice.consequent.value, choice.alternate.value])
+      catalogValue(catalog, "navigation.menu." + key, path, true);
+  }
 });
