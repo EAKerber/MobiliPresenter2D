@@ -286,9 +286,9 @@
       "job": "hosted-public-webkit",
       "step": "Verify public navigation in WebKit on the exact hosted preview",
       "command": "node tests/ci/public-navigation-semantic-browser.mjs",
-      "jobCondition": "github.event_name == 'pull_request'",
+      "jobCondition": "github.event_name == 'pull_request' && github.event.pull_request.draft == false",
       "stepCondition": null,
-      "scope": "pull_request on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
+      "scope": "ready pull_request on development; 62 WebKit scenarios against the immutable Netlify Deploy Preview for the exact PR head",
       "routes": {
         "pull_request": {
           "branches": [
