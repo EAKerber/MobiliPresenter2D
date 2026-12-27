@@ -120,3 +120,31 @@ test("rejected requests announce failure and discard late results after unbind",
   assert.equal(f.target.children.length, 0);
   assert.equal(status.textContent, "");
 });
+test("fullscreen can exit and reopen after browser state changes before promises settle", async () => {
+  const f = fixture();
+  const operations = [];
+  const deferred = () => {
+    let resolve;
+    const promise = new Promise(done => { resolve = done; });
+    operations.push(resolve);
+    return promise;
+  };
+  f.target.requestFullscreen = () => {
+    f.document.fullscreenElement = f.target;
+    return deferred();
+  };
+  f.document.exitFullscreen = () => {
+    f.document.fullscreenElement = null;
+    return deferred();
+  };
+  f.api.bind(f.button, f.target, f.copy);
+  f.button.click();
+  f.button.click();
+  f.button.click();
+  assert.equal(operations.length, 3, "changed browser state permits the next action");
+  assert.equal(f.document.fullscreenElement, f.target);
+  for (const resolve of operations) resolve();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(f.target.children[0].textContent, "");
+  f.api.unbind(f.button);
+});

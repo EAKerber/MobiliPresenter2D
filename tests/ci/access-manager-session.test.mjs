@@ -374,3 +374,24 @@ test("non-Error invitation failures still refresh and restore the form", async (
   await pending;
   assert.equal(h.byId("sendButton").disabled, false);
 });
+
+test("manager failures announce urgently and a subsequent action restores status", async () => {
+  const h = harness();
+  h.auth(admin);
+  h.respond(0, []);
+  await tick();
+  h.byId("recipient").value = "buyer@example.test";
+  const submit = () => h.byId("grantForm").listeners.submit({ preventDefault() {} });
+  const first = submit();
+  h.requests[1].resolve({ ok: false, json: async () => ({ error: "invalid_email" }) });
+  await first;
+  assert.equal(h.byId("managerStatus").attributes.role, "alert");
+  assert.equal(h.byId("managerStatus").attributes["aria-live"], "assertive");
+  const second = submit();
+  assert.equal(h.byId("managerStatus").attributes.role, "status");
+  h.requests[2].resolve({ ok: true, json: async () => ({ ok: true, grantId: "synthetic" }) });
+  await tick();
+  h.respond(3, []);
+  await second;
+  assert.equal(h.byId("managerStatus").attributes["aria-live"], "polite");
+});
