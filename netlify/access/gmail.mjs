@@ -101,4 +101,10 @@ export async function sendAccessLink({ recipientEmail, token }) {
     signal: AbortSignal.timeout(8_000),
   });
   if (!response.ok) throw new Error("gmail_send_failed");
+  // Gmail returns a Message resource. A bare 2xx cannot confirm acceptance.
+  let receipt;
+  try { receipt = await response.json(); } catch { throw new Error("gmail_send_unconfirmed"); }
+  if (typeof receipt?.id !== "string" || !receipt.id.trim()) {
+    throw new Error("gmail_send_unconfirmed");
+  }
 }
