@@ -2852,7 +2852,7 @@
     const element = document.activeElement;
     const controls = [
       ["#finishSwatches [data-finish-id]", ["data-finish-id"]],
-      ["#moduleDetail [data-local-finish-id]", ["data-local-finish-id", "data-local-finish-module"]],
+      ["#moduleDetail :is([data-local-finish-id], [data-detail-visibility])", ["data-local-finish-id", "data-local-finish-module", "data-detail-visibility"]],
       ["#stonePackageOptions [data-stone-package-id]", ["data-stone-package-id"]],
       ["#servicesChecklist [data-global-service-id]", ["data-global-service-id"]]
     ];
