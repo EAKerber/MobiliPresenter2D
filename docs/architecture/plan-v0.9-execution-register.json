@@ -4649,8 +4649,13 @@
           "source": "netlify/functions/access-grants.mjs; app/access/manage.js; tests/access-buyer-grant-lifecycle.test.mjs; tests/ci/access-manager-session.test.mjs; tests/access-postgres-lifecycle.test.mjs",
           "sha": "03e2d3bc00caae02a187f1044461604d78f565a8",
           "detail": "Access revocation now requires a matching grant ID in the success receipt. Unknown store results fail closed, and mismatched or missing receipts trigger a list refresh without claiming success. Non-Error invitation failures also recover safely. Local synthetic tests passed; disposable PostgreSQL and browser gates remain separate."
-        }
-      ],
+        },
+    {
+      "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
+      "sha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
+    }
+  ],
       "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
     },
     {
@@ -5216,8 +5221,13 @@
         "source": "app/app.js; tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
         "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
         "detail": "O Configurador limpa e reemite mensagens repetidas na região viva após dois frames. Uma mensagem mais recente impede a reemissão antiga. Testes de comportamento locais passaram; leitores de tela reais e homologação continuam pendentes."
-      }
-      ],
+      },
+    {
+      "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
+      "sha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
+    }
+  ],
       "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
     },
     {
@@ -8323,8 +8333,13 @@
             "detail": "Os textos do Configurador para contagem, rateio e dependências preservam valores e nomes comerciais. Os testes locais cobrem os estados aplicáveis; a cobertura global permanece parcial."
           },
         {"source": "app/app.js; app/core/ui-copy.js; tests/configurator-copy-contract.test.cjs", "sha": "eedb65052156aba41c99ec3fa3c263a001a8d479", "detail": "Configurador resolve acabamentos pelo catálogo e informa ausência de dados sem assumir Base clara. Contratos de cópia e proveniência verificados localmente. Escopo parcial, demais consumidores permanecem em revisão."},
-        {"source": "app/config/index.html; app/config/static-copy.js; tests/configurator-static-copy.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json", "sha": "c79538f820144cc818125fdff6e0502c8571a14e", "detail": "Controles estáticos de rodapé e iluminação usam títulos e descrições do catálogo por identidade. Ausência de item desabilita e oculta o controle. Contratos locais e 237 ocorrências revisadas validados; escopo global permanece parcial."}
-      ],
+        {"source": "app/config/index.html; app/config/static-copy.js; tests/configurator-static-copy.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json", "sha": "c79538f820144cc818125fdff6e0502c8571a14e", "detail": "Controles estáticos de rodapé e iluminação usam títulos e descrições do catálogo por identidade. Ausência de item desabilita e oculta o controle. Contratos locais e 237 ocorrências revisadas validados; escopo global permanece parcial."},
+    {
+      "source": "app/admin/admin.js; tests/admin-publication-feedback.test.cjs; docs/architecture/arc13/loc006-admin-repeat-feedback-reviewed-overlay-2026-12-27.json",
+      "sha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+      "detail": "Repeated Admin status clears and restores the live-region text after two frames; superseded updates cannot restore stale messages. Nine local feedback tests and synthetic Chromium DOM mutation passed. The bounded ARC-13 callback review preserves caller-owned text. Real assistive-technology approval remains unverified."
+    }
+  ],
       "nextAction": "Continuar a revisão dos demais consumidores do Admin e Configurador por origem."
     },
     {

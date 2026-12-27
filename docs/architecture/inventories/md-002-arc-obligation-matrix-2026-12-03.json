@@ -267,7 +267,7 @@
       "id": "V5-ERROR",
       "source": {
         "path": "tests/admin-publication-feedback.test.cjs",
-        "blobSha": "3dfbee20ef39de5af1d488e7df41c9dd40b51b46"
+        "blobSha": "673b63919125754a2cb79a51d862261eb2d7304c"
       },
       "assertion": "invalid publication candidates use public copy and never write",
       "contract": "Invalid drafts never write",
@@ -1537,7 +1537,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1624,7 +1624,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+              "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
             },
             {
               "role": "Published projection contract",
@@ -1723,7 +1723,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
         },
         {
           "path": "app/access/index.html",
@@ -1810,7 +1810,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+              "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1903,7 +1903,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
         }
       ],
       "tests": [
@@ -2021,7 +2021,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2692,6 +2692,19 @@
       },
       "sourceCommit": "5e676f5be9c35e590c58d2bc4caf6bfee4b9beb7",
       "validation": "Ten browser setup contracts passed; synthetic Chromium confirmed masking. No visual approval is claimed."
+    },
+    {
+      "scope": "Repeated Admin status and supersession. Existing semantic mappings retain their prior provenance.",
+      "previousPins": {
+        "app/admin/admin.js": "03183690bea180aa56d4e393c83b37a1fa6addee",
+        "tests/admin-publication-feedback.test.cjs": "3dfbee20ef39de5af1d488e7df41c9dd40b51b46"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+        "tests/admin-publication-feedback.test.cjs": "673b63919125754a2cb79a51d862261eb2d7304c"
+      },
+      "sourceCommit": "61c56e6a64405b6f3a589abd75bb8435548d9740",
+      "validation": "Nine publication feedback tests and synthetic Chromium live-region mutation passed; screen-reader approval remains separate."
     }
   ]
 }
