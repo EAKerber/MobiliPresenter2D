@@ -1,0 +1,58 @@
+"use strict";
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const copy = require("../../app/core/ui-copy.js");
+const html = fs.readFileSync(require.resolve("../../app/admin.html"), "utf8");
+const source = fs.readFileSync(require.resolve("../../app/admin/admin.js"), "utf8");
+const roots = {
+  "admin-auth-copy": copy.admin.authentication,
+  "admin-shell-copy": copy.admin.shell,
+  "admin-shell-aria-label": copy.admin.shell,
+  "admin-shell-alt": copy.admin.shell,
+  "admin-materials-copy": copy.admin.materials.librarySection,
+  "admin-publication-copy": copy.admin.publication
+};
+const attributeFor = { "admin-shell-aria-label": "aria-label", "admin-shell-alt": "alt" };
+const resolve = (root, path) => path.split(".").reduce((value, key) => value?.[key], root);
+const camel = name => name.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+
+test("Admin static copy resolves every declared binding through the real handlers", () => {
+  const elements = new Map(Object.keys(roots).map(name => [name, []]));
+  for (const tag of html.matchAll(/<([a-z][\w-]*)\b([^<>]*)>/gi)) {
+    const attrs = Object.fromEntries([...tag[2].matchAll(/([\w-]+)="([^"]*)"/g)].map(m => [m[1], m[2]]));
+    for (const [name, root] of Object.entries(roots)) {
+      const key = attrs["data-" + name];
+      if (key === undefined) continue;
+      const expected = resolve(name.startsWith("admin-shell-") && /^(brand|navigation)\./.test(key) ? copy : root, key);
+      assert.equal(typeof expected, "string", name + ": " + key);
+      assert.ok(expected.trim(), name + ": empty catalog value " + key);
+      const text = html.slice(tag.index + tag[0].length).match(/^[^<]*/)[0];
+      const attribute = attributeFor[name];
+      const fallback = attribute ? attrs[attribute] : text;
+      if (fallback?.trim()) assert.equal(fallback, expected, name + ": fallback " + key);
+      const values = { ...attrs, [attribute]: "__unbound__" };
+      elements.get(name).push({
+        dataset: { [camel(name)]: key }, textContent: "__unbound__",
+        getAttribute: key => values[key],
+        setAttribute: (key, value) => { values[key] = value; },
+        result() { return attribute ? values[attribute] : this.textContent; },
+        expected
+      });
+    }
+  }
+  for (const [name, items] of elements) assert.ok(items.length, "missing binding family " + name);
+  const start = source.indexOf('document.querySelectorAll("[data-admin-auth-copy]")');
+  const end = source.indexOf("function configuredHierarchyItemLabel(", start);
+  assert.ok(start >= 0 && end > start, "Admin binding handlers must be present");
+  const document = { querySelectorAll: selector => elements.get(selector.slice(6, -1)) || [] };
+  vm.runInNewContext(source.slice(start, end), {
+    document, uiCopy: copy, authenticationCopy: roots["admin-auth-copy"],
+    adminShellCopy: roots["admin-shell-copy"], materialAvailabilityCopy: copy.admin.materials,
+    publicationCopy: roots["admin-publication-copy"]
+  });
+  for (const [name, items] of elements) {
+    for (const item of items) assert.equal(item.result(), item.expected, name);
+  }
+});
