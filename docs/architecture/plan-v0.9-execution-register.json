@@ -4320,7 +4320,8 @@
           "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
           "detail": "Os cenários do Viewer passaram no Chromium local e no gate Chromium/WebKit 51020640750. Os fontes relevantes são idênticos aos do head validado. O runtime app/ e netlify/ é idêntico ao deploy de produção READY 6b2a7cf7a50af16654c9764e, commit 109093237ab0e6cb602dcafc700d4c854a65ae0f. A prova não inclui homologação humana de zoom ou tecnologia assistiva."
         }
-      ],
+      ,
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"ae3e13a1a03178397ade846079df3f1cafac2af0","detail":"A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."}],
       "nextAction": "Preserve o header secundário do Viewer e sua semântica própria. Revalidar quando o consumidor mudar."
     },
     {
@@ -4913,7 +4914,8 @@
       "source": "app/viewer/viewer.js; app/viewer/viewer.css; tests/viewer-secondary-header-browser-gate.mjs",
       "sha": "78bc8c52900c26f9bd203d29cde4bc0c60034435",
       "detail": "O Viewer anuncia o carregamento e oferece tentativa explícita após falha. Cada tentativa consulta novamente a projeção publicada sem fallback estático. O foco retorna ao botão após nova falha e ao título após sucesso. Chromium local validou duas falhas e recuperação com dados sintéticos; WebKit e publicação permanecem separados."
-    }],
+    },
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"ae3e13a1a03178397ade846079df3f1cafac2af0","detail":"A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."}],
       "nextAction": "Preservar a distinção entre feedback informativo e erro recuperável no Viewer e Configurador. Revisar os demais consumidores por finalidade; homologação assistiva humana permanece separada."
     },
     {
@@ -5539,7 +5541,8 @@
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     },
         {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"ae3e13a1a03178397ade846079df3f1cafac2af0","detail":"A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."}],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
@@ -6562,7 +6565,8 @@
           "sha": "e52e49f96f993dfdcb8989639360952a0bfd497f",
           "detail": "Os testes do adapter, projeção pública e endpoint confirmam allowlist, estados inválidos e ausência de regras privadas. A projeção e o Viewer não ampliam a superfície pública. PR #1260 integrou a prova de autoridade sem alterar runtime. O deploy de produção 6b2a7cf7a50af16654c9764e ficou READY em 109093237ab0e6cb602dcafc700d4c854a65ae0f. app/ e netlify/ têm os mesmos blobs na main de #1260."
         }
-      ],
+      ,
+        {"source":"tests/viewer-secondary-header-browser-gate.mjs","sha":"ae3e13a1a03178397ade846079df3f1cafac2af0","detail":"A revisão exata passou localmente no Chromium e WebKit, 20/20 combinações de largura e tema. O gate verificou foco, recuperação após respostas 503, ausência de dados privados e falha fechada de imagem/máscara. A sessão hospedada e a revisão assistiva humana permanecem separadas."}],
       "nextAction": "Preserve o Viewer restrito ao DTO público válido e os gates de projeção. Revalidar quando o consumidor ou endpoint mudar."
     },
     {
