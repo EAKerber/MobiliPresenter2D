@@ -1,0 +1,615 @@
+{
+  "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "66d6405190f115bd5aba55c296a2c70d69839c9c", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Additive, validated review dispositions for the bounded LOC-006 product/configuration candidate group. Does not rewrite generated candidate classifications.",
+  "status": "bounded-reviewed-with-holds",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-product-configuration-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "696adae0c5dee9fc1c53be5054799171a49e7a31",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match selected occurrence records by exact ID and pinned source bytes. Unrelated inventory rows may change without invalidating this bounded review."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+      "sha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b"
+    }
+  },
+  "taxonomy": [
+    "aria-accessibility",
+    "catalog-commercial",
+    "identifier-or-reference",
+    "ui-visible",
+    "unknown",
+    "v5-authorable-content"
+  ],
+  "expectedCounts": {
+    "aria-accessibility": 6,
+    "ui-visible": 2,
+    "catalog-commercial": 1,
+    "identifier-or-reference": 1,
+    "unknown": 0,
+    "v5-authorable-content": 5
+  },
+  "items": [
+    {
+      "id": "0a7be46ca0542f4f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 319,
+        "column": 5,
+        "sink": "call:setAttribute",
+        "expression": "formatAdminCopy(initialStateCopy.serviceActiveAriaLabel, { item: item.label })",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Sink purpose is an accessible name; its fixed catalog template is combined with item.label, whose source may be V5/catalog/default/fallback. Classify the emitted role as accessibility and keep data values out of the copy catalog."
+      }
+    },
+    {
+      "id": "d96652f954beb83a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 777,
+        "column": 5,
+        "sink": "call:setAttribute",
+        "expression": "formatAdminCopy(stageAvailabilityCopy.availabilityAriaLabel, { stage: stage.label })",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible-name template is fixed catalog copy; stage.label is editable V5 hierarchy data."
+      }
+    },
+    {
+      "id": "8baf7ea7a20bbc89",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 472,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "item.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Item labels come from editable object titles, with catalog and hierarchy defaults and an identifier fallback."
+      }
+    },
+    {
+      "id": "6def4694f8da076a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 2045,
+        "column": 19,
+        "sink": "native-dialog:prompt-default",
+        "expression": "section?.label || hierarchyEditorCopy.newGroupDefault",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The prompt defaults to the selected section label, with a fixed fallback."
+      }
+    },
+    {
+      "id": "e187350d386294dc",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 694,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "item.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "Unassigned items reuse getItemOptions labels, including authored titles and catalog defaults."
+      }
+    },
+    {
+      "id": "feb7fe5d16b8f23e",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 779,
+        "column": 39,
+        "sink": "call:createTextNode",
+        "expression": "stage.enabled ? stageAvailabilityCopy.availabilityActive : stageAvailabilityCopy.availabilityInactive",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Selects between two fixed catalog availability messages based on a Boolean state; no authored label is interpolated."
+      }
+    },
+    {
+      "id": "29b7a2647646a745",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 297,
+        "column": 5,
+        "sink": "call:setAttribute",
+        "expression": "formatAdminCopy(initialStateCopy.entityVisibilityAriaLabel, { item: item.label })",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Sink purpose is an accessible name; fixed template is combined with item.label from data-backed option construction."
+      }
+    },
+    {
+      "id": "d70fcc556415b92b",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 740,
+        "column": 5,
+        "sink": "call:setAttribute",
+        "expression": "hierarchyEditorCopy.stageNameAriaLabel.replace(\"{stage}\", () => stage.label)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible-name template is fixed catalog copy; stage.label remains editable V5 hierarchy data."
+      }
+    },
+    {
+      "id": "821449d4a94f6916",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 855,
+        "column": 84,
+        "sink": "property:textContent",
+        "expression": "item.label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "All current producers are static catalog objects (modules/accessories/services/handles/stones), not V5-authored overrides."
+      }
+    },
+    {
+      "id": "082cb67fd911544f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 916,
+        "column": 3,
+        "sink": "property:textContent",
+        "expression": "hasSceneEntity ? objectAssetsCopy.sceneEntityPolicy : objectAssetsCopy.nonSceneEntityPolicy",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Selects between two fixed object-asset policy strings; scene membership only chooses the fixed UI branch."
+      }
+    },
+    {
+      "id": "da19d54fba644c15",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 882,
+        "column": 5,
+        "sink": "property:textContent",
+        "expression": "handleProduct.materialIds.map((materialId) => model.materials.find((item) => item.id === materialId)?.label).filter(Boolean).join(\" · \") || materialAvailabilityCopy.handleMaterialsEmptyState",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The note lists labels from the Admin material model for the selected handle."
+      }
+    },
+    {
+      "id": "29660fa5828896ff",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 984,
+        "column": 9,
+        "sink": "call:setAttribute",
+        "expression": "formatAdminCopy(finishAvailabilityCopy.moduleAvailabilityAriaLabel,\n          { finish: source.label, module: module.referenceLabel })",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible-name template is fixed catalog copy; finish label is V5-backed and module reference is static catalog data."
+      }
+    },
+    {
+      "id": "403495f6211f6fe4",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 307,
+        "column": 7,
+        "sink": "call:setAttribute",
+        "expression": "formatAdminCopy(initialStateCopy.viewerVisibilityAriaLabel, { item: item.label })",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Sink purpose is an accessible name; fixed template is combined with data-backed item.label."
+      }
+    },
+    {
+      "id": "ecd9d78a8e12b3d6",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 987,
+        "column": 29,
+        "sink": "call:createTextNode",
+        "expression": "module.referenceLabel",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "Static module reference from catalog; this is a reference/identifier shown in the Admin."
+      }
+    },
+    {
+      "id": "184e4e1aca09752a",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 2023,
+        "column": 19,
+        "sink": "native-dialog:prompt-default",
+        "expression": "itemLabel(splitItem.dataset.stageId, splitItem.dataset.splitHierarchyItem)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "v5-authorable-content",
+        "state": "reviewed",
+        "rationale": "The prompt defaults to the selected item label, resolved from editable content or catalog defaults."
+      }
+    }
+  ],
+  "invariant": "All matching generated inventory entries remain classification=unreviewed; this overlay is a separate reviewed-disposition layer.",
+  "sourceRevalidation": {
+    "source": "app/admin/admin.js",
+    "sourceCommit": "21b5fbc56ba2b23fc2aa741c6fc216fd4b5f8a45",
+    "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+  },
+  "sourceRevalidations": [
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+        "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      },
+      "current": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "selectedCount": 15,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines.",
+      "selectedIdChanges": [
+        {
+          "previous": "037323258c254a35",
+          "current": "0a7be46ca0542f4f"
+        },
+        {
+          "previous": "15e4069c16da8a83",
+          "current": "d96652f954beb83a"
+        },
+        {
+          "previous": "1c42e1d3315b82bd",
+          "current": "8baf7ea7a20bbc89"
+        },
+        {
+          "previous": "8de46bff2f788003",
+          "current": "4ec57e62e7b5987c"
+        },
+        {
+          "previous": "64a0121e1050398c",
+          "current": "e187350d386294dc"
+        },
+        {
+          "previous": "6e63e3e505c9f651",
+          "current": "feb7fe5d16b8f23e"
+        },
+        {
+          "previous": "70ed4d3f09ae9991",
+          "current": "29b7a2647646a745"
+        },
+        {
+          "previous": "73e1888e34ae9d48",
+          "current": "d70fcc556415b92b"
+        },
+        {
+          "previous": "83c3afdbad5d6e73",
+          "current": "821449d4a94f6916"
+        },
+        {
+          "previous": "9b33babb6ef4a368",
+          "current": "082cb67fd911544f"
+        },
+        {
+          "previous": "9f886dd6cb3afd53",
+          "current": "da19d54fba644c15"
+        },
+        {
+          "previous": "aa4c8a67e00ddd84",
+          "current": "29660fa5828896ff"
+        },
+        {
+          "previous": "e2dd22fdbb5bb6f4",
+          "current": "403495f6211f6fe4"
+        },
+        {
+          "previous": "e9c64a7dd5ff3ac8",
+          "current": "ecd9d78a8e12b3d6"
+        },
+        {
+          "previous": "bd5cd917264b295e",
+          "current": "221276128c8e059f"
+        }
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "current": {
+        "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+        "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      },
+      "selectedCount": 15,
+      "scope": "Selected source lines, text expressions, owners and routes remain identical. Only draft handling for hierarchy width and component changed outside the reviewed text sinks.",
+      "selectedIdChanges": [
+        {
+          "previous": "4ec57e62e7b5987c",
+          "current": "8de46bff2f788003"
+        },
+        {
+          "previous": "221276128c8e059f",
+          "current": "bd5cd917264b295e"
+        }
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+        "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      },
+      "current": {
+        "gitBlob": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+        "sha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d"
+      },
+      "selectedCount": 15,
+      "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks.",
+      "selectedIdChanges": [
+        {
+          "previous": "8de46bff2f788003",
+          "current": "a13eedde6dafc438"
+        },
+        {
+          "previous": "bd5cd917264b295e",
+          "current": "a916cb432bb8e0d1"
+        }
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "289215b6a66bb5a21c7ee1df2428f3d19ff857e1",
+        "sha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b"
+      },
+      "current": {
+        "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
+        "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
+      },
+      "selectedCount": 15,
+      "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "d4212b3049ff6711d880b9d321be762c86082c64",
+        "sha256": "99c8b63c88ed0f5712b99bb5ce673a43bc51fed57a570930634a891f380e08df"
+      },
+      "current": {
+        "gitBlob": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+        "sha256": "7f3e8816776cbda5f81e41479468d5f314d58dc5815c93e84df2e0b2cd21b821"
+      },
+      "selectedCount": 15,
+      "scope": "Only null-safe error handling or its bundle cache revision changed. Selected expressions, locations, owners and routes match the regenerated inventory."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+        "sha256": "7f3e8816776cbda5f81e41479468d5f314d58dc5815c93e84df2e0b2cd21b821"
+      },
+      "current": {
+        "gitBlob": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+        "sha256": "c591bccab940d4ffac40a844027cd35ecfebdb44835856dd8a80c431ffd08d2d"
+      },
+      "selectedCount": 15,
+      "scope": "Anúncios de estado do Admin e foco após recuperação alterados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+        "sha256": "c591bccab940d4ffac40a844027cd35ecfebdb44835856dd8a80c431ffd08d2d"
+      },
+      "current": {
+        "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+        "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+      },
+      "selectedCount": 15,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+        "sha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6"
+      },
+      "current": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "selectedCount": 15,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "current": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "selectedCount": 15,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "current": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "selectedCount": 15,
+      "scope": "Respostas de publicação ilegíveis exigem confirmação por recarga. Ocorrências preservadas foram conferidas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "current": {
+        "gitBlob": "8b7368ea36a3ee245a7a36e71bd405203b551cec",
+        "sha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b"
+      },
+      "selectedCount": 15,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "e734564dfc48e9190774092dc4dc5b48819121a9",
+        "sha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad"
+      },
+      "current": {
+        "gitBlob": "03183690bea180aa56d4e393c83b37a1fa6addee",
+        "sha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111"
+      },
+      "selectedCount": 15,
+      "scope": "Valores iniciais de etapa e grupo usam o catálogo; rótulos de seção continuam autorais. Demais ocorrências preservadas por posição e expressão.",
+      "mappedIds": [
+        [
+          "b7d740dd01b8e29c",
+          "6def4694f8da076a"
+        ]
+      ]
+    }
+  ],
+  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache.",
+  "revisionProvenance": {
+    "previousSource": {
+      "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+      "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+    },
+    "method": "Exact unchanged source-line and sink expression mapping; original review remains pinned above.",
+    "mappedIds": [
+      [
+        "5d0a283826537f93",
+        "b7d740dd01b8e29c"
+      ],
+      [
+        "032de7d5636c68fc",
+        "184e4e1aca09752a"
+      ]
+    ],
+    "retired": []
+  }
+}

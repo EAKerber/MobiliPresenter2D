@@ -20,6 +20,9 @@ on:
       - 'tools/arc13/run-inventory.mjs'
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
+      - 'tools/arc13/validate-reviewed-dispositions.py'
+      - 'docs/architecture/arc13/**'
+      - 'tests/arc13-classification-coverage.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -45,6 +48,9 @@ on:
       - 'tools/arc13/run-inventory.mjs'
       - 'tools/arc13/scan-js-sinks.mjs'
       - 'tools/arc13/scan-ui-inventory.py'
+      - 'tools/arc13/validate-reviewed-dispositions.py'
+      - 'docs/architecture/arc13/**'
+      - 'tests/arc13-classification-coverage.test.cjs'
       - 'tests/configurator-copy-contract.test.cjs'
       - 'tests/ci/access-static-copy.test.mjs'
       - 'tests/technical-drawings-copy.test.cjs'
@@ -87,6 +93,12 @@ jobs:
         run: node --test tests/arc03c-source-authority.test.mjs
       - name: Regenerate the candidate inventory
         run: npm run inventory --prefix tools/arc13
+      - name: Validate reviewed dispositions against this branch
+        run: |
+          for overlay in docs/architecture/arc13/*-reviewed-overlay-*.json; do
+            python tools/arc13/validate-reviewed-dispositions.py --overlay "$overlay"
+          done
+          node --test tests/arc13-classification-coverage.test.cjs
       - name: Verify provenance coverage and unreviewed status
         run: |
           node <<'NODE'

@@ -1,0 +1,287 @@
+{
+  "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "4e279af623bea62a70759ff261bfb84f1fa51a86", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Superseding semantic-role overlay for three Admin outputs whose fixed UI role is proven while their dynamic values remain data.",
+  "status": "bounded-reviewed",
+  "reviewedAt": "2026-11-30",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-runtime-role-correction-adjudication-2026-11-30.json",
+  "sourceReviewBlob": "07fbc0d50fc12da8371021595163d8cc65832e1f",
+  "supersedes": [
+    {
+      "overlay": "docs/architecture/arc13/loc006-admin-runtime-copy-reviewed-overlay-2026-11-30.json",
+      "overlayBlob": "103e4f99c957b7da977261c3cae6f72ee4521454",
+      "ids": [
+        "90eefe884c8650c1",
+        "96627977c6a2d374"
+      ]
+    },
+    {
+      "sourceReview": "docs/architecture/arc13/loc006-admin-dynamic-counts-adjudication-2026-11-30.json",
+      "sourceReviewBlob": "e6157ffbfdeab5f7d4983760567aaf07f0a20dec",
+      "ids": [
+        "f8e1f285dd15ecaa"
+      ]
+    }
+  ],
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match exact candidate ID and complete source/location/sink/expression/owner/route fields; unrelated rows may change."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+      "sha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b"
+    }
+  },
+  "taxonomy": [
+    "ui-visible"
+  ],
+  "expectedItemCount": 3,
+  "expectedCounts": {
+    "ui-visible": 3
+  },
+  "items": [
+    {
+      "id": "ef046e99298a06e8",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 1235,
+        "column": 21,
+        "sink": "call:createTextNode",
+        "expression": "rulesCopy.legacyDepthTargetLabel.replace(\"{target}\", () => targetLabel)",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "The emitted legacy-depth field label has a fixed catalog template. targetLabel is supplied by entityOptions from scene/catalog data or an ID fallback; keep that value as data and do not move it into fixed copy. Classify only the visible UI role."
+      }
+    },
+    {
+      "id": "dc4b8de2da229d00",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 1099,
+        "column": 33,
+        "sink": "call:createTextNode",
+        "expression": "label",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "This sink renders a visible checkbox option label. materialTargetOptions combines fixed target labels with a fixed handle prefix and editable/catalog handle names; retain all product labels as data and classify only the output role."
+      }
+    },
+    {
+      "id": "2f8b0162f07702b6",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 1118,
+        "column": 49,
+        "sink": "property:textContent",
+        "expression": "`${title} · ${materialAvailabilityCopy.validOptionsSuffix}`",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "This heading combines a fixed UI suffix and structural separator with title from materialTargetOptions, which may include a V5 handle name. This follows the role-only treatment used for other fixed summaries; title remains dynamic product data."
+      }
+    }
+  ],
+  "sourceRevalidation": {
+    "source": "app/admin/admin.js",
+    "sourceCommit": "21b5fbc56ba2b23fc2aa741c6fc216fd4b5f8a45",
+    "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+  },
+  "sourceRevalidations": [
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "3ef0fda3778a7a831b81c377a2b8ca108d726d00",
+        "sha256": "743c340056b7ddc69d55af7272a7efee532fa5a398267a978d81cb855f467246"
+      },
+      "current": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "selectedCount": 3,
+      "scope": "Reviewed selected source lines remain unchanged and map uniquely to the regenerated inventory. Shared logout ownership and cache references changed outside the selected lines.",
+      "selectedIdChanges": [
+        {
+          "previous": "90eefe884c8650c1",
+          "current": "ef046e99298a06e8"
+        },
+        {
+          "previous": "96627977c6a2d374",
+          "current": "dc4b8de2da229d00"
+        },
+        {
+          "previous": "f8e1f285dd15ecaa",
+          "current": "2f8b0162f07702b6"
+        }
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "78c710e3fe4a445b5e824ba655b1d5fe740caf61",
+        "sha256": "6d21f6bd235a32eb8087f4b4d5328b37bc2798a8e3b9d79b0c2c5f49abee009f"
+      },
+      "current": {
+        "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+        "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      },
+      "selectedCount": 3,
+      "scope": "Selected source lines, text expressions, owners and routes remain identical. Only draft handling for hierarchy width and component changed outside the reviewed text sinks."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "d5bffb6adfbeb95564fc5ecefa2a1fadf0d46d74",
+        "sha256": "c61938aab934a20b6244619f51cec22b892e1f50f8464715b461a46b295d0dcc"
+      },
+      "current": {
+        "gitBlob": "82c1c58c95811df313ebd1b24a2a18ce0eef08f0",
+        "sha256": "3ad6b32172c68a557e1b63554e8778e61a52792cd62fa9ea263d99127fad850d"
+      },
+      "selectedCount": 3,
+      "scope": "Selected source lines, text expressions, owners and routes remain identical. Draft availability, width and component handling changed outside the reviewed text sinks."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "289215b6a66bb5a21c7ee1df2428f3d19ff857e1",
+        "sha256": "c0c545a2ba2fbad2dd9f1cb19070584c70f749f2bf33dd5226b23956f153da1b"
+      },
+      "current": {
+        "gitBlob": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+        "sha256": "7f3e8816776cbda5f81e41479468d5f314d58dc5815c93e84df2e0b2cd21b821"
+      },
+      "selectedCount": 3,
+      "scope": "As linhas selecionadas, expressões, proprietários e rotas permanecem idênticos após a revalidação do histórico do Admin."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+        "sha256": "7f3e8816776cbda5f81e41479468d5f314d58dc5815c93e84df2e0b2cd21b821"
+      },
+      "current": {
+        "gitBlob": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+        "sha256": "c591bccab940d4ffac40a844027cd35ecfebdb44835856dd8a80c431ffd08d2d"
+      },
+      "selectedCount": 3,
+      "scope": "Anúncios de estado do Admin e foco após recuperação alterados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+        "sha256": "c591bccab940d4ffac40a844027cd35ecfebdb44835856dd8a80c431ffd08d2d"
+      },
+      "current": {
+        "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+        "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+      },
+      "selectedCount": 3,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+        "sha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6"
+      },
+      "current": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "selectedCount": 3,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "current": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "selectedCount": 3,
+      "scope": "Feedback de autenticação usa mensagens locais. Ocorrências preservadas foram conferidas por linha e expressão e as quatro mensagens alteradas têm origem no catálogo.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "current": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "selectedCount": 3,
+      "scope": "Respostas de publicação ilegíveis exigem confirmação por recarga. Ocorrências preservadas foram conferidas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "current": {
+        "gitBlob": "8b7368ea36a3ee245a7a36e71bd405203b551cec",
+        "sha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b"
+      },
+      "selectedCount": 3,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "e734564dfc48e9190774092dc4dc5b48819121a9",
+        "sha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad"
+      },
+      "current": {
+        "gitBlob": "03183690bea180aa56d4e393c83b37a1fa6addee",
+        "sha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111"
+      },
+      "selectedCount": 3,
+      "scope": "Valores iniciais de etapa e grupo usam o catálogo; rótulos de seção continuam autorais. Demais ocorrências preservadas por posição e expressão.",
+      "mappedIds": []
+    }
+  ],
+  "carryForward": "Revisão de continuidade em 2026-12-17. IDs, posições, expressões, destinos e classificação das ocorrências selecionadas conferidos no inventário regenerado. As alterações no Admin tratam erros de publicação e os ajustes HTML invalidam cache.",
+  "revisionProvenance": {
+    "previousSource": {
+      "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+      "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+    },
+    "method": "Exact unchanged source-line and sink expression mapping; original review remains pinned above.",
+    "mappedIds": [],
+    "retired": []
+  }
+}

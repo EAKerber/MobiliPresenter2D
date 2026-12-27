@@ -1,0 +1,93 @@
+{
+  "schema": "ARC13LOC006DynamicFormattingResidualAdjudication/1",
+  "capturedAt": "2026-11-30",
+  "authority": "independent-source-and-sink-review",
+  "purpose": "Review the three exact dynamic-formatting residual IDs against current Admin source authority; two UI summaries are classifiable while one model-label mixture remains held.",
+  "capturedDevelopment": {
+    "ref": "development",
+    "commit": "ed867f49d6aefd4873f397c27e2837ca6bded74a"
+  },
+  "lineage": {
+    "path": "docs/architecture/arc13/loc006-admin-current-candidate-lineage-2026-11-30T2253Z.json",
+    "blob": "aeb82ede203b0d2eb4461a210a7713afed16a6a6",
+    "reviewGroup": "dynamicFormatting",
+    "candidateCount": 3
+  },
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "gitBlob": "f9e7ef2daa0fbb631778b8e9067c1ef52d903819",
+    "schemaVersion": 4,
+    "totalEntries": 1035,
+    "generatedClassificationsRemain": "unreviewed"
+  },
+  "sourcePins": {
+    "app/admin/admin.js": {
+      "gitBlob": "daf18af367d98bd435a9d882d848311cf2866efb",
+      "sha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542"
+    }
+  },
+  "summary": {
+    "selected": 3,
+    "reviewed": 2,
+    "held": 1,
+    "byCategory": {
+      "ui-visible": 2,
+      "unknown": 1
+    },
+    "rule": "Classify the presentation role while preserving dynamic/model values as data; hold values whose title can contain V5-authored text."
+  },
+  "items": [
+    {
+      "id": "15282cec1e40ad17",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1169,
+      "column": 54,
+      "sink": "property:textContent",
+      "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.selectedCountSuffix}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "A UI summary combines a fixed catalog label and suffix with a model-derived selected-item count. Classify the rendered summary role; the count and complete runtime value remain dynamic and must not be moved into fixed catalog copy."
+    },
+    {
+      "id": "b98cf559b9d16ce2",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1149,
+      "column": 49,
+      "sink": "property:textContent",
+      "expression": "`${label} · ${selectedIds.length} ${materialAvailabilityCopy.availableCountSuffix}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "ui-visible",
+      "state": "reviewed",
+      "rationale": "A UI summary combines a fixed catalog heading and suffix with a model-derived available-item count. Classify the rendered summary role; the count and complete runtime value remain dynamic and must not be moved into fixed catalog copy."
+    },
+    {
+      "id": "f8e1f285dd15ecaa",
+      "source": "app/admin/admin.js",
+      "sourceSha256": "23816f94796fe2a946a8b295f2979e2a0ee10fb9db9f324b17229b3b1f602542",
+      "line": 1120,
+      "column": 49,
+      "sink": "property:textContent",
+      "expression": "`${title} · ${materialAvailabilityCopy.validOptionsSuffix}`",
+      "owner": "admin",
+      "routeConsumers": [
+        "/admin"
+      ],
+      "classification": "unknown",
+      "state": "held",
+      "rationale": "The title may come from an editable V5 handle label as well as fixed catalog headings. The value mixes authorities and remains held."
+    }
+  ],
+  "limitations": [
+    "This is a source-authority disposition only; it is not visual/runtime/accessibility conformance evidence.",
+    "Generated inventory classifications and all 1,035 occurrences remain unreviewed."
+  ]
+}

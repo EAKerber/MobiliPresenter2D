@@ -1,0 +1,57 @@
+{
+  "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "e564a803c4322c3ddb97290c1abe2d2440dd8a2c", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Bounded review of the repeated Admin status callback.",
+  "status": "bounded-reviewed",
+  "reviewedAt": "2026-12-27",
+  "sourceReview": "docs/architecture/arc13/loc006-admin-repeat-feedback-review-2026-12-27.json",
+  "sourceReviewBlob": "66f13933afa535f569d5eab954b39e1ac7e6286b",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "7f9f457e9f163ae223170fc035ce2426433b1bad",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Exact occurrence and source pin."
+  },
+  "pinnedSources": {
+    "app/admin/admin.js": {
+      "gitBlob": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+      "sha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b"
+    }
+  },
+  "taxonomy": [
+    "ui-visible",
+    "v5-authorable-content",
+    "unknown",
+    "system-message"
+  ],
+  "expectedItemCount": 1,
+  "expectedCounts": {
+    "ui-visible": 0,
+    "v5-authorable-content": 0,
+    "unknown": 0,
+    "system-message": 1
+  },
+  "items": [
+    {
+      "id": "6860df671f6ab86f",
+      "expected": {
+        "source": "app/admin/admin.js",
+        "sourceSha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b",
+        "line": 2646,
+        "column": 44,
+        "sink": "property:textContent",
+        "expression": "message",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "The callback restores the same caller-owned Admin status message in a separate live region after clearing it. No authored commercial data is translated."
+      }
+    }
+  ]
+}

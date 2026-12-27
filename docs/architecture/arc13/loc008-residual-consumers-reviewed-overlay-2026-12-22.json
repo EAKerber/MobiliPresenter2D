@@ -1,0 +1,3533 @@
+{
+  "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "75e73c2832496d461a0d44f714437c4f346ff3f3", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
+  "schema": "ARC13ReviewedDispositionOverlay/1",
+  "purpose": "Classify remaining ARC-13 consumer families with explicit held flows.",
+  "status": "reviewed",
+  "reviewedAt": "2026-12-22",
+  "sourceReview": "docs/architecture/arc13/loc008-residual-consumers-review-2026-12-22.json",
+  "sourceReviewBlob": "af55331c489af21ddb2a5b4ec865c91e82c86e9f",
+  "inventory": {
+    "path": "architecture/arc13/ui-text-candidates.json",
+    "baselineBlob": "ab541dff7052de3139abf74c9a15249f3cf4d852",
+    "schemaVersion": 4,
+    "generator": "tools/arc13/scan-ui-inventory.py",
+    "validationPolicy": "Match exact occurrence identity and pinned source. Other occurrences remain unreviewed."
+  },
+  "pinnedSources": {
+    "app/access/access.js": {
+      "gitBlob": "a16c0bf50b606aeb614f4581315a192c10327bca",
+      "sha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"
+    },
+    "app/access/index.html": {
+      "gitBlob": "f5b14401b499a261362411f332ff92b4fa7eebf3",
+      "sha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b"
+    },
+    "app/access/manage.html": {
+      "gitBlob": "0cf58e9949cca587e6758425dc3731877e34e97e",
+      "sha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d"
+    },
+    "app/access/manage.js": {
+      "gitBlob": "1374437c90e7af76f65c83fc9b2764d51b9d1cda",
+      "sha256": "fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe"
+    },
+    "app/admin.html": {
+      "gitBlob": "cc56b234141a2b556d2a7b42db6f7de2493fdd88",
+      "sha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a"
+    },
+    "app/admin/admin.js": {
+      "gitBlob": "b2400f9c5e07659a6ff48b5a27a216c22df19868",
+      "sha256": "8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b"
+    },
+    "app/config/index.html": {
+      "gitBlob": "330ec3dd92c25e7968a28211bbe87d59faf6d1f8",
+      "sha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7"
+    },
+    "app/core/image-fallback.js": {
+      "gitBlob": "eb53b795b08d1d4ba613e737b6693bbc30287a09",
+      "sha256": "58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43"
+    },
+    "app/core/private-navigation.js": {
+      "gitBlob": "5ae63b2cdcf093e369edbc3c4c81392fa30af465",
+      "sha256": "9ef9bd9073cc7f47c8788eefda68824dea42784bc0d273237a345955b41a3fc2"
+    },
+    "app/core/public-video-fullscreen.js": {
+      "gitBlob": "423951ecd1f8a9b5271d0ba3e9cd80998a9eb8c4",
+      "sha256": "f8e182730ec1b81ba27e772bb25f7747e969f39fa6c57535951bd52b4ba7914c"
+    },
+    "app/core/scene-component.js": {
+      "gitBlob": "f607a8bd5bd5391319be9e705b9adc0adb076480",
+      "sha256": "5ece65d5d36639362265afa5ad279030ebd86dc0b6759b210a2e2a338e1bb00f"
+    },
+    "app/core/technical-drawings.js": {
+      "gitBlob": "c3e715c0ea33a23c819cc47232797cd02424e135",
+      "sha256": "6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08"
+    },
+    "app/how-it-works/how-it-works.js": {
+      "gitBlob": "f843210ff1e9b1969656901c915ba6dfe3dca475",
+      "sha256": "5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10"
+    },
+    "app/landing/header-menu.js": {
+      "gitBlob": "e03b79570ed4040110e0b3da7f20f4dafb282f9d",
+      "sha256": "ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025"
+    },
+    "app/landing/landing.js": {
+      "gitBlob": "db49ad7886889eb235e0e9b0f77686529dc87b88",
+      "sha256": "2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d"
+    },
+    "app/viewer/scene-adapters.js": {
+      "gitBlob": "eae647c55dfa7d7dfea27691bb45332d70ad3a91",
+      "sha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42"
+    },
+    "app/viewer/technical-views.js": {
+      "gitBlob": "63300e9fd4c3ce39096f6df6c9b4891ea88f3ea7",
+      "sha256": "e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050"
+    },
+    "app/viewer/viewer.js": {
+      "gitBlob": "45fedc0b53af33dc3166fd1fe4682bccb47c4499",
+      "sha256": "25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337"
+    },
+    "app/config/static-copy.js": {
+      "gitBlob": "c79538f820144cc818125fdff6e0502c8571a14e",
+      "sha256": "e3159ee544e02e2ff3ec5bb405cbbb4756396a8547643d1a1b6903661fc4e9df"
+    },
+    "app/access/static-copy.js": {
+      "gitBlob": "44a79ef8d74ce81e94b02613125823f92ac38c12",
+      "sha256": "9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099"
+    }
+  },
+  "taxonomy": [
+    "aria-accessibility",
+    "catalog-commercial",
+    "decorative-symbol",
+    "editorial-seo",
+    "identifier-or-reference",
+    "system-message",
+    "ui-visible",
+    "unknown",
+    "user-or-sensitive-data"
+  ],
+  "expectedItemCount": 237,
+  "expectedCounts": {"aria-accessibility":54,"catalog-commercial":23,"decorative-symbol":14,"editorial-seo":14,"identifier-or-reference":12,"system-message":38,"ui-visible":81,"unknown":0,"user-or-sensitive-data":1},
+  "items": [
+    {"id":"08761ebb024f2e01","expected":{"source":"app/access/static-copy.js","sourceSha256":"9e4edd2bb105a770c21a4c04a4edd119d2929a79e0fedab4d319d2bb5f446099","line":6,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.accessCopy, element.textContent)","owner":"access","routeConsumers":["/access/","/access/manage"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The access binding resolves only declared interface copy keys into textContent. Markup supplies the no-script fallback; no user or service data is translated."}},
+    {"id":"4667af921413d3d8","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":14,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"459f423d0a52a10d","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":18,"column":3,"sink":"property:textContent","expression":"copy(\"accessConfirmation.found\", \"Link encontrado. Confirme para resgatar o acesso.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"56a3f12eb91d4769","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":23,"column":5,"sink":"property:textContent","expression":"copy(\"accessConfirmation.validating\", \"Validando o acesso…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"b50d1c5548bddd2a","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":35,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.confirmed\", \"Acesso confirmado. Abrindo o configurador…\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"4271c0803ae0af62","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":39,"column":7,"sink":"property:textContent","expression":"copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {"id":"b052a0a7622c179c","expected":{"source":"app/access/access.js","sourceSha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7","line":54,"column":5,"sink":"property:textContent","expression":"interrupted\n      ? copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")\n      : copy(\"accessConfirmation.invalid\", \"Este link não contém um token válido. Solicite um novo acesso à equipe.\")","owner":"access","routeConsumers":["/access/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/access.js."}},
+    {
+      "id": "c4e91fdb9f8072e8",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 9,
+        "column": 60,
+        "sink": "text:title",
+        "expression": "Acesso ao configurador | Casa em Módulos",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "727ad39e5ab4a76f",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 27,
+        "column": 5,
+        "sink": "attribute:aria-label",
+        "expression": "Casa em Módulos, início",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "a0196fdae598b55e",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 27,
+        "column": 84,
+        "sink": "attribute:alt",
+        "expression": "Casa em Módulos",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "817e8baf3822e0a1",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 27,
+        "column": 373,
+        "sink": "text:span",
+        "expression": "Confirmar acesso",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "40e14d369bcd0cc4",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 29,
+        "column": 7,
+        "sink": "attribute:aria-label",
+        "expression": "Abrir menu",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "1df748b1fe674c8c",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 29,
+        "column": 7,
+        "sink": "attribute:aria-controls",
+        "expression": "privateMenu",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "aa27a2f3eeb9df5e",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 30,
+        "column": 7,
+        "sink": "attribute:aria-label",
+        "expression": "Menu do site",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "5143df91c1b29266",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 34,
+        "column": 110,
+        "sink": "text:button",
+        "expression": "Sair",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "1f7db2973a385a44",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 40,
+        "column": 24,
+        "sink": "text:p",
+        "expression": "Casa em Módulos",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "b02f475574d6b8ad",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 41,
+        "column": 61,
+        "sink": "text:h1",
+        "expression": "Confirmar acesso ao configurador",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "6e05c0bb9bb8e87f",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 42,
+        "column": 58,
+        "sink": "text:p",
+        "expression": "O link recebido por email vale por 3 horas e pode ser usado uma única vez. Confirme abaixo para abrir o configurador.",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "4ffefe7f65b7aeda",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 43,
+        "column": 105,
+        "sink": "text:button",
+        "expression": "Confirmar e continuar",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "c928e4cab28b51b7",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 44,
+        "column": 111,
+        "sink": "text:p",
+        "expression": "Aguardando confirmação do link.",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "9fa1cb10106af820",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 45,
+        "column": 76,
+        "sink": "text:p",
+        "expression": "Ative o JavaScript para confirmar este acesso.",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "7e3e101ca9dcca77",
+      "expected": {
+        "source": "app/access/index.html",
+        "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+        "line": 46,
+        "column": 79,
+        "sink": "text:a",
+        "expression": "Voltar ao início",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/index.html."
+      }
+    },
+    {
+      "id": "c5beb6ce2cff503d",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 14,
+        "column": 58,
+        "sink": "text:title",
+        "expression": "Gerenciar acessos | Casa em Módulos",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "9b58b813ef35cc0d",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 46,
+        "column": 5,
+        "sink": "attribute:aria-label",
+        "expression": "Casa em Módulos, início",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "844da098aee76163",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 46,
+        "column": 84,
+        "sink": "attribute:alt",
+        "expression": "Casa em Módulos",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "4216d8b8f09d474a",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 46,
+        "column": 397,
+        "sink": "text:span",
+        "expression": "Gerenciar acessos",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "18eecb5b44dd9e49",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 48,
+        "column": 7,
+        "sink": "attribute:aria-label",
+        "expression": "Abrir menu",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "0b703274abf18263",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 48,
+        "column": 7,
+        "sink": "attribute:aria-controls",
+        "expression": "privateMenu",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "85b071a8392c440d",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 49,
+        "column": 7,
+        "sink": "attribute:aria-label",
+        "expression": "Menu do site",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "d21fa86fb2824c3a",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 53,
+        "column": 123,
+        "sink": "text:button",
+        "expression": "Sair",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "49c0afd8281c5d88",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 60,
+        "column": 74,
+        "sink": "text:p",
+        "expression": "Acesso do configurador",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "b8ec5fc28fb172b9",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 61,
+        "column": 59,
+        "sink": "text:h1",
+        "expression": "Gerenciar convites temporários",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "3074666e390ddf5f",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 62,
+        "column": 70,
+        "sink": "text:p",
+        "expression": "Envie um link de acesso individual, válido por três horas e com resgate único. Somente contas internas com papel admin ou staff podem usar esta página.",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "19b3b6da98a13da6",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 64,
+        "column": 66,
+        "sink": "text:h2",
+        "expression": "Entrar com Netlify Identity",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "a39b867a683b21b8",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 66,
+        "column": 70,
+        "sink": "text:span",
+        "expression": "Email",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "a74b81b11b4a5c5e",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 67,
+        "column": 73,
+        "sink": "text:span",
+        "expression": "Senha",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "4ded45aa62f9b5d6",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 68,
+        "column": 79,
+        "sink": "text:button",
+        "expression": "Entrar",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "d8f7dd385e2e3379",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 71,
+        "column": 112,
+        "sink": "text:h2",
+        "expression": "Acesso restrito",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "128796f5fdac6f7f",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 71,
+        "column": 184,
+        "sink": "text:p",
+        "expression": "Esta conta não tem o papel admin ou staff.",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "716fab451853fd63",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 74,
+        "column": 9,
+        "sink": "attribute:for",
+        "expression": "recipient",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "5c290a151acb888d",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 74,
+        "column": 90,
+        "sink": "text:span",
+        "expression": "Email do destinatário",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "178876051f70d019",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 75,
+        "column": 94,
+        "sink": "text:button",
+        "expression": "Enviar link de acesso",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "5ee282cac0b5de9d",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 78,
+        "column": 81,
+        "sink": "text:h2",
+        "expression": "Acessos recentes",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "8120d644e52c3ed3",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 78,
+        "column": 216,
+        "sink": "text:button",
+        "expression": "Atualizar",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {
+      "id": "94ec6ea334e08ee5",
+      "expected": {
+        "source": "app/access/manage.html",
+        "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+        "line": 83,
+        "column": 73,
+        "sink": "text:p",
+        "expression": "Ative o JavaScript para gerenciar os acessos.",
+        "owner": "access",
+        "routeConsumers": [
+          "/access/manage"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/access/manage.html."
+      }
+    },
+    {"id":"22cdd19637a41ef0","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":92,"column":7,"sink":"property:textContent","expression":"accessCopy(\"empty\", \"Nenhum acesso registrado.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"c5c290621d6df831","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":101,"column":7,"sink":"property:textContent","expression":"grant.recipient_email","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"user-or-sensitive-data","state":"reviewed","rationale":"The recipient email is private user data. Render as text only and never translate or log it. Consumer in app/access/manage.js."}},
+    {"id":"928e3bdd82a7acc1","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":104,"column":7,"sink":"property:textContent","expression":"grant.revoked_at\n        ? accessCopy(\"revoked\", \"Revogado\")\n        : expired\n          ? accessCopy(\"expired\", \"Expirado\")\n        : grant.redeemed_at\n          ? accessCopy(\"redeemed\", \"Resgatado · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))\n          : accessCopy(\"pending\", \"Pendente · expira {expires}\").replace(\"{expires}\", new Date(grant.expires_at).toLocaleString(\"pt-BR\"))","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"2608811baba7576e","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":117,"column":9,"sink":"property:textContent","expression":"accessCopy(\"revoke\", \"Revogar\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"86dd7eab644232f2","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":143,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"An unconfirmed revocation requests a fresh list without claiming success or exposing transport diagnostics."}},
+    {"id":"6af2bf6fd455812d","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":162,"column":5,"sink":"property:textContent","expression":"grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The initial failure and stale-list refresh failure are distinct recovery messages. Revocation remains disabled until a successful refresh."}},
+    {"id":"38d7612ffa0dd8dc","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":176,"column":3,"sink":"property:textContent","expression":"accessCopy(\"signingIn\", \"Entrando…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"7e3807b3eb135bdc","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":184,"column":5,"sink":"property:textContent","expression":"accessCopy(\"loginFailed\", \"Não foi possível entrar. Confira seus dados e tente novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"1d95da5172354c6b","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":196,"column":3,"sink":"property:textContent","expression":"accessCopy(\"sending\", \"Enviando…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"d5e97301cf1c0be3","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":205,"column":5,"sink":"property:textContent","expression":"accessCopy(\"sent\", \"Link enviado. Ele expira em três horas e só pode ser resgatado uma vez.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {"id":"ad4e0e8d6d2f6e33","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":209,"column":5,"sink":"property:textContent","expression":"error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Invitation feedback distinguishes an unconfirmed outcome and refreshes the list before another send."}},
+    {"id":"bf413e10d2398a5a","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":243,"column":3,"sink":"property:textContent","expression":"loginStatus.textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/access/manage.js."}},
+    {
+      "id": "7b0753494b736d68",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 19,
+        "column": 7,
+        "sink": "attribute:aria-label",
+        "expression": "Casa em Módulos, início",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "bbf5c710a80c36d6",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 19,
+        "column": 146,
+        "sink": "attribute:alt",
+        "expression": "Casa em Módulos",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "05dcbdcc4dfd5bd7",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 19,
+        "column": 475,
+        "sink": "text:strong",
+        "expression": "Casa em Módulos",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "c394a3374f73fd61",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 19,
+        "column": 580,
+        "sink": "text:small",
+        "expression": "Administração",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "34b357f4b8b82539",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 21,
+        "column": 9,
+        "sink": "attribute:aria-label",
+        "expression": "Abrir menu",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "42744b3303a51cf3",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 22,
+        "column": 9,
+        "sink": "attribute:aria-label",
+        "expression": "Menu do site",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "51446131d3e37d56",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 26,
+        "column": 89,
+        "sink": "text:button",
+        "expression": "Sair",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "80de0da5a8521d07",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 88,
+        "column": 112,
+        "sink": "text:h2",
+        "expression": "Biblioteca de cores e texturas",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "2e2482d5b0686127",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 88,
+        "column": 206,
+        "sink": "text:p",
+        "expression": "A mesma biblioteca pode abastecer frentes, pedras e modelos de puxador.",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "24535a736a4cab10",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 88,
+        "column": 405,
+        "sink": "text:button",
+        "expression": "Adicionar material",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "4cf6c2327e81548e",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 89,
+        "column": 124,
+        "sink": "text:h2",
+        "expression": "Opções e disponibilidade por acabamento",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "ea3897ccde9d69d2",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 89,
+        "column": 239,
+        "sink": "text:p",
+        "expression": "Configure separadamente pedras e materiais de cada puxador. Pedra e rodapé compartilham a escolha; a disponibilidade do serviço de rodapé continua independente.",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "19d6a232ead1df24",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 90,
+        "column": 130,
+        "sink": "text:h2",
+        "expression": "Disponibilidade das cores de MDF",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "35f0c4b0a3e0819a",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 90,
+        "column": 244,
+        "sink": "text:p",
+        "expression": "Ative as cores para clientes e escolha se cada uma vale para o conjunto todo ou para módulos específicos.",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "c9e2f1afa8cd3521",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 94,
+        "column": 307,
+        "sink": "text:button",
+        "expression": "Persistir Puxadores no v3",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "5b1a1a6eac86ec46",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 94,
+        "column": 469,
+        "sink": "text:button",
+        "expression": "Publicar configuração",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {
+      "id": "9dc8f556201c4fcc",
+      "expected": {
+        "source": "app/admin.html",
+        "sourceSha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a",
+        "line": 96,
+        "column": 96,
+        "sink": "text:p",
+        "expression": "Ative o JavaScript para acessar o painel administrativo.",
+        "owner": "admin",
+        "routeConsumers": [
+          "/admin"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/admin.html."
+      }
+    },
+    {"id":"45e4bac0fb62688f","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":1314,"column":5,"sink":"helper:setMessage","expression":"error","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Both callers receive only the fixed invalid amount or percentage message from applyPricingInput, or an empty success value. Regression tests cover invalid input and missing rules."}},
+    {"id":"525f5acb55adf321","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":1738,"column":5,"sink":"helper:setMessage","expression":"error","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Both callers receive only the fixed invalid amount or percentage message from applyPricingInput, or an empty success value. Regression tests cover invalid input and missing rules."}},
+    {"id":"7731cf3b77367251","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":2437,"column":3,"sink":"property:textContent","expression":"material.label","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/admin/admin.js."}},
+    {"id":"09091abfaca01801","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":2440,"column":16,"sink":"property:alt","expression":"materialAvailabilityCopy.texturePreviewAlt.replace(\"{material}\", () => material.label)","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/admin/admin.js."}},
+    {"id":"305b646470b8d57e","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":2554,"column":3,"sink":"helper:setMessage","expression":"adminLoadErrorMessage(error)","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The Admin load and restore paths now emit only bounded catalog messages. Raw provider errors are masked and retry is suppressed only for typed forbidden responses."}},
+    {"id":"52aff1ee232b480c","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":2559,"column":3,"sink":"property:textContent","expression":"adminLoadCopy.retryLoad","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/admin/admin.js."}},
+    {
+      "id": "946cdaee2a2cdeac",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 20,
+        "column": 5,
+        "sink": "meta:description",
+        "expression": "Visualizador interativo dos módulos da cozinha Casa em Módulos.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "74408301be7ae582",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 24,
+        "column": 12,
+        "sink": "text:title",
+        "expression": "Casa em Módulos — Configurador",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "editorial-seo",
+        "state": "reviewed",
+        "rationale": "Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "9d663e3db8de55c1",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 54,
+        "column": 41,
+        "sink": "text:h1",
+        "expression": "Casa em Módulos",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "f54d957b0d57a950",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 55,
+        "column": 97,
+        "sink": "text:p",
+        "expression": "Monte sua cozinha por módulos",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "98179b45d24f407c",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 60,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Recomeçar",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "2154c5da986226f6",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 61,
+        "column": 38,
+        "sink": "text:span",
+        "expression": "↺",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "650759ade46d5f71",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 62,
+        "column": 92,
+        "sink": "text:span",
+        "expression": "Recomeçar",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "69313a5b7a7ca498",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 64,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Abrir menu",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "a8698879e2f95eb6",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 64,
+        "column": 11,
+        "sink": "attribute:aria-controls",
+        "expression": "privateMenu",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "5c12baa1e23e97cb",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 65,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Menu do site",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "acfee075bd630752",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 76,
+        "column": 99,
+        "sink": "text:p",
+        "expression": "Ative o JavaScript para usar o Configurador.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "6866f78fbda41c6c",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 80,
+        "column": 7,
+        "sink": "attribute:aria-label",
+        "expression": "Visualização da cozinha",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "3060327ed792dc9e",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 81,
+        "column": 9,
+        "sink": "attribute:aria-label",
+        "expression": "Controles da mini-cena",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "bbf3d1d9cd20bc4d",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 82,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Liberar cena",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "05061c946eefcc84",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 82,
+        "column": 11,
+        "sink": "attribute:title",
+        "expression": "Liberar cena",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "21be9c1d5bb2386f",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 82,
+        "column": 266,
+        "sink": "text:button",
+        "expression": "⌖",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "8ea37a517afd089e",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 83,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Alternar transparência",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "cd6f37f23372720c",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 83,
+        "column": 11,
+        "sink": "attribute:title",
+        "expression": "Alternar transparência",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "d4388c3d2848b65b",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 83,
+        "column": 298,
+        "sink": "text:button",
+        "expression": "◐",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "fbe53cb807d95204",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 84,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Alterar tamanho da mini-cena",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "73d9ed7283c4db20",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 84,
+        "column": 11,
+        "sink": "attribute:title",
+        "expression": "Alterar tamanho",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "1e06fe1f04700cda",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 84,
+        "column": 274,
+        "sink": "text:button",
+        "expression": "⤢",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "6ed4a21ee0fb6e7c",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 88,
+        "column": 11,
+        "sink": "attribute:alt",
+        "expression": "Cenário da cozinha sem os módulos",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "e32a4d0aa56df408",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 99,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Módulos selecionáveis na cena",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "46236e8a5596ed49",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 103,
+        "column": 73,
+        "sink": "text:span",
+        "expression": "▧",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "eb5d27117cde542b",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 104,
+        "column": 103,
+        "sink": "text:span",
+        "expression": "Imagem indisponível",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "17df91f8ce1fa1ad",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 105,
+        "column": 113,
+        "sink": "text:span",
+        "expression": "A composição completa da cozinha não pôde ser exibida.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "system-message",
+        "state": "reviewed",
+        "rationale": "A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "18b47c82dcbab577",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 112,
+        "column": 39,
+        "sink": "text:strong",
+        "expression": "—",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "5544e7b73c6d6aee",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 112,
+        "column": 49,
+        "sink": "text:p",
+        "expression": " de ",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "744ba04b3d95b723",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 112,
+        "column": 75,
+        "sink": "text:span",
+        "expression": "—",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "2733fcdee77a5994",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 112,
+        "column": 113,
+        "sink": "text:span",
+        "expression": "módulos visíveis",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "75eb03ebc9a9e4a9",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 114,
+        "column": 86,
+        "sink": "text:p",
+        "expression": "Selecione um módulo na cena para abrir sua ficha.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "6ce65b4081f9ab3b",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 121,
+        "column": 9,
+        "sink": "attribute:aria-label",
+        "expression": "Etapas da configuração",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "b1adfbf473a796f9",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 122,
+        "column": 11,
+        "sink": "attribute:aria-label",
+        "expression": "Fixar cena durante a configuração",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "82ea5ca2d076107a",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 122,
+        "column": 137,
+        "sink": "text:button",
+        "expression": "⌖ Fixar cena",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "0a96037cfd136bd9",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 125,
+        "column": 9,
+        "sink": "attribute:aria-labelledby",
+        "expression": "modulesHeading",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "53b95a8bceb20031",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 128,
+        "column": 104,
+        "sink": "text:h2",
+        "expression": "Módulos",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "49b0a2bd8281b341",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 129,
+        "column": 69,
+        "sink": "text:p",
+        "expression": "Inclua apenas o que faz sentido para o seu ambiente.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "45021e89c0c1e8c3",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 134,
+        "column": 13,
+        "sink": "attribute:aria-label",
+        "expression": "Detalhes do módulo selecionado",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "0093336311c04ee3",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 136,
+        "column": 75,
+        "sink": "text:strong",
+        "expression": "Detalhes do módulo",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "4fd1989cad629426",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 137,
+        "column": 70,
+        "sink": "text:p",
+        "expression": "Selecione um módulo na cena ou na lista para consultar medidas, componentes e acabamentos.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "d8f6fde234206278",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 139,
+        "column": 15,
+        "sink": "attribute:aria-label",
+        "expression": "Detalhes do módulo",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "b9ee161a3a96ed19",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 141,
+        "column": 13,
+        "sink": "attribute:aria-label",
+        "expression": "Lista de módulos",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "6d5cd4c3e48723c3",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 147,
+        "column": 9,
+        "sink": "attribute:aria-label",
+        "expression": "Acabamentos",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "aria-accessibility",
+        "state": "reviewed",
+        "rationale": "Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "9423b23a15bed56c",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 149,
+        "column": 11,
+        "sink": "attribute:aria-labelledby",
+        "expression": "frontFinishHeading",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "480ab66a76985903",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 151,
+        "column": 40,
+        "sink": "text:span",
+        "expression": "◐",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "001f8fbd43b771e9",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 154,
+        "column": 72,
+        "sink": "text:p",
+        "expression": "Uma cor e um puxador para a composição. A caixaria permanece clara.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "ff809889df7d6430",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 168,
+        "column": 108,
+        "sink": "text:p",
+        "expression": "Escolha global; o valor é rateado somente nas frentes aplicáveis de cada módulo.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "d988b9fb7fab2a3f",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 174,
+        "column": 11,
+        "sink": "attribute:aria-labelledby",
+        "expression": "stoneHeading",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "e39f527a02301a80",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 175,
+        "column": 164,
+        "sink": "text:p",
+        "expression": "Uma escolha global, aplicada uma vez à composição.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "a08dcd9d45a45693",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 184,
+        "column": 19,
+        "sink": "attribute:for",
+        "expression": "stoneSkirtingToggle",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "f4b24d0514ff362e",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 186,
+        "column": 61,
+        "sink": "text:strong",
+        "expression": "Rodapé de pedra",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "c681500876d3d88a",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 186,
+        "column": 124,
+        "sink": "text:small",
+        "expression": "Acabamento global para a composição.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "f2d937179f0a394d",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 195,
+        "column": 9,
+        "sink": "attribute:aria-labelledby",
+        "expression": "servicesHeading",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "fecc8f8de44210f7",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 197,
+        "column": 38,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "e30b396415a69377",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 198,
+        "column": 109,
+        "sink": "text:h2",
+        "expression": "Serviços",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "1ec1d207bfd37f20",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 198,
+        "column": 177,
+        "sink": "text:p",
+        "expression": "Serviços globais que impactam uma vez o conjunto.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "bf8321fc9d97ad81",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 202,
+        "column": 15,
+        "sink": "attribute:for",
+        "expression": "lightingToggle",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "bc3f49b8ad45ebba",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 204,
+        "column": 57,
+        "sink": "text:strong",
+        "expression": "Iluminação embutida",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "95e1329f6a25b367",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 204,
+        "column": 124,
+        "sink": "text:small",
+        "expression": "Serviço global que realça a bancada e requer a lateral da geladeira e o aéreo da pia.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "catalog-commercial",
+        "state": "reviewed",
+        "rationale": "Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "bf5eb5dba0b2bb25",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 211,
+        "column": 9,
+        "sink": "attribute:aria-labelledby",
+        "expression": "summaryHeading",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "identifier-or-reference",
+        "state": "reviewed",
+        "rationale": "An internal element relationship or attribute reference. Preserve the exact identifier. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "4791c91963753367",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 213,
+        "column": 38,
+        "sink": "text:span",
+        "expression": "✓",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "decorative-symbol",
+        "state": "reviewed",
+        "rationale": "A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "3a5dc58eebb5fe6f",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 214,
+        "column": 107,
+        "sink": "text:h2",
+        "expression": "Sua composição",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "e7debbf9381fd3d4",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 214,
+        "column": 180,
+        "sink": "text:p",
+        "expression": "Revise antes de solicitar a proposta.",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {
+      "id": "5bc05a32dd4d43aa",
+      "expected": {
+        "source": "app/config/index.html",
+        "sourceSha256": "47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7",
+        "line": 225,
+        "column": 84,
+        "sink": "text:button",
+        "expression": "Continuar para acabamentos →",
+        "owner": "config",
+        "routeConsumers": [
+          "/config/"
+        ]
+      },
+      "disposition": {
+        "classification": "ui-visible",
+        "state": "reviewed",
+        "rationale": "Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Static markup in app/config/index.html."
+      }
+    },
+    {"id":"3bb1183200f384db","expected":{"source":"app/core/image-fallback.js","sourceSha256":"58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43","line":12,"column":5,"sink":"property:textContent","expression":"\"▧\"","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/core/image-fallback.js."}},
+    {"id":"5a67768626663242","expected":{"source":"app/core/image-fallback.js","sourceSha256":"58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43","line":15,"column":5,"sink":"property:textContent","expression":"global.CASA_UI_COPY?.imageFallback?.unavailable || \"\"","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/core/image-fallback.js."}},
+    {"id":"871bb37f6fc241cf","expected":{"source":"app/core/image-fallback.js","sourceSha256":"58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43","line":36,"column":9,"sink":"property:textContent","expression":"alt","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/image-fallback.js."}},
+    {"id":"f4e28c47f8af6f30","expected":{"source":"app/core/image-fallback.js","sourceSha256":"58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43","line":38,"column":20,"sink":"call:setAttribute","expression":"label + \": \" + alt","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/image-fallback.js."}},
+    {"id":"343ef21a3dfefaa5","expected":{"source":"app/core/image-fallback.js","sourceSha256":"58cb932719d3e6c28874354ce7a4d1d45ac5db305a3a1a4e0a5ef7c399938b43","line":38,"column":82,"sink":"call:setAttribute","expression":"alt","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/image-fallback.js."}},
+    {"id":"61aa0ed0c757343e","expected":{"source":"app/core/private-navigation.js","sourceSha256":"9ef9bd9073cc7f47c8788eefda68824dea42784bc0d273237a345955b41a3fc2","line":55,"column":5,"sink":"property:textContent","expression":"copy(\"navigation.logout\", \"Sair\")","owner":"shared-runtime","routeConsumers":["/access/","/access/manage","/admin","/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/core/private-navigation.js."}},
+    {"id":"dcfb60fcd852e059","expected":{"source":"app/core/private-navigation.js","sourceSha256":"9ef9bd9073cc7f47c8788eefda68824dea42784bc0d273237a345955b41a3fc2","line":66,"column":7,"sink":"property:textContent","expression":"copy(\"navigation.logoutFailure\", \"Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.\")","owner":"shared-runtime","routeConsumers":["/access/","/access/manage","/admin","/config/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/core/private-navigation.js."}},
+    {"id":"cf8af5b9cd748537","expected":{"source":"app/core/public-video-fullscreen.js","sourceSha256":"f8e182730ec1b81ba27e772bb25f7747e969f39fa6c57535951bd52b4ba7914c","line":41,"column":7,"sink":"call:setAttribute","expression":"label","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/public-video-fullscreen.js."}},
+    {"id":"44d855a378143656","expected":{"source":"app/core/public-video-fullscreen.js","sourceSha256":"f8e182730ec1b81ba27e772bb25f7747e969f39fa6c57535951bd52b4ba7914c","line":42,"column":7,"sink":"call:setAttribute","expression":"label","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/public-video-fullscreen.js."}},
+    {"id":"c9d49045ce06c3d3","expected":{"source":"app/core/public-video-fullscreen.js","sourceSha256":"f8e182730ec1b81ba27e772bb25f7747e969f39fa6c57535951bd52b4ba7914c","line":66,"column":54,"sink":"property:textContent","expression":"copy.failure","owner":"shared-runtime","routeConsumers":["/","/how-it-works/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/core/public-video-fullscreen.js."}},
+    {"id":"492997f699b350bb","expected":{"source":"app/core/scene-component.js","sourceSha256":"5ece65d5d36639362265afa5ad279030ebd86dc0b6759b210a2e2a338e1bb00f","line":58,"column":9,"sink":"call:setAttribute","expression":"formatHotspotLabel(labels)","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/scene-component.js."}},
+    {"id":"4df60cbd4357fecc","expected":{"source":"app/core/scene-component.js","sourceSha256":"5ece65d5d36639362265afa5ad279030ebd86dc0b6759b210a2e2a338e1bb00f","line":59,"column":55,"sink":"property:title","expression":"`${labels.reference} · ${labels.title}`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/scene-component.js."}},
+    {"id":"9eb6a1c1fb780bad","expected":{"source":"app/core/scene-component.js","sourceSha256":"5ece65d5d36639362265afa5ad279030ebd86dc0b6759b210a2e2a338e1bb00f","line":62,"column":132,"sink":"property:textContent","expression":"entity.alias","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/scene-component.js."}},
+    {"id":"2d5bbc9caedfef44","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":22,"column":60,"sink":"call:setAttribute:dynamic-attribute","expression":"String(value)","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"The shared SVG factory receives fixed attribute names from elevation, isometric and internal-front drawing routines. Values are geometry derived from module dimensions, presentation class references, or fixed SVG metadata and accessible descriptions. Configurator and Viewer supply the drawing specifications. The behavioral test checks all drawing paths and keeps authored labels literal."}},
+    {"id":"e1146ce38fd47e97","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":30,"column":5,"sink":"property:textContent","expression":"value","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"71868e025e8c818d","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":81,"column":5,"sink":"call:setAttribute","expression":"format(copy(\"elevationAria\", \"{view}: {axis} {width} milímetros por A {height} milímetros{ending}\"), {\n      view: isSide ? copy(\"side\", \"Vista lateral\") : copy(\"front\", \"Vista frontal\"),\n      axis: horizontalLabel, width: dimension(horizontalMm), height: dimension(spec.faceHeightMm), ending: ending(amplified)\n    })","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/technical-drawings.js."}},
+    {"id":"cae221725af189f3","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":91,"column":5,"sink":"helper:label","expression":"`${horizontalLabel} ${dimension(horizontalMm)} mm`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"a434ea2fd6cf5bc2","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":97,"column":5,"sink":"helper:label","expression":"`A ${dimension(spec.faceHeightMm)} mm`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"fd563fb90e186e35","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":113,"column":5,"sink":"call:setAttribute","expression":"format(copy(\"isometricAria\", \"{prefix}: {axis} {width} milímetros, A {height} milímetros e {depthAxis} {depth} milímetros{ending}\"), {\n      prefix: ariaPrefix, axis: spec.faceHorizontalLabel, width: dimension(spec.faceWidthMm),\n      height: dimension(spec.faceHeightMm), depthAxis: spec.extrusionLabel, depth: dimension(spec.extrusionMm), ending: ending(amplified)\n    })","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/technical-drawings.js."}},
+    {"id":"9a9e59662a6e1c58","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":135,"column":5,"sink":"helper:label","expression":"`${spec.faceHorizontalLabel} ${dimension(spec.faceWidthMm)} mm`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"cd7d87e84aa999bc","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":136,"column":5,"sink":"helper:label","expression":"`A ${dimension(spec.faceHeightMm)} mm`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"1d273573431dc132","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":137,"column":5,"sink":"helper:label","expression":"`${spec.extrusionLabel} ${dimension(spec.extrusionMm)} mm`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"15c67a41e90b2b00","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":148,"column":5,"sink":"call:setAttribute","expression":"ariaLabel || format(copy(\"internalAria\", \"Vista interna frontal: {segments}.\"), { segments: describe })","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/core/technical-drawings.js."}},
+    {"id":"513e0ca9ffca48f3","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":155,"column":5,"sink":"helper:label","expression":"`L ${dimension(widthMm)} mm`","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"bcd8587b4616b387","expected":{"source":"app/core/technical-drawings.js","sourceSha256":"6763258c7a420f2891590f73c7b8ce60fb34d1760081535201496145af7b4f08","line":166,"column":5,"sink":"helper:label","expression":"segments.map((segment) => dimension(segment.spanMm || segment.span)).join(\" · \")","owner":"shared-runtime","routeConsumers":["/config/","/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/core/technical-drawings.js."}},
+    {"id":"b330f3a52d3ef2c6","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":353,"sink":"property:textContent","expression":"title","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
+    {"id":"de5b96b85474f0ff","expected":{"source":"app/how-it-works/how-it-works.js","sourceSha256":"5f3d294a2d9d918e48d760fff84fb2d291d0f22af6d2b7faee4593ff06ad8e10","line":26,"column":415,"sink":"property:textContent","expression":"description","owner":"how-it-works","routeConsumers":["/how-it-works/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/how-it-works/how-it-works.js."}},
+    {"id":"272a8ed5143b51b1","expected":{"source":"app/landing/header-menu.js","sourceSha256":"ee254fc12695b0be9da35a4e34753791629e4ef66e224081137f7b9ba52c0025","line":19,"column":5,"sink":"call:setAttribute","expression":"label","owner":"landing","routeConsumers":["/","/about/","/how-it-works/","/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/header-menu.js."}},
+    {"id":"6d42a00661a5147f","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":141,"column":7,"sink":"property:title","expression":"window.CASA_UI_COPY.video.presentationTitle","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"9f0883c0f39739ec","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":231,"column":56,"sink":"property:textContent","expression":"title","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"b068ac693d7c24c4","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":238,"column":52,"sink":"property:textContent","expression":"item.label","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"b33cb6a29bd6813d","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":279,"column":9,"sink":"property:alt","expression":"environment.alt","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"The environment image alternative describes the published editorial image. Preserve the authored description as alternative text."}},
+    {"id":"4cba39fd84660143","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":288,"column":7,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"8ccf8eddc70ba436","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":289,"column":7,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"27ac3240de493337","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":295,"column":9,"sink":"property:textContent","expression":"`${environment.action} `","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"0dad94f539269f87","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":332,"column":55,"sink":"property:textContent","expression":"environment.name","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"f79d23a5dc343e33","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":333,"column":52,"sink":"property:textContent","expression":"environment.description","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"editorial-seo","state":"reviewed","rationale":"Published page metadata or editorial text from the public copy model. Maintain editorial ownership. Consumer in app/landing/landing.js."}},
+    {"id":"9fbad2bc3a10b617","expected":{"source":"app/landing/landing.js","sourceSha256":"2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d","line":341,"column":7,"sink":"call:setAttribute","expression":"window.CASA_UI_COPY.publicPages.home.paginationGroup.replace(\"{number}\", String(index + 1))","owner":"landing","routeConsumers":["/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/landing/landing.js."}},
+    {"id":"398e7abba52c0f40","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":78,"column":7,"sink":"call:setAttribute","expression":"sceneCopy(\"accessibleInstruction\", \"Cena da cozinha. Use as setas para percorrer os módulos ou as teclas de 1 a 7 para selecionar pelo número.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"25987dea44044911","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":80,"column":83,"sink":"property:alt","expression":"sceneCopy(\"imageAlt\", \"Composição da cozinha Casa em Módulos\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"7d00d81fa34913b2","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":82,"column":94,"sink":"call:setAttribute","expression":"sceneCopy(\"hotspotsLabel\", \"Módulos selecionáveis na cena\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"8f074e0d04a94b41","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":91,"column":7,"sink":"property:textContent","expression":"\"▧\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"596e82476bc05de3","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":94,"column":7,"sink":"property:textContent","expression":"sceneCopy(\"fallbackStatus\", \"Imagem indisponível\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"11cc576bf7957b2a","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":97,"column":7,"sink":"property:textContent","expression":"sceneCopy(\"fallbackDescription\", \"A composição completa da cozinha não pôde ser exibida.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"068d0db8ecd0ecc4","expected":{"source":"app/viewer/scene-adapters.js","sourceSha256":"5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42","line":103,"column":9,"sink":"call:setAttribute","expression":"sceneCopy(\"fallbackAccessibleLabel\", \"Cena da cozinha indisponível. A composição completa não pôde ser exibida.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/scene-adapters.js."}},
+    {"id":"fc6a2c2db982e558","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":26,"column":65,"sink":"property:textContent","expression":"caption","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
+    {"id":"e40e65155bfc5bde","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":27,"column":52,"sink":"property:textContent","expression":"module.frontLayout?.status === \"count-confirmed\" && !isSide ? copy(\"frontsConfirmed\", \"Número de frentes confirmado; proporções internas orientativas.\") : copy(\"nominalDrawing\", \"Desenho proporcional · cotas nominais.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
+    {"id":"0b5e7fc0ddf961b6","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":41,"column":65,"sink":"property:textContent","expression":"copy(\"internal\", \"Vista interna\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
+    {"id":"c4f64d54c94c36ba","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":42,"column":52,"sink":"property:textContent","expression":"copy(\"internalDescription\", \"Vãos internos confirmados; medidas não representam o envelope externo.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
+    {"id":"0548cff000dda630","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":48,"column":65,"sink":"property:textContent","expression":"copy(\"focus\", \"Detalhe do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
+    {"id":"e6c3519ba657d158","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":50,"column":66,"sink":"property:textContent","expression":"copy(\"focusUnavailable\", \"Recorte do módulo indisponível.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/technical-views.js."}},
+    {"id":"dabffc6d1ad30c99","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":56,"column":5,"sink":"call:setAttribute","expression":"copy(\"focusAria\", \"Recorte isolado de {title}\").replace(\"{title}\", () => String(module.title))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/technical-views.js."}},
+    {"id":"5b1b404bdf1caf69","expected":{"source":"app/viewer/technical-views.js","sourceSha256":"e5d4bcf3abc55ffca1917f71887e50ad4fe37e20bd3eb14b3223844eaa6f0050","line":60,"column":69,"sink":"property:textContent","expression":"copy(\"focusDescription\", \"Recorte do módulo selecionado na cena.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/technical-views.js."}},
+    {"id":"262fa820a5dc0e98","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":27,"column":7,"sink":"property:textContent","expression":"viewerCopy(\"empty\", \"Nenhum módulo está visível no viewer neste momento.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {"id":"796d23d4969e6b8e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":36,"column":29,"sink":"property:textContent","expression":"text","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Viewer element helper assigns textContent only. Section headings and interface labels come from the copy catalog, while module titles, descriptions, dimensions and lists remain authored public data and prices are formatted public values. Overview and detail consumer tests exercise literal text without HTML interpretation."}},
+    {"id":"36372fbe23cff212","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":43,"column":48,"sink":"helper:element","expression":"title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section headings are supplied by viewerSceneCopy or viewerText, with no title on the overview shell."}},
+    {"id":"2de9b53960a1c75f","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":44,"column":33,"sink":"helper:element","expression":"subtitle","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"All section descriptions are supplied by viewerSceneCopy or viewerText, with no subtitle on the overview shell."}},
+    {"id":"82462608776cd0dd","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":53,"column":19,"sink":"helper:element","expression":"viewerText(\"overview.kicker\", \"{category} · Módulo {number}\")\n      .replace(/\\{(category|number)\\}/g, (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"88f871aff14e6465","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":55,"column":19,"sink":"helper:element","expression":"module.title","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"4c6c576002ccb958","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":58,"column":59,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"54d722dc2f7ca9fc","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":61,"column":43,"sink":"helper:element","expression":"module.description","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"b1edbcab52f1be88","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":69,"column":48,"sink":"helper:element","expression":"module.dimensionLabel","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"0a3afbe3828fce3d","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":72,"column":23,"sink":"helper:element","expression":"viewerText(\"overview.basePrice\", \"Valor base do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"627048fe0818a544","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":73,"column":23,"sink":"helper:element","expression":"new Intl.NumberFormat(\"pt-BR\", { style: \"currency\", currency: \"BRL\" }).format(basePriceCents / 100)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"e2827a60d4439c55","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":94,"column":59,"sink":"call:setAttribute","expression":"viewerViewCopy(\"show\", \"Mostrar vista {index}\").replace(\"{index}\", String(index + 1))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
+    {"id":"ead866bf70235930","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":97,"column":5,"sink":"property:textContent","expression":"viewerCounter(currentView, keys.length)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"203698a28363258e","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":104,"column":7,"sink":"property:textContent","expression":"viewerCounter(currentView, count)","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"1ba0ae72001ceaf6","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":125,"column":20,"sink":"helper:element","expression":"detailHeadingsCopy[descriptor.id]","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"d4caf5e93c881cbb","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":130,"column":26,"sink":"helper:element","expression":"item","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"Product, material, drawing dimensions or formatted commercial data supplied by the domain model. Preserve domain authority and locale formatting. Consumer in app/viewer/viewer.js."}},
+    {"id":"ed44247442e4f9c1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":138,"column":5,"sink":"property:textContent","expression":"viewerSceneCopy(\"selected\", \"Selecionado: {number} · {title}\")\n      .replace(/\\{(number|title)\\}/g,\n        (_, key) => String(module[key]))","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"232589159ba23d75","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"heading\", \"Cena interativa\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"d089679db39f985c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":149,"column":21,"sink":"helper:section","expression":"viewerSceneCopy(\"instruction\", \"Clique em um módulo ou use ←/→ e as teclas 1–7.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"da29c430bff1ac5c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsDescription\", \"Desenhos orientativos a partir das dimensões disponíveis.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"0e2b9a4d5a6a0d0c","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":156,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.viewsTitle\", \"Vistas técnicas\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"5a02d73fc72185be","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":158,"column":24,"sink":"helper:element","expression":"\"←\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
+    {"id":"01731c74a0ef4be1","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":158,"column":114,"sink":"call:setAttribute","expression":"viewerViewCopy(\"previous\", \"Vista anterior\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
+    {"id":"5f0dc7db8fecf823","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":159,"column":23,"sink":"helper:element","expression":"\"1 / 1\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"2812383cacfd1c29","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":160,"column":20,"sink":"helper:element","expression":"\"→\"","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"decorative-symbol","state":"reviewed","rationale":"A decorative glyph or empty-value marker, with meaning supplied by nearby text or control labels. Consumer in app/viewer/viewer.js."}},
+    {"id":"267cb31bf5cb6d61","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":160,"column":98,"sink":"call:setAttribute","expression":"viewerViewCopy(\"next\", \"Próxima vista\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Accessible name, alternative text, tooltip or relationship description for the rendered control. Preserve interpolated values with their source. Consumer in app/viewer/viewer.js."}},
+    {"id":"6a078c74794f3023","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsDescription\", \"Informações organizadas para consulta rápida.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"332786076da5bc43","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":164,"column":21,"sink":"helper:section","expression":"viewerText(\"sections.detailsTitle\", \"Detalhes do módulo\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"Fixed interface copy or a bounded navigation/count display. Preserve the interface meaning and the consumer. Consumer in app/viewer/viewer.js."}},
+    {"id":"d16b1ee51f4d8f37","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":181,"column":5,"sink":"property:textContent","expression":"viewerCopy(\"loading\", \"Carregando informações publicadas…\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {"id":"5ab2e3465f18f5a0","expected":{"source":"app/viewer/viewer.js","sourceSha256":"25068652778b0f26a383422179cb581f828a118a40ddf4ff204260eb547db337","line":191,"column":9,"sink":"property:textContent","expression":"viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")","owner":"viewer","routeConsumers":["/viewer/"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"A fixed loading, confirmation, failure or interaction status. Keep the message separate from raw service errors. Consumer in app/viewer/viewer.js."}},
+    {"id":"3bb57899b5974e4d","expected":{"source":"app/config/static-copy.js","sourceSha256":"e3159ee544e02e2ff3ec5bb405cbbb4756396a8547643d1a1b6903661fc4e9df","line":27,"column":5,"sink":"property:textContent","expression":"theme.getCopy(element.dataset.configCopy, element.textContent)","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"ui-visible","state":"reviewed","rationale":"The Configurator binds a declared static text key to a leaf element using textContent."}},
+    {"id":"3803884eb6784e3f","expected":{"source":"app/config/static-copy.js","sourceSha256":"e3159ee544e02e2ff3ec5bb405cbbb4756396a8547643d1a1b6903661fc4e9df","line":35,"column":7,"sink":"call:setAttribute:dynamic-attribute","expression":"theme.getCopy(element.dataset[key], element.getAttribute(attribute))","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"aria-accessibility","state":"reviewed","rationale":"Declared catalog keys supply accessible names, tooltips and alternative text, with markup fallbacks."}},
+    {"id":"34cfa69817fd9941","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":138,"column":13,"sink":"property:textContent","expression":"accessCopy(\"revoked\", \"Revogado\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"The successful revocation announces the fixed catalog status to replace a prior failure. Consumer in app/access/manage.js."}},
+    {"id":"7c9d134bf24f71a0","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":1291,"column":26,"sink":"call:setAttribute","expression":"[...descriptions].join(\" \")","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"Identificadores de descrições existentes e do erro específico do campo de preço."}},
+    {"id":"f1495f02e953bfb0","expected":{"source":"app/admin/admin.js","sourceSha256":"8ea185017b72fb87b2875946315be88ec36b0468be829f2d994343bba1ae589b","line":1293,"column":3,"sink":"property:textContent","expression":"message","owner":"admin","routeConsumers":["/admin"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Mensagem de validação de preço fornecida pelo catálogo de erros ou vazia ao corrigir o campo."}},
+    {"id":"3da4bd010bf27c2f","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":81,"column":3,"sink":"property:textContent","expression":"accessCopy(\"loading\", \"Carregando acessos…\")","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Announces an in-flight refresh without replacing the last loaded list."}},
+    {"id":"403d1334185c8e6d","expected":{"source":"app/access/manage.js","sourceSha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe","line":241,"column":3,"sink":"property:textContent","expression":"byId(\"grantsLoadStatus\").textContent = \"\"","owner":"access","routeConsumers":["/access/manage"]},"disposition":{"classification":"system-message","state":"reviewed","rationale":"Clears the prior failure announcement when the authenticated page is suspended."}},
+    {"id":"dff93a3d9f35ace0","expected":{"source":"app/config/static-copy.js","sourceSha256":"e3159ee544e02e2ff3ec5bb405cbbb4756396a8547643d1a1b6903661fc4e9df","line":19,"column":20,"sink":"property:textContent","expression":"item.title || \"\"","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"The Configurator renders the selected catalog service or accessory title and description as text. Commercial content remains owned by the domain catalog."}},
+    {"id":"ff515dd4aba6aa4b","expected":{"source":"app/config/static-copy.js","sourceSha256":"e3159ee544e02e2ff3ec5bb405cbbb4756396a8547643d1a1b6903661fc4e9df","line":20,"column":26,"sink":"property:textContent","expression":"[item.description, ...(item.requirements || [])].filter(Boolean).join(\" \")","owner":"config","routeConsumers":["/config/"]},"disposition":{"classification":"catalog-commercial","state":"reviewed","rationale":"The Configurator renders the selected catalog service or accessory title and description as text. Commercial content remains owned by the domain catalog."}}
+  ],
+  "sourceRevalidations": [
+    {"source":"app/access/manage.html","previous":{"gitBlob":"6028ded2b00d8c001d10b82368d5d3c6bec640e7","sha256":"0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb"},"current":{"gitBlob":"0cf58e9949cca587e6758425dc3731877e34e97e","sha256":"9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d"},"selectedCount":23,"scope":"Only the access manager bundle cache key changed; ordered text, accessibility and route identities remain unchanged.","mappedIds":[["c5beb6ce2cff503d","c5beb6ce2cff503d"],["9b58b813ef35cc0d","9b58b813ef35cc0d"],["844da098aee76163","844da098aee76163"],["4216d8b8f09d474a","4216d8b8f09d474a"],["18eecb5b44dd9e49","18eecb5b44dd9e49"],["0b703274abf18263","0b703274abf18263"],["85b071a8392c440d","85b071a8392c440d"],["d21fa86fb2824c3a","d21fa86fb2824c3a"],["49c0afd8281c5d88","49c0afd8281c5d88"],["b8ec5fc28fb172b9","b8ec5fc28fb172b9"],["3074666e390ddf5f","3074666e390ddf5f"],["19b3b6da98a13da6","19b3b6da98a13da6"],["a39b867a683b21b8","a39b867a683b21b8"],["a74b81b11b4a5c5e","a74b81b11b4a5c5e"],["4ded45aa62f9b5d6","4ded45aa62f9b5d6"],["d8f7dd385e2e3379","d8f7dd385e2e3379"],["128796f5fdac6f7f","128796f5fdac6f7f"],["716fab451853fd63","716fab451853fd63"],["5c290a151acb888d","5c290a151acb888d"],["178876051f70d019","178876051f70d019"],["5ee282cac0b5de9d","5ee282cac0b5de9d"],["8120d644e52c3ed3","8120d644e52c3ed3"],["94ec6ea334e08ee5","94ec6ea334e08ee5"]]},
+    {"source":"app/access/manage.js","previous":{"gitBlob":"861242ebba68f568210f6e7848b569fdf9fd0cc5","sha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67"},"current":{"gitBlob":"1374437c90e7af76f65c83fc9b2764d51b9d1cda","sha256":"fe305c63ce01137fc876e1766d7eaf71092633bbe2f49c438dc6f479b25604fe"},"selectedCount":15,"scope":"Revocation receipts require the matching grant ID. Ordered sink roles and routes remain unchanged; invitation failure also accepts non-Error rejections.","mappedIds":[["2928ebd72710a86b","3da4bd010bf27c2f"],["8b852a947a0c9a5c","22cdd19637a41ef0"],["73d9283aabc7786b","c5c290621d6df831"],["8a8bbec10feb0bd6","928e3bdd82a7acc1"],["914292af9363e9b8","2608811baba7576e"],["c9a2011c7a705fc0","34cfa69817fd9941"],["119fe32a8ff755e2","86dd7eab644232f2"],["19bc1c2eeea8aa14","6af2bf6fd455812d"],["5d6be83e564d2b7c","38d7612ffa0dd8dc"],["c702a602d1998dc2","7e3807b3eb135bdc"],["5644051414f4d7ba","1d95da5172354c6b"],["f167f4c91c61f19c","d5e97301cf1c0be3"],["5843ec4095119d4a","ad4e0e8d6d2f6e33"],["bf3bed8748cb1287","403d1334185c8e6d"],["3d94b4fc0abeb1df","bf413e10d2398a5a"]]},
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "57bdc3e82397b5593c3312c01a3326ec14566deb",
+        "sha256": "7f3e8816776cbda5f81e41479468d5f314d58dc5815c93e84df2e0b2cd21b821"
+      },
+      "current": {
+        "gitBlob": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+        "sha256": "c591bccab940d4ffac40a844027cd35ecfebdb44835856dd8a80c431ffd08d2d"
+      },
+      "selectedCount": 7,
+      "scope": "Anúncios de estado do Admin e foco após recuperação alterados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "f4c5402843f6e7fe65e913593de69674a9ee247a",
+        "sha256": "59263003831d19b0990c52b0be519f7d7b3eccee9349f9ff5f8198a4b937a030"
+      },
+      "current": {
+        "gitBlob": "8c0e16a7aabe901559561def8cb42b173a3c66ec",
+        "sha256": "8de303e2c27d7093ec8a20ff4bd5fa630076dc33dda45c08e09abd9201f872e7"
+      },
+      "selectedCount": 17,
+      "scope": "Anúncios de estado do Admin e foco após recuperação alterados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "471d461ffc4c9b586c8135585ae387e27d3459e6",
+        "sha256": "eb949189a766518beaad19180d8d28a61b6b46f11e80faa75a2ed88750cdea2d"
+      },
+      "current": {
+        "gitBlob": "2b430b5c7e93a9742b339d728987df7c63f752b5",
+        "sha256": "c2f9be0a9f6fd76ee8406f427caadf1569b6b882365dc283014521859bd4c2cb"
+      },
+      "selectedCount": 65,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/access/manage.js",
+      "previous": {
+        "gitBlob": "312f32b7ae09d4987b6ae2d7e2a8b107926dd2c7",
+        "sha256": "392eedb20b963f048965440a36e156f665a5b8000ebdfa6ebb6b412e1e954300"
+      },
+      "current": {
+        "gitBlob": "158e3b0b4cfd2829d8f60c6debbfedb8e2231862",
+        "sha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2"
+      },
+      "selectedCount": 12,
+      "scope": "O feedback de carregamento foi separado das ações de acesso. Ocorrências conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/access/manage.html",
+      "previous": {
+        "gitBlob": "9bc8af03276de18bab2f23c5194fe383552d91ee",
+        "sha256": "2cf9876b6636baca5d3c7de3f7f47d6f6a4c9966bec875ef9dc906519902d621"
+      },
+      "current": {
+        "gitBlob": "38234c0234b3e66f32b39cdd87803be70c9fc30a",
+        "sha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b"
+      },
+      "selectedCount": 23,
+      "scope": "O feedback de carregamento foi separado das ações de acesso. Ocorrências conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/access/manage.js",
+      "previous": {
+        "gitBlob": "158e3b0b4cfd2829d8f60c6debbfedb8e2231862",
+        "sha256": "3a7f557867dfb170c47fd72c78cf243c48205cd72380ee536927ae73c5e5d1e2"
+      },
+      "current": {
+        "gitBlob": "ff4fb2e70a178eec0e45753f897da9cdc3abe6a9",
+        "sha256": "26a2c4e0f0c93201964f88972dc5548113d9c0fd11cef3f2380ecb7f23d9ec23"
+      },
+      "selectedCount": 12,
+      "scope": "A navegação por teclado na revogação preserva o contexto de foco. Ocorrências conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/access/manage.html",
+      "previous": {
+        "gitBlob": "38234c0234b3e66f32b39cdd87803be70c9fc30a",
+        "sha256": "061fd344893a761b44cc03c4b0ea04f5503454f5f3cc3eefbea152b0739e431b"
+      },
+      "current": {
+        "gitBlob": "f6f2ba4c698e533d486df36c305da8addcb28966",
+        "sha256": "56d8b6aa9367f99ec3dcc4b79f9470df1f51ab824957a246c348e1feefda4a19"
+      },
+      "selectedCount": 23,
+      "scope": "A navegação por teclado na revogação preserva o contexto de foco. Ocorrências conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/access/manage.js",
+      "previous": {
+        "gitBlob": "ff4fb2e70a178eec0e45753f897da9cdc3abe6a9",
+        "sha256": "26a2c4e0f0c93201964f88972dc5548113d9c0fd11cef3f2380ecb7f23d9ec23"
+      },
+      "current": {
+        "gitBlob": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
+        "sha256": "4ff075eed05bc7098f3973d7e4783605a2ae8e0f488ace50c4f3cb880d8a606b"
+      },
+      "selectedCount": 13,
+      "scope": "O feedback e o foco das ações de acesso foram revalidados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/access/manage.html",
+      "previous": {
+        "gitBlob": "f6f2ba4c698e533d486df36c305da8addcb28966",
+        "sha256": "56d8b6aa9367f99ec3dcc4b79f9470df1f51ab824957a246c348e1feefda4a19"
+      },
+      "current": {
+        "gitBlob": "bf6bc9bd25078bbbc445158d6c2823b41846a0e1",
+        "sha256": "ce6dd74bbad8d45e0db389676d786d4090a3a15556a82532c2871eb886440491"
+      },
+      "selectedCount": 23,
+      "scope": "O feedback e o foco das ações de acesso foram revalidados. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "2b430b5c7e93a9742b339d728987df7c63f752b5",
+        "sha256": "c2f9be0a9f6fd76ee8406f427caadf1569b6b882365dc283014521859bd4c2cb"
+      },
+      "current": {
+        "gitBlob": "79f2d9628a7ca25eb93a1922d430b8fd140455e4",
+        "sha256": "e63e954c8f73a6b8dda326039ac4d551cc4a4f7b320cd5f2a03efa4473ee156b"
+      },
+      "selectedCount": 65,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "cb6dd5792dc65fcaf50c3264d47b0f44b65cbcf9",
+        "sha256": "c591bccab940d4ffac40a844027cd35ecfebdb44835856dd8a80c431ffd08d2d"
+      },
+      "current": {
+        "gitBlob": "7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e",
+        "sha256": "072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"
+      },
+      "selectedCount": 7,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "8c0e16a7aabe901559561def8cb42b173a3c66ec",
+        "sha256": "8de303e2c27d7093ec8a20ff4bd5fa630076dc33dda45c08e09abd9201f872e7"
+      },
+      "current": {
+        "gitBlob": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
+        "sha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"
+      },
+      "selectedCount": 17,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "79f2d9628a7ca25eb93a1922d430b8fd140455e4",
+        "sha256": "e63e954c8f73a6b8dda326039ac4d551cc4a4f7b320cd5f2a03efa4473ee156b"
+      },
+      "current": {
+        "gitBlob": "31a0454c72a4f04fa97bca64396e874f7e4c54da",
+        "sha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259"
+      },
+      "selectedCount": 65,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "31a0454c72a4f04fa97bca64396e874f7e4c54da",
+        "sha256": "38f2714fb02edf4b3b4957d8948129e6ae6d2d73c5f23ee59ef3d8ac4c5b1259"
+      },
+      "current": {
+        "gitBlob": "09370ae1896ad47b41d4e94044b8838fb9770803",
+        "sha256": "57e291b8f66bd8b82ef366b973a557ea3ab279bb29f68037fb783ecf5f993bf2"
+      },
+      "selectedCount": 65,
+      "scope": "O foco dos controles reconstruídos foi preservado. Ocorrências selecionadas conferidas por linha original, expressão, destino e proprietário."
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "9cee6546416568397ada9e8ee8fc45f8862ef504",
+        "sha256": "738066d4536aa26d68c336c3805745018c45e7c94da5b3b14f53116c4343f7d6"
+      },
+      "current": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "selectedCount": 8,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": [
+        [
+          "2a54540ec543504d",
+          "e80c2749e36948b8"
+        ],
+        [
+          "e66821513fd4629e",
+          "3c320d8296b875b8"
+        ],
+        [
+          "8110c94344caf823",
+          "88ed2be4a2b3e96b"
+        ],
+        [
+          "e6c7ed5e2a26b58c",
+          "518b123b0b69cd5e"
+        ]
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "410ab5874a64b4f356e529288299c604be281337",
+        "sha256": "43ff716f7928f91bf667d02067bae8d9049deef5b2c5f7ad78e738f9fa00d61f"
+      },
+      "current": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "selectedCount": 8,
+      "scope": "Feedback de autenticação usa mensagens locais. Ocorrências preservadas foram conferidas por linha e expressão e as quatro mensagens alteradas têm origem no catálogo.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "f779aaa5977f4ba5cd129b7c3c38491964ff91be",
+        "sha256": "7bbdf9f34d4ca598ffa65f4e7b3ca5aa59827df6cb682c706153a64771335ab4"
+      },
+      "current": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "selectedCount": 8,
+      "scope": "Respostas de publicação ilegíveis exigem confirmação por recarga. Ocorrências preservadas foram conferidas por linha e expressão.",
+      "mappedIds": [
+        [
+          "e80c2749e36948b8",
+          "75ee76f0979ae4b5"
+        ],
+        [
+          "3c320d8296b875b8",
+          "9c256b52378b1d8c"
+        ],
+        [
+          "88ed2be4a2b3e96b",
+          "698c926723643114"
+        ],
+        [
+          "518b123b0b69cd5e",
+          "c3b88f50a63f7f19"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/index.html",
+      "previous": {
+        "gitBlob": "72392eee232d497b86deee54e16147adbb696040",
+        "sha256": "129d7e075e8875c49db85fd6b4f51c3e3ca1cb6907aefc3f83ee795611d8b570"
+      },
+      "current": {
+        "gitBlob": "386fadd489304051de501a8e327ca6f371fa7b0d",
+        "sha256": "cb037ca0c61bdad15f88009a0a74fc7f9099441656a40a4c50e921e09637796b"
+      },
+      "selectedCount": 15,
+      "scope": "Dark confirmation contrast only; unchanged text occurrences retain their reviewed classification.",
+      "mappedIds": [
+        [
+          "b48d3866e85996bd",
+          "727ad39e5ab4a76f"
+        ],
+        [
+          "0ffe83b7e696778d",
+          "a0196fdae598b55e"
+        ],
+        [
+          "531893a2fe9513b2",
+          "817e8baf3822e0a1"
+        ],
+        [
+          "75b1e55fcaed1fb7",
+          "40e14d369bcd0cc4"
+        ],
+        [
+          "dfab61d9e211150c",
+          "1df748b1fe674c8c"
+        ],
+        [
+          "d1434f70a3f90a6f",
+          "aa27a2f3eeb9df5e"
+        ],
+        [
+          "da01a5065fb39830",
+          "5143df91c1b29266"
+        ],
+        [
+          "c8d3814fe9469b5f",
+          "1f7db2973a385a44"
+        ],
+        [
+          "3c54536468fc4b80",
+          "b02f475574d6b8ad"
+        ],
+        [
+          "4a34a64b2fc9f719",
+          "6e05c0bb9bb8e87f"
+        ],
+        [
+          "61143f847eb4a667",
+          "4ffefe7f65b7aeda"
+        ],
+        [
+          "6ab7b7172aa71d4f",
+          "c928e4cab28b51b7"
+        ],
+        [
+          "6a51247811b335df",
+          "9fa1cb10106af820"
+        ],
+        [
+          "e898ce6184cb0a8d",
+          "7e3e101ca9dcca77"
+        ]
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "27cb05e91503c8e9cab172f1de30ffe086ed1330",
+        "sha256": "c9dcfcac78d8059e59d6ac87db3679a98eb6335e59307e1da25cbe87a3a933c3"
+      },
+      "current": {
+        "gitBlob": "8b7368ea36a3ee245a7a36e71bd405203b551cec",
+        "sha256": "cb97c8cc1c2a2b51635e7ca995503257a589c00e5b4f42219b712c267613905b"
+      },
+      "selectedCount": 8,
+      "scope": "Feedback de publicação usa mensagens locais e preserva as classificações de ocorrências inalteradas por linha e expressão.",
+      "mappedIds": [
+        [
+          "75ee76f0979ae4b5",
+          "7731cf3b77367251"
+        ],
+        [
+          "9c256b52378b1d8c",
+          "09091abfaca01801"
+        ],
+        [
+          "698c926723643114",
+          "305b646470b8d57e"
+        ],
+        [
+          "c3b88f50a63f7f19",
+          "52aff1ee232b480c"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/manage.js",
+      "previous": {
+        "gitBlob": "11c96eb69dfd1560d9347b1a3bd84ee04aa99349",
+        "sha256": "4ff075eed05bc7098f3973d7e4783605a2ae8e0f488ace50c4f3cb880d8a606b"
+      },
+      "current": {
+        "gitBlob": "eeaaf32475496fad9aeac06821c13df8d17cc664",
+        "sha256": "7b9857b03476a67fb69d5a7199ad60e82db5eef89e1bca05cb213a1316308435"
+      },
+      "selectedCount": 13,
+      "scope": "Access grant responses are validated and uncertain outcomes trigger a fresh list. All other occurrences retain their prior meaning.",
+      "mappedIds": [
+        [
+          "d1677b1e39eda4f6",
+          "4b458e884cd0fe8a"
+        ],
+        [
+          "a1285ae159eae98b",
+          "481c427ad6a060d7"
+        ],
+        [
+          "b22d60b55710b0c5",
+          "7843539bb26e4dfa"
+        ],
+        [
+          "97ff4b284dae82ee",
+          "3ea249ebfdbdc421"
+        ],
+        [
+          "08706bfe8811d65c",
+          "50df5654ec2f33ce"
+        ],
+        [
+          "5eb176fba115fb80",
+          "63ffe5136266f329"
+        ],
+        [
+          "5c94cc1dec3f4b3a",
+          "048aa742cc77e813"
+        ],
+        [
+          "de1d91b90383f47b",
+          "2a9877a71d2c8158"
+        ],
+        [
+          "06d7b5d21a89dca2",
+          "e0b4da01b8a88d01"
+        ],
+        [
+          "5948d05ff1eb3ed7",
+          "727ea380057588af"
+        ],
+        [
+          "fae8e968a358b303",
+          "28e0255df8528d3b"
+        ],
+        [
+          "44db369cbba867b2",
+          "dc601a9ed71f5463"
+        ],
+        [
+          "7286f31862b15cc9",
+          "985e97a8c89f7e2c"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/manage.html",
+      "previous": {
+        "gitBlob": "bf6bc9bd25078bbbc445158d6c2823b41846a0e1",
+        "sha256": "ce6dd74bbad8d45e0db389676d786d4090a3a15556a82532c2871eb886440491"
+      },
+      "current": {
+        "gitBlob": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597",
+        "sha256": "84f97df4702896333fe7bffd8676b4e91ae3de20bf8c07d9ee0a9928145a22aa"
+      },
+      "selectedCount": 23,
+      "scope": "Only the access manager script and copy cache versions changed. Reviewed text occurrences are unchanged.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "20e536e5cd0cdd9c2eed0d2b8ddfe58268e26221",
+        "sha256": "a222ded7a719b3e1ee2723ff1dad0cab494f4477a9e7d21aae22943aad195066"
+      },
+      "current": {
+        "gitBlob": "7db6344408b2b9d6d325f783a16e2112ade59e2e",
+        "sha256": "65b50864e66d8494e863189c5ed1a0e0c7eba001094b06c9e4a9732c847837d8"
+      },
+      "selectedCount": 65,
+      "scope": "Rechecked unchanged sink expressions, owners and routes in source order. The scene count label selects singular or plural from the configured total.",
+      "mappedIds": [
+        [
+          "83235cea258efe30",
+          "2733fcdee77a5994"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/manage.html",
+      "previous": {
+        "gitBlob": "e3b3e7e23aa97f06bcd22c21b7c25f3311fec597",
+        "sha256": "84f97df4702896333fe7bffd8676b4e91ae3de20bf8c07d9ee0a9928145a22aa"
+      },
+      "current": {
+        "gitBlob": "4489870cd844537990815a89ff88e49fabe255e9",
+        "sha256": "3626925c6ae34d9dbc52a3de904c10b9ed9412ebf9d30b5fba3bbe35f874160f"
+      },
+      "selectedCount": 23,
+      "scope": "Rechecked access list refresh, stale-state recovery and unchanged consumers. Existing list remains visible and revocation is disabled until refresh succeeds.",
+      "mappedIds": [
+        [
+          "0cd39141c759aedb",
+          "94ec6ea334e08ee5"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/manage.js",
+      "previous": {
+        "gitBlob": "eeaaf32475496fad9aeac06821c13df8d17cc664",
+        "sha256": "7b9857b03476a67fb69d5a7199ad60e82db5eef89e1bca05cb213a1316308435"
+      },
+      "current": {
+        "gitBlob": "60bbde22c71f56ba0e265f42541473610242f9be",
+        "sha256": "f3c8dfe1bd163d3cd48d61d6005efbfa635b1891942c20ce643fe6b5561b12de"
+      },
+      "selectedCount": 15,
+      "scope": "Rechecked access list refresh, stale-state recovery and unchanged consumers. Existing list remains visible and revocation is disabled until refresh succeeds.",
+      "mappedIds": [
+        [
+          "4b458e884cd0fe8a",
+          "8b852a947a0c9a5c"
+        ],
+        [
+          "481c427ad6a060d7",
+          "73d9283aabc7786b"
+        ],
+        [
+          "7843539bb26e4dfa",
+          "8a8bbec10feb0bd6"
+        ],
+        [
+          "3ea249ebfdbdc421",
+          "914292af9363e9b8"
+        ],
+        [
+          "50df5654ec2f33ce",
+          "119fe32a8ff755e2"
+        ],
+        [
+          "63ffe5136266f329",
+          "19bc1c2eeea8aa14"
+        ],
+        [
+          "048aa742cc77e813",
+          "5d6be83e564d2b7c"
+        ],
+        [
+          "2a9877a71d2c8158",
+          "c702a602d1998dc2"
+        ],
+        [
+          "e0b4da01b8a88d01",
+          "5644051414f4d7ba"
+        ],
+        [
+          "727ea380057588af",
+          "f167f4c91c61f19c"
+        ],
+        [
+          "28e0255df8528d3b",
+          "5843ec4095119d4a"
+        ],
+        [
+          "dc601a9ed71f5463",
+          "3d94b4fc0abeb1df"
+        ],
+        [
+          "985e97a8c89f7e2c",
+          "c9a2011c7a705fc0"
+        ]
+      ]
+    },
+    {
+      "source": "app/admin/admin.js",
+      "previous": {
+        "gitBlob": "e734564dfc48e9190774092dc4dc5b48819121a9",
+        "sha256": "9b31c16bfd6c16401b8bf7e7d5e501f58679861893501513a5b16b8a22f669ad"
+      },
+      "current": {
+        "gitBlob": "03183690bea180aa56d4e393c83b37a1fa6addee",
+        "sha256": "510f46b68cdde1f253c030bc233a782e44dd9d20c6527435dca69e97660ab111"
+      },
+      "selectedCount": 8,
+      "scope": "Valores iniciais usam o catálogo; rótulos autorais permanecem intactos.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "7db6344408b2b9d6d325f783a16e2112ade59e2e",
+        "sha256": "65b50864e66d8494e863189c5ed1a0e0c7eba001094b06c9e4a9732c847837d8"
+      },
+      "current": {
+        "gitBlob": "eca910cc6924939325d9b772bd5595f400ea4365",
+        "sha256": "bbd5ffde7319de925897d7dd98c0f8dda9d714e286b363bdbf0372433c80b2ab"
+      },
+      "selectedCount": 65,
+      "scope": "Conferidos os destinos, proprietários e rotas em ordem de origem. Os textos de contagem e dependência usam rótulos invariáveis; a versão de cache não altera a estrutura da página.",
+      "mappedIds": [
+        [
+          "946cdaee2a2cdeac",
+          "946cdaee2a2cdeac"
+        ],
+        [
+          "74408301be7ae582",
+          "74408301be7ae582"
+        ],
+        [
+          "9d663e3db8de55c1",
+          "9d663e3db8de55c1"
+        ],
+        [
+          "f54d957b0d57a950",
+          "f54d957b0d57a950"
+        ],
+        [
+          "98179b45d24f407c",
+          "98179b45d24f407c"
+        ],
+        [
+          "2154c5da986226f6",
+          "2154c5da986226f6"
+        ],
+        [
+          "650759ade46d5f71",
+          "650759ade46d5f71"
+        ],
+        [
+          "69313a5b7a7ca498",
+          "69313a5b7a7ca498"
+        ],
+        [
+          "a8698879e2f95eb6",
+          "a8698879e2f95eb6"
+        ],
+        [
+          "5c12baa1e23e97cb",
+          "5c12baa1e23e97cb"
+        ],
+        [
+          "acfee075bd630752",
+          "acfee075bd630752"
+        ],
+        [
+          "6866f78fbda41c6c",
+          "6866f78fbda41c6c"
+        ],
+        [
+          "3060327ed792dc9e",
+          "3060327ed792dc9e"
+        ],
+        [
+          "bbf3d1d9cd20bc4d",
+          "bbf3d1d9cd20bc4d"
+        ],
+        [
+          "05061c946eefcc84",
+          "05061c946eefcc84"
+        ],
+        [
+          "21be9c1d5bb2386f",
+          "21be9c1d5bb2386f"
+        ],
+        [
+          "8ea37a517afd089e",
+          "8ea37a517afd089e"
+        ],
+        [
+          "cd6f37f23372720c",
+          "cd6f37f23372720c"
+        ],
+        [
+          "d4388c3d2848b65b",
+          "d4388c3d2848b65b"
+        ],
+        [
+          "fbe53cb807d95204",
+          "fbe53cb807d95204"
+        ],
+        [
+          "73d9ed7283c4db20",
+          "73d9ed7283c4db20"
+        ],
+        [
+          "1e06fe1f04700cda",
+          "1e06fe1f04700cda"
+        ],
+        [
+          "6ed4a21ee0fb6e7c",
+          "6ed4a21ee0fb6e7c"
+        ],
+        [
+          "e32a4d0aa56df408",
+          "e32a4d0aa56df408"
+        ],
+        [
+          "46236e8a5596ed49",
+          "46236e8a5596ed49"
+        ],
+        [
+          "eb5d27117cde542b",
+          "eb5d27117cde542b"
+        ],
+        [
+          "17df91f8ce1fa1ad",
+          "17df91f8ce1fa1ad"
+        ],
+        [
+          "18b47c82dcbab577",
+          "18b47c82dcbab577"
+        ],
+        [
+          "5544e7b73c6d6aee",
+          "5544e7b73c6d6aee"
+        ],
+        [
+          "744ba04b3d95b723",
+          "744ba04b3d95b723"
+        ],
+        [
+          "2733fcdee77a5994",
+          "2733fcdee77a5994"
+        ],
+        [
+          "75eb03ebc9a9e4a9",
+          "75eb03ebc9a9e4a9"
+        ],
+        [
+          "6ce65b4081f9ab3b",
+          "6ce65b4081f9ab3b"
+        ],
+        [
+          "b1adfbf473a796f9",
+          "b1adfbf473a796f9"
+        ],
+        [
+          "82ea5ca2d076107a",
+          "82ea5ca2d076107a"
+        ],
+        [
+          "0a96037cfd136bd9",
+          "0a96037cfd136bd9"
+        ],
+        [
+          "53b95a8bceb20031",
+          "53b95a8bceb20031"
+        ],
+        [
+          "49b0a2bd8281b341",
+          "49b0a2bd8281b341"
+        ],
+        [
+          "45021e89c0c1e8c3",
+          "45021e89c0c1e8c3"
+        ],
+        [
+          "0093336311c04ee3",
+          "0093336311c04ee3"
+        ],
+        [
+          "4fd1989cad629426",
+          "4fd1989cad629426"
+        ],
+        [
+          "d8f6fde234206278",
+          "d8f6fde234206278"
+        ],
+        [
+          "b9ee161a3a96ed19",
+          "b9ee161a3a96ed19"
+        ],
+        [
+          "6d5cd4c3e48723c3",
+          "6d5cd4c3e48723c3"
+        ],
+        [
+          "9423b23a15bed56c",
+          "9423b23a15bed56c"
+        ],
+        [
+          "480ab66a76985903",
+          "480ab66a76985903"
+        ],
+        [
+          "001f8fbd43b771e9",
+          "001f8fbd43b771e9"
+        ],
+        [
+          "ff809889df7d6430",
+          "ff809889df7d6430"
+        ],
+        [
+          "d988b9fb7fab2a3f",
+          "d988b9fb7fab2a3f"
+        ],
+        [
+          "e39f527a02301a80",
+          "e39f527a02301a80"
+        ],
+        [
+          "a08dcd9d45a45693",
+          "a08dcd9d45a45693"
+        ],
+        [
+          "60804b3bae4ca359",
+          "60804b3bae4ca359"
+        ],
+        [
+          "89d35b8e3509dc3c",
+          "89d35b8e3509dc3c"
+        ],
+        [
+          "f2d937179f0a394d",
+          "f2d937179f0a394d"
+        ],
+        [
+          "fecc8f8de44210f7",
+          "fecc8f8de44210f7"
+        ],
+        [
+          "e30b396415a69377",
+          "e30b396415a69377"
+        ],
+        [
+          "1ec1d207bfd37f20",
+          "1ec1d207bfd37f20"
+        ],
+        [
+          "bf8321fc9d97ad81",
+          "bf8321fc9d97ad81"
+        ],
+        [
+          "99991b385af744fa",
+          "99991b385af744fa"
+        ],
+        [
+          "85c9e5b339aa5b1e",
+          "85c9e5b339aa5b1e"
+        ],
+        [
+          "bf5eb5dba0b2bb25",
+          "bf5eb5dba0b2bb25"
+        ],
+        [
+          "4791c91963753367",
+          "4791c91963753367"
+        ],
+        [
+          "3a5dc58eebb5fe6f",
+          "3a5dc58eebb5fe6f"
+        ],
+        [
+          "e7debbf9381fd3d4",
+          "e7debbf9381fd3d4"
+        ],
+        [
+          "5bc05a32dd4d43aa",
+          "5bc05a32dd4d43aa"
+        ]
+      ]
+    },
+    {
+      "source": "app/access/index.html",
+      "previous": {
+        "gitBlob": "386fadd489304051de501a8e327ca6f371fa7b0d",
+        "sha256": "cb037ca0c61bdad15f88009a0a74fc7f9099441656a40a4c50e921e09637796b"
+      },
+      "current": {
+        "gitBlob": "855da0f671d6176b7a209645ea30b2b2b55efec5",
+        "sha256": "36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501"
+      },
+      "selectedCount": 15,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/access/manage.html",
+      "previous": {
+        "gitBlob": "4489870cd844537990815a89ff88e49fabe255e9",
+        "sha256": "3626925c6ae34d9dbc52a3de904c10b9ed9412ebf9d30b5fba3bbe35f874160f"
+      },
+      "current": {
+        "gitBlob": "eb8a42f3a2904025af7fe386209b381f65249736",
+        "sha256": "ce5e954041e9c46cc60dda1f8f3843afaf56361bb6576a39060241612e806262"
+      },
+      "selectedCount": 23,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/admin.html",
+      "previous": {
+        "gitBlob": "e33d6b8df5a7de6ae062c1159ff11d4bc3891532",
+        "sha256": "c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"
+      },
+      "current": {
+        "gitBlob": "cc56b234141a2b556d2a7b42db6f7de2493fdd88",
+        "sha256": "3fb22f7e7e9f12ecd593c1fad7fb2b06099eb92b940a217534aa48084684409a"
+      },
+      "selectedCount": 17,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    },
+    {
+      "source": "app/config/index.html",
+      "previous": {
+        "gitBlob": "eca910cc6924939325d9b772bd5595f400ea4365",
+        "sha256": "bbd5ffde7319de925897d7dd98c0f8dda9d714e286b363bdbf0372433c80b2ab"
+      },
+      "current": {
+        "gitBlob": "5ab47fea47e49ad9ec5f35aef42565f2a235c6c8",
+        "sha256": "a06a503cc80ac726ec79d7efff4c7c3930449598ab28a4c27fec12353e534977"
+      },
+      "selectedCount": 65,
+      "scope": "Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.",
+      "mappedIds": []
+    }
+  ,
+    {"source":"app/config/index.html","previous":{"gitBlob":"5ab47fea47e49ad9ec5f35aef42565f2a235c6c8","sha256":"a06a503cc80ac726ec79d7efff4c7c3930449598ab28a4c27fec12353e534977"},"current":{"gitBlob":"853e555c4a10603ad1fb4876dbc64fd896f6579b","sha256":"ea8f927edd43c24ddf3681f8e01eb4f12c4e800d5a177a011f4510cf25554c1e"},"selectedCount":65,"scope":"Exact ordered sink, expression, owner and route identities revalidated after startup fail-closed guard; interface copy unchanged.","mappedIds":[["946cdaee2a2cdeac","946cdaee2a2cdeac"],["74408301be7ae582","74408301be7ae582"],["9d663e3db8de55c1","9d663e3db8de55c1"],["f54d957b0d57a950","f54d957b0d57a950"],["98179b45d24f407c","98179b45d24f407c"],["2154c5da986226f6","2154c5da986226f6"],["650759ade46d5f71","650759ade46d5f71"],["69313a5b7a7ca498","69313a5b7a7ca498"],["a8698879e2f95eb6","a8698879e2f95eb6"],["5c12baa1e23e97cb","5c12baa1e23e97cb"],["acfee075bd630752","acfee075bd630752"],["6866f78fbda41c6c","6866f78fbda41c6c"],["3060327ed792dc9e","3060327ed792dc9e"],["bbf3d1d9cd20bc4d","bbf3d1d9cd20bc4d"],["05061c946eefcc84","05061c946eefcc84"],["21be9c1d5bb2386f","21be9c1d5bb2386f"],["8ea37a517afd089e","8ea37a517afd089e"],["cd6f37f23372720c","cd6f37f23372720c"],["d4388c3d2848b65b","d4388c3d2848b65b"],["fbe53cb807d95204","fbe53cb807d95204"],["73d9ed7283c4db20","73d9ed7283c4db20"],["1e06fe1f04700cda","1e06fe1f04700cda"],["6ed4a21ee0fb6e7c","6ed4a21ee0fb6e7c"],["e32a4d0aa56df408","e32a4d0aa56df408"],["46236e8a5596ed49","46236e8a5596ed49"],["eb5d27117cde542b","eb5d27117cde542b"],["17df91f8ce1fa1ad","17df91f8ce1fa1ad"],["18b47c82dcbab577","18b47c82dcbab577"],["5544e7b73c6d6aee","5544e7b73c6d6aee"],["744ba04b3d95b723","744ba04b3d95b723"],["2733fcdee77a5994","2733fcdee77a5994"],["75eb03ebc9a9e4a9","75eb03ebc9a9e4a9"],["6ce65b4081f9ab3b","6ce65b4081f9ab3b"],["b1adfbf473a796f9","b1adfbf473a796f9"],["82ea5ca2d076107a","82ea5ca2d076107a"],["0a96037cfd136bd9","0a96037cfd136bd9"],["53b95a8bceb20031","53b95a8bceb20031"],["49b0a2bd8281b341","49b0a2bd8281b341"],["45021e89c0c1e8c3","45021e89c0c1e8c3"],["0093336311c04ee3","0093336311c04ee3"],["4fd1989cad629426","4fd1989cad629426"],["d8f6fde234206278","d8f6fde234206278"],["b9ee161a3a96ed19","b9ee161a3a96ed19"],["6d5cd4c3e48723c3","6d5cd4c3e48723c3"],["9423b23a15bed56c","9423b23a15bed56c"],["480ab66a76985903","480ab66a76985903"],["001f8fbd43b771e9","001f8fbd43b771e9"],["ff809889df7d6430","ff809889df7d6430"],["d988b9fb7fab2a3f","d988b9fb7fab2a3f"],["e39f527a02301a80","e39f527a02301a80"],["a08dcd9d45a45693","a08dcd9d45a45693"],["60804b3bae4ca359","60804b3bae4ca359"],["89d35b8e3509dc3c","89d35b8e3509dc3c"],["f2d937179f0a394d","f2d937179f0a394d"],["fecc8f8de44210f7","fecc8f8de44210f7"],["e30b396415a69377","e30b396415a69377"],["1ec1d207bfd37f20","1ec1d207bfd37f20"],["bf8321fc9d97ad81","bf8321fc9d97ad81"],["99991b385af744fa","99991b385af744fa"],["85c9e5b339aa5b1e","85c9e5b339aa5b1e"],["bf5eb5dba0b2bb25","bf5eb5dba0b2bb25"],["4791c91963753367","4791c91963753367"],["3a5dc58eebb5fe6f","3a5dc58eebb5fe6f"],["e7debbf9381fd3d4","e7debbf9381fd3d4"],["5bc05a32dd4d43aa","5bc05a32dd4d43aa"]]}
+  ,{"source":"app/access/manage.js","previous":{"gitBlob":"60bbde22c71f56ba0e265f42541473610242f9be","sha256":"f3c8dfe1bd163d3cd48d61d6005efbfa635b1891942c20ce643fe6b5561b12de"},"current":{"gitBlob":"861242ebba68f568210f6e7848b569fdf9fd0cc5","sha256":"2102dd7ee1e2bec908de8a845a4a813ddee0dfc916a7202e707ca736ffd88f67"},"selectedCount":15,"scope":"Access response validation and cache identity changed. Exact ordered sink expressions, owners and routes are unchanged."},{"source":"app/access/manage.html","previous":{"gitBlob":"eb8a42f3a2904025af7fe386209b381f65249736","sha256":"ce5e954041e9c46cc60dda1f8f3843afaf56361bb6576a39060241612e806262"},"current":{"gitBlob":"6028ded2b00d8c001d10b82368d5d3c6bec640e7","sha256":"0ec8bcd44acd61d12aa3395b98f40f3adf96ec75936f6dba1916dd50359fcceb"},"selectedCount":23,"scope":"Access response validation and cache identity changed. Exact ordered sink expressions, owners and routes are unchanged."},
+    {"source":"app/access/access.js","previous":{"gitBlob":"05c2051af0ee33d52a1b54af7407dae736e3cee2","sha256":"ffba1056aa8b599f3878b2d9697e212cbbf30fe964b21167527453fd77e4ffaf"},"current":{"gitBlob":"a16c0bf50b606aeb614f4581315a192c10327bca","sha256":"5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"},"selectedCount":6,"scope":"Access redemption requires boolean success. Cache key and response guard preserve reviewed UI sink expressions and locations."},
+    {"source":"app/access/index.html","previous":{"gitBlob":"855da0f671d6176b7a209645ea30b2b2b55efec5","sha256":"36554cd9d14fb2a05de8f22ac2105dd4b1f397d0df9ed4379a4ed9df81895501"},"current":{"gitBlob":"f5b14401b499a261362411f332ff92b4fa7eebf3","sha256":"9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b"},"selectedCount":15,"scope":"Access redemption requires boolean success. Cache key and response guard preserve reviewed UI sink expressions and locations."},
+    {"source":"app/config/index.html","previous":{"gitBlob":"853e555c4a10603ad1fb4876dbc64fd896f6579b","sha256":"ea8f927edd43c24ddf3681f8e01eb4f12c4e800d5a177a011f4510cf25554c1e"},"current":{"gitBlob":"330ec3dd92c25e7968a28211bbe87d59faf6d1f8","sha256":"47201eb5a16f7922080dab2657065dba5e017e04b50d4931c836f557213633a7"},"selectedCount":65,"scope":"Static commercial controls bind catalog identities. Existing copy bindings retain their semantics; exact occurrences and new data-backed outputs were reviewed."},
+    {"source":"app/config/static-copy.js","previous":{"gitBlob":"52156505c3a7806a19b9a233424d9af359c83f33","sha256":"cb51ff3eb708e7cdf1606e270cb61c5d64e68828a07c286c5ac3462effe8bc86"},"current":{"gitBlob":"c79538f820144cc818125fdff6e0502c8571a14e","sha256":"e3159ee544e02e2ff3ec5bb405cbbb4756396a8547643d1a1b6903661fc4e9df"},"selectedCount":4,"scope":"Static commercial controls bind catalog identities. Existing copy bindings retain their semantics; exact occurrences and new data-backed outputs were reviewed."}
+  ],
+  "revisionProvenance": {"previousSource":{"gitBlob":"7a5d2a0347d18f2bf3b03d3e54249f5400dbf49e","sha256":"072ccece27da09f4ae1505d0266e7ccb5c17cade284c2361d2608ca9c355413e"},"method":"Exact unchanged source-line and sink expression mapping; original review remains pinned above.","mappedIds":[["70f666456fab7344","45e4bac0fb62688f"],["129f339030361ab1","525f5acb55adf321"],["2bea26aaf6503c9e","2a54540ec543504d"],["43d5a072bb74d9c1","e66821513fd4629e"],["19906b27654fd009","8110c94344caf823"],["6e75a32c477e465b","e6c7ed5e2a26b58c"]],"retired":[{"id":"f4189ec83293ca1a","reason":"Removed association with shared status; replaced by field-specific error description.","previousDisposition":{"classification":"identifier-or-reference","state":"reviewed","rationale":"An internal element relationship or attribute reference. Preserve the exact identifier. Consumer in app/admin/admin.js."}}]}
+}

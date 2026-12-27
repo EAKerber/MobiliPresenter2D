@@ -1,0 +1,1481 @@
+{
+  "schema": "ARC13PublicCopyAuthorityReview/1",
+  "reviewedAt": "2026-12-22",
+  "scope": "Catalog-authored occurrences in compiled public pages only. Unmapped page literals, shared fragments and runtime copy remain outside this review.",
+  "accessibilitySinks": [
+    "attribute:alt",
+    "attribute:aria-label",
+    "attribute:title"
+  ],
+  "editorialSinks": [
+    "meta:description",
+    "text:title"
+  ],
+  "decisions": {
+    "/actions/exploreEnvironments": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "ab00c895a6f9a5323fed9becf9930d6e338a4ebc1e85fa560ab1f8e392cf7c89"
+    },
+    "/brand/homeLinkAriaLabel": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible brand name owned by the shared catalog.",
+      "valueSha256": "84c00430e795c77016fe666b8445ccf9938b06f597579d77016b7b17f1688844"
+    },
+    "/brand/logoAlt": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible brand name owned by the shared catalog.",
+      "valueSha256": "5fc72d6192669931e5c77d74565403b854c83c083a453d46353640f3802c7218"
+    },
+    "/comparison/cards/modular": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5fc72d6192669931e5c77d74565403b854c83c083a453d46353640f3802c7218"
+    },
+    "/comparison/cards/readyMade": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5487988493b09c4abdf83912600d78a4c022f8537bfdaeceb78b180d71de1295"
+    },
+    "/comparison/cards/traditional": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "bb398c760e082b676a993d9dc7cf509b55f8de2ffc1a9e5b933bec1a78e7bb88"
+    },
+    "/comparison/details/modular/adaptation": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ed799f6c6b8cd29579791f18ffdf7f14ddcc5e3004921198f9a07f666ac738da"
+    },
+    "/comparison/details/modular/cost": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "a7c3d262f9225860d7c3df305c871ae5f915a35c387ca6cad797c9cb86e99b74"
+    },
+    "/comparison/details/modular/personalization": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "328814cce90e92bbeca33eafaf6ce621d9416c2693672492b5c592b604ca7712"
+    },
+    "/comparison/details/modular/production": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6b44a4c5477c6bbda9ea59ba543addfaf47792be8f6b054236b5f7f3d9bc1e78"
+    },
+    "/comparison/details/modular/quality": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b1bb6a40575b5402f3f8aa1ecbf406228867e6ae9c36e8435eeaacb0aad9ebd5"
+    },
+    "/comparison/details/modular/stagedPurchase": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "89488fcd154bf0ca868ba12d3dbb43ff05128eda18090eb5e3f94bd5fcd571f2"
+    },
+    "/comparison/details/readyMade/adaptation": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f249aa5007bd99b536dbfd3f83ef4880d1d73bcc2739977d445167a466050a83"
+    },
+    "/comparison/details/readyMade/cost": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e16c1d0f6a0f8fdf1073138a824fb7acd52e26da925bf4d30555d5bd3b2fec26"
+    },
+    "/comparison/details/readyMade/personalization": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "64f167dd8de7ee2c56b8c2c026075d919c99fbb6bfb08a335917c4ec5c595425"
+    },
+    "/comparison/details/readyMade/production": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "994f01c31a09a1d373fccef3e38993de39c34f817ac56c5c6adee22cc5fe385b"
+    },
+    "/comparison/details/readyMade/quality": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "34ebce0adb63824e2cd7218a7895cf94b7685e4a302eb01a4656954d7db0aaf2"
+    },
+    "/comparison/details/readyMade/stagedPurchase": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b812812cc32e02af9eecc5d0da45cacc491be6fc14cc7e44d79ae52dbcce499f"
+    },
+    "/comparison/details/traditional/adaptation": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "87a101feea6120820c7cc3a37c560d4fb26a51a18f2d9cdd2840d01f89fd54e6"
+    },
+    "/comparison/details/traditional/cost": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "9959c513c91a6e465164de492367aabc6995595e1308f0980fc28b87fea9df2b"
+    },
+    "/comparison/details/traditional/personalization": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0453570be59e85651368cb13f7a65bf5415c6e9898a85372ae8c23c06e8a3f37"
+    },
+    "/comparison/details/traditional/production": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3abd8b5f4123a9b46b3c30eb55e6397099c30aeca81804165b00e71517045c6b"
+    },
+    "/comparison/details/traditional/quality": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "cefa93f1ba5aeb3c69b17a0c737b9da7ec3b1dfaa801c196572a78eb0b96a6d2"
+    },
+    "/comparison/details/traditional/stagedPurchase": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "62c56968a6bd3ea0d9961c7507e6ba46b6c1744574a825a5165474a644bddea6"
+    },
+    "/comparison/labels/adaptation": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "612d7d6edf60f8a53ebff60923c4ab29fb12fc170ae1c4930faf433d548694aa"
+    },
+    "/comparison/labels/cost": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e8f32ad0da261f2717d023618df9e1a90e7c0418461b63839bc9ee737579043b"
+    },
+    "/comparison/labels/personalization": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "260105d8747bfea7d2f881213145e5e82c30951e68b36001b32906f6243b2b6c"
+    },
+    "/comparison/labels/production": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f51b877f868921fa13ab860597c49e087637e3f4b17b77f1b0d67d64e1fcfbe4"
+    },
+    "/comparison/labels/quality": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d03568081f53bd53d5e5b9ec29a352c91599f6a9b10c81ad7b51630a08f4cf4d"
+    },
+    "/comparison/labels/stagedPurchase": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f7ea06cca66765648f06d595984527fe276c30bbcbe4733b02fd552151588789"
+    },
+    "/footer/homeLink": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "d0f6cd3403aad1d7af806fc02fa1a811d5eecd442fad6bb10a603c1ba1c528c2"
+    },
+    "/footer/tagline": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7160e7b993bf9e9876ff95f381c927eee845013655b83394eeffb13e032810bc"
+    },
+    "/home/benefits/miniLabel": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "aefe4c00dea6f4284328e719aa5303001c9c17b8d2e8fe72cf1d7447db0434ab"
+    },
+    "/home/benefits/stripLabel": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "f7824b7e4e0f120313bf6d705d78c5bc695ccc4a6a4fbbbc37255c0283876f8d"
+    },
+    "/home/environments/carousel/next": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "f84a429130e484eff92cba441b526692fd8a15607af9c8bc4e724011ce56d890"
+    },
+    "/home/environments/carousel/page": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "e515b8d9fed27abcc7065366b3df0edc342c94fdfe88896c4ca8a48f3a3f6e9d"
+    },
+    "/home/environments/carousel/previous": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "149195bc948e938a760b8d97d2afaf260f81d19825d72077591f6e96e19fef60"
+    },
+    "/home/environments/eyebrow": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5043e38d661a435ce102d57e8c1a3f1bc346d3483564d59bde9aa7a8bccb8af1"
+    },
+    "/home/environments/heading": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "db08c33d14203aa5c9d7457a9dc12142ae3438b3753429486203ef4659e33dae"
+    },
+    "/home/footer/environmentsLink": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "f86446dd7c21fa6258bf336dbb451f3853986871b19082769d1402c5b9f5907d"
+    },
+    "/home/hero/aboutLink": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "5eaf2a83d614e23b3c2dbf95a5d8a743bb5a34d226a30b5c8118af0549436cfc"
+    },
+    "/home/hero/artworkAlt": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "95ef819ef8f7e17f3bfe620b1259a129c0c7cdb14fdcf28ea538e4ee8b54bf9c"
+    },
+    "/home/hero/description": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b05e2f97ec62552f20e2d9e44c8fa521c390f5d926276871659eafe5d68ebeef"
+    },
+    "/home/hero/eyebrow": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5fc72d6192669931e5c77d74565403b854c83c083a453d46353640f3802c7218"
+    },
+    "/home/hero/heading/assemble": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ee02b1e4b23bf6ec240aa6b0c5367d3492669ea67d4cc8c9d13545699f9f9570"
+    },
+    "/home/hero/heading/choose": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6a91a616efe4e6b835d1bc0dd8aa0933e6c9397b49ebbceac080f15f77fc18ba"
+    },
+    "/home/hero/heading/enjoy": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7c3b6f3872206274b367113896776afbb1f7f28f2c63e7cf106dede6d14aa7cb"
+    },
+    "/home/hero/lead": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "bb276a061a55851894f284e8ebfa743ecb5f603513ddbb049c4edd408b762596"
+    },
+    "/home/hero/video/groupLabel": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "6386ce63bfc2324d76147f41eb36928cc39734eca4996f7fb991ecd700c796fc"
+    },
+    "/home/hero/video/playLabel": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "90cee27ced97ab3120bbb501d78399a3f19baf9351d8d6522d6ddfab6933aebe"
+    },
+    "/home/story/action": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "d4f04b4fb6e4dca6b72de91e6e107fd6b7cc1b6e778dbf3788d98c534e1464cb"
+    },
+    "/home/story/description": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "668ed3a00f6080e68cfd4e0773fe7ab809bad427ab183b48d2cccfd1a34467ee"
+    },
+    "/home/story/eyebrow": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "830128c04ca16277bad538d9a97f5c3880a13970c843d3d60e350ff2c2e69255"
+    },
+    "/home/story/heading": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "c59c5b92064c4861f8f7d2dd0d751d11b6deab1bc05a8077b9c64c283a1fbb5a"
+    },
+    "/navigation/about": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "39482658041ddbdac1a6c52cc828d375d99036625f2c9977c6cd2b4a24db97a2"
+    },
+    "/navigation/contact": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "5057b0139947e13d731b438a40fcf96a8fecba4ae2cc370f264795793cb45058"
+    },
+    "/navigation/contactAriaLabel": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "df0c8fce6bd88cd6cc422f68c9294c439b48e36a476d007e3a1f75f757875db5"
+    },
+    "/navigation/environments": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "813857f51538a988b6dac40d5971deb031f2577d9a7618c01fdb60297b8f1d96"
+    },
+    "/navigation/howItWorks": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "27b9e25ceb6488d12b3c46393eda1a88e98cb370285614617fabc185bfd56d49"
+    },
+    "/navigation/menu/open": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "aa18d0fddc7ac9e8628ea97c345c20dcc098cf4cc6340f646ca73398c0b40513"
+    },
+    "/navigation/primaryLabel": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "ed159cb36fe9f235a2e515b04ef2493e9883ec2477333142bf65a0f457f7a958"
+    },
+    "/publicPages/about/description": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e6e9fe8f30f7434cc5ba5141a43a78fa72faeb340090c91c003b7463c442ed6b"
+    },
+    "/publicPages/about/editorial/aPularParaOConteudo": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "c2c21279fc6549cea1d03f3d0ec6d1f59d73a059ae8f5b172a3d21d41833cc76"
+    },
+    "/publicPages/about/editorial/aVejaComoFunciona": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "6d29fb4c0ce472cdd87420d5e21ed2f5e8919021d2e5910c64354cb9cc5c367e"
+    },
+    "/publicPages/about/editorial/h1UmaVidaInteiraDeMarcenaria": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3c05b076713445f9259ddc5e9daaccbffde9235accbde743f0616c3bb55e388e"
+    },
+    "/publicPages/about/editorial/h2EEJustamenteDessaExperiencia": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "76ea07a584971d682b48af2e3d069af4d42f1df2aace8553e4e07bd766cd4f89"
+    },
+    "/publicPages/about/editorial/h2ExcelenciaTambemESaberProduzir": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "52eb8af5ec3764ee1bb1cee2d13c7841aa32b5b3fd21912aa1dcd07e96196930"
+    },
+    "/publicPages/about/editorial/h2PrecisaoQueSeRepeteQualidade": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "43897b92170ae0102d7ca622df43a2bb314fe904fba270ad1313b3339f29840c"
+    },
+    "/publicPages/about/editorial/h2UmOficioAprendidoDesdeA": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7bc0dec301b6f28f7d128d53c70fe9e8eb42d03c190eae3c3fdd6a10bf89868c"
+    },
+    "/publicPages/about/editorial/pACasaEmModulosNasceu": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2ac8f52766da77d8f99e7e2c6993761f6b1f973d65c371f77e2ec3d53c33bd2e"
+    },
+    "/publicPages/about/editorial/pAfinalProduzirUmMovelCom": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5e7660474591ba6a791fb3f5205942f43059fc46c6551b529923974698c0d605"
+    },
+    "/publicPages/about/editorial/pAoLongoDeSuaCarreira": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ca613d1484d50d0ad2005820123b8ed68bc464819edb414bfc7fd112844bfbec"
+    },
+    "/publicPages/about/editorial/pCasaEmModulosAExperiencia": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3e80228f7a3e9de54a0c4d2c8b745dbfb992483101c042c44698bac3bbff1311"
+    },
+    "/publicPages/about/editorial/pComOPassarDosAnos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "eb4b22fd3cbbf32d254dc3f0ae84447c22f443a294cd31fcd09ac5fe54fb970a"
+    },
+    "/publicPages/about/editorial/pDaExperienciaAInovacao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d8ec08c5acc90e60379e2434ac943a5d6b7da748be9f60e25333db702d565165"
+    },
+    "/publicPages/about/editorial/pEssaHistoriaComecaComVolmir": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b913e7af32998f563004b7be8b7e11f2be0b05d28f18b5fd12a7cffa98c53c28"
+    },
+    "/publicPages/about/editorial/pMasFoiNaProducaoEm": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b847a7627281be65dad34d565d7288d68c725960ef55e41db3cb7f347658aa8c"
+    },
+    "/publicPages/about/editorial/pOVerdadeiroSucessoDessasRealizacoes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "af4de8f93184e7fc96f075ebd22493d80ed691d425f798ccae170ac537483fa3"
+    },
+    "/publicPages/about/editorial/pPorqueAcreditamosQueAInovacao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ad169efcb8338a345692bb7429675ffe0d7a34cce637c21c2eef8b7436d9a969"
+    },
+    "/publicPages/about/editorial/pProducaoEmLargaEscala": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "a481e05929e13ede9a6af949d34d18a69ff9bb366b0d6cb825597fd6f1754ff1"
+    },
+    "/publicPages/about/editorial/pQuemSomos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "39482658041ddbdac1a6c52cc828d375d99036625f2c9977c6cd2b4a24db97a2"
+    },
+    "/publicPages/about/editorial/pTrouxemosParaOMobiliarioResidencial": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2ac4a8322e19d7479cfcaeaca11b42adfd4961554c3310e7ef177cd7b450992c"
+    },
+    "/publicPages/about/editorial/spanApartamentosMobiliados": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "177733e3dfe8d7ecced055c05f0e2c4690c193da4b29904bc636268d7486cf7c"
+    },
+    "/publicPages/about/editorial/spanAsRaizes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ca3fd6cf9ba5630c47ba61d20240aac6c0d6d4034ea0e67e5afd5de65430f8bb"
+    },
+    "/publicPages/about/editorial/spanConhecimentoAplicadoEmCadaEtapa": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3ff27f03a388901125cf88b02187e618a3cbde33a850134ce6ebb54b290a9f11"
+    },
+    "/publicPages/about/editorial/spanEmUmaUnicaOperacao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "be87e4950dbb7f27cccb030b43dcee177910ac8806f8d0c5234276110cd7149d"
+    },
+    "/publicPages/about/editorial/spanExperienciaQueAtravessaGeracoes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "69402f0a1e4241043ab0816ec3f57e7dd414972c90b324c19774277b8f59bf95"
+    },
+    "/publicPages/about/editorial/spanOQueAprendemos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b04f0910779736c385a43de8a6141776a53e545d07c89425f768c0c8f53ce71f"
+    },
+    "/publicPages/about/editorial/strongAProducaoEmEscala": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "cea501f6998c244d321211471dc512852ff40bcb6ae0c1744d06620df7831e56"
+    },
+    "/publicPages/about/editorial/strongDoPrimeiroMovel": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6fde3fd14edb71fffea434450c006eaa13b3ab4ca7864378679f21ffb16f6f50"
+    },
+    "/publicPages/about/productionExperienceLabel": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "1ff84c82bdc55cddd19a455dfc793423adc34c0ff202fdfd697584600506cac2"
+    },
+    "/publicPages/about/title": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d3176e3be420e11eef6b87d0eb65d48663ba3cacac56bf093a4d6a24930c64b3"
+    },
+    "/publicPages/home/description": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7160e7b993bf9e9876ff95f381c927eee845013655b83394eeffb13e032810bc"
+    },
+    "/publicPages/home/editorial/aExplorarACozinha": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "69047cafb80ee31ac666872e17fdb69b60e815b540226075cd4be649e7a5a337"
+    },
+    "/publicPages/home/editorial/iEconomico": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b3b7cd3fde26dbb99145572941245c37eb4e9b2ab844386331c79ce766534db9"
+    },
+    "/publicPages/home/editorial/iInovador": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "eb07b22390421d9ddf94df25b6e8b42a304ecc5d8453bc604be2f168cc21be6f"
+    },
+    "/publicPages/home/editorial/iInteligente": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "4475ad0b57571ae5ca3fc0d2e6148afabb95176949781434aa420eedadd55c02"
+    },
+    "/publicPages/home/editorial/iModerno": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "64fa6f34a8d4670e758a70b6fe46688c92e8f4787702aaf621afabefa063b96b"
+    },
+    "/publicPages/home/editorial/pImagemTemporariamenteIndisponivel": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1cdb87b739b196ad66906ce69654d9c40e45178adb65283587bc7dfe064e9db3"
+    },
+    "/publicPages/home/editorial/pSeuAmbienteDoSeuJeito": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "4bb5c83fd58aaeab71364ab4f079cc9cbb22b188ebc28f99b8ec5f058198fe83"
+    },
+    "/publicPages/home/editorial/pVisualizacaoEmBreve": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f311e7d453cd2cfecb48b61a60aa18d65a2bd7baa73e5b55654058c39630216f"
+    },
+    "/publicPages/home/introLabel": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "5fc72d6192669931e5c77d74565403b854c83c083a453d46353640f3802c7218"
+    },
+    "/publicPages/home/introWords": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "29add4284b4bb491fda63840f6b2a6dfbe7aa18df58a9f48ae32079a39570965"
+    },
+    "/publicPages/home/moreInformationLabel": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "f12a67807b0d308b26183f71396f31ba3bef24dd111dca7d0c5a40a916046b4c"
+    },
+    "/publicPages/home/title": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5fc72d6192669931e5c77d74565403b854c83c083a453d46353640f3802c7218"
+    },
+    "/publicPages/howItWorks/description": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d3b5c8762f1dea20c510afb4c7383554e3b6dfd395df92b49998712471269d29"
+    },
+    "/publicPages/howItWorks/editorial/aConhecaOsAmbientes": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "ea0bbd73a6709eddde84bf89b86c9e1804c1089c1c26ca355b4d97bfca2b1f15"
+    },
+    "/publicPages/howItWorks/editorial/aVejaComoFunciona": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "6d29fb4c0ce472cdd87420d5e21ed2f5e8919021d2e5910c64354cb9cc5c367e"
+    },
+    "/publicPages/howItWorks/editorial/emSobMedida": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ce845f6909df091b9ec654be262d63a1eef1e73c86f78b957872530684c12800"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionArmario": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ff41dff22e34e172267b41d3b9cbdf13d68c5dd5d552455ec7cc86c8e51a2de0"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionCoresEAcabamentos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7baf8b3a6f4bf95132f4cc5abe0c5d9beea6caebb971fd5b9ef564ff689dce0b"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionEsquemaConceitualDeEstudoDo": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0b72efd7af1219828dd87cd7e1c5225a796c01fa421044b6f637b9a7449f07e9"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionModuloAereo": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "791df080936de65fb6c64b51215152107c8e75c72f1d3d10c9ee12594dc96d54"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionModuloInferior": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d25b8f7a8388a5ca31fea824b7647f8543a18b5fa7856236173c88a25951d7d2"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionPuxadoresLineares": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "cc33be8359cf7b3d043680da7b917ad53f96de6de06b9e9c58da23dc213183ec"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionPuxadoresTipoBotao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d99d72526aca3432ff8439bdb20cdf6e5c7228b4c5eb3a6582bda0a8ec0ed529"
+    },
+    "/publicPages/howItWorks/editorial/figcaptionTorre": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "65d0c674e170ab6d05a24190cd5c25bbe6196d0d958e132409dc06bc42cf0961"
+    },
+    "/publicPages/howItWorks/editorial/h1AEvolucaoDoMovel": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3e0d523fc70916c44bd36e2744e133ac95d928c90a6b9dc18288f5d3f9292836"
+    },
+    "/publicPages/howItWorks/editorial/h2AcabamentosEDetalhesDoSeu": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "953151791640eb34db32b6d20a1d7155312f03c0e7bce4cd37d097a0e00b2153"
+    },
+    "/publicPages/howItWorks/editorial/h2ComecePeloQueVocePrecisa": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "c97881000bf1cf10c4294a6991487725ea63374c7da8f7beb6a8ab5673aed492"
+    },
+    "/publicPages/howItWorks/editorial/h2DaEscolhaDoAmbienteA": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "8ef93646e6588d6a6c65640fb7e79b2206888b33257326eafd4c3896c8e415f8"
+    },
+    "/publicPages/howItWorks/editorial/h2EconomiaParaASuaVida": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d5305eb2e6dbc3de0a882348861600036c6a4b62aa4d0f8ac6a579cb462458f3"
+    },
+    "/publicPages/howItWorks/editorial/h2EstudoPrimeiroSolucoesCertasDesde": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1d53e9f863ab32eeaa0d8c09e9cdc39896c6aaa9cf3ccbbb9ed614fea0e269e2"
+    },
+    "/publicPages/howItWorks/editorial/h2LancamentoDesteEmpreendimento": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3d9130907ce61e906ce071efb537460291b639ca62532607de05af26cb91c57b"
+    },
+    "/publicPages/howItWorks/editorial/h2OQueMudaEmCada": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3c0a83faf650980cdedd8fda181fd13ce25499cf77ea776d26371b380c281477"
+    },
+    "/publicPages/howItWorks/editorial/h2OQueSustentaEssaNova": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ca5bb4c678485c4ab4694a2be75835e31057fa0b9a93c867d85add5d653a7085"
+    },
+    "/publicPages/howItWorks/editorial/h2PorQueCustaMenos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "c47ea006a81fb0231b1ad8d3e4051319f4c3e7cc61f22d7232f1d2878d2b035a"
+    },
+    "/publicPages/howItWorks/editorial/h2QualidadeDefinidaEmCadaDetalhe": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "c4bef2f22c1a3beaeee858d0cc8aacbce082ddb305e1e17ec563d8e75b9fcc14"
+    },
+    "/publicPages/howItWorks/editorial/h2UmaBaseModularMuitasComposicoes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "37424e85f32527beb307017eee0eb11d46434889fb20d24fa749e1a76e78d780"
+    },
+    "/publicPages/howItWorks/editorial/h2UmaNovaFormaDePensar": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5c144811d6ce745981ca16c089018a920e890fd835fb5bd933979ac014d1b348"
+    },
+    "/publicPages/howItWorks/editorial/h2UmaNovaFormaDePensar2": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "72aaf2dc8c80b4093c36dc1f0b1088f5d63e9f65e2960b18703bebb11dbd1cd2"
+    },
+    "/publicPages/howItWorks/editorial/h3AEconomiaVemDaOrganizacao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2db895c9d489998404ac19f01523633364b3be3ed85bbf9427085fa5b2dae0b6"
+    },
+    "/publicPages/howItWorks/editorial/h3AproveitamentoDeMaterial": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1907fd97b11adc9078572a6e8227945797b4a415e8b867c0c2dec4b8ae862464"
+    },
+    "/publicPages/howItWorks/editorial/h3CaixariaEPortas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "052762fdcfe71c5ed277063de95e22a1fab4e59355fffd2deb0b4a3bfb118b12"
+    },
+    "/publicPages/howItWorks/editorial/h3CompraEmEscala": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "95888858764bcb869ca9506371dc0b88256016d5a21f95efa4b17558a67f1ab3"
+    },
+    "/publicPages/howItWorks/editorial/h3ComprasColetivas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b64514962c767e5c04ff4096a0dc13d088912510d70088213659a9185e3e9070"
+    },
+    "/publicPages/howItWorks/editorial/h3Corredicas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "59c449d32ce92063bcd9f7c7f08a606ff4f88687ef4931351fa38d9eb2d8d346"
+    },
+    "/publicPages/howItWorks/editorial/h3DefinaAcabamentos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "be52659874183fb03eea5b4fd35b297f800652abe040cb9744d2bdbb34a790ae"
+    },
+    "/publicPages/howItWorks/editorial/h3Dobradicas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2e9d474ee286039b1ed3dcbf4435b62c0a847f1cb411bdb8cce048313a54c3ea"
+    },
+    "/publicPages/howItWorks/editorial/h3EngenhariaJaEstudada": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2bdb115640e781e4ac948782c6475f50c949a1a3f5ffc568060b1b0310990cca"
+    },
+    "/publicPages/howItWorks/editorial/h3EscolhaOAmbiente": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6277a11b89354cf2b55ef019761ebfa5aaa538e4ac9960d528670dab8279dd29"
+    },
+    "/publicPages/howItWorks/editorial/h3EscolhaOsModulos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "9b518e03be7a0e2d752edbb49dddc6dad999ee6f7996efac07af4d87a42274f8"
+    },
+    "/publicPages/howItWorks/editorial/h3FacaAConferenciaTecnica": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b110449f681769b5b055b0214ca7b45c71aaf476825242592f89f6a4c017a3bb"
+    },
+    "/publicPages/howItWorks/editorial/h3Fundos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "8ef643f1c9ad9bd154a338627cd8e9258700bd470c3be93d63105f8f7d8958bb"
+    },
+    "/publicPages/howItWorks/editorial/h3InstalacaoPelaEquipe": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "12f502448fcbb5bd9829c3db0d7ab0f0edf060ced4becc95d1cff4bdd878cd0d"
+    },
+    "/publicPages/howItWorks/editorial/h3MenosRetrabalho": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "311924ac51a999f12a51e33e2572d5ce699469e7725250020d4062087f708a97"
+    },
+    "/publicPages/howItWorks/editorial/h3MonteAComposicao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "62a010bad53bd31d715d72489df887d12e675d0d6e6c4a4717a3155c19742848"
+    },
+    "/publicPages/howItWorks/editorial/h3ProducaoDosModulos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f81e0c8d8f80362816d320e5731c957d6771f0e6d21a81d636fee704983831fa"
+    },
+    "/publicPages/howItWorks/editorial/h3ProducaoPlanejada": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "90d18b6e907c1772b8517fb3f97c3e533fa676ff9d2fa14ee0d383a8c18032cc"
+    },
+    "/publicPages/howItWorks/editorial/h3RetiradaNoPontoDefinido": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "06796342d4a797b6c20bce65b9255214ef30befb11c570f58d9e3bac356679db"
+    },
+    "/publicPages/howItWorks/editorial/h3TudoClaroAntesDaContratacao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ce584aaa677f28fc7b6dc3eee342885abece6b57fac03f1deadd268558c436dd"
+    },
+    "/publicPages/howItWorks/editorial/pACasaEmModulosNasce": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "30afe952d1605416e50597b493e3e774e3d9f2f5fd0cebf774e2613b12e096bd"
+    },
+    "/publicPages/howItWorks/editorial/pAChegadaAUmNovo": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7333ba2b824a6eff1bf1b7418419a80249a3df93f7fee5de9eb0e815e8a28e20"
+    },
+    "/publicPages/howItWorks/editorial/pAConcentracaoDePedidosDurante": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "a6b47396d26fe0241fa79787555c0aa7f1b28cd59a2e01bf08712f8f0b83cfa0"
+    },
+    "/publicPages/howItWorks/editorial/pAConfiguracaoDeCadaModulo": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "130dcffe985314dd650a77e9de02b4efe7509a74497da0671f2f86b49a3a317d"
+    },
+    "/publicPages/howItWorks/editorial/pAConstrucaoCivilEvoluiuOs": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "de6dbd435d4fe0d77b7d798106d26f4b0aa7c9d47482992939cf1b3a27923503"
+    },
+    "/publicPages/howItWorks/editorial/pAEconomiaEstaNaForma": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "cbe781aab4183e151240bb169c10f72def6b0c8bf29b18927d6a784a594acfcf"
+    },
+    "/publicPages/howItWorks/editorial/pAPartirDesseEstudoDesenvolvemos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f21045f819948a2cbe58a48e4a75ddaf184209f1bd710d4095a4a35fda25f473"
+    },
+    "/publicPages/howItWorks/editorial/pASequenciaDeProducaoPrepara": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "121b5f34668bcae9b32fd64f8f857fcd52426124bcc71f2486f96a7e1df30848"
+    },
+    "/publicPages/howItWorks/editorial/pAmortecimentoParaUmFechamentoMais": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e999c4c272878176d79f3d9447cbc30e39dc299700ccecb70abf1efd8c56bfe1"
+    },
+    "/publicPages/howItWorks/editorial/pAnalisamosAsMedidasProporcoesE": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "4a2a5101e13d95619c70bf9dc6f84af1b68738788c9eb4f8c7610223d3de74dd"
+    },
+    "/publicPages/howItWorks/editorial/pAntesDaDecisaoCadaProposta": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b882c242ec08b6093f187e32471d0dc3fc47651b42f80d62eed8f85fbf48991d"
+    },
+    "/publicPages/howItWorks/editorial/pAntesDeVenderQualquerMovel": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b6567b34cc4587b34fc653aa1a3924b508068eddcb8458f9de75aceded846e8c"
+    },
+    "/publicPages/howItWorks/editorial/pAsCaracteristicasVariamConformeProduto": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ccf619630a710f3b4740aed20d0ea434ff999ca61793621d1a4a49c30e0fc5e6"
+    },
+    "/publicPages/howItWorks/editorial/pAsCondicoesAplicaveisConstamNa": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e771524da60adb59d9f073f74cec3617a13630c1e7e5ea880ccc57ac2377bae5"
+    },
+    "/publicPages/howItWorks/editorial/pAsFundacoesDaCasaEm": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0d32077467c5c6e501e2dcdf9be61b1e982d6d260a8558e6d14043b95c4883d8"
+    },
+    "/publicPages/howItWorks/editorial/pAsImagensDestaPaginaSao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "01365d23e9856ca6843043156ec85caee7427588c3f38dfd0e5d4975c2922dd9"
+    },
+    "/publicPages/howItWorks/editorial/pAsPecasSeguemParaFabricacao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ed7bf53c0693f86b0ac145d3f3eb3f982a64da4abb91b01eb6921e5c3df25c7e"
+    },
+    "/publicPages/howItWorks/editorial/pCaixariaEmMdfFundosRevestidos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b01fe0b05ce1d76025f22ace6babb19d183124ad38c2d8e9674751ddc947277a"
+    },
+    "/publicPages/howItWorks/editorial/pCombineAsPecasParaO": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "8d38c4d9cad5bd543b7b91b7b1adf057e798f79a54ca0caada9973c347d6b652"
+    },
+    "/publicPages/howItWorks/editorial/pCombineModulosCoresPadroesE": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "53d9bd0eeebe7cc54706ab531b513342d40675a8f59ee5b26b480b0b52de5752"
+    },
+    "/publicPages/howItWorks/editorial/pComoFunciona": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "27b9e25ceb6488d12b3c46393eda1a88e98cb370285614617fabc185bfd56d49"
+    },
+    "/publicPages/howItWorks/editorial/pComoFuncionaNaPratica": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "bac918842e0e84900192daf436ae022b0960cfd0bb765c82b21a6afb466bca4a"
+    },
+    "/publicPages/howItWorks/editorial/pConhecaAProposta": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2bf6da1243ab6e81460dd011573d554dfec0c32af9c324f1ae4b5f729b0f7b21"
+    },
+    "/publicPages/howItWorks/editorial/pCozinhaSalaQuartoEscritorioOu": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "55ac3318fb817446ecf311d689579321a1142331f6f0c23f126f11bb2bd2ce5b"
+    },
+    "/publicPages/howItWorks/editorial/pDarLiberdadeParaOCliente": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f9fa0a93c0ba24b2df4fad86d832cd22b29d8116cdcaa7f2310cae1c8e134c2c"
+    },
+    "/publicPages/howItWorks/editorial/pDesenvolvemosSolucoesParaAsNecessidades": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e80524e4f47abf3928d5034257faa701d033625fd567a1cf81c51d19e6779ff3"
+    },
+    "/publicPages/howItWorks/editorial/pEconomiaNoProcesso": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ebdb6962c334dcb01fc0af6f7ed513a51f4aa9b7489a5171e41bb7b1b047fb2e"
+    },
+    "/publicPages/howItWorks/editorial/pEficienciaNoProcesso": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "01169086cbe0340ecdb5e7ba30f0ac4d735045ae04edf3e022fb2d94d97750c3"
+    },
+    "/publicPages/howItWorks/editorial/pEntreOsExemplosEstaoModulos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "96798825028b3c3c26888270d88d256d6d96ea9b019941970921e56c7fd220a2"
+    },
+    "/publicPages/howItWorks/editorial/pEquipamentosEspecializadosProducaoEmSerie": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "746c15b1e0527b3b0cec9e31b081392930c96f1fec042ea7bbeba06dd82f5784"
+    },
+    "/publicPages/howItWorks/editorial/pEquipamentosEspecializadosRepetemEncaixesE": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "8dcf03d7bee6a4bbcab6ed3d55b0b0b125eb9e4f1cc2dd3b3fb326e5afb8b68a"
+    },
+    "/publicPages/howItWorks/editorial/pEscolhaEntreAsOpcoesDisponiveis": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1387d67da07dca1b961def85385b9c52e16288ff7d1d0630e65429393b1f5057"
+    },
+    "/publicPages/howItWorks/editorial/pEscolhaNoSeuRitmo": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3e44eea8df509ade64b9007a27653d403422bbeabb6aae0f1e734fc71bb8ea5a"
+    },
+    "/publicPages/howItWorks/editorial/pEscolhasQueDaoPersonalidade": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "9094f8c45e24f855b26bf20b002cddd757947f486836450e54a8a2bd555f3dd8"
+    },
+    "/publicPages/howItWorks/editorial/pFoiTentandoResponderAEssa": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "657255b2c4763972da420b493c5c0733b1d9e878fd4fe93660f2f31dbcd4e25f"
+    },
+    "/publicPages/howItWorks/editorial/pMaisVolumeConcentradoAmpliaO": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "306f5c6a7be2b4786c68a09c1e0bbf05571d2458590716d905751a8ea2b3bccb"
+    },
+    "/publicPages/howItWorks/editorial/pMasParaProporUmaNova": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b07a09cae6336351dbece3298bd63e2cf89062a00528ee1cd2e5115c0bce6460"
+    },
+    "/publicPages/howItWorks/editorial/pMateriaisEComponentes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "143cb76b3861c6fbf1e335e5e630648570b7c26c2c5abb80003ef8af93670631"
+    },
+    "/publicPages/howItWorks/editorial/pMdfDe18MmPara": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2a0d8774a7fbc7c89f6bde64757c6429a46cad0cf5851796ed8dc042ef7fe4c6"
+    },
+    "/publicPages/howItWorks/editorial/pMdfDe6MmCom": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f154bf6da70e73998734b6db63cc65334d46a3c5da320cb9e89a18a159af0f51"
+    },
+    "/publicPages/howItWorks/editorial/pNaMarcenariaIndividualCadaProjeto": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0b3f7e7ae64222dd0270b0cccb16bcc2948653dd3d205aaac734837f130c64c5"
+    },
+    "/publicPages/howItWorks/editorial/pNaoParaCriarSimplesmenteMais": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0dff66233908d08cfbf73080d9ca671299f512d92930cf4ee817a717568a3dee"
+    },
+    "/publicPages/howItWorks/editorial/pNossaOrigem": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "fa2adb0ecdb263f5c576cda8325b8ffa2aa0e81cd509e0d557dcebf7dc4e0283"
+    },
+    "/publicPages/howItWorks/editorial/pORepertorioInternoReuneSolucoes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7f25738f8f8593e885b6e2d206db6a24dc87c8941e5e2788459ffb00136f3bb7"
+    },
+    "/publicPages/howItWorks/editorial/pObservamosPassagensAberturasEA": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "d9abea1e092a684713aac540fa9ea91c637f2b76d4b8a4d870a5534aac2f65fa"
+    },
+    "/publicPages/howItWorks/editorial/pOpcao1": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "839ac7ea743d46aafd4ff55997f1b59ba2144934bb24cc412659ff135e18dab2"
+    },
+    "/publicPages/howItWorks/editorial/pOpcao2": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6dee350cbac81c390346ecf590e88924e8330a19237d30248b3ae81b6e590f53"
+    },
+    "/publicPages/howItWorks/editorial/pOsModulosSaoConferidosE": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "fd7ce75fbfab48d2d1a6412db0eac63c14c897966e085bd5827bbaf2ba9c6992"
+    },
+    "/publicPages/howItWorks/editorial/pPadroesEConferenciasContribuemPara": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7cd6e97685e4ba83e9981cf31040ec8e7da3305f3d460e81bc26f66346c5eaa9"
+    },
+    "/publicPages/howItWorks/editorial/pPadronizadoPorDentroSeuPor": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "918a984dc9bfc3cc52be12c60351f1158bd8207bbacaed36005296beedebc376"
+    },
+    "/publicPages/howItWorks/editorial/pParaQuemPesquisaComparaE": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "dc997e14fcb18c6b730e731b85da21449bd02874ada0cbd0dfec07c0162506ad"
+    },
+    "/publicPages/howItWorks/editorial/pPlanosDeCorteOrganizadosAjudam": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0c263a76f9204716192c9cc7e5d6d5ee1109e931c1b162803ac2b90d49e6250b"
+    },
+    "/publicPages/howItWorks/editorial/pPlanosDeCorteOrganizamAs": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "098a19147e8cddecba2609f93abce84bcef3e8f0a2290c8cf7707c9c97403f29"
+    },
+    "/publicPages/howItWorks/editorial/pPorqueTransparenciaParaNosNao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6e7f6058ed363a4bab3516e8833d6902e6641b2eb0dbdd6bed494b9d6742dea1"
+    },
+    "/publicPages/howItWorks/editorial/pProcessosRepetiveisAjudamAOrganizar": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "493599fcfca991a7373a29cbb4d6d9701139d107ce5de59ad996518e1d7c8bf2"
+    },
+    "/publicPages/howItWorks/editorial/pProduzirMelhorParaCustarMenos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "8e5fcbc89e9dc46710e37943801b7a14e268ed3a537296db92fad33909474dd0"
+    },
+    "/publicPages/howItWorks/editorial/pQualidadeDeMarcenariaInteligenciaDe": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "555e5aacbb469a3a3fbc5722e375c5a717a270d12b860f76c77c2c7d9dacc773"
+    },
+    "/publicPages/howItWorks/editorial/pQualidadeDeMarcenariaInteligenciaDe2": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0f00116c8f47b6ba405a445328ca372dd6e4185c50e87ad34c6bd70c36b58e02"
+    },
+    "/publicPages/howItWorks/editorial/pQualidadeInteligenciaEValoresAcessiveis": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "74e2ba2cda041cba2db808c68cc84c35d0ec76b3a10cf5307c56a91fe8c2ee24"
+    },
+    "/publicPages/howItWorks/editorial/pQuandoChegaOMomentoDe": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "2aaf48dc749bafaee2af9b18c7ebb0229d0f169e7e7a44545711c26529cc7c57"
+    },
+    "/publicPages/howItWorks/editorial/pReviseMedidasECondicoesAntes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1d7ba182bf54718460758929b0701ae24c78ea0a41574a6eb42eb93b42e3c0d2"
+    },
+    "/publicPages/howItWorks/editorial/pSeuEspacoDoSeuJeito": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "32145c4955b77a721e0c2e0d465cd67ad5cc9b77c149d66f59146fe8b616b1b8"
+    },
+    "/publicPages/howItWorks/editorial/pSolucoesBaseNaoPrecisamSer": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "efd4efe747ad8ebe10bb471c53b8f45ed7800f79f2416d44e4f4ab24441c3e57"
+    },
+    "/publicPages/howItWorks/editorial/pSolucoesQueSeCombinam": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "11a0eaa582575ebc0f87aa15138be9f917e609ffd8b3e3fa2add7edf1c6ecca7"
+    },
+    "/publicPages/howItWorks/editorial/pTelescopicasReforcadasEspecificadasParaUso": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f1578a8f1f231e4d7bf91a64dd76276c27355d5864c62db976d0c26fe4b46e22"
+    },
+    "/publicPages/howItWorks/editorial/pTransparenciaEmTodasAsEtapas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f5281cd4bf70001cb6b7880cafde8bb20f3d3064d0ee968d681c02137ff79057"
+    },
+    "/publicPages/howItWorks/editorial/pTresFormasDeAtenderNecessidades": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1927e837d6a47ab82408cc5d0044d2c69b97a30569ce4c00fe3847441add0524"
+    },
+    "/publicPages/howItWorks/editorial/pTudoComecaPeloEmpreendimento": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "dd953ac373af6331885786ab51b1e42ee29fe48b71f772df095802b6670a1b38"
+    },
+    "/publicPages/howItWorks/editorial/pUmCaminhoClaroParaDefinir": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "91bb85ad3e4966fc44bc531d31fda91285d90c11cb710464bdf5fe3e90b91a3e"
+    },
+    "/publicPages/howItWorks/editorial/pUmProjetoPensadoParaO": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6ee65f6b5cdf902d647da9645977abc1f720a62bbb93bca479baa4bbda96e4d4"
+    },
+    "/publicPages/howItWorks/editorial/pUmaBaseComumAtendeDiferentes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "8dde4e12876d3bf89122fe72891c3f5a2b575d218e43ebc27231e1cb7a3ee04c"
+    },
+    "/publicPages/howItWorks/editorial/pUmaEquipeExperienteConfereComponentes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "f28c3241f20e731dc832bef356f14ad1fe7643d7abaa2b32540b237dc389251f"
+    },
+    "/publicPages/howItWorks/editorial/pUmaEquipeTecnicaEspecializadaFaz": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "ba66632cd8eceb1030bd567d3196102b62ec77e5c8c0c93e2ac7e2d03f8e621a"
+    },
+    "/publicPages/howItWorks/editorial/pUmaManeiraQueReuneAquilo": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "48bf3a8246b0aeed06034a3178154888c2972ccba1ebd06e948df65ba43c3d83"
+    },
+    "/publicPages/howItWorks/editorial/pVejaAsSolucoesPrevistasPara": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0f0dd574261e721fa472ab60a54dd1cf222f413a2558cfc809f52497f15680e4"
+    },
+    "/publicPages/howItWorks/editorial/pVoceEntendeOQueEsta": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "0f409a2e4dde25687429a4d2aa32c89e0fddaa33e0ffe4d66d9d08ea7fe5cce9"
+    },
+    "/publicPages/howItWorks/editorial/pVoceEscolheCombinacoesEAcabamentos": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "b94aed3ce03c6297eb8747bc6c614a32d8f74a64716770a970f027f4f750c4d8"
+    },
+    "/publicPages/howItWorks/editorial/smallPadronizarProcessosSemPadronizarPessoas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1039456133968b9e3c40fde277491ee4679356523292218647208c8c84657e66"
+    },
+    "/publicPages/howItWorks/editorial/smallSemLetrasPequenasSemPegadinhas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7048d5d8a9aa834e8ecf944a4070125d82b5a15af01a7181333f9461d7e8cec7"
+    },
+    "/publicPages/howItWorks/editorial/smallUmaIndustriaMaisInteligentePara": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3cb44460dffe6ae7ba36ed822a71d0191afe9c146e247a6ec5aa0037a2345f1b"
+    },
+    "/publicPages/howItWorks/editorial/spanAcrescenteOQueFizerSentido": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7a9565763b665fd971b3ee727ef1b7e9b64c7d2509acad5e90f5346b12490846"
+    },
+    "/publicPages/howItWorks/editorial/spanComecePeloAmbientePrioritario": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "03d444bd1b7bd78262ea560c56f82c9f0656320788344f4e6f38a28fa4ef91ff"
+    },
+    "/publicPages/howItWorks/editorial/spanCompleteEmOutroMomento": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7b522cef809b515f26d5643ef264e49b1d818bd8b79e833695ecd0ae4f9a3722"
+    },
+    "/publicPages/howItWorks/editorial/spanCondicaoEspecial": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "9643ecd1d58303cbbb4ed930170daf733ad8bb2c8a47264be0414aca25c35416"
+    },
+    "/publicPages/howItWorks/editorial/spanContinueQuandoQuiser": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "a69d17dea4731fc3831c501c0542c53a1ca6555e016f8201955aad656c5de27a"
+    },
+    "/publicPages/howItWorks/editorial/spanIncluaOutrosAmbientesNoSeu": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "198a432c3dc6259b3aa87a229509decbcabb8c49ef565a1414d54b98c90a22e2"
+    },
+    "/publicPages/howItWorks/editorial/strong3Meses": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "69c2bc7309aefb673f2f6770b4c6dbf6d87883c381fc48e346e786b5be74653d"
+    },
+    "/publicPages/howItWorks/editorial/strongAcabamento": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "c17fd59e8449c7167d0699178da27d4980a97ae308c75f540f7610309f4e0d8b"
+    },
+    "/publicPages/howItWorks/editorial/strongCirculacaoEErgonomia": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "5b52e04db591c9f24f6219952147af067022c995ca82641fb2ad059c3c1f042d"
+    },
+    "/publicPages/howItWorks/editorial/strongComoTerUmMovelBonito": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "59e6b2ca00c2f79e5263d344ee0ff5361449a645ad1bb93258aae80f89415d45"
+    },
+    "/publicPages/howItWorks/editorial/strongCorte": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "602540bc9e0b3a65a851ac2e821cf794c02dd57ab965a190696dd371a2d81548"
+    },
+    "/publicPages/howItWorks/editorial/strongCozinha": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "28177258ceb29942cf8259708ef547a04780acef1346ecdf6084e4f37506bdb2"
+    },
+    "/publicPages/howItWorks/editorial/strongEficienciaComLiberdade": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "214eb2ebd72b428ad9837b56464b24f1f3b0a22d678102cf15e40213ba4154df"
+    },
+    "/publicPages/howItWorks/editorial/strongEscritorio": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "979337491495db629a8b329aaa02e7f8cf36fb9a5878c38d0584b8eb91535894"
+    },
+    "/publicPages/howItWorks/editorial/strongEstudadosEmConjuntoSemDeixar": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "4d14b1a03d60fa48ce8b6919403dbf6fc746a90f6f3212d2ab23a6796dfd8019"
+    },
+    "/publicPages/howItWorks/editorial/strongEvoluirAFormaDeProduzir": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "3cde7eb508ad6053811b74ce32739b549b1d45cf19fa18bdb1912ba83bc9d847"
+    },
+    "/publicPages/howItWorks/editorial/strongFazParteDoProduto": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "80216ff32f5321de671393817213eba5fb6cd133c5fdadc89fa38ebffbe26cdd"
+    },
+    "/publicPages/howItWorks/editorial/strongLavanderia": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "6fd2dde9a75340b85f20767ba3dd8b42dfbebb9d3406712e71aa956ceacbe4dc"
+    },
+    "/publicPages/howItWorks/editorial/strongMontagemEControle": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "c9dea0e71019b0a5f8d3b36f5c8d060664b3e00ce3723a427584d2f2e54321e0"
+    },
+    "/publicPages/howItWorks/editorial/strongNecessidadesDeArmazenamento": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e977f987e373251b3cefc312b54b45711e0d497946435bd04a2328cd11883533"
+    },
+    "/publicPages/howItWorks/editorial/strongPlantasEDimensoes": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "85185c37c22370807891ec2d5db25cce134e6d9e74b53dd855ee86ed60eeb267"
+    },
+    "/publicPages/howItWorks/editorial/strongQualidadeDeMarcenariaInteligenciaDe": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "484287e8a1b990c6d5ead69e56631e842c08dd0a356fd4d964bd0949f366e03c"
+    },
+    "/publicPages/howItWorks/editorial/strongQuarto": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "68e6e73dd4ad3804658660a4159daa1fc662e6a30221aed130080572c5fb0326"
+    },
+    "/publicPages/howItWorks/editorial/strongSala": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1fd0516eb7ac7f9761af902d39ac1b107c2fee4c264c8632233f335c44a21e3f"
+    },
+    "/publicPages/howItWorks/editorial/strongSemLetrasPequenasSemPegadinhas": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "e2fd9fc32cbf716e0bfad3fde3e96ae92f347a1348f8161a4cc3fbc09c410d15"
+    },
+    "/publicPages/howItWorks/editorial/strongTransparenciaFazParteDoProduto": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "1c927ba0d109d288eeecf27eeeca161fe870e93357af2baa0accadb82886b595"
+    },
+    "/publicPages/howItWorks/editorial/strongUsinagemEFuracao": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "651c80a57451b36c656a6d05840007c7e45e486d6b06fa11718fd6731761c29f"
+    },
+    "/publicPages/howItWorks/images/closingRoom": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "836329b5e9eecb679954576eae26f18b5eb744f7fbde469b612d65ad27d42008"
+    },
+    "/publicPages/howItWorks/images/finishSamples": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "64ab088d2e533a3d62bf4a3281fd8da787a5bdfcb454db168d4f1d9a3fcca8b4"
+    },
+    "/publicPages/howItWorks/images/floorPlan": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "0bad0ab84ed04d3a73e5616b4dfd4b856fe6dfd38ce9d25da24cbc5a9dc265a0"
+    },
+    "/publicPages/howItWorks/images/inspection": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "fa2f993fdfffe5bcb5df732cfac717669d28245d82608852a0ba5eb488ab5577"
+    },
+    "/publicPages/howItWorks/images/knobHandles": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "3f08206ff745e35cf90cf85fd71681539aef30ea416f2cb8a28ac7a8c0e21da4"
+    },
+    "/publicPages/howItWorks/images/linearHandles": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "1670f8646833987605539cbdea3612c6867018ce0ed02eb59b34f8bde4c28965"
+    },
+    "/publicPages/howItWorks/images/moduleComposition": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "e3069eb77da8a6a42b4ace486e00905f22f6cc4b3777ace8ffb5b1af25bf315c"
+    },
+    "/publicPages/howItWorks/images/moduleDimensions": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "bcec7e4e6b31c3fe70b6bbde81aefaf8dcd407a752e72223fd97edc196a2ddde"
+    },
+    "/publicPages/howItWorks/images/openingRoom": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "09b4bddebe31e9663d8238f60451423b3f16c0222d289ded53bedefbc5748cd4"
+    },
+    "/publicPages/howItWorks/images/panels": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "9ad950debfca4e132b31783d81f0e592cb12c23164647683b7b7451b1ea0941b"
+    },
+    "/publicPages/howItWorks/images/platform": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "deffb47e8080ba4b7a7144fbf1e88e1b8ad5d219b951bfd8dfcd49cec125831f"
+    },
+    "/publicPages/howItWorks/images/repeatedModules": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "9ebd64f20e0bfd33212767cc7352e49b5fe8f9fe6d621c5f2e920dac4ba78873"
+    },
+    "/publicPages/howItWorks/images/sheetCutting": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "756b09777b5f340183f1bb82010025bf8e04151a6ee35b36e52e62e3154125e3"
+    },
+    "/publicPages/howItWorks/images/sinkBase": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "190188ada83f7a14093310eb64d1d0331fa1cc2531fbf0918769b27c1e12fbe6"
+    },
+    "/publicPages/howItWorks/images/spaceStudy": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "71a9134818bb0590ddb55b855605006c5f869c696f8d6f012b4dcb2ebdf4c622"
+    },
+    "/publicPages/howItWorks/images/tallUnit": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "9b86c40086855baff331629f5ff5a2785a89a1f59eb8f25f376790cd070f01d5"
+    },
+    "/publicPages/howItWorks/images/twoDoorCabinet": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "bfc8851cd33ac249558084f87cba03fa382ae82d8a5124330ca9a85e79408041"
+    },
+    "/publicPages/howItWorks/images/wallCabinet": {
+      "classification": "aria-accessibility",
+      "rationale": "Accessible description or control name owned by the public catalog.",
+      "valueSha256": "5522d9597fcb6a1dd994ed14867f1a63e9d00d1cfbb30813cdc7d1c1e5aaf6d9"
+    },
+    "/publicPages/howItWorks/launchDuration": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "48e437119894efd672a1b2ed849ff3d811d3c4ba90adf9dc3f47178ce6b270c9"
+    },
+    "/publicPages/howItWorks/launchNotice": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "ae7a4780f7e59de91f6d07250dd2ce65183c5695d22e6898381bc56dd34d3835"
+    },
+    "/publicPages/howItWorks/receivingOptions": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "02c6954bbe937bb2cc0b975fda3d9e66b03a407301561966bad933858581038e"
+    },
+    "/publicPages/howItWorks/studyAspects": {
+      "classification": "ui-visible",
+      "rationale": "Navigation, action or interface label owned by the public catalog.",
+      "valueSha256": "e18e402f893d9cfff8cf00abc7f9e21f5b71b3c0df96ce6b57c3f50ba4c6ba37"
+    },
+    "/publicPages/howItWorks/title": {
+      "classification": "editorial-seo",
+      "rationale": "Public editorial or comparison wording owned by the published copy catalog.",
+      "valueSha256": "7c8d70aa8de869a6934d91ef67ac9fec09ec0a6bba8f9937e264c716d78bcc5a"
+    },
+    "/video/fullscreen/open": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "8f7a414586da73fe0626da8564ae72ba9f77cd722a3c5928c471e308aa1a5857"
+    },
+    "/video/presentationTitle": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "3578aa26da00c209ac422b0af965b31030d775df92c11f3463f8311e1083d485"
+    },
+    "/video/youtubeLink": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "84907e8b6a56d3262d6d8d57dc591f7cbb3a545f81444b3af76395677ef6fea6"
+    },
+    "/viewer/shell/back": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "9cfd7eb9f53aa8a65ec5a69cc20039d1a7ed8e1aff7a9226d212073ce261f209"
+    },
+    "/viewer/shell/brandLink": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "bc5e1f295661c069c44ab548ab5fe2a1407c43da4512bcb5fdbd88a1d904c0c2"
+    },
+    "/viewer/shell/description": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "aef8e677a0931e7fecee8c4b1cde6a7dfc6464c4a18dd6342836f4e1c27a8217"
+    },
+    "/viewer/shell/eyebrow": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "19e4ade433b28ac0e6d7cbcfab17157897c81b1fb86c7350872e7219f92a4cde"
+    },
+    "/viewer/shell/heading": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "0806b929d763e231ec2f3cf1fe926c0cdc77ce9d8999ef68ff1813955da2cbbb"
+    },
+    "/viewer/shell/instruction": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "89b4165b4c4a92879d1c58ba3f5b720f9f02c0b0cfd75ce73b6f59b435a6eb74"
+    },
+    "/viewer/shell/navigationLabel": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "99db4e0834391a6f0165e6e2590d51ee90c70b57dc42ecf5cc43a04860a41f0d"
+    },
+    "/viewer/shell/title": {
+      "classification": "ui-visible",
+      "rationale": "Fixed navigation, action or interface wording owned by the public shell.",
+      "valueSha256": "add54d3adb73b88db2ee04097da65be27872c68d2b7d29dfdfd2a33835ee184e"
+    },
+    "/viewer/state/javascriptRequired": {
+      "classification": "system-message",
+      "rationale": "Fixed Viewer instruction for unavailable JavaScript.",
+      "valueSha256": "9b9c89c1b9f8f8fdb72b9277be3db55b5a9ef2aea9f9278a80594d70827f2bda"
+    }
+  }
+}
