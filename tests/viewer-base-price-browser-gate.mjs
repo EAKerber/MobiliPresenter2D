@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { mkdir } from "node:fs/promises";
 import { chromium, webkit } from "playwright";
 const require=createRequire(import.meta.url);
+const {createVisualReview}=require("./ci/visual-review.cjs");
 const {project}=require("../app/core/public-module-projection.js");
 const catalog=require("../app/data/catalog-data.js");
 const scene=require("../app/data/scene-data.js");
@@ -277,6 +278,10 @@ let visibilityStateScenarios=0;
 let historyScenarios=0;
 for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
  const browser=await engine.launch({headless:true});
+ const reviewEnabled=process.env.PUBLISH_REVIEW==="true";
+ const reviewDir="artifacts/viewer-base-price/"+name;
+ if(reviewEnabled)await mkdir(reviewDir,{recursive:true});
+ const captureReview=createVisualReview(browser,reviewDir,reviewEnabled,"synthetic public Viewer projection");
  try{
   const fallbackContext=await browser.newContext();
   try{
@@ -432,7 +437,7 @@ for(const [name,engine] of [["chromium",chromium],["webkit",webkit]]){
    }
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1),false,"horizontal overflow");
    assert.deepEqual(errors,[]);
-   if(process.env.PUBLISH_REVIEW==="true"&&width===390)await page.locator(".block-overview").screenshot({path:`artifacts/viewer-base-price/${name}-${width}-${theme}-${permission}.png`,animations:"disabled"});
+   if(reviewEnabled&&width===390)await captureReview(page,`viewer-${width}-${theme}-${permission}.png`,"Published module overview, price "+permission,{selector:".block-overview",engine:name});
    if(width===390&&theme==="light"&&permission==="on"){
     await assertSceneFocusLifecycle(page);
     await assertMobileNavigation(page,fixture);

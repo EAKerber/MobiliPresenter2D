@@ -233,7 +233,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         "commandToken": "viewer-price-v5-save.test.cjs"
       },
@@ -256,7 +256,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         "commandToken": "viewer-price-v5-save.test.cjs"
       },
@@ -371,7 +371,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         "commandToken": "viewer-price-wire-contract.test.cjs"
       },
@@ -394,7 +394,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         "commandToken": "viewer-price-wire-contract.test.cjs"
       },
@@ -474,7 +474,7 @@
       "id": "SCENE-FOCUS",
       "source": {
         "path": "tests/viewer-base-price-browser-gate.mjs",
-        "blobSha": "82a1da1be41dd632b6ce66e19d34ba7d958cbdea"
+        "blobSha": "0d8134ffe0e07bddf1942ecaa300022bdb03fef3"
       },
       "assertion": "scene mount and finish updates preserve keyboard focus without stealing external focus",
       "contract": "Scene lifecycle preserves focus",
@@ -486,7 +486,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         "commandToken": "viewer-base-price-browser-gate.mjs"
       },
@@ -742,7 +742,7 @@
         },
         {
           "path": "tests/viewer-base-price-browser-gate.mjs",
-          "blobSha": "82a1da1be41dd632b6ce66e19d34ba7d958cbdea",
+          "blobSha": "0d8134ffe0e07bddf1942ecaa300022bdb03fef3",
           "scope": "Cross-browser public Viewer consumer tests: four-block composition, responsive CSSOM, data-derived initial selection, all-hidden status, mobile keyboard/motion, and six fail-closed API/DTO cases per engine; not hosted publication or complete ARC-01 coverage."
         }
       ],
@@ -757,7 +757,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         }
       ],
       "state": "partial",
@@ -848,7 +848,7 @@
             },
             {
               "path": "tests/viewer-base-price-browser-gate.mjs",
-              "blobSha": "82a1da1be41dd632b6ce66e19d34ba7d958cbdea",
+              "blobSha": "0d8134ffe0e07bddf1942ecaa300022bdb03fef3",
               "scope": "Chromium and WebKit: HTTP 503, unknown schema, legacy-schema price, unknown module field, nominal width above 5,000 mm, and unavailable finish show only the generic accessible unavailable alert; raw diagnostics and Viewer data/hotspots remain absent. Also verifies the distinct valid all-hidden state and data-derived selection, the four renderer blocks, mobile pagination and reduced motion. Synthetic loopback/API interception only; no hosted or full visual-equivalence claim."
             }
           ]
@@ -1249,7 +1249,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         {
           "path": ".github/workflows/keyboard-browser.yml",
@@ -1744,7 +1744,7 @@
       "workflows": [
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         {
           "path": ".github/workflows/buyer-configuration-boundary.yml",
@@ -2336,7 +2336,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -2388,7 +2388,7 @@
         },
         {
           "path": "tests/ci/browser-setup-contract.test.cjs",
-          "blobSha": "2b8e627a5bad9d6a07d822b84b725734de799b8c"
+          "blobSha": "8138ba921ce7e76cb6bc11e98eb05fc64087b2b7"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
@@ -2406,7 +2406,7 @@
         },
         {
           "path": ".github/workflows/viewer-base-price-contract-gate.yml",
-          "blobSha": "286fccb8c801402cf9bc24d0f5850fdd0dda784e"
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
@@ -2477,6 +2477,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Viewer opt-in visual review metadata and privacy masks.","previousPins":{".github/workflows/viewer-base-price-contract-gate.yml":"286fccb8c801402cf9bc24d0f5850fdd0dda784e","tests/ci/browser-setup-contract.test.cjs":"2b8e627a5bad9d6a07d822b84b725734de799b8c","tests/viewer-base-price-browser-gate.mjs":"82a1da1be41dd632b6ce66e19d34ba7d958cbdea"},"currentPins":{".github/workflows/viewer-base-price-contract-gate.yml":"a670c9f929f487131aa002b172cf089e2b555436","tests/ci/browser-setup-contract.test.cjs":"8138ba921ce7e76cb6bc11e98eb05fc64087b2b7","tests/viewer-base-price-browser-gate.mjs":"0d8134ffe0e07bddf1942ecaa300022bdb03fef3"},"validation":"Chromium scoped captures and shared review contract pass locally; exact-head CI remains required."},
     {"scope":"Viewer selection announcement scope and compiled page authority.","previousPins":{"app/viewer/viewer.js":"0fde6c3e1b8259552ac92f6b2e8861f589308dec","tests/viewer-base-price-browser-gate.mjs":"366595ab6caf8453883358d5f8cada36ab4185a7"},"currentPins":{"app/viewer/viewer.js":"77c0ef92387daf7f16b8431ae18ef06342108ad2","tests/viewer-base-price-browser-gate.mjs":"82a1da1be41dd632b6ce66e19d34ba7d958cbdea"},"validation":"Chromium selection contracts and compiler pass locally; exact-head cross-engine gate required."},
     {"scope":"Viewer selection status and compiled page authority.","previousPins":{"architecture/generated/primary-pages.manifest.json":"8a518ee307d6d4e5931378edc63b201f0dcdd89d","architecture/pages/viewer.page.html":"a1f6d40a469ac8962c09e72e08c88ca9b91e903b"},"currentPins":{"architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01","architecture/pages/viewer.page.html":"6e202706ca3af508ac19b3ca3c656c8f88ac3fd7"},"validation":"Chromium selection contracts and compiler pass locally; exact-head cross-engine gate required."},
     {"scope":"Viewer selection announcement scope and source/test pins.","previousPins":{"app/viewer/index.html":"0e46b7d432d3956705e82387893046689db61ba5","app/viewer/viewer.js":"45fedc0b53af33dc3166fd1fe4682bccb47c4499","tests/viewer-base-price-browser-gate.mjs":"cc8ecf82bba3ae95d3f6d45e170060de9378b796"},"currentPins":{"app/viewer/index.html":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","app/viewer/viewer.js":"0fde6c3e1b8259552ac92f6b2e8861f589308dec","tests/viewer-base-price-browser-gate.mjs":"366595ab6caf8453883358d5f8cada36ab4185a7"},"validation":"Chromium Viewer selection contracts pass; exact-head cross-engine gate required."},

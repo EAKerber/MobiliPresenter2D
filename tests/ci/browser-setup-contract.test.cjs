@@ -79,6 +79,15 @@ test("requested visual captures record context without replacing approved refere
     for (const selector of ['input[type="password"]', 'input[autocomplete*="password" i]', 'input[type="email"]', "textarea", '[contenteditable="true"]'])
       assert.ok(masked.includes(selector), selector);
     assert.match(record.interpretation, /approval are separate/);
+    page.locator = selector => ({selector, screenshot: async options => calls.push({...options, selector})});
+    await capture(page, "overview.png", "Selected overview", {selector: ".block-overview", engine: "webkit"});
+    const cropped = JSON.parse(fs.readFileSync(path.join(output, "visual-captures.json"), "utf8"))[1];
+    assert.equal(cropped.selector, ".block-overview");
+    assert.equal(cropped.engine, "webkit");
+    assert.equal(cropped.fullPage, false);
+    assert.equal(calls[1].selector, ".block-overview");
+    assert.equal(calls[1].mask.length, 1);
+
   } finally {
     fs.rmSync(output, {recursive: true, force: true});
   }
