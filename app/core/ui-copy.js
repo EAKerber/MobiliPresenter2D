@@ -483,8 +483,8 @@
         modules: "Módulos",
         globalColor: "Cor global",
         globalHandle: "Puxador global",
-        cooktopStone: "Pedra cooktop",
-        cooktopDetail: "Inclusa no Módulo 02.",
+        localAdjustments: "Adicionais locais",
+        localAdjustmentDetail: "Incluídos em: {names}.",
         globalImpact: "Impacto global aplicado uma única vez à composição."
       }),
       customStage: Object.freeze({
@@ -499,7 +499,8 @@
         handlePrice: "{description} · {perFront} por frente; {total} no conjunto completo.",
         selectStone: "Selecionar pedra {label}",
         stoneNoExtra: " · sem adicional.",
-        lightingBlocked: "Inclua a lateral da geladeira e o aéreo da pia para habilitar a iluminação.",
+        lightingBlocked: "Inclua os itens necessários para habilitar a iluminação: {names}.",
+        lightingUnavailable: "Iluminação indisponível nesta configuração.",
         inspect: "Ver detalhes de {title}",
         include: "Incluir {title}"
       }),
