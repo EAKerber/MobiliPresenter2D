@@ -3818,7 +3818,12 @@
           "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/970",
           "sha": "90ba4b7e7a20746bd877a1487473f2fc2a5f34ef",
           "detail": "Development integration of the scoped Home CTA hover fix. All 12 exact-head checks passed; the hosted preview confirmed light and dark hover. This does not establish global visual approval or a main promotion."
-        }
+        },
+      {
+        "source": "tests/ci/shared-style-cache-browser.cjs",
+        "sha": "39ff72f4ba8eb628942aff9a04b4ae185a55a1b2",
+        "detail": "Scoped CSSOM test distinguishes editorial cards from interactive Configurator cards in both themes, including selected, blocked and keyboard-focus states. Shared stylesheet cache identities agree locally. No global token equivalence or cross-component refactor is inferred."
+      }
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
@@ -3871,7 +3876,12 @@
           "sha": "abe270f32d7bfc071c9b32911c45e204ead71c2b",
           "detail": "R05: scoped module card styles preserve configurator hover and selection and editorial surfaces in both themes. Local Chromium theme suite passed; visual approval and hosted gates remain separate."
         },
-        {"source":"Product PR #1381; mobile browser run 52003473459","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The approved module-number context passed the stable-main browser gate: 12 scenarios, six widths, two themes, seven labels per scenario. Computed minimum contrast 13.02 light and 7.79 dark; no screenshot capture in CI. This is scoped CSSOM evidence, not global visual approval."}
+        {"source":"Product PR #1381; mobile browser run 52003473459","sha":"fd7677d86efe80663d84d05bda81062d7fba87ba","detail":"The approved module-number context passed the stable-main browser gate: 12 scenarios, six widths, two themes, seven labels per scenario. Computed minimum contrast 13.02 light and 7.79 dark; no screenshot capture in CI. This is scoped CSSOM evidence, not global visual approval."},
+      {
+        "source": "tests/ci/shared-style-cache-browser.cjs",
+        "sha": "39ff72f4ba8eb628942aff9a04b4ae185a55a1b2",
+        "detail": "Local Chromium readback in light/dark checked editorial cards remain independent of selection/blocking classes, Configurator selected backgrounds differ from ordinary cards, blocked toggles have opacity 0.62 and keyboard focus has a visible 2px outline. Shared stylesheet versions and warm cache checks also passed. This is scoped CSSOM evidence, not global contrast or human approval."
+      }
       ],
       "nextAction": "Preserve the integrated scoped proof; continue the remaining consumer and contrast contexts. Main promotion requires a separate selective review."
     },
@@ -9145,6 +9155,11 @@
         "source": "Product PR #1405; GitHub exact-head gates and Netlify production deploy 6b3062ef6537289f1f6227d2",
         "sha": "077741d9c21061fa3296f09d6c4e55d5cd16dbd3",
         "detail": "Candidate d9220f8e2d5ad468e4a33d69d8bb261366a356af passed 17 checks, one Supabase Preview skipped. Main base 0e6a55099850ea428dfcc8c5790127c645c185b0 was rechecked before squash. Production deploy READY at matching merge SHA, 20 seconds. No separate deploy preview was requested for this package. Hosted authorization and human approvals remain separate."
+      },
+      {
+        "source": "Product PR #1407; GitHub exact-head gates and Netlify production deploy 6b30660f72e49eae43395e84",
+        "sha": "bcf01bf96c1de801a9cb7e3f8a6f0f0f8d8b4636",
+        "detail": "PR #1406 development squash 2d889a07 passed six applicable checks and skipped Supabase Preview. Selective main candidate #1407 head a2be4e6cede7e8734e495d6679ff9be8320db861 passed three applicable checks and skipped Supabase Preview. Main production deploy READY at this merge SHA, 17 seconds. No real email was sent and no separate preview was built."
       }
       ],
       "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."

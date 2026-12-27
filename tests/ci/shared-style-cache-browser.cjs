@@ -74,20 +74,45 @@ const server = http.createServer((request, response) => {
             const list = document.createElement("div");
             list.id = "probe";
             list.className = "module-list";
-            list.innerHTML = '<div class="module-card is-selected"><span class="module-card__toggle"></span></div>'
+            list.innerHTML = '<div class="module-card"><span class="module-card__toggle"></span></div>'
+              + '<div class="module-card is-selected"><span class="module-card__toggle"></span>'
+              + '<button class="module-card__inspect">Inspecionar</button></div>'
               + '<div class="module-card is-blocked"><span class="module-card__toggle"></span></div>';
             document.body.append(list);
-            card = list.firstElementChild;
+            card = list.querySelector(".is-selected");
           }
           const css = getComputedStyle(card);
+          const background = css.backgroundColor;
           const blocked = document.querySelector("#probe .is-blocked .module-card__toggle");
+          const ordinary = document.querySelector("#probe .module-card:not(.is-selected):not(.is-blocked)");
+          // Editorial cards have no selection state, even if a consumer uses the same class name.
+          let editorialUnchanged = null;
+          if (route === "/how-it-works/") {
+            card.classList.add("is-selected", "is-blocked");
+            editorialUnchanged = getComputedStyle(card).backgroundColor === background;
+            card.classList.remove("is-selected", "is-blocked");
+          }
           return {
-            display: css.display, background: css.backgroundColor,
+            display: css.display, background, editorialUnchanged,
+            ordinaryBackground: ordinary ? getComputedStyle(ordinary).backgroundColor : null,
             blocked: blocked ? getComputedStyle(blocked).opacity : null,
           };
         }, { route, theme });
         assert.equal(style.display, route === "/how-it-works/" ? "flex" : "grid");
-        if (route === "/config/") assert.equal(style.blocked, "0.62");
+        if (route === "/config/") {
+          assert.equal(style.blocked, "0.62", theme + " blocked toggle");
+          assert.notEqual(style.background, style.ordinaryBackground, theme + " selected card");
+          await page.keyboard.press("Tab");
+          const inspect = page.locator("#probe .module-card__inspect");
+          await inspect.focus();
+          const focus = await inspect.evaluate(element => {
+            const css = getComputedStyle(element);
+            return { visible: element.matches(":focus-visible"), style: css.outlineStyle, width: css.outlineWidth };
+          });
+          assert.deepEqual(focus, { visible: true, style: "solid", width: "2px" }, theme + " keyboard focus");
+        } else {
+          assert.equal(style.editorialUnchanged, true, theme + " editorial card stays independent");
+        }
         backgrounds.push(style.background);
       }
       assert.notEqual(backgrounds[0], backgrounds[1], route + " theme backgrounds");
