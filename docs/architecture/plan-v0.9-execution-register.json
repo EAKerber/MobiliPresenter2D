@@ -3852,8 +3852,13 @@
       {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","detail":"Admin feedback preserves separate blocking-alert and status announcement roles on repeated messages. Scoped behavior only."},{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Admin keyboard focus now explicitly uses the existing theme focus alias for ordinary controls and the pricing publication switch, retaining separate widths and offsets. Local Chromium checked both themes with synthetic controls in the real Admin cascade. Other state families and assistive review remain open." }
       ,
         {"source":"Product PR #1466; app/admin/admin.css; tests/ui-theme-browser.cjs","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Admin keyboard focus reuses the theme role with distinct geometry; exact-head browser gates passed and production deploy 6b30f32b7b55a039d5163121 is ready. Scope is these controls only."}
-      ],
-      "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
+      ,
+    {
+      "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
+      "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
+      "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    }],
+      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
     },
     {
       "order": 50,
@@ -5314,8 +5319,13 @@
       {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","detail":"Local synthetic checks cover repeated alert/status priority and supersession. Real screen-reader review remains unverified."}
       ,
         {"source":"Product PR #1466; tests/ci/access-confirmation-copy.test.mjs; app/tools/test-public-video-fullscreen.cjs","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Exact-head gates cover access alert/status priority, keyboard focus and fullscreen transitions. Real assistive-technology review remains unverified."}
-      ],
-      "nextAction": "Manter a revis\u00e3o assistiva real pendente para an\u00fancios, ordem e foco."
+      ,
+    {
+      "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
+      "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
+      "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    }],
+      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
     },
     {
       "order": 72,
@@ -6959,8 +6969,13 @@
           "sha": "d58229c9e20d7733025f0cc88fcec1919deddae7",
           "detail": "A prova dos seis nomes acessíveis foi integrada à main. Os dois gates de navegador e a higiene pós-merge passaram. A revisão visual e assistiva global permanece separada."
         }
-      ],
-      "nextAction": "Preservar a prova dos seis controles na main; continuar as famílias semânticas e a revisão assistiva pendentes."
+      ,
+    {
+      "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
+      "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
+      "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    }],
+      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
     },
     {
       "order": 92,

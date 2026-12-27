@@ -90,12 +90,21 @@ assert.deepEqual(JSON.parse(JSON.stringify(copy.video.fullscreen)), {
 });
 assert.deepEqual(JSON.parse(JSON.stringify(copy.admin.initialState)), {
   entityVisibility: "Iniciar visível no configurador",
-  entityVisibilityAriaLabel: "{item}: visível inicialmente no configurador",
+  entityVisibilityAriaLabel: "Iniciar visível no configurador: {item}",
   viewerVisibility: "Iniciar visível no viewer",
-  viewerVisibilityAriaLabel: "{item}: visível inicialmente no viewer",
+  viewerVisibilityAriaLabel: "Iniciar visível no viewer: {item}",
   serviceActive: "Iniciar ativo",
-  serviceActiveAriaLabel: "{item}: ativo inicialmente"
+  serviceActiveAriaLabel: "Iniciar ativo: {item}"
 });
+for (const [visible, accessible] of [
+  ["entityVisibility", "entityVisibilityAriaLabel"],
+  ["viewerVisibility", "viewerVisibilityAriaLabel"],
+  ["serviceActive", "serviceActiveAriaLabel"]
+]) {
+  assert.ok(copy.admin.initialState[accessible].startsWith(copy.admin.initialState[visible] + ": "),
+    "the accessible name includes the visible label for " + visible);
+}
+
 assert.deepEqual(JSON.parse(JSON.stringify(copy.admin.finishes)), {
   customerAvailability: "Disponível para clientes",
   customerAvailabilityAriaLabel: "{finish}: disponível para clientes",

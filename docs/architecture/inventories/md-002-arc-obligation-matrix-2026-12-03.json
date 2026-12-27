@@ -1391,7 +1391,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "dcd9a933873601cad1021a4c67a049032a6af640"
+          "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"
         }
       ],
       "tests": [
@@ -1401,7 +1401,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
+          "blobSha": "191389ae9451378d1274d4abe8fee3ecb534678d"
         },
         {
           "path": "tests/ui-theme-focus-token-contract.cjs",
@@ -1430,7 +1430,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "9a05a30ed7a2e04e32e9ebc9d940c10ac45be94f"
+          "blobSha": "6ba3799c8eec512b0b833d2f61544bcc6a5252c7"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1474,7 +1474,7 @@
         },
         {
           "path": "tests/ui-theme-contract.cjs",
-          "blobSha": "e70efee92e458a5d73a0f5574bd3724d3a625d8f"
+          "blobSha": "191389ae9451378d1274d4abe8fee3ecb534678d"
         }
       ],
       "workflows": [
@@ -1499,7 +1499,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "642380cbecb978668ad6ec4f7cdff4d980ab5188"
+          "blobSha": "8a518ee307d6d4e5931378edc63b201f0dcdd89d"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1708,7 +1708,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "dcd9a933873601cad1021a4c67a049032a6af640"
+          "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"
         }
       ],
       "tests": [
@@ -1868,7 +1868,7 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "dcd9a933873601cad1021a4c67a049032a6af640"
+          "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"
         },
         {
           "path": "app/admin/admin.js",
@@ -1998,7 +1998,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "9a05a30ed7a2e04e32e9ebc9d940c10ac45be94f"
+          "blobSha": "6ba3799c8eec512b0b833d2f61544bcc6a5252c7"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -2050,7 +2050,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "dcd9a933873601cad1021a4c67a049032a6af640"
+          "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"
         },
         {
           "path": "app/admin/admin.js",
@@ -2179,7 +2179,7 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "dcd9a933873601cad1021a4c67a049032a6af640"
+            "blobSha": "d4f8bf90292ed69f384a6a23a34b4419147489c5"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
@@ -2362,7 +2362,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "9a05a30ed7a2e04e32e9ebc9d940c10ac45be94f"
+          "blobSha": "6ba3799c8eec512b0b833d2f61544bcc6a5252c7"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2477,6 +2477,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Admin initial-state accessible names include visible labels; cache query and source authority refreshed.","previousPins":{"app/admin.html":"dcd9a933873601cad1021a4c67a049032a6af640","app/core/ui-copy.js":"9a05a30ed7a2e04e32e9ebc9d940c10ac45be94f","architecture/generated/primary-pages.manifest.json":"642380cbecb978668ad6ec4f7cdff4d980ab5188","tests/ui-theme-contract.cjs":"e70efee92e458a5d73a0f5574bd3724d3a625d8f"},"currentPins":{"app/admin.html":"d4f8bf90292ed69f384a6a23a34b4419147489c5","app/core/ui-copy.js":"6ba3799c8eec512b0b833d2f61544bcc6a5252c7","architecture/generated/primary-pages.manifest.json":"8a518ee307d6d4e5931378edc63b201f0dcdd89d","tests/ui-theme-contract.cjs":"191389ae9451378d1274d4abe8fee3ecb534678d"},"validation":"Local Chromium native checkbox semantics, theme contract, primary page compiler and ARC-13 reviews pass; exact-head gates required."},
     {"scope":"Copy consumer assertion, contract, risk and workflow reachability.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"9b03f9e9987f7dacf882045d8c586c8f4e9793f6"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"},"validation":"Consumer copy and workflow reachability tests pass locally; exact-head gates required."},
     {"scope":"Cross-consumer literal copy fallback validation and ARC-13 workflow wiring.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"afb3912cd516daa3d5af5c786f88cac397e30bd8"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"221d5d72d3c045b769f1a4425cdaf6001d8e330d"},"validation":"Consumer copy and drawing/configurator behavior tests pass locally; exact-head gates required."},
     {"scope":"Core script ordering checks require both script references; revalidate the pinned test source.","previousPins":{"app/tools/test-core.js":"24a19abc49e9dc5549fae95f83cb4a15d3a2b153"},"currentPins":{"app/tools/test-core.js":"285eb9fa9345f6e65bcf430fc537e7139641dc69"},"validation":"Core suite passes with versioned assets in an isolated copy; exact-head gates required."},
