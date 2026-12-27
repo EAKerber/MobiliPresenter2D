@@ -1877,8 +1877,13 @@
       "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
+    },
+    {
+      "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+      "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
+      "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
     }],
-      "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
+      "nextAction": "Preservar os vínculos de contrato e consumidor, incluindo dependências transitivas do roteamento público. Revisar apenas gatilhos críticos ainda sem vínculo explícito."
     },
     {
       "order": 21,
@@ -2184,8 +2189,13 @@
       "source": ".github/workflows/mobile-browser.yml; tests/ci/browser-setup-contract.test.cjs",
       "sha": "01858fb6b2e32cf08f01ae958cc87e379447b928",
       "detail": "O gate móvel reage a alterações nas fontes canônicas da Home e de Como funciona em push e PR. O teste confirma os dois gatilhos e a execução do contrato de geometria. Onze testes locais passaram."
+    },
+    {
+      "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+      "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
+      "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
     }],
-      "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
+      "nextAction": "Preservar a cobertura de navegação privada, readiness e dependências transitivas do roteamento público. Revisar apenas os demais workflows críticos ainda divergentes."
     },
     {
       "order": 22,
@@ -2697,8 +2707,13 @@
       "source": "tests/ci/workflow-readiness-contract.test.cjs; tests/ci/access-surface-boundaries.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "b10b97fff3135dfd75e043485e07e853c94150a1",
       "detail": "A private-navigation browser gate remains covered on main and development by the access boundary workflow. Added trigger and execution contracts for the inspected readiness workflows and private-navigation sources. Local contract tests passed; other divergent workflows and hosted execution remain separate."
+    },
+    {
+      "source": ".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs",
+      "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
+      "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
     }],
-      "nextAction": "Private navigation and readiness retain scoped target-branch coverage. Continue classifying remaining divergent tests and workflows by contract and risk."
+      "nextAction": "Preservar a classificação de navegação, readiness e roteamento público. Continuar classificando os demais workflows e testes divergentes por contrato e risco."
     },
     {
       "order": 27,
