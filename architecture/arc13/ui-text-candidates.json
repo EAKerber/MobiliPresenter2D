@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "024aa42adbd9bdfd24478bbada1061eca3c6cb75d3f5f1ea1348fe11820bd04c"
+      "sha256": "1b0f3df54ad109229f34312c02cb226e371f2213ac6b1709582cf37e0079fb06"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -98,12 +98,12 @@
     "javascriptTextSourceRecordsActive": 301,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 3,
-    "javascriptTextSourceRecordsDiagnostic": 74,
+    "javascriptTextSourceRecordsNeedsFlowReview": 0,
+    "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 157,
     "javascriptTextSourceSinkLinks": 158,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 52,
-    "javascriptTextSourceFailureFallbackLinks": 54,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 55,
+    "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -36795,14 +36795,14 @@
       "literalSegments": [
         "invalid_or_expired_link"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The catch discards the Error and writes a fixed access-status message."
       ],
       "sourceExpression": "\"invalid_or_expired_link\"",
       "selectionOperators": [],
@@ -36811,7 +36811,22 @@
         "/access/"
       ],
       "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
-      "id": "7dd7068347a98fcb"
+      "id": "7dd7068347a98fcb",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "08f467fc0f87dc5f",
+          "source": "app/access/access.js",
+          "line": 42,
+          "sink": "property:textContent",
+          "expression": "copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")",
+          "routeConsumers": [
+            "/access/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The catch discards the Error and writes a fixed access-status message."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/access/manage.js",
@@ -36827,14 +36842,16 @@
       "literalSegments": [
         "request_failed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The revoke handler reports an unconfirmed action without displaying the API error.",
+        "The refresh handler selects fixed load or refresh copy without displaying the API error.",
+        "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
       ],
       "sourceExpression": "result?.error || \"request_failed\"",
       "selectionOperators": [
@@ -36850,7 +36867,46 @@
         "/access/manage"
       ],
       "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
-      "id": "e071f5b036c08299"
+      "id": "e071f5b036c08299",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "f35b90bade5e80e5",
+          "source": "app/access/manage.js",
+          "line": 153,
+          "sink": "property:textContent",
+          "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
+        },
+        {
+          "sinkId": "a1e8ec6e935f6b75",
+          "source": "app/access/manage.js",
+          "line": 172,
+          "sink": "property:textContent",
+          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
+        },
+        {
+          "sinkId": "e8bfac3a9fff699d",
+          "source": "app/access/manage.js",
+          "line": 223,
+          "sink": "property:textContent",
+          "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/access/manage.js",
@@ -36866,14 +36922,16 @@
       "literalSegments": [
         "response_unconfirmed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The revoke handler reports an unconfirmed action without displaying the API error.",
+        "The refresh handler selects fixed load or refresh copy without displaying the API error.",
+        "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
       ],
       "sourceExpression": "\"response_unconfirmed\"",
       "selectionOperators": [],
@@ -36882,7 +36940,46 @@
         "/access/manage"
       ],
       "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
-      "id": "1bd3518582f1d2eb"
+      "id": "1bd3518582f1d2eb",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "f35b90bade5e80e5",
+          "source": "app/access/manage.js",
+          "line": 153,
+          "sink": "property:textContent",
+          "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
+        },
+        {
+          "sinkId": "a1e8ec6e935f6b75",
+          "source": "app/access/manage.js",
+          "line": 172,
+          "sink": "property:textContent",
+          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
+        },
+        {
+          "sinkId": "e8bfac3a9fff699d",
+          "source": "app/access/manage.js",
+          "line": 223,
+          "sink": "property:textContent",
+          "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",

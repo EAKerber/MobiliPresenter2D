@@ -148,21 +148,21 @@ const boundedCopyTargets = {
   },
   "revoke": {
     "source": "app/access/manage.js",
-    "line": 143,
+    "line": 153,
     "sink": "property:textContent",
     "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
     "relationship": "error-to-fixed-fallback"
   },
   "list": {
     "source": "app/access/manage.js",
-    "line": 162,
+    "line": 172,
     "sink": "property:textContent",
     "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
     "relationship": "error-to-fixed-fallback"
   },
   "send": {
     "source": "app/access/manage.js",
-    "line": 209,
+    "line": 223,
     "sink": "property:textContent",
     "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
     "relationship": "error-to-fixed-fallback"
@@ -191,7 +191,7 @@ const boundedCopyTargets = {
 };
 const fixedFailure = (key, evidence) => ({ ...boundedCopyTargets[key], evidence });
 const knownErrorFallbackTargets = new Map([
-  ["app/access/access.js::34", [{ source: "app/access/access.js", line: 39, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
+  ["app/access/access.js::36", [{ source: "app/access/access.js", line: 42, sink: "property:textContent", expression: 'copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")', relationship: "error-to-fixed-fallback", evidence: "The catch discards the Error and writes a fixed access-status message." }]],
   ...[24, 32, 35, 39, 45, 52, 63, 73, 80, 85].map((line) => [
     `app/viewer/public-data.js::${line}`,
     [{
@@ -214,7 +214,7 @@ const knownErrorFallbackTargets = new Map([
   ...[52, 61].map(line => [`app/core/public-video-fullscreen.js::${line}`, [
     fixedFailure("fullscreen", "The click handler catches fullscreen errors and displays the supplied fixed failure copy."),
   ]]),
-  ...[63, 68].map(line => [`app/access/manage.js::${line}`, [
+  ...[71, 76].map(line => [`app/access/manage.js::${line}`, [
     fixedFailure("revoke", "The revoke handler reports an unconfirmed action without displaying the API error."),
     fixedFailure("list", "The refresh handler selects fixed load or refresh copy without displaying the API error."),
     fixedFailure("send", "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."),
@@ -294,11 +294,6 @@ const knownBoundedServerFailureFlows = new Map([
     ...viewerPublicFailureTarget,
     evidence: "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert.",
   }]]),
-  ["app/access/manage.js::41", [
-    { source: "app/access/manage.js", line: 95, sink: "property:textContent", expression: "accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")", relationship: "error-to-fixed-fallback", evidence: "The refreshGrants catch discards api() errors and writes this fixed status." },
-    { source: "app/access/manage.js", line: 86, sink: "property:textContent", expression: "accessCopy(\"revokeFailed\", \"Não foi possível revogar agora. Tente novamente.\")", relationship: "error-to-fixed-fallback", evidence: "The revoke handler catch discards api() errors and writes this fixed status." },
-    { source: "app/access/manage.js", line: 124, sink: "property:textContent", expression: "error.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")", relationship: "error-to-fixed-fallback", evidence: "The grant handler maps the request_failed fallback code to the generic branch of this fixed conditional status; it does not display error.message." },
-  ]],
 ]);
 const knownManualErrorReviews = new Map([
   ["app/core/admin-bootstrap-retry.mjs::78", { classification: "diagnostic", useStatus: "diagnostic", consumerLinkStatus: "manual-unlinked-conditional", consumerEvidence: ["The current Admin caller selects an owner before load(); the no-owner guard is a session invariant."], classificationHints: ["session-owner-invariant"] }],
