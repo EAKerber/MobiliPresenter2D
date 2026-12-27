@@ -70,7 +70,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "2ed8d10c1fb3c2a10424fc477b773011649e3bf2",
+      "blobSha": "50312be70f94e2642f99a1010464d81f8aa7dda0",
       "triggers": [
         "pull_request",
         "push"
@@ -2465,7 +2465,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "2ed8d10c1fb3c2a10424fc477b773011649e3bf2"
+          "blobSha": "50312be70f94e2642f99a1010464d81f8aa7dda0"
         }
       ],
       "state": "partial",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Access boundary assertion crosswalk and reachable CI contract; revalidate current test and workflow pins.","previousPins":{".github/workflows/development-test-impact-plan.yml":"2ed8d10c1fb3c2a10424fc477b773011649e3bf2"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"50312be70f94e2642f99a1010464d81f8aa7dda0"},"validation":"Local access boundary and impact selector tests pass; exact-head gates required."},
     {"scope":"Configurator document title catalog binding; revalidate source, tests and ARC-13 crosswalk.","previousPins":{"app/config/index.html":"452b918abf2469fc9e0c06fcffdb62fd2931c410","app/core/ui-copy.js":"811ed29808f3616fb96947a2ad02f9836eac9fb3","architecture/generated/primary-pages.manifest.json":"7ba673e194d8f87486b491150f801e64898d7931","tests/configurator-static-copy.test.cjs":"d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"},"currentPins":{"app/config/index.html":"06dec1a0dd0b916e4a6c7e9e2ceb95dcba516ed6","app/core/ui-copy.js":"9a05a30ed7a2e04e32e9ebc9d940c10ac45be94f","architecture/generated/primary-pages.manifest.json":"642380cbecb978668ad6ec4f7cdff4d980ab5188","tests/configurator-static-copy.test.cjs":"911b86139385dceb2b60ed59e9e776253c9ce6ac"},"validation":"Static copy and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Recalculate objective metrics and verify Admin material label ownership.","previousPins":{".github/workflows/development-test-impact-plan.yml":"d792e838c58795885c7659ecc357052d13b357d8","tests/ci/admin-static-copy.test.cjs":"49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"2ed8d10c1fb3c2a10424fc477b773011649e3bf2","tests/ci/admin-static-copy.test.cjs":"af1e98053e914d61233c342c7ffb696b32dcc0f8"},"validation":"Independent metric arithmetic and Admin text contracts pass locally; exact-head gates required."},
     {"scope":"Private navigation gate reachability and published copy provenance.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"6a8236145f29f10855827705f3ff02c4254c9f5d"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"9b03f9e9987f7dacf882045d8c586c8f4e9793f6"},"validation":"Local workflow trigger and command contracts passed; exact-head gates required."},

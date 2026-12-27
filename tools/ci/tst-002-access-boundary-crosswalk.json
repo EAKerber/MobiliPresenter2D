@@ -1,0 +1,165 @@
+{
+  "schema": "M2DAssertionContractCrosswalk/1",
+  "workItem": "TST-002",
+  "status": "partial",
+  "slice": "access-surface",
+  "sourcePin": {
+    "repository": "EAKerber/MobiliPresenter2D",
+    "developmentSha": "baebf27d6e1a8074d5b5b2375727244e0a56314b"
+  },
+  "scopeLimit": "Access boundary assertions only; does not claim full TST-002 coverage or hosted identity proof.",
+  "execution": {
+    "workflow": ".github/workflows/development-access-dto-boundary.yml",
+    "job": "authorization-contract",
+    "command": "node --test tests/ci/access-surface-boundaries.test.mjs",
+    "events": [
+      "pull_request",
+      "push"
+    ],
+    "branches": [
+      "main",
+      "development"
+    ],
+    "pathFilter": "tests/ci/access-surface-boundaries.test.mjs"
+  },
+  "assertions": [
+    {
+      "assertionId": "ADMIN.READ_AUTH",
+      "source": {
+        "file": "tests/ci/access-surface-boundaries.test.mjs",
+        "test": "administrative configuration and bootstrap require admin before protected reads",
+        "anchors": [
+          "assert.equal(storeOpens, 0, \"anonymous and Buyer denials happen before opening Blob storage\");",
+          "assert.equal(reads, 0, \"denied requests never read protected configuration\");",
+          "assert.equal(storeOpens, 1, \"Identity failure stays fail-closed before protected reads\");"
+        ]
+      },
+      "contract": [
+        "DOM-013"
+      ],
+      "consumer": "Admin configuration and bootstrap",
+      "risk": "Unauthorized identities or provider failure read protected data.",
+      "state": "Synthetic authorized and denied states with injected dependencies.",
+      "fixture": "Local handler or DOM fixture; no hosted identity or storage.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local boundary test"
+      }
+    },
+    {
+      "assertionId": "GRANTS.SECRETS",
+      "source": {
+        "file": "tests/ci/access-surface-boundaries.test.mjs",
+        "test": "grant administration enforces roles before storage and does not log email or bearer tokens",
+        "anchors": [
+          "assert.equal(sentToken, token, \"the token reaches only the mail adapter in this local fixture\");",
+          "assert.equal(JSON.stringify(response.body).includes(token), false, \"the bearer token is never returned by the grant endpoint\");",
+          "assert.equal(logs.join(\"\\n\").includes(email), false, \"logs never contain the recipient email\");"
+        ]
+      },
+      "contract": [
+        "DOM-013"
+      ],
+      "consumer": "Grant administration",
+      "risk": "Grant tokens or recipient email leak through responses or logs.",
+      "state": "Synthetic authorized and denied states with injected dependencies.",
+      "fixture": "Local handler or DOM fixture; no hosted identity or storage.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local boundary test"
+      }
+    },
+    {
+      "assertionId": "SESSION.REDEEM",
+      "source": {
+        "file": "tests/ci/access-surface-boundaries.test.mjs",
+        "test": "temporary-session handlers enforce origin, expiry, logout revocation and internal secret",
+        "anchors": [
+          "assert.equal(redeemInput, null, \"cross-origin redemption never reaches grant storage\");",
+          "assert.equal(expiredRedemption.headers.get(\"set-cookie\"), null, \"an already-expired grant never creates a session cookie\");",
+          "assert.equal(activeLookupCalls, beforeSecret, \"the internal check secret is validated before session lookup\");"
+        ]
+      },
+      "contract": [
+        "TST-010"
+      ],
+      "consumer": "Temporary-session endpoints",
+      "risk": "An invalid grant or untrusted request creates or validates a session.",
+      "state": "Synthetic authorized and denied states with injected dependencies.",
+      "fixture": "Local handler or DOM fixture; no hosted identity or storage.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local boundary test"
+      }
+    },
+    {
+      "assertionId": "SESSION.LOGOUT",
+      "source": {
+        "file": "tests/ci/access-surface-boundaries.test.mjs",
+        "test": "temporary-session handlers enforce origin, expiry, logout revocation and internal secret",
+        "anchors": [
+          "assert.deepEqual(revoked, [\"valid-session\"]);",
+          "assert.equal(failedLogout.status, 503);"
+        ]
+      },
+      "contract": [
+        "TST-010"
+      ],
+      "consumer": "Temporary-session logout",
+      "risk": "Logout failure is reported as a successful revocation.",
+      "state": "Synthetic authorized and denied states with injected dependencies.",
+      "fixture": "Local handler or DOM fixture; no hosted identity or storage.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local boundary test"
+      }
+    },
+    {
+      "assertionId": "EDGE.PRIVATE",
+      "source": {
+        "file": "tests/ci/access-surface-boundaries.test.mjs",
+        "test": "private route gate distinguishes admin, staff, buyer, temporary session and public Viewer",
+        "anchors": [
+          "assert.equal((await invoke(\"/config/\")).status, 503, \"Identity failure is fail-closed\");",
+          "assert.equal(temp.status, 200, \"only the server verified temporary session opens Configurator\");",
+          "assert.equal(endpoint.config.path.includes(\"/viewer/\"), false, \"public Viewer is outside the private edge gate\");"
+        ]
+      },
+      "contract": [
+        "DOM-013"
+      ],
+      "consumer": "Private edge route gate",
+      "risk": "A private route is exposed without a verified role or temporary session.",
+      "state": "Synthetic authorized and denied states with injected dependencies.",
+      "fixture": "Local handler or DOM fixture; no hosted identity or storage.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local boundary test"
+      }
+    },
+    {
+      "assertionId": "MENU.STALE",
+      "source": {
+        "file": "tests/ci/access-surface-boundaries.test.mjs",
+        "test": "private menu renders authoritative roles and ignores stale asynchronous session results",
+        "anchors": [
+          "assert.ok(privateHrefs().includes(\"/access/manage.html\"), \"late anonymous lookup cannot overwrite a newer admin state\");",
+          "assert.equal(privateHrefs().includes(\"/config/\"), false, \"a failed lookup never exposes Configurator access\");",
+          "assert.equal(logoutCalls, 0, \"a failed session revocation cannot claim logout\");",
+          "assert.equal(fetchCalls.length, before + 1, \"concurrent clicks issue one revocation\");"
+        ]
+      },
+      "contract": [
+        "TST-010"
+      ],
+      "consumer": "Private navigation",
+      "risk": "Stale identity or failed revocation exposes private links or claims logout.",
+      "state": "Synthetic authorized and denied states with injected dependencies.",
+      "fixture": "Local handler or DOM fixture; no hosted identity or storage.",
+      "evidence": {
+        "level": "E2",
+        "kind": "local boundary test"
+      }
+    }
+  ]
+}

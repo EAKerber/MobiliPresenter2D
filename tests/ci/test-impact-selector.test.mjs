@@ -1106,3 +1106,40 @@ test('TST-018 keeps current asset validation separate from immutable historical 
     }
   }
 });
+
+
+test('TST-002 access assertions resolve to the authorized boundary and reachable CI job', () => {
+  const crosswalk = JSON.parse(readFileSync(path.join(root, 'tools/ci/tst-002-access-boundary-crosswalk.json'), 'utf8'));
+  assert.equal(crosswalk.schema, 'M2DAssertionContractCrosswalk/1');
+  assert.equal(crosswalk.workItem, 'TST-002');
+  assert.equal(crosswalk.status, 'partial');
+  assert(crosswalk.scopeLimit.includes('does not claim full TST-002 coverage'));
+  const execution = crosswalk.execution;
+  const bundle = map.bundles.find(candidate => candidate.id === crosswalk.slice);
+  assert(bundle?.execution.some(entry => entry.workflow === execution.workflow && entry.commands.includes(execution.command)));
+  const workflow = definition(readFileSync(path.join(root, execution.workflow), 'utf8'), execution.workflow, 'current-workflow-blob');
+  for (const eventName of execution.events) {
+    const event = workflow.events.find(candidate => candidate.name === eventName);
+    assert(event, eventName);
+    assert.deepEqual(event.branches, execution.branches);
+    assert(event.paths.includes(execution.pathFilter), eventName + ' must reach the source test');
+  }
+  const route = workflow.commands.find(candidate => candidate.jobId === execution.job && candidate.command.includes(execution.command));
+  assert(route, 'the exact source test must execute in the named job');
+  assert.equal(route.jobIf, null);
+  assert.equal(route.if, null);
+  const ids = new Set();
+  for (const assertion of crosswalk.assertions) {
+    assert(!ids.has(assertion.assertionId), assertion.assertionId);
+    ids.add(assertion.assertionId);
+    assert(assertion.contract.length && assertion.risk && assertion.consumer && assertion.fixture);
+    assert.equal(assertion.evidence.level, 'E2');
+    const source = readFileSync(path.join(root, assertion.source.file), 'utf8');
+    const start = source.indexOf('test("' + assertion.source.test + '"');
+    assert(start >= 0, assertion.source.test);
+    const end = source.indexOf('\ntest(', start + 1);
+    const body = source.slice(start, end < 0 ? undefined : end);
+    for (const anchor of assertion.source.anchors) assert(body.includes(anchor), assertion.assertionId + ': ' + anchor);
+  }
+  assert.equal(ids.size, 6);
+});
