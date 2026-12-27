@@ -7,13 +7,24 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
   const port=await ready;
   browser=await chromium.launch({headless:true});
   const states=[];
-  for(const width of [320,768,1366])for(const theme of ["light","dark"]){
+  for(const width of [320,768,1366])for(const theme of ["light","dark"])for(const policy of ["default","dock-disabled"]){
    const context=await browser.newContext({viewport:{width,height:700},deviceScaleFactor:1,colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
-   await context.route("**/*",r=>new URL(r.request().url()).origin==="http://127.0.0.1:"+port?r.continue():r.abort());
+   await context.route("**/*",async r=>{
+    const url=new URL(r.request().url());
+    if(url.origin!=="http://127.0.0.1:"+port)return r.abort();
+    if(policy==="dock-disabled"&&url.pathname==="/api/buyer-configuration"){
+     const response=await r.fetch(),body=await response.json();
+     body.presentationPolicy.shell.bottomDock.enabled=false;
+     return r.fulfill({response,json:body});
+    }
+    return r.continue();
+   });
    await context.addInitScript(t=>localStorage.setItem("casa-ui-theme-mode-v1",t),theme);
    const page=await context.newPage();
    await page.goto("http://127.0.0.1:"+port+"/config/",{waitUntil:"domcontentloaded"});
    await page.waitForFunction(()=>document.documentElement.dataset.publishedConfigurationStatus==="validated");
+   const dockEnabled=await page.locator(".flow-actions").getAttribute("data-bottom-dock-enabled");
+   if(dockEnabled!==String(policy==="default"))throw Error("Unexpected dock policy: "+policy);
    for(const step of ["modules","services"]){
     if(step==="services"){await page.locator('.flow-nav [data-step="services"]').click();await page.waitForFunction(()=>document.querySelector('.flow-nav [data-step="services"]')?.getAttribute("aria-current")==="step")}
     for(const scroll of [0,1]){
@@ -62,20 +73,23 @@ const ready=new Promise((resolve,reject)=>{let b="";const t=setTimeout(()=>rejec
        return {...o,min:Number(min.toFixed(2)),max:Number(max.toFixed(2)),samples,threshold};
       });
      },{data:png.toString("base64"),candidates});
-     states.push({width,theme,step,scroll,measured});
+     states.push({width,theme,policy,step,scroll,measured});
     }
    }
    await context.close();
   }
-  const paths=["app/styles.css","app/app.js","app/config/index.html","app/data/presentation-policy-defaults.js","app/core/presentation-contract.js","app/core/published-buyer-projection.js","tests/ci/local-buyer-config-server.mjs"];
+  const paths=["app/styles.css","app/app.js","app/config/index.html","app/data/presentation-policy-defaults.js","app/core/presentation-contract.js","app/core/published-buyer-projection.js","tests/ci/local-buyer-config-server.mjs","tests/ci/config-painted-backdrop.cjs"];
   const git=(...args)=>execFileSync("git",["-c","safe.directory="+process.cwd(),...args],{encoding:"utf8"}).trim();
   const report={source:{commit:git("rev-parse","HEAD"),blobs:Object.fromEntries(paths.map(p=>[p,git("rev-parse","HEAD:"+p)]))},scope:"Local Chromium synthetic published configuration; sampled painted backdrop under text bounding rectangles, 2px grid. Text fill hidden for backdrop capture. Conservative geometric samples, not WCAG certification.",states};
   const path=process.argv[2]; if(!path)throw Error("Pass a .json.gz output path");
   require("node:fs").writeFileSync(path,require("node:zlib").gzipSync(Buffer.from(JSON.stringify(report)+"\n")));
-  const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,step:s.step,scroll:s.scroll})));
-  if(!rows.length || states.length!==24)throw Error("Incomplete painted sample");
-  for(const theme of ["light","dark"])for(const surface of ["navigation","dock"]){
-   if(!rows.some(r=>r.theme===theme&&r.surface===surface&&r.samples>0))throw Error("Missing painted coverage: "+theme+"/"+surface);
+  const rows=states.flatMap(s=>s.measured.map(m=>({...m,width:s.width,theme:s.theme,policy:s.policy,step:s.step,scroll:s.scroll})));
+  if(!rows.length || states.length!==48)throw Error("Incomplete painted sample");
+  for(const theme of ["light","dark"])for(const policy of ["default","dock-disabled"]){
+   for(const surface of (policy==="default"?["navigation","dock"]:["navigation"])){
+    if(!rows.some(r=>r.theme===theme&&r.policy===policy&&r.surface===surface&&r.samples>0))throw Error("Missing painted coverage: "+theme+"/"+policy+"/"+surface);
+   }
+   if(policy==="dock-disabled"&&rows.some(r=>r.policy===policy&&r.surface==="dock"))throw Error("Disabled dock was sampled");
   }
   const failures=rows.filter(r=>!r.samples||!Number.isFinite(r.min)||r.min<r.threshold);
   if(failures.length)throw Error("Painted backdrop contrast below threshold: "+JSON.stringify(failures.slice(0,8)));

@@ -1016,8 +1016,13 @@
       "source": "tests/ci/config-runtime-backdrop-capture.cjs; tests/ci/config-painted-backdrop.cjs; docs/architecture/metrics/md-009-current-config-backdrop-uncertainty-2026-12-02.md",
       "sha": "f7a4a40d78b7fdbdf32c2ac66d86dfd5a8c210b4",
       "detail": "Chromium local classificou 744 ocorrências em navegação padrão 300, navegação sem dock 300 e dock 144. A medição pintada cobriu 24 estados e 232 ocorrências, mínimo 4,89:1 e zero falhas amostradas. As capturas temporárias foram descartadas. Outros consumidores e pintura da política desabilitada seguem não verificados."
+    },
+    {
+      "source": "tests/ci/config-painted-backdrop.cjs",
+      "sha": "e603077287b5ab1b554a00f6e8273e1a004511d5",
+      "detail": "A medição local de pintura cobre 48 estados com política padrão e dock desativado, 368 ocorrências, menores razões 4,59:1 e 4,89:1 em duas execuções e nenhuma abaixo do limiar. O dock desativado é verificado após validação da configuração. Cadeias filtradas ou não opacas e estados hospedados continuam fora do recorte."
     }],
-      "nextAction": "Preservar os subgates de navegação e dock. A pintura amostrada não cobre políticas sintéticas desabilitadas, outros consumidores nem cadeias filtradas. Revalidar somente as famílias afetadas."
+      "nextAction": "Preservar a prova de pintura de navegação e dock nas duas políticas. Reavaliar cadeias filtradas, não opacas ou fora da amostragem quando houver consumidor afetado; homologação hospedada e humana permanecem separadas."
     },
     {
       "order": 13,
