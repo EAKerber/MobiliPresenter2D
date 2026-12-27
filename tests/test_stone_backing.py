@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-import subprocess
 import tempfile
 import unittest
 from PIL import Image, ImageChops
@@ -21,10 +20,6 @@ class StoneBackingTests(unittest.TestCase):
             self.assertEqual(sha(root / 'generated' / layer['image']), layer['sha256'])
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
-            manifest_path = directory / 'manifest.json'
-            subprocess.run(['node', str(ROOT / 'tools/variant_fidelity_manifest.js'),
-                            '--cases', str(ROOT / 'reference/variant-cases.json'),
-                            '--output', str(manifest_path)], cwd=ROOT, check=True, capture_output=True)
             donor = Image.open(root / 'generated/donor-regions.png').convert('RGB')
             allowed = Image.new('L', donor.size)
             for key in config['priority']:
@@ -32,7 +27,7 @@ class StoneBackingTests(unittest.TestCase):
             corrupt = Image.new('RGB', donor.size, (255, 0, 255))
             corrupt.paste(donor, (0, 0), allowed)
             corrupt.save(directory / 'donor.png')
-            actual = build(config, json.loads(manifest_path.read_text()), directory / 'donor.png', directory / 'out')
+            actual = build(config, directory / 'donor.png', directory / 'out')
             with Image.open(directory / 'out/backing.png') as rendered:
                 with Image.open(root / 'generated/backing.png') as reference:
                     self.assertEqual(rendered.mode, reference.mode)
