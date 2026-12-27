@@ -811,6 +811,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs","sha":"444e599cee2a2eeb812d2389bb232b24bca31ef7","detail":"Local synthetic handler matrix exercises list, issue and revoke with the real role policy for Admin, Staff, anonymous, missing identity id and Buyer. Denied requests do not access storage or mail. Seven lifecycle tests pass; provider-backed hosted identity and persistence remain unverified."},
         {
           "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md",
           "sha": "1c54a6c28c9cef365a3115fd361903a8ffb97f64",
@@ -1393,6 +1394,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs","sha":"444e599cee2a2eeb812d2389bb232b24bca31ef7","detail":"Local synthetic handler matrix exercises list, issue and revoke with the real role policy for Admin, Staff, anonymous, missing identity id and Buyer. Denied requests do not access storage or mail. Seven lifecycle tests pass; provider-backed hosted identity and persistence remain unverified."},
         {
           "source": "app/core/administration-v5.js; app/tools/test-administration-v5.js; app/tools/test-v5-normal-save.js",
           "sha": "e6ac81b1236e3f54872e7a0b636fd6721cd79023",
