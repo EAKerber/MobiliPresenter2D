@@ -2300,7 +2300,7 @@
         },
         {
           "path": "app/styles.css",
-          "blobSha": "148930507a1c4d99e9b56c6b11b7104810120da1"
+          "blobSha": "904e0c665d39225f12d53270a94f59a44b35e4bf"
         },
         {
           "path": "app/public-theme.css",
@@ -2480,6 +2480,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Configurator reduced-motion hover states; preserve existing normal-motion styles and verify browser behavior.","previousPins":{"app/styles.css":"148930507a1c4d99e9b56c6b11b7104810120da1"},"currentPins":{"app/styles.css":"904e0c665d39225f12d53270a94f59a44b35e4bf"},"validation":"Local Chromium checks normal and reduced motion on carousel controls; exact-head gates required."},
     {"scope":"Localized stage and mini-scene state cycles; preserve catalog and authored labels.","previousPins":{"tests/configurator-copy-contract.test.cjs":"7a25e6213756cb3396a6b7809819b22496c7a60a"},"currentPins":{"tests/configurator-copy-contract.test.cjs":"bb89703a1939cd613c83092eb073939e81084017"},"validation":"Local copy contracts and Chromium V5 mini-scene cycle pass; exact-head gates required."},
     {"scope":"Reachability guard covers Configurator, private navigation and theme literal copy sources.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"71d0af9295ca4dee1b2c4c99cbff4e8fde0ed129"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"e36c68ac3f57b85bff358e15c2f91b396f02bd58"},"validation":"Workflow trigger and executable command contracts pass locally; exact-head gates required."},
     {"scope":"Literal copy consumer coverage for Configurator, private navigation and theme.","previousPins":{"tests/ui-copy-consumer-contract.test.cjs":"35d9fa44ab5f9e76d23a45512ab398b39c767aa8"},"currentPins":{"tests/ui-copy-consumer-contract.test.cjs":"d5821429e963d03b101c2deb67b70c0eeaff0c71"},"validation":"Literal catalog fallback tests pass locally; dynamic keys and authored data remain separately tested."},

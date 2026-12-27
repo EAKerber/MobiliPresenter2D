@@ -3951,7 +3951,12 @@
       },{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Scoped Admin focus rules reuse the existing theme role instead of an undefined --focus fallback. Local Chromium checked ordinary and pricing-switch keyboard focus in light and dark. No global palette or component geometry changes were introduced." }
       ,
         {"source":"Product PR #1466; app/admin/admin.css; tests/ui-theme-browser.cjs","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Selective Admin focus role reuse published with context-specific widths and offsets. Other shared CSS families remain partial."}
-      ],
+      ,
+    {
+      "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
+      "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
+      "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
+    }],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
@@ -5404,6 +5409,11 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
       "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
       "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+    },
+    {
+      "source": "app/styles.css; tests/mobile-pip-main-browser.cjs",
+      "sha": "2e2bbc70f333e890f6b6b24340a867a9a41ffbf1",
+      "detail": "O Configurador removia a duração das transições, mas ainda deslocava botões, amostras e setas no hover com movimento reduzido. A regra contextual agora preserva a posição nesses controles; o Chromium local verificou a seta com e sem a preferência, mantendo o comportamento normal. As demais famílias continuam abertas."
     }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
