@@ -78,3 +78,10 @@ Development source `f7a4a40d78b7fdbdf32c2ac66d86dfd5a8c210b4`. Local Chromium, s
 The candidate runner covered 72 states across three profiles, two themes, two steps, three scroll fractions and two policies. Occurrences are not unique elements. The separate painted run covered 24 states and 232 text occurrences. Its lowest sampled ratio was 4.89:1, with zero sampled failures. It excludes non-hit-testable text and non-opaque, filtered or blended ancestor chains. It does not establish universal painted contrast, other surfaces, hosted behavior or human approval.
 
 Run `node tests/ci/config-runtime-backdrop-capture.cjs <temporary.json.gz>` and `node tests/ci/config-painted-backdrop.cjs <temporary.json.gz>` with Playwright Chromium. The first prints classified groups. The second fails on sampled threshold violations. Temporary capture files were discarded after this review. Unaffected families can advance independently. Preserve HOLD for a changed consumer without its relevant paint evidence.
+
+
+## Dock-disabled painted subgate — 2026-12-27
+
+The existing Chromium paint runner now validates the disabled-dock policy after the V5 fixture is loaded and samples navigation under both policies. The local run covered 48 states, 368 text occurrences, and no sampled threshold failures. The lowest ratio was 4.59:1 in the first run and 4.89:1 on the committed-tree repeat. Default-policy samples included the dock; disabled-policy samples did not.
+
+Run `node tests/ci/config-painted-backdrop.cjs <temporary.json.gz>` with Playwright Chromium. The report is reproducible and may be discarded after review. Filtered, non-opaque, blended, obscured and untested states remain outside the measurement. Hosted behavior and human approval remain separate.
