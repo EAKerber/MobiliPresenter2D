@@ -313,7 +313,7 @@ async function verifyPageLogoutOwnership(browser, origin) {
     await page.goto(origin + route + "?ownership=1", { waitUntil: "networkidle" });
     await page.locator("[data-private-menu-toggle]").click();
     const button = page.locator("#logoutButton");
-    const status = page.locator("[data-private-account] [role=status]");
+    const status = page.locator("[data-private-account] [role=alert]");
     await button.waitFor({ state: "visible" });
     await button.click();
     await status.waitFor({ state: "visible" });
