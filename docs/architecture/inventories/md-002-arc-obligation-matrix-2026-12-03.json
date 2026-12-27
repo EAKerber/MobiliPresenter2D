@@ -509,7 +509,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"
+          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -555,7 +555,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"
+          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -890,7 +890,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"
+          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
         }
       ],
       "state": "partial",
@@ -983,7 +983,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"
+          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1126,7 +1126,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"
+          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
         }
       ],
       "state": "partial",
@@ -1414,7 +1414,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"
+          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
         }
       ],
       "state": "partial",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Access feedback priority and unchanged catalog ownership; revalidate current source, tests and ARC-13 crosswalk.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"8c24106ccb205746e76690b6f64a33a1994e9ccc"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Fullscreen transition ordering and exact browser contract.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"708742e8f026530cfaa7f9b3ee9d583e0c59d31d"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"},"validation":"Deferred-promise regression reproduced and passed locally; exact browser gate required."},
     {"scope":"Buyer DTO confidentiality regression and commercial proof boundaries.","previousPins":{"tests/buyer-configuration-endpoint.test.mjs":"a94d8c66583600691a034e0678440791614a1d05"},"currentPins":{"tests/buyer-configuration-endpoint.test.mjs":"3633daf894d6252651bd9a0918fce1a37baea2c9"},"validation":"Local Buyer endpoint contract passed; hosted seller authorization remains unverified."},
     {"scope":"Admin focus uses the existing theme role; revalidate source and browser contracts.","previousPins":{"app/admin.html":"8244d16c8b0bef065fb33c891d52199144a79838","tests/ui-theme-browser.cjs":"abe270f32d7bfc071c9b32911c45e204ead71c2b"},"currentPins":{"app/admin.html":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","tests/ui-theme-browser.cjs":"fecc30fda9f7f144747ad2894e6467281b4d7cba"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},

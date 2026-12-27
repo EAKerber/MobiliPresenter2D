@@ -101,7 +101,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
-            "tests/ci/public-video-fullscreen-transition.test.cjs",
+            "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
             "app/about/**",
@@ -159,7 +159,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
-            "tests/ci/public-video-fullscreen-transition.test.cjs",
+            "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
             "app/about/**",
@@ -297,7 +297,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
-            "tests/ci/public-video-fullscreen-transition.test.cjs",
+            "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
             "app/about/**",
@@ -355,7 +355,7 @@
           "types": null,
           "pathIncludes": [
             "tests/ci/public-navigation-semantic-browser.mjs",
-            "tests/ci/public-video-fullscreen-transition.test.cjs",
+            "app/tools/test-public-video-fullscreen.cjs",
             "app/core/public-video-fullscreen.js",
             "app/how-it-works/**",
             "app/about/**",
