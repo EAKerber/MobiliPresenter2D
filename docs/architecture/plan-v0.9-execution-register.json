@@ -3389,8 +3389,8 @@
           "sha": "ea793e613dee23007e545ef4a4a88a2c9a81760e",
           "detail": "Bounded scan of eight active Product CSS files at development@ea793e613dee23007e545ef4a4a88a2c9a81760e: --public-text/--public-accent/--public-surface and ui-theme focus/control aliases already exist; VIS-002's DS manifest remains reference-only with implementationAuthorized=false; VIS-002C is a narrow existing contextual export; .module-number remains component-scoped. No new token is selected. This is not the complete literal/consumer/state audit: CSS-01 remains partial and no current AR2-03 completion receipt was located."
         },
-          {"source": "tests/ci/shared-style-cache-browser.cjs", "sha": "75ba24fa9d2cf173874613fe2978ddd7d3322d71", "detail": "Local Chromium verified distinct editorial and configurator card layouts and light/dark backgrounds, selected/blocked configurator states, consistent shared stylesheet URLs across seven shells and a warm local cache. The cache headers were simulated. No shared token was approved or introduced; broader token selection remains open."}
-        ],
+          {"source": "tests/ci/shared-style-cache-browser.cjs", "sha": "75ba24fa9d2cf173874613fe2978ddd7d3322d71", "detail": "Local Chromium verified distinct editorial and configurator card layouts and light/dark backgrounds, selected/blocked configurator states, consistent shared stylesheet URLs across seven shells and a warm local cache. The cache headers were simulated. No shared token was approved or introduced; broader token selection remains open."},{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Reviewed Admin keyboard focus as a candidate. A new alias would duplicate the existing --ui-theme-focus role without replacing an independent authority; use the existing alias for both controls and retain their distinct geometry. No new shared token selected. Other candidate decisions remain open." }
+      ],
       "nextAction": "Complete CSS-01's active literal/consumer/theme-state classification and verify AR2-03. Repeat the candidate scan across all relevant loaded sheets and states; implement only if at least two real consumers share one approved semantic role, the cascade is predictable, maintenance gain exceeds distribution overhead, and rollback is small. Keep .module-number within CSS-03 until its component ownership is resolved."
     },
     {
@@ -3808,7 +3808,7 @@
           "sha": "2345cf201b0f714c6ba0df1393beda825c585904",
           "detail": "A \u00e1rvore integrada corresponde ao head validado 294c6f18. Dourado do tema escuro ajustado no Admin e Configurador; contraste local preservado. Sem promo\u00e7\u00e3o a main ou aprova\u00e7\u00e3o visual global."
         },
-      {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","detail":"Admin feedback preserves separate blocking-alert and status announcement roles on repeated messages. Scoped behavior only."}
+      {"source":"app/admin/admin.js; tests/admin-publication-feedback.test.cjs","sha":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","detail":"Admin feedback preserves separate blocking-alert and status announcement roles on repeated messages. Scoped behavior only."},{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Admin keyboard focus now explicitly uses the existing theme focus alias for ordinary controls and the pricing publication switch, retaining separate widths and offsets. Local Chromium checked both themes with synthetic controls in the real Admin cascade. Other state families and assistive review remain open." }
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
@@ -3850,7 +3850,7 @@
         "source": "tests/ci/shared-style-cache-browser.cjs",
         "sha": "39ff72f4ba8eb628942aff9a04b4ae185a55a1b2",
         "detail": "Scoped CSSOM test distinguishes editorial cards from interactive Configurator cards in both themes, including selected, blocked and keyboard-focus states. Shared stylesheet cache identities agree locally. No global token equivalence or cross-component refactor is inferred."
-      }
+      },{ "source": "tests/ui-theme-browser.cjs", "sha": "fecc30fda9f7f144747ad2894e6467281b4d7cba", "detail": "Scoped Admin focus rules reuse the existing theme role instead of an undefined --focus fallback. Local Chromium checked ordinary and pricing-switch keyboard focus in light and dark. No global palette or component geometry changes were introduced." }
       ],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },

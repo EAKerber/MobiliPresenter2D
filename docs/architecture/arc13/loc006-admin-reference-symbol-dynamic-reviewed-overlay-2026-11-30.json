@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "8244d16c8b0bef065fb33c891d52199144a79838",
-      "sha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"
+      "gitBlob": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700",
+      "sha256": "c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d"
     },
     "app/admin/admin.js": {
       "gitBlob": "b13f774a145a029b2d49e22a0742f95f724e720c",
@@ -57,7 +57,7 @@
       "id": "ff6bef0e24842a23",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7",
+        "sourceSha256": "c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -77,7 +77,7 @@
       "id": "31841ccf46a2a89c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7",
+        "sourceSha256": "c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d",
         "line": 40,
         "column": 13,
         "sink": "attribute:for",
@@ -97,7 +97,7 @@
       "id": "fe36632025cec163",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7",
+        "sourceSha256": "c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -117,7 +117,7 @@
       "id": "622833e234728bb4",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7",
+        "sourceSha256": "c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d",
         "line": 51,
         "column": 13,
         "sink": "attribute:for",
@@ -137,7 +137,7 @@
       "id": "856d910364d6c4b6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7",
+        "sourceSha256": "c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -666,6 +666,7 @@
     "scope": "Linhas, expressões, proprietários e rotas revisados permanecem iguais; mudanças de sessão e versões de cache foram verificadas fora dos textos selecionados."
   },
   "sourceRevalidations": [
+    {"source":"app/admin.html","previous":{"gitBlob":"8244d16c8b0bef065fb33c891d52199144a79838","sha256":"024eb3caa3b16601772f785115d880be7721db4364b3679bc6207028e724fae7"},"current":{"gitBlob":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","sha256":"c2c9da417372478c43e118c31e43987e62c24f8ab8d32e8fa6214cf54c14bd4d"},"selectedCount":5,"scope":"Only the Admin stylesheet cache key changed; exact unchanged HTML text and accessibility occurrences were mapped.","mappedIds":[["ff6bef0e24842a23","ff6bef0e24842a23"],["31841ccf46a2a89c","31841ccf46a2a89c"],["fe36632025cec163","fe36632025cec163"],["622833e234728bb4","622833e234728bb4"],["856d910364d6c4b6","856d910364d6c4b6"]]},
     {
       "source": "app/admin.html",
       "previous": {

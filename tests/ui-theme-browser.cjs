@@ -229,12 +229,64 @@ async function assertCachedThemeRefresh(browser) {
   }
 }
 
+// Verify the Admin controls against the existing theme focus alias in their real cascade.
+async function assertAdminFocusAlias(browser, origin) {
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  await page.route("**/*", route => new URL(route.request().url()).origin === origin
+    ? route.continue() : route.abort());
+  try {
+    await page.goto(origin + "/admin.html", { waitUntil: "domcontentloaded" });
+    await page.waitForFunction(() => Boolean(window.CASA_UI_THEME));
+    await page.evaluate(() => {
+      const fixture = document.createElement("div");
+      fixture.id = "admin-focus-fixture";
+      const start = document.createElement("button");
+      start.textContent = "Início do teste";
+      const button = document.createElement("button");
+      button.textContent = "Controle";
+      const label = document.createElement("label");
+      label.className = "pricing-publication-switch";
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      label.append(input, "Publicação");
+      fixture.append(start, button, label);
+      document.body.append(fixture);
+    });
+    for (const theme of ["light", "dark"]) {
+      await page.evaluate(mode => window.CASA_UI_THEME.setMode(mode), theme);
+      const expected = await page.evaluate(() => {
+        const sample = document.createElement("span");
+        sample.style.color = "var(--ui-theme-focus)";
+        document.body.append(sample);
+        const color = getComputedStyle(sample).color;
+        sample.remove();
+        return color;
+      });
+      await page.locator("#admin-focus-fixture button").first().focus();
+      for (const [selector, width] of [["#admin-focus-fixture button:nth-child(2)", "2px"],
+        ["#admin-focus-fixture input", "3px"]]) {
+        await page.keyboard.press("Tab");
+        const result = await page.locator(selector).evaluate(element => {
+          const style = getComputedStyle(element);
+          return { active: document.activeElement === element, visible: element.matches(":focus-visible"),
+            color: style.outlineColor, width: style.outlineWidth, offset: style.outlineOffset };
+        });
+        assert.deepEqual(result, { active: true, visible: true, color: expected, width, offset: "3px" },
+          theme + " " + selector + " uses the shared focus role");
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}
+
 async function main() {
   fs.mkdirSync(outputDir, { recursive: true });
   const browser = await chromium.launch({ headless: true });
   const results = [];
 
   try {
+    await assertAdminFocusAlias(browser, origin);
     await assertModuleCardScopes(browser, origin);
     await assertBrandSwapDuringSlowLoad(browser, origin);
     await assertCachedThemeRefresh(browser);
