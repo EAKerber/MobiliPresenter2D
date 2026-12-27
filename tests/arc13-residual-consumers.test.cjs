@@ -378,3 +378,31 @@ test("Viewer startup adapter errors link to the startup alert only where proven"
     assert.notEqual(item.consumerLinkStatus, "fixed-fallback-only");
   }
 });
+
+test("runtime failure boundaries retain exact localized consumer links", () => {
+  const inventory = JSON.parse(fs.readFileSync(path.join(root, "architecture/arc13/ui-text-candidates.json"), "utf8"));
+  const sinks = new Map(inventory.entries.map(item => [item.id, item]));
+  const cases = [
+    ["app/app.js", [2731, 2732, 2899], ["app/app.js:2693"]],
+    ["app/core/private-navigation.js", [86], ["app/core/private-navigation.js:66"]],
+    ["app/core/private-navigation.js", [232], ["app/core/private-navigation.js:131"]],
+    ["app/core/public-video-fullscreen.js", [52, 61], ["app/core/public-video-fullscreen.js:66"]],
+    ["app/access/manage.js", [63, 68], ["app/access/manage.js:143", "app/access/manage.js:162", "app/access/manage.js:209"]],
+    ["app/core/admin-bootstrap-retry.mjs", [82, 85], ["app/admin/admin.js:1776", "app/admin/admin.js:2554"]],
+    ["app/core/published-buyer-projection.js", [14, 18, 39, 204], ["app/app.js:2693"]],
+    ["app/landing/landing.js", [255], ["app/index.html:67"]]
+  ];
+  for (const [source, lines, targets] of cases) for (const line of lines) {
+    const item = inventory.sourceEntries.find(entry => entry.source === source && entry.line === line
+      && entry.sourceRole === "error-message-source");
+    assert.ok(item, source + ":" + line);
+    assert.equal(item.consumerLinkStatus, "fixed-fallback-only", item.id);
+    assert.deepEqual(item.failureFallbackRefs.map(ref => ref.source + ":" + ref.line).sort(), [...targets].sort());
+    for (const ref of item.failureFallbackRefs) {
+      const sink = sinks.get(ref.sinkId);
+      assert.ok(sink, item.id + " has an existing sink");
+      assert.equal(sink.source, ref.source);
+      assert.equal(sink.line, ref.line);
+    }
+  }
+});

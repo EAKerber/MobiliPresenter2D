@@ -1857,7 +1857,7 @@
         },
         {
           "path": "tools/arc13/scan-js-sinks.mjs",
-          "blobSha": "ba4828e06be5443599ac1a5b9a9e10cee1b70007"
+          "blobSha": "b843fb9ec5f5cbfb8f02ea44fb8f0784af574ec5"
         },
         {
           "path": "tools/arc13/scan-ui-inventory.py",
@@ -2148,6 +2148,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Reconcile bounded runtime failure consumers without changing runtime.","previousPins":{"tools/arc13/scan-js-sinks.mjs":"ba4828e06be5443599ac1a5b9a9e10cee1b70007"},"currentPins":{"tools/arc13/scan-js-sinks.mjs":"b843fb9ec5f5cbfb8f02ea44fb8f0784af574ec5"},"sourceCommit":"c0e62a194516c8fbf0c050dc53684cbe6dc82316","validation":"Existing access, authentication, Viewer and ARC-13 contract tests and all reviewed overlays passed."},
     {"scope":"Keep Viewer startup contract tests in the existing CI contract suite; no app runtime or app path changes.","previousPins":{"app/viewer/scene-adapters.test.mjs":"66c90cbd12adf70ee9a2dc853a8e5729f5c3c397","tests/ci/viewer-price-wire-contract.test.cjs":"71167149d2d2c09a4d4787fea5ee782b90c5cf9d"},"currentPins":{"app/viewer/scene-adapters.test.mjs":"bdd9afcde3e26f63a40ccfb1077d42e022eaad4f","tests/ci/viewer-price-wire-contract.test.cjs":"80e71d49cf760c19be1515327a22be5a912ff9da"},"sourceCommit":"b4e65a553fc32e8d492b6ae0ccaa4f6f7c69ff32","validation":"The Viewer contract suite exercises the same twelve negative cases."},
     {"scope":"Viewer startup failure-to-localized-alert links and negative contract tests; prior receipts retain their original pins.","previousPins":{"app/viewer/scene-adapters.test.mjs":"bdd9afcde3e26f63a40ccfb1077d42e022eaad4f","tests/ci/viewer-price-wire-contract.test.cjs":"3948a943036d07ae13b2cbbdc3a64db5c7f5b5f2","tools/arc13/scan-js-sinks.mjs":"624c1f7ab40e84ab6dd0b75b689007b0a9ff2707"},"currentPins":{"app/viewer/scene-adapters.test.mjs":"66c90cbd12adf70ee9a2dc853a8e5729f5c3c397","tests/ci/viewer-price-wire-contract.test.cjs":"71167149d2d2c09a4d4787fea5ee782b90c5cf9d","tools/arc13/scan-js-sinks.mjs":"ba4828e06be5443599ac1a5b9a9e10cee1b70007"},"sourceCommit":"bd3016e01c5184a31536e8d97db293ac1680979c","validation":"Viewer DTO and adapter contract tests, ARC-13 occurrence links and all reviewed overlays pass."},
     {

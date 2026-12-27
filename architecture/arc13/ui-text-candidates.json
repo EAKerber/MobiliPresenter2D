@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "33917a89d8eea7195d6917945604a630bbe685ee59efcf70acc89962e8e7139f"
+      "sha256": "89b6b88177307c50718b1f6f4e49c150379acd23c18ec16181cc95e6c22a902a"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -98,12 +98,12 @@
     "javascriptTextSourceRecordsActive": 295,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 20,
-    "javascriptTextSourceRecordsDiagnostic": 57,
+    "javascriptTextSourceRecordsNeedsFlowReview": 0,
+    "javascriptTextSourceRecordsDiagnostic": 77,
     "javascriptTextSourceRecordsWithSinkLinks": 151,
     "javascriptTextSourceSinkLinks": 152,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 39,
-    "javascriptTextSourceFailureFallbackLinks": 39,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 55,
+    "javascriptTextSourceFailureFallbackLinks": 61,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -36844,14 +36844,16 @@
       "literalSegments": [
         "request_failed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The revoke handler reports an unconfirmed action without displaying the API error.",
+        "The refresh handler selects fixed load or refresh copy without displaying the API error.",
+        "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
       ],
       "sourceExpression": "result?.error || \"request_failed\"",
       "selectionOperators": [
@@ -36867,7 +36869,46 @@
         "/access/manage"
       ],
       "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "dea831f213b3e36f"
+      "id": "dea831f213b3e36f",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "86dd7eab644232f2",
+          "source": "app/access/manage.js",
+          "line": 143,
+          "sink": "property:textContent",
+          "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
+        },
+        {
+          "sinkId": "6af2bf6fd455812d",
+          "source": "app/access/manage.js",
+          "line": 162,
+          "sink": "property:textContent",
+          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
+        },
+        {
+          "sinkId": "ad4e0e8d6d2f6e33",
+          "source": "app/access/manage.js",
+          "line": 209,
+          "sink": "property:textContent",
+          "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/access/manage.js",
@@ -36883,14 +36924,16 @@
       "literalSegments": [
         "response_unconfirmed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The revoke handler reports an unconfirmed action without displaying the API error.",
+        "The refresh handler selects fixed load or refresh copy without displaying the API error.",
+        "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
       ],
       "sourceExpression": "\"response_unconfirmed\"",
       "selectionOperators": [],
@@ -36899,7 +36942,46 @@
         "/access/manage"
       ],
       "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "8d56db88bf8f5abc"
+      "id": "8d56db88bf8f5abc",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "86dd7eab644232f2",
+          "source": "app/access/manage.js",
+          "line": 143,
+          "sink": "property:textContent",
+          "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
+        },
+        {
+          "sinkId": "6af2bf6fd455812d",
+          "source": "app/access/manage.js",
+          "line": 162,
+          "sink": "property:textContent",
+          "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
+        },
+        {
+          "sinkId": "ad4e0e8d6d2f6e33",
+          "source": "app/access/manage.js",
+          "line": 209,
+          "sink": "property:textContent",
+          "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
+          "routeConsumers": [
+            "/access/manage"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The send handler selects bounded status copy for known error codes or an unconfirmed outcome."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",
@@ -36947,14 +37029,14 @@
       "literalSegments": [
         "invalid published configuration returned by the server"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
       ],
       "sourceExpression": "\"invalid published configuration returned by the server\"",
       "selectionOperators": [],
@@ -36963,7 +37045,22 @@
         "/config/"
       ],
       "sourceSha256": "29b5a862529fdf650076ea5e42b872515db8b6aa4977a43cf7dfef1d39661cf5",
-      "id": "e81c43dfea08c933"
+      "id": "e81c43dfea08c933",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",
@@ -36979,14 +37076,14 @@
       "literalSegments": [
         "published configuration unavailable or unauthorized"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
       ],
       "sourceExpression": "\"published configuration unavailable or unauthorized\"",
       "selectionOperators": [],
@@ -36995,7 +37092,22 @@
         "/config/"
       ],
       "sourceSha256": "29b5a862529fdf650076ea5e42b872515db8b6aa4977a43cf7dfef1d39661cf5",
-      "id": "60121b6ac7819b72"
+      "id": "60121b6ac7819b72",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/app.js",
@@ -37011,14 +37123,14 @@
       "literalSegments": [
         "configurator_runtime_unavailable"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
       ],
       "sourceExpression": "\"configurator_runtime_unavailable\"",
       "selectionOperators": [],
@@ -37027,7 +37139,22 @@
         "/config/"
       ],
       "sourceSha256": "29b5a862529fdf650076ea5e42b872515db8b6aa4977a43cf7dfef1d39661cf5",
-      "id": "b4d2cb608ae2a1e5"
+      "id": "b4d2cb608ae2a1e5",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Configurator fails closed with fixed catalog copy; the underlying error is only logged."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -37043,14 +37170,14 @@
       "literalSegments": [
         "authenticated fetch and user lookup required"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "unreachable-dependency-guard"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-unlinked-conditional",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The sole caller at app/admin/admin.js:1579 supplies fetch and getUser functions. The guard is structurally inside a path caught by showUser(), but its condition is not reachable through the current caller; keep unlinked."
       ],
       "sourceExpression": "\"authenticated fetch and user lookup required\"",
       "selectionOperators": [],
@@ -37075,14 +37202,14 @@
       "literalSegments": [
         "Authenticated admin session required"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "session-owner-invariant"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-unlinked-conditional",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The current Admin caller selects an owner before load(); the no-owner guard is a session invariant."
       ],
       "sourceExpression": "\"Authenticated admin session required\"",
       "selectionOperators": [],
@@ -37107,14 +37234,15 @@
       "literalSegments": [
         "Stale admin session"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current.",
+        "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."
       ],
       "sourceExpression": "\"Stale admin session\"",
       "selectionOperators": [],
@@ -37123,7 +37251,34 @@
         "/admin"
       ],
       "sourceSha256": "7efadc4f8e6f1d35d987a22c24efbe38b9a8d5a2831d709a1a450d5165597584",
-      "id": "7ea848b97ffdada8"
+      "id": "7ea848b97ffdada8",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "242765a13d96e682",
+          "source": "app/admin/admin.js",
+          "line": 1776,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current."
+        },
+        {
+          "sinkId": "305b646470b8d57e",
+          "source": "app/admin/admin.js",
+          "line": 2554,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/admin-bootstrap-retry.mjs",
@@ -37139,14 +37294,15 @@
       "literalSegments": [
         "Stale admin session"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current.",
+        "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."
       ],
       "sourceExpression": "\"Stale admin session\"",
       "selectionOperators": [],
@@ -37155,7 +37311,34 @@
         "/admin"
       ],
       "sourceSha256": "7efadc4f8e6f1d35d987a22c24efbe38b9a8d5a2831d709a1a450d5165597584",
-      "id": "33ddb7f62512ceb8"
+      "id": "33ddb7f62512ceb8",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "242765a13d96e682",
+          "source": "app/admin/admin.js",
+          "line": 1776,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "A stale session rejects the pending bootstrap; showUser() maps the failure to bounded Admin copy when its run remains current."
+        },
+        {
+          "sinkId": "305b646470b8d57e",
+          "source": "app/admin/admin.js",
+          "line": 2554,
+          "sink": "helper:setMessage",
+          "expression": "adminLoadErrorMessage(error)",
+          "routeConsumers": [
+            "/admin"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The current Admin load failure is mapped to bounded status copy by adminLoadErrorMessage()."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/administration-v5.js",
@@ -37409,14 +37592,14 @@
       "literalSegments": [
         "configuration is required"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-to-generic-admin-status"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-error-to-fixed-fallback",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The upgrade() null guard rejects invalid input before normalization. It is shared by server and local callers; no single UI fallback is guaranteed."
       ],
       "sourceExpression": "\"configuration is required\"",
       "selectionOperators": [],
@@ -37772,14 +37955,14 @@
       "literalSegments": [
         "session_revocation_failed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The logout catch calls showLogoutFailure() and leaves the user on the current page."
       ],
       "sourceExpression": "\"session_revocation_failed\"",
       "selectionOperators": [],
@@ -37791,7 +37974,25 @@
         "/config/"
       ],
       "sourceSha256": "9ef9bd9073cc7f47c8788eefda68824dea42784bc0d273237a345955b41a3fc2",
-      "id": "4505db42fe0f20e4"
+      "id": "4505db42fe0f20e4",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "dcfb60fcd852e059",
+          "source": "app/core/private-navigation.js",
+          "line": 66,
+          "sink": "property:textContent",
+          "expression": "copy(\"navigation.logoutFailure\", \"Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.\")",
+          "routeConsumers": [
+            "/access/",
+            "/access/manage",
+            "/admin",
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The logout catch calls showLogoutFailure() and leaves the user on the current page."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/private-navigation.js",
@@ -37807,14 +38008,14 @@
       "literalSegments": [
         "session_lookup_failed"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "syncFromAuth() catches the session lookup rejection and renders the fixed retry note."
       ],
       "sourceExpression": "\"session_lookup_failed\"",
       "selectionOperators": [],
@@ -37826,7 +38027,25 @@
         "/config/"
       ],
       "sourceSha256": "9ef9bd9073cc7f47c8788eefda68824dea42784bc0d273237a345955b41a3fc2",
-      "id": "8b6c2a7c231fc700"
+      "id": "8b6c2a7c231fc700",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5c783aa0523e3203",
+          "source": "app/core/private-navigation.js",
+          "line": 131,
+          "sink": "property:textContent",
+          "expression": "copy(\"navigation.privateAccessState.lookupFailure\", \"Não foi possível verificar o acesso. Feche e abra o menu para tentar novamente.\")",
+          "routeConsumers": [
+            "/access/",
+            "/access/manage",
+            "/admin",
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "syncFromAuth() catches the session lookup rejection and renders the fixed retry note."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-module-projection.js",
@@ -38722,14 +38941,14 @@
       "literalSegments": [
         "fullscreen_exit_unavailable"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The click handler catches fullscreen errors and displays the supplied fixed failure copy."
       ],
       "sourceExpression": "\"fullscreen_exit_unavailable\"",
       "selectionOperators": [],
@@ -38739,7 +38958,23 @@
         "/how-it-works/"
       ],
       "sourceSha256": "f8e182730ec1b81ba27e772bb25f7747e969f39fa6c57535951bd52b4ba7914c",
-      "id": "74d128f2b907bbf7"
+      "id": "74d128f2b907bbf7",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "c9d49045ce06c3d3",
+          "source": "app/core/public-video-fullscreen.js",
+          "line": 66,
+          "sink": "property:textContent",
+          "expression": "copy.failure",
+          "routeConsumers": [
+            "/",
+            "/how-it-works/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The click handler catches fullscreen errors and displays the supplied fixed failure copy."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/public-video-fullscreen.js",
@@ -38755,14 +38990,14 @@
       "literalSegments": [
         "fullscreen_unavailable"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The click handler catches fullscreen errors and displays the supplied fixed failure copy."
       ],
       "sourceExpression": "\"fullscreen_unavailable\"",
       "selectionOperators": [],
@@ -38772,7 +39007,23 @@
         "/how-it-works/"
       ],
       "sourceSha256": "f8e182730ec1b81ba27e772bb25f7747e969f39fa6c57535951bd52b4ba7914c",
-      "id": "0d1ddfe324dce900"
+      "id": "0d1ddfe324dce900",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "c9d49045ce06c3d3",
+          "source": "app/core/public-video-fullscreen.js",
+          "line": 66,
+          "sink": "property:textContent",
+          "expression": "copy.failure",
+          "routeConsumers": [
+            "/",
+            "/how-it-works/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The click handler catches fullscreen errors and displays the supplied fixed failure copy."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/published-buyer-projection.js",
@@ -38788,14 +39039,14 @@
       "literalSegments": [
         "published buyer configuration is required"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert."
       ],
       "sourceExpression": "\"published buyer configuration is required\"",
       "selectionOperators": [],
@@ -38804,7 +39055,31 @@
         "/config/"
       ],
       "sourceSha256": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
-      "id": "ac2cb6d580df0021"
+      "id": "ac2cb6d580df0021",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/buyer-configuration.mjs",
+            "line": 72,
+            "expression": "return jsonResponse({ error: \"published_configuration_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches publication/projection errors and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "3dc2b29e99d930dda07afd939b6e054453f5d8b35bc8a355f92be03782180f78"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/published-buyer-projection.js",
@@ -38820,14 +39095,14 @@
       "literalSegments": [
         "unsupported published buyer configuration schema"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert."
       ],
       "sourceExpression": "\"unsupported published buyer configuration schema\"",
       "selectionOperators": [],
@@ -38836,7 +39111,31 @@
         "/config/"
       ],
       "sourceSha256": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
-      "id": "ee1ad4511d4da515"
+      "id": "ee1ad4511d4da515",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/buyer-configuration.mjs",
+            "line": 72,
+            "expression": "return jsonResponse({ error: \"published_configuration_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches publication/projection errors and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "3dc2b29e99d930dda07afd939b6e054453f5d8b35bc8a355f92be03782180f78"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/published-buyer-projection.js",
@@ -38852,14 +39151,14 @@
       "literalSegments": [
         "published stage missing from normalized flow: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert."
       ],
       "sourceExpression": "\"published stage missing from normalized flow: \" + stage.id",
       "selectionOperators": [],
@@ -38868,7 +39167,31 @@
         "/config/"
       ],
       "sourceSha256": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
-      "id": "efebb4a77fbb5ed4"
+      "id": "efebb4a77fbb5ed4",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The source is reached inside the buyer endpoint projection try; its catch returns a fixed 503 JSON response at netlify/functions/buyer-configuration.mjs:71-73. The client converts the failed response to a rejection and renders the fixed Configurator alert.",
+          "intermediateFailureResponse": {
+            "source": "netlify/functions/buyer-configuration.mjs",
+            "line": 72,
+            "expression": "return jsonResponse({ error: \"published_configuration_unavailable\" }, 503);",
+            "statusCode": 503,
+            "relationship": "server-exception-to-fixed-json-response",
+            "evidence": "The handler catches publication/projection errors and returns this fixed JSON error without exposing the exception.",
+            "sourceSha256": "3dc2b29e99d930dda07afd939b6e054453f5d8b35bc8a355f92be03782180f78"
+          }
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/published-buyer-projection.js",
@@ -38884,14 +39207,14 @@
       "literalSegments": [
         "invalid published buyer payload"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "applyConfiguratorSettings() calls consume() inside refreshPublishedConfiguration(); its catch calls failClosedPublishedConfiguration(), which renders the fixed alert."
       ],
       "sourceExpression": "\"invalid published buyer payload\"",
       "selectionOperators": [],
@@ -38900,7 +39223,22 @@
         "/config/"
       ],
       "sourceSha256": "d296b397e5b940132621083c631ff5f8ed754000fe20c9d2b3d425212a745497",
-      "id": "cf3ae557dfe9c9c4"
+      "id": "cf3ae557dfe9c9c4",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "19e95db69aae6f76",
+          "source": "app/app.js",
+          "line": 2693,
+          "sink": "property:textContent",
+          "expression": "uiCopy(\"configurator.feedback.configurationUnavailable\", \"Não foi possível validar a configuração publicada. O configurador está temporariamente indisponível.\")",
+          "routeConsumers": [
+            "/config/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "applyConfiguratorSettings() calls consume() inside refreshPublishedConfiguration(); its catch calls failClosedPublishedConfiguration(), which renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/core/ui-copy.js",
@@ -51360,14 +51698,14 @@
       "literalSegments": [
         "Não foi possível carregar o player do YouTube."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "player-recovery-diagnostic"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-no-ui-link",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The player API rejection restores the poster and removes the iframe; its Error text is never displayed."
       ],
       "sourceExpression": "\"Não foi possível carregar o player do YouTube.\"",
       "selectionOperators": [],
@@ -51392,14 +51730,14 @@
       "literalSegments": [
         "Imagem indisponível"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The image rejection commits the static unavailable caption without displaying the Error."
       ],
       "sourceExpression": "\"Imagem indisponível\"",
       "selectionOperators": [],
@@ -51408,7 +51746,22 @@
         "/"
       ],
       "sourceSha256": "2709b9b8a72bf44d0eaa99f0051161ac22040498428357d613369f9f281c783d",
-      "id": "403d346d1939a9f6"
+      "id": "403d346d1939a9f6",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "2578223eb49c4f7b",
+          "source": "app/index.html",
+          "line": 67,
+          "sink": "text:p",
+          "expression": "Imagem temporariamente indisponível.",
+          "routeConsumers": [
+            "/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The image rejection commits the static unavailable caption without displaying the Error."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
