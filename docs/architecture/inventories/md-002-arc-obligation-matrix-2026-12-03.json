@@ -2459,7 +2459,7 @@
         },
         {
           "path": "tests/ci/workflow-inventory.test.mjs",
-          "blobSha": "5b4412f95da7d66b98e960a8cd5379a7f8de6af8"
+          "blobSha": "6a8236145f29f10855827705f3ff02c4254c9f5d"
         }
       ],
       "workflows": [
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Classificação de fontes e alcance de gates ARC-13; baseline de workflows por SHA.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"5b4412f95da7d66b98e960a8cd5379a7f8de6af8"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"6a8236145f29f10855827705f3ff02c4254c9f5d"},"validation":"Contratos locais e duas regenerações idênticas; gates do head exato pendentes."},
     {"scope":"Classificação de autoridades de fontes e consumidores ARC-13, preservando conteúdo e runtime.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"98599c1cb1cc4ced47e0079e95532dc46b49eb83"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"b7877833ad56a2d95115247beae53cded2651e8e"},"validation":"Contrato local de fontes e ocorrências revisadas passou. Gates do head exato pendentes."},
     {"scope":"Private navigation logout alert and shared environment label; record selective Admin publication and refresh current source and ARC-13 pins.","previousPins":{"app/access/index.html":"52225870dffdb8fc33b22967a3a41ff72bdb9982","app/access/manage.html":"9009cef3a0269916941e3f2b300317e905a9cd7a","app/admin.html":"e6236fb81c17a8075dd7c6e4a9ce9209749b4f57","app/config/index.html":"0979710017cda6f9c8eb4c71051dc328414e4c87"},"currentPins":{"app/access/index.html":"cf6eb2022ed3f47ad54a15b624c7f8489fa43e05","app/access/manage.html":"1ffc34c6c5ec59d2c60dbc3b7e1340cd8bb59a2f","app/admin.html":"dcd9a933873601cad1021a4c67a049032a6af640","app/config/index.html":"452b918abf2469fc9e0c06fcffdb62fd2931c410"},"validation":"Synthetic private navigation and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Refresh exact test pins for Admin feedback cache-version assertions.","previousPins":{"app/tools/test-core.js":"323b60785e2df1cbd6d04c7dc0002c48575f95fd","tests/ci/admin-static-copy.test.cjs":"8d423b15d936b3963339ec953f7f49eb791fc855"},"currentPins":{"app/tools/test-core.js":"24a19abc49e9dc5549fae95f83cb4a15d3a2b153","tests/ci/admin-static-copy.test.cjs":"49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},

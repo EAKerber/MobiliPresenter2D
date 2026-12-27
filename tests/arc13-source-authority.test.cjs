@@ -9,6 +9,8 @@ const read = file => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
 // Source authority is independent of the role of an individual rendered sink.
 // These bounded families correspond to the source fields collected by ARC-13.
 const families = [
+  { source: "app/core/private-navigation.js", authority: "fixed-navigation-label",
+    roles: ["navigation-labels"], linked: ["ui-visible"] },
   { source: "app/data/catalog-data.js", authority: "product-catalog", roles: [
     "catalog-accessory-description", "catalog-accessory-title", "catalog-dimension-axis-order",
     "catalog-dimension-display", "catalog-finish-label", "catalog-handle-description",

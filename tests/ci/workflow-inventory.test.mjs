@@ -340,3 +340,16 @@ test('executed public contract tests trigger their owning workflows', () => {
     }
   }
 });
+
+test('ARC-13 source authority reaches its executable gate on both integration paths', () => {
+  const file = '.github/workflows/arc13-inventory-integrity.yml';
+  const target = 'tests/arc13-source-authority.test.cjs';
+  const workflow = definition(readFileSync(path.join(root, file), 'utf8'), file, 'blob-sha');
+  for (const eventName of ['pull_request', 'push']) {
+    const event = workflow.events.find(({ name }) => name === eventName);
+    assert(event, eventName);
+    assert(pathFilterIncludesFile(event.paths, target), eventName + ': source authority test is unreachable');
+  }
+  assert(workflow.commands.some(({ command }) => command.split(/\s+/).includes(target)
+    && /^node\s+--test\s/.test(command)), 'source authority test must execute');
+});
