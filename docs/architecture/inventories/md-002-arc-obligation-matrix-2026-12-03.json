@@ -210,7 +210,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         "commandToken": "access-confirmation-copy.test.mjs"
       },
@@ -267,7 +267,7 @@
       "id": "V5-ERROR",
       "source": {
         "path": "tests/admin-publication-feedback.test.cjs",
-        "blobSha": "3dfbee20ef39de5af1d488e7df41c9dd40b51b46"
+        "blobSha": "f944a4651f18d957912d871b816eb5c00f38afeb"
       },
       "assertion": "invalid publication candidates use public copy and never write",
       "contract": "Invalid drafts never write",
@@ -647,7 +647,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         "commandToken": "ui-copy-contract.test.mjs"
       },
@@ -670,7 +670,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         "commandToken": "technical-drawings-copy.test.cjs"
       },
@@ -1405,7 +1405,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         }
       ],
       "state": "unknown",
@@ -1537,7 +1537,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1624,7 +1624,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+              "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
             },
             {
               "role": "Published projection contract",
@@ -1723,7 +1723,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         },
         {
           "path": "app/access/index.html",
@@ -1810,7 +1810,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+              "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1903,7 +1903,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         }
       ],
       "tests": [
@@ -1919,7 +1919,7 @@
       "workflows": [
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         }
       ],
       "state": "partial",
@@ -2011,7 +2011,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         {
           "path": ".github/actions/setup-headless-chromium/action.yml",
@@ -2021,7 +2021,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "03183690bea180aa56d4e393c83b37a1fa6addee"
+          "blobSha": "b2400f9c5e07659a6ff48b5a27a216c22df19868"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2081,7 +2081,7 @@
         },
         {
           "path": ".github/workflows/arc13-inventory-integrity.yml",
-          "blobSha": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+          "blobSha": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
         },
         {
           "path": ".github/workflows/stone-browser.yml",
@@ -2692,6 +2692,31 @@
       },
       "sourceCommit": "5e676f5be9c35e590c58d2bc4caf6bfee4b9beb7",
       "validation": "Ten browser setup contracts passed; synthetic Chromium confirmed masking. No visual approval is claimed."
-    }
+    },
+    {
+      "scope": "Repeated Admin status and supersession. Existing semantic mappings retain their prior provenance.",
+      "previousPins": {
+        "app/admin/admin.js": "03183690bea180aa56d4e393c83b37a1fa6addee",
+        "tests/admin-publication-feedback.test.cjs": "3dfbee20ef39de5af1d488e7df41c9dd40b51b46"
+      },
+      "currentPins": {
+        "app/admin/admin.js": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9",
+        "tests/admin-publication-feedback.test.cjs": "673b63919125754a2cb79a51d862261eb2d7304c"
+      },
+      "sourceCommit": "61c56e6a64405b6f3a589abd75bb8435548d9740",
+      "validation": "Nine publication feedback tests and synthetic Chromium live-region mutation passed; screen-reader approval remains separate."
+    },
+    {
+      "scope": "Validate the bounded Admin repeat-feedback review in the existing ARC-13 workflow.",
+      "previousPins": {
+        ".github/workflows/arc13-inventory-integrity.yml": "d3f47b305c2b6ab854d93e12029feee4c20f30a6"
+      },
+      "currentPins": {
+        ".github/workflows/arc13-inventory-integrity.yml": "fa688fd4387fdc046dd48eb38c255cf357e83ca2"
+      },
+      "sourceCommit": "61c56e6a64405b6f3a589abd75bb8435548d9740",
+      "validation": "All affected reviewed overlays passed locally."
+    },
+    {"scope": "Keep visible Admin validation synchronous while repeating announcements in a separate live region.", "previousPins": {"app/admin/admin.js": "8020b88dfa02abb00981b41bf6821a3b69f3d0c9", "tests/admin-publication-feedback.test.cjs": "673b63919125754a2cb79a51d862261eb2d7304c", "architecture/arc13/ui-text-candidates.json": "7f9f457e9f163ae223170fc035ce2426433b1bad"}, "currentPins": {"app/admin/admin.js": "b2400f9c5e07659a6ff48b5a27a216c22df19868", "tests/admin-publication-feedback.test.cjs": "f944a4651f18d957912d871b816eb5c00f38afeb", "architecture/arc13/ui-text-candidates.json": "53bf681a66b68248c4b685472f6fc2cf4cf7fa79"}, "sourceCommit": "7e5b5ba08d2a8b0d51a892840b6a1eba9c28ea22", "validation": "Local publication feedback tests and affected ARC-13 overlay checks passed. Browser gates verify the complete flows."}
   ]
 }
