@@ -1185,6 +1185,10 @@
         {
           "path": ".github/workflows/development-ci-baseline-cluster.yml",
           "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+        },
+        {
+          "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+          "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
         }
       ],
       "state": "partial",
@@ -1219,8 +1223,8 @@
             "anchor": "missing prepared structure masks leave the previous scene intact"
           },
           "workflow": {
-            "path": ".github/workflows/development-ci-baseline-cluster.yml",
-            "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+            "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
           },
           "canonicalDenominator": false
         },
@@ -1253,8 +1257,8 @@
             "anchor": "repeated unmount is safe"
           },
           "workflow": {
-            "path": ".github/workflows/development-ci-baseline-cluster.yml",
-            "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+            "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
           },
           "canonicalDenominator": false
         },
@@ -1285,8 +1289,8 @@
             "anchor": "a later missing finish mask cannot partially change earlier layers"
           },
           "workflow": {
-            "path": ".github/workflows/development-ci-baseline-cluster.yml",
-            "blobSha": "8f28fa132de80d6316b834c786875fb8f123e8fd"
+            "path": ".github/workflows/viewer-base-price-contract-gate.yml",
+            "blobSha": "a670c9f929f487131aa002b172cf089e2b555436"
           },
           "canonicalDenominator": false
         }

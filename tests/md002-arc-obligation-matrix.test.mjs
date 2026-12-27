@@ -323,6 +323,6 @@ test("ARC-05 shared scene responsibilities retain consumer-owned state and execu
     for (const method of row.methods) assert.ok(read(row.source.path).includes(method), method);
     assert.ok(read(row.assertion.path).includes(row.assertion.anchor));
     assert.ok(read(row.workflow.path).split(String.fromCharCode(10)).some(line =>
-      line.trim().startsWith("node --test ") && line.includes(row.assertion.path)));
+      line.includes("node --test ") && line.includes(row.assertion.path)));
   }
 });

@@ -1180,3 +1180,35 @@ test('TST-002 V5 save assertions resolve to the reachable conditional-write gate
   }
   assert.equal(ids.size, 6);
 });
+
+
+test('TST-002 shared scene assertions reach the actual Viewer contract workflow', () => {
+  const crosswalk = JSON.parse(readFileSync(path.join(root, 'tools/ci/tst-002-shared-scene-crosswalk.json'), 'utf8'));
+  assert.equal(crosswalk.workItem, 'TST-002');
+  assert.equal(crosswalk.status, 'partial');
+  const execution = crosswalk.execution;
+  const bundle = map.bundles.find(candidate => candidate.id === crosswalk.slice);
+  assert(bundle?.execution.some(entry => entry.workflow === execution.workflow && entry.commands.includes(execution.command)));
+  const workflow = definition(readFileSync(path.join(root, execution.workflow), 'utf8'), execution.workflow, 'current-workflow-blob');
+  for (const name of execution.events) {
+    const event = workflow.events.find(candidate => candidate.name === name);
+    assert(event, name);
+    assert.deepEqual([...event.branches].sort(), [...execution.branches].sort());
+    assert(event.paths.includes(execution.pathFilter), name);
+    assert(event.paths.includes('app/viewer/**'), name);
+  }
+  const route = workflow.commands.find(candidate => candidate.command.includes(execution.command));
+  assert(route, 'the full scene unit command must run');
+  assert.equal(route.jobIf, null);
+  assert.equal(route.if, null);
+  assert.equal(new Set(crosswalk.assertions.map(row => row.assertionId)).size, 4);
+  for (const row of crosswalk.assertions) {
+    const source = readFileSync(path.join(root, row.source.file), 'utf8');
+    const start = source.indexOf('test("' + row.source.test + '"');
+    assert(start >= 0, row.source.test);
+    const end = source.indexOf(String.fromCharCode(10) + 'test(', start + 1);
+    const body = source.slice(start, end < 0 ? undefined : end);
+    for (const anchor of row.source.anchors) assert(body.includes(anchor), row.assertionId + ': ' + anchor);
+    assert(row.contract.length && row.risk && row.consumer);
+  }
+});

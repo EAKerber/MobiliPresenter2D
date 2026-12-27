@@ -768,7 +768,8 @@
           "workflow": ".github/workflows/viewer-base-price-contract-gate.yml",
           "scope": "pull_request and push on main/development for scene JavaScript and geometry",
           "commands": [
-            "node tests/viewer-base-price-browser-gate.mjs"
+            "node tests/viewer-base-price-browser-gate.mjs",
+            "node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs app/viewer/scene-adapters.test.mjs"
           ],
           "assertion": "Viewer selection and public price projection in the local fixture. CSS-only scene changes reach the Stone browser gate."
         }

@@ -1,0 +1,110 @@
+{
+  "schema": "M2DAssertionContractCrosswalk/1",
+  "workItem": "TST-002",
+  "status": "partial",
+  "slice": "shared-scene",
+  "scopeLimit": "Shared scene unit assertions only; does not claim full TST-002 coverage or hosted browser proof.",
+  "execution": {
+    "workflow": ".github/workflows/viewer-base-price-contract-gate.yml",
+    "command": "node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs app/viewer/scene-adapters.test.mjs",
+    "events": [
+      "pull_request",
+      "push"
+    ],
+    "branches": [
+      "main",
+      "development"
+    ],
+    "pathFilter": "app/core/scene-component.js"
+  },
+  "assertions": [
+    {
+      "assertionId": "SCENE.LAYERS",
+      "source": {
+        "file": "app/viewer/scene-adapters.test.mjs",
+        "test": "missing prepared structure masks leave the previous scene intact",
+        "anchors": [
+          "assert.equal(replacements, 0);",
+          "assert.equal(preparations, 2);"
+        ]
+      },
+      "contract": [
+        "ARC-05"
+      ],
+      "consumer": "Shared scene layers",
+      "risk": "Missing mask partially replaces scene",
+      "state": "Synthetic local scene and published projection",
+      "fixture": "Node VM and DOM doubles",
+      "evidence": {
+        "level": "E2",
+        "kind": "local contract test"
+      }
+    },
+    {
+      "assertionId": "SCENE.FINISH",
+      "source": {
+        "file": "app/viewer/scene-adapters.test.mjs",
+        "test": "a later missing finish mask cannot partially change earlier layers",
+        "anchors": [
+          "assert.equal(writes, 0);",
+          "assert.deepEqual(layers.map((layer) => layer.dataset), [{}, {}]);"
+        ]
+      },
+      "contract": [
+        "ARC-05"
+      ],
+      "consumer": "Shared finish renderer",
+      "risk": "Partial finish changes",
+      "state": "Synthetic local scene and published projection",
+      "fixture": "Node VM and DOM doubles",
+      "evidence": {
+        "level": "E2",
+        "kind": "local contract test"
+      }
+    },
+    {
+      "assertionId": "SCENE.SELECTION",
+      "source": {
+        "file": "app/viewer/scene-adapters.test.mjs",
+        "test": "viewer mounts the real shared scene renderer and keeps selection accessible across remount",
+        "anchors": [
+          "assert.equal(buttons[0].getAttribute(\"aria-pressed\"), \"true\");",
+          "assert.equal(adapter.getState().selectedEntityId, \"module-02\");"
+        ]
+      },
+      "contract": [
+        "ARC-06"
+      ],
+      "consumer": "Viewer scene",
+      "risk": "Selection and focus drift on remount",
+      "state": "Synthetic local scene and published projection",
+      "fixture": "Node VM and DOM doubles",
+      "evidence": {
+        "level": "E2",
+        "kind": "local contract test"
+      }
+    },
+    {
+      "assertionId": "SCENE.AUTHORITY",
+      "source": {
+        "file": "app/viewer/scene-adapters.test.mjs",
+        "test": "viewer session changes never mutate the published DTO or expose persistence",
+        "anchors": [
+          "assert.deepEqual(publicState, publishedSnapshot,",
+          "assert.equal(typeof adapter.persist, \"undefined\");"
+        ]
+      },
+      "contract": [
+        "ARC-07"
+      ],
+      "consumer": "Viewer session",
+      "risk": "Presentation writes published data",
+      "state": "Synthetic local scene and published projection",
+      "fixture": "Node VM and DOM doubles",
+      "evidence": {
+        "level": "E2",
+        "kind": "local contract test"
+      }
+    }
+  ]
+}
