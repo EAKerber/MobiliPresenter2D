@@ -509,7 +509,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
         },
         "commandToken": "public-navigation-semantic-browser.mjs"
       },
@@ -555,7 +555,7 @@
       "trigger": {
         "workflow": {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
         },
         "commandToken": "ui-theme-focus-token-contract.cjs"
       },
@@ -891,7 +891,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
         }
       ],
       "state": "partial",
@@ -984,7 +984,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
         },
         {
           "path": ".github/workflows/arc03c-static-page-build-gate.yml",
@@ -1127,7 +1127,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
         }
       ],
       "state": "partial",
@@ -1370,7 +1370,7 @@
           "blobSha": "1c6eba9754853d127ad13b9435ba78a0963d41c3"
         }
       ,
-          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"},
+          {"path": ".github/workflows/development-public-navigation-semantic.yml", "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"},
           {"path": ".github/workflows/development-access-dto-boundary.yml", "blobSha": "977de2cd621156fa2156d442ab44075a9e728431"},
           {"path": ".github/workflows/development-viewer-nav005-semantic.yml", "blobSha": "53c56aa48aefd3ea294feba30a4da3d80297a7f4"},
         {
@@ -1431,7 +1431,7 @@
           ],
           "workflow": {
             "path": ".github/workflows/development-public-navigation-semantic.yml",
-            "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+            "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
           },
           "canonicalDenominator": false
         },
@@ -1640,7 +1640,7 @@
         },
         {
           "path": ".github/workflows/development-public-navigation-semantic.yml",
-          "blobSha": "8c24106ccb205746e76690b6f64a33a1994e9ccc"
+          "blobSha": "05e39d0530b6191630f01faec0ab32cf4ff00c5d"
         }
       ],
       "state": "partial",
@@ -2705,6 +2705,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Exact hosted preview resolution and ready-only routing; revalidate the public CI source and contracts.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"8c24106ccb205746e76690b6f64a33a1994e9ccc"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"05e39d0530b6191630f01faec0ab32cf4ff00c5d"},"validation":"Synthetic exact-head resolver and routing contracts pass locally; hosted proof remains required on ready PRs."},
     {"scope":"Reconciled CI routing and inventory retention with current development source pins.","previousPins":{".github/workflows/development-test-impact-plan.yml":"4d4ea41f9669f9d63f2eee36a0159c5370213809","tests/ci/workflow-inventory.test.mjs":"e36c68ac3f57b85bff358e15c2f91b396f02bd58"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"35595aed4f7990075710ec12b8e83568ef051b53","tests/ci/workflow-inventory.test.mjs":"e9cb02bf58a365f38850ffe9c792a3f0d97cac2e"},"validation":"Local CI contracts and exact-source matrix validation required."},
     {"scope":"TST-001 inventory retention is scoped to CI changes, integration and failure; all inventory validation remains active.","previousPins":{".github/workflows/development-test-impact-plan.yml":"4d4ea41f9669f9d63f2eee36a0159c5370213809","tests/ci/workflow-inventory.test.mjs":"e36c68ac3f57b85bff358e15c2f91b396f02bd58"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"35595aed4f7990075710ec12b8e83568ef051b53","tests/ci/workflow-inventory.test.mjs":"e9cb02bf58a365f38850ffe9c792a3f0d97cac2e"},"validation":"72 local inventory and impact-selector tests and four shell retention scenarios passed; exact-head gates required."},
     {"scope":"Home hero hover regression expectation for reduced motion.","previousPins":{"tests/home-hero-phone-geometry-browser.cjs":"bceacf3f72ecb2811d3196ebca011ae472ea1c36"},"currentPins":{"tests/home-hero-phone-geometry-browser.cjs":"e877ac4491e866fb7c02ef528e38ddf8e8812208"},"validation":"Chromium checked light and dark themes with normal and reduced motion; exact-head gates required."},

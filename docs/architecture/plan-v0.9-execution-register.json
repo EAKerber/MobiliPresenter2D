@@ -2196,7 +2196,7 @@
       "sha": "650df78a43197f5c300d5db4e82258b7d6e4d319",
       "detail": "Os gatilhos de PR e push cobrem as dependências locais transitivas das funções públicas e de configuração, incluindo autorização e persistência V5. O teste percorre imports estáticos e falha com dependência ausente. Três testes passaram localmente e seis omissões foram verificadas por mutação. Outros workflows e readback hospedado permanecem separados."
     },
-          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"84ca543b798fd719e3ac9d1abbe2c7f8a4b16f9e","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
+          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
         ],
       "nextAction": "Preservar a cobertura de navegação privada, readiness e dependências transitivas do roteamento público. Revisar apenas os demais workflows críticos ainda divergentes."
     },
@@ -9607,7 +9607,7 @@
         "detail": "PR #1406 development squash 2d889a07 passed six applicable checks and skipped Supabase Preview. Selective main candidate #1407 head a2be4e6cede7e8734e495d6679ff9be8320db861 passed three applicable checks and skipped Supabase Preview. Main production deploy READY at this merge SHA, 17 seconds. No real email was sent and no separate preview was built."
       }
       ,
-          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"84ca543b798fd719e3ac9d1abbe2c7f8a4b16f9e","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
+          {"source":"tests/ci/resolve-exact-netlify-preview.test.mjs","sha":"e1cd8b75cfaab82e5046ddf71a95d87c964070aa","detail":"O gate hospedado de roteamento resolve o deploy imutável ligado ao SHA e à base exatos. Testes sintéticos cobrem main/development, base ou head divergente, falha e ausência de preview. Sem prova hospedada nova ou publicação."}
         ],
       "nextAction": "Continuar verificando integra\u00e7\u00e3o e publica\u00e7\u00e3o por pacote, com motivos de verifica\u00e7\u00f5es n\u00e3o aplic\u00e1veis."
     },

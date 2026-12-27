@@ -164,7 +164,8 @@ jobs:
         run: node tests/ci/public-navigation-semantic-browser.mjs
 
   hosted-public-webkit:
-    if: github.event_name == 'pull_request'
+    # Drafts use the local browser gate; ready PRs require the exact hosted preview.
+    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
     runs-on: ubuntu-latest
     timeout-minutes: 20
     container:

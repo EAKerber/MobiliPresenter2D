@@ -48,3 +48,10 @@ test("main routing gate uses the exact-head resolver and retains hosted checks",
   assert.ok(!browser.includes("deploy-preview-${PR_ID}"));
   assert.ok(workflow.includes("checks: read"));
 });
+test("development drafts retain local coverage without starting hosted validation", () => {
+  const workflow = readFileSync(".github/workflows/development-public-navigation-semantic.yml", "utf8");
+  const hosted = workflow.split("  hosted-public-webkit:")[1];
+  assert.ok(hosted.includes("github.event.pull_request.draft == false"));
+  assert.ok(hosted.includes("run: node tests/ci/resolve-exact-netlify-preview.mjs"));
+  assert.ok(workflow.includes("run: node tests/ci/public-navigation-semantic-browser.mjs"));
+});
