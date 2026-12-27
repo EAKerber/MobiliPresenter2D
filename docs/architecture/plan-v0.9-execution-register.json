@@ -4033,7 +4033,8 @@
       "detail": "O carrossel respeita a preferência atual de movimento reduzido ao trocar páginas, sem fade ou espera. A rotação automática para quando a preferência muda. Chromium local passou a suíte móvel com fixture V5 sintética e 23 recursos verificados contra os blobs da revisão; publicação e revisão assistiva permanecem separadas."
     },
         {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
+        {"source":"app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs","sha":"e97efef5d3bfb8a64a26d164483680b51364f925","detail":"A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."}],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
     {
@@ -5518,7 +5519,8 @@
       "detail": "A ficha do módulo preserva o foco do checkbox de inclusão após reconstrução, inclusive na segunda alternância. A suíte Buyer V3/V5 passou com fixture local sintética. As ocorrências de texto revisadas foram remapeadas sem alterar seu conteúdo; revisão assistiva humana e publicação continuam separadas."
     },
         {"source":"app/landing/landing.css; tests/ci/public-navigation-semantic-browser.mjs","sha":"80d2d3c7805896e56c5d3155d3e0acdc8b5be964","detail":"No estado de movimento reduzido, o botão do hero e os controles de ambientes preservam posição e seleção. Chromium local validou hover, seleção e ciclo da página; o movimento normal permanece. Revisão assistiva humana e publicação seguem separadas."},
-        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."}],
+        {"source":"tests/home-hero-phone-geometry-browser.cjs","sha":"e745a0e95aa8a5f269bb44ff793465867b25bf39","detail":"O contrato de hover do hero distingue deslocamento normal de posição estática com movimento reduzido. Chromium local validou os dois temas e as duas preferências."},
+        {"source":"app/landing/landing.css; tests/home-hero-phone-geometry-browser.cjs","sha":"e97efef5d3bfb8a64a26d164483680b51364f925","detail":"A revisão do movimento reduzido cobre também a transição da ficha e o botão de vídeo. Chromium local confirmou hover e estados em ambos os temas e preferências. Revisão assistiva humana e publicação permanecem separadas."}],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
     {
