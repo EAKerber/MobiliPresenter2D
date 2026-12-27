@@ -1355,7 +1355,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "ef89f1d7cfc525d0f3bb394f50f3a775ff896017"
+          "blobSha": "811ed29808f3616fb96947a2ad02f9836eac9fb3"
         },
         {
           "path": "app/core/ui-theme.js",
@@ -1424,7 +1424,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "234139fb5bfa57dd6498158a4c7e8d5aacc0f3a8"
+          "blobSha": "7ba673e194d8f87486b491150f801e64898d7931"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1537,7 +1537,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f"
+          "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1624,7 +1624,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f"
+              "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
             },
             {
               "role": "Published projection contract",
@@ -1723,7 +1723,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f"
+          "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
         },
         {
           "path": "app/access/index.html",
@@ -1810,7 +1810,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f"
+              "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -1849,7 +1849,7 @@
       "sources": [
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "ef89f1d7cfc525d0f3bb394f50f3a775ff896017"
+          "blobSha": "811ed29808f3616fb96947a2ad02f9836eac9fb3"
         },
         {
           "path": "tools/arc13/run-inventory.mjs",
@@ -1903,7 +1903,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f"
+          "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
         }
       ],
       "tests": [
@@ -2021,7 +2021,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "28cde41f66f4ace1334ddc17b4e9abb22ddaad1f"
+          "blobSha": "a2831d0b17bdc32f6912896f3457fe7788c3c790"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2033,7 +2033,7 @@
         },
         {
           "path": "app/core/ui-copy.js",
-          "blobSha": "ef89f1d7cfc525d0f3bb394f50f3a775ff896017"
+          "blobSha": "811ed29808f3616fb96947a2ad02f9836eac9fb3"
         },
         {
           "path": "app/core/scene-component.js",
@@ -2148,6 +2148,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Move the Admin pricing-basis fallback caption to the existing pt-BR catalog.","previousPins":{"app/admin/admin.js":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","app/core/ui-copy.js":"ef89f1d7cfc525d0f3bb394f50f3a775ff896017","architecture/generated/primary-pages.manifest.json":"234139fb5bfa57dd6498158a4c7e8d5aacc0f3a8"},"currentPins":{"app/admin/admin.js":"a2831d0b17bdc32f6912896f3457fe7788c3c790","app/core/ui-copy.js":"811ed29808f3616fb96947a2ad02f9836eac9fb3","architecture/generated/primary-pages.manifest.json":"7ba673e194d8f87486b491150f801e64898d7931"},"sourceCommit":"b5f3537dfa0fc1a0c170518ea3d6e8484ed5f1cf","validation":"Admin pricing known/unknown values, source authority, and all active ARC-13 reviewed overlays pass locally."},
     {"scope":"Preserve hygiene regression test pin after intent ordering correction.","previousPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"bf384cde16d7e9c16e248ad825087306cdf32eef"},"currentPins":{"tests/test_branch_hygiene_merged_pr_cleanup.py":"90fdc6a346622524538cdda488a03917ec8524ac"},"sourceCommit":"1b59360c699ee5c2cafd39e1aa3ca4650c2d648b","validation":"112 local hygiene tests pass in temporary Git repositories."},
     {"scope":"Include public menu browser and controller sources in the existing push and PR gates.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"3aec34ed8c33375027bb27d52543add19998c580"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"5b4412f95da7d66b98e960a8cd5379a7f8de6af8"},"sourceCommit":"79675230f2f8b35adcd9ba7061d9bed4299ee7ae","validation":"Workflow inventory tests pass locally; exact-head CI and hosted behavior remain separate."},
     {"scope":"Bound dynamic UI copy lookup sites and verify public/private menu choices.","previousPins":{"tools/arc13/ui-copy-contract.test.mjs":"a0a7d151b1749dfa40e2efc2d2bdba91730fc924"},"currentPins":{"tools/arc13/ui-copy-contract.test.mjs":"2217fa67bbe545a232a4becb7997c0e36909f3e9"},"sourceCommit":"eb4e73bfdbb457cf4233f143450117f6ed64d8a7","validation":"Existing UI copy, static Configurator and Access copy contracts pass."},

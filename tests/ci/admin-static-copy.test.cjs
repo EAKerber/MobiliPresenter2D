@@ -74,3 +74,15 @@ test("Admin object selector keeps fixed prefixes separate from authored product 
   assert.ok(source.slice(start, end).includes("adminShellCopy.objectSelectorPrefixes.handle"));
   assert.ok(source.slice(start, end).includes("adminShellCopy.objectSelectorPrefixes.stone"));
 });
+
+test("Admin pricing basis keeps known labels and formats unknown values through the catalog", () => {
+  const formatter = source.slice(source.indexOf("function formatAdminCopy("), source.indexOf('byId("revisionLabel")'));
+  const assignment = source.match(/basis\.textContent = ([^;]+);/)?.[1];
+  assert.ok(assignment, "pricing basis renderer is present");
+  const pricingEditorCopy = copy.admin.pricing.editor;
+  const context = { pricingEditorCopy, pricingBasisLabels: pricingEditorCopy.basisLabels };
+  vm.runInNewContext(formatter, context);
+  const render = basis => vm.runInNewContext(assignment, { ...context, rule: { basis } });
+  assert.equal(render("eligible-module-base"), pricingEditorCopy.basisLabels["eligible-module-base"]);
+  assert.equal(render("custom-$&-{basis}"), "Base: custom-$&-{basis}");
+});

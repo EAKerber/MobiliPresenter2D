@@ -1402,7 +1402,7 @@ function renderPricing() {
       if (percentage && rule.basis) {
         const basis = document.createElement("small");
         basis.className = "pricing-basis";
-        basis.textContent = pricingBasisLabels[rule.basis] || `Base: ${rule.basis}`;
+        basis.textContent = pricingBasisLabels[rule.basis] || formatAdminCopy(pricingEditorCopy.basisFallback, { basis: rule.basis });
         row.append(basis);
       }
       card.append(row);
