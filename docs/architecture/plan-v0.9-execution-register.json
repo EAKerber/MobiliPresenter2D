@@ -1,6 +1,6 @@
 {
   "schema": "PlanV09OperationalRegister/1",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "statusSemantics": {
     "planState": "Copiado do Anexo A; é o estado editorial inicial, não uma afirmação de implementação atual.",
     "unreviewed": "Reconciliação operacional ainda não feita; não significa ausência de código.",
@@ -773,7 +773,8 @@
           "source": ".github/workflows/arc13-inventory-integrity.yml; development-arc03-prototype-semantic.yml; development-public-menu-legacy-semantic.yml; development-viewer-nav005-semantic.yml; tests/ci/workflow-readiness-contract.test.cjs",
           "sha": "8eb50cd73660f3142fb676d94d9e8d2b71bec318",
           "detail": "Four revision-based workflows no longer repeat on ready_for_review. Opening, reopening, synchronization and push retain their suites. The ARC13 same-head duplicate was observed in runs 52006171092 and 52006189832. The public-routing workflow retains readiness because it explicitly checks draft state. Four local trigger assertions passed; overall cost savings and MD-004 closure remain unproven."
-        }
+        },
+        {"source":".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs","sha":"896eeab5a4bca472b841b3d12af99f17399362b1","detail":"Paridade dos caminhos locais do gate de roteamento público para PR e push em main, incluindo a verificação sintática do smoke. Dois testes de contrato locais passaram. O browser continua restrito ao PR pronto para main; a auditoria de todos os workflows permanece parcial."}
       ],
       "nextAction": "Continue workflow-to-command, fixture, assertion, contract and risk mapping. The summary pricing clean-build gap is covered by the candidate; retain unknown historical missing runs and compare observed duration and stability before consolidating gates."
     },
@@ -2057,8 +2058,9 @@
           "sha": "e557a3a5151a7e15391375f5dc6db53d8bc9366d",
           "detail": "Contratos seletivos da main recuperados para alcance dos recursos e fixtures de navegador e estabilidade do runner de preco. Onze testes locais passaram; a reconciliacao das demais diferencas permanece parcial."
         },
-          {"source":".github/workflows/development-access-dto-boundary.yml; .github/workflows/viewer-base-price-contract-gate.yml; tests/ci/access-dto-boundary.test.mjs; tests/ci/viewer-base-price-trigger-contract.test.cjs","sha":"3930dba63c38f968c4cc9d961c021eca447f4325","detail":"Os gatilhos de push e PR passam a incluir depend\u00eancias compartilhadas de V5 usadas pelos controles de autoriza\u00e7\u00e3o e pre\u00e7o do Viewer. Os testes de contrato verificam os dois eventos e a execu\u00e7\u00e3o dos comandos. Quatro testes locais, incluindo a matriz de pins, passaram. A auditoria dos demais workflows continua parcial."}
-        ],
+          {"source":".github/workflows/development-access-dto-boundary.yml; .github/workflows/viewer-base-price-contract-gate.yml; tests/ci/access-dto-boundary.test.mjs; tests/ci/viewer-base-price-trigger-contract.test.cjs","sha":"3930dba63c38f968c4cc9d961c021eca447f4325","detail":"Os gatilhos de push e PR passam a incluir depend\u00eancias compartilhadas de V5 usadas pelos controles de autoriza\u00e7\u00e3o e pre\u00e7o do Viewer. Os testes de contrato verificam os dois eventos e a execu\u00e7\u00e3o dos comandos. Quatro testes locais, incluindo a matriz de pins, passaram. A auditoria dos demais workflows continua parcial."},
+        {"source":".github/workflows/public-routing-before-clerk.yml; tests/ci/public-routing-trigger-contract.test.cjs","sha":"896eeab5a4bca472b841b3d12af99f17399362b1","detail":"Paridade dos caminhos locais do gate de roteamento público para PR e push em main, incluindo a verificação sintática do smoke. Dois testes de contrato locais passaram. O browser continua restrito ao PR pronto para main; a auditoria de todos os workflows permanece parcial."}
+      ],
       "nextAction": "Continuar a auditoria dos demais gatilhos e preservar os gates obrigat\u00f3rios."
     },
     {
@@ -9764,7 +9766,8 @@
     "repository": "EAKerber/MobiliPresenter2D_DesignSystem",
     "path": "docs/architecture/MOBILIPRESENTER2D_PLANO_DIRETOR_CONSOLIDADO_v0.9.md",
     "ref": "main",
-    "blobSha": "94c2ad9db91ab80d09489c784fac194a90f49ee6"
+    "blobSha": "94c2ad9db91ab80d09489c784fac194a90f49ee6",
+    "amendments": [{"repository":"EAKerber/MobiliPresenter2D_DesignSystem","path":"docs/architecture/MOBILIPRESENTER2D_EMENDA_v0.9_MODELO_COMERCIAL_2026-12-27.md","blobSha":"1de48eafea7dfbdd58c0c90d856940490fade251","mergeCommit":"ed658c7735becabd66c7da2ebc934e2f78fdbeb9","scope":"Post-125 commercial model backlog; no runtime or promotion authorization."}]
   },
   "baselineReadback": {
     "capturedAt": "2026-11-30T03:42:54Z",

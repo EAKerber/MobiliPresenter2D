@@ -24,3 +24,10 @@ test("public routing watches its local contract inputs", () => {
   assert(workflow.includes("run: node tests/public-cutover-contract.cjs"), "routing contract must execute");
   
 });
+
+test("public routing checks every local input on both PR and main push", () => {
+  const paths = section => [...section.matchAll(/^      - '([^']+)'/gm)].map(match => match[1]).sort();
+  const pr = workflow.split("  pull_request:")[1].split("  push:")[0];
+  const push = workflow.split("  push:")[1].split("permissions:")[0];
+  assert.deepEqual(paths(push), paths(pr));
+});
