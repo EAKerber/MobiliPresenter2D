@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "d2c71e03943f1560be740b8e0b7b88de642a2e8c27e0714afed87f4e996c0d4e"
+      "sha256": "961d45f5dbaee1aee8b4aa686a7bca621eb7e65683967cf44e9fa4a2bb3332a0"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -98,12 +98,12 @@
     "javascriptTextSourceRecordsActive": 295,
     "javascriptTextSourceRecordsPassedButUnused": 0,
     "javascriptTextSourceRecordsUnconsumed": 0,
-    "javascriptTextSourceRecordsNeedsFlowReview": 43,
-    "javascriptTextSourceRecordsDiagnostic": 34,
+    "javascriptTextSourceRecordsNeedsFlowReview": 20,
+    "javascriptTextSourceRecordsDiagnostic": 57,
     "javascriptTextSourceRecordsWithSinkLinks": 151,
     "javascriptTextSourceSinkLinks": 152,
-    "javascriptTextSourceRecordsWithFailureFallbacks": 18,
-    "javascriptTextSourceFailureFallbackLinks": 18,
+    "javascriptTextSourceRecordsWithFailureFallbacks": 39,
+    "javascriptTextSourceFailureFallbackLinks": 39,
     "javascriptTextSourceRoles": {
       "catalog-accessory-description": 1,
       "catalog-accessory-title": 1,
@@ -51424,14 +51424,14 @@
       "literalSegments": [
         "public_modules_unavailable"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"public_modules_unavailable\"",
       "selectionOperators": [],
@@ -51440,7 +51440,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "b7db74ace03baa6c"
+      "id": "b7db74ace03baa6c",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51456,14 +51471,14 @@
       "literalSegments": [
         "invalid_public_module_projection"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_projection\"",
       "selectionOperators": [],
@@ -51472,7 +51487,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "3492c90e3f6a8760"
+      "id": "3492c90e3f6a8760",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51488,14 +51518,14 @@
       "literalSegments": [
         "invalid_public_module_visibility"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_visibility\"",
       "selectionOperators": [],
@@ -51504,7 +51534,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "ae0cfb8c5f367424"
+      "id": "ae0cfb8c5f367424",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51520,14 +51565,14 @@
       "literalSegments": [
         "invalid_public_module_membership"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_membership\"",
       "selectionOperators": [],
@@ -51536,7 +51581,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "09e3654ec8d6b152"
+      "id": "09e3654ec8d6b152",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51552,14 +51612,14 @@
       "literalSegments": [
         "invalid_public_finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_finish\"",
       "selectionOperators": [],
@@ -51568,7 +51628,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "9e30bfe6f26307a1"
+      "id": "9e30bfe6f26307a1",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51584,14 +51659,14 @@
       "literalSegments": [
         "invalid_public_module_visibility"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_visibility\"",
       "selectionOperators": [],
@@ -51600,7 +51675,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "895ea681bac31ac6"
+      "id": "895ea681bac31ac6",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51616,14 +51706,14 @@
       "literalSegments": [
         "invalid_public_finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_finish\"",
       "selectionOperators": [],
@@ -51632,7 +51722,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "8dd8c419455fe305"
+      "id": "8dd8c419455fe305",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51648,14 +51753,14 @@
       "literalSegments": [
         "invalid_public_module_projection"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_projection\"",
       "selectionOperators": [],
@@ -51664,7 +51769,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "bcf8213a21d3d9b1"
+      "id": "bcf8213a21d3d9b1",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51680,14 +51800,14 @@
       "literalSegments": [
         "invalid_public_base_price"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_base_price\"",
       "selectionOperators": [],
@@ -51696,7 +51816,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "58e24bbb9fb1a1a1"
+      "id": "58e24bbb9fb1a1a1",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/public-data.js",
@@ -51712,14 +51847,14 @@
       "literalSegments": [
         "invalid_public_module_dimensions"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
       ],
       "sourceExpression": "\"invalid_public_module_dimensions\"",
       "selectionOperators": [],
@@ -51728,7 +51863,22 @@
         "/viewer/"
       ],
       "sourceSha256": "bf207cc2e2573c1825ef01d4f9150b25d7e9ae3a0da5e1975f9e3aa4caa366a2",
-      "id": "0f83c57fff1c9903"
+      "id": "0f83c57fff1c9903",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The Viewer awaits load() in its startup chain; its catch discards the error and renders the fixed alert. No raw response or exception is displayed."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -51744,14 +51894,14 @@
       "literalSegments": [
         "Acabamento inicial ausente do catálogo: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "conditional-scene-invariant"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-unlinked-conditional",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The missing initial finish is rethrown by renderSurface(), but that function also runs after startup. No single fixed UI fallback is guaranteed for every invocation."
       ],
       "sourceExpression": "\"Acabamento inicial ausente do catálogo: \" + selectedFinishId",
       "selectionOperators": [],
@@ -51776,14 +51926,14 @@
       "literalSegments": [
         "Viewer scene already mounted on another element"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "adapter-lifecycle-diagnostic"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "manual-no-ui-link",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "mount() rejects reuse on a different element. The Viewer creates a new adapter during startup; this guard is an adapter lifecycle invariant."
       ],
       "sourceExpression": "\"Viewer scene already mounted on another element\"",
       "selectionOperators": [],
@@ -51808,14 +51958,14 @@
       "literalSegments": [
         "Contratos Scene2D/ProductCatalog2D incompletos para a integração pública."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Contratos Scene2D/ProductCatalog2D incompletos para a integração pública.\"",
       "selectionOperators": [],
@@ -51824,7 +51974,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "20117a1481fae594"
+      "id": "20117a1481fae594",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -51840,14 +52005,14 @@
       "literalSegments": [
         "Componente compartilhado da cena incompatível com o viewer."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Componente compartilhado da cena incompatível com o viewer.\"",
       "selectionOperators": [],
@@ -51856,7 +52021,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "860d0fa86a9ae7f7"
+      "id": "860d0fa86a9ae7f7",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -51872,14 +52052,14 @@
       "literalSegments": [
         "Contrato de acabamentos incompatível com as máscaras da cena."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Contrato de acabamentos incompatível com as máscaras da cena.\"",
       "selectionOperators": [],
@@ -51888,7 +52068,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "47e598600697d35b"
+      "id": "47e598600697d35b",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -51911,7 +52106,7 @@
       "consumerLinkStatus": "fixed-fallback-only",
       "useStatus": "diagnostic",
       "consumerEvidence": [
-        "The error is thrown while start() creates or mounts the public adapter; start() is the fulfillment callback of the Viewer load promise, whose .catch at viewer.js:183-191 renders this fixed alert."
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Unknown or invalid published module: \" + entry?.id",
       "selectionOperators": [],
@@ -51932,7 +52127,7 @@
             "/viewer/"
           ],
           "relationship": "error-to-fixed-fallback",
-          "evidence": "The error is thrown while start() creates or mounts the public adapter; start() is the fulfillment callback of the Viewer load promise, whose .catch at viewer.js:183-191 renders this fixed alert."
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
         }
       ],
       "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
@@ -51951,14 +52146,14 @@
       "literalSegments": [
         "Duplicate published module"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Duplicate published module\"",
       "selectionOperators": [],
@@ -51967,7 +52162,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "d45b53effe91c33c"
+      "id": "d45b53effe91c33c",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -51983,14 +52193,14 @@
       "literalSegments": [
         "O catálogo não contém módulos associados à cena."
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"O catálogo não contém módulos associados à cena.\"",
       "selectionOperators": [],
@@ -51999,7 +52209,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "8c97095a872c6a7b"
+      "id": "8c97095a872c6a7b",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52015,14 +52240,14 @@
       "literalSegments": [
         "Invalid public module visibility: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public module visibility: \" + id",
       "selectionOperators": [],
@@ -52031,7 +52256,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "079e2bb32027bc7c"
+      "id": "079e2bb32027bc7c",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52047,14 +52287,14 @@
       "literalSegments": [
         "Invalid public module selection"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public module selection\"",
       "selectionOperators": [],
@@ -52063,7 +52303,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "2d4bebaa13c727fa"
+      "id": "2d4bebaa13c727fa",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52079,14 +52334,14 @@
       "literalSegments": [
         "Unknown public finish: "
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Unknown public finish: \" + publicState.finishId",
       "selectionOperators": [],
@@ -52095,7 +52350,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "9a8327ad9e2bc2fb"
+      "id": "9a8327ad9e2bc2fb",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52111,14 +52381,14 @@
       "literalSegments": [
         "Invalid public finish options"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public finish options\"",
       "selectionOperators": [],
@@ -52127,7 +52397,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "a837bf7ddf6ded2a"
+      "id": "a837bf7ddf6ded2a",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52143,14 +52428,14 @@
       "literalSegments": [
         "Invalid published finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid published finish\"",
       "selectionOperators": [],
@@ -52159,7 +52444,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "0b3fa4e7665b7dc3"
+      "id": "0b3fa4e7665b7dc3",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     },
     {
       "source": "app/viewer/scene-adapters.js",
@@ -52175,14 +52475,14 @@
       "literalSegments": [
         "Invalid public finish availability or selected finish"
       ],
-      "classification": "unreviewed",
+      "classification": "diagnostic",
       "classificationHints": [
-        "source-needs-consumer-and-domain-review"
+        "error-literal-not-displayed-fixed-fallback-is-shown"
       ],
-      "consumerLinkStatus": "manual-consumer-review",
-      "useStatus": "diagnostic-or-user-message-review",
+      "consumerLinkStatus": "fixed-fallback-only",
+      "useStatus": "diagnostic",
       "consumerEvidence": [
-        "no bounded display flow has been linked yet; review the catch/source boundary"
+        "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
       ],
       "sourceExpression": "\"Invalid public finish availability or selected finish\"",
       "selectionOperators": [],
@@ -52191,7 +52491,22 @@
         "/viewer/"
       ],
       "sourceSha256": "5283326550112441f4c9de5bcb04e63b3a05d29b6ec4f6e823ba7a4092f37f42",
-      "id": "97cba7a5fec3fe19"
+      "id": "97cba7a5fec3fe19",
+      "failureFallbackRefs": [
+        {
+          "sinkId": "5ab2e3465f18f5a0",
+          "source": "app/viewer/viewer.js",
+          "line": 191,
+          "sink": "property:textContent",
+          "expression": "viewerCopy(\"unavailable\", \"Informações temporariamente indisponíveis. Tente novamente mais tarde.\")",
+          "routeConsumers": [
+            "/viewer/"
+          ],
+          "relationship": "error-to-fixed-fallback",
+          "evidence": "The repository adapter validates its inputs synchronously during Viewer start(); the startup promise catches the error and renders the fixed alert."
+        }
+      ],
+      "failureFallbackLinkStatus": "bounded-error-to-fixed-fallback"
     }
   ],
   "sourceFiles": [
