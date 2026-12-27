@@ -2362,6 +2362,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md", "sha": "46cc193495a4570f3465a61977c0c92e03a068da", "detail": "Readback main/development de 27/12 classifica os oito caminhos exclusivos de main e os quinze caminhos app compartilhados divergentes. Os demais grupos mantêm revisão por contrato. Testes de cobertura ARC-13 e concorrência passaram; comparação textual não prova equivalência visual."},
         {
           "source": "GitHub compare Product main...development after Product PR #437",
           "sha": "a873dd3ec5a8b168f24461402504661b88ebb48f",
@@ -2575,6 +2576,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source": "docs/architecture/git/git-003-current-runtime-delta-2026-12-03.md", "sha": "46cc193495a4570f3465a61977c0c92e03a068da", "detail": "M2D snapshot fa58094dbfe4213aa8b3804820c5c4eac9e33453f3e1b96d8b0b977b030c9dd8 e contexto GIT-003/004/005 consultados. O recorte #1447/#1449 mantém catálogo, consumidor, cache e testes juntos. #1448 é independente do runtime. O grafo completo permanece parcial."},
         {
           "source": "tools/m2d_ops/ops.py; pilot-v5-notes.json; MD-003 procedure; snapshot 46826469925",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
@@ -2686,14 +2688,15 @@
       "title": "Criar contrato operacional para PRs",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "in_progress",
-      "reconciliation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
       "local": "done",
       "development": "done",
       "main": "done",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1447; https://github.com/EAKerber/MobiliPresenter2D/pull/1448; https://github.com/EAKerber/MobiliPresenter2D/pull/1449", "sha": "46cc193495a4570f3465a61977c0c92e03a068da", "detail": "Contrato operacional .github/PULL_REQUEST_TEMPLATE.md tem blob e2e31333b409ee54e5eda1c9cb84ff89cb2769f4 nos dois destinos. #1447 registrou escopo, dependências, testes, rollback e decisão antes do merge. #1448 registrou base/head e preflight. Falhas históricas de preenchimento permanecem registradas."},
         {
           "source": ".github/PULL_REQUEST_TEMPLATE.md blob 6936505b8e2c460935c124b9267a1d17b432778a; #760, #768, #777",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
@@ -2705,7 +2708,7 @@
           "detail": "O modelo existente registra base/head, origem, escopo, testes, decisão GO/HOLD e readback no destino. Publicação permanece separada por ambiente e versão. Dois testes locais verificam os campos. A matriz MD-002 preserva a proveniência da alteração. A cobertura de todas as integrações históricas e futuras permanece parcial."
         }
       ],
-      "nextAction": "Record a complete, actual preflight and contract in the PR before integration. Retain historical gaps without inventing prior approval."
+      "nextAction": "Preservar o contrato e o preflight efetivamente preenchidos antes de cada merge. Reabrir se o procedimento ou a política de integração mudar."
     },
     {
       "order": 32,
@@ -2713,14 +2716,15 @@
       "title": "Formalizar o preflight de merge",
       "chapter": "VII",
       "priority": "P0",
-      "planState": "in_progress",
-      "reconciliation": "partial",
+      "planState": "done",
+      "reconciliation": "done",
       "local": "done",
       "development": "done",
       "main": "done",
-      "technicalValidation": "partial",
+      "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1447; https://github.com/EAKerber/MobiliPresenter2D/pull/1448; https://github.com/EAKerber/MobiliPresenter2D/pull/1449", "sha": "46cc193495a4570f3465a61977c0c92e03a068da", "detail": "O preflight aplicado em #1447 registra base/head, regras, conflitos, checks, skips, decisão e rollback antes do squash. #1448 repetiu verificação de head e gates. Em #1449 o head final foi conferido antes do merge, mas a seção inicial do corpo manteve o SHA anterior; registrar a ressalva e corrigir o procedimento nos próximos pacotes."},
         {
           "source": "ADR 0002 repository operations; D01–D04; exact-head #779 gate set",
           "sha": "90467a04c938aea5aefbec25cce875f0db2c81e7",
@@ -2733,7 +2737,7 @@
         },
           {"source": "GitHub REST effective branch rules and branch protection readback, 2026-12-26", "sha": "7644a81cf00603f28efa8822ebd9d55288e5b1ab", "detail": "Authenticated GET rules/branches for main and development returned empty arrays; GET branches/{branch}/protection returned 404 Branch not protected for both. This is a point-in-time observation under the available account. Exact-head gates and authorization are checked per merge; no branch rules were changed."}
         ],
-      "nextAction": "Record a complete, actual preflight and contract in the PR before integration. Retain historical gaps without inventing prior approval."
+      "nextAction": "Preservar o contrato e o preflight efetivamente preenchidos antes de cada merge. Reabrir se o procedimento ou a política de integração mudar."
     },
     {
       "order": 33,

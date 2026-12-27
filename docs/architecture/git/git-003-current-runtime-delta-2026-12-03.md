@@ -36,3 +36,32 @@ A comparação atual não encontrou implementação de runtime exclusiva de `mai
 GIT-003 permanece parcial: ainda falta classificar as demais diferenças de conteúdo, testes, workflows, documentação e evidências por intenção, consumidor, precedência e gate. A contagem de commits exclusivos não é tratada como contagem de funcionalidades.
 
 **Validação:** leitura das duas árvores recursivas exatas; readback dos arquivos de aplicação citados; confirmação de que os blobs `app/**` não mudaram desde a captura `c46443b`. Nenhum código de produto foi modificado e nenhum teste foi executado nesta revisão.
+
+
+## Readback de 2026-12-27
+
+Product main@c2e92047d9b8f02e792e0fffd4ad9d73a19dab12 e development@46cc193495a4570f3465a61977c0c92e03a068da. As árvores recursivas têm 8 caminhos exclusivos de main, 578 exclusivos de development e 109 caminhos compartilhados com blobs distintos. Os números descrevem caminhos, sem equivalência com funcionalidades.
+
+### Disposição dos caminhos exclusivos de main
+
+| Caminhos | Decisão |
+|---|---|
+| .github/workflows/branch-hygiene-development-audit.yml, .github/workflows/branch-hygiene-development-retirement.yml | Preservar os controles de auditoria e retirada vinculados à main. Não copiar a autoridade de exclusão para development. |
+| ops/branch-dispositions-development.json, ops/branch-hygiene-development-batch.json, ops/branch-hygiene-development-retirement.json | Preservar disposições e lotes fixados a refs e aprovações históricas. Não reutilizar como autorização atual de exclusão. |
+| docs/architecture/arc13/inventory-refresh-main-2026-11-21.md | Preservar recibo histórico específico de main. |
+| tests/arc13-classification-coverage.test.cjs | A cobertura de IDs e conflitos existe em development em tests/arc13-residual-consumers.test.cjs. O teste local passou. Não copiar o nome antigo. |
+| tests/ci/public-gate-concurrency.test.cjs | Os contratos ARC-13 e NAV-005 existem em development em tests/ci/workflow-readiness-contract.test.cjs. Os seis testes locais do arquivo passaram. |
+
+### Aplicação compartilhada
+
+- app/about/index.html, app/access/index.html, app/access/manage.html, app/access/manage.js, app/how-it-works/index.html, app/index.html, app/ui-theme.css e app/viewer/index.html têm conteúdo igual após normalizar finais de linha, espaços nas bordas e valores de cache. O cache continua específico de cada entrega. A comparação textual não prova equivalência visual.
+- app/admin.html contém revisão de cache do bundle e diferenças de espaço. app/admin/admin.js acrescenta fallback de catálogo e verificação de chaves próprias para rótulos de preços. Preservar a versão de development como candidata seletiva, com seus testes e pins. Sem decisão de deploy neste readback.
+- app/app.js reorganiza o rótulo de contagem visível sem mudar os estados singular/plural. app/core/ui-copy.js acrescenta o fallback de base e reorganiza chaves existentes. Preservar contratos do catálogo e verificar consumidores ao promover.
+- app/config/index.html possui revisões de cache dos contratos de configuração e cena. Promover apenas com os respectivos consumidores. app/tools/test-core.js adapta as verificações às revisões e à ordem de sincronização. O teste local passou com os 55 assets ausentes no checkout esparso restaurados por SHA e removidos após a execução.
+- app/viewer/INTEGRATION.md é documentação de ownership do Viewer, sem efeito executável. Preservar os recibos dos respectivos destinos.
+
+### Grafo operacional do pacote
+
+GIT-005 depende da classificação GIT-003 e das intenções GIT-004. GIT-006 usa a fronteira resultante. As correções #1447 e #1449 exigem catálogo, consumidor Admin, cache e contratos juntos. A revisão documental #1448 é independente do runtime e não autoriza promoção integral. O snapshot M2D fa58094dbfe4213aa8b3804820c5c4eac9e33453f3e1b96d8b0b977b030c9dd8 mantém a distinção entre afinidade e dependência.
+
+As diferenças restantes de workflows, testes, ferramentas, documentação e artefatos de revisão continuam sujeitas à classificação por contrato. Não há autorização para merge de árvore inteira.
