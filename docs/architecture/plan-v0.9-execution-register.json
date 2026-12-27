@@ -552,6 +552,11 @@
       "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
       "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
       "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
+    },
+    {
+      "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
+      "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
+      "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
     }],
       "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
@@ -4001,6 +4006,11 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
       "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
       "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
+    },
+    {
+      "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
+      "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
+      "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
     }],
       "nextAction": "Preserve the existing public CTA hover and reduced-motion behavior. Continue contextual state/family review using approved G3 decisions; do not infer global state or CSS approval from this scoped correction."
     },
@@ -5464,6 +5474,11 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
       "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
       "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
+    },
+    {
+      "source": "app/landing/landing.css; architecture/pages/root.page.html; tests/home-hero-phone-geometry-browser.cjs",
+      "sha": "b8c24ab73b18d0516b683f44e38b307e26596521",
+      "detail": "O movimento reduzido na Home mantém CTA, cartões e detalhe de ambiente estacionários. Chromium local com CSS real e DOM sintético verificou movimento normal e reduzido. O gate de página completa permanece separado."
     }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },

@@ -918,7 +918,7 @@
         },
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33"
+          "blobSha": "c579aa79cf734cea5bd3697401b69abe19b50cbf"
         },
         {
           "path": "architecture/pages/about.page.html",
@@ -934,7 +934,7 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -952,7 +952,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1003,7 +1003,7 @@
           "route": "/",
           "consumer": {
             "path": "app/index.html",
-            "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+            "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
           },
           "criterion": "Public header is statically compiled with route-specific links",
           "assertions": [
@@ -1081,7 +1081,7 @@
         },
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1093,13 +1093,13 @@
         },
         {
           "path": "app/landing/landing.css",
-          "blobSha": "31f1e29680385bd4eebd2192e81a90bfd061503b"
+          "blobSha": "be58c1c143ae324390b44c7bc9c86f5e09694f11"
         }
       ],
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1121,7 +1121,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "bceacf3f72ecb2811d3196ebca011ae472ea1c36"
+          "blobSha": "531d53fe5bdd9c33b31ef4765b67d25b234b709e"
         }
       ],
       "workflows": [
@@ -1493,7 +1493,7 @@
       "sources": [
         {
           "path": "architecture/pages/root.page.html",
-          "blobSha": "fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33"
+          "blobSha": "c579aa79cf734cea5bd3697401b69abe19b50cbf"
         },
         {
           "path": "architecture/pages/about.page.html",
@@ -1527,7 +1527,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1596,7 +1596,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1673,7 +1673,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1724,7 +1724,7 @@
         },
         {
           "path": "architecture/generated/primary-pages.manifest.json",
-          "blobSha": "0e64dec4926c6ae070f30b7aa6df8e6a69422b01"
+          "blobSha": "8e0608e2f897dae83d31b10b6fd70e107935a7a6"
         },
         {
           "path": "architecture/fragments/primary-header.fragment.html",
@@ -1746,7 +1746,7 @@
       "consumers": [
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -1793,7 +1793,7 @@
           "route": "/",
           "consumer": {
             "path": "app/index.html",
-            "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+            "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
           },
           "criterion": "Compiler output and manifest match the authoritative page and fragment",
           "assertions": [
@@ -2258,7 +2258,7 @@
         {"path": "app/viewer/viewer.js","blobSha": "77c0ef92387daf7f16b8431ae18ef06342108ad2"},
         {
           "path": "app/index.html",
-          "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+          "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
         },
         {
           "path": "app/about/index.html",
@@ -2317,7 +2317,7 @@
           "route": "/",
           "consumer": {
             "path": "app/index.html",
-            "blobSha": "b72028950237c93d5a3095d03b82699b41606ea8"
+            "blobSha": "890c11726acf9bace9ed481a110c5d8710c0822e"
           },
           "criterion": "Static visible and accessible text retains catalog provenance",
           "assertions": [
@@ -2620,7 +2620,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "bceacf3f72ecb2811d3196ebca011ae472ea1c36"
+          "blobSha": "531d53fe5bdd9c33b31ef4765b67d25b234b709e"
         }
       ],
       "workflows": [
@@ -2705,6 +2705,8 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Public page manifest synchronization for Home reduced motion.","previousPins":{"architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01"},"currentPins":{"architecture/generated/primary-pages.manifest.json":"8e0608e2f897dae83d31b10b6fd70e107935a7a6"},"validation":"Page compiler check passes locally; exact-head gates required."},
+    {"scope":"Public Home reduced-motion controls and cache version.","previousPins":{"app/index.html":"b72028950237c93d5a3095d03b82699b41606ea8","app/landing/landing.css":"31f1e29680385bd4eebd2192e81a90bfd061503b","architecture/pages/root.page.html":"fe835947bbde1d9c816c88bc00c1ed8ba7fa6e33","tests/home-hero-phone-geometry-browser.cjs":"bceacf3f72ecb2811d3196ebca011ae472ea1c36"},"currentPins":{"app/index.html":"890c11726acf9bace9ed481a110c5d8710c0822e","app/landing/landing.css":"be58c1c143ae324390b44c7bc9c86f5e09694f11","architecture/pages/root.page.html":"c579aa79cf734cea5bd3697401b69abe19b50cbf","tests/home-hero-phone-geometry-browser.cjs":"531d53fe5bdd9c33b31ef4765b67d25b234b709e"},"validation":"Local Chromium CSS fixture verifies normal and reduced motion; full page gate remains required."},
     {"scope":"Identified access grant rollback and boundary tests.","previousPins":{"netlify/functions/access-grants.mjs":"f9c5ef6bea7aa2f894818522a01931fa8e60f071","tests/ci/access-surface-boundaries.test.mjs":"8c9870435ff6a930596d37e7ea26859218cc4280"},"currentPins":{"netlify/functions/access-grants.mjs":"56fa82162b63e22a9aca66987d3cacb90eb5eaeb","tests/ci/access-surface-boundaries.test.mjs":"d7261e631d292a3b612e2a1cf4283027c4ee40a3"},"validation":"Synthetic grant recovery tests pass locally; hosted identity remains unverified."},
     {"scope":"Configurator reduced-motion hover states; preserve existing normal-motion styles and verify browser behavior.","previousPins":{"app/styles.css":"148930507a1c4d99e9b56c6b11b7104810120da1"},"currentPins":{"app/styles.css":"904e0c665d39225f12d53270a94f59a44b35e4bf"},"validation":"Local Chromium checks normal and reduced motion on carousel controls; exact-head gates required."},
     {"scope":"Localized stage and mini-scene state cycles; preserve catalog and authored labels.","previousPins":{"tests/configurator-copy-contract.test.cjs":"7a25e6213756cb3396a6b7809819b22496c7a60a"},"currentPins":{"tests/configurator-copy-contract.test.cjs":"bb89703a1939cd613c83092eb073939e81084017"},"validation":"Local copy contracts and Chromium V5 mini-scene cycle pass; exact-head gates required."},
