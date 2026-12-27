@@ -1957,9 +1957,10 @@
 
   function announce(message) {
     if (configurationAnnouncement && message && configurationAnnouncement.textContent === message) {
-      configurationAnnouncement.textContent = "";
+      configurationAnnouncement.replaceChildren();
+      const repeat = announce.bind(null, message);
       requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (!configurationAnnouncement.textContent) announce(message);
+        if (!configurationAnnouncement.textContent) repeat();
       }));
       return;
     }

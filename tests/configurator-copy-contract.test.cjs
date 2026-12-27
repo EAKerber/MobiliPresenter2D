@@ -336,7 +336,7 @@ test("Repeated configurator announcements are re-emitted without replacing newer
   assert.ok(start >= 0 && end > start);
   const frames = [];
   const context = {
-    configurationAnnouncement: { textContent: "" },
+    configurationAnnouncement: { textContent: "", replaceChildren() { this.textContent = ""; } },
     requestAnimationFrame: callback => frames.push(callback)
   };
   vm.runInNewContext(source.slice(start, end) + "; globalThis.announce = announce;", context);
