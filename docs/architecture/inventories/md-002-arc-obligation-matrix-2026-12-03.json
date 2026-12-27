@@ -520,7 +520,7 @@
       "id": "PAGE-AUTHORITY",
       "source": {
         "path": "tests/arc03c-source-authority.test.mjs",
-        "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
+        "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
       },
       "assertion": "generated-page drift fails closed in independent parallel isolated fixtures",
       "contract": "Generated pages match authored sources",
@@ -969,7 +969,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
+          "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -1249,7 +1249,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
+          "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -1468,7 +1468,7 @@
       "tests": [
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
+          "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         },
         {
           "path": "tests/arc03c-published-pages-browser-differential.mjs",
@@ -1913,7 +1913,7 @@
         },
         {
           "path": "tests/arc03c-source-authority.test.mjs",
-          "blobSha": "7eb40085bd00f9a5aedec2ae309212c42df59f37"
+          "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         }
       ],
       "workflows": [
@@ -2730,6 +2730,7 @@
     {"scope":"Use published allocation count in Configurator handle guidance.","previousPins":{"app/app.js":"ee328428730267b0304e2d0bcd4a953353ee8504","app/config/index.html":"23c47cd0817182b963f52f1300c11ddbf55549e7","app/core/ui-copy.js":"668ab3c4a8ad6961efd3961bc31dd381fb7d4e59","architecture/arc13/ui-text-candidates.json":"d0b5e4ea65502f25bdbb09b687388c75ad6dfd0c","architecture/generated/primary-pages.manifest.json":"6811d8a8707186bd6a773e21490da3d1c5536ef5","docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json":"5afbc2310355379e847e18279bc9387abf128ccd","docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json":"c033e0052924d391da660316988cca0698314764","tests/configurator-copy-contract.test.cjs":"3dfc38da299f2755707d1de0d9189a7c86c47761","tools/arc13/scan-js-sinks.mjs":"130ed30b3800ca7739c5b6a10182d1947c82b5d3"},"currentPins":{"app/app.js":"3c4cce8a7752943ddf364d0befb195fbbcbfcec0","app/config/index.html":"0979710017cda6f9c8eb4c71051dc328414e4c87","app/core/ui-copy.js":"2584652b5931c1653777acdacc493cd00e6fa81d","architecture/arc13/ui-text-candidates.json":"912860f7a0dda30f4e7110edab3dc0f686302095","architecture/generated/primary-pages.manifest.json":"5ebd7b700382731a54c42c33d55b15379d802655","docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json":"951d0f586988603660fea0f661c413e542b48732","docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json":"4a302f66c41f897fac90cd1d1dfad4da92df3407","tests/configurator-copy-contract.test.cjs":"ba2daad3fd1027f06b243400bfd35e518e2af7ae","tools/arc13/scan-js-sinks.mjs":"f94079af7da2c2ef5bb41c9850c6cb0194f38624"},"sourceCommit":"83c9dbc3bc317450fce63ce67021d9583baa4bef","validation":"Synthetic count variations and source-to-consumer provenance pass locally. Hosted approval remains separate."},
     {"scope":"Verify the published handle count from its updated guidance.","previousPins":{"tests/summary-pricing-browser.cjs":"040039cda43ebdd0afc1e3b9930e74b7eff4ea08"},"currentPins":{"tests/summary-pricing-browser.cjs":"8e8a40d8d0b3556eda96b319d636d281a61f4b09"},"sourceCommit":"6e36d7b31738d41df5bc86754aee79f1d72f49a3","validation":"Browser assertion reads the count from the new guidance and compares it with the published pricing contract."},
     {"scope":"Resolve configured lighting prerequisites and local adjustment summaries from actual selected modules.","previousPins":{"app/app.js":"3c4cce8a7752943ddf364d0befb195fbbcbfcec0","app/core/ui-copy.js":"2584652b5931c1653777acdacc493cd00e6fa81d","architecture/generated/primary-pages.manifest.json":"5ebd7b700382731a54c42c33d55b15379d802655","tools/arc13/scan-js-sinks.mjs":"f94079af7da2c2ef5bb41c9850c6cb0194f38624"},"currentPins":{"app/app.js":"f740517a92568635eda80324f5d6d4de728f8c62","app/core/ui-copy.js":"ef89f1d7cfc525d0f3bb394f50f3a775ff896017","architecture/generated/primary-pages.manifest.json":"234139fb5bfa57dd6498158a4c7e8d5aacc0f3a8","tools/arc13/scan-js-sinks.mjs":"46f3297e6588eb80a45d97ed76c4ba1a44b52654"},"sourceCommit":"86d71aa89e9f18b1e73b3676efb374d024e32e81","validation":"Synthetic alternate requirements and local charge contributors; exact source overlay revalidated. Hosted approval remains separate."},
-    {"scope":"Preserve alert priority when re-announcing repeated Admin feedback.","previousPins":{"app/admin/admin.js":"820d24db4eff222c6cf2e83b94a4c39a4f1f2a3b","tests/admin-publication-feedback.test.cjs":"f944a4651f18d957912d871b816eb5c00f38afeb"},"currentPins":{"app/admin/admin.js":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","tests/admin-publication-feedback.test.cjs":"a9ba098691b72cd67e5369ac4d041f2b2b2d801f"},"sourceCommit":"54624e31f7da6448f7800e6bea11f644d90d2b02","validation":"Synthetic alert and status priority and supersession contracts; exact reviewed source occurrences revalidated."}
+    {"scope":"Preserve alert priority when re-announcing repeated Admin feedback.","previousPins":{"app/admin/admin.js":"820d24db4eff222c6cf2e83b94a4c39a4f1f2a3b","tests/admin-publication-feedback.test.cjs":"f944a4651f18d957912d871b816eb5c00f38afeb"},"currentPins":{"app/admin/admin.js":"28cde41f66f4ace1334ddc17b4e9abb22ddaad1f","tests/admin-publication-feedback.test.cjs":"a9ba098691b72cd67e5369ac4d041f2b2b2d801f"},"sourceCommit":"54624e31f7da6448f7800e6bea11f644d90d2b02","validation":"Synthetic alert and status priority and supersession contracts; exact reviewed source occurrences revalidated."},
+    {"scope":"Verify catalog authority for all static public visible and accessible language.","previousPins":{"tests/arc03c-source-authority.test.mjs":"7eb40085bd00f9a5aedec2ae309212c42df59f37"},"currentPins":{"tests/arc03c-source-authority.test.mjs":"d58ce143a28e0720921126643eb678032ec74f93"},"sourceCommit":"a71f1766b82d4c4862a4980f561382c90f00ce93","validation":"Public compiler and source authority contracts pass on both destinations; generated visible text agrees across refs."}
   ]
 }
