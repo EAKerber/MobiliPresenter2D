@@ -2114,8 +2114,13 @@
       "source": "tests/ci/v5-preflight-trigger-contract.test.cjs; tests/ci/public-routing-trigger-contract.test.cjs; buyer-configuration-boundary.yml; public-routing-before-clerk.yml",
       "sha": "02e9eb02f11b9a041e9d283a78fad774b985acc7",
       "detail": "Leitura seletiva dos gates em main ebeecf1473166dd1c29a57540785cbc2060de2e2 e development 582d437df4598d1663603a6e9240a686c672105c verificou os imports locais diretos dos endpoints Admin, Buyer e público nos gatilhos PR/push pertinentes. Testes existentes agora impedem omissão desses imports. O smoke hospedado permanece específico de main; não houve merge de árvore."
+    },
+    {
+      "source": "tests/ci/workflow-readiness-contract.test.cjs; tests/ci/access-surface-boundaries.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "b10b97fff3135dfd75e043485e07e853c94150a1",
+      "detail": "A private-navigation browser gate remains covered on main and development by the access boundary workflow. Added trigger and execution contracts for the inspected readiness workflows and private-navigation sources. Local contract tests passed; other divergent workflows and hosted execution remain separate."
     }],
-      "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Revalidar gatilhos críticos quando os imports dos endpoints mudarem."
+      "nextAction": "Preserve private-navigation and readiness trigger coverage. Revalidate remaining critical workflow imports and target-specific paths."
     },
     {
       "order": 22,
@@ -2622,8 +2627,13 @@
       "source": "tests/ci/v5-preflight-trigger-contract.test.cjs; tests/ci/public-routing-trigger-contract.test.cjs; buyer-configuration-boundary.yml; public-routing-before-clerk.yml",
       "sha": "02e9eb02f11b9a041e9d283a78fad774b985acc7",
       "detail": "Leitura seletiva dos gates em main ebeecf1473166dd1c29a57540785cbc2060de2e2 e development 582d437df4598d1663603a6e9240a686c672105c verificou os imports locais diretos dos endpoints Admin, Buyer e público nos gatilhos PR/push pertinentes. Testes existentes agora impedem omissão desses imports. O smoke hospedado permanece específico de main; não houve merge de árvore."
+    },
+    {
+      "source": "tests/ci/workflow-readiness-contract.test.cjs; tests/ci/access-surface-boundaries.test.mjs; .github/workflows/arc13-inventory-integrity.yml",
+      "sha": "b10b97fff3135dfd75e043485e07e853c94150a1",
+      "detail": "A private-navigation browser gate remains covered on main and development by the access boundary workflow. Added trigger and execution contracts for the inspected readiness workflows and private-navigation sources. Local contract tests passed; other divergent workflows and hosted execution remain separate."
     }],
-      "nextAction": "Continuar a classificação dos demais testes e workflows divergentes por contrato e risco. Preservar os gates específicos de destino."
+      "nextAction": "Private navigation and readiness retain scoped target-branch coverage. Continue classifying remaining divergent tests and workflows by contract and risk."
     },
     {
       "order": 27,
