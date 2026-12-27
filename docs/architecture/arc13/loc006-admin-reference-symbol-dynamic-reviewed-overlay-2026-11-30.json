@@ -14,8 +14,8 @@
   },
   "pinnedSources": {
     "app/admin.html": {
-      "gitBlob": "16de2921482786ab27bcb3d25598d91e5cf57c3a",
-      "sha256": "698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55"
+      "gitBlob": "fec02d2edcda67dd6cfd47f4eb7f840828954494",
+      "sha256": "0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65"
     },
     "app/admin/admin.js": {
       "gitBlob": "fd0f63b205572842c0607e67f59bcbf3b849abff",
@@ -57,7 +57,7 @@
       "id": "ff6bef0e24842a23",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55",
+        "sourceSha256": "0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65",
         "line": 21,
         "column": 9,
         "sink": "attribute:aria-controls",
@@ -77,7 +77,7 @@
       "id": "31841ccf46a2a89c",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55",
+        "sourceSha256": "0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65",
         "line": 40,
         "column": 13,
         "sink": "attribute:for",
@@ -97,7 +97,7 @@
       "id": "fe36632025cec163",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55",
+        "sourceSha256": "0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65",
         "line": 43,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -117,7 +117,7 @@
       "id": "622833e234728bb4",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55",
+        "sourceSha256": "0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65",
         "line": 51,
         "column": 13,
         "sink": "attribute:for",
@@ -137,7 +137,7 @@
       "id": "856d910364d6c4b6",
       "expected": {
         "source": "app/admin.html",
-        "sourceSha256": "698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55",
+        "sourceSha256": "0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65",
         "line": 54,
         "column": 15,
         "sink": "attribute:aria-controls",
@@ -1104,7 +1104,7 @@
       "mappedIds": []
     }
   ,
-    {"source":"app/admin.html","previous":{"gitBlob":"e33d6b8df5a7de6ae062c1159ff11d4bc3891532","sha256":"c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"},"current":{"gitBlob":"16de2921482786ab27bcb3d25598d91e5cf57c3a","sha256":"698d50a4303fff08236ef235f93a73873780f8abef3c3bc54371b7a08edc3b55"},"selectedCount":5,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]}
+    {"source":"app/admin.html","previous":{"gitBlob":"e33d6b8df5a7de6ae062c1159ff11d4bc3891532","sha256":"c7d70f9aaf7981e605a521ee4e3bb041445ca3c438548ec42e8eaebdc6ba116c"},"current":{"gitBlob":"fec02d2edcda67dd6cfd47f4eb7f840828954494","sha256":"0e11b0a5e448667d3f4c039da5e372e9a5aebb45c04a9bed5c2cec2a463a0c65"},"selectedCount":5,"scope":"Only stylesheet URL versions changed; ordered text and accessibility occurrences retain their ownership.","mappedIds":[]}
   ],
   "carryForward": "Revisão de continuidade em 2026-12-21. Ocorrências selecionadas conferidas após a correção de foco do menu privado e a atualização de cache.",
   "additionalSourceRevalidation": {
