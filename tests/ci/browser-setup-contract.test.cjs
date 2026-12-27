@@ -133,3 +133,12 @@ test("local Buyer browser consumers watch and stop the shared ephemeral fixture"
   assert.match(mobile, /EXPOSED_SIDES_GLASS_URL="\$MOBILE_INTERACTIONS_URL" node tests\/exposed-sides-glass\.cjs/);
   assert.doesNotMatch(mobile, /EXPOSED_SIDES_GLASS_URL: http:\/\/127\.0\.0\.1:8123/);
 });
+
+test("mobile hero geometry checks both canonical page sources on push and pull request", () => {
+  const workflow = read(".github/workflows/mobile-browser.yml");
+  for (const source of ["architecture/pages/root.page.html", "architecture/pages/how-it-works.page.html"]) {
+    assert.equal(workflow.split("      - '" + source + "'").length - 1, 2,
+      source + " must trigger both integration paths");
+  }
+  assert.match(workflow, /run: node tests\/home-hero-phone-geometry-browser\.cjs /);
+});
