@@ -463,3 +463,43 @@ test("local adjustment summary names the actual contributing modules", () => {
   assert.equal(rows[0][2], "+300");
   assert.equal(rows[0][3], "Incluídos em: B, C.");
 });
+test("stage navigation localizes built-in compact labels and preserves authored custom labels", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function renderStageNavigation()");
+  const end = source.indexOf("  function applyConfiguratorSettings(", start);
+  assert.ok(start >= 0 && end > start);
+  const stages = [
+    ...["modules", "finishes", "services", "summary"].map(kind => ({ id: kind, kind, label: "Long " + kind })),
+    { id: "custom-care", kind: "custom", label: "Cuidados <autorais>" }
+  ];
+  const buttons = [];
+  const keys = [];
+  const repin = {};
+  const ctx = {
+    mobileSceneRepin: repin, normalizedFlow: {},
+    stageKind: stage => stage.kind || stage.id,
+    flowLayout: { stageNavigation: () => stages },
+    stagePanelFor: stage => ({ id: stage.id + "-panel" }),
+    flowNav: { style: {}, querySelectorAll: () => [], insertBefore: (button, ref) => {
+      assert.equal(ref, repin); buttons.push(button);
+    } },
+    document: { createElement: tag => ({
+      tag, dataset: {}, attrs: {}, children: [],
+      setAttribute(name, value) { this.attrs[name] = value; },
+      append(...children) { this.children.push(...children); }
+    }) },
+    uiCopy(key, fallback) {
+      keys.push(key);
+      const value = key.split(".").reduce((item, part) => item?.[part], require("../app/core/ui-copy.js"));
+      return value ?? fallback;
+    }
+  };
+  vm.runInNewContext(source.slice(start, end) + "; renderStageNavigation();", ctx);
+  assert.equal(ctx.flowNav.style.gridTemplateColumns, "repeat(5, minmax(0, 1fr))");
+  assert.deepEqual(keys, ["modules", "finishes", "services", "summary"].map(kind =>
+    "configurator.stageNavigation.compactLabels." + kind));
+  assert.deepEqual(buttons.map(button => button.children[1].dataset.compactLabel),
+    ["Módulos", "Acab.", "Serv.", "Resumo", "Cuidados <autorais>"]);
+  assert.deepEqual(buttons.map(button => button.attrs["aria-label"]), stages.map(stage => stage.label));
+  assert.deepEqual(buttons.map(button => button.attrs["aria-controls"]), stages.map(stage => stage.id + "-panel"));
+});
