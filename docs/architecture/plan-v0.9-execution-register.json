@@ -4740,8 +4740,13 @@
       ,
         {"source":"Product PR #1466; app/access/access.js; app/access/manage.js; app/admin/admin.js","sha":"7c720bdcee4d3c6cd0d27d252272e416c5515485","detail":"Selective promotion published to production deploy 6b30f32b7b55a039d5163121. Access blocking failures use alert and ordinary status restores polite priority. Admin focus and fullscreen fixes were promoted in the same package. Other feedback consumers remain under review."},{"source":"app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs","sha":"45c41c49dc68655c45f75f17537c33843265814d","detail":"Development candidate shares the kitchen navigation label with the published environment catalog and announces failed logout as an alert; retry restores polite status. Synthetic boundary tests pass. Hosted publication and real assistive review remain separate."},
         {"source": "Product PR #1475; app/core/private-navigation.js; tests/ci/access-surface-boundaries.test.mjs; tests/private-menu-logout-browser.cjs","sha": "02d2c42dedd28ee751de48a87d12a7ecf8da018b","detail": "A main publicou o rótulo compartilhado do ambiente e a recuperação acessível de falha de logout. O deploy de produção 6b31085c4c317fa30c47edf9 está READY no SHA citado. A prova local cobriu navegação privada e nova tentativa. O recorte não homologa os demais consumidores nem a revisão assistiva humana."}
-      ],
-      "nextAction": "Continuar a revis\u00e3o dos demais consumidores por finalidade e urg\u00eancia."
+      ,
+    {
+      "source": "app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs",
+      "sha": "0fde6c3e1b8259552ac92f6b2e8861f589308dec",
+      "detail": "O Viewer preserva a seleção acessível pelo estado dos controles e a legenda visível, removendo o anúncio integral e redundante da ficha. O gate do Viewer verifica a seleção e a ausência de anúncio integral. Revisão assistiva humana permanece pendente."
+    }],
+      "nextAction": "Revalidar os consumidores restantes por finalidade e urgência. A revisão assistiva humana segue separada."
     },
     {
       "order": 64,

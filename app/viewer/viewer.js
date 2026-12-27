@@ -144,7 +144,7 @@
 
   data.layout.forEach((blockId) => {
     if (blockId === "overview") {
-      const block = section("overview", "block-overview"); block.setAttribute("aria-live", "polite"); root.append(block);
+      const block = section("overview", "block-overview"); root.append(block);
     } else if (blockId === "scene") {
       const block = section("scene", "block-scene",
         viewerSceneCopy("heading", "Cena interativa"),
