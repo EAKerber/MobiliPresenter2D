@@ -7,6 +7,12 @@ const managerPanel = byId("managerPanel");
 const loginStatus = byId("loginStatus");
 const managerStatus = byId("managerStatus");
 const grantList = byId("grantList");
+
+function setFeedbackPriority(element, blocking) {
+  element.setAttribute("role", blocking ? "alert" : "status");
+  element.setAttribute("aria-live", blocking ? "assertive" : "polite");
+  element.setAttribute("aria-atomic", "true");
+}
 let authRevision = 0; let pageSuspended = false;
 let grantsRevision = 0;
 let pendingSend = null;
@@ -40,6 +46,8 @@ async function renderUser(user) {
   managerStatus.textContent = "";
   byId("sendButton").disabled = false;
   loginStatus.textContent = "";
+  setFeedbackPriority(loginStatus, false);
+  setFeedbackPriority(managerStatus, false);
   loginPanel.hidden = Boolean(user);
   managerPanel.hidden = true;
   deniedPanel.hidden = true;
@@ -126,6 +134,7 @@ async function refreshGrants() {
           const session = authRevision;
           const action = { button: revoke, hadFocus: document.activeElement === revoke, completed: false };
           pendingRevocations.set(grant.id, action);
+          setFeedbackPriority(managerStatus, false);
           managerStatus.textContent = "";
           revoke.disabled = true;
           try {
@@ -140,6 +149,7 @@ async function refreshGrants() {
             action.completed = true;
           } catch {
             if (session !== authRevision) return;
+            setFeedbackPriority(managerStatus, true);
             managerStatus.textContent = accessCopy("revokeUnconfirmed", "Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.");
             await refreshGrants();
           } finally {
@@ -173,6 +183,7 @@ async function refreshGrants() {
 byId("loginForm").addEventListener("submit", async (event) => {
   event.preventDefault();
   const session = authRevision;
+  setFeedbackPriority(loginStatus, false);
   loginStatus.textContent = accessCopy("signingIn", "Entrando…");
   try {
     await login(byId("email").value.trim(), byId("password").value);
@@ -181,6 +192,7 @@ byId("loginForm").addEventListener("submit", async (event) => {
     if (session === authRevision) await renderUser(user);
   } catch {
     if (session !== authRevision) return;
+    setFeedbackPriority(loginStatus, true);
     loginStatus.textContent = accessCopy("loginFailed", "Não foi possível entrar. Confira seus dados e tente novamente.");
   }
 });
@@ -193,6 +205,7 @@ byId("grantForm").addEventListener("submit", async (event) => {
   const action = { hadFocus: document.activeElement === button, sent: false };
   pendingSend = action;
   button.disabled = true;
+  setFeedbackPriority(managerStatus, false);
   managerStatus.textContent = accessCopy("sending", "Enviando…");
   try {
     await api("/api/access/grants", {
@@ -206,6 +219,7 @@ byId("grantForm").addEventListener("submit", async (event) => {
     await refreshGrants();
   } catch (error) {
     if (session !== authRevision) return;
+    setFeedbackPriority(managerStatus, true);
     managerStatus.textContent = error?.message === "access_service_not_configured"
       ? accessCopy("unavailable", "O envio ainda não está configurado neste ambiente.")
       : error?.message === "invalid_email"
