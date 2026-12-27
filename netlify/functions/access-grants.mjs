@@ -147,6 +147,15 @@ export default async (request) => {
     if (!stored || stored.id !== grantId || stored.recipient_email !== recipientEmail
       || stored.scope !== ACCESS_SCOPE || new Date(stored.expires_at ?? NaN).getTime() !== expiresAt.getTime()) {
       logAccessDiagnostic("grant_insert_unconfirmed");
+      // Only revoke the ID generated for this request when the store confirms its identity.
+      if (stored?.id === grantId) {
+        try {
+          const revoked = await revokeGrant({ grantId, revokedBy: actor.id });
+          if (revoked !== true) logAccessDiagnostic("grant_rollback_unconfirmed");
+        } catch (rollbackError) {
+          logAccessDiagnostic("grant_rollback_failed", rollbackError);
+        }
+      }
       return jsonResponse({ error: "access_store_unconfirmed" }, 503);
     }
     console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "grant_insert_succeeded" }));
