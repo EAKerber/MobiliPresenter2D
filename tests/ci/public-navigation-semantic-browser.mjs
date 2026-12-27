@@ -334,6 +334,15 @@ async function verifyLandingHintLifecycle(browser,engineName){
         return calls;
       });
       assert.deepEqual(motion,["auto","auto"],engineName+" carousel respects reduced motion");
+
+      const card=page.locator(".environment").first();
+      await card.hover({force:true});
+      assert.equal(await card.evaluate(el=>getComputedStyle(el).transform),"none",
+        engineName+" reduced motion keeps environment hover and selection in place");
+      const heroAction=page.locator(".hero-copy .button").first();
+      await heroAction.hover({force:true});
+      assert.equal(await heroAction.evaluate(el=>getComputedStyle(el).transform),"none",
+        engineName+" reduced motion keeps the hero action in place");
     }finally{await context.close();}
   }
 }
