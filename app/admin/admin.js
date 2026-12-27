@@ -2638,7 +2638,8 @@ function repeatAdminMessage(element, message, kind) {
   if (message && previous?.message === message) {
     if (!update.announcer) {
       update.announcer = element.ownerDocument.createElement("span");
-      update.announcer.setAttribute("role", "status");
+      update.announcer.setAttribute("role", element.getAttribute?.("role") === "alert" ? "alert" : "status");
+      update.announcer.setAttribute("aria-atomic", "true");
       update.announcer.style.cssText = "position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0";
       element.ownerDocument.body.append(update.announcer);
     }
