@@ -267,7 +267,7 @@ test("summary breakdown preserves catalog names and localized explanations", () 
   const target = makeElement("section");
   const estimate = {
     status: "estimate", label: "Estimativa editada", totalCents: 1400, disclaimer: "Nota comercial",
-    moduleEstimates: [{item: {referenceLabel: "01", title: "<Módulo editado>"}, estimate: {totalCents: 1000}}],
+    moduleEstimates: [{item: {referenceLabel: "01", title: "<Módulo editado>"}, estimate: {totalCents: 1000, localCents: 100}}],
     breakdown: {modulesCents: 1000, finishesCents: 100, handlesCents: 100, localCents: 100},
     global: {items: [{id: "stone-custom", cents: 100}]}
   };
@@ -286,7 +286,7 @@ test("summary breakdown preserves catalog names and localized explanations", () 
   };
   vm.runInNewContext(slice("formatDetailCopy", "finishCopy") +
     slice("appendPriceBreakdownRow", "createCommercialItemPriceBreakdown") +
-    slice("globalItemLabel", "customStageItemLabel") + "; renderSummary();", context);
+    slice("globalItemLabel", "customStageItemLabel") + source.slice(source.indexOf("  function appendLocalAdjustments("), source.indexOf("})(window);")) + "; renderSummary();", context);
   const composition = target.children[2].children[2];
   const rows = composition.children.map(row => [
     row.children[0].textContent, ...row.children[1].children.map(node => node.textContent)
@@ -295,7 +295,7 @@ test("summary breakdown preserves catalog names and localized explanations", () 
     ["Módulos", "R$ 1000", "Módulos incluídos: 1."],
     ["Cor global", "+R$ 100", "Cor editada aplicada aos módulos elegíveis."],
     ["Puxador global", "+R$ 100", "Puxador editado rateado nas frentes dos módulos incluídos."],
-    ["Pedra cooktop", "+R$ 100", "Inclusa no Módulo 02."],
+    ["Adicionais locais", "+R$ 100", "Incluídos em: <Módulo editado>."],
     ["<Pedra editada>", "+R$ 100", "Impacto global aplicado uma única vez à composição."]
   ]);
 });
@@ -410,4 +410,42 @@ test("handle allocation help follows the published front count and stays absent 
   count = 0;
   context.render();
   assert.equal(help.textContent, "");
+});
+test("lighting guidance names only missing configured requirements", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function lightingRequirementMessage(");
+  const end = source.indexOf("  function appendLocalAdjustments(", start);
+  const format = source.slice(source.indexOf("  function formatDetailCopy("), source.indexOf("  function finishCopy("));
+  for (const missing of [["a"], ["b", "unknown"], []]) {
+    const context = {
+      requirementsForEntity: () => ["a", "b", "unknown"],
+      selectionIsActive: id => !missing.includes(id),
+      catalogByEntityId: new Map([["a", { title: "Armário A" }]]),
+      catalog: { accessories: [{ entityId: "b", title: "Acessório B" }] },
+      uiCopy: (_, fallback) => fallback
+    };
+    vm.runInNewContext(format + source.slice(start, end) + "; globalThis.message = lightingRequirementMessage();", context);
+    const expected = missing.length
+      ? "Inclua os itens necessários para habilitar a iluminação: " + missing.map(id => ({ a: "Armário A", b: "Acessório B" })[id] || id).join(", ") + "."
+      : "Iluminação indisponível nesta configuração.";
+    assert.equal(context.message, expected);
+  }
+});
+
+test("local adjustment summary names the actual contributing modules", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function appendLocalAdjustments(");
+  const end = source.indexOf("})(window);", start);
+  const format = source.slice(source.indexOf("  function formatDetailCopy("), source.indexOf("  function finishCopy("));
+  const rows = [];
+  const context = { uiCopy: (_, fallback) => fallback, formatCurrency: cents => String(cents), appendPriceBreakdownRow: (...args) => rows.push(args) };
+  vm.runInNewContext(format + source.slice(start, end) + "; globalThis.append = appendLocalAdjustments;", context);
+  context.append({}, { breakdown: { localCents: 300 }, moduleEstimates: [
+    { item: { title: "A" }, estimate: { localCents: 0 } },
+    { item: { title: "B" }, estimate: { localCents: 100 } },
+    { item: { title: "C" }, estimate: { localCents: 200 } }
+  ] });
+  assert.equal(rows[0][1], "Adicionais locais");
+  assert.equal(rows[0][2], "+300");
+  assert.equal(rows[0][3], "Incluídos em: B, C.");
 });
