@@ -54,7 +54,7 @@ for (const file of shells) {
   assert(themeScript, file + " theme bootstrap");
   const copyRevision = file === "app/admin.html" ? "hierarchy-defaults-2" :
     file === "app/access/index.html" ? "loc006-access-confirmation-1" :
-    file === "app/access/manage.html" ? "loc006-access-management-2" :
+    file === "app/access/manage.html" ? "loc006-access-management-3" :
     file === "app/config/index.html" ? "count-agreement-1" :
     file === "app/viewer/index.html" ? "public-editorial-1" :
     file === "app/index.html" ? "home-environment-copy-1" :

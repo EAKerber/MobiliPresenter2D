@@ -47,3 +47,13 @@ test("invalid and failed links retain safe fallback behavior", async () => {
   assert.equal(failed.button.hidden, true);
   assert.equal(failed.calls.some(([kind]) => kind === "navigate"), false);
 });
+
+test("unconfirmed redemption responses never navigate to the configurator", async () => {
+  for (const payload of [null, {}, { ok: "false" }, { ok: 1 }, { ok: false }]) {
+    const h = run("#token=synthetic", { ok: true, json: async () => payload });
+    await h.events.click();
+    assert.equal(h.status.textContent, catalog.accessConfirmation.failed);
+    assert.equal(h.button.hidden, true);
+    assert.equal(h.calls.some(([kind]) => kind === "navigate"), false);
+  }
+});

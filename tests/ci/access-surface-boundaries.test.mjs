@@ -5,7 +5,7 @@ import { resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as policy from "../../netlify/access/identity-policy.mjs";
 import { cookieValue, hasSameOrigin, internalSecretMatches, jsonResponse, readJson } from "../../netlify/access/http.mjs";
-import { ACCESS_COOKIE_NAME, ACCESS_TTL_SECONDS, clearSessionCookie, cookieForSession } from "../../netlify/access/tokens.mjs";
+import { ACCESS_COOKIE_NAME, ACCESS_TTL_SECONDS, clearSessionCookie, cookieForSession, createOpaqueToken, hashOpaqueToken } from "../../netlify/access/tokens.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
 let moduleSequence = 0;
@@ -136,7 +136,7 @@ test("grant administration enforces roles before storage and does not log email 
   const endpoint = await loadHandler("netlify/functions/access-grants.mjs", [
     "getUser", "canIssueOrRevokeGrants", "env", "hasSameOrigin", "jsonResponse", "readJson",
     "accessMailIsConfigured", "sendAccessLink", "issueGrant", "listRecentGrants", "revokeGrant",
-    "ACCESS_TTL_SECONDS", "createId", "createOpaqueToken", "hashOpaqueToken", "normalizeRecipientEmail", "console",
+    "ACCESS_SCOPE", "ACCESS_TTL_SECONDS", "createId", "createOpaqueToken", "hashOpaqueToken", "normalizeRecipientEmail", "console",
   ], {
     async getUser() { return actor; },
     canIssueOrRevokeGrants: policy.canIssueOrRevokeGrants,
@@ -146,7 +146,11 @@ test("grant administration enforces roles before storage and does not log email 
     readJson,
     accessMailIsConfigured() { return true; },
     async sendAccessLink({ token: issued }) { sentToken = issued; },
-    async issueGrant() { issueCalls += 1; },
+    ACCESS_SCOPE: "config",
+    async issueGrant({ id, recipientEmail, expiresAt }) {
+      issueCalls += 1;
+      return { id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt };
+    },
     async listRecentGrants() {
       listCalls += 1;
       if (listFailure) throw Object.assign(new Error(`${email} ${token}`), { code: "08006" });
@@ -194,16 +198,18 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   let revoked = [];
   let redeemInput = null;
   let redemptionExpiryOffsetMs = 60_000;
+  const sessionToken = createOpaqueToken();
   let activeLookupCalls = 0;
   let expectedSecret = "gate-secret-fixture";
   const redeem = await loadHandler("netlify/functions/access-redeem.mjs", [
-    "cookieForSession", "hasSameOrigin", "jsonResponse", "readJson", "redeemGrant",
+    "cookieForSession", "hashOpaqueToken", "hasSameOrigin", "jsonResponse", "readJson", "redeemGrant",
   ], {
     cookieForSession,
+    hashOpaqueToken,
     hasSameOrigin,
     jsonResponse,
     readJson,
-    async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken: "session-cookie-fixture", expiresAt: new Date(Date.now() + redemptionExpiryOffsetMs).toISOString() }; },
+    async redeemGrant(input) { redeemInput = input; return { ok: true, sessionToken, expiresAt: new Date(Date.now() + redemptionExpiryOffsetMs).toISOString() }; },
   });
   const status = await loadHandler("netlify/functions/access-session-status.mjs", [
     "cookieValue", "hasSameOrigin", "jsonResponse", "findActiveSession", "ACCESS_COOKIE_NAME",
@@ -271,7 +277,7 @@ test("temporary-session handlers enforce origin, expiry, logout revocation and i
   assert.equal(redemption.status, 200);
   assert.deepEqual(redeemInput, { grantToken: "grant-token-fixture" });
   assert.match(redemption.headers.get("set-cookie"), /HttpOnly; Secure; SameSite=Lax/);
-  assert.equal(JSON.stringify(redemption.body).includes("session-cookie-fixture"), false);
+  assert.equal(JSON.stringify(redemption.body).includes(sessionToken), false);
 
   const noSession = await result(await status.default(request("/api/access/session", "POST", { body: {} })));
   assert.deepEqual(noSession.body, { authenticated: false });

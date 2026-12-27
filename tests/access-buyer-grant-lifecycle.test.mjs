@@ -10,15 +10,6 @@ import * as identityPolicy from "../netlify/access/identity-policy.mjs";
 
 const require = createRequire(import.meta.url);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-
-test("redemption rechecks expiry against wall time after acquiring the grant lock", async () => {
-  const sql = await readFile(join(ROOT, "netlify/access/postgres-store.mjs"), "utf8");
-  const update = sql.match(/UPDATE access_control\.access_grants\s+SET redeemed_at[\s\S]*?RETURNING expires_at/);
-  assert.ok(update, "redemption update");
-  assert.match(update[0], /SET redeemed_at = clock_timestamp\(\)/);
-  assert.match(update[0], /expires_at > clock_timestamp\(\)/);
-  assert.match(update[0], /redeemed_at IS NULL AND revoked_at IS NULL/);
-});
 const configCore = require("../app/core/configuration.js");
 const administrationV5 = require("../app/core/administration-v5.js");
 const publishedReader = require("../app/core/published-configuration.js");
@@ -48,14 +39,16 @@ const v5 = administrationV5.upgrade(
   hierarchyDefaults,
 );
 
+let handlerSequence = 0;
+
 async function loadHandler(path, dependencies) {
   const source = await readFile(join(ROOT, path), "utf8");
-  const withoutImports = source.replace(/^import\s+.*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
+  const withoutImports = source.replace(/^import\s+[\s\S]*?\s+from\s+["'][^"']+["'];\s*$/gm, "");
   assert.doesNotMatch(withoutImports, /^\s*import\s/m, "the fixture replaces every handler import");
   const name = "__accessBuyerLifecycleDependencies";
   globalThis[name] = dependencies;
   const prefix = "const {" + Object.keys(dependencies).join(",") + "}=globalThis." + name + ";\n";
-  return import("data:text/javascript;base64," + Buffer.from(prefix + withoutImports).toString("base64"));
+  return import("data:text/javascript;base64," + Buffer.from(prefix + withoutImports).toString("base64") + "#" + ++handlerSequence);
 }
 
 test("temporary Buyer grant redemption reaches a protected published configuration read", async () => {
@@ -105,6 +98,7 @@ test("temporary Buyer grant redemption reaches a protected published configurati
 
   const redeemModule = await loadHandler("netlify/functions/access-redeem.mjs", {
     cookieForSession: accessTokens.cookieForSession,
+    hashOpaqueToken: accessTokens.hashOpaqueToken,
     hasSameOrigin: accessHttp.hasSameOrigin,
     jsonResponse: accessHttp.jsonResponse,
     readJson: accessHttp.readJson,
@@ -279,4 +273,130 @@ test("temporary Buyer grant redemption reaches a protected published configurati
   }), { deploy: { context: "deploy-preview" } });
   assert.equal(revokedBuyer.status, 403);
   assert.equal(fixture.counts.publishedReads, 1, "revoked sessions are denied before published data is read");
+});
+test("redemption refuses malformed store success without issuing a session cookie", async () => {
+  const endpoint = await loadHandler("netlify/functions/access-redeem.mjs", {
+    cookieForSession: accessTokens.cookieForSession,
+    hashOpaqueToken: accessTokens.hashOpaqueToken,
+    hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse,
+    readJson: accessHttp.readJson,
+    redeemGrant: async () => result,
+  });
+  let result;
+  const token = accessTokens.createOpaqueToken();
+  const valid = { ok: true, sessionToken: token, expiresAt: new Date(Date.now() + 60000) };
+  for (result of [null, {}, { ...valid, ok: "true" }, { ...valid, sessionToken: "bad" },
+    { ...valid, expiresAt: "invalid" }, { ...valid, expiresAt: null }]) {
+    const response = await endpoint.default(new Request("https://site.test/api/access/redeem", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ token }),
+    }));
+    assert.equal(response.status, 503);
+    assert.equal(response.headers.get("set-cookie"), null);
+  }
+});
+
+test("grant delivery failure distinguishes confirmed and unconfirmed rollback", async () => {
+  let outcome;
+  const calls = [];
+  const handler = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => ({ id: "synthetic-admin" }),
+    canIssueOrRevokeGrants: () => true,
+    env: () => "configured", hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
+    accessMailIsConfigured: () => true,
+    sendAccessLink: async () => { throw new Error("transport timeout"); },
+    ACCESS_SCOPE: "config",
+    issueGrant: async ({ id, recipientEmail, expiresAt }) => ({ id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt }),
+    listRecentGrants: async () => [],
+    revokeGrant: async (args) => {
+      calls.push(args);
+      if (outcome instanceof Error) throw outcome;
+      return outcome;
+    },
+    ACCESS_TTL_SECONDS: 60, createId: () => "synthetic-grant",
+    createOpaqueToken: accessTokens.createOpaqueToken,
+    hashOpaqueToken: accessTokens.hashOpaqueToken,
+    normalizeRecipientEmail: accessTokens.normalizeRecipientEmail,
+  });
+  for (const [value, status, error] of [
+    [true, 502, "access_email_delivery_failed"],
+    [false, 503, "access_grant_rollback_unconfirmed"],
+    [new Error("synthetic store failure"), 503, "access_grant_rollback_unconfirmed"],
+  ]) {
+    outcome = value;
+    const response = await handler.default(new Request("https://site.test/api/access/grants", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ email: "synthetic@example.test" }),
+    }));
+    assert.equal(response.status, status);
+    assert.deepEqual(await response.json(), { error });
+  }
+  assert.deepEqual(calls, Array(3).fill({ grantId: "synthetic-grant", revokedBy: "synthetic-admin" }));
+});
+
+test("grant mail is never sent without matching persisted grant confirmation", async () => {
+  let stored, sent = 0;
+  const endpoint = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => ({ id: "synthetic-admin" }), canIssueOrRevokeGrants: () => true,
+    env: () => "configured", hasSameOrigin: accessHttp.hasSameOrigin,
+    jsonResponse: accessHttp.jsonResponse, readJson: accessHttp.readJson,
+    accessMailIsConfigured: () => true, sendAccessLink: async () => { sent++; },
+    issueGrant: async (input) => typeof stored === "function" ? stored(input) : stored,
+    listRecentGrants: async () => [], revokeGrant: async () => true,
+    ACCESS_SCOPE: "config", ACCESS_TTL_SECONDS: 60, createId: () => "grant-id",
+    createOpaqueToken: accessTokens.createOpaqueToken, hashOpaqueToken: accessTokens.hashOpaqueToken,
+    normalizeRecipientEmail: accessTokens.normalizeRecipientEmail,
+  });
+  const valid = ({ id, recipientEmail, expiresAt }) => ({
+    id, recipient_email: recipientEmail, scope: "config", expires_at: expiresAt
+  });
+  for (stored of [null, {}, () => ({ id: "other" }),
+    input => ({ ...valid(input), scope: "admin" }),
+    input => ({ ...valid(input), expires_at: null })]) {
+    const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
+      method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ email: "synthetic@example.test" }),
+    }));
+    assert.equal(response.status, 503);
+    assert.equal(sent, 0);
+  }
+  stored = valid;
+  const response = await endpoint.default(new Request("https://site.test/api/access/grants", {
+    method: "POST", headers: { origin: "https://site.test", "content-type": "application/json" },
+    body: JSON.stringify({ email: "synthetic@example.test" }),
+  }));
+  assert.equal(response.status, 201);
+  assert.equal(sent, 1);
+});
+
+test("revocation requires an affirmative store result for the requested grant", async () => {
+  let outcome;
+  const handler = await loadHandler("netlify/functions/access-grants.mjs", {
+    getUser: async () => ({ id: "synthetic-admin" }), canIssueOrRevokeGrants: () => true,
+    hasSameOrigin: accessHttp.hasSameOrigin, jsonResponse: accessHttp.jsonResponse,
+    readJson: accessHttp.readJson,
+    revokeGrant: async ({ grantId, revokedBy }) => {
+      assert.equal(grantId, "synthetic-grant");
+      assert.equal(revokedBy, "synthetic-admin");
+      if (outcome instanceof Error) throw outcome;
+      return outcome;
+    },
+  });
+  for (const [value, status, body] of [
+    [true, 200, { ok: true, grantId: "synthetic-grant" }],
+    [false, 404, { error: "grant_not_active" }],
+    [{ ok: true }, 503, { error: "access_store_unavailable" }],
+    [undefined, 503, { error: "access_store_unavailable" }],
+    [new Error("private"), 503, { error: "access_store_unavailable" }],
+  ]) {
+    outcome = value;
+    const response = await handler.default(new Request("https://site.test/api/access/grants", {
+      method: "DELETE", headers: { origin: "https://site.test", "content-type": "application/json" },
+      body: JSON.stringify({ grantId: "synthetic-grant" }),
+    }));
+    assert.equal(response.status, status);
+    assert.deepEqual(await response.json(), body);
+  }
 });

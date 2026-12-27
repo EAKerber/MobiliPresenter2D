@@ -8,6 +8,7 @@ import {
   revokeGrant,
 } from "../access/postgres-store.mjs";
 import {
+  ACCESS_SCOPE,
   ACCESS_TTL_SECONDS,
   createId,
   createOpaqueToken,
@@ -115,9 +116,9 @@ export default async (request) => {
     const grantId = typeof parsed.value.grantId === "string" ? parsed.value.grantId : "";
     try {
       const revoked = await revokeGrant({ grantId, revokedBy: actor.id });
-      return revoked
-        ? jsonResponse({ ok: true })
-        : jsonResponse({ error: "grant_not_active" }, 404);
+      if (revoked === true) return jsonResponse({ ok: true, grantId });
+      if (revoked === false) return jsonResponse({ error: "grant_not_active" }, 404);
+      return jsonResponse({ error: "access_store_unavailable" }, 503);
     } catch {
       return jsonResponse({ error: "access_store_unavailable" }, 503);
     }
@@ -136,13 +137,18 @@ export default async (request) => {
   const grantId = createId();
   const expiresAt = new Date(Date.now() + ACCESS_TTL_SECONDS * 1000);
   try {
-    await issueGrant({
+    const stored = await issueGrant({
       id: grantId,
       recipientEmail,
       tokenHash: hashOpaqueToken(token),
       issuedBy: actor.id,
       expiresAt,
     });
+    if (!stored || stored.id !== grantId || stored.recipient_email !== recipientEmail
+      || stored.scope !== ACCESS_SCOPE || new Date(stored.expires_at ?? NaN).getTime() !== expiresAt.getTime()) {
+      logAccessDiagnostic("grant_insert_unconfirmed");
+      return jsonResponse({ error: "access_store_unconfirmed" }, 503);
+    }
     console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "grant_insert_succeeded" }));
   } catch (error) {
     logAccessDiagnostic("grant_insert_failed", error);
@@ -153,12 +159,17 @@ export default async (request) => {
     await sendAccessLink({ recipientEmail, token });
     console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "email_delivery_succeeded" }));
   } catch (error) {
-    logAccessDiagnostic("email_delivery_failed", error);
+    logAccessDiagnostic("email_delivery_unconfirmed", error);
     try {
-      await revokeGrant({ grantId, revokedBy: actor.id });
+      const revoked = await revokeGrant({ grantId, revokedBy: actor.id });
+      if (revoked !== true) {
+        logAccessDiagnostic("grant_rollback_unconfirmed");
+        return jsonResponse({ error: "access_grant_rollback_unconfirmed" }, 503);
+      }
       console.info("[access-diagnostic]", JSON.stringify({ component: "access-grants", stage: "grant_rollback_succeeded" }));
     } catch (rollbackError) {
       logAccessDiagnostic("grant_rollback_failed", rollbackError);
+      return jsonResponse({ error: "access_grant_rollback_unconfirmed" }, 503);
     }
     return jsonResponse({ error: "access_email_delivery_failed" }, 502);
   }
