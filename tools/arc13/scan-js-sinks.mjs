@@ -403,7 +403,7 @@ const knownCatalogSourcePaths = new Map([
     },
     })),
     ...[
-      ["controls","handleHelp",798,"property:textContent","uiCopy(\"configurator.controls.handleHelp\", \"Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.\")"],
+      ["controls","handleHelp",798,"property:textContent","handleFrontTotal() ? formatDetailCopy(uiCopy(\"configurator.controls.handleHelp\", \"Rateio global entre frentes elegíveis: {count}.\"), { count: handleFrontTotal() }) : \"\""],
       ["controls","selectHandle",808,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.selectHandle\", \"Selecionar puxador {label}\"), { label: handle.label })"],
       ["controls","handlePrice",828,"property:textContent","value\n        ? formatDetailCopy(uiCopy(\"configurator.controls.handlePrice\", \"{description} · {perFront} por frente; {total} no conjunto completo.\"), { description: handle.description, perFront, total: formatCurrency(value) })\n        : handle.description"],
       ["controls","selectStone",848,"call:setAttribute","formatDetailCopy(uiCopy(\"configurator.controls.selectStone\", \"Selecionar pedra {label}\"), { label: stone.label })"],

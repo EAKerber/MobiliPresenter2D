@@ -402,3 +402,26 @@ test("dimension facts and summaries use contextual copy without changing domain 
   assert.equal(context.dimensionSummary({ dimensions: { display: "18" } }), "Resumo 18");
   assert.ok(calls.every(key => key.startsWith("configurator.moduleDetail.")));
 });
+
+test("handle allocation help follows the published front count and stays absent without a valid count", () => {
+  const vm = require("node:vm");
+  const part = (start, end) => source.slice(source.indexOf("  function " + start + "("), source.indexOf("  function " + end + "("));
+  const help = { textContent: "" };
+  let count = 8;
+  const context = {
+    handleOptions: { replaceChildren() {} },
+    document: { getElementById: () => help },
+    selectedHandle: () => ({}), catalog: { options: { handles: [] } },
+    handleFrontTotal: () => count, uiCopy: (key, fallback) => key === "configurator.controls.handleHelp" ? "Frentes: {count}" : fallback
+  };
+  vm.runInNewContext(part("formatDetailCopy", "finishCopy") + part("renderHandleControlsFromData", "renderStonePackages")
+    + "; globalThis.render = renderHandleControlsFromData;", context);
+  context.render();
+  assert.equal(help.textContent, "Frentes: 8");
+  count = 14;
+  context.render();
+  assert.equal(help.textContent, "Frentes: 14");
+  count = 0;
+  context.render();
+  assert.equal(help.textContent, "");
+});

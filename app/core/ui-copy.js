@@ -494,7 +494,7 @@
         empty: "Inclua itens na administração para preencher esta etapa."
       }),
       controls: Object.freeze({
-        handleHelp: "Escolha global; o total é distribuído pelas 14 frentes aplicáveis. A basculante não entra no rateio.",
+        handleHelp: "Rateio global entre frentes elegíveis: {count}.",
         selectHandle: "Selecionar puxador {label}",
         handlePrice: "{description} · {perFront} por frente; {total} no conjunto completo.",
         selectStone: "Selecionar pedra {label}",
