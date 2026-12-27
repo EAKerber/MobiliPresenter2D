@@ -3952,6 +3952,11 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
       "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
       "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+    },
+    {
+      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
     }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -4860,6 +4865,11 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1490",
       "sha": "78148483d039085c6703dd1ff123d0f92040acbf",
       "detail": "A promoção seletiva integrou os nomes acessíveis dos controles iniciais do Admin e removeu o anúncio integral redundante da ficha do Viewer. Head 671f67bd passou os gates técnicos. O deploy publicado permanece no SHA ebeecf1473166dd1c29a57540785cbc2060de2e2; a integração usou skip netlify e não comprova publicação ou leitor de tela. Os demais estados e consumidores permanecem em revisão."
+    },
+    {
+      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
     }],
       "nextAction": "Preservar o feedback seletivo do Viewer integrado pela #1490. Revalidar os demais consumidores por finalidade e urgência; revisão assistiva humana permanece separada."
     },
@@ -5474,6 +5484,11 @@
       "source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1504",
       "sha": "7719b8a4f65b7dbb4b7cf97e1ff3bbbac3729169",
       "detail": "A promoção seletiva levou à main a correção de movimento reduzido dos controles do Configurador, com o teste de navegador correspondente. Os gates do head b84d8911 passaram. O merge usou skip netlify; a publicação permanece separada e a validação assistiva humana continua pendente."
+    },
+    {
+      "source": "app/admin/admin.js; tests/admin-hierarchy-browser.cjs; tests/ci/admin-static-copy.test.cjs",
+      "sha": "c694a888c5b7642b9fa41431e3704cc2907bdabe",
+      "detail": "Os paginadores do Admin preservam os botões e o estado anunciado. Quando o controle focado fica desabilitado no limite, o foco passa à ação disponível. O paginador interno restaura o foco após reconstruir o cartão. Chromium local, contratos estáticos e teste central passaram com dados sintéticos. Revisão humana e publicação seguem separadas."
     }],
       "nextAction": "Preservar os contratos integrados pela #1490. Completar a revisão assistiva humana e verificar a publicação quando houver deploy autorizado."
     },
