@@ -878,6 +878,7 @@
             amount: "Valor fixo",
             percentage: "Percentual"
           }),
+          basisFallback: "Base: {basis}",
           basisLabels: Object.freeze({
             "eligible-module-base": "Base: valor base de cada módulo elegível"
           }),
