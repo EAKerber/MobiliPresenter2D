@@ -100,7 +100,7 @@ test("Admin loads the pricing fallback catalog before the feedback bundle", () =
   const bundleScript = html.match(/<script type="module" src="admin\/admin\.bundle\.js\?v=([^"]+)"/);
   assert.ok(catalogScript && bundleScript);
   assert.equal(catalogScript[1], "admin-initial-label-name-v1");
-  assert.equal(bundleScript[1], "admin-feedback-priority-v2");
+  assert.equal(bundleScript[1], "admin-pager-focus-v1");
   assert.equal(copy.admin.pricing.editor.basisFallback, "Base: {basis}");
   assert.ok(catalogScript.index < bundleScript.index);
 });
