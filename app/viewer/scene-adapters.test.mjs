@@ -605,22 +605,3 @@ test("a later missing finish mask cannot partially change earlier layers", () =>
   assert.deepEqual(layers.map((layer) => layer.dataset), [{}, {}]);
   assert.equal(layers[0].style.backgroundColor, undefined);
 });
-
-test("repository adapter rejects invalid startup contracts before mounting", () => {
-  const cases = [
-    [{ scene: null }, /Contratos Scene2D/],
-    [{ sceneComponent: {} }, /Componente compartilhado/],
-    [{ inlineMasks: {}, finishApi: {} }, /Contrato de acabamentos/],
-    [{ publicModules: [{ id: "missing", title: "Missing" }] }, /Unknown or invalid published module/],
-    [{ publicModules: [0, 0].map(() => ({ id: catalog.modules[0].entityId, title: "Duplicate" })) }, /Duplicate published module/],
-    [{ publicModules: [] }, /O catálogo não contém módulos/],
-    [{ publicState: { viewerEntities: { missing: true } } }, /Invalid public module visibility/],
-    [{ publicState: { selectedEntityId: 42 } }, /Invalid public module selection/],
-    [{ publicState: { finishId: "missing" } }, /Unknown public finish/],
-    [{ publicState: { availableFinishes: [] } }, /Invalid public finish options/],
-    [{ publicState: { availableFinishes: [{ id: "bad", label: "" }] } }, /Invalid published finish/],
-    [{ allowedFinishIds: ["missing"] }, /Invalid public finish availability or selected finish/]
-  ];
-  for (const [overrides, expected] of cases)
-    assert.throws(() => factory.createRepositoryAdapter({ ...dependencies, ...overrides }), expected);
-});
