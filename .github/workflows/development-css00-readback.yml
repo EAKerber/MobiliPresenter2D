@@ -155,6 +155,8 @@ jobs:
           CSS_AUDIT_OUTPUT_DIR: artifacts/css-00/candidate
         run: node tests/design-system-computed-style-readonly-audit.mjs
       - name: Audit exact candidate module-number CSS and geometry (12 local fixture scenarios)
+        env:
+          M2D_CSS03_SKIP_CROPS: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review && '0' || '1' }}
         run: |
           node --check tests/css-03-module-number-browser.cjs
           node tests/css-03-module-number-browser.cjs artifacts/css-03/module-number-readback

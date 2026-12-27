@@ -8,6 +8,7 @@ on:
       - 'tools/development_nav005_semantic_audit.py'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
+      - 'tests/test_visual_evidence_retention.py'
       - 'app/core/ui-copy.js'
       - 'app/viewer/data.js'
       - 'app/viewer/viewer.js'
@@ -26,6 +27,7 @@ on:
       - 'tools/development_nav005_semantic_audit.py'
       - 'tests/ui-theme-contract.cjs'
       - 'tests/viewer-secondary-header-browser-gate.mjs'
+      - 'tests/test_visual_evidence_retention.py'
       - 'app/core/ui-copy.js'
       - 'app/viewer/data.js'
       - 'app/viewer/viewer.js'
@@ -38,6 +40,11 @@ on:
       - 'app/public-theme.css'
       - 'architecture/fragments/primary-header.routes.json'
   workflow_dispatch:
+    inputs:
+      publish_review:
+        description: 'Upload visual review images (optional)'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,13 +89,24 @@ jobs:
           curl --fail http://127.0.0.1:8123/ >/dev/null
           curl --fail http://127.0.0.1:8123/about/ >/dev/null
           curl --fail http://127.0.0.1:8123/how-it-works/ >/dev/null
+      - name: Check visual evidence retention policy
+        run: python3 -B -m unittest discover -s tests -p test_visual_evidence_retention.py
       - name: Depth-2 Viewer headings, geometry, links, theme and keyboard contract (20 cases)
+        env:
+          PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         run: node tests/viewer-secondary-header-browser-gate.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: development-nav005-semantic-${{ github.run_id }}
           path: artifacts/viewer-secondary-header/report.json
-          retention-days: 30
+          retention-days: 7
           if-no-files-found: warn
 
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event_name == 'workflow_dispatch' && inputs.publish_review
+        with:
+          name: viewer-nav005-visual-review-${{ github.run_id }}
+          path: artifacts/viewer-secondary-header/*.png
+          retention-days: 3
+          if-no-files-found: warn
