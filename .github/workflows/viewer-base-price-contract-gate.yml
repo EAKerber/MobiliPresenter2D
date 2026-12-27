@@ -62,6 +62,8 @@ on:
       - 'app/viewer/**'
       - 'netlify/functions/public-modules.mjs'
       - 'tests/viewer-base-price*'
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/browser-setup-contract.test.cjs'
       - 'tests/ci/viewer-price-wire-contract.test.cjs'
       - 'tests/viewer-price-v5-save.test.cjs'
       - '.github/workflows/viewer-base-price-contract-gate.yml'
@@ -127,6 +129,8 @@ on:
       - 'app/viewer/**'
       - 'netlify/functions/public-modules.mjs'
       - 'tests/viewer-base-price*'
+      - 'tests/ci/visual-review.cjs'
+      - 'tests/ci/browser-setup-contract.test.cjs'
       - 'tests/ci/viewer-price-wire-contract.test.cjs'
       - 'tests/viewer-price-v5-save.test.cjs'
       - '.github/workflows/viewer-base-price-contract-gate.yml'
@@ -150,6 +154,7 @@ jobs:
           node-version: "22"
       - run: node --test tests/viewer-base-price-publication.test.cjs tests/viewer-price-v5-save.test.cjs
       - run: node --test tests/ci/viewer-base-price-trigger-contract.test.cjs
+      - run: node --test tests/ci/browser-setup-contract.test.cjs
       - run: node --test tests/ci/v5-preflight-trigger-contract.test.cjs tests/core-configuration-boundaries.test.cjs
       - run: node --test tests/ci/viewer-price-wire-contract.test.cjs tests/public-module-projection.test.cjs app/viewer/scene-adapters.test.mjs
       - run: node --test tests/dom-v5-authority-boundary.test.cjs tests/buyer-configuration-endpoint.test.mjs

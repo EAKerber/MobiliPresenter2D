@@ -5,7 +5,7 @@ const path = require("node:path");
 // Review images are opt-in. A capture describes a rendered state, not approval.
 function createVisualReview(browser, output, enabled, dataSource) {
   const captures = [];
-  return async function capture(page, name, contract) {
+  return async function capture(page, name, contract, options = {}) {
     if (!enabled) return;
     if (!/^[a-z0-9][a-z0-9-]*\.png$/.test(name) || !contract) throw new Error("Invalid visual capture");
     const context = await page.evaluate(async () => {
@@ -22,8 +22,9 @@ function createVisualReview(browser, output, enabled, dataSource) {
     });
     // Revealed password fields retain their autocomplete identity even when type is text.
     const sensitive = page.locator('input[type="password"], input[type="email"], input[type="tel"], input[autocomplete*="password" i], input[autocomplete="email" i], textarea, [contenteditable="true"], [data-sensitive]');
-    await page.screenshot({path: path.join(output, name), fullPage: true, animations: "disabled", mask: [sensitive]});
-    captures.push({name, ...context, contract, fullPage: true, engine: "chromium", browserVersion: browser.version(),
+    const target = options.selector ? page.locator(options.selector) : page;
+    await target.screenshot({path: path.join(output, name), ...(options.selector ? {} : {fullPage: true}), animations: "disabled", mask: [sensitive]});
+    captures.push({name, ...context, contract, fullPage: !options.selector, selector: options.selector || null, engine: options.engine || "chromium", browserVersion: browser.version(),
       dataSource, sourceSha: process.env.GITHUB_SHA || null,
       interpretation: "Rendered state only; behavioral assertions and visual approval are separate."});
     fs.writeFileSync(path.join(output, "visual-captures.json"), JSON.stringify(captures, null, 2) + "\n");

@@ -5083,8 +5083,13 @@
         "sha": "53743cbcaa7d5a4995978ea0e3bdf0f5bc218a56",
         "detail": "Opt-in captures mask password, email, telephone, textarea and editable fields, including revealed password inputs identified by autocomplete. Ten local contract tests passed; synthetic Chromium confirmed masking of a revealed password. No approval of visual references or assistive behavior is implied."
       }
-      ],
-      "nextAction": "Aplicar a política aos demais contratos visuais relevantes e comparar candidatos com referências aprovadas quando disponíveis; preservar a retenção dos artefatos e a homologação contextual."
+      ,
+    {
+      "source": "tests/ci/visual-review.cjs; tests/viewer-base-price-browser-gate.mjs; tests/ci/browser-setup-contract.test.cjs",
+      "sha": "7c9d648fd7a76c794c1c6095bac13741218e3236",
+      "detail": "O Viewer reutiliza a captura opt-in com máscara de campos sensíveis, seletor, engine, viewport, tema, contrato e SHA. Chromium local verificou quatro recibos de recortes; imagens temporárias descartadas. Referências aprovadas e homologação visual permanecem separadas."
+    }],
+      "nextAction": "Aplicar a política aos consumidores visuais ainda sem contexto reproduzível. Manter capturas opt-in e referências aprovadas estáveis."
     },
     {
       "order": 71,
