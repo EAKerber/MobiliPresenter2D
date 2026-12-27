@@ -70,7 +70,7 @@
     },
     "workflow": {
       "path": ".github/workflows/development-test-impact-plan.yml",
-      "blobSha": "d792e838c58795885c7659ecc357052d13b357d8",
+      "blobSha": "2ed8d10c1fb3c2a10424fc477b773011649e3bf2",
       "triggers": [
         "pull_request",
         "push"
@@ -2066,7 +2066,7 @@
           "blobSha": "d58ce143a28e0720921126643eb678032ec74f93"
         },
         {"path": "tests/arc13-residual-consumers.test.cjs","blobSha": "a058d1b5aaf2c9deee079ec422991babe3d9488d"},
-        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5"},
+        {"path": "tests/ci/admin-static-copy.test.cjs","blobSha": "af1e98053e914d61233c342c7ffb696b32dcc0f8"},
         {"path": "tests/configurator-static-copy.test.cjs","blobSha": "d6604cc1da45c08cc9239f6a51dfd15ab7c20e62"},
         {"path": "tests/configurator-copy-contract.test.cjs","blobSha": "7a25e6213756cb3396a6b7809819b22496c7a60a"}
       ],
@@ -2184,7 +2184,7 @@
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5",
+              "blobSha": "af1e98053e914d61233c342c7ffb696b32dcc0f8",
               "anchor": "Admin static copy resolves every declared binding through the real handlers"
             }
           ],
@@ -2202,7 +2202,7 @@
           "assertions": [
             {
               "path": "tests/ci/admin-static-copy.test.cjs",
-              "blobSha": "49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5",
+              "blobSha": "af1e98053e914d61233c342c7ffb696b32dcc0f8",
               "anchor": "Admin pricing basis keeps known labels and formats unknown values through the catalog"
             },
             {
@@ -2465,7 +2465,7 @@
       "workflows": [
         {
           "path": ".github/workflows/development-test-impact-plan.yml",
-          "blobSha": "d792e838c58795885c7659ecc357052d13b357d8"
+          "blobSha": "2ed8d10c1fb3c2a10424fc477b773011649e3bf2"
         }
       ],
       "state": "partial",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Recalculate objective metrics and verify Admin material label ownership.","previousPins":{".github/workflows/development-test-impact-plan.yml":"d792e838c58795885c7659ecc357052d13b357d8","tests/ci/admin-static-copy.test.cjs":"49758e3b4e4861c2f6b3bd7b5cc281bc4fbca0d5"},"currentPins":{".github/workflows/development-test-impact-plan.yml":"2ed8d10c1fb3c2a10424fc477b773011649e3bf2","tests/ci/admin-static-copy.test.cjs":"af1e98053e914d61233c342c7ffb696b32dcc0f8"},"validation":"Independent metric arithmetic and Admin text contracts pass locally; exact-head gates required."},
     {"scope":"Private navigation gate reachability and published copy provenance.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"6a8236145f29f10855827705f3ff02c4254c9f5d"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"9b03f9e9987f7dacf882045d8c586c8f4e9793f6"},"validation":"Local workflow trigger and command contracts passed; exact-head gates required."},
     {"scope":"Classificação de fontes e alcance de gates ARC-13; baseline de workflows por SHA.","previousPins":{"tests/ci/workflow-inventory.test.mjs":"5b4412f95da7d66b98e960a8cd5379a7f8de6af8"},"currentPins":{"tests/ci/workflow-inventory.test.mjs":"6a8236145f29f10855827705f3ff02c4254c9f5d"},"validation":"Contratos locais e duas regenerações idênticas; gates do head exato pendentes."},
     {"scope":"Classificação de autoridades de fontes e consumidores ARC-13, preservando conteúdo e runtime.","previousPins":{".github/workflows/arc13-inventory-integrity.yml":"98599c1cb1cc4ced47e0079e95532dc46b49eb83"},"currentPins":{".github/workflows/arc13-inventory-integrity.yml":"b7877833ad56a2d95115247beae53cded2651e8e"},"validation":"Contrato local de fontes e ocorrências revisadas passou. Gates do head exato pendentes."},
