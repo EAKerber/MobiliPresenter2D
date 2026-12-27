@@ -1390,7 +1390,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700"
+          "blobSha": "e6236fb81c17a8075dd7c6e4a9ce9209749b4f57"
         }
       ],
       "tests": [
@@ -1685,7 +1685,7 @@
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+          "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -1707,7 +1707,7 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700"
+          "blobSha": "e6236fb81c17a8075dd7c6e4a9ce9209749b4f57"
         }
       ],
       "tests": [
@@ -1772,7 +1772,7 @@
             {
               "role": "Admin authoring and V5 save/readback",
               "path": "app/admin/admin.js",
-              "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+              "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
             },
             {
               "role": "Published projection contract",
@@ -1867,11 +1867,11 @@
       "consumers": [
         {
           "path": "app/admin.html",
-          "blobSha": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700"
+          "blobSha": "e6236fb81c17a8075dd7c6e4a9ce9209749b4f57"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+          "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
         },
         {
           "path": "app/access/index.html",
@@ -1958,7 +1958,7 @@
             {
               "role": "Admin authoring, explicit Save and fresh reload consumer",
               "path": "app/admin/admin.js",
-              "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+              "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
             },
             {
               "role": "Published Buyer allowlist for saved initial material choices",
@@ -2049,11 +2049,11 @@
         },
         {
           "path": "app/admin.html",
-          "blobSha": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700"
+          "blobSha": "e6236fb81c17a8075dd7c6e4a9ce9209749b4f57"
         },
         {
           "path": "app/admin/admin.js",
-          "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+          "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
         }
       ],
       "tests": [
@@ -2178,7 +2178,7 @@
           "route": "/admin",
           "consumer": {
             "path": "app/admin.html",
-            "blobSha": "cddcf5550b549e4e0e0f0ccabafcaf3367d88700"
+            "blobSha": "e6236fb81c17a8075dd7c6e4a9ce9209749b4f57"
           },
           "criterion": "Static bindings resolve through Admin catalog handlers",
           "assertions": [
@@ -2196,7 +2196,7 @@
           "route": "/admin runtime",
           "consumer": {
             "path": "app/admin/admin.js",
-            "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+            "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
           },
           "criterion": "Pricing basis and authored labels preserve their separate authority",
           "assertions": [
@@ -2349,7 +2349,7 @@
       "consumers": [
         {
           "path": "app/admin/admin.js",
-          "blobSha": "b13f774a145a029b2d49e22a0742f95f724e720c"
+          "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
         },
         {
           "path": "netlify/functions/buyer-configuration.mjs",
@@ -2476,6 +2476,7 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Admin blocked structural and legacy publication feedback, with exact main promotion readback.","previousPins":{"app/admin.html":"cddcf5550b549e4e0e0f0ccabafcaf3367d88700","app/admin/admin.js":"b13f774a145a029b2d49e22a0742f95f724e720c"},"currentPins":{"app/admin.html":"e6236fb81c17a8075dd7c6e4a9ce9209749b4f57","app/admin/admin.js":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Access feedback priority and unchanged catalog ownership; revalidate current source, tests and ARC-13 crosswalk.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"8c24106ccb205746e76690b6f64a33a1994e9ccc"},"validation":"Synthetic access/session contracts and reviewed occurrence mapping pass locally; exact-head gates required."},
     {"scope":"Fullscreen transition ordering and exact browser contract.","previousPins":{".github/workflows/development-public-navigation-semantic.yml":"708742e8f026530cfaa7f9b3ee9d583e0c59d31d"},"currentPins":{".github/workflows/development-public-navigation-semantic.yml":"f07ba1a170fa1ab71b4dbbf5367796c1e02a5eb9"},"validation":"Deferred-promise regression reproduced and passed locally; exact browser gate required."},
     {"scope":"Buyer DTO confidentiality regression and commercial proof boundaries.","previousPins":{"tests/buyer-configuration-endpoint.test.mjs":"a94d8c66583600691a034e0678440791614a1d05"},"currentPins":{"tests/buyer-configuration-endpoint.test.mjs":"3633daf894d6252651bd9a0918fce1a37baea2c9"},"validation":"Local Buyer endpoint contract passed; hosted seller authorization remains unverified."},

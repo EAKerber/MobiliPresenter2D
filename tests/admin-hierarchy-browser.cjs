@@ -1170,6 +1170,8 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   await page.locator("#saveButton").click();
   await page.waitForFunction(() => document.getElementById("saveMessage").textContent.includes("futura publicação consolidada"));
   assert.equal(await page.locator("#saveMessage").textContent(), adminPublicationCopy.pricePublicationBlocked, "legacy projection guard consumes the shared Admin publication copy");
+  assert.equal(await page.locator("#saveMessage").getAttribute("role"), "alert", "blocked publication announces urgently");
+  assert.equal(await page.locator("#saveMessage").getAttribute("aria-live"), "assertive");
   assert.equal(putCount, 0, "non-representable finish amount is blocked before any production PUT");
 
   await cocoaType.selectOption("percentage");

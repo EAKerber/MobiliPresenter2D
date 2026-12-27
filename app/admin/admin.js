@@ -228,7 +228,7 @@ function commitHierarchy(candidate, successMessage = "") {
   if (candidate === model) return false;
   const errors = hierarchyErrors(hierarchyStructureValidationCandidate(candidate));
   if (errors.length) {
-    setMessage(saveMessage, publicationCopy.compatiblePayloadRejected, "error");
+    setMessage(saveMessage, publicationCopy.compatiblePayloadRejected, "error", true);
     return false;
   }
   const restoreControl = rememberHierarchyControl(); model = candidate;
@@ -2264,7 +2264,7 @@ saveButton.addEventListener("click", async () => {
         setMessage(
           saveMessage,
           publicationCopy.hierarchyDraftBlocked,
-          "error"
+          "error", true
         );
         return;
       }
@@ -2272,7 +2272,7 @@ saveButton.addEventListener("click", async () => {
         setMessage(
           saveMessage,
           publicationCopy.pricePublicationBlocked,
-          "error"
+          "error", true
         );
         return;
       }
