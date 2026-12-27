@@ -56,6 +56,8 @@ jobs:
           curl --fail http://127.0.0.1:8123/how-it-works/ >/dev/null
           curl --fail http://127.0.0.1:8124/how-it-works/ >/dev/null
       - name: Exercise independent native details, keyboard and visual parity
+        env:
+          PUBLISH_REVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.publish_review }}
         run: node tests/how-accordion-grid-browser-gate.mjs
       - uses: actions/upload-artifact@v4
         if: always()

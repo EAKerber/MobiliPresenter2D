@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 class VisualEvidenceRetention(unittest.TestCase):
     def test_recurring_runs_upload_reports_and_review_is_explicit(self):
         for name, report, images in [
+            ("development-viewer-nav005-semantic.yml", "artifacts/viewer-secondary-header/report.json", "artifacts/viewer-secondary-header/*.png"),
             ("development-css00-readback.yml", "artifacts/css-03/**/*.json", "artifacts/css-03/**/*.png"),
             ("development-accordion-semantic-reconcile.yml", "artifacts/how-accordion/report.json", "artifacts/how-accordion/*.png"),
         ]:
@@ -23,6 +24,18 @@ class VisualEvidenceRetention(unittest.TestCase):
                 self.assertIn("github.event_name == 'workflow_dispatch' && inputs.publish_review", uploads[1])
                 self.assertIn(images, uploads[1])
                 self.assertIn("retention-days: 3", uploads[1])
+
+    def test_browser_images_are_only_written_for_requested_review(self):
+        for name in ["how-accordion-grid-browser-gate.mjs", "viewer-secondary-header-browser-gate.mjs"]:
+            source = (ROOT / "tests" / name).read_text(encoding="utf8")
+            self.assertIn('const publishReview=process.env.PUBLISH_REVIEW==="true"', source)
+            if name.startswith("how-"):
+                for line in source.splitlines():
+                    if "await writeFile(" in line and ".png" in line:
+                        self.assertIn("if(publishReview)", line)
+            else:
+                self.assertRegex(source, r"if\(publishReview&&\(width===320\|\|width===1366\)\)\{\s*await writeFile")
+            self.assertIn("report.json", source)
 
 
 if __name__ == "__main__":

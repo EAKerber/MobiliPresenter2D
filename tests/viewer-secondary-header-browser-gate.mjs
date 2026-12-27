@@ -8,6 +8,7 @@ const {project}=require("../app/core/public-module-projection.js");
 const catalog=require("../app/data/catalog-data.js");
 const scene=require("../app/data/scene-data.js");
 const ORIGIN="http://127.0.0.1:8123", artifact="artifacts/viewer-secondary-header";
+const publishReview=process.env.PUBLISH_REVIEW==="true";
 const widths=[320,390,486,768,1366],themes=["light","dark"];
 await mkdir(artifact,{recursive:true});
 const results=[];
@@ -194,7 +195,7 @@ for(const engine of [chromium,webkit]){
    const scenario={engine:engine.name(),width,theme,nav:true,secondary:true,themeInside:true,detailHeadings:true,
      singleRow:true,keyboard:true,viewKeyboard:true,viewDotNavigationVisible,outsideClick:true,errors:0};
    results.push(scenario);
-   if(width===320||width===1366){
+   if(publishReview&&(width===320||width===1366)){
      await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed.png",closed);
      await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-open.png",open);
    }

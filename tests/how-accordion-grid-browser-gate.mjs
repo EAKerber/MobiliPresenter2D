@@ -6,6 +6,7 @@ const BASE="http://127.0.0.1:8124",CAND="http://127.0.0.1:8123";
 const selectors=[".foundation-list",".study-topics"];
 const widths=[390,1366],themes=["light","dark"];
 const artifact="artifacts/how-accordion";
+const publishReview=process.env.PUBLISH_REVIEW==="true";
 await mkdir(artifact,{recursive:true});
 
 async function captureRegion(page,locator){
@@ -97,8 +98,8 @@ for(const engine of [chromium,webkit]){
      const closedPixelsEqual=after[i].closedScreenshot.equals(before[i].closedScreenshot);
      if(!closedPixelsEqual) allClosedPixelEqual=false;
      if(!closedPixelsEqual) {
-       await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-main-"+i+".png",before[i].closedScreenshot);
-       await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-candidate-"+i+".png",after[i].closedScreenshot);
+       if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-main-"+i+".png",before[i].closedScreenshot);
+       if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-closed-candidate-"+i+".png",after[i].closedScreenshot);
        console.log("HOW_ACCORDION_CLOSED_PIXEL_REVIEW "+JSON.stringify({engine:engine.name(),width,theme,selector:selectors[i],domEqual:true,computedAndGeometryEqual:true}));
        // Non-deterministic WebKit capture must be reviewed separately; never report pixel parity.
        assert.equal(engine.name(),"webkit","Chromium closed pixel regression");
@@ -107,7 +108,7 @@ for(const engine of [chromium,webkit]){
        assert.ok(before[i].firstRects[idx]>after[i].firstRects[idx]+10,
          "baseline stretch not reproduced at "+selectors[i]+" "+width+" "+theme);
      }
-     await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-open-"+i+".png",after[i].screenshotOpened);
+     if(publishReview) await writeFile(artifact+"/"+engine.name()+"-"+width+"-"+theme+"-open-"+i+".png",after[i].screenshotOpened);
    }
    const record={engine:engine.name(),width,theme,closedPixelEqual:allClosedPixelEqual,
      foundationFixed:true,studyFixed:true,keyboard:true,independentOpen:true,errors:0};
