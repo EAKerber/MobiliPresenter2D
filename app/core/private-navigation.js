@@ -38,7 +38,7 @@ if (header) {
       ? window.CASA_UI_THEME.getCopy(key, fallback) : fallback;
     const publicPages = [
       ["/#ambientes", copy("navigation.environments", "Ambientes")],
-      ["/viewer/", "Cozinha"],
+      ["/viewer/", copy("publicPages.home.environments.items.cozinha.name", "Cozinha")],
       ["/how-it-works/", copy("navigation.howItWorks", "Como funciona")],
       ["/about/", copy("navigation.about", "Quem somos")],
       ["https://wa.me/", copy("navigation.contact", "Fale conosco")],
@@ -62,7 +62,7 @@ if (header) {
     account.append(logoutStatus);
     let activeUser = null;
     let logoutPending = false; let logoutPageEpoch = 0;
-    const showLogoutFailure = () => {
+    const showLogoutFailure = () => { setLogoutPriority(logoutStatus, true);
       logoutStatus.textContent = copy("navigation.logoutFailure", "Não foi possível encerrar o acesso. Verifique a conexão e tente novamente.");
       logoutStatus.hidden = false;
       logoutButton.disabled = false;
@@ -73,7 +73,7 @@ if (header) {
       logoutPending = true; logoutPageEpoch = pageEpoch;
       logoutButton.disabled = true;
       logoutStatus.hidden = true;
-      logoutStatus.textContent = "";
+      logoutStatus.textContent = ""; setLogoutPriority(logoutStatus, false);
       try {
         const response = await fetch("/api/access/session/logout", {
           method: "POST",
@@ -253,4 +253,9 @@ if (header) {
     });
     syncFromAuth(null);
   }
+}
+
+function setLogoutPriority(status, blocking) {
+  status.setAttribute("role", blocking ? "alert" : "status");
+  status.setAttribute("aria-live", blocking ? "assertive" : "polite");
 }
