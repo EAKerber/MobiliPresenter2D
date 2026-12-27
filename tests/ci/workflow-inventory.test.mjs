@@ -319,7 +319,8 @@ test('executed public contract tests trigger their owning workflows', () => {
       'tests/arc03c-source-authority.test.mjs', 'tests/public-cutover-contract.cjs'
     ],
     'development-public-menu-legacy-semantic.yml': [
-      'tests/arc03c-source-authority.test.mjs', 'tests/public-cutover-contract.cjs'
+      'tests/arc03c-source-authority.test.mjs', 'tests/public-cutover-contract.cjs',
+      'tests/ci/public-navigation-semantic-browser.mjs', 'app/landing/header-menu.js'
     ],
     'development-pr-roster-transition.yml': [
       'tests/public-module-projection.test.cjs', 'app/tools/test-public-modules-endpoint.js',

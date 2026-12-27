@@ -1799,6 +1799,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":".github/workflows/development-public-menu-legacy-semantic.yml; tests/ci/workflow-inventory.test.mjs","sha":"79675230f2f8b35adcd9ba7061d9bed4299ee7ae","detail":"O gate existente agora observa o teste de navegação e o controlador do menu em push e PR. O teste de inventário verifica ambos os caminhos e os comandos existentes. Doze testes locais passaram. A auditoria integral de alcançabilidade e custo permanece parcial."},
         {"source":"Development parity workflow and selector regression","sha":"05f3305d82c099ba2d6edd0f0d7db4c2a48b00e1","detail":"Shared core assertions now trigger the existing development parity workflow when their test source changes. Selector and exact-tree matrix checks pass locally. Broader workflow reachability remains under review."},
         {
           "source": "Product PR #1296; Actions run 51151277149",

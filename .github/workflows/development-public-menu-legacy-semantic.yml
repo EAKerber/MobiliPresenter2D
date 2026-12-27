@@ -9,6 +9,8 @@ on:
       - 'tests/test_development_public_menu_semantic_audit.py'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/public-cutover-contract.cjs'
+      - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'app/landing/header-menu.js'
       - '.github/workflows/development-public-menu-legacy-semantic.yml'
   push:
     branches:
@@ -18,6 +20,8 @@ on:
       - 'tests/test_development_public_menu_semantic_audit.py'
       - 'tests/arc03c-source-authority.test.mjs'
       - 'tests/public-cutover-contract.cjs'
+      - 'tests/ci/public-navigation-semantic-browser.mjs'
+      - 'app/landing/header-menu.js'
       - '.github/workflows/development-public-menu-legacy-semantic.yml'
   workflow_dispatch:
 
