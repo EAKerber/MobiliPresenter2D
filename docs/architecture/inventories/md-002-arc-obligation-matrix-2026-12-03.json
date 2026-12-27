@@ -733,7 +733,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "d4b972e0b2883a4518979a23c22ad44df0575d63"
+          "blobSha": "742a0202fa96f9c93b435d1c52ce868bea1e1ce7"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -799,7 +799,7 @@
           "assertions": [
             {
               "path": "app/tools/test-core.js",
-              "blobSha": "d4b972e0b2883a4518979a23c22ad44df0575d63",
+              "blobSha": "742a0202fa96f9c93b435d1c52ce868bea1e1ce7",
               "scope": "Core/source/CSS assertions; not a full Configurator browser or visual-equivalence proof."
             }
           ]
@@ -1169,7 +1169,7 @@
       "tests": [
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "d4b972e0b2883a4518979a23c22ad44df0575d63"
+          "blobSha": "742a0202fa96f9c93b435d1c52ce868bea1e1ce7"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -1737,7 +1737,7 @@
         },
         {
           "path": "app/tools/test-core.js",
-          "blobSha": "d4b972e0b2883a4518979a23c22ad44df0575d63"
+          "blobSha": "742a0202fa96f9c93b435d1c52ce868bea1e1ce7"
         }
       ],
       "workflows": [
@@ -3063,5 +3063,6 @@
     {"scope":"Verify catalog authority for all static public visible and accessible language.","previousPins":{"tests/arc03c-source-authority.test.mjs":"7eb40085bd00f9a5aedec2ae309212c42df59f37"},"currentPins":{"tests/arc03c-source-authority.test.mjs":"d58ce143a28e0720921126643eb678032ec74f93"},"sourceCommit":"a71f1766b82d4c4862a4980f561382c90f00ce93","validation":"Public compiler and source authority contracts pass on both destinations; generated visible text agrees across refs."}
   ,
     {"scope":"Preserve Admin price-label consumer pins after rejecting inherited catalog keys.","previousPins":{"app/admin/admin.js":"a2831d0b17bdc32f6912896f3457fe7788c3c790","tests/ci/admin-static-copy.test.cjs":"bf4e8eb873b6ba31f2afb29a20ce716a4bf3713c"},"currentPins":{"app/admin/admin.js":"fd0f63b205572842c0607e67f59bcbf3b849abff","tests/ci/admin-static-copy.test.cjs":"9935020a8bd634ea4bdd86d1329958e69fcfbbb3"},"sourceCommit":"d6f56473f58df934c399628ef21e5575e16e7a6c","validation":"Own catalog keys retain labels; unknown and inherited keys retain literal fallback. Synthetic rendering tests cover both types and bases."},
-    {"scope":"Invalidate the Admin bundle cache for the price-label key guard.","previousPins":{"app/admin.html":"77e6a142dbf171f035c7c75e43049ef172aa7992"},"currentPins":{"app/admin.html":"16de2921482786ab27bcb3d25598d91e5cf57c3a"},"sourceCommit":"df482fcbf37511fc7f1d3ec16ec6f66a62c98cdb","validation":"Only the Admin module cache revision changed; labels and shell structure are unchanged."}]
+    {"scope":"Invalidate the Admin bundle cache for the price-label key guard.","previousPins":{"app/admin.html":"77e6a142dbf171f035c7c75e43049ef172aa7992"},"currentPins":{"app/admin.html":"16de2921482786ab27bcb3d25598d91e5cf57c3a"},"sourceCommit":"df482fcbf37511fc7f1d3ec16ec6f66a62c98cdb","validation":"Only the Admin module cache revision changed; labels and shell structure are unchanged."},
+    {"scope":"Align the core cache contract with the Admin price-label bundle revision.","previousPins":{"app/tools/test-core.js":"d4b972e0b2883a4518979a23c22ad44df0575d63"},"currentPins":{"app/tools/test-core.js":"742a0202fa96f9c93b435d1c52ce868bea1e1ce7"},"sourceCommit":"b7bac37bf1362498044fd899aa46a634ea8715ed","validation":"Core test passes with exact verified sparse assets restored temporarily."}]
 }
