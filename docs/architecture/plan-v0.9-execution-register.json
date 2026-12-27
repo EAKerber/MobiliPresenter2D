@@ -3887,8 +3887,13 @@
       "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
       "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
       "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    },
+    {
+      "source": "tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html",
+      "sha": "e4f06fcf1a54287ea658a8077f41583bb7df38ad",
+      "detail": "Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."
     }],
-      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
+      "nextAction": "Preserve scoped live regions and distinct pressed/expanded controls. Public feature and economy disclosures have browser contract coverage; human assistive review remains pending."
     },
     {
       "order": 50,
@@ -4775,8 +4780,13 @@
       "source": "app/viewer/viewer.js; app/viewer/index.html; tests/viewer-base-price-browser-gate.mjs",
       "sha": "0fde6c3e1b8259552ac92f6b2e8861f589308dec",
       "detail": "O Viewer preserva a seleção acessível pelo estado dos controles e a legenda visível, removendo o anúncio integral e redundante da ficha. O gate do Viewer verifica a seleção e a ausência de anúncio integral. Revisão assistiva humana permanece pendente."
+    },
+    {
+      "source": "tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html",
+      "sha": "e4f06fcf1a54287ea658a8077f41583bb7df38ad",
+      "detail": "Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."
     }],
-      "nextAction": "Revalidar os consumidores restantes por finalidade e urgência. A revisão assistiva humana segue separada."
+      "nextAction": "Continue reviewing remaining feedback consumers by purpose and urgency. Public feature title and economy disclosure now have scoped announcement semantics; human assistive review remains separate."
     },
     {
       "order": 64,
@@ -5374,8 +5384,13 @@
       "source": "app/core/ui-copy.js; tests/admin-hierarchy-browser.cjs; tests/ui-theme-contract.cjs; app/admin.html",
       "sha": "4b9ba6390c824172db3fd6fd7e3d7c792caa28aa",
       "detail": "O candidato alinha o nome acessível ao rótulo visível das caixas de visibilidade inicial do Configurador e Viewer e de atividade dos serviços. O navegador local sintético e o contrato de tema passaram. A revisão humana com leitor de tela e a publicação ainda não foram demonstradas."
+    },
+    {
+      "source": "tests/ci/public-navigation-semantic-browser.mjs; architecture/pages/root.page.html; architecture/pages/how-it-works.page.html",
+      "sha": "e4f06fcf1a54287ea658a8077f41583bb7df38ad",
+      "detail": "Home announces only the updated feature title, while its selection controls retain pressed state. The How It Works disclosure retains expanded/controls semantics without announcing the entire moved panel. Local Chromium checked selection, keyboard opening/closing and content; real screen-reader review remains pending."
     }],
-      "nextAction": "Preservar a distinção dos controles de estado inicial. Os nomes acessíveis incluem o rótulo visível e o item; a revisão com leitor de tela e a promoção seletiva permanecem separadas."
+      "nextAction": "Preserve scoped public disclosure and existing control semantics. Browser checks cover keyboard state, with human screen-reader review and selective promotion still separate."
     },
     {
       "order": 72,

@@ -39,6 +39,47 @@ const ENGINES=AVAILABLE_ENGINES.filter(([name])=>requestedEngines.includes(name)
 const chromiumExecutable=process.env.M2D_PUBLIC_CHROMIUM_EXECUTABLE;
 let passed=0;
 
+// Keep announcements scoped to the changed title or disclosure state.
+async function verifyPublicDisclosureFeedback(browser,engineName){
+  if(HOSTED_WEBKIT)return;
+  const context=await browser.newContext({viewport:{width:1366,height:900},locale:"pt-BR",reducedMotion:"reduce"});
+  await context.route("**/*",route=>new URL(route.request().url()).origin===BASE
+    ? route.continue() : route.abort("blockedbyclient"));
+  try{
+    const page=await context.newPage();
+    assert.equal((await page.goto(BASE+"/",{waitUntil:"domcontentloaded"}))?.status(),200);
+    const feature=page.locator("#environmentFeature"),title=feature.locator("#featureTitle");
+    await title.waitFor({state:"visible"});
+    assert.equal(await feature.getAttribute("aria-live"),null);
+    assert.equal(await title.getAttribute("aria-live"),"polite");
+    assert.equal(await feature.locator("[aria-live]").count(),1);
+    const candidate=page.locator("#environmentTrack .environment[aria-pressed=false]").first();
+    const id=await candidate.getAttribute("data-environment-id");
+    const card=page.locator(`#environmentTrack [data-environment-id="${id}"]`);
+    const label=await card.locator("strong").textContent();
+    await card.click();
+    await page.waitForFunction(expected=>document.querySelector("#featureTitle")?.textContent===expected,label);
+    assert.equal(await card.getAttribute("aria-pressed"),"true");
+    assert.equal(await feature.locator("#featureDescription").getAttribute("aria-live"),null);
+    assert.equal((await page.goto(BASE+"/how-it-works/",{waitUntil:"domcontentloaded"}))?.status(),200);
+    const cards=page.locator("button[data-economy]"),panel=page.locator("#economyDetail");
+    assert.equal(await cards.count(),6);
+    assert.equal(await panel.getAttribute("aria-live"),null);
+    for(const index of [0,1]){
+      const button=cards.nth(index);
+      await button.focus();await button.press("Enter");
+      assert.equal(await button.getAttribute("aria-expanded"),"true",engineName+" disclosure expanded");
+      assert.equal(await button.getAttribute("aria-controls"),"economyDetail");
+      assert.equal(await panel.isVisible(),true);
+      assert.ok((await panel.locator("p").textContent()).trim());
+    }
+    assert.equal(await cards.nth(0).getAttribute("aria-expanded"),"false");
+    await cards.nth(1).press("Space");
+    assert.equal(await cards.nth(1).getAttribute("aria-expanded"),"false");
+    assert.equal(await panel.isVisible(),false);
+  }finally{await context.close();}
+}
+
 // Verify the shared fullscreen control in the real public shells without loading third-party video.
 async function verifyPublicVideoFullscreen(browser,engineName){
   if(HOSTED_WEBKIT)return;
@@ -381,6 +422,7 @@ for(const [engineName,engine] of ENGINES){
   try{
     await verifyScriptFreeComposition(browser,engineName);
     await verifyPublicVideoFullscreen(browser,engineName);
+    await verifyPublicDisclosureFeedback(browser,engineName);
     await verifyLandingHintLifecycle(browser,engineName);
     for(const {path,active,kind} of ROUTES){
       for(const width of widthsFor(path))for(const theme of THEMES){
