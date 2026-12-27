@@ -8049,8 +8049,13 @@
       "source": "tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "d5821429e963d03b101c2deb67b70c0eeaff0c71",
       "detail": "O contrato de fallback literal inclui 168 chamadas do Configurador, 19 da navegação privada e 8 do tema. A verificação compara chave e texto com o catálogo, inclusive chamadas com argumentos de formatação. Nove testes passaram localmente. Chaves dinâmicas e dados autorais seguem nos testes por consumidor."
+    },
+    {
+      "source": "tests/configurator-copy-contract.test.cjs; tests/mobile-pip-main-browser.cjs",
+      "sha": "7c2f4ef1e00dc7bfd5d0226acec30f18773af932",
+      "detail": "O recorte local verifica os quatro rótulos compactos canônicos e preserva o texto autoral da etapa customizada. No Chromium com V5 sintético, o ciclo real da mini-cena cobre os três tamanhos e o retorno à opacidade, com anúncios do catálogo, limite do dock e configuração preservada. Os 27 testes de cópia passaram. Não comprova leitor de tela ou publicação hospedada."
     }],
-      "nextAction": "Preservar a verificação por consumidor de chaves, valores e fallback. Os testes de comportamento cobrem parâmetros e dados autorais; manter revisão dos demais caminhos dinâmicos e da promoção seletiva."
+      "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
       "order": 106,
@@ -8727,8 +8732,13 @@
       "source": "tests/ui-copy-consumer-contract.test.cjs; .github/workflows/arc13-inventory-integrity.yml",
       "sha": "d5821429e963d03b101c2deb67b70c0eeaff0c71",
       "detail": "O contrato de fallback literal inclui 168 chamadas do Configurador, 19 da navegação privada e 8 do tema. A verificação compara chave e texto com o catálogo, inclusive chamadas com argumentos de formatação. Nove testes passaram localmente. Chaves dinâmicas e dados autorais seguem nos testes por consumidor."
+    },
+    {
+      "source": "tests/configurator-copy-contract.test.cjs; tests/mobile-pip-main-browser.cjs",
+      "sha": "7c2f4ef1e00dc7bfd5d0226acec30f18773af932",
+      "detail": "O recorte local verifica os quatro rótulos compactos canônicos e preserva o texto autoral da etapa customizada. No Chromium com V5 sintético, o ciclo real da mini-cena cobre os três tamanhos e o retorno à opacidade, com anúncios do catálogo, limite do dock e configuração preservada. Os 27 testes de cópia passaram. Não comprova leitor de tela ou publicação hospedada."
     }],
-      "nextAction": "Preservar a verificação por consumidor de chaves, valores e fallback. Os testes de comportamento cobrem parâmetros e dados autorais; manter revisão dos demais caminhos dinâmicos e da promoção seletiva."
+      "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
     {
       "order": 108,
