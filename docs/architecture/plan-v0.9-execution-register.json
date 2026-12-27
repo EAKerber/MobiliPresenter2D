@@ -1443,7 +1443,8 @@
       "source": "docs/architecture/ci/tst-001-workflow-readback-2026-12-27.json; tools/ci/build-workflow-inventory.mjs; tests/ci/workflow-inventory.test.mjs",
       "sha": "7d9d227b60fa74247ba2885c462431bf87d65afb",
       "detail": "Duas regenerações locais idênticas sobre main b2553e89 e development 7d9d227b, com 36 e 76 workflows e zero avisos de parsing. O recibo inclui digest e árvores exatas. Os 12 testes do inventário passaram. Os gatilhos e a execução efetiva permanecem contratos separados."
-    }],
+    },
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/workflow-inventory.test.mjs","sha":"9c3dc1d786111a0357d8ba694947d4dbb4797beb","detail":"O inventário continua executado e validado. PRs sem mudanças em CI registram o digest no log; integrações, falhas e mudanças de CI preservam o JSON completo por 3 dias. 72 testes e quatro cenários do shell passaram localmente. A economia futura ainda não foi medida."}],
       "nextAction": "Preservar o snapshot por SHA e regenerar o baseline quando os workflows mudarem. Assertions e alcançabilidade seguem em TST-002 e TST-004."
     },
     {
@@ -9334,7 +9335,8 @@
           "sha": "0a47b9dd980793f4ce2ccf7137d9adab77b34168",
           "detail": "A regress\u00e3o de m\u00e1scaras compartilhadas tamb\u00e9m seleciona os contratos reais de cena e Viewer. 49 testes do seletor passaram localmente, incluindo a correspond\u00eancia com o workflow execut\u00e1vel."
         }
-      ],
+      ,
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/workflow-inventory.test.mjs","sha":"9c3dc1d786111a0357d8ba694947d4dbb4797beb","detail":"O inventário continua executado e validado. PRs sem mudanças em CI registram o digest no log; integrações, falhas e mudanças de CI preservam o JSON completo por 3 dias. 72 testes e quatro cenários do shell passaram localmente. A economia futura ainda não foi medida."}],
       "nextAction": "Preservar a seleção consultiva de development, os gatilhos obrigatórios e o fallback conservador para caminhos desconhecidos. A seleção não modifica os gates de main."
     },
     {
@@ -9376,7 +9378,8 @@
           "sha": "e9a295a23830a480afc6d5eee285e54db0d1a6ac",
           "detail": "Development integration: three PR browser gates passed and the development-only CP-PUBLIC browser job also passed after merge (run 50016711421). Compared with #967, setup durations for stone/summary/mobile were approximately 21.1/15.5/18.1s versus 18.0/22.2/20.6s. Single-run measurements vary; no wall-clock guarantee. The full Chromium download was removed, while system dependencies and separate checks remain."
         }
-      ],
+      ,
+        {"source":".github/workflows/development-test-impact-plan.yml; tests/ci/workflow-inventory.test.mjs","sha":"9c3dc1d786111a0357d8ba694947d4dbb4797beb","detail":"O inventário continua executado e validado. PRs sem mudanças em CI registram o digest no log; integrações, falhas e mudanças de CI preservam o JSON completo por 3 dias. 72 testes e quatro cenários do shell passaram localmente. A economia futura ainda não foi medida."}],
       "nextAction": "Retain the shared setup and independent checks. Measure future runs before claiming stable wall-clock savings."
     },
     {
