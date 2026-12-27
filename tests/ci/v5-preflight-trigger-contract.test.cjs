@@ -48,3 +48,29 @@ test('configuration boundary runs on code changes without repeating on readiness
   assert.doesNotMatch(source, /pull_request\.draft|ready_for_review/);
   assert.match(source, /push:\s*\r?\n    branches: \[main, development\]/);
 });
+
+test('configuration gate watches the direct local imports of both protected endpoints', () => {
+  const {posix} = require('node:path');
+  const root = join(__dirname, '..', '..');
+  const source = readFileSync(join(root, '.github/workflows/buyer-configuration-boundary.yml'), 'utf8');
+  const endpoints = ['netlify/functions/configuration.mjs', 'netlify/functions/buyer-configuration.mjs'];
+  const inputs = endpoints.flatMap(endpoint => [
+    endpoint,
+    ...Array.from(readFileSync(join(root, endpoint), 'utf8').matchAll(/from\s*["'](\.[^"']+)["']/g),
+      match => posix.normalize(posix.join(posix.dirname(endpoint), match[1])))
+  ]);
+  for (const event of ['pull_request', 'push']) {
+    const section = source.split('  ' + event + ':')[1]?.split(/\n  [a-z_]+:/)[0];
+    assert.ok(section, 'missing ' + event);
+    const patterns = Array.from(section.matchAll(/^      - '([^']+)'/gm), match => match[1]);
+    for (const input of new Set(inputs)) {
+      let covered = false;
+      for (const pattern of patterns) {
+        const negative = pattern.startsWith('!');
+        const path = negative ? pattern.slice(1) : pattern;
+        if (path === input || (path.endsWith('/**') && input.startsWith(path.slice(0, -2)))) covered = !negative;
+      }
+      assert.ok(covered, event + ' must watch protected endpoint input ' + input);
+    }
+  }
+});
