@@ -365,3 +365,49 @@ test("repeated configuration announcements cannot outlive a clear or a newer mes
   flush();
   assert.equal(region.textContent, "Updated");
 });
+
+test("dimension facts and summaries use contextual copy without changing domain measurements", () => {
+  const vm = require("node:vm");
+  const start = source.indexOf("  function detailDimensionFacts(product) {");
+  const end = source.indexOf("  function createProportionalView(", start);
+  const formatStart = source.indexOf("  function formatDetailCopy(");
+  const formatEnd = source.indexOf("  function finishCopy(", formatStart);
+  assert.ok(start >= 0 && end > start && formatStart >= 0 && formatEnd > formatStart);
+  const calls = [];
+  const context = { uiCopy(key, fallback) { calls.push(key); return key.endsWith("dimensionSummary") ? "Resumo {measures}{axes}" : "eixo:" + key.split(".").at(-1); } };
+  vm.runInNewContext(source.slice(formatStart, formatEnd) + source.slice(start, end)
+    + "; Object.assign(globalThis, {detailDimensionFacts, dimensionSummary});", context);
+  const plain = value => JSON.parse(JSON.stringify(value));
+  assert.deepEqual(plain(context.detailDimensionFacts({ dimensions: { nominalMm: { width: 600, height: 700, depth: 350 } } })),
+    [["eixo:axisWidth", 600], ["eixo:axisHeight", 700], ["eixo:axisDepth", 350]]);
+  assert.deepEqual(plain(context.detailDimensionFacts({ dimensions: { nominalMm: {} }, drawingSpec: {
+    kind: "panel", faceHeightMm: 900, faceWidthMm: 550, thicknessMm: 18
+  } })), [["eixo:axisHeight", 900], ["eixo:axisDepth", 550], ["eixo:axisThickness", 18]]);
+  assert.equal(context.dimensionSummary({ dimensions: { display: "600 × 700 × 350", displayAxes: "L × A × P" } }),
+    "Resumo 600 × 700 × 350 (L × A × P)");
+  assert.equal(context.dimensionSummary({ dimensions: { display: "18" } }), "Resumo 18");
+  assert.ok(calls.every(key => key.startsWith("configurator.moduleDetail.")));
+});
+
+test("handle allocation help follows the published front count and stays absent without a valid count", () => {
+  const vm = require("node:vm");
+  const part = (start, end) => source.slice(source.indexOf("  function " + start + "("), source.indexOf("  function " + end + "("));
+  const help = { textContent: "" };
+  let count = 8;
+  const context = {
+    handleOptions: { replaceChildren() {} },
+    document: { getElementById: () => help },
+    selectedHandle: () => ({}), catalog: { options: { handles: [] } },
+    handleFrontTotal: () => count, uiCopy: (key, fallback) => key === "configurator.controls.handleHelp" ? "Frentes: {count}" : fallback
+  };
+  vm.runInNewContext(part("formatDetailCopy", "finishCopy") + part("renderHandleControlsFromData", "renderStonePackages")
+    + "; globalThis.render = renderHandleControlsFromData;", context);
+  context.render();
+  assert.equal(help.textContent, "Frentes: 8");
+  count = 14;
+  context.render();
+  assert.equal(help.textContent, "Frentes: 14");
+  count = 0;
+  context.render();
+  assert.equal(help.textContent, "");
+});
