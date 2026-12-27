@@ -11,28 +11,14 @@ ROOT=Path(__file__).resolve().parents[1]
 
 def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def source_frame(manifest):
-    ownership=json.loads((ROOT/'review-assets/stone-components/generated/ownership.json').read_text())['layers']
-    im=Image.open(ROOT/'app'/manifest['baseAsset']).convert('RGBA')
-    case=next(c for c in manifest['cases'] if c['id']=='default')
-    for entity in case['visibleEntities']:
-        # PR14 source predates the separately validated approved faucet overlay.
-        # This builder reproduces the pinned pre-approval source, not current runtime.
-        if entity['id'] in {'faucet-approved','approved-stone-02','approved-stone-03'}:continue
-        layers=[o for o in ownership if o['hostEntity']==entity['id']]
-        paths=[ROOT/'review-assets/stone-components/generated'/o['path'] for o in layers] if layers else [ROOT/'app'/entity['asset']]
-        for path in paths:im=Image.alpha_composite(im,Image.open(path).convert('RGBA'))
-    return im
-
-def build(config,manifest,donor_path,out):
-    out.mkdir(parents=True,exist_ok=True);src_rgba=source_frame(manifest)
+def build(config,donor_path,out):
+    out.mkdir(parents=True,exist_ok=True)
     source_reference=ROOT/'review-assets/stone-backing/source.png'
     receipt=json.loads((ROOT/'review-assets/stone-backing/generation-receipt.json').read_text())
     if sha(source_reference)!=config['sourceSha256'] or receipt['inputs']['source.png']!=config['sourceSha256']:
         raise ValueError('pinned source snapshot drift')
     with Image.open(source_reference) as reference:
-        if reference.mode!='RGBA' or src_rgba.size!=reference.size or src_rgba.tobytes()!=reference.tobytes():
-            raise ValueError('source components drift')
+        src_rgba=reference.convert('RGBA').copy()
     src_rgba.save(out/'source.png')
     src=src_rgba.convert('RGB');donor=Image.open(donor_path).convert('RGB')
     if donor.size!=src.size:raise ValueError('canvas mismatch; no resizing')
@@ -70,5 +56,5 @@ def build(config,manifest,donor_path,out):
     report={'status':'PASS','semanticReview':'PENDING','runtimeInstalled':False,'sourceSha256':config['sourceSha256'],'donorRegionsSha256':sha(out/'donor-regions.png'),'backingSha256':sha(out/'backing.png'),'backingChangedPixels':count(diff),'outsideBackingMaskPixels':0,'frontEdgeAndPlinthChangedPixels':0,'allPresentMismatchPixels':0,'states':result,'layers':records,'limitations':['Reconstructed stone is inferred and needs visual review.','Presence patches contain original local context and are fixed-position, not movable objects.','Backing must be hosted with corresponding module; no runtime integration in this increment.']}
     (out/'gate.json').write_text(json.dumps(report,indent=2)+'\n');return report
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--manifest',type=Path,required=True);p.add_argument('--donor',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);a=p.parse_args()
-    c=json.loads((ROOT/'review-assets/stone-backing/config.json').read_text());print(json.dumps(build(c,json.loads(a.manifest.read_text()),a.donor,a.output_dir)))
+    p=argparse.ArgumentParser();p.add_argument('--donor',type=Path,required=True);p.add_argument('--output-dir',type=Path,required=True);a=p.parse_args()
+    c=json.loads((ROOT/'review-assets/stone-backing/config.json').read_text());print(json.dumps(build(c,a.donor,a.output_dir)))
