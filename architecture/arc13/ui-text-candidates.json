@@ -12,7 +12,7 @@
     },
     {
       "path": "tools/arc13/scan-js-sinks.mjs",
-      "sha256": "024aa42adbd9bdfd24478bbada1061eca3c6cb75d3f5f1ea1348fe11820bd04c"
+      "sha256": "1b0f3df54ad109229f34312c02cb226e371f2213ac6b1709582cf37e0079fb06"
     },
     {
       "path": "scripts/compile-primary-pages.mjs",
@@ -301,7 +301,7 @@
     },
     {
       "source": "app/access/access.js",
-      "line": 50,
+      "line": 53,
       "column": 5,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -310,11 +310,11 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"
     },
     {
       "source": "app/access/manage.js",
-      "line": 37,
+      "line": 43,
       "column": 3,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -323,11 +323,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 38,
+      "line": 44,
       "column": 3,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -336,11 +336,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 40,
+      "line": 46,
       "column": 3,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -349,11 +349,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 42,
+      "line": 48,
       "column": 3,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -362,11 +362,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 129,
+      "line": 138,
       "column": 11,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -375,11 +375,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 168,
+      "line": 178,
       "column": 7,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -388,11 +388,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 241,
+      "line": 255,
       "column": 45,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -401,11 +401,11 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/access/manage.js",
-      "line": 243,
+      "line": 257,
       "column": 31,
       "kind": "javascript-excluded-sink",
       "sink": "property:textContent",
@@ -414,7 +414,7 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "source": "app/admin/admin.js",
@@ -3411,7 +3411,7 @@
     },
     {
       "source": "app/access/access.js",
-      "line": 14,
+      "line": 15,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -3431,12 +3431,12 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "4667af921413d3d8"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "026ffc2719b489a0"
     },
     {
       "source": "app/access/access.js",
-      "line": 18,
+      "line": 19,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -3456,12 +3456,12 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "459f423d0a52a10d"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "fa6704b631cc4d02"
     },
     {
       "source": "app/access/access.js",
-      "line": 23,
+      "line": 25,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -3481,12 +3481,12 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "56a3f12eb91d4769"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "4440c4df763bf680"
     },
     {
       "source": "app/access/access.js",
-      "line": 35,
+      "line": 37,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -3506,12 +3506,12 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "b50d1c5548bddd2a"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "62a6ec5ee9617c01"
     },
     {
       "source": "app/access/access.js",
-      "line": 39,
+      "line": 42,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -3531,12 +3531,12 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "4271c0803ae0af62"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "08f467fc0f87dc5f"
     },
     {
       "source": "app/access/access.js",
-      "line": 54,
+      "line": 58,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -3558,8 +3558,8 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "b052a0a7622c179c"
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "27d0aecbb92e9329"
     },
     {
       "source": "app/access/index.html",
@@ -3583,7 +3583,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "c4e91fdb9f8072e8"
     },
     {
@@ -3608,7 +3608,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "727ad39e5ab4a76f"
     },
     {
@@ -3633,7 +3633,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "a0196fdae598b55e"
     },
     {
@@ -3658,7 +3658,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "817e8baf3822e0a1"
     },
     {
@@ -3683,7 +3683,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "40e14d369bcd0cc4"
     },
     {
@@ -3708,7 +3708,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "1df748b1fe674c8c"
     },
     {
@@ -3733,7 +3733,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "aa27a2f3eeb9df5e"
     },
     {
@@ -3758,7 +3758,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "5143df91c1b29266"
     },
     {
@@ -3783,7 +3783,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "1f7db2973a385a44"
     },
     {
@@ -3808,7 +3808,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "b02f475574d6b8ad"
     },
     {
@@ -3833,7 +3833,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "6e05c0bb9bb8e87f"
     },
     {
@@ -3858,7 +3858,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "4ffefe7f65b7aeda"
     },
     {
@@ -3883,7 +3883,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "c928e4cab28b51b7"
     },
     {
@@ -3908,7 +3908,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "9fa1cb10106af820"
     },
     {
@@ -3933,7 +3933,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b",
+      "sourceSha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34",
       "id": "7e3e101ca9dcca77"
     },
     {
@@ -3958,7 +3958,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "c5beb6ce2cff503d"
     },
     {
@@ -3983,7 +3983,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "9b58b813ef35cc0d"
     },
     {
@@ -4008,7 +4008,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "844da098aee76163"
     },
     {
@@ -4033,7 +4033,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "4216d8b8f09d474a"
     },
     {
@@ -4058,7 +4058,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "18eecb5b44dd9e49"
     },
     {
@@ -4083,7 +4083,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "0b703274abf18263"
     },
     {
@@ -4108,7 +4108,7 @@
       "classificationHints": [
         "accessibility-text"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "85b071a8392c440d"
     },
     {
@@ -4133,7 +4133,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "d21fa86fb2824c3a"
     },
     {
@@ -4158,7 +4158,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "49c0afd8281c5d88"
     },
     {
@@ -4183,7 +4183,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "b8ec5fc28fb172b9"
     },
     {
@@ -4208,7 +4208,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "3074666e390ddf5f"
     },
     {
@@ -4233,7 +4233,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "19b3b6da98a13da6"
     },
     {
@@ -4258,7 +4258,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "a39b867a683b21b8"
     },
     {
@@ -4283,7 +4283,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "a74b81b11b4a5c5e"
     },
     {
@@ -4308,7 +4308,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "4ded45aa62f9b5d6"
     },
     {
@@ -4333,7 +4333,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "d8f7dd385e2e3379"
     },
     {
@@ -4358,7 +4358,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "128796f5fdac6f7f"
     },
     {
@@ -4383,7 +4383,7 @@
       "classificationHints": [
         "non-translatable-reference"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "716fab451853fd63"
     },
     {
@@ -4408,7 +4408,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "5c290a151acb888d"
     },
     {
@@ -4433,7 +4433,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "178876051f70d019"
     },
     {
@@ -4458,7 +4458,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "5ee282cac0b5de9d"
     },
     {
@@ -4483,7 +4483,7 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "8120d644e52c3ed3"
     },
     {
@@ -4508,12 +4508,12 @@
       "classificationHints": [
         "visible-or-accessible-ui"
       ],
-      "sourceSha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d",
+      "sourceSha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71",
       "id": "94ec6ea334e08ee5"
     },
     {
       "source": "app/access/manage.js",
-      "line": 81,
+      "line": 89,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4533,12 +4533,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "3da4bd010bf27c2f"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "5f4cf1680e8dbd58"
     },
     {
       "source": "app/access/manage.js",
-      "line": 92,
+      "line": 100,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4558,12 +4558,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "22cdd19637a41ef0"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "4ac0a00f23137e2a"
     },
     {
       "source": "app/access/manage.js",
-      "line": 101,
+      "line": 109,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4580,12 +4580,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "c5c290621d6df831"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "ee1e4990530a64a2"
     },
     {
       "source": "app/access/manage.js",
-      "line": 104,
+      "line": 112,
       "column": 7,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4613,12 +4613,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "928e3bdd82a7acc1"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "c018b922178a71f6"
     },
     {
       "source": "app/access/manage.js",
-      "line": 117,
+      "line": 125,
       "column": 9,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4638,12 +4638,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "2608811baba7576e"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "73935945fa681c96"
     },
     {
       "source": "app/access/manage.js",
-      "line": 138,
+      "line": 147,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4663,12 +4663,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "34cfa69817fd9941"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "b81e23fbc9d3dd23"
     },
     {
       "source": "app/access/manage.js",
-      "line": 143,
+      "line": 153,
       "column": 13,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4688,12 +4688,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "86dd7eab644232f2"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "f35b90bade5e80e5"
     },
     {
       "source": "app/access/manage.js",
-      "line": 162,
+      "line": 172,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4715,12 +4715,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "6af2bf6fd455812d"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "a1e8ec6e935f6b75"
     },
     {
       "source": "app/access/manage.js",
-      "line": 176,
+      "line": 187,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4740,12 +4740,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "38d7612ffa0dd8dc"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "15500239223fc270"
     },
     {
       "source": "app/access/manage.js",
-      "line": 184,
+      "line": 196,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4765,12 +4765,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "7e3807b3eb135bdc"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "d6f6504201e1a6cd"
     },
     {
       "source": "app/access/manage.js",
-      "line": 196,
+      "line": 209,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4790,12 +4790,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "1d95da5172354c6b"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "aa0f867bd7157ddf"
     },
     {
       "source": "app/access/manage.js",
-      "line": 205,
+      "line": 218,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4815,12 +4815,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "d5e97301cf1c0be3"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "dda65cdc87114c83"
     },
     {
       "source": "app/access/manage.js",
-      "line": 209,
+      "line": 223,
       "column": 5,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4847,12 +4847,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "ad4e0e8d6d2f6e33"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "e8bfac3a9fff699d"
     },
     {
       "source": "app/access/manage.js",
-      "line": 241,
+      "line": 255,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4872,12 +4872,12 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "403d1334185c8e6d"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "77752a94a872581e"
     },
     {
       "source": "app/access/manage.js",
-      "line": 243,
+      "line": 257,
       "column": 3,
       "kind": "javascript-sink",
       "sink": "property:textContent",
@@ -4897,8 +4897,8 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "bf413e10d2398a5a"
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "2cf665c173506437"
     },
     {
       "source": "app/access/static-copy.js",
@@ -36783,7 +36783,7 @@
   "sourceEntries": [
     {
       "source": "app/access/access.js",
-      "line": 34,
+      "line": 36,
       "column": 64,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -36810,13 +36810,13 @@
       "routeConsumers": [
         "/access/"
       ],
-      "sourceSha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7",
-      "id": "59a7ff55103778bb",
+      "sourceSha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b",
+      "id": "7dd7068347a98fcb",
       "failureFallbackRefs": [
         {
-          "sinkId": "4271c0803ae0af62",
+          "sinkId": "08f467fc0f87dc5f",
           "source": "app/access/access.js",
-          "line": 39,
+          "line": 42,
           "sink": "property:textContent",
           "expression": "copy(\"accessConfirmation.failed\", \"Não foi possível validar este link. Solicite um novo acesso à equipe.\")",
           "routeConsumers": [
@@ -36830,7 +36830,7 @@
     },
     {
       "source": "app/access/manage.js",
-      "line": 63,
+      "line": 71,
       "column": 54,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -36858,7 +36858,7 @@
         {
           "kind": "logical",
           "operator": "||",
-          "line": 63,
+          "line": 71,
           "expression": "result?.error || \"request_failed\""
         }
       ],
@@ -36866,13 +36866,13 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "dea831f213b3e36f",
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "e071f5b036c08299",
       "failureFallbackRefs": [
         {
-          "sinkId": "86dd7eab644232f2",
+          "sinkId": "f35b90bade5e80e5",
           "source": "app/access/manage.js",
-          "line": 143,
+          "line": 153,
           "sink": "property:textContent",
           "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
           "routeConsumers": [
@@ -36882,9 +36882,9 @@
           "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
         },
         {
-          "sinkId": "6af2bf6fd455812d",
+          "sinkId": "a1e8ec6e935f6b75",
           "source": "app/access/manage.js",
-          "line": 162,
+          "line": 172,
           "sink": "property:textContent",
           "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
           "routeConsumers": [
@@ -36894,9 +36894,9 @@
           "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
         },
         {
-          "sinkId": "ad4e0e8d6d2f6e33",
+          "sinkId": "e8bfac3a9fff699d",
           "source": "app/access/manage.js",
-          "line": 209,
+          "line": 223,
           "sink": "property:textContent",
           "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
           "routeConsumers": [
@@ -36910,7 +36910,7 @@
     },
     {
       "source": "app/access/manage.js",
-      "line": 68,
+      "line": 76,
       "column": 21,
       "kind": "javascript-text-source",
       "sink": "source:error-message-source",
@@ -36939,13 +36939,13 @@
       "routeConsumers": [
         "/access/manage"
       ],
-      "sourceSha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148",
-      "id": "8d56db88bf8f5abc",
+      "sourceSha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215",
+      "id": "1bd3518582f1d2eb",
       "failureFallbackRefs": [
         {
-          "sinkId": "86dd7eab644232f2",
+          "sinkId": "f35b90bade5e80e5",
           "source": "app/access/manage.js",
-          "line": 143,
+          "line": 153,
           "sink": "property:textContent",
           "expression": "accessCopy(\"revokeUnconfirmed\", \"Não foi possível confirmar a revogação. Confira a lista antes de tentar novamente.\")",
           "routeConsumers": [
@@ -36955,9 +36955,9 @@
           "evidence": "The revoke handler reports an unconfirmed action without displaying the API error."
         },
         {
-          "sinkId": "6af2bf6fd455812d",
+          "sinkId": "a1e8ec6e935f6b75",
           "source": "app/access/manage.js",
-          "line": 162,
+          "line": 172,
           "sink": "property:textContent",
           "expression": "grantsLoaded\n      ? accessCopy(\"refreshFailed\", \"Não foi possível atualizar os acessos. A lista exibida pode estar desatualizada. Atualize antes de revogar.\")\n      : accessCopy(\"loadFailed\", \"Não foi possível carregar os acessos. Verifique a configuração do serviço.\")",
           "routeConsumers": [
@@ -36967,9 +36967,9 @@
           "evidence": "The refresh handler selects fixed load or refresh copy without displaying the API error."
         },
         {
-          "sinkId": "ad4e0e8d6d2f6e33",
+          "sinkId": "e8bfac3a9fff699d",
           "source": "app/access/manage.js",
-          "line": 209,
+          "line": 223,
           "sink": "property:textContent",
           "expression": "error?.message === \"access_service_not_configured\"\n      ? accessCopy(\"unavailable\", \"O envio ainda não está configurado neste ambiente.\")\n      : error?.message === \"invalid_email\"\n        ? accessCopy(\"sendFailed\", \"Não foi possível enviar o link. Verifique o email e tente novamente.\")\n        : accessCopy(\"sendUnconfirmed\", \"Não foi possível confirmar o envio. Confira a lista de acessos antes de enviar novamente.\")",
           "routeConsumers": [
@@ -53177,19 +53177,19 @@
     },
     {
       "path": "app/access/access.js",
-      "sha256": "5dfac9c9c478079cbda328e2b7a025df343cf6b44bbc890593001f891a69abf7"
+      "sha256": "2f84e9680c2368664656f4b77e9eb170e0ad443cab5de4b21ec1c0b32309666b"
     },
     {
       "path": "app/access/index.html",
-      "sha256": "9c792a04b105a3ea43e4ed32751b5da2edbc61e34cc8a75fae9945ecaa7d1c5b"
+      "sha256": "e5ea8f30d987549484a56f0e403f3e4a3ec9b5c595558e9d15343c26f233be34"
     },
     {
       "path": "app/access/manage.html",
-      "sha256": "9db33403be98abc6ea2e7f6889f0c983358ce3d64e60c2543d3d84f3890a7e6d"
+      "sha256": "1cc554794bcf486d0472f5a130ff507c54fccbf4a3b10fb57db529dc03f9df71"
     },
     {
       "path": "app/access/manage.js",
-      "sha256": "bb9d2861817dec23eb91cf6ec7582e7654e8efe8d63e370430a7c36607714148"
+      "sha256": "0b399fe1425e995d863be0939e926422c2910697b2c41771f78f6254cea37215"
     },
     {
       "path": "app/access/static-copy.js",
