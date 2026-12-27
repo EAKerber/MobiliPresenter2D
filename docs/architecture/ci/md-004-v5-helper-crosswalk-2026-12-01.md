@@ -142,3 +142,9 @@ A definição executa igualmente em rascunho e não consulta o estado de revisã
 ARC13 runs 52006171092 and 52006189832 executed on the same PR head at opening and readiness. The reviewed ARC13, ARC03 prototype, public-menu legacy and Viewer NAV005 workflows do not read draft state or the readiness action. Their pull_request triggers now retain opened, reopened and synchronize, and their push triggers remain unchanged. Four local trigger-contract tests cover these declarations. This removes the readiness-only rerun for these workflows; it does not establish billed savings or complete the historical crosswalk.
 
 The public-routing-before-clerk workflow remains unchanged because its job explicitly depends on a non-draft PR. Other browser workflows need separate review of their preview dependencies.
+
+### Paridade do gate de roteamento público em 2026-12-27
+
+Uma leitura de 400 runs recentes encontrou 10 grupos repetidos por workflow, SHA e evento. Essa amostra inclui eventos de revisão e edição e não prova redundância ou economia faturada. O gate de roteamento depende do estado de revisão para executar o browser, portanto esse trigger foi preservado.
+
+A revisão dos filtros encontrou um desvio concreto. A alteração de tests/public-pages-smoke.cjs acionava o PR, mas não o push em main, embora o passo estático verifique sua sintaxe. O filtro foi alinhado e o contrato local passou a exigir paridade dos caminhos entre os dois eventos. A cobertura hospedada continua exclusiva de PR pronto para main.

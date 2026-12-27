@@ -67,6 +67,7 @@ on:
       - 'netlify/functions/access-session-status.mjs'
       - 'netlify.toml'
       - 'tests/public-cutover-contract.cjs'
+      - 'tests/public-pages-smoke.cjs'
       - 'tests/ci/public-routing-trigger-contract.test.cjs'
       - 'tests/public-module-projection.test.cjs'
       - 'app/tools/test-public-modules-endpoint.js'
