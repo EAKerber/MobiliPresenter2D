@@ -11,7 +11,7 @@
   },
   "copyCatalog": {
     "path": "app/core/ui-copy.js",
-    "gitBlobSha": "30d57ac79e777562bfebd2c2b9fcf7f77065b3a7",
+    "gitBlobSha": "87a46d7eaeb608e55bdd1c0189f64f8738fe06be",
     "schema": "M2DUIStringCatalog/1",
     "locale": "pt-BR"
   },
@@ -11993,8 +11993,8 @@
       "route": "/viewer/",
       "source": "architecture/pages/viewer.page.html",
       "output": "app/viewer/index.html",
-      "sourceGitBlobSha": "cd1be58387e18360d40702edba8c0e4ca60c9e7e",
-      "outputGitBlobSha": "ff3411d46a31f13064f4cbea342cd20b44033774",
+      "sourceGitBlobSha": "8b8cf9b7dc01fdf42603f0fe64f915f08f6cf8c6",
+      "outputGitBlobSha": "4b1c6b63be63b3643ddda30bbae8985a4b57bc6a",
       "sourceMap": {
         "segments": [
           {
@@ -12612,7 +12612,7 @@
           {
             "output": {
               "start": 2647,
-              "end": 3692
+              "end": 3694
             },
             "transform": "copy",
             "origin": {
@@ -12620,7 +12620,7 @@
               "path": "architecture/pages/viewer.page.html",
               "range": {
                 "start": 2747,
-                "end": 3792
+                "end": 3794
               }
             }
           }
