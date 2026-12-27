@@ -172,12 +172,13 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         return finish("PRESERVED", "CONSUMED_HEAD_RECREATED", len(fresh_inventory))
     if pin_marker(key, "intent", pin) is not None:
         return finish("PRESERVED", "INTENT_HEAD_PRESENT_AMBIGUOUS", len(fresh_inventory))
-    write_pin_marker(
-        key, "intent", repository, "merged-pr-cleanup", operation_identity,
-        run_id or "", trusted, pin,
-    )
+    def record_intent():
+        write_pin_marker(
+            key, "intent", repository, "merged-pr-cleanup", operation_identity,
+            run_id or "", trusted, pin,
+        )
     try:
-        actual = delete_exact_ref(branch,sha,fresh_inventory,allow_unrelated_drift=True)
+        actual = delete_exact_ref(branch,sha,fresh_inventory,allow_unrelated_drift=True,before_delete=record_intent)
     except RuntimeError as error:
         # Only this guard proves that git push was never attempted. Revalidate
         # unrelated drift once within this run; other errors may follow a write.
@@ -194,7 +195,7 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         if (retry_inventory == fresh_inventory or retry_inventory.get(branch) != sha
                 or any(retry_inventory.get(ref) != fresh_inventory.get(ref)
                        for ref in ("main", "development"))):
-            return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+            return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE")
         live = next(x for x in retry["branches"] if x["name"] == branch)
         if live["protected"] or branch in retry["openPrHeads"] or branch in retry["openPrBases"]:
             return finish("PRESERVED", "NEW_PROTECTION_OR_OPEN_PR")
@@ -203,10 +204,10 @@ def cleanup(event_path: Path, receipt_path: Path) -> dict[str, Any]:
         verify_control_workflow_dependencies(branch, retry_inventory)
         verify_squash_merge(repository, token, entry, retry["controlSha"], control)
         try:
-            actual = delete_exact_ref(branch, sha, retry_inventory, allow_unrelated_drift=True)
+            actual = delete_exact_ref(branch, sha, retry_inventory, allow_unrelated_drift=True,before_delete=record_intent)
         except RuntimeError as retry_error:
             if str(retry_error) == "REF_DRIFT_BEFORE_DELETE:" + branch:
-                return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+                return finish("PRESERVED", "INVENTORY_CHANGED_BEFORE_DELETE")
             raise
         fresh_inventory = retry_inventory
     # delete_exact_ref already verifies the exact post-delete inventory.

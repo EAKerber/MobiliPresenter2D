@@ -7,7 +7,7 @@ import os
 import tempfile
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from tools.branch_hygiene_merged_pr_cleanup import merged_head_identity, cleanup
 from tools import branch_hygiene_merged_pr_cleanup as subject
@@ -67,6 +67,32 @@ class MergedHeadIdentityTests(unittest.TestCase):
             with self.subTest(update=update), self.assertRaises(RuntimeError):
                 merged_head_identity(payload, REPO)
 
+
+
+class DeleteIntentOrderingTests(unittest.TestCase):
+    def test_drift_never_records_intent_or_pushes(self):
+        refs = {"feature": SHA, "main": MERGE}
+        primitive = subject.delete_exact_ref
+        with patch.dict(primitive.__globals__, {"remote_refs": lambda: {"main": MERGE}}), \
+             patch.object(subject.subprocess, "run") as push, \
+             patch(__name__ + ".record_placeholder", create=True) as intent:
+            with self.assertRaisesRegex(RuntimeError, "REF_DRIFT_BEFORE_DELETE"):
+                primitive("feature", SHA, refs, before_delete=intent)
+            intent.assert_not_called()
+            push.assert_not_called()
+
+    def test_intent_precedes_push_and_survives_uncertain_push(self):
+        refs = {"feature": SHA, "main": MERGE}
+        events = []
+        primitive = subject.delete_exact_ref
+        def failed_push(*args, **kwargs):
+            events.append("push")
+            raise RuntimeError("uncertain push")
+        with patch.dict(primitive.__globals__, {"remote_refs": lambda: refs}), \
+             patch.object(subject.subprocess, "run", side_effect=failed_push):
+            with self.assertRaisesRegex(RuntimeError, "uncertain push"):
+                primitive("feature", SHA, refs, before_delete=lambda: events.append("intent"))
+        self.assertEqual(events, ["intent", "push"])
 
 
 class RuntimeCleanupTests(unittest.TestCase):
@@ -168,15 +194,20 @@ class RuntimeCleanupTests(unittest.TestCase):
                 self.assertEqual(result,json.loads(r.read_text()))
                 if delete_error and not retry_mutate:
                     self.assertEqual(result["result"],"PRESERVED")
-                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_BEFORE_DELETE_INTENT_RECORDED")
+                    self.assertEqual(result["reason"],"INVENTORY_CHANGED_BEFORE_DELETE")
                     self.assertFalse(result["deleted"])
                     delete.assert_called_once()
                     return result
                 if result["deleted"] and retry_mutate:
                     self.assertEqual(delete.call_count,2)
-                    delete.assert_called_with(name,SHA,retry_refs,allow_unrelated_drift=True)
+                    self.assertEqual(delete.call_args.args, (name,SHA,retry_refs))
+                    self.assertTrue(delete.call_args.kwargs["allow_unrelated_drift"])
+                    self.assertTrue(callable(delete.call_args.kwargs["before_delete"]))
                 elif result["deleted"] or (delete_error and retry_mutate):
-                    delete.assert_called_once_with(name,SHA,refs,allow_unrelated_drift=True)
+                    delete.assert_called_once()
+                    self.assertEqual(delete.call_args.args, (name,SHA,refs))
+                    self.assertTrue(delete.call_args.kwargs["allow_unrelated_drift"])
+                    self.assertTrue(callable(delete.call_args.kwargs["before_delete"]))
                 else:
                     delete.assert_not_called()
                     if fresh_mutate:

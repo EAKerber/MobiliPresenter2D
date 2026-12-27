@@ -2212,6 +2212,7 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"tools/branch_hygiene_apply.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py","sha":"1b59360c699ee5c2cafd39e1aa3ca4650c2d648b","detail":"A execução #52048902294 preservou #1417 após variação do inventário antes do push, deixando intenção ambígua. A correção grava a intenção após o guard sem escrita e antes do push com lease. 112 testes locais passaram. Marcadores anteriores ambíguos continuam bloqueados para revisão."},
         {
           "source": "Product PR #400",
           "sha": "3616f964be889003c9e2e6ec7cf1e380c874ee0c",
@@ -2249,6 +2250,7 @@
       "technicalValidation": "done",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source":"tools/branch_hygiene_apply.py; tools/branch_hygiene_merged_pr_cleanup.py; tests/test_branch_hygiene_merged_pr_cleanup.py","sha":"1b59360c699ee5c2cafd39e1aa3ca4650c2d648b","detail":"A execução #52048902294 preservou #1417 após variação do inventário antes do push, deixando intenção ambígua. A correção grava a intenção após o guard sem escrita e antes do push com lease. 112 testes locais passaram. Marcadores anteriores ambíguos continuam bloqueados para revisão."},
         {
           "source": "Product PR #400",
           "sha": "3616f964be889003c9e2e6ec7cf1e380c874ee0c",
