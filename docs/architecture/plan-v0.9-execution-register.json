@@ -682,6 +682,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PR #1431; GitHub Actions runs 52059356520, 52059364303, 52059356539, 52059364327","sha":"892d91be4c64bc8032eda1f3eecd1960dd6737bb","detail":"Read-only same-head comparison: ARC-13 ran twice (inventory jobs 17s and 11s); NAV-005 had one cancelled run and one successful browser job of 181s. Event cause and removable cost are not established by timing alone. Candidate removes readiness-only NAV-005 reruns and cancels superseded PR runs; push validation remains intact."},
         {
           "source": "tools/ci/test-impact-bundles.json",
           "sha": "0fe3f7cb25ca30f7af979a443e206787c5d7b27c",
@@ -7886,6 +7887,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "unknown",
       "evidence": [
+        {"source":"Product PRs #1430/#1431; Netlify production 6b309b693a9680813a699e21","sha":"3311e2f2de29ead44342218089eefc64d093a8e5","detail":"Contextual Admin handle and stone selector prefixes were integrated into development and selectively promoted to main. All applicable exact-head gates passed; production is READY on this merge SHA. Other consumers remain open."},
         {"source":"app/admin/admin.js; app/core/ui-copy.js; tests/ci/admin-static-copy.test.cjs","sha":"820d24db4eff222c6cf2e83b94a4c39a4f1f2a3b","detail":"Local candidate extracts fixed handle and stone selector prefixes into contextual Admin catalog keys while preserving authored product labels and identifiers. The real selector is exercised with synthetic product labels. Existing ARC-13 inventory and 11 source-pinned overlays were refreshed. Development and main integration remain to be verified."},
         {"source": "https://github.com/EAKerber/MobiliPresenter2D/pull/1413", "sha": "6dd3d9b9dd5fe4b0c46b44f383cf8b9e32d49c5b", "detail": "Selective Admin feedback promotion passed 15 checks. Public production bundle matched the ready preview bundle byte for byte. Screen-reader approval remains unverified."},
         {"source":"Product PR #1344; production deploy 6b2b72ba87faf7c375515469","sha":"861a3d96b691bd392552e9b7cd07c61d2d839048","detail":"Configurator summary lines and global charge descriptions now use parameterized catalog copy, retaining authored values and pricing. Exact-head and post-merge checks passed; production READY at this SHA. Other Admin and Configurator copy remains scoped separately."},

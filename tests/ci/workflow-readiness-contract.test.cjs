@@ -18,3 +18,17 @@ for (const name of workflows) {
     assert.match(source, /^  push:/m);
   });
 }
+
+test("ARC-13 cancels superseded PR runs while preserving branch push validation", () => {
+  const source = readFileSync(join(__dirname, "../../.github/workflows/arc13-inventory-integrity.yml"), "utf8");
+  assert.ok(source.includes("group: arc13-inventory-${{ github.event.pull_request.number || github.ref }}"));
+  assert.ok(source.includes("cancel-in-progress: ${{ github.event_name == 'pull_request' }}"));
+});
+
+test("NAV-005 checks each PR revision without repeating on readiness or running stale browsers", () => {
+  const source = readFileSync(join(__dirname, "../../.github/workflows/nav005-public-header-browser.yml"), "utf8");
+  assert.ok(source.includes("types: [opened, reopened, synchronize]"));
+  assert.doesNotMatch(source, /ready_for_review|pull_request\.draft|github\.event\.action/);
+  assert.ok(source.includes("group: nav005-public-header-${{ github.event.pull_request.number }}"));
+  assert.ok(source.includes("cancel-in-progress: true"));
+});
