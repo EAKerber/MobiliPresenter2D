@@ -221,7 +221,7 @@
       "command": "node tests/ci/public-navigation-semantic-browser.mjs",
       "jobCondition": null,
       "stepCondition": null,
-      "scope": "pull_request targeting main only, for opened, reopened, synchronize, and ready_for_review; same run also invokes the separate Viewer depth-2 gate",
+      "scope": "pull_request targeting main only, for opened, reopened and synchronize; same run also invokes the separate Viewer depth-2 gate",
       "routes": {
         "pull_request": {
           "branches": [
@@ -230,8 +230,7 @@
           "types": [
             "opened",
             "reopened",
-            "synchronize",
-            "ready_for_review"
+            "synchronize"
           ],
           "pathIncludes": [
             "app/about/index.html",
@@ -267,7 +266,7 @@
           ]
         }
       },
-      "workflowBlobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6",
+      "workflowBlobSha": "a66cbe9be6c8b882e6c3d181e2573db93cba3b20",
       "additionalSteps": [
         {
           "step": "Verify Viewer secondary-header depth-2 contract",
@@ -628,7 +627,7 @@
       {
         "ref": "main",
         "workflow": ".github/workflows/nav005-public-header-browser.yml",
-        "workflowBlobSha": "e7b3c065a59f5363a4209fdc615999be0b39a5b6",
+        "workflowBlobSha": "a66cbe9be6c8b882e6c3d181e2573db93cba3b20",
         "job": "public-header-browser",
         "step": "node tests/viewer-secondary-header-browser-gate.mjs",
         "trigger": "Same main PR workflow trigger and path filters as the 124-case suite."
