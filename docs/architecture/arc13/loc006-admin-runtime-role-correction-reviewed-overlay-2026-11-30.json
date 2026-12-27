@@ -1,4 +1,5 @@
 {
+  "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":3,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}}]},
   "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "4e279af623bea62a70759ff261bfb84f1fa51a86", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Superseding semantic-role overlay for three Admin outputs whose fixed UI role is proven while their dynamic values remain data.",
@@ -32,8 +33,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58",
-      "sha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"
+      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
     }
   },
   "taxonomy": [
@@ -45,11 +46,11 @@
   },
   "items": [
     {
-      "id": "ef046e99298a06e8",
+      "id": "954c0428fcc0cf06",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
-        "line": 1235,
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1267,
         "column": 21,
         "sink": "call:createTextNode",
         "expression": "rulesCopy.legacyDepthTargetLabel.replace(\"{target}\", () => targetLabel)",
@@ -65,11 +66,11 @@
       }
     },
     {
-      "id": "dc4b8de2da229d00",
+      "id": "908d0d7ebdc9e692",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
-        "line": 1099,
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1131,
         "column": 33,
         "sink": "call:createTextNode",
         "expression": "label",
@@ -85,11 +86,11 @@
       }
     },
     {
-      "id": "2f8b0162f07702b6",
+      "id": "ce47b0016df9a61d",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
-        "line": 1118,
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1150,
         "column": 49,
         "sink": "property:textContent",
         "expression": "`${title} · ${materialAvailabilityCopy.validOptionsSuffix}`",
