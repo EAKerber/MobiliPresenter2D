@@ -1,4 +1,5 @@
 {
+  "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":3,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}}]},
   "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "8ef39b3e974da0653c5e6b365211a0c1b64dcc8c", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Additive review overlay for three exact source-authority-separated Admin UI outputs. The other 21 fixed-UI residual IDs remain held in the source review; generated inventory remains unreviewed.",
@@ -15,8 +16,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58",
-      "sha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"
+      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
     }
   },
   "taxonomy": [
@@ -31,7 +32,7 @@
       "id": "6ebd15650057e2c3",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
         "line": 54,
         "column": 3,
         "sink": "property:textContent",
@@ -51,7 +52,7 @@
       "id": "13e34990b59b0b2e",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
         "line": 730,
         "column": 5,
         "sink": "property:textContent",
@@ -68,11 +69,11 @@
       }
     },
     {
-      "id": "2b77bc1584aa999c",
+      "id": "bb264fbdeed833b8",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
-        "line": 1371,
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1403,
         "column": 11,
         "sink": "property:textContent",
         "expression": "Object.hasOwn(pricingTypeLabels, type) ? pricingTypeLabels[type] : type",

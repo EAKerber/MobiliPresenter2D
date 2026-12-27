@@ -1293,8 +1293,29 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   const frontSelectionSummary = await targetCard.locator(".multi-picker > summary").textContent();
   const selectedCount = Number(frontSelectionSummary.split(" · ").at(-1).split(" ")[0]);
   assert.equal(frontSelectionSummary, `${materialStateCopy.frontMaterialsLabel} · ${selectedCount} ${materialStateCopy.selectedCount[selectedCount === 1 ? "one" : "other"]}`, "front-material selection count uses catalog copy");
-  await page.locator("#materialTargetPager button").last().click();
+  const targetNext = targetPager.locator("button").last();
+  const targetStatus = targetPager.locator("[data-pager-status]");
+  const targetNextNode = await targetNext.elementHandle();
+  await targetNext.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await targetNextNode.evaluate(node => node === document.activeElement), true, "pager retains the focused next button on an intermediate page");
+  assert.equal((await targetStatus.textContent()).split("/")[0].trim(), "2", "persistent live status reports the new page");
+  assert.equal(await targetStatus.getAttribute("aria-live"), "polite");
+  assert.equal(await targetNext.getAttribute("aria-describedby"), await targetStatus.getAttribute("id"));
   assert.equal(await targetCard.locator("h2").textContent(), `${materialStateCopy.stoneTarget} · ${materialStateCopy.validOptionsSuffix}`, "stone group heading is composed from catalog copy");
+  const nestedPager = targetCard.locator("#materialAvailabilityPager");
+  const nestedNext = nestedPager.locator("button").last();
+  assert.equal(await nestedNext.isEnabled(), true, "fixture exercises a multi-page nested pager");
+  {
+    await nestedNext.focus();
+    await page.keyboard.press("Enter");
+    const focusAfterNested = await page.evaluate(() => document.activeElement?.dataset.pagerAction);
+    assert.ok(["next", "previous"].includes(focusAfterNested), "rebuilt nested pager restores keyboard focus");
+    assert.equal((await nestedPager.locator("[data-pager-status]").textContent()).split("/")[0].trim(), "2");
+    await nestedPager.locator("button").first().focus();
+    await page.keyboard.press("Enter");
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset.pagerAction), "next", "first-page boundary transfers focus to the enabled action");
+  }
   const stoneAvailabilityHeading = await targetCard.locator(".material-availability-list h3").textContent();
   const availableCount = Number(stoneAvailabilityHeading.split(" · ").at(-1).split(" ")[0]);
   assert.equal(stoneAvailabilityHeading, `${materialStateCopy.stoneAvailabilityHeading} · ${availableCount} ${materialStateCopy.availableCount[availableCount === 1 ? "one" : "other"]}`, "stone availability count uses catalog copy");
@@ -1302,7 +1323,9 @@ async function sectionItemIds(page, stageId, groupId, sectionId) {
   assert.ok((await targetCard.locator('label:has(select[data-initial-stone])').textContent()).startsWith(materialStateCopy.initialStoneLabel), "initial stone field label comes from the catalog");
   assert.equal(await targetCard.getByRole("combobox", { name: materialStateCopy.initialStoneLabel, exact: true }).count(), 1, "initial stone selection exposes its distinct accessible name");
   assert.equal(await targetCard.locator(".admin-note").first().textContent(), materialStateCopy.baseboardAvailabilityNote, "baseboard availability note comes from the catalog");
-  await page.locator("#materialTargetPager button").last().click();
+  await targetNext.focus();
+  await page.keyboard.press("Enter");
+  assert.equal(await page.evaluate(() => document.activeElement?.dataset.pagerAction), await targetNext.isDisabled() ? "previous" : "next", "focus stays on an enabled pager action");
   assert.match(await targetCard.locator("h2").textContent(), new RegExp(`^${materialStateCopy.handleTargetPrefix} · .+ · ${materialStateCopy.validOptionsSuffix}$`), "handle target keeps its data-backed name and uses catalog prefix/suffix");
   assert.ok((await targetCard.locator(".material-availability-list h3").first().textContent()).startsWith(`${materialStateCopy.handleMaterialsHeading} · `), "handle availability heading comes from the catalog");
   await assertVisibleLabelNamesCheckbox(targetCard.locator(".material-availability-list"), 'input[data-target-material^="handle:"]', "handle material availability option");

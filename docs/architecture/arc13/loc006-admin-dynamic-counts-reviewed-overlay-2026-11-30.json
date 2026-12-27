@@ -1,4 +1,5 @@
 {
+  "pagerSourceRefreshHistory": {"scope":"Admin pager focus and live status; cache query only in HTML. Unchanged occurrences mapped by exact source line, column, sink and expression; three pager text sites reviewed for equivalent purpose.","selectedCount":2,"sources":[{"path":"app/admin/admin.js","previous":{"gitBlob":"cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58","sha256":"c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"},"current":{"gitBlob":"353c829891fe0dd2a888e33ceebc7ac30a257d1d","sha256":"0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"}}]},
   "promotion": {"sourceRef": "b8d8d35e6481198aeb988629cae963bb76cf5589", "sourceOverlayBlob": "39b94acb52e1b45db536097a8ae7c4ddb6067e45", "method": "Exact source, sink, expression, owner and route match. Relocated occurrences matched in source order. The single count-label helper is equivalent to the inline configured-count check."},
   "schema": "ARC13ReviewedDispositionOverlay/1",
   "purpose": "Additive review overlay for two exact Admin summaries that combine catalog labels with numeric model counts; the title-based mixed candidate remains held and generated inventory remains unreviewed.",
@@ -15,8 +16,8 @@
   },
   "pinnedSources": {
     "app/admin/admin.js": {
-      "gitBlob": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58",
-      "sha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf"
+      "gitBlob": "353c829891fe0dd2a888e33ceebc7ac30a257d1d",
+      "sha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907"
     }
   },
   "taxonomy": [
@@ -28,11 +29,11 @@
   },
   "items": [
     {
-      "id": "5897e66b975ca0c5",
+      "id": "096b17a6b01e1fc1",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
-        "line": 1167,
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1199,
         "column": 54,
         "sink": "property:textContent",
         "expression": "`${label} · ${materialCountLabel(selectedIds.length, materialAvailabilityCopy.selectedCount)}`",
@@ -48,11 +49,11 @@
       }
     },
     {
-      "id": "26ce3e37560373dc",
+      "id": "a63b94f9c02bc505",
       "expected": {
         "source": "app/admin/admin.js",
-        "sourceSha256": "c97ed05097a572608bc12000fbece47cec794ff1a6af9c5c7e1bbc8685a0cfaf",
-        "line": 1147,
+        "sourceSha256": "0e713fbc5296562eef184af76b020d155b0b04dca4af8415a8144e4948187907",
+        "line": 1179,
         "column": 49,
         "sink": "property:textContent",
         "expression": "`${label} · ${materialCountLabel(selectedIds.length, materialAvailabilityCopy.availableCount)}`",
