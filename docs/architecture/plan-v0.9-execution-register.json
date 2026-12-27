@@ -5194,7 +5194,7 @@
         },
       {
         "source": "app/app.js; tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
-        "sha": "105d0c8d6615bffc41cdfaec255a333f6abeec86",
+        "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
         "detail": "O Configurador limpa e reemite mensagens repetidas na região viva após dois frames. Uma mensagem mais recente impede a reemissão antiga. Testes de comportamento locais passaram; leitores de tela reais e homologação continuam pendentes."
       }
       ],
@@ -7465,8 +7465,8 @@
       },
       {
         "source": "app/app.js; tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
-        "sha": "105d0c8d6615bffc41cdfaec255a333f6abeec86",
-        "detail": "Os três casos de origem anteriormente retidos foram integrados em development na #1402. O novo anúncio repetido preserva a copy do chamador e tem revisão própria; o inventário local contém 1.091 ocorrências classificadas. O pacote atual ainda aguarda os gates remotos."
+        "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
+        "detail": "Os três casos de origem anteriormente retidos foram integrados em development na #1402. O novo anúncio repetido preserva a copy do chamador e tem revisão própria; o inventário local contém 1.090 ocorrências classificadas. O pacote atual ainda aguarda os gates remotos."
       }
       ],
       "nextAction": "Promover seletivamente o pacote de classificação após os gates e verificar o readback em development e main; preservar as autoridades de conteúdo e os contratos de migração."
@@ -8702,8 +8702,8 @@
       },
       {
         "source": "app/app.js; tests/configurator-copy-contract.test.cjs; docs/architecture/arc13/loc002-configurator-runtime-reviewed-overlay-2026-12-22.json",
-        "sha": "105d0c8d6615bffc41cdfaec255a333f6abeec86",
-        "detail": "Os três casos de origem anteriormente retidos foram integrados em development na #1402. O novo anúncio repetido preserva a copy do chamador e tem revisão própria; o inventário local contém 1.091 ocorrências classificadas. O pacote atual ainda aguarda os gates remotos."
+        "sha": "f58aadac179332bc6dc700c1153b5b29ccb7f016",
+        "detail": "Os três casos de origem anteriormente retidos foram integrados em development na #1402. O novo anúncio repetido preserva a copy do chamador e tem revisão própria; o inventário local contém 1.090 ocorrências classificadas. O pacote atual ainda aguarda os gates remotos."
       }
       ],
       "nextAction": "Promover seletivamente o pacote de classificação após os gates e verificar o readback em development e main; preservar as autoridades de conteúdo e os contratos de migração."
