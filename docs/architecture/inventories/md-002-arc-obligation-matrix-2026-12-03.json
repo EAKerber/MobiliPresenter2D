@@ -1640,6 +1640,10 @@
       "id": "ARC-11",
       "obligation": "Preserve common Configurator/Viewer domain core while retaining distinct presentation/renderers and commercial authority.",
       "sources": [
+            {
+              "path": "netlify/functions/public-modules.mjs",
+              "blobSha": "9c5fc50fc1c1f3c609f956d1533c91188e7303f0"
+            },
         {
           "path": "app/core/configuration.js",
           "blobSha": "dcb60b2f84f7283558552b2b03056bd02ba3a1f4"
@@ -1712,6 +1716,10 @@
         }
       ],
       "tests": [
+            {
+              "path": "tests/public-module-projection.test.cjs",
+              "blobSha": "6a8faec2f00e0d7cd26084a1927fb6a5d9c660c3"
+            },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
           "blobSha": "bdd9afcde3e26f63a40ccfb1077d42e022eaad4f"
@@ -1776,14 +1784,14 @@
               "blobSha": "cae3bf902fb1897d69d5cc493c6ad0bf1d71ba58"
             },
             {
-              "role": "Published projection contract",
-              "path": "app/core/published-buyer-projection.js",
-              "blobSha": "65fdb02b4657733d38765cf1ebd2e164e57a7a24"
+              "path": "app/core/public-module-projection.js",
+              "blobSha": "fff325e9699f806f0e4d599b05374aa7c3d2c43f",
+              "role": "Published public-module projection contract"
             },
             {
-              "role": "Public module endpoint",
-              "path": "netlify/functions/buyer-configuration.mjs",
-              "blobSha": "aaace7bc2187aca4b1c484962f239ae00b20de80"
+              "path": "netlify/functions/public-modules.mjs",
+              "blobSha": "9c5fc50fc1c1f3c609f956d1533c91188e7303f0",
+              "role": "Public module endpoint"
             },
             {
               "role": "Viewer public-data boundary",
@@ -1800,22 +1808,17 @@
             {
               "path": "tests/admin-v5-save-browser.cjs",
               "blobSha": "7b9e0c0005eeb1cf57f59ad0099551233f880abb",
-              "scope": "Local browser fixture and stub Identity; does not prove hosted provider persistence."
+              "scope": "Local Admin browser fixture and stub Identity; does not prove hosted provider persistence."
             },
             {
-              "path": "app/tools/test-published-buyer-projection.js",
-              "blobSha": "d13f899a3a13b3a4fc5c70f8c8ca59d04fdcb8c0",
-              "scope": "Projection contract assertions; not hosted Admin-to-Viewer behavior."
+              "path": "tests/public-module-projection.test.cjs",
+              "blobSha": "6a8faec2f00e0d7cd26084a1927fb6a5d9c660c3",
+              "scope": "Public projection allowlist and price authorization; private Buyer projection remains separate."
             },
             {
-              "path": "tests/buyer-v5-browser.cjs",
-              "blobSha": "770c3e0afe3db3f02748db9ed26bfec72cd1666b",
-              "scope": "Consumes the distinct Admin-saved commercial-defaults fixture; verifies finishId, handleId and stonePackageId survive the Buyer DTO and render selected controls, and verifies each visible Admin-saved initialState.services checkbox against the saved service IDs. The dedicated stone-skirting toggle is checked against the same preference, not treated as a second independent default. Synthetic loopback only; not hosted provider-backed persistence or a real Buyer grant/session."
-            },
-            {
-              "path": "tests/flow-layout-browser.cjs",
-              "blobSha": "36c311fdaee8fd391ee5e7966295083417c1f8c0",
-              "scope": "Browser workflow inputs are mapped; this row does not claim a current-head execution."
+              "path": "tests/viewer-base-price-browser-gate.mjs",
+              "blobSha": "0d8134ffe0e07bddf1942ecaa300022bdb03fef3",
+              "scope": "Viewer ON/OFF public DTO rendering with synthetic projection; hosted evidence remains separately pinned."
             }
           ],
           "hostedEvidence": {

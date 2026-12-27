@@ -52,6 +52,13 @@ test("MD-002 ARC matrix is unique and its evidence paths match the checked-out t
       assert.equal(pins.get(item.path), item.blobSha, `${row.id}: ${item.path} has an exact evidence pin`);
     }
     assert.ok(row.hostedEvidence.previewHead && row.hostedEvidence.limitations);
+    assert.ok(row.steps.some(item => item.path === "app/core/public-module-projection.js"));
+    assert.ok(row.steps.some(item => item.path === "netlify/functions/public-modules.mjs"));
+    assert.ok(!row.steps.some(item => item.path.includes("buyer")), "private Buyer is a separate boundary");
+    const endpoint = readFileSync(new URL("../netlify/functions/public-modules.mjs", import.meta.url), "utf8");
+    assert.ok(endpoint.includes("../../app/core/public-module-projection.js"), "public endpoint uses the pinned projection");
+    assert.ok(row.assertions.some(item => item.path === "tests/viewer-base-price-browser-gate.mjs"));
+
   }
 
 

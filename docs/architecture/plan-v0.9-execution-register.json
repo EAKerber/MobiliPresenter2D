@@ -527,8 +527,13 @@
         "sha": "4a7d6146f2f350fbcabd05f748de46f100a52bad",
         "detail": "Scoped redemption boundary: only literal store success with a valid opaque session token and finite expiry can issue a cookie. Synthetic lifecycle and malformed-receipt tests pass; no hosted Identity, database, or positive invitation proof is implied. MD-002 active source/test pins refreshed."
       }
-      ],
-      "nextAction": "Preservar a valida\u00e7\u00e3o de pins em mudan\u00e7as isoladas da matriz. Continuar os v\u00ednculos de consumidores e provas hospedadas ainda pendentes."
+      ,
+    {
+      "source": "docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json; tests/md002-arc-obligation-matrix.test.mjs",
+      "sha": "ed919fadb31dc4ae5d0305f45bed4fa81f19e29c",
+      "detail": "A cadeia ARC-11 agora aponta para a projeção pública e o endpoint public-modules realmente consumidos pelo Viewer. A projeção e os testes Buyer privados permanecem separados. O teste verifica a importação real e o gate do Viewer."
+    }],
+      "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
     {
       "order": 6,
