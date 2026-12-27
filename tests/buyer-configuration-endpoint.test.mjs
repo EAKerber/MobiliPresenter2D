@@ -224,6 +224,20 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
   assert.equal(counts.previewOpens,5);
   assert.equal(counts.reads,6,"invalid configuration never falls back to defaults");
   assert.equal(counts.siteOpens,1);
+
+  for (const [entry, label, error] of [
+   [{data:"{broken",etag:'"invalid-json"',metadata:{}},"malformed JSON","published_configuration_unavailable"],
+   [{data:JSON.stringify(v5),etag:"",metadata:{}},"missing blob metadata","published_configuration_unavailable"],
+   [{data:JSON.stringify({...v5,schemaVersion:"unknown"}),etag:'"unknown"',metadata:{}},"unsupported schema","published_configuration_invalid"]
+  ]) {
+   publishedEntry=entry;
+   const before=counts.reads;
+   result=await invoke();
+   assert.equal(result.status,503,label+" must fail closed");
+   assert.deepEqual(result.body,{error},label+" must not expose source details");
+   assert.equal(counts.reads,before+1,label+" must inspect only the published source");
+   assert.equal(counts.siteOpens,1,label+" must not fall back to the production store");
+  }
  } finally {
   delete globalThis.__buyerConfigurationEndpointHarness;
  }

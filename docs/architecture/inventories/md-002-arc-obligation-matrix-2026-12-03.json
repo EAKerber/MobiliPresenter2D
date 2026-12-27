@@ -290,7 +290,7 @@
       "id": "BUYER-BOUNDARY",
       "source": {
         "path": "tests/buyer-configuration-endpoint.test.mjs",
-        "blobSha": "c45743bcb3622c425c8fd09ca9477c6d4c8dbf59"
+        "blobSha": "a94d8c66583600691a034e0678440791614a1d05"
       },
       "assertion": "Buyer endpoint denies before storage and exposes only the projected DTO",
       "contract": "Authorize before reading and project Buyer DTO",
@@ -1753,7 +1753,7 @@
         },
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
-          "blobSha": "c45743bcb3622c425c8fd09ca9477c6d4c8dbf59"
+          "blobSha": "a94d8c66583600691a034e0678440791614a1d05"
         },
         {
           "path": "tests/admin-v5-save-browser.cjs",
@@ -2043,7 +2043,7 @@
       "tests": [
         {
           "path": "tests/buyer-configuration-endpoint.test.mjs",
-          "blobSha": "c45743bcb3622c425c8fd09ca9477c6d4c8dbf59"
+          "blobSha": "a94d8c66583600691a034e0678440791614a1d05"
         },
         {
           "path": "tests/access-buyer-grant-lifecycle.test.mjs",

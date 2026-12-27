@@ -6037,9 +6037,9 @@
       "reconciliation": "done",
       "local": "done",
       "development": "done",
-      "main": "unknown",
+      "main": "done",
       "technicalValidation": "done",
-      "approvalPublication": "unknown",
+      "approvalPublication": "done",
       "evidence": [
         {
           "source": "app/core/published-buyer-projection.js and app/tools/test-published-buyer-projection.js",
@@ -6085,9 +6085,14 @@
         "source": "Product PR #1383 immutable Netlify deploy 6b3034300f75ef4d1da4a3d6; V5 isolated readback, 2026-12-27",
         "sha": "22664a214b70e3792016137572eb52e2f1f1f517",
         "detail": "Authenticated Admin published ON and OFF with V5 readback after reload; Viewer consumed the synthetic ON value, Configurator loaded authenticated, and anonymous Buyer/Admin bootstrap returned 401. Final public projection returned 0.1 with seven modules and no basePriceCents. Runtime configuration, Buyer, V5 reader/save/projection and catalog blobs match the compared current development and main paths; access-token and grant changes are separately scoped. Production was untouched by this test. Hosted temporary grant/session validation remains unproven."
+      },
+      {
+        "source": "Product main bcf01bf96c1de801a9cb7e3f8a6f0f0f8d8b4636; Netlify production 6b30660f72e49eae43395e84; PR #1383 isolated preview",
+        "sha": "bcf01bf96c1de801a9cb7e3f8a6f0f0f8d8b4636",
+        "detail": "DOM-011 DoD is reproducible local V5 and fail-closed Buyer authorization/publication. The current main and exact preview 22664a214b70e3792016137572eb52e2f1f1f517 have identical Buyer, configuration, V5 projection/save, access policy/store and catalog runtime blobs. Main tree at the published SHA passed the local Buyer, Admin read and grant lifecycle tests, including the added malformed JSON, missing metadata and unsupported-schema cases. The new cases are integrated in development; they were also run against main without modifying its runtime. Preview 6b3034300f75ef4d1da4a3d6 attested V5 and authenticated Admin/Configurator, with anonymous Buyer 401 and safe OFF restoration. Production deploy is READY at the main SHA. No hosted temporary grant/session or production test write is claimed; that remains a separate MD-006 obligation."
       }
       ],
-      "nextAction": "Preservar a prova hospedada de leitura administrativa e recusa an\u00f4nima. Validar concess\u00e3o e sess\u00e3o tempor\u00e1ria somente com armazenamento de acesso isolado."
+      "nextAction": "DoD de DOM-011 comprovado em desenvolvimento e main publicada. O ciclo hospedado de concessão e sessão temporária exige armazenamento isolado e permanece em MD-006."
     },
     {
       "order": 83,
