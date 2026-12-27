@@ -32,6 +32,7 @@ on:
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
       - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/arc13-source-authority.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
   push:
     branches: [main, development]
@@ -63,6 +64,7 @@ on:
       - 'tests/public-image-fallback.test.mjs'
       - 'tests/arc13_line_ending_normalization_test.py'
       - 'tests/arc03c-source-authority.test.mjs'
+      - 'tests/arc13-source-authority.test.cjs'
       - '.github/workflows/arc13-inventory-integrity.yml'
 
 permissions:
@@ -227,5 +229,7 @@ jobs:
           'bootstrap error message catalog sources must resolve through the explicit source mapping');
           console.log(JSON.stringify(summary, null, 2));
           NODE
+      - name: Verify source authority classification
+        run: node --test tests/arc13-source-authority.test.cjs
       - name: Confirm the tracked report is reproducible
         run: git diff --exit-code -- architecture/arc13/ui-text-candidates.json
