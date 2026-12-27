@@ -8,7 +8,7 @@ const catalogSource = await readFile(new URL("../../app/core/ui-copy.js", import
 const catalog = new Function("module", "window", catalogSource + "; return module.exports;")({ exports: {} }, {});
 
 function run(hash, response, useCatalog = true) {
-  const status = {};
+  const status = { attributes: {}, setAttribute(name, value) { this.attributes[name] = value; } };
   const events = {};
   const button = { hidden: true, addEventListener(name, fn) { events[name] = fn; } };
   const calls = [];
@@ -56,4 +56,18 @@ test("unconfirmed redemption responses never navigate to the configurator", asyn
     assert.equal(h.button.hidden, true);
     assert.equal(h.calls.some(([kind]) => kind === "navigate"), false);
   }
+});
+
+test("only failed or invalid confirmation uses an assertive alert", async () => {
+  const invalid = run("", null);
+  assert.equal(invalid.status.attributes.role, "alert");
+  assert.equal(invalid.status.attributes["aria-live"], "assertive");
+  const failed = run("#token=synthetic", { ok: false, json: async () => ({}) });
+  await failed.events.click();
+  assert.equal(failed.status.attributes.role, "alert");
+  assert.equal(failed.status.attributes["aria-atomic"], "true");
+  const success = run("#token=synthetic", { ok: true, json: async () => ({ ok: true }) });
+  await success.events.click();
+  assert.equal(success.status.attributes.role, "status");
+  assert.equal(success.status.attributes["aria-live"], "polite");
 });

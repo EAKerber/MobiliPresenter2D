@@ -43,8 +43,8 @@
       button.setAttribute("aria-pressed", String(isFullscreen));
     };
     const onClick = async () => {
-      if (pending) return;
-      pending = true;
+      if (pending && activeElement() === pending.from) return;
+      const operation = { from: activeElement() }; pending = operation;
       status.textContent = "";
       try {
         if (activeElement() === target) {
@@ -63,9 +63,9 @@
           await request.call(target);
         }
       } catch {
-        if (bindings.get(button)?.status === status) status.textContent = copy.failure;
+        if (pending === operation && bindings.get(button)?.status === status) status.textContent = copy.failure;
       } finally {
-        pending = false;
+        if (pending === operation) pending = false;
       }
     };
 

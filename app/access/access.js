@@ -11,6 +11,7 @@
   }
 
   if (!token) {
+    setStatusPriority(true);
     status.textContent = copy("accessConfirmation.invalid", "Este link não contém um token válido. Solicite um novo acesso à equipe.");
     return;
   }
@@ -20,6 +21,7 @@
   button.addEventListener("click", async () => {
     const requestGeneration = generation;
     button.disabled = true;
+    setStatusPriority(false);
     status.textContent = copy("accessConfirmation.validating", "Validando o acesso…");
     try {
       const response = await fetch("/api/access/redeem", {
@@ -36,6 +38,7 @@
       window.location.assign("/config/");
     } catch {
       if (requestGeneration !== generation) return;
+      setStatusPriority(true);
       status.textContent = copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.");
       button.hidden = true;
     }
@@ -51,9 +54,15 @@
   });
   window.addEventListener?.("pageshow", (event) => {
     if (!event.persisted) return;
+    setStatusPriority(true);
     status.textContent = interrupted
       ? copy("accessConfirmation.failed", "Não foi possível validar este link. Solicite um novo acesso à equipe.")
       : copy("accessConfirmation.invalid", "Este link não contém um token válido. Solicite um novo acesso à equipe.");
   });
+  function setStatusPriority(blocking) {
+    status.setAttribute("role", blocking ? "alert" : "status");
+    status.setAttribute("aria-live", blocking ? "assertive" : "polite");
+    status.setAttribute("aria-atomic", "true");
+  }
   function copy(path, fallback) { return window.CASA_UI_THEME?.getCopy(path, fallback) ?? fallback; }
 })();
