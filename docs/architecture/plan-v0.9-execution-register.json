@@ -3962,6 +3962,11 @@
       "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
       "sha": "e1872c7a29d56492681e41085df3399ec143651d",
       "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
+    },
+    {
+      "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+      "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
+      "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     }],
       "nextAction": "Preservar os nomes acessíveis integrados em main pela #1490. Revisar os demais estados por contexto e validar o comportamento assistivo humano."
     },
@@ -8164,6 +8169,11 @@
       "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
       "sha": "e1872c7a29d56492681e41085df3399ec143651d",
       "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
+    },
+    {
+      "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+      "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
+      "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
@@ -8852,6 +8862,11 @@
       "source": "tools/arc13/scan-js-sinks.mjs; architecture/arc13/ui-text-candidates.json; tests/arc13-source-authority.test.cjs",
       "sha": "e1872c7a29d56492681e41085df3399ec143651d",
       "detail": "O inventário foi regenerado após a mudança dos paginadores. As referências de consumidores e as disposições revisadas do Admin foram remapeadas aos mesmos usos, com hashes atuais. O teste de autoridade e os validadores das revisões passaram. As novas ocorrências geradas permanecem sem classificação."
+    },
+    {
+      "source": "tests/arc13-residual-consumers.test.cjs; docs/architecture/arc13/loc008-residual-consumers-reviewed-overlay-2026-12-22.json",
+      "sha": "f84dd233065f3fea3f75f771e84ec54aaeba430a",
+      "detail": "Os dois vínculos aria-describedby dos paginadores foram revisados como referências de elementos. O contrato de cobertura do inventário e os vínculos de falha do Admin passaram localmente."
     }],
       "nextAction": "Preservar os contratos de chaves literais, etapas autorais e estados da mini-cena; revisar os demais consumidores dinâmicos e a promoção seletiva."
     },
