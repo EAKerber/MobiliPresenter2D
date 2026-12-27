@@ -37,7 +37,8 @@ const authoredBuyerCopy={
  components:["Buyer component fixture"],
  requirements:["Buyer requirement fixture"]
 };
-v5.objects["module-01"]={...authoredBuyerCopy,adminOnlyMetadata:"private admin fixture"};
+v5.objects["module-01"]={...authoredBuyerCopy,adminOnlyMetadata:"private admin fixture",
+ internalCostCents:12345,internalMarginBps:2345};
 const authoredModuleDimensions={width:1333.3,height:888.8,depth:444.4};
 v5.moduleDimensions["module-01"]={...authoredModuleDimensions};
 
@@ -113,6 +114,8 @@ test("Buyer endpoint denies before storage and exposes only the projected DTO",a
    ]);
    assert.equal(payload.schemaVersion,buyerProjection.BUYER_SCHEMA);
    assert.equal(Object.hasOwn(payload,"source"),false,"raw administrative source is not exposed");
+   assert.doesNotMatch(JSON.stringify(payload),/"(?:internalCostCents|internalMarginBps|adminOnlyMetadata)"/,
+    "unrecognized internal cost and margin fields must not cross the Buyer boundary");
    assert.equal(Object.hasOwn(payload.displaySettings,"revision"),false,"admin revision is not exposed");
    assert.equal(Object.hasOwn(payload.displaySettings,"pricing"),false,"admin pricing storage is not exposed");
    assert.deepEqual(payload.displaySettings.objects["module-01"],authoredBuyerCopy,

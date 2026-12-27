@@ -66,3 +66,8 @@ The exact current development Branch Deploy `6b1041eb832c761240ac3774` is a dist
 - **Not claimed:** complete TST-002 assertion inventory, all protected hosted journeys, Production behavior, or publication approval.
 
 MD-006 stays **partial** until the remaining protected journeys are reconciled against their actual consumers. The same-tree PR #798 change is integrated in development; hosted writes remain limited to its Deploy Preview. No application permissions or runtime behavior are changed by this strategy record.
+## Commercial boundary clarification
+
+The referenced commercial review (conversation 6b2691bb-c208-83b5-9224-749db044c4cf) reports four local tests against sources pinned at Product main b372dedf538ee98c6370e5ca945134fdcd17d61e. Its isolated adapter demonstrates campaign-specific prices, effective dates and immutable issued contracts. It does not establish a published production V5 fixture or seller-to-negotiation authorization.
+
+For v0.9, retain the existing Buyer projection and authorization contracts. The Buyer endpoint regression now injects synthetic internal cost and margin fields into an administrative object and checks that they do not cross the DTO boundary. This does not prove seller isolation or implement campaign pricing. Commercial campaign schema and seller-specific authorization remain separate backlog work, pending authorized fixtures and the actual commercial boundary. No isolated adapter is promoted by this clarification.

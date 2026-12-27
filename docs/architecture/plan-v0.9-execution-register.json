@@ -817,6 +817,7 @@
       "technicalValidation": "partial",
       "approvalPublication": "not_applicable",
       "evidence": [
+        {"source": "tests/buyer-configuration-endpoint.test.mjs", "sha": "3633daf894d6252651bd9a0918fce1a37baea2c9", "detail": "The real Buyer endpoint and DTO projection reject disclosure of synthetic internal cost and margin fields. Local test passed. Referenced commercial adapter is isolated; hosted seller-to-negotiation authorization and a real published commercial fixture remain unverified. No commercial integration or global approval is claimed."},
         {"source":"tests/access-buyer-grant-lifecycle.test.mjs; netlify/functions/access-grants.mjs","sha":"444e599cee2a2eeb812d2389bb232b24bca31ef7","detail":"Local synthetic handler matrix exercises list, issue and revoke with the real role policy for Admin, Staff, anonymous, missing identity id and Buyer. Denied requests do not access storage or mail. Seven lifecycle tests pass; provider-backed hosted identity and persistence remain unverified."},
         {
           "source": "docs/architecture/ci/md-006-authenticated-fixture-strategy-2026-12-02.md",
