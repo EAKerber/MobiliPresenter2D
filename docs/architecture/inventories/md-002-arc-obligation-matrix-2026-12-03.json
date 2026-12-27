@@ -497,7 +497,7 @@
       "id": "NAV-FULLSCREEN",
       "source": {
         "path": "tests/ci/public-navigation-semantic-browser.mjs",
-        "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
+        "blobSha": "420ae112d130e7d5b526cfc495fc852f8e54142f"
       },
       "assertion": "exit remains visible in fullscreen",
       "contract": "Fullscreen exit remains reachable",
@@ -978,7 +978,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
+          "blobSha": "420ae112d130e7d5b526cfc495fc852f8e54142f"
         }
       ],
       "workflows": [
@@ -1093,7 +1093,7 @@
         },
         {
           "path": "app/landing/landing.css",
-          "blobSha": "31f1e29680385bd4eebd2192e81a90bfd061503b"
+          "blobSha": "c194f2aeccf59c796a9fbd260fa553d834ca5800"
         }
       ],
       "consumers": [
@@ -1117,11 +1117,11 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
+          "blobSha": "420ae112d130e7d5b526cfc495fc852f8e54142f"
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "bceacf3f72ecb2811d3196ebca011ae472ea1c36"
+          "blobSha": "e877ac4491e866fb7c02ef528e38ddf8e8812208"
         }
       ],
       "workflows": [
@@ -1352,7 +1352,7 @@
         }
       ,
           {"path": "tests/viewer-secondary-header-browser-gate.mjs", "blobSha": "726308453c2dbca8eee38398d84af29b069dcd6d"},
-          {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"},
+          {"path": "tests/ci/public-navigation-semantic-browser.mjs", "blobSha": "420ae112d130e7d5b526cfc495fc852f8e54142f"},
           {"path": "tests/ci/access-surface-boundaries.test.mjs", "blobSha": "d7261e631d292a3b612e2a1cf4283027c4ee40a3"},
           {"path": "tests/ui-theme-browser.cjs", "blobSha": "fecc30fda9f7f144747ad2894e6467281b4d7cba"}
         ],
@@ -1425,7 +1425,7 @@
           "assertions": [
             {
               "path": "tests/ci/public-navigation-semantic-browser.mjs",
-              "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e",
+              "blobSha": "420ae112d130e7d5b526cfc495fc852f8e54142f",
               "anchor": "resize preserves focus on the moved contact control"
             }
           ],
@@ -2608,7 +2608,7 @@
         },
         {
           "path": "tests/ci/public-navigation-semantic-browser.mjs",
-          "blobSha": "034d2764209a289f0214dd98e0aae6d4836d711e"
+          "blobSha": "420ae112d130e7d5b526cfc495fc852f8e54142f"
         },
         {
           "path": "app/viewer/scene-adapters.test.mjs",
@@ -2620,7 +2620,7 @@
         },
         {
           "path": "tests/home-hero-phone-geometry-browser.cjs",
-          "blobSha": "bceacf3f72ecb2811d3196ebca011ae472ea1c36"
+          "blobSha": "e877ac4491e866fb7c02ef528e38ddf8e8812208"
         }
       ],
       "workflows": [
@@ -2705,6 +2705,9 @@
     }
   ],
   "sourcePinRefreshHistory": [
+    {"scope":"Reconcile Viewer recovery with integrated home reduced-motion contracts.","previousPins":{"tests/ci/public-navigation-semantic-browser.mjs":"034d2764209a289f0214dd98e0aae6d4836d711e","app/landing/landing.css":"31f1e29680385bd4eebd2192e81a90bfd061503b","tests/home-hero-phone-geometry-browser.cjs":"bceacf3f72ecb2811d3196ebca011ae472ea1c36"},"currentPins":{"tests/ci/public-navigation-semantic-browser.mjs":"420ae112d130e7d5b526cfc495fc852f8e54142f","app/landing/landing.css":"c194f2aeccf59c796a9fbd260fa553d834ca5800","tests/home-hero-phone-geometry-browser.cjs":"e877ac4491e866fb7c02ef528e38ddf8e8812208"},"validation":"Preserved both histories; exact current source and consumer contracts require validation."},
+    {"scope":"Home hero hover regression expectation for reduced motion.","previousPins":{"tests/home-hero-phone-geometry-browser.cjs":"bceacf3f72ecb2811d3196ebca011ae472ea1c36"},"currentPins":{"tests/home-hero-phone-geometry-browser.cjs":"e877ac4491e866fb7c02ef528e38ddf8e8812208"},"validation":"Chromium checked light and dark themes with normal and reduced motion; exact-head gates required."},
+    {"scope":"Home environment and hero controls respect reduced motion.","previousPins":{"app/landing/landing.css":"31f1e29680385bd4eebd2192e81a90bfd061503b","tests/ci/public-navigation-semantic-browser.mjs":"034d2764209a289f0214dd98e0aae6d4836d711e"},"currentPins":{"app/landing/landing.css":"c194f2aeccf59c796a9fbd260fa553d834ca5800","tests/ci/public-navigation-semantic-browser.mjs":"420ae112d130e7d5b526cfc495fc852f8e54142f"},"validation":"Chromium loopback landing lifecycle and reduced-motion contracts pass; exact-head gates remain required."},
     {"scope":"Viewer recovery test contracts updated after exact-head CI identified stale expectations.","previousPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"80e71d49cf760c19be1515327a22be5a912ff9da","tests/ui-theme-contract.cjs":"191389ae9451378d1274d4abe8fee3ecb534678d"},"currentPins":{"tests/ci/viewer-price-wire-contract.test.cjs":"5e7a05af723c994e5d323626aec9386c340bef6e","tests/ui-theme-contract.cjs":"5f09483c2f30e0abddc82e91c7f961ac346208d6"},"validation":"Localized theme and public wire contracts pass locally; exact-head gates required."},
     {"scope":"Viewer retry, canonical page compilation and failure provenance links.","previousPins":{"architecture/generated/primary-pages.manifest.json":"0e64dec4926c6ae070f30b7aa6df8e6a69422b01","architecture/pages/viewer.page.html":"6e202706ca3af508ac19b3ca3c656c8f88ac3fd7","tests/arc13-residual-consumers.test.cjs":"b13b722350e1bf52222b3c1c835e27d031efe439","tools/arc13/scan-js-sinks.mjs":"c34f75e4b311030f6a4b76885820fab95a5a831f"},"currentPins":{"architecture/generated/primary-pages.manifest.json":"9f27aa28e5272d1d250bfaa7041405f033354d95","architecture/pages/viewer.page.html":"08eb689c1b734c29a4f86c9bf9618209914da550","tests/arc13-residual-consumers.test.cjs":"13e5f7f193593103794daf41cc3cb95bfd4a3882","tools/arc13/scan-js-sinks.mjs":"27eb451df3ab280e957160d866ffb69c0284815d"},"validation":"Chromium retry, source authority and reviewed occurrence contracts pass locally; exact-head gates required."},
     {"scope":"Viewer published-data retry and accessible recovery; revalidate source and consumer contracts.","previousPins":{"app/core/ui-copy.js":"6ba3799c8eec512b0b833d2f61544bcc6a5252c7","app/viewer/index.html":"7cfc302df66442403e1ef5d6d2db3407b2bc4539","app/viewer/viewer.js":"77c0ef92387daf7f16b8431ae18ef06342108ad2","tests/viewer-secondary-header-browser-gate.mjs":"0cf629b56881b2d2bf8d94897ee5da609325f127"},"currentPins":{"app/core/ui-copy.js":"5506aae0defd419fbbb2e95842b08ab1292c0e94","app/viewer/index.html":"3a80330aff6268a135614fb4492e340b61252fdd","app/viewer/viewer.js":"7dc83d1e87733b83e040b38025669738337b8e88","tests/viewer-secondary-header-browser-gate.mjs":"726308453c2dbca8eee38398d84af29b069dcd6d"},"validation":"Chromium recovery and copy contracts pass locally; exact-head gates required."},
