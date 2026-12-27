@@ -547,6 +547,11 @@
       "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
       "sha": "e84f75ab0b66735c84d943c795339f7940830494",
       "detail": "Quatro asserções da cena foram ligadas ao comando e aos filtros reais do gate Viewer. Contratos locais de ligação passaram. A matriz permanece parcial e a execução hospedada exige evidência no SHA exato."
+    },
+    {
+      "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
+      "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
+      "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
     }],
       "nextAction": "Preservar os pins e a validação dos consumidores reais. Continuar apenas os vínculos e provas hospedadas ainda pendentes."
     },
@@ -909,7 +914,12 @@
         "sha": "22664a214b70e3792016137572eb52e2f1f1f517",
         "detail": "The exact preview marker attested PR 1383, source, deploy, V5 schema and initial OFF. Authorized Admin login loaded V5, ON was published and verified after reload, Viewer showed the synthetic base price, OFF was published and verified after reload. Configurator loaded with the same authenticated identity. Final anonymous public endpoint returned 0.1, seven modules and zero prices; Buyer and Admin bootstrap returned 401 anonymously. The deploy-scoped Blob store was used; no production data or access grants were changed. The Gmail acknowledgement test in this package uses synthetic responses only. Hosted grant issuance, email delivery and temporary-session persistence still require isolated access storage and authorized delivery."
       }
-      ],
+      ,
+    {
+      "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
+      "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
+      "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
+    }],
       "nextAction": "Validar o ciclo positivo com Identity e destinatário autorizado em ambiente hospedado isolado; a persistência PostgreSQL já foi verificada localmente com dados sintéticos. Reconciliar os consumidores protegidos restantes."
     },
     {
@@ -1862,6 +1872,11 @@
       "source": "tools/ci/tst-002-shared-scene-crosswalk.json; tests/ci/test-impact-selector.test.mjs; docs/architecture/inventories/md-002-arc-obligation-matrix-2026-12-03.json",
       "sha": "e84f75ab0b66735c84d943c795339f7940830494",
       "detail": "Quatro asserções da cena foram ligadas ao comando e aos filtros reais do gate Viewer. Contratos locais de ligação passaram. A matriz permanece parcial e a execução hospedada exige evidência no SHA exato."
+    },
+    {
+      "source": "netlify/functions/access-grants.mjs; tests/ci/access-surface-boundaries.test.mjs",
+      "sha": "dac8bac2f57d5e780841622b1bdd35ad842aa869",
+      "detail": "Uma emissão com recibo inconsistente e ID confirmado tenta revogar somente o grant gerado. Falhas de revogação são registradas sem envio de email. Testes locais cobrem ID diferente e falha de rollback. Identidade e entrega hospedadas permanecem separadas."
     }],
       "nextAction": "Preservar os mapas executáveis por contrato e consumidor. Continuar apenas os gatilhos críticos ainda sem vínculo explícito; manter a cobertura por workflow e a execução separadas."
     },
