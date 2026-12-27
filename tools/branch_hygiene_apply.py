@@ -349,10 +349,14 @@ def archive_proof(entry: dict, create: bool = False) -> dict | None:
 
 
 def delete_exact_ref(branch: str, sha: str, inventory: dict[str, str], *,
-                     allow_unrelated_drift: bool = False) -> dict[str, str]:
+                     allow_unrelated_drift: bool = False, before_delete=None) -> dict[str, str]:
     """Shared mutating primitive. Callers must independently prove eligibility."""
     if branch in {"main", "development"} or inventory.get(branch) != sha or remote_refs() != inventory:
         raise RuntimeError("REF_DRIFT_BEFORE_DELETE:" + branch)
+    # Record intent only after the no-write drift guard. A failure after this
+    # point is ambiguous and must retain the intent marker.
+    if before_delete is not None:
+        before_delete()
     subprocess.run(["git", "push", f"--force-with-lease=refs/heads/{branch}:{sha}",
                     "origin", f":refs/heads/{branch}"], check=True)
     expected = {name: value for name, value in inventory.items() if name != branch}
